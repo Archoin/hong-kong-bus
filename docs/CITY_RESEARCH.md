@@ -145,3 +145,27 @@ Licences below are from search results and listing pages, **not legal review**. 
 - Google/Cesium terms: [Cesium community: can I make a videogame](https://community.cesium.com/t/can-i-make-a-videogame-with-cesium-for-unreal/28962), [Google 3D Tiles attribution](https://community.cesium.com/t/google-photorealistic-tiles-copyright-attribution/23999)
 - Photo references: see section B (Wikimedia Commons)
 - Reusable data, tools and content: see section D (each item linked inline there)
+
+
+## Phase 0 implementation review — 2026-11-17
+
+The original photo-based table in §A is retained. Its live Bonham reference returned HTTP 429 on November 16 and remained inaccessible to the web tool on November 17, so **no fresh photo-based score is claimed**. These are local implementation checks for the single Bonham block, not whole-district quality scores:
+
+| §A area | Local status | Evidence / limitation |
+|---|---|---|
+| Heights and massing | ✔ | 11 surveyed meshes; double-applied projection scale corrected; heights checked during export. |
+| Roof clutter | ✔ | Hut/tank/aerial detail on 9 of 11 roofs. |
+| Facade variety | ✘ | Two initial height-based treatments; richer arrangements remain. |
+| Surfaces | ✔ | Original clean and brushed atlases with vertex-colour variation. |
+| Shopfront layering | ✔ | Six treatments with fascia, glazing/shutters, canopy and counters/shelves/goods. |
+| Signage | ✘ | Original bilingual atlas fascias work; projecting blade-sign pass remains. |
+| Street props | ✘ | Initial bollards, lamps, bins, hydrants, manholes; full guardrail/signal set remains. |
+| Street proportions | ✔ | Existing road geometry and stops retained; new footprints tested for clearance. |
+| Pavements | ✔ | Draped paver/kerb modules and foundation skirts. |
+| Heroes | ✘ | Deferred to the guide's hero phase. |
+| Light and atmosphere | ✔ | Forward+, day/night presets, emissive windows/signs; A/B captures. |
+| Backdrop | ✘ | Legacy surroundings retained outside the selected block. |
+| Overview readability | ✘ | Only one block replaced; whole-district assessment premature. |
+| Scene weight | ✔ | Small GLB-instancing scene; the old giant scene was not regenerated. |
+
+See `CITY_PHASE0.md` for remaining work and `VALIDATION.md` for measured results. Owner art-direction review remains the gate before corridor expansion.

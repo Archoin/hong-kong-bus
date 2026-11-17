@@ -53,9 +53,13 @@ def hk80_to_wgs84(e, n):
 
 
 def to_game(lat, lon, proj):
-    """Game x/z in metres (north is -z), same projection as tools/import_map.py."""
-    return ((lon - proj["origin"][0]) * proj["x_m_per_deg"] * proj["scale"],
-            -(lat - proj["origin"][1]) * proj["z_m_per_deg"] * proj["scale"])
+    """Game x/z (north is -z). Stored metres/degree ALREADY include 0.8.
+
+    Applying projection.scale again moves roots toward the map origin while
+    leaving mesh dimensions at 0.8, breaking parcel alignment.
+    """
+    return ((lon - proj["origin"][0]) * proj["x_m_per_deg"],
+            -(lat - proj["origin"][1]) * proj["z_m_per_deg"])
 
 
 def ensure_extracted(sheet):

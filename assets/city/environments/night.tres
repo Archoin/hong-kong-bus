@@ -1,0 +1,19 @@
+[gd_resource type="Environment" format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ts47p"]
+sky_top_color = Color(0.0627451, 0.101960786, 0.21176471, 1)
+sky_horizon_color = Color(0.26666668, 0.31764707, 0.3882353, 1)
+ground_bottom_color = Color(0.09019608, 0.14117648, 0.19215687, 1)
+
+[sub_resource type="Sky" id="Sky_s6sdu"]
+sky_material = SubResource("ProceduralSkyMaterial_ts47p")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_s6sdu")
+ambient_light_source = 3
+ambient_light_energy = 0.45
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.15294118, 0.21176471, 0.3019608, 1)
+fog_density = 0.00035

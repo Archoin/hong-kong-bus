@@ -1,6 +1,6 @@
 # Hong Kong Bus
 
-**Small bus. Big hustle.** A playable Godot 4.6.1 vertical slice: a three-minute earnings race through a stylized Sheung Wan–Central district.
+**Small bus. Big hustle.** A playable Godot 4.6.1 Forward+ vertical slice: a three-minute earnings race through a stylized Sheung Wan–Central district.
 
 ## Play
 
@@ -43,6 +43,10 @@ On approach, click a destination group in the queue panel to run an express trip
 - Original synthesized engine, horn, bells, boarding and fare sounds, plus an original instrumental loop.
 
 Street alignment and footprint shapes come from geographic data, but roads are widened, horizontal distances compressed, and terrain smoothed for arcade driving. Architecture is stylized original geometry, not a photogrammetric reconstruction; traffic directions and bus stop placement are adapted for free routing. The Jade Express shares the base body mesh with a different livery and specifications. This slice is local single-player with AI; it does not implement multiplayer, a campaign, scheduled traffic simulation, or a full vehicle collection.
+
+## City build review
+
+The Bonham/Wing Lok vertical slice now uses 11 surveyed Lands Department building meshes, original facade/sign atlases, and swappable day/night looks. Other blocks retain the legacy buildings. See [Phase 0 build and review notes](docs/CITY_PHASE0.md) and [validation](docs/VALIDATION.md); art-direction approval precedes expansion.
 
 ## Saves
 
@@ -106,3 +110,5 @@ The macOS build is locally ad-hoc signed for review, not notarized for public di
 ## Geographic attribution
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Terrain: Copernicus DEM via [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api), adapted for gameplay. Original source data and the importer are retained under `tools/map_source/` and `tools/import_map.py`. Reference street photographs are linked in the atlas; they are not shipped as game textures.
+
+3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. Non-textured sheet 11-SW-8A is retained in Git LFS; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.

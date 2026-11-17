@@ -58,10 +58,15 @@ var dispatch_auto_pin := false
 var last_fares_announced := false
 
 func _ready():
+	if "--city-review" in OS.get_cmdline_user_args():
+		set_process(false)
+		set_process_input(false)
+		add_child(preload("res://scripts/city_review.gd").new())
+		return
 	configure_input()
 	if "--test-mode" in OS.get_cmdline_user_args(): save_path = "user://garage_test.cfg"
 	load_progress()
-	add_child(preload("res://scenes/district.tscn").instantiate())
+	add_child(preload("res://scripts/city_district.gd").instantiate())
 	player = Minibus.new()
 	player.name = "PlayerMinibus"
 	add_child(player)

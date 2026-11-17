@@ -34,3 +34,7 @@ rotates z-up into glTF y-up). One material, vertex colours, 16-bit/8-bit indices
 
 `tools/city/landsd_index.py` converts those positions to the game projection and writes
 `assets/map_data/landsd_11-SW-8A_index.json` (derived; safe to commit).
+
+## Projection correction (2026-11-16)
+
+The first indexer applied the 0.8 horizontal scale twice to building roots: `district.json` already stores scaled metres-per-degree. The corrected indexer uses those values directly, while local mesh horizontal coordinates still receive 0.8 exactly once. The raw ZIP is unchanged. Earlier approximate game-coordinate coverage and preview placement should not be treated as validated anchors. Western Market B335321647401063C0 now has root (−94.03, −134.13), and its projected surveyed footprint overlaps 97.79% of the named gameplay-adjusted OSM footprint.

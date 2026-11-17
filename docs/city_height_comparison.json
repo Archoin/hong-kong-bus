@@ -1,0 +1,3426 @@
+{
+  "method": "Maximum polygon overlap, at least 1m\u00b2 and 20% LandsD coverage. Many-to-one matches are retained; this is not a parcel-identity assertion. Road-clipped OSM polygons can have low coverage.",
+  "sheet_buildings": 762,
+  "matches": 427,
+  "unique_osm": 297,
+  "median_absolute_difference_m": 12.33,
+  "over_10m_fraction": 0.5761124121779859,
+  "rows": [
+    {
+      "landsd_id": "B330011653501063C0",
+      "osm_id": 847868412,
+      "surveyed_height": 22.87,
+      "legacy_height": 29.0,
+      "coverage": 0.2509,
+      "difference": -6.13
+    },
+    {
+      "landsd_id": "B330031641401063C0",
+      "osm_id": 1021168142,
+      "surveyed_height": 22.64,
+      "legacy_height": 17.4,
+      "coverage": 0.6669,
+      "difference": 5.24
+    },
+    {
+      "landsd_id": "B330061631601063C0",
+      "osm_id": 219065033,
+      "surveyed_height": 36.13,
+      "legacy_height": 17.4,
+      "coverage": 0.7133,
+      "difference": 18.73
+    },
+    {
+      "landsd_id": "B330061656201063C0",
+      "osm_id": 540326060,
+      "surveyed_height": 58.31,
+      "legacy_height": 44,
+      "coverage": 0.5107,
+      "difference": 14.31
+    },
+    {
+      "landsd_id": "B330101641201063C0",
+      "osm_id": 1022548606,
+      "surveyed_height": 23.77,
+      "legacy_height": 17.4,
+      "coverage": 0.6461,
+      "difference": 6.37
+    },
+    {
+      "landsd_id": "B330101644201063C0",
+      "osm_id": 1210302121,
+      "surveyed_height": 22.62,
+      "legacy_height": 17.4,
+      "coverage": 0.3834,
+      "difference": 5.22
+    },
+    {
+      "landsd_id": "B330121652401063C0",
+      "osm_id": 847868414,
+      "surveyed_height": 25.03,
+      "legacy_height": 17.4,
+      "coverage": 0.6106,
+      "difference": 7.63
+    },
+    {
+      "landsd_id": "B330141626001063C0",
+      "osm_id": 219065035,
+      "surveyed_height": 23.92,
+      "legacy_height": 14.5,
+      "coverage": 0.7931,
+      "difference": 9.42
+    },
+    {
+      "landsd_id": "B330141643901063C0",
+      "osm_id": 1210302121,
+      "surveyed_height": 27.83,
+      "legacy_height": 17.4,
+      "coverage": 0.3875,
+      "difference": 10.43
+    },
+    {
+      "landsd_id": "B330181640501063C0",
+      "osm_id": 1022548607,
+      "surveyed_height": 22.78,
+      "legacy_height": 17.4,
+      "coverage": 0.6213,
+      "difference": 5.38
+    },
+    {
+      "landsd_id": "B330191651701063C0",
+      "osm_id": 1210302115,
+      "surveyed_height": 22.71,
+      "legacy_height": 17.4,
+      "coverage": 0.6046,
+      "difference": 5.31
+    },
+    {
+      "landsd_id": "B330241621401063C0",
+      "osm_id": 492860763,
+      "surveyed_height": 33.75,
+      "legacy_height": 55,
+      "coverage": 0.4668,
+      "difference": -21.25
+    },
+    {
+      "landsd_id": "B330271656401063C0",
+      "osm_id": 1210302089,
+      "surveyed_height": 99.04,
+      "legacy_height": 29,
+      "coverage": 0.2912,
+      "difference": 70.04
+    },
+    {
+      "landsd_id": "B330281656902063C0",
+      "osm_id": 1210302089,
+      "surveyed_height": 17.09,
+      "legacy_height": 29,
+      "coverage": 0.4404,
+      "difference": -11.91
+    },
+    {
+      "landsd_id": "B330311631801063C0",
+      "osm_id": 219065134,
+      "surveyed_height": 41.48,
+      "legacy_height": 23.2,
+      "coverage": 0.4703,
+      "difference": 18.28
+    },
+    {
+      "landsd_id": "B330341642101063C0",
+      "osm_id": 1022547247,
+      "surveyed_height": 27.41,
+      "legacy_height": 17.4,
+      "coverage": 0.3944,
+      "difference": 10.01
+    },
+    {
+      "landsd_id": "B330341649301063C0",
+      "osm_id": 295954567,
+      "surveyed_height": 85.03,
+      "legacy_height": 23,
+      "coverage": 0.7275,
+      "difference": 62.03
+    },
+    {
+      "landsd_id": "B330351649402063C0",
+      "osm_id": 295954567,
+      "surveyed_height": 14.09,
+      "legacy_height": 23,
+      "coverage": 0.5835,
+      "difference": -8.91
+    },
+    {
+      "landsd_id": "B330361655801063C0",
+      "osm_id": 1210302087,
+      "surveyed_height": 42.97,
+      "legacy_height": 31.9,
+      "coverage": 0.2236,
+      "difference": 11.07
+    },
+    {
+      "landsd_id": "B330371621501063C0",
+      "osm_id": 902711161,
+      "surveyed_height": 33.55,
+      "legacy_height": 44,
+      "coverage": 0.5989,
+      "difference": -10.45
+    },
+    {
+      "landsd_id": "B330441624801063C0",
+      "osm_id": 1001092840,
+      "surveyed_height": 28.8,
+      "legacy_height": 17.4,
+      "coverage": 0.5187,
+      "difference": 11.4
+    },
+    {
+      "landsd_id": "B330481620501063C0",
+      "osm_id": 902711163,
+      "surveyed_height": 66.74,
+      "legacy_height": 36,
+      "coverage": 0.6746,
+      "difference": 30.74
+    },
+    {
+      "landsd_id": "B330491648202063C0",
+      "osm_id": 295954567,
+      "surveyed_height": 7.8,
+      "legacy_height": 23,
+      "coverage": 0.6182,
+      "difference": -15.2
+    },
+    {
+      "landsd_id": "B330511620302063C0",
+      "osm_id": 902711163,
+      "surveyed_height": 17.35,
+      "legacy_height": 36,
+      "coverage": 0.5233,
+      "difference": -18.65
+    },
+    {
+      "landsd_id": "B330511627501063C0",
+      "osm_id": 1021814637,
+      "surveyed_height": 24.72,
+      "legacy_height": 17.4,
+      "coverage": 0.7438,
+      "difference": 7.32
+    },
+    {
+      "landsd_id": "B330511629401063C0",
+      "osm_id": 1001092839,
+      "surveyed_height": 22.56,
+      "legacy_height": 17.4,
+      "coverage": 0.8665,
+      "difference": 5.16
+    },
+    {
+      "landsd_id": "B330521634501063C0",
+      "osm_id": 219065032,
+      "surveyed_height": 48.74,
+      "legacy_height": 23.2,
+      "coverage": 0.7358,
+      "difference": 25.54
+    },
+    {
+      "landsd_id": "B330521637001063C0",
+      "osm_id": 540326055,
+      "surveyed_height": 101.35,
+      "legacy_height": 104.4,
+      "coverage": 0.579,
+      "difference": -3.05
+    },
+    {
+      "landsd_id": "B330531624501063C0",
+      "osm_id": 1001092840,
+      "surveyed_height": 29.6,
+      "legacy_height": 17.4,
+      "coverage": 0.665,
+      "difference": 12.2
+    },
+    {
+      "landsd_id": "B330631624701063C0",
+      "osm_id": 1001092840,
+      "surveyed_height": 29.6,
+      "legacy_height": 17.4,
+      "coverage": 0.5796,
+      "difference": 12.2
+    },
+    {
+      "landsd_id": "B330701628801063C0",
+      "osm_id": 219065135,
+      "surveyed_height": 37.34,
+      "legacy_height": 29.0,
+      "coverage": 0.5566,
+      "difference": 8.34
+    },
+    {
+      "landsd_id": "B330711624301063C0",
+      "osm_id": 1001092840,
+      "surveyed_height": 31.32,
+      "legacy_height": 17.4,
+      "coverage": 0.6044,
+      "difference": 13.92
+    },
+    {
+      "landsd_id": "B330721635901063C0",
+      "osm_id": 540326054,
+      "surveyed_height": 98.17,
+      "legacy_height": 92.8,
+      "coverage": 0.846,
+      "difference": 5.37
+    },
+    {
+      "landsd_id": "B330731636102063C0",
+      "osm_id": 540326054,
+      "surveyed_height": 16.17,
+      "legacy_height": 92.8,
+      "coverage": 0.5998,
+      "difference": -76.63
+    },
+    {
+      "landsd_id": "B330731646801063C0",
+      "osm_id": 540330305,
+      "surveyed_height": 82.25,
+      "legacy_height": 9,
+      "coverage": 0.6486,
+      "difference": 73.25
+    },
+    {
+      "landsd_id": "B330791648101063C0",
+      "osm_id": 540330310,
+      "surveyed_height": 61.47,
+      "legacy_height": 43.5,
+      "coverage": 0.4976,
+      "difference": 17.97
+    },
+    {
+      "landsd_id": "B330801624601063C0",
+      "osm_id": 1001092840,
+      "surveyed_height": 32.32,
+      "legacy_height": 17.4,
+      "coverage": 0.3106,
+      "difference": 14.92
+    },
+    {
+      "landsd_id": "B330831636101063C0",
+      "osm_id": 818043326,
+      "surveyed_height": 22.88,
+      "legacy_height": 17.4,
+      "coverage": 0.3584,
+      "difference": 5.48
+    },
+    {
+      "landsd_id": "B330861623202063C0",
+      "osm_id": 902711162,
+      "surveyed_height": 22.02,
+      "legacy_height": 14.5,
+      "coverage": 0.4413,
+      "difference": 7.52
+    },
+    {
+      "landsd_id": "B330861651302063C0",
+      "osm_id": 540115811,
+      "surveyed_height": 9.88,
+      "legacy_height": 90.0,
+      "coverage": 0.2369,
+      "difference": -80.12
+    },
+    {
+      "landsd_id": "B330861651401063C0",
+      "osm_id": 540115811,
+      "surveyed_height": 133.49,
+      "legacy_height": 90.0,
+      "coverage": 0.5398,
+      "difference": 43.49
+    },
+    {
+      "landsd_id": "B330921659801063C0",
+      "osm_id": 819440266,
+      "surveyed_height": 75.88,
+      "legacy_height": 9,
+      "coverage": 0.4547,
+      "difference": 66.88
+    },
+    {
+      "landsd_id": "B330931622001063C0",
+      "osm_id": 902711162,
+      "surveyed_height": 100.93,
+      "legacy_height": 14.5,
+      "coverage": 0.4724,
+      "difference": 86.43
+    },
+    {
+      "landsd_id": "B330941655301063C0",
+      "osm_id": 540326053,
+      "surveyed_height": 41.96,
+      "legacy_height": 34.8,
+      "coverage": 0.2537,
+      "difference": 7.16
+    },
+    {
+      "landsd_id": "B330981638802063C0",
+      "osm_id": 540330302,
+      "surveyed_height": 7.42,
+      "legacy_height": 66.7,
+      "coverage": 0.3401,
+      "difference": -59.28
+    },
+    {
+      "landsd_id": "B330991638701063C0",
+      "osm_id": 540330302,
+      "surveyed_height": 79.6,
+      "legacy_height": 66.7,
+      "coverage": 0.3955,
+      "difference": 12.9
+    },
+    {
+      "landsd_id": "B331011646901063C0",
+      "osm_id": 1023133813,
+      "surveyed_height": 57.33,
+      "legacy_height": 68,
+      "coverage": 0.6781,
+      "difference": -10.67
+    },
+    {
+      "landsd_id": "B331021641602063C0",
+      "osm_id": 540330303,
+      "surveyed_height": 8.11,
+      "legacy_height": 36,
+      "coverage": 0.888,
+      "difference": -27.89
+    },
+    {
+      "landsd_id": "B331061645601063C0",
+      "osm_id": 818043322,
+      "surveyed_height": 46.88,
+      "legacy_height": 14,
+      "coverage": 0.6601,
+      "difference": 32.88
+    },
+    {
+      "landsd_id": "B331061655501063C0",
+      "osm_id": 1210302081,
+      "surveyed_height": 41.45,
+      "legacy_height": 31.9,
+      "coverage": 0.2248,
+      "difference": 9.55
+    },
+    {
+      "landsd_id": "B331071641201063C0",
+      "osm_id": 540330303,
+      "surveyed_height": 84.23,
+      "legacy_height": 36,
+      "coverage": 0.9447,
+      "difference": 48.23
+    },
+    {
+      "landsd_id": "B331091650402063C0",
+      "osm_id": 1023133811,
+      "surveyed_height": 6.9,
+      "legacy_height": 23.2,
+      "coverage": 0.914,
+      "difference": -16.3
+    },
+    {
+      "landsd_id": "B331101635801063C0",
+      "osm_id": 1022547242,
+      "surveyed_height": 40.04,
+      "legacy_height": 40.6,
+      "coverage": 0.6483,
+      "difference": -0.56
+    },
+    {
+      "landsd_id": "B331101635802063C0",
+      "osm_id": 1022547242,
+      "surveyed_height": 8.74,
+      "legacy_height": 40.6,
+      "coverage": 0.3819,
+      "difference": -31.86
+    },
+    {
+      "landsd_id": "B331101651301063C0",
+      "osm_id": 1023133811,
+      "surveyed_height": 42.06,
+      "legacy_height": 23.2,
+      "coverage": 0.5425,
+      "difference": 18.86
+    },
+    {
+      "landsd_id": "B331141647001063C0",
+      "osm_id": 540330311,
+      "surveyed_height": 74.76,
+      "legacy_height": 55.1,
+      "coverage": 0.6102,
+      "difference": 19.66
+    },
+    {
+      "landsd_id": "B331161659601063C0",
+      "osm_id": 540330316,
+      "surveyed_height": 76.23,
+      "legacy_height": 63.8,
+      "coverage": 0.4296,
+      "difference": 12.43
+    },
+    {
+      "landsd_id": "B331191644901063C0",
+      "osm_id": 1210302105,
+      "surveyed_height": 73.3,
+      "legacy_height": 18,
+      "coverage": 0.9756,
+      "difference": 55.3
+    },
+    {
+      "landsd_id": "B331191645002063C0",
+      "osm_id": 1210302105,
+      "surveyed_height": 16.28,
+      "legacy_height": 18,
+      "coverage": 0.684,
+      "difference": -1.72
+    },
+    {
+      "landsd_id": "B331191651901063C0",
+      "osm_id": 1023133810,
+      "surveyed_height": 49.36,
+      "legacy_height": 40.6,
+      "coverage": 0.6846,
+      "difference": 8.76
+    },
+    {
+      "landsd_id": "B331221638301063C0",
+      "osm_id": 540330304,
+      "surveyed_height": 85.01,
+      "legacy_height": 9,
+      "coverage": 0.8592,
+      "difference": 76.01
+    },
+    {
+      "landsd_id": "B331231647201063C0",
+      "osm_id": 1210302068,
+      "surveyed_height": 24.14,
+      "legacy_height": 14.5,
+      "coverage": 0.523,
+      "difference": 9.64
+    },
+    {
+      "landsd_id": "B331251645901063C0",
+      "osm_id": 540330309,
+      "surveyed_height": 88.01,
+      "legacy_height": 72.5,
+      "coverage": 0.678,
+      "difference": 15.51
+    },
+    {
+      "landsd_id": "B331281647501063C0",
+      "osm_id": 1210302067,
+      "surveyed_height": 22.76,
+      "legacy_height": 14.5,
+      "coverage": 0.4049,
+      "difference": 8.26
+    },
+    {
+      "landsd_id": "B331281658001063C0",
+      "osm_id": 540326062,
+      "surveyed_height": 62.08,
+      "legacy_height": 66.7,
+      "coverage": 0.74,
+      "difference": -4.62
+    },
+    {
+      "landsd_id": "B331291658402063C0",
+      "osm_id": 540326062,
+      "surveyed_height": 17.2,
+      "legacy_height": 66.7,
+      "coverage": 0.4187,
+      "difference": -49.5
+    },
+    {
+      "landsd_id": "B331321632401063C0",
+      "osm_id": 1021818252,
+      "surveyed_height": 71.51,
+      "legacy_height": 9,
+      "coverage": 0.7725,
+      "difference": 62.51
+    },
+    {
+      "landsd_id": "B331321651301063C0",
+      "osm_id": 1023133808,
+      "surveyed_height": 44.6,
+      "legacy_height": 46.4,
+      "coverage": 0.3217,
+      "difference": -1.8
+    },
+    {
+      "landsd_id": "B331331632602063C0",
+      "osm_id": 1021818252,
+      "surveyed_height": 4.87,
+      "legacy_height": 9,
+      "coverage": 0.4372,
+      "difference": -4.13
+    },
+    {
+      "landsd_id": "B331331647701063C0",
+      "osm_id": 1023133812,
+      "surveyed_height": 21.48,
+      "legacy_height": 14.5,
+      "coverage": 0.4872,
+      "difference": 6.98
+    },
+    {
+      "landsd_id": "B331351651402063C0",
+      "osm_id": 1023133808,
+      "surveyed_height": 8.77,
+      "legacy_height": 46.4,
+      "coverage": 0.3368,
+      "difference": -37.63
+    },
+    {
+      "landsd_id": "B331371659001063C0",
+      "osm_id": 1210302073,
+      "surveyed_height": 22.6,
+      "legacy_height": 17.4,
+      "coverage": 0.345,
+      "difference": 5.2
+    },
+    {
+      "landsd_id": "B331411659401063C0",
+      "osm_id": 540330317,
+      "surveyed_height": 46.16,
+      "legacy_height": 37.7,
+      "coverage": 0.367,
+      "difference": 8.46
+    },
+    {
+      "landsd_id": "B331421645601063C0",
+      "osm_id": 1210302102,
+      "surveyed_height": 25.82,
+      "legacy_height": 11.6,
+      "coverage": 0.6098,
+      "difference": 14.22
+    },
+    {
+      "landsd_id": "B331421649002063C0",
+      "osm_id": 1023133815,
+      "surveyed_height": 16.65,
+      "legacy_height": 72.5,
+      "coverage": 0.7872,
+      "difference": -55.85
+    },
+    {
+      "landsd_id": "B331421649101063C0",
+      "osm_id": 1023133815,
+      "surveyed_height": 102.84,
+      "legacy_height": 72.5,
+      "coverage": 0.9305,
+      "difference": 30.34
+    },
+    {
+      "landsd_id": "B331461651202063C0",
+      "osm_id": 540115812,
+      "surveyed_height": 17.79,
+      "legacy_height": 63.8,
+      "coverage": 0.3685,
+      "difference": -46.01
+    },
+    {
+      "landsd_id": "B331471651001063C0",
+      "osm_id": 540115812,
+      "surveyed_height": 59.91,
+      "legacy_height": 63.8,
+      "coverage": 0.647,
+      "difference": -3.89
+    },
+    {
+      "landsd_id": "B331491623001063C0",
+      "osm_id": 540117112,
+      "surveyed_height": 53.25,
+      "legacy_height": 34.8,
+      "coverage": 0.6203,
+      "difference": 18.45
+    },
+    {
+      "landsd_id": "B331501655501063C0",
+      "osm_id": 1210302077,
+      "surveyed_height": 112.73,
+      "legacy_height": 81.2,
+      "coverage": 0.2537,
+      "difference": 31.53
+    },
+    {
+      "landsd_id": "B331511626401063C0",
+      "osm_id": 1114912871,
+      "surveyed_height": 40.86,
+      "legacy_height": 29.0,
+      "coverage": 0.7758,
+      "difference": 11.86
+    },
+    {
+      "landsd_id": "B331511643701063C0",
+      "osm_id": 1210302102,
+      "surveyed_height": 26.97,
+      "legacy_height": 11.6,
+      "coverage": 0.836,
+      "difference": 15.37
+    },
+    {
+      "landsd_id": "B331511659301063C0",
+      "osm_id": 1210302072,
+      "surveyed_height": 22.38,
+      "legacy_height": 17.4,
+      "coverage": 0.2453,
+      "difference": 4.98
+    },
+    {
+      "landsd_id": "B331531635301063C0",
+      "osm_id": 1022547241,
+      "surveyed_height": 8.53,
+      "legacy_height": 68,
+      "coverage": 0.7502,
+      "difference": -59.47
+    },
+    {
+      "landsd_id": "B331531638501063C0",
+      "osm_id": 540014886,
+      "surveyed_height": 66.55,
+      "legacy_height": 81.2,
+      "coverage": 0.4714,
+      "difference": -14.65
+    },
+    {
+      "landsd_id": "B331531655602063C0",
+      "osm_id": 1210302077,
+      "surveyed_height": 16.53,
+      "legacy_height": 81.2,
+      "coverage": 0.2235,
+      "difference": -64.67
+    },
+    {
+      "landsd_id": "B331541645801063C0",
+      "osm_id": 936952178,
+      "surveyed_height": 38.63,
+      "legacy_height": 29.0,
+      "coverage": 0.7507,
+      "difference": 9.63
+    },
+    {
+      "landsd_id": "B331561632401063C0",
+      "osm_id": 1021818250,
+      "surveyed_height": 23.0,
+      "legacy_height": 14.5,
+      "coverage": 0.5748,
+      "difference": 8.5
+    },
+    {
+      "landsd_id": "B331561640801063C0",
+      "osm_id": 1210302102,
+      "surveyed_height": 165.89,
+      "legacy_height": 11.6,
+      "coverage": 0.8204,
+      "difference": 154.29
+    },
+    {
+      "landsd_id": "B331571635801063C0",
+      "osm_id": 1022547241,
+      "surveyed_height": 78.94,
+      "legacy_height": 68,
+      "coverage": 0.5555,
+      "difference": 10.94
+    },
+    {
+      "landsd_id": "B331571638502063C0",
+      "osm_id": 540014886,
+      "surveyed_height": 18.71,
+      "legacy_height": 81.2,
+      "coverage": 0.3457,
+      "difference": -62.49
+    },
+    {
+      "landsd_id": "B331591658901063C0",
+      "osm_id": 540115806,
+      "surveyed_height": 80.89,
+      "legacy_height": 69.6,
+      "coverage": 0.3915,
+      "difference": 11.29
+    },
+    {
+      "landsd_id": "B331601633601063C0",
+      "osm_id": 1022525175,
+      "surveyed_height": 63.76,
+      "legacy_height": 11.6,
+      "coverage": 0.4857,
+      "difference": 52.16
+    },
+    {
+      "landsd_id": "B331601635802063C0",
+      "osm_id": 1022547241,
+      "surveyed_height": 10.31,
+      "legacy_height": 68,
+      "coverage": 0.371,
+      "difference": -57.69
+    },
+    {
+      "landsd_id": "B331611651901063C0",
+      "osm_id": 1023133807,
+      "surveyed_height": 42.87,
+      "legacy_height": 31.9,
+      "coverage": 0.4604,
+      "difference": 10.97
+    },
+    {
+      "landsd_id": "B331671628601063C0",
+      "osm_id": 801351785,
+      "surveyed_height": 37.43,
+      "legacy_height": 29.0,
+      "coverage": 0.6354,
+      "difference": 8.43
+    },
+    {
+      "landsd_id": "B331691646901063C0",
+      "osm_id": 540330308,
+      "surveyed_height": 46.34,
+      "legacy_height": 37.7,
+      "coverage": 0.8189,
+      "difference": 8.64
+    },
+    {
+      "landsd_id": "B331691659101063C0",
+      "osm_id": 540115805,
+      "surveyed_height": 100.41,
+      "legacy_height": 84.1,
+      "coverage": 0.418,
+      "difference": 16.31
+    },
+    {
+      "landsd_id": "B331751625701063C0",
+      "osm_id": 1114912870,
+      "surveyed_height": 31.16,
+      "legacy_height": 17.4,
+      "coverage": 0.6774,
+      "difference": 13.76
+    },
+    {
+      "landsd_id": "B331751654801063C0",
+      "osm_id": 1210302082,
+      "surveyed_height": 48.76,
+      "legacy_height": 43.5,
+      "coverage": 0.279,
+      "difference": 5.26
+    },
+    {
+      "landsd_id": "B331771629401063C0",
+      "osm_id": 801351785,
+      "surveyed_height": 37.39,
+      "legacy_height": 29.0,
+      "coverage": 0.7105,
+      "difference": 8.39
+    },
+    {
+      "landsd_id": "B331801658002063C0",
+      "osm_id": 540115805,
+      "surveyed_height": 18.41,
+      "legacy_height": 84.1,
+      "coverage": 0.2727,
+      "difference": -65.69
+    },
+    {
+      "landsd_id": "B331911629901063C0",
+      "osm_id": 818043299,
+      "surveyed_height": 56.5,
+      "legacy_height": 40.6,
+      "coverage": 0.4369,
+      "difference": 15.9
+    },
+    {
+      "landsd_id": "B331911644301063C0",
+      "osm_id": 540014884,
+      "surveyed_height": 122.25,
+      "legacy_height": 116.0,
+      "coverage": 0.8437,
+      "difference": 6.25
+    },
+    {
+      "landsd_id": "B331921643902063C0",
+      "osm_id": 540014884,
+      "surveyed_height": 8.86,
+      "legacy_height": 116.0,
+      "coverage": 0.7265,
+      "difference": -107.14
+    },
+    {
+      "landsd_id": "B331961648001063C0",
+      "osm_id": 540014883,
+      "surveyed_height": 142.12,
+      "legacy_height": 139.2,
+      "coverage": 0.6584,
+      "difference": 2.92
+    },
+    {
+      "landsd_id": "B331981640802063C0",
+      "osm_id": 540326052,
+      "surveyed_height": 19.31,
+      "legacy_height": 68,
+      "coverage": 0.5499,
+      "difference": -48.69
+    },
+    {
+      "landsd_id": "B331991640301063C0",
+      "osm_id": 540326052,
+      "surveyed_height": 57.7,
+      "legacy_height": 68,
+      "coverage": 0.7101,
+      "difference": -10.3
+    },
+    {
+      "landsd_id": "B331991647502063C0",
+      "osm_id": 540014883,
+      "surveyed_height": 9.69,
+      "legacy_height": 139.2,
+      "coverage": 0.4849,
+      "difference": -129.51
+    },
+    {
+      "landsd_id": "B331991654601063C0",
+      "osm_id": 540330318,
+      "surveyed_height": 75.06,
+      "legacy_height": 68,
+      "coverage": 0.2071,
+      "difference": 7.06
+    },
+    {
+      "landsd_id": "B332041656701063C0",
+      "osm_id": 1210302074,
+      "surveyed_height": 22.18,
+      "legacy_height": 44,
+      "coverage": 0.4791,
+      "difference": -21.82
+    },
+    {
+      "landsd_id": "B332061630501063C0",
+      "osm_id": 1020154929,
+      "surveyed_height": 23.25,
+      "legacy_height": 17.4,
+      "coverage": 0.4865,
+      "difference": 5.85
+    },
+    {
+      "landsd_id": "B332071623401063C0",
+      "osm_id": 902702421,
+      "surveyed_height": 66.51,
+      "legacy_height": 9,
+      "coverage": 0.817,
+      "difference": 57.51
+    },
+    {
+      "landsd_id": "B332071638501063C0",
+      "osm_id": 1210302100,
+      "surveyed_height": 22.94,
+      "legacy_height": 23.2,
+      "coverage": 0.3516,
+      "difference": -0.26
+    },
+    {
+      "landsd_id": "B332121651101063C0",
+      "osm_id": 818043305,
+      "surveyed_height": 56.6,
+      "legacy_height": 43.5,
+      "coverage": 0.2935,
+      "difference": 13.1
+    },
+    {
+      "landsd_id": "B332141638901063C0",
+      "osm_id": 1210302099,
+      "surveyed_height": 22.6,
+      "legacy_height": 23.2,
+      "coverage": 0.2905,
+      "difference": -0.6
+    },
+    {
+      "landsd_id": "B332181622002063C0",
+      "osm_id": 902702421,
+      "surveyed_height": 18.44,
+      "legacy_height": 9,
+      "coverage": 0.6607,
+      "difference": 9.44
+    },
+    {
+      "landsd_id": "B332221639301063C0",
+      "osm_id": 1210302098,
+      "surveyed_height": 23.55,
+      "legacy_height": 23.2,
+      "coverage": 0.3801,
+      "difference": 0.35
+    },
+    {
+      "landsd_id": "B332241642801063C0",
+      "osm_id": 1210302062,
+      "surveyed_height": 6.29,
+      "legacy_height": 9,
+      "coverage": 0.4834,
+      "difference": -2.71
+    },
+    {
+      "landsd_id": "B332271621801063C0",
+      "osm_id": 902702421,
+      "surveyed_height": 65.2,
+      "legacy_height": 9,
+      "coverage": 0.9893,
+      "difference": 56.2
+    },
+    {
+      "landsd_id": "B332291639701063C0",
+      "osm_id": 1210302097,
+      "surveyed_height": 24.32,
+      "legacy_height": 23.2,
+      "coverage": 0.4898,
+      "difference": 1.12
+    },
+    {
+      "landsd_id": "B332311625601063C0",
+      "osm_id": 818043300,
+      "surveyed_height": 84.93,
+      "legacy_height": 14.5,
+      "coverage": 0.7466,
+      "difference": 70.43
+    },
+    {
+      "landsd_id": "B332341625502063C0",
+      "osm_id": 818043300,
+      "surveyed_height": 23.5,
+      "legacy_height": 14.5,
+      "coverage": 0.5819,
+      "difference": 9.0
+    },
+    {
+      "landsd_id": "B332421669601063C0",
+      "osm_id": 184798491,
+      "surveyed_height": 9.71,
+      "legacy_height": 9,
+      "coverage": 0.6963,
+      "difference": 0.71
+    },
+    {
+      "landsd_id": "B332451647402063C0",
+      "osm_id": 1210302054,
+      "surveyed_height": 18.55,
+      "legacy_height": 9,
+      "coverage": 0.3877,
+      "difference": 9.55
+    },
+    {
+      "landsd_id": "B332501640901063C0",
+      "osm_id": 1022552201,
+      "surveyed_height": 57.7,
+      "legacy_height": 49.3,
+      "coverage": 0.9245,
+      "difference": 8.4
+    },
+    {
+      "landsd_id": "B332501651102063C0",
+      "osm_id": 1210302024,
+      "surveyed_height": 18.93,
+      "legacy_height": 9,
+      "coverage": 0.5615,
+      "difference": 9.93
+    },
+    {
+      "landsd_id": "B332501652301063C0",
+      "osm_id": 1210302024,
+      "surveyed_height": 125.65,
+      "legacy_height": 9,
+      "coverage": 0.4839,
+      "difference": 116.65
+    },
+    {
+      "landsd_id": "B332511640902063C0",
+      "osm_id": 1022552201,
+      "surveyed_height": 11.04,
+      "legacy_height": 49.3,
+      "coverage": 0.6499,
+      "difference": -38.26
+    },
+    {
+      "landsd_id": "B332571628401063C0",
+      "osm_id": 1297392185,
+      "surveyed_height": 68.71,
+      "legacy_height": 23,
+      "coverage": 0.7238,
+      "difference": 45.71
+    },
+    {
+      "landsd_id": "B332571646301063C0",
+      "osm_id": 540014882,
+      "surveyed_height": 118.26,
+      "legacy_height": 118.9,
+      "coverage": 0.6975,
+      "difference": -0.64
+    },
+    {
+      "landsd_id": "B332581628202063C0",
+      "osm_id": 1297392185,
+      "surveyed_height": 10.24,
+      "legacy_height": 23,
+      "coverage": 0.533,
+      "difference": -12.76
+    },
+    {
+      "landsd_id": "B332691649802063C0",
+      "osm_id": 818043304,
+      "surveyed_height": 16.57,
+      "legacy_height": 34.8,
+      "coverage": 0.6868,
+      "difference": -18.23
+    },
+    {
+      "landsd_id": "B332711650101063C0",
+      "osm_id": 818043304,
+      "surveyed_height": 34.7,
+      "legacy_height": 34.8,
+      "coverage": 0.9024,
+      "difference": -0.1
+    },
+    {
+      "landsd_id": "B332721653101063C0",
+      "osm_id": 1313133015,
+      "surveyed_height": 71.74,
+      "legacy_height": 9,
+      "coverage": 0.6891,
+      "difference": 62.74
+    },
+    {
+      "landsd_id": "B332731670101063C0",
+      "osm_id": 184798487,
+      "surveyed_height": 32.96,
+      "legacy_height": 26.1,
+      "coverage": 0.823,
+      "difference": 6.86
+    },
+    {
+      "landsd_id": "B332731672301063C0",
+      "osm_id": 178593601,
+      "surveyed_height": 10.83,
+      "legacy_height": 68,
+      "coverage": 0.9439,
+      "difference": -57.17
+    },
+    {
+      "landsd_id": "B332751627901063C0",
+      "osm_id": 1297392185,
+      "surveyed_height": 23.32,
+      "legacy_height": 23,
+      "coverage": 0.4398,
+      "difference": 0.32
+    },
+    {
+      "landsd_id": "B332791627701063C0",
+      "osm_id": 1022525171,
+      "surveyed_height": 20.76,
+      "legacy_height": 14.5,
+      "coverage": 0.4481,
+      "difference": 6.26
+    },
+    {
+      "landsd_id": "B332791630801063C0",
+      "osm_id": 540115823,
+      "surveyed_height": 90.49,
+      "legacy_height": 9,
+      "coverage": 0.5799,
+      "difference": 81.49
+    },
+    {
+      "landsd_id": "B332801622302063C0",
+      "osm_id": 1297392186,
+      "surveyed_height": 17.34,
+      "legacy_height": 14.5,
+      "coverage": 0.4987,
+      "difference": 2.84
+    },
+    {
+      "landsd_id": "B332801626401063C0",
+      "osm_id": 1022525170,
+      "surveyed_height": 74.83,
+      "legacy_height": 14.5,
+      "coverage": 0.3394,
+      "difference": 60.33
+    },
+    {
+      "landsd_id": "B332801642202063C0",
+      "osm_id": 1022552199,
+      "surveyed_height": 15.38,
+      "legacy_height": 9,
+      "coverage": 0.5658,
+      "difference": 6.38
+    },
+    {
+      "landsd_id": "B332801642301063C0",
+      "osm_id": 1022552199,
+      "surveyed_height": 71.15,
+      "legacy_height": 9,
+      "coverage": 0.3989,
+      "difference": 62.15
+    },
+    {
+      "landsd_id": "B332831622501063C0",
+      "osm_id": 1297392186,
+      "surveyed_height": 83.89,
+      "legacy_height": 14.5,
+      "coverage": 0.7297,
+      "difference": 69.39
+    },
+    {
+      "landsd_id": "B332851641802063C0",
+      "osm_id": 1022552199,
+      "surveyed_height": 4.91,
+      "legacy_height": 9,
+      "coverage": 0.5873,
+      "difference": -4.09
+    },
+    {
+      "landsd_id": "B332921631201063C0",
+      "osm_id": 1210302039,
+      "surveyed_height": 24.59,
+      "legacy_height": 17.4,
+      "coverage": 0.2961,
+      "difference": 7.19
+    },
+    {
+      "landsd_id": "B332931655601063C0",
+      "osm_id": 1313133012,
+      "surveyed_height": 21.98,
+      "legacy_height": 20.3,
+      "coverage": 0.5063,
+      "difference": 1.68
+    },
+    {
+      "landsd_id": "B332931668001063C0",
+      "osm_id": 178593591,
+      "surveyed_height": 15.54,
+      "legacy_height": 11.6,
+      "coverage": 0.9308,
+      "difference": 3.94
+    },
+    {
+      "landsd_id": "B332951631501063C0",
+      "osm_id": 1210302039,
+      "surveyed_height": 25.01,
+      "legacy_height": 17.4,
+      "coverage": 0.4762,
+      "difference": 7.61
+    },
+    {
+      "landsd_id": "B332951651401063C0",
+      "osm_id": 1313133007,
+      "surveyed_height": 25.21,
+      "legacy_height": 14.5,
+      "coverage": 0.5189,
+      "difference": 10.71
+    },
+    {
+      "landsd_id": "B332971655201063C0",
+      "osm_id": 1313133012,
+      "surveyed_height": 21.98,
+      "legacy_height": 20.3,
+      "coverage": 0.5681,
+      "difference": 1.68
+    },
+    {
+      "landsd_id": "B333001654801063C0",
+      "osm_id": 1313133014,
+      "surveyed_height": 74.2,
+      "legacy_height": 11.6,
+      "coverage": 0.7594,
+      "difference": 62.6
+    },
+    {
+      "landsd_id": "B333011651201063C0",
+      "osm_id": 1313133006,
+      "surveyed_height": 47.48,
+      "legacy_height": 11.6,
+      "coverage": 0.8656,
+      "difference": 35.88
+    },
+    {
+      "landsd_id": "B333021651302063C0",
+      "osm_id": 1313133006,
+      "surveyed_height": 14.31,
+      "legacy_height": 11.6,
+      "coverage": 0.6033,
+      "difference": 2.71
+    },
+    {
+      "landsd_id": "B333021652902063C0",
+      "osm_id": 1313133010,
+      "surveyed_height": 9.86,
+      "legacy_height": 9,
+      "coverage": 0.6719,
+      "difference": 0.86
+    },
+    {
+      "landsd_id": "B333031652901063C0",
+      "osm_id": 1313133010,
+      "surveyed_height": 82.31,
+      "legacy_height": 9,
+      "coverage": 0.7379,
+      "difference": 73.31
+    },
+    {
+      "landsd_id": "B333041632601063C0",
+      "osm_id": 1210302037,
+      "surveyed_height": 21.77,
+      "legacy_height": 17.4,
+      "coverage": 0.3171,
+      "difference": 4.37
+    },
+    {
+      "landsd_id": "B333041648501063C0",
+      "osm_id": 1023116436,
+      "surveyed_height": 75.2,
+      "legacy_height": 66.7,
+      "coverage": 0.2821,
+      "difference": 8.5
+    },
+    {
+      "landsd_id": "B333061648201063C0",
+      "osm_id": 1023116436,
+      "surveyed_height": 80.28,
+      "legacy_height": 66.7,
+      "coverage": 0.6981,
+      "difference": 13.58
+    },
+    {
+      "landsd_id": "B333071628401063C0",
+      "osm_id": 969581357,
+      "surveyed_height": 61.78,
+      "legacy_height": 9,
+      "coverage": 0.5031,
+      "difference": 52.78
+    },
+    {
+      "landsd_id": "B333071632801063C0",
+      "osm_id": 1210302037,
+      "surveyed_height": 22.65,
+      "legacy_height": 17.4,
+      "coverage": 0.4335,
+      "difference": 5.25
+    },
+    {
+      "landsd_id": "B333101625301063C0",
+      "osm_id": 1297392188,
+      "surveyed_height": 20.86,
+      "legacy_height": 68,
+      "coverage": 0.8767,
+      "difference": -47.14
+    },
+    {
+      "landsd_id": "B333101628902063C0",
+      "osm_id": 969581357,
+      "surveyed_height": 17.79,
+      "legacy_height": 9,
+      "coverage": 0.3058,
+      "difference": 8.79
+    },
+    {
+      "landsd_id": "B333101633201063C0",
+      "osm_id": 818043382,
+      "surveyed_height": 24.49,
+      "legacy_height": 17.4,
+      "coverage": 0.2377,
+      "difference": 7.09
+    },
+    {
+      "landsd_id": "B333131633601063C0",
+      "osm_id": 818043382,
+      "surveyed_height": 24.51,
+      "legacy_height": 17.4,
+      "coverage": 0.4716,
+      "difference": 7.11
+    },
+    {
+      "landsd_id": "B333151647401063C0",
+      "osm_id": 1023116435,
+      "surveyed_height": 70.56,
+      "legacy_height": 60.9,
+      "coverage": 0.7163,
+      "difference": 9.66
+    },
+    {
+      "landsd_id": "B333151650702063C0",
+      "osm_id": 540326071,
+      "surveyed_height": 10.51,
+      "legacy_height": 11.6,
+      "coverage": 0.5765,
+      "difference": -1.09
+    },
+    {
+      "landsd_id": "B333161649801063C0",
+      "osm_id": 540326071,
+      "surveyed_height": 81.39,
+      "legacy_height": 11.6,
+      "coverage": 0.7096,
+      "difference": 69.79
+    },
+    {
+      "landsd_id": "B333171634101063C0",
+      "osm_id": 1021814636,
+      "surveyed_height": 13.51,
+      "legacy_height": 9,
+      "coverage": 0.5895,
+      "difference": 4.51
+    },
+    {
+      "landsd_id": "B333171653501063C0",
+      "osm_id": 1313133009,
+      "surveyed_height": 23.04,
+      "legacy_height": 17.4,
+      "coverage": 0.5705,
+      "difference": 5.64
+    },
+    {
+      "landsd_id": "B333211646801063C0",
+      "osm_id": 1023116434,
+      "surveyed_height": 60.89,
+      "legacy_height": 46.4,
+      "coverage": 0.7061,
+      "difference": 14.49
+    },
+    {
+      "landsd_id": "B333221637302063C0",
+      "osm_id": 540010935,
+      "surveyed_height": 18.83,
+      "legacy_height": 92.8,
+      "coverage": 0.7151,
+      "difference": -73.97
+    },
+    {
+      "landsd_id": "B333221653101063C0",
+      "osm_id": 1313133008,
+      "surveyed_height": 20.8,
+      "legacy_height": 14.5,
+      "coverage": 0.6355,
+      "difference": 6.3
+    },
+    {
+      "landsd_id": "B333271643802063C0",
+      "osm_id": 1023116439,
+      "surveyed_height": 11.07,
+      "legacy_height": 9,
+      "coverage": 0.7125,
+      "difference": 2.07
+    },
+    {
+      "landsd_id": "B333281626801063C0",
+      "osm_id": 936954368,
+      "surveyed_height": 28.18,
+      "legacy_height": 17.4,
+      "coverage": 0.6353,
+      "difference": 10.78
+    },
+    {
+      "landsd_id": "B333291643801063C0",
+      "osm_id": 1023116439,
+      "surveyed_height": 83.69,
+      "legacy_height": 9,
+      "coverage": 0.9813,
+      "difference": 74.69
+    },
+    {
+      "landsd_id": "B333291652401063C0",
+      "osm_id": 1313133005,
+      "surveyed_height": 22.69,
+      "legacy_height": 17.4,
+      "coverage": 0.4638,
+      "difference": 5.29
+    },
+    {
+      "landsd_id": "B333301638601063C0",
+      "osm_id": 540010935,
+      "surveyed_height": 79.82,
+      "legacy_height": 92.8,
+      "coverage": 0.8458,
+      "difference": -12.98
+    },
+    {
+      "landsd_id": "B333311631502063C0",
+      "osm_id": 969581358,
+      "surveyed_height": 9.75,
+      "legacy_height": 9,
+      "coverage": 0.6668,
+      "difference": 0.75
+    },
+    {
+      "landsd_id": "B333321631701063C0",
+      "osm_id": 969581358,
+      "surveyed_height": 83.84,
+      "legacy_height": 9,
+      "coverage": 0.8345,
+      "difference": 74.84
+    },
+    {
+      "landsd_id": "B333351640601063C0",
+      "osm_id": 1023116431,
+      "surveyed_height": 72.79,
+      "legacy_height": 58.0,
+      "coverage": 0.6723,
+      "difference": 14.79
+    },
+    {
+      "landsd_id": "B333351641701063C0",
+      "osm_id": 1023116432,
+      "surveyed_height": 83.21,
+      "legacy_height": 66.7,
+      "coverage": 0.6515,
+      "difference": 16.51
+    },
+    {
+      "landsd_id": "B333381647301063C0",
+      "osm_id": 1313133000,
+      "surveyed_height": 41.65,
+      "legacy_height": 34.8,
+      "coverage": 0.5644,
+      "difference": 6.85
+    },
+    {
+      "landsd_id": "B333391651501063C0",
+      "osm_id": 1313133003,
+      "surveyed_height": 73.45,
+      "legacy_height": 11.6,
+      "coverage": 0.6837,
+      "difference": 61.85
+    },
+    {
+      "landsd_id": "B333411642402063C0",
+      "osm_id": 1023116432,
+      "surveyed_height": 15.82,
+      "legacy_height": 66.7,
+      "coverage": 0.65,
+      "difference": -50.88
+    },
+    {
+      "landsd_id": "B333481655302063C0",
+      "osm_id": 743380476,
+      "surveyed_height": 85.41,
+      "legacy_height": 9,
+      "coverage": 0.376,
+      "difference": 76.41
+    },
+    {
+      "landsd_id": "B333501630101063C0",
+      "osm_id": 969581364,
+      "surveyed_height": 24.1,
+      "legacy_height": 17.4,
+      "coverage": 0.3841,
+      "difference": 6.7
+    },
+    {
+      "landsd_id": "B333501650601063C0",
+      "osm_id": 540326070,
+      "surveyed_height": 52.47,
+      "legacy_height": 43.5,
+      "coverage": 0.5952,
+      "difference": 8.97
+    },
+    {
+      "landsd_id": "B333511625002063C0",
+      "osm_id": 1297392204,
+      "surveyed_height": 10.15,
+      "legacy_height": 9,
+      "coverage": 0.2273,
+      "difference": 1.15
+    },
+    {
+      "landsd_id": "B333531630501063C0",
+      "osm_id": 969581365,
+      "surveyed_height": 24.1,
+      "legacy_height": 17.4,
+      "coverage": 0.4282,
+      "difference": 6.7
+    },
+    {
+      "landsd_id": "B333531652701063C0",
+      "osm_id": 743380467,
+      "surveyed_height": 24.99,
+      "legacy_height": 14.5,
+      "coverage": 0.4258,
+      "difference": 10.49
+    },
+    {
+      "landsd_id": "B333541655401063C0",
+      "osm_id": 743380476,
+      "surveyed_height": 79.74,
+      "legacy_height": 9,
+      "coverage": 0.3697,
+      "difference": 70.74
+    },
+    {
+      "landsd_id": "B333561630801063C0",
+      "osm_id": 969581366,
+      "surveyed_height": 25.18,
+      "legacy_height": 17.4,
+      "coverage": 0.5416,
+      "difference": 7.78
+    },
+    {
+      "landsd_id": "B333561652001063C0",
+      "osm_id": 743380469,
+      "surveyed_height": 44.01,
+      "legacy_height": 34.8,
+      "coverage": 0.3048,
+      "difference": 9.21
+    },
+    {
+      "landsd_id": "B333591671701063C0",
+      "osm_id": 178593590,
+      "surveyed_height": 31.23,
+      "legacy_height": 23.2,
+      "coverage": 0.7794,
+      "difference": 8.03
+    },
+    {
+      "landsd_id": "B333591671902063C0",
+      "osm_id": 178593590,
+      "surveyed_height": 14.04,
+      "legacy_height": 23.2,
+      "coverage": 0.6098,
+      "difference": -9.16
+    },
+    {
+      "landsd_id": "B333601649701063C0",
+      "osm_id": 1313132999,
+      "surveyed_height": 60.31,
+      "legacy_height": 55.1,
+      "coverage": 0.6366,
+      "difference": 5.21
+    },
+    {
+      "landsd_id": "B333611634002063C0",
+      "osm_id": 818043387,
+      "surveyed_height": 10.64,
+      "legacy_height": 9,
+      "coverage": 0.7603,
+      "difference": 1.64
+    },
+    {
+      "landsd_id": "B333621638301063C0",
+      "osm_id": 1023116427,
+      "surveyed_height": 50.73,
+      "legacy_height": 29.0,
+      "coverage": 0.3093,
+      "difference": 21.73
+    },
+    {
+      "landsd_id": "B333631651401063C0",
+      "osm_id": 540115814,
+      "surveyed_height": 70.71,
+      "legacy_height": 60.9,
+      "coverage": 0.4198,
+      "difference": 9.81
+    },
+    {
+      "landsd_id": "B333631654801063C0",
+      "osm_id": 743380478,
+      "surveyed_height": 76.81,
+      "legacy_height": 63.8,
+      "coverage": 0.3672,
+      "difference": 13.01
+    },
+    {
+      "landsd_id": "B333641627801063C0",
+      "osm_id": 969259845,
+      "surveyed_height": 52.15,
+      "legacy_height": 49.3,
+      "coverage": 0.2633,
+      "difference": 2.85
+    },
+    {
+      "landsd_id": "B333651635201063C0",
+      "osm_id": 818043387,
+      "surveyed_height": 78.47,
+      "legacy_height": 9,
+      "coverage": 0.9412,
+      "difference": 69.47
+    },
+    {
+      "landsd_id": "B333701625401063C0",
+      "osm_id": 1297392239,
+      "surveyed_height": 26.09,
+      "legacy_height": 9,
+      "coverage": 0.2736,
+      "difference": 17.09
+    },
+    {
+      "landsd_id": "B333731642501063C0",
+      "osm_id": 975523508,
+      "surveyed_height": 85.04,
+      "legacy_height": 66.7,
+      "coverage": 0.7029,
+      "difference": 18.34
+    },
+    {
+      "landsd_id": "B333731648601063C0",
+      "osm_id": 1313132997,
+      "surveyed_height": 45.96,
+      "legacy_height": 11.6,
+      "coverage": 0.5153,
+      "difference": 34.36
+    },
+    {
+      "landsd_id": "B333741650501063C0",
+      "osm_id": 1023120844,
+      "surveyed_height": 44.48,
+      "legacy_height": 49.3,
+      "coverage": 0.6276,
+      "difference": -4.82
+    },
+    {
+      "landsd_id": "B333761648001063C0",
+      "osm_id": 1313132996,
+      "surveyed_height": 25.31,
+      "legacy_height": 20.3,
+      "coverage": 0.492,
+      "difference": 5.01
+    },
+    {
+      "landsd_id": "B333801651302063C0",
+      "osm_id": 1023120844,
+      "surveyed_height": 14.26,
+      "legacy_height": 49.3,
+      "coverage": 0.5279,
+      "difference": -35.04
+    },
+    {
+      "landsd_id": "B333811643501063C0",
+      "osm_id": 1313132988,
+      "surveyed_height": 23.07,
+      "legacy_height": 17.4,
+      "coverage": 0.4272,
+      "difference": 5.67
+    },
+    {
+      "landsd_id": "B333811647901063C0",
+      "osm_id": 540326069,
+      "surveyed_height": 80.02,
+      "legacy_height": 14.5,
+      "coverage": 0.6407,
+      "difference": 65.52
+    },
+    {
+      "landsd_id": "B333831638602063C0",
+      "osm_id": 1023116423,
+      "surveyed_height": 16.28,
+      "legacy_height": 9,
+      "coverage": 0.2054,
+      "difference": 7.28
+    },
+    {
+      "landsd_id": "B333831649701063C0",
+      "osm_id": 1023120843,
+      "surveyed_height": 56.97,
+      "legacy_height": 40.6,
+      "coverage": 0.4975,
+      "difference": 16.37
+    },
+    {
+      "landsd_id": "B333841641501063C0",
+      "osm_id": 1023116424,
+      "surveyed_height": 14.44,
+      "legacy_height": 9,
+      "coverage": 0.7727,
+      "difference": 5.44
+    },
+    {
+      "landsd_id": "B333851629201063C0",
+      "osm_id": 969259843,
+      "surveyed_height": 86.38,
+      "legacy_height": 92.8,
+      "coverage": 0.8025,
+      "difference": -6.42
+    },
+    {
+      "landsd_id": "B333871634801063C0",
+      "osm_id": 969259838,
+      "surveyed_height": 30.84,
+      "legacy_height": 63.8,
+      "coverage": 0.3253,
+      "difference": -32.96
+    },
+    {
+      "landsd_id": "B333881639401063C0",
+      "osm_id": 1023116425,
+      "surveyed_height": 46.11,
+      "legacy_height": 87.0,
+      "coverage": 0.5897,
+      "difference": -40.89
+    },
+    {
+      "landsd_id": "B333881647301063C0",
+      "osm_id": 1313132995,
+      "surveyed_height": 71.0,
+      "legacy_height": 14.5,
+      "coverage": 0.6491,
+      "difference": 56.5
+    },
+    {
+      "landsd_id": "B333881664401063C0",
+      "osm_id": 178593602,
+      "surveyed_height": 51.63,
+      "legacy_height": 26.1,
+      "coverage": 0.6993,
+      "difference": 25.53
+    },
+    {
+      "landsd_id": "B333901639402063C0",
+      "osm_id": 1023116425,
+      "surveyed_height": 15.36,
+      "legacy_height": 87.0,
+      "coverage": 0.5021,
+      "difference": -71.64
+    },
+    {
+      "landsd_id": "B333901641001063C0",
+      "osm_id": 1023116423,
+      "surveyed_height": 79.16,
+      "legacy_height": 9,
+      "coverage": 0.7198,
+      "difference": 70.16
+    },
+    {
+      "landsd_id": "B333901649101063C0",
+      "osm_id": 1023120842,
+      "surveyed_height": 67.87,
+      "legacy_height": 55.1,
+      "coverage": 0.5086,
+      "difference": 12.77
+    },
+    {
+      "landsd_id": "B333941671301063C0",
+      "osm_id": 913058468,
+      "surveyed_height": 9.9,
+      "legacy_height": 9,
+      "coverage": 0.8217,
+      "difference": 0.9
+    },
+    {
+      "landsd_id": "B333951646701063C0",
+      "osm_id": 1313132992,
+      "surveyed_height": 76.92,
+      "legacy_height": 14.5,
+      "coverage": 0.6523,
+      "difference": 62.42
+    },
+    {
+      "landsd_id": "B333991622901063C0",
+      "osm_id": 1021336070,
+      "surveyed_height": 25.68,
+      "legacy_height": 9,
+      "coverage": 0.3267,
+      "difference": 16.68
+    },
+    {
+      "landsd_id": "B334011625901063C0",
+      "osm_id": 540177797,
+      "surveyed_height": 23.3,
+      "legacy_height": 17.4,
+      "coverage": 0.9329,
+      "difference": 5.9
+    },
+    {
+      "landsd_id": "B334021646001063C0",
+      "osm_id": 1313132988,
+      "surveyed_height": 24.76,
+      "legacy_height": 17.4,
+      "coverage": 0.64,
+      "difference": 7.36
+    },
+    {
+      "landsd_id": "B334031633801063C0",
+      "osm_id": 969259838,
+      "surveyed_height": 73.18,
+      "legacy_height": 63.8,
+      "coverage": 0.6885,
+      "difference": 9.38
+    },
+    {
+      "landsd_id": "B334061649702063C0",
+      "osm_id": 1023120841,
+      "surveyed_height": 5.08,
+      "legacy_height": 26.1,
+      "coverage": 0.5649,
+      "difference": -21.02
+    },
+    {
+      "landsd_id": "B334071624201063C0",
+      "osm_id": 540177799,
+      "surveyed_height": 22.27,
+      "legacy_height": 14.5,
+      "coverage": 0.5493,
+      "difference": 7.77
+    },
+    {
+      "landsd_id": "B334071647601063C0",
+      "osm_id": 1023120840,
+      "surveyed_height": 76.13,
+      "legacy_height": 63.8,
+      "coverage": 0.7113,
+      "difference": 12.33
+    },
+    {
+      "landsd_id": "B334091651401063C0",
+      "osm_id": 1023120841,
+      "surveyed_height": 26.45,
+      "legacy_height": 26.1,
+      "coverage": 0.6211,
+      "difference": 0.35
+    },
+    {
+      "landsd_id": "B334101636701063C0",
+      "osm_id": 1023116414,
+      "surveyed_height": 53.46,
+      "legacy_height": 63.8,
+      "coverage": 0.5419,
+      "difference": -10.34
+    },
+    {
+      "landsd_id": "B334101645401063C0",
+      "osm_id": 540326068,
+      "surveyed_height": 78.82,
+      "legacy_height": 14.5,
+      "coverage": 0.6326,
+      "difference": 64.32
+    },
+    {
+      "landsd_id": "B334101652301063C0",
+      "osm_id": 743380466,
+      "surveyed_height": 77.91,
+      "legacy_height": 66.7,
+      "coverage": 0.3971,
+      "difference": 11.21
+    },
+    {
+      "landsd_id": "B334111636602063C0",
+      "osm_id": 1023116414,
+      "surveyed_height": 17.61,
+      "legacy_height": 63.8,
+      "coverage": 0.3542,
+      "difference": -46.19
+    },
+    {
+      "landsd_id": "B334141627401063C0",
+      "osm_id": 540177798,
+      "surveyed_height": 22.65,
+      "legacy_height": 17.4,
+      "coverage": 0.8936,
+      "difference": 5.25
+    },
+    {
+      "landsd_id": "B334171642001063C0",
+      "osm_id": 1313132982,
+      "surveyed_height": 93.37,
+      "legacy_height": 92.8,
+      "coverage": 0.6997,
+      "difference": 0.57
+    },
+    {
+      "landsd_id": "B334191670101063C0",
+      "osm_id": 178593600,
+      "surveyed_height": 6.95,
+      "legacy_height": 9,
+      "coverage": 0.8732,
+      "difference": -2.05
+    },
+    {
+      "landsd_id": "B334201630601063C0",
+      "osm_id": 969259837,
+      "surveyed_height": 7.31,
+      "legacy_height": 9,
+      "coverage": 0.9067,
+      "difference": -1.69
+    },
+    {
+      "landsd_id": "B334201644501063C0",
+      "osm_id": 1313132984,
+      "surveyed_height": 77.12,
+      "legacy_height": 14.5,
+      "coverage": 0.6363,
+      "difference": 62.62
+    },
+    {
+      "landsd_id": "B334211628401063C0",
+      "osm_id": 1215615446,
+      "surveyed_height": 24.43,
+      "legacy_height": 17.4,
+      "coverage": 0.7559,
+      "difference": 7.03
+    },
+    {
+      "landsd_id": "B334211642502063C0",
+      "osm_id": 1313132982,
+      "surveyed_height": 17.03,
+      "legacy_height": 92.8,
+      "coverage": 0.6128,
+      "difference": -75.77
+    },
+    {
+      "landsd_id": "B334231638002063C0",
+      "osm_id": 1023116418,
+      "surveyed_height": 14.44,
+      "legacy_height": 87.0,
+      "coverage": 0.4474,
+      "difference": -72.56
+    },
+    {
+      "landsd_id": "B334231638501063C0",
+      "osm_id": 1023116418,
+      "surveyed_height": 108.14,
+      "legacy_height": 87.0,
+      "coverage": 0.342,
+      "difference": 21.14
+    },
+    {
+      "landsd_id": "B334241622701063C0",
+      "osm_id": 818043392,
+      "surveyed_height": 32.19,
+      "legacy_height": 23.2,
+      "coverage": 0.4392,
+      "difference": 8.99
+    },
+    {
+      "landsd_id": "B334241646501063C0",
+      "osm_id": 540014888,
+      "surveyed_height": 108.8,
+      "legacy_height": 84.1,
+      "coverage": 0.648,
+      "difference": 24.7
+    },
+    {
+      "landsd_id": "B334261641301063C0",
+      "osm_id": 1313132981,
+      "surveyed_height": 79.87,
+      "legacy_height": 9,
+      "coverage": 0.7711,
+      "difference": 70.87
+    },
+    {
+      "landsd_id": "B334271631401063C0",
+      "osm_id": 969259836,
+      "surveyed_height": 6.54,
+      "legacy_height": 9,
+      "coverage": 0.9556,
+      "difference": -2.46
+    },
+    {
+      "landsd_id": "B334281641502063C0",
+      "osm_id": 1313132981,
+      "surveyed_height": 15.23,
+      "legacy_height": 9,
+      "coverage": 0.4961,
+      "difference": 6.23
+    },
+    {
+      "landsd_id": "B334301631702063C0",
+      "osm_id": 969259836,
+      "surveyed_height": 17.09,
+      "legacy_height": 9,
+      "coverage": 0.4338,
+      "difference": 8.09
+    },
+    {
+      "landsd_id": "B334311654201063C0",
+      "osm_id": 743380475,
+      "surveyed_height": 55.76,
+      "legacy_height": 40.6,
+      "coverage": 0.2582,
+      "difference": 15.16
+    },
+    {
+      "landsd_id": "B334331625901063C0",
+      "osm_id": 1021814633,
+      "surveyed_height": 23.62,
+      "legacy_height": 17.4,
+      "coverage": 0.7464,
+      "difference": 6.22
+    },
+    {
+      "landsd_id": "B334361632801063C0",
+      "osm_id": 969259834,
+      "surveyed_height": 54.98,
+      "legacy_height": 14.5,
+      "coverage": 0.8293,
+      "difference": 40.48
+    },
+    {
+      "landsd_id": "B334371664701063C0",
+      "osm_id": 178593596,
+      "surveyed_height": 43.09,
+      "legacy_height": 20.3,
+      "coverage": 0.6925,
+      "difference": 22.79
+    },
+    {
+      "landsd_id": "B334381637501063C0",
+      "osm_id": 1023116417,
+      "surveyed_height": 61.1,
+      "legacy_height": 9,
+      "coverage": 0.7822,
+      "difference": 52.1
+    },
+    {
+      "landsd_id": "B334381638002063C0",
+      "osm_id": 1023116417,
+      "surveyed_height": 17.42,
+      "legacy_height": 9,
+      "coverage": 0.5196,
+      "difference": 8.42
+    },
+    {
+      "landsd_id": "B334381661201063C0",
+      "osm_id": 184798493,
+      "surveyed_height": 4.35,
+      "legacy_height": 9,
+      "coverage": 0.2272,
+      "difference": -4.65
+    },
+    {
+      "landsd_id": "B334391622401063C0",
+      "osm_id": 1021336069,
+      "surveyed_height": 17.59,
+      "legacy_height": 11.6,
+      "coverage": 0.5523,
+      "difference": 5.99
+    },
+    {
+      "landsd_id": "B334401626701063C0",
+      "osm_id": 540177800,
+      "surveyed_height": 39.06,
+      "legacy_height": 69.6,
+      "coverage": 0.5791,
+      "difference": -30.54
+    },
+    {
+      "landsd_id": "B334401649701063C0",
+      "osm_id": 1023120845,
+      "surveyed_height": 25.34,
+      "legacy_height": 14.5,
+      "coverage": 0.8722,
+      "difference": 10.84
+    },
+    {
+      "landsd_id": "B334411625101063C0",
+      "osm_id": 1021814635,
+      "surveyed_height": 20.94,
+      "legacy_height": 14.5,
+      "coverage": 0.8243,
+      "difference": 6.44
+    },
+    {
+      "landsd_id": "B334431621201063C0",
+      "osm_id": 1021336069,
+      "surveyed_height": 73.54,
+      "legacy_height": 11.6,
+      "coverage": 0.5161,
+      "difference": 61.94
+    },
+    {
+      "landsd_id": "B334431653901063C0",
+      "osm_id": 743380472,
+      "surveyed_height": 52.42,
+      "legacy_height": 40.6,
+      "coverage": 0.2934,
+      "difference": 11.82
+    },
+    {
+      "landsd_id": "B334441630901063C0",
+      "osm_id": 969259835,
+      "surveyed_height": 62.71,
+      "legacy_height": 66.7,
+      "coverage": 0.9989,
+      "difference": -3.99
+    },
+    {
+      "landsd_id": "B334441644501063C0",
+      "osm_id": 1019874364,
+      "surveyed_height": 34.83,
+      "legacy_height": 40.6,
+      "coverage": 0.3427,
+      "difference": -5.77
+    },
+    {
+      "landsd_id": "B334451630902063C0",
+      "osm_id": 969259835,
+      "surveyed_height": 17.61,
+      "legacy_height": 66.7,
+      "coverage": 0.7709,
+      "difference": -49.09
+    },
+    {
+      "landsd_id": "B334461642301063C0",
+      "osm_id": 1313132980,
+      "surveyed_height": 49.31,
+      "legacy_height": 14.5,
+      "coverage": 0.3027,
+      "difference": 34.81
+    },
+    {
+      "landsd_id": "B334471648202063C0",
+      "osm_id": 1019652947,
+      "surveyed_height": 17.84,
+      "legacy_height": 72.5,
+      "coverage": 0.3607,
+      "difference": -54.66
+    },
+    {
+      "landsd_id": "B334481625401063C0",
+      "osm_id": 1021814634,
+      "surveyed_height": 21.28,
+      "legacy_height": 14.5,
+      "coverage": 1.0,
+      "difference": 6.78
+    },
+    {
+      "landsd_id": "B334481645002063C0",
+      "osm_id": 1019874364,
+      "surveyed_height": 18.34,
+      "legacy_height": 40.6,
+      "coverage": 0.2235,
+      "difference": -22.26
+    },
+    {
+      "landsd_id": "B334481648901063C0",
+      "osm_id": 1019652947,
+      "surveyed_height": 94.88,
+      "legacy_height": 72.5,
+      "coverage": 0.3313,
+      "difference": 22.38
+    },
+    {
+      "landsd_id": "B334491626001063C0",
+      "osm_id": 1021814634,
+      "surveyed_height": 12.01,
+      "legacy_height": 14.5,
+      "coverage": 0.2054,
+      "difference": -2.49
+    },
+    {
+      "landsd_id": "B334501653601063C0",
+      "osm_id": 743380472,
+      "surveyed_height": 22.97,
+      "legacy_height": 40.6,
+      "coverage": 0.2059,
+      "difference": -17.63
+    },
+    {
+      "landsd_id": "B334511643801063C0",
+      "osm_id": 1019874364,
+      "surveyed_height": 25.17,
+      "legacy_height": 40.6,
+      "coverage": 0.4658,
+      "difference": -15.43
+    },
+    {
+      "landsd_id": "B334521638702063C0",
+      "osm_id": 1317971004,
+      "surveyed_height": 17.15,
+      "legacy_height": 68,
+      "coverage": 0.4881,
+      "difference": -50.85
+    },
+    {
+      "landsd_id": "B334551643501063C0",
+      "osm_id": 1019874362,
+      "surveyed_height": 23.67,
+      "legacy_height": 14.5,
+      "coverage": 0.4198,
+      "difference": 9.17
+    },
+    {
+      "landsd_id": "B334571652502063C0",
+      "osm_id": 743380470,
+      "surveyed_height": 16.83,
+      "legacy_height": 14.5,
+      "coverage": 0.2148,
+      "difference": 2.33
+    },
+    {
+      "landsd_id": "B334591629802063C0",
+      "osm_id": 969259832,
+      "surveyed_height": 14.34,
+      "legacy_height": 78.3,
+      "coverage": 0.8467,
+      "difference": -63.96
+    },
+    {
+      "landsd_id": "B334601634601063C0",
+      "osm_id": 969249297,
+      "surveyed_height": 62.7,
+      "legacy_height": 34.8,
+      "coverage": 0.8663,
+      "difference": 27.9
+    },
+    {
+      "landsd_id": "B334621630101063C0",
+      "osm_id": 969259832,
+      "surveyed_height": 77.31,
+      "legacy_height": 78.3,
+      "coverage": 1.0,
+      "difference": -0.99
+    },
+    {
+      "landsd_id": "B334631620501063C0",
+      "osm_id": 1021336069,
+      "surveyed_height": 17.62,
+      "legacy_height": 11.6,
+      "coverage": 0.5557,
+      "difference": 6.02
+    },
+    {
+      "landsd_id": "B334701623302063C0",
+      "osm_id": 969277821,
+      "surveyed_height": 20.98,
+      "legacy_height": 14.5,
+      "coverage": 0.91,
+      "difference": 6.48
+    },
+    {
+      "landsd_id": "B334721636502063C0",
+      "osm_id": 969249297,
+      "surveyed_height": 21.31,
+      "legacy_height": 34.8,
+      "coverage": 0.8458,
+      "difference": -13.49
+    },
+    {
+      "landsd_id": "B334731623901063C0",
+      "osm_id": 969277821,
+      "surveyed_height": 53.91,
+      "legacy_height": 14.5,
+      "coverage": 0.9122,
+      "difference": 39.41
+    },
+    {
+      "landsd_id": "B334751643801063C0",
+      "osm_id": 1019874360,
+      "surveyed_height": 23.43,
+      "legacy_height": 14.5,
+      "coverage": 0.5294,
+      "difference": 8.93
+    },
+    {
+      "landsd_id": "B334771652901063C0",
+      "osm_id": 540115802,
+      "surveyed_height": 74.81,
+      "legacy_height": 60.9,
+      "coverage": 0.3225,
+      "difference": 13.91
+    },
+    {
+      "landsd_id": "B334801643701063C0",
+      "osm_id": 1019874359,
+      "surveyed_height": 22.96,
+      "legacy_height": 14.5,
+      "coverage": 0.698,
+      "difference": 8.46
+    },
+    {
+      "landsd_id": "B334821626901063C0",
+      "osm_id": 969248426,
+      "surveyed_height": 67.34,
+      "legacy_height": 72.5,
+      "coverage": 0.9405,
+      "difference": -5.16
+    },
+    {
+      "landsd_id": "B334881644901063C0",
+      "osm_id": 1019874358,
+      "surveyed_height": 42.31,
+      "legacy_height": 29.0,
+      "coverage": 0.7798,
+      "difference": 13.31
+    },
+    {
+      "landsd_id": "B334921642301063C0",
+      "osm_id": 708758150,
+      "surveyed_height": 69.09,
+      "legacy_height": 58.0,
+      "coverage": 0.6303,
+      "difference": 11.09
+    },
+    {
+      "landsd_id": "B334931651401063C0",
+      "osm_id": 1019651027,
+      "surveyed_height": 70.19,
+      "legacy_height": 75.4,
+      "coverage": 0.4088,
+      "difference": -5.21
+    },
+    {
+      "landsd_id": "B334951643202063C0",
+      "osm_id": 708758150,
+      "surveyed_height": 18.85,
+      "legacy_height": 58.0,
+      "coverage": 0.6119,
+      "difference": -39.15
+    },
+    {
+      "landsd_id": "B334961621801063C0",
+      "osm_id": 969277822,
+      "surveyed_height": 27.12,
+      "legacy_height": 14,
+      "coverage": 0.7722,
+      "difference": 13.12
+    },
+    {
+      "landsd_id": "B334961627002063C0",
+      "osm_id": 969248426,
+      "surveyed_height": 23.97,
+      "legacy_height": 72.5,
+      "coverage": 0.7193,
+      "difference": -48.53
+    },
+    {
+      "landsd_id": "B334981625601063C0",
+      "osm_id": 969248426,
+      "surveyed_height": 67.35,
+      "legacy_height": 72.5,
+      "coverage": 0.8802,
+      "difference": -5.15
+    },
+    {
+      "landsd_id": "B334981641901063C0",
+      "osm_id": 1019874357,
+      "surveyed_height": 27.56,
+      "legacy_height": 26.1,
+      "coverage": 0.9995,
+      "difference": 1.46
+    },
+    {
+      "landsd_id": "B335021643102063C0",
+      "osm_id": 1019874357,
+      "surveyed_height": 15.76,
+      "legacy_height": 26.1,
+      "coverage": 0.8792,
+      "difference": -10.34
+    },
+    {
+      "landsd_id": "B335081629601063C0",
+      "osm_id": 1312975833,
+      "surveyed_height": 20.02,
+      "legacy_height": 9,
+      "coverage": 0.3485,
+      "difference": 11.02
+    },
+    {
+      "landsd_id": "B335101630202063C0",
+      "osm_id": 1312975833,
+      "surveyed_height": 9.21,
+      "legacy_height": 9,
+      "coverage": 0.4897,
+      "difference": 0.21
+    },
+    {
+      "landsd_id": "B335111652001063C0",
+      "osm_id": 194092138,
+      "surveyed_height": 93.68,
+      "legacy_height": 75.4,
+      "coverage": 0.4622,
+      "difference": 18.28
+    },
+    {
+      "landsd_id": "B335131628501063C0",
+      "osm_id": 1312975832,
+      "surveyed_height": 77.17,
+      "legacy_height": 11.6,
+      "coverage": 0.6412,
+      "difference": 65.57
+    },
+    {
+      "landsd_id": "B335141630701063C0",
+      "osm_id": 1312975833,
+      "surveyed_height": 67.38,
+      "legacy_height": 9,
+      "coverage": 0.6319,
+      "difference": 58.38
+    },
+    {
+      "landsd_id": "B335141631601063C0",
+      "osm_id": 1312975833,
+      "surveyed_height": 23.71,
+      "legacy_height": 9,
+      "coverage": 0.3018,
+      "difference": 14.71
+    },
+    {
+      "landsd_id": "B335201642902063C0",
+      "osm_id": 764545638,
+      "surveyed_height": 18.03,
+      "legacy_height": 92.8,
+      "coverage": 0.6314,
+      "difference": -74.77
+    },
+    {
+      "landsd_id": "B335241643001063C0",
+      "osm_id": 764545638,
+      "surveyed_height": 91.04,
+      "legacy_height": 92.8,
+      "coverage": 0.8454,
+      "difference": -1.76
+    },
+    {
+      "landsd_id": "B335251622802063C0",
+      "osm_id": 969248430,
+      "surveyed_height": 20.05,
+      "legacy_height": 18,
+      "coverage": 0.3415,
+      "difference": 2.05
+    },
+    {
+      "landsd_id": "B335301622901063C0",
+      "osm_id": 969248430,
+      "surveyed_height": 48.96,
+      "legacy_height": 18,
+      "coverage": 0.4319,
+      "difference": 30.96
+    },
+    {
+      "landsd_id": "B335321627001063C0",
+      "osm_id": 1312975825,
+      "surveyed_height": 86.89,
+      "legacy_height": 44,
+      "coverage": 0.5348,
+      "difference": 42.89
+    },
+    {
+      "landsd_id": "B335321647401063C0",
+      "osm_id": 26599372,
+      "surveyed_height": 20.75,
+      "legacy_height": 17,
+      "coverage": 0.5602,
+      "difference": 3.75
+    },
+    {
+      "landsd_id": "B335341632701063C0",
+      "osm_id": 1215615456,
+      "surveyed_height": 71.69,
+      "legacy_height": 14,
+      "coverage": 0.8012,
+      "difference": 57.69
+    },
+    {
+      "landsd_id": "B335341634102063C0",
+      "osm_id": 1215615456,
+      "surveyed_height": 71.69,
+      "legacy_height": 14,
+      "coverage": 0.8012,
+      "difference": 57.69
+    },
+    {
+      "landsd_id": "B335451628101063C0",
+      "osm_id": 1312975828,
+      "surveyed_height": 15.93,
+      "legacy_height": 55,
+      "coverage": 0.6774,
+      "difference": -39.07
+    },
+    {
+      "landsd_id": "B335471635002063C0",
+      "osm_id": 210396176,
+      "surveyed_height": 10.18,
+      "legacy_height": 29,
+      "coverage": 0.6224,
+      "difference": -18.82
+    },
+    {
+      "landsd_id": "B335471635101063C0",
+      "osm_id": 210396176,
+      "surveyed_height": 64.91,
+      "legacy_height": 29,
+      "coverage": 1.0,
+      "difference": 35.91
+    },
+    {
+      "landsd_id": "B335491627701063C0",
+      "osm_id": 484309924,
+      "surveyed_height": 33.65,
+      "legacy_height": 36,
+      "coverage": 0.666,
+      "difference": -2.35
+    },
+    {
+      "landsd_id": "B335491638201063C0",
+      "osm_id": 1313529241,
+      "surveyed_height": 81.04,
+      "legacy_height": 9,
+      "coverage": 0.643,
+      "difference": 72.04
+    },
+    {
+      "landsd_id": "B335491638502063C0",
+      "osm_id": 1313529241,
+      "surveyed_height": 8.65,
+      "legacy_height": 9,
+      "coverage": 0.3437,
+      "difference": -0.35
+    },
+    {
+      "landsd_id": "B335531623001063C0",
+      "osm_id": 484309597,
+      "surveyed_height": 66.6,
+      "legacy_height": 14,
+      "coverage": 0.7888,
+      "difference": 52.6
+    },
+    {
+      "landsd_id": "B335541620301063C0",
+      "osm_id": 1108876133,
+      "surveyed_height": 25.64,
+      "legacy_height": 55,
+      "coverage": 0.5234,
+      "difference": -29.36
+    },
+    {
+      "landsd_id": "B335591623302063C0",
+      "osm_id": 484309597,
+      "surveyed_height": 18.71,
+      "legacy_height": 14,
+      "coverage": 0.4642,
+      "difference": 4.71
+    },
+    {
+      "landsd_id": "B335621629702063C0",
+      "osm_id": 1215615458,
+      "surveyed_height": 16.5,
+      "legacy_height": 55,
+      "coverage": 0.2509,
+      "difference": -38.5
+    },
+    {
+      "landsd_id": "B335641630001063C0",
+      "osm_id": 1215615458,
+      "surveyed_height": 60.8,
+      "legacy_height": 55,
+      "coverage": 0.4112,
+      "difference": 5.8
+    },
+    {
+      "landsd_id": "B335651634701063C0",
+      "osm_id": 210395346,
+      "surveyed_height": 98.68,
+      "legacy_height": 68,
+      "coverage": 0.6004,
+      "difference": 30.68
+    },
+    {
+      "landsd_id": "B335661636501063C0",
+      "osm_id": 1313529243,
+      "surveyed_height": 22.95,
+      "legacy_height": 14.5,
+      "coverage": 0.3647,
+      "difference": 8.45
+    },
+    {
+      "landsd_id": "B335661641802063C0",
+      "osm_id": 540014889,
+      "surveyed_height": 19.93,
+      "legacy_height": 92.8,
+      "coverage": 0.3798,
+      "difference": -72.87
+    },
+    {
+      "landsd_id": "B335681642801063C0",
+      "osm_id": 540014889,
+      "surveyed_height": 101.48,
+      "legacy_height": 92.8,
+      "coverage": 0.47,
+      "difference": 8.68
+    },
+    {
+      "landsd_id": "B335691650401063C0",
+      "osm_id": 540014893,
+      "surveyed_height": 78.52,
+      "legacy_height": 63.8,
+      "coverage": 0.3309,
+      "difference": 14.72
+    },
+    {
+      "landsd_id": "B335701624801063C0",
+      "osm_id": 484307059,
+      "surveyed_height": 35.96,
+      "legacy_height": 40.6,
+      "coverage": 0.8811,
+      "difference": -4.64
+    },
+    {
+      "landsd_id": "B335721625002063C0",
+      "osm_id": 484307059,
+      "surveyed_height": 16.99,
+      "legacy_height": 40.6,
+      "coverage": 0.7064,
+      "difference": -23.61
+    },
+    {
+      "landsd_id": "B335721636801063C0",
+      "osm_id": 1313529243,
+      "surveyed_height": 22.95,
+      "legacy_height": 14.5,
+      "coverage": 0.3397,
+      "difference": 8.45
+    },
+    {
+      "landsd_id": "B335751621601063C0",
+      "osm_id": 484309598,
+      "surveyed_height": 66.43,
+      "legacy_height": 36,
+      "coverage": 0.7381,
+      "difference": 30.43
+    },
+    {
+      "landsd_id": "B335751640502063C0",
+      "osm_id": 540014889,
+      "surveyed_height": 15.95,
+      "legacy_height": 92.8,
+      "coverage": 0.3096,
+      "difference": -76.85
+    },
+    {
+      "landsd_id": "B335771622002063C0",
+      "osm_id": 484309598,
+      "surveyed_height": 18.65,
+      "legacy_height": 36,
+      "coverage": 0.5597,
+      "difference": -17.35
+    },
+    {
+      "landsd_id": "B335771636601063C0",
+      "osm_id": 1313529242,
+      "surveyed_height": 18.36,
+      "legacy_height": 11.6,
+      "coverage": 0.5076,
+      "difference": 6.76
+    },
+    {
+      "landsd_id": "B335791649102063C0",
+      "osm_id": 818037145,
+      "surveyed_height": 15.28,
+      "legacy_height": 69.6,
+      "coverage": 0.4126,
+      "difference": -54.32
+    },
+    {
+      "landsd_id": "B335801638601063C0",
+      "osm_id": 1215805538,
+      "surveyed_height": 88.74,
+      "legacy_height": 29,
+      "coverage": 0.4921,
+      "difference": 59.74
+    },
+    {
+      "landsd_id": "B335811635902063C0",
+      "osm_id": 1215805535,
+      "surveyed_height": 16.27,
+      "legacy_height": 68,
+      "coverage": 0.5417,
+      "difference": -51.73
+    },
+    {
+      "landsd_id": "B335811649401063C0",
+      "osm_id": 818037145,
+      "surveyed_height": 54.3,
+      "legacy_height": 69.6,
+      "coverage": 0.2155,
+      "difference": -15.3
+    },
+    {
+      "landsd_id": "B335821636401063C0",
+      "osm_id": 1215805535,
+      "surveyed_height": 72.37,
+      "legacy_height": 68,
+      "coverage": 0.6596,
+      "difference": 4.37
+    },
+    {
+      "landsd_id": "B335841638401063C0",
+      "osm_id": 1215805534,
+      "surveyed_height": 23.45,
+      "legacy_height": 55,
+      "coverage": 0.5156,
+      "difference": -31.55
+    },
+    {
+      "landsd_id": "B335851640402063C0",
+      "osm_id": 1215805514,
+      "surveyed_height": 16.92,
+      "legacy_height": 14,
+      "coverage": 0.429,
+      "difference": 2.92
+    },
+    {
+      "landsd_id": "B335861624901063C0",
+      "osm_id": 484309586,
+      "surveyed_height": 24.08,
+      "legacy_height": 17.4,
+      "coverage": 0.6717,
+      "difference": 6.68
+    },
+    {
+      "landsd_id": "B335871635701063C0",
+      "osm_id": 1215805536,
+      "surveyed_height": 49.67,
+      "legacy_height": 44,
+      "coverage": 0.5534,
+      "difference": 5.67
+    },
+    {
+      "landsd_id": "B335891638001063C0",
+      "osm_id": 1215805533,
+      "surveyed_height": 25.59,
+      "legacy_height": 18,
+      "coverage": 0.3428,
+      "difference": 7.59
+    },
+    {
+      "landsd_id": "B335911634001063C0",
+      "osm_id": 210395355,
+      "surveyed_height": 25.23,
+      "legacy_height": 23,
+      "coverage": 0.6074,
+      "difference": 2.23
+    },
+    {
+      "landsd_id": "B335911649901063C0",
+      "osm_id": 1019644742,
+      "surveyed_height": 61.07,
+      "legacy_height": 49.3,
+      "coverage": 0.3858,
+      "difference": 11.77
+    },
+    {
+      "landsd_id": "B335921627201063C0",
+      "osm_id": 210395362,
+      "surveyed_height": 113.51,
+      "legacy_height": 36,
+      "coverage": 0.3981,
+      "difference": 77.51
+    },
+    {
+      "landsd_id": "B335921642401063C0",
+      "osm_id": 1215805514,
+      "surveyed_height": 57.85,
+      "legacy_height": 14,
+      "coverage": 0.5836,
+      "difference": 43.85
+    },
+    {
+      "landsd_id": "B335941621002063C0",
+      "osm_id": 484309595,
+      "surveyed_height": 19.92,
+      "legacy_height": 9,
+      "coverage": 0.5183,
+      "difference": 10.92
+    },
+    {
+      "landsd_id": "B335941627602063C0",
+      "osm_id": 210395362,
+      "surveyed_height": 30.14,
+      "legacy_height": 36,
+      "coverage": 0.3138,
+      "difference": -5.86
+    },
+    {
+      "landsd_id": "B335941633901063C0",
+      "osm_id": 210395348,
+      "surveyed_height": 23.53,
+      "legacy_height": 68,
+      "coverage": 0.5774,
+      "difference": -44.47
+    },
+    {
+      "landsd_id": "B335951624301063C0",
+      "osm_id": 484309589,
+      "surveyed_height": 24.22,
+      "legacy_height": 17.4,
+      "coverage": 0.5462,
+      "difference": 6.82
+    },
+    {
+      "landsd_id": "B335971621601063C0",
+      "osm_id": 484309595,
+      "surveyed_height": 54.94,
+      "legacy_height": 9,
+      "coverage": 0.9574,
+      "difference": 45.94
+    },
+    {
+      "landsd_id": "B335991624001063C0",
+      "osm_id": 484309590,
+      "surveyed_height": 24.22,
+      "legacy_height": 17.4,
+      "coverage": 0.5132,
+      "difference": 6.82
+    },
+    {
+      "landsd_id": "B336011635901063C0",
+      "osm_id": 540115815,
+      "surveyed_height": 105.84,
+      "legacy_height": 69.6,
+      "coverage": 0.5825,
+      "difference": 36.24
+    },
+    {
+      "landsd_id": "B336011636702063C0",
+      "osm_id": 540115815,
+      "surveyed_height": 12.4,
+      "legacy_height": 69.6,
+      "coverage": 0.3921,
+      "difference": -57.2
+    },
+    {
+      "landsd_id": "B336041623601063C0",
+      "osm_id": 484309591,
+      "surveyed_height": 41.23,
+      "legacy_height": 17.4,
+      "coverage": 0.6049,
+      "difference": 23.83
+    },
+    {
+      "landsd_id": "B336061637901063C0",
+      "osm_id": 540115816,
+      "surveyed_height": 53.22,
+      "legacy_height": 17.4,
+      "coverage": 0.2486,
+      "difference": 35.82
+    },
+    {
+      "landsd_id": "B336061640101063C0",
+      "osm_id": 540115817,
+      "surveyed_height": 128.95,
+      "legacy_height": 46.4,
+      "coverage": 0.4266,
+      "difference": 82.55
+    },
+    {
+      "landsd_id": "B336071622801063C0",
+      "osm_id": 484309592,
+      "surveyed_height": 22.9,
+      "legacy_height": 14.5,
+      "coverage": 0.5479,
+      "difference": 8.4
+    },
+    {
+      "landsd_id": "B336071657401063C0",
+      "osm_id": 184706138,
+      "surveyed_height": 141.9,
+      "legacy_height": 118.9,
+      "coverage": 0.8096,
+      "difference": 23.0
+    },
+    {
+      "landsd_id": "B336111626301063C0",
+      "osm_id": 210395361,
+      "surveyed_height": 102.5,
+      "legacy_height": 29,
+      "coverage": 0.6922,
+      "difference": 73.5
+    },
+    {
+      "landsd_id": "B336111631301063C0",
+      "osm_id": 210395344,
+      "surveyed_height": 41.16,
+      "legacy_height": 68,
+      "coverage": 0.5715,
+      "difference": -26.84
+    },
+    {
+      "landsd_id": "B336111631302063C0",
+      "osm_id": 210395344,
+      "surveyed_height": 12.6,
+      "legacy_height": 68,
+      "coverage": 0.3923,
+      "difference": -55.4
+    },
+    {
+      "landsd_id": "B336121626302063C0",
+      "osm_id": 210395361,
+      "surveyed_height": 17.23,
+      "legacy_height": 29,
+      "coverage": 0.4355,
+      "difference": -11.77
+    },
+    {
+      "landsd_id": "B336161646802063C0",
+      "osm_id": 540014890,
+      "surveyed_height": 13.8,
+      "legacy_height": 78.3,
+      "coverage": 0.4914,
+      "difference": -64.5
+    },
+    {
+      "landsd_id": "B336221630802063C0",
+      "osm_id": 210395350,
+      "surveyed_height": 12.88,
+      "legacy_height": 36,
+      "coverage": 0.7,
+      "difference": -23.12
+    },
+    {
+      "landsd_id": "B336221648701063C0",
+      "osm_id": 540014890,
+      "surveyed_height": 111.06,
+      "legacy_height": 78.3,
+      "coverage": 0.6256,
+      "difference": 32.76
+    },
+    {
+      "landsd_id": "B336231628201063C0",
+      "osm_id": 674009632,
+      "surveyed_height": 22.26,
+      "legacy_height": 14,
+      "coverage": 0.4083,
+      "difference": 8.26
+    },
+    {
+      "landsd_id": "B336231628601063C0",
+      "osm_id": 674009632,
+      "surveyed_height": 22.26,
+      "legacy_height": 14,
+      "coverage": 0.2484,
+      "difference": 8.26
+    },
+    {
+      "landsd_id": "B336231644301063C0",
+      "osm_id": 540014892,
+      "surveyed_height": 72.78,
+      "legacy_height": 60.9,
+      "coverage": 0.2115,
+      "difference": 11.88
+    },
+    {
+      "landsd_id": "B336271625202063C0",
+      "osm_id": 210395343,
+      "surveyed_height": 7.0,
+      "legacy_height": 72.5,
+      "coverage": 0.2972,
+      "difference": -65.5
+    },
+    {
+      "landsd_id": "B336271627901063C0",
+      "osm_id": 674009632,
+      "surveyed_height": 23.68,
+      "legacy_height": 14,
+      "coverage": 0.553,
+      "difference": 9.68
+    },
+    {
+      "landsd_id": "B336281631701063C0",
+      "osm_id": 210395350,
+      "surveyed_height": 89.71,
+      "legacy_height": 36,
+      "coverage": 0.794,
+      "difference": 53.71
+    },
+    {
+      "landsd_id": "B336311637301063C0",
+      "osm_id": 1215805548,
+      "surveyed_height": 51.0,
+      "legacy_height": 55,
+      "coverage": 0.3733,
+      "difference": -4.0
+    },
+    {
+      "landsd_id": "B336321625301063C0",
+      "osm_id": 210395343,
+      "surveyed_height": 79.85,
+      "legacy_height": 72.5,
+      "coverage": 0.4509,
+      "difference": 7.35
+    },
+    {
+      "landsd_id": "B336351647402063C0",
+      "osm_id": 540014891,
+      "surveyed_height": 18.68,
+      "legacy_height": 34.8,
+      "coverage": 0.2875,
+      "difference": -16.12
+    },
+    {
+      "landsd_id": "B336351648601063C0",
+      "osm_id": 540014891,
+      "surveyed_height": 43.89,
+      "legacy_height": 34.8,
+      "coverage": 0.344,
+      "difference": 9.09
+    },
+    {
+      "landsd_id": "B336361636901063C0",
+      "osm_id": 1215805545,
+      "surveyed_height": 24.34,
+      "legacy_height": 23,
+      "coverage": 0.4799,
+      "difference": 1.34
+    },
+    {
+      "landsd_id": "B336391621002063C0",
+      "osm_id": 211406176,
+      "surveyed_height": 13.3,
+      "legacy_height": 23,
+      "coverage": 0.4391,
+      "difference": -9.7
+    },
+    {
+      "landsd_id": "B336401621601063C0",
+      "osm_id": 211406176,
+      "surveyed_height": 61.55,
+      "legacy_height": 23,
+      "coverage": 0.5132,
+      "difference": 38.55
+    },
+    {
+      "landsd_id": "B336401632001063C0",
+      "osm_id": 210395352,
+      "surveyed_height": 23.54,
+      "legacy_height": 44,
+      "coverage": 0.7072,
+      "difference": -20.46
+    },
+    {
+      "landsd_id": "B336451634101063C0",
+      "osm_id": 1215805550,
+      "surveyed_height": 69.1,
+      "legacy_height": 18,
+      "coverage": 0.601,
+      "difference": 51.1
+    },
+    {
+      "landsd_id": "B336471632401063C0",
+      "osm_id": 210395357,
+      "surveyed_height": 24.65,
+      "legacy_height": 18,
+      "coverage": 0.6609,
+      "difference": 6.65
+    },
+    {
+      "landsd_id": "B336471638701063C0",
+      "osm_id": 1317971005,
+      "surveyed_height": 39.62,
+      "legacy_height": 44,
+      "coverage": 0.3169,
+      "difference": -4.38
+    },
+    {
+      "landsd_id": "B336481630701063C0",
+      "osm_id": 210395347,
+      "surveyed_height": 106.87,
+      "legacy_height": 18,
+      "coverage": 0.6884,
+      "difference": 88.87
+    },
+    {
+      "landsd_id": "B336481636501063C0",
+      "osm_id": 1215805544,
+      "surveyed_height": 20.67,
+      "legacy_height": 44,
+      "coverage": 0.5244,
+      "difference": -23.33
+    },
+    {
+      "landsd_id": "B336491638702063C0",
+      "osm_id": 1215805525,
+      "surveyed_height": 14.62,
+      "legacy_height": 44,
+      "coverage": 0.2528,
+      "difference": -29.38
+    },
+    {
+      "landsd_id": "B336501640101063C0",
+      "osm_id": 1215805528,
+      "surveyed_height": 64.68,
+      "legacy_height": 18,
+      "coverage": 0.2668,
+      "difference": 46.68
+    },
+    {
+      "landsd_id": "B336551622301063C0",
+      "osm_id": 211406176,
+      "surveyed_height": 23.81,
+      "legacy_height": 23,
+      "coverage": 0.294,
+      "difference": 0.81
+    },
+    {
+      "landsd_id": "B336551636101063C0",
+      "osm_id": 1215805543,
+      "surveyed_height": 47.2,
+      "legacy_height": 23,
+      "coverage": 0.5934,
+      "difference": 24.2
+    },
+    {
+      "landsd_id": "B336551637901063C0",
+      "osm_id": 1215805525,
+      "surveyed_height": 40.44,
+      "legacy_height": 44,
+      "coverage": 0.5248,
+      "difference": -3.56
+    },
+    {
+      "landsd_id": "B336571623801063C0",
+      "osm_id": 1019400957,
+      "surveyed_height": 47.46,
+      "legacy_height": 40.6,
+      "coverage": 0.3458,
+      "difference": 6.86
+    },
+    {
+      "landsd_id": "B336571643901063C0",
+      "osm_id": 1019451853,
+      "surveyed_height": 47.61,
+      "legacy_height": 37.7,
+      "coverage": 0.4641,
+      "difference": 9.91
+    },
+    {
+      "landsd_id": "B336611621701063C0",
+      "osm_id": 211406176,
+      "surveyed_height": 96.53,
+      "legacy_height": 23,
+      "coverage": 0.2777,
+      "difference": 73.53
+    },
+    {
+      "landsd_id": "B336651630201063C0",
+      "osm_id": 674009633,
+      "surveyed_height": 13.48,
+      "legacy_height": 36,
+      "coverage": 0.2543,
+      "difference": -22.52
+    },
+    {
+      "landsd_id": "B336671631801063C0",
+      "osm_id": 674009633,
+      "surveyed_height": 24.46,
+      "legacy_height": 36,
+      "coverage": 0.3462,
+      "difference": -11.54
+    },
+    {
+      "landsd_id": "B336681630601063C0",
+      "osm_id": 674009633,
+      "surveyed_height": 13.48,
+      "legacy_height": 36,
+      "coverage": 0.2688,
+      "difference": -22.52
+    },
+    {
+      "landsd_id": "B336691624201063C0",
+      "osm_id": 1019400956,
+      "surveyed_height": 49.45,
+      "legacy_height": 40.6,
+      "coverage": 0.2693,
+      "difference": 8.85
+    },
+    {
+      "landsd_id": "B336691635301063C0",
+      "osm_id": 414372164,
+      "surveyed_height": 53.3,
+      "legacy_height": 46.4,
+      "coverage": 0.9999,
+      "difference": 6.9
+    },
+    {
+      "landsd_id": "B336711634802063C0",
+      "osm_id": 414372164,
+      "surveyed_height": 18.85,
+      "legacy_height": 46.4,
+      "coverage": 0.6161,
+      "difference": -27.55
+    },
+    {
+      "landsd_id": "B336711643001063C0",
+      "osm_id": 540115797,
+      "surveyed_height": 68.42,
+      "legacy_height": 52.2,
+      "coverage": 0.3242,
+      "difference": 16.22
+    },
+    {
+      "landsd_id": "B336761633901063C0",
+      "osm_id": 414372164,
+      "surveyed_height": 25.71,
+      "legacy_height": 46.4,
+      "coverage": 0.2245,
+      "difference": -20.69
+    },
+    {
+      "landsd_id": "B336761647101063C0",
+      "osm_id": 540115800,
+      "surveyed_height": 52.88,
+      "legacy_height": 40.6,
+      "coverage": 0.293,
+      "difference": 12.28
+    },
+    {
+      "landsd_id": "B336811637102063C0",
+      "osm_id": 1215805523,
+      "surveyed_height": 16.18,
+      "legacy_height": 36,
+      "coverage": 0.3974,
+      "difference": -19.82
+    },
+    {
+      "landsd_id": "B336811637801063C0",
+      "osm_id": 1215805523,
+      "surveyed_height": 90.74,
+      "legacy_height": 36,
+      "coverage": 0.4697,
+      "difference": 54.74
+    },
+    {
+      "landsd_id": "B336821623701063C0",
+      "osm_id": 1019400955,
+      "surveyed_height": 26.4,
+      "legacy_height": 17.4,
+      "coverage": 0.2345,
+      "difference": 9.0
+    },
+    {
+      "landsd_id": "B336851634202063C0",
+      "osm_id": 1215805557,
+      "surveyed_height": 18.82,
+      "legacy_height": 14,
+      "coverage": 0.3102,
+      "difference": 4.82
+    },
+    {
+      "landsd_id": "B336861635001063C0",
+      "osm_id": 1215805557,
+      "surveyed_height": 51.62,
+      "legacy_height": 14,
+      "coverage": 0.4954,
+      "difference": 37.62
+    },
+    {
+      "landsd_id": "B336871654501063C0",
+      "osm_id": 1323989425,
+      "surveyed_height": 19.93,
+      "legacy_height": 20.3,
+      "coverage": 0.9987,
+      "difference": -0.37
+    },
+    {
+      "landsd_id": "B336891642601063C0",
+      "osm_id": 1019451855,
+      "surveyed_height": 51.14,
+      "legacy_height": 46.4,
+      "coverage": 0.3313,
+      "difference": 4.74
+    },
+    {
+      "landsd_id": "B336901655802063C1",
+      "osm_id": 1323989425,
+      "surveyed_height": 30.44,
+      "legacy_height": 20.3,
+      "coverage": 0.2841,
+      "difference": 10.14
+    },
+    {
+      "landsd_id": "B336961646102063C0",
+      "osm_id": 1019451851,
+      "surveyed_height": 17.68,
+      "legacy_height": 72.5,
+      "coverage": 0.2831,
+      "difference": -54.82
+    },
+    {
+      "landsd_id": "B337041627101063C0",
+      "osm_id": 1215805565,
+      "surveyed_height": 55.68,
+      "legacy_height": 36,
+      "coverage": 0.6367,
+      "difference": 19.68
+    },
+    {
+      "landsd_id": "B337181628702063C0",
+      "osm_id": 1215615441,
+      "surveyed_height": 17.46,
+      "legacy_height": 55,
+      "coverage": 0.6228,
+      "difference": -37.54
+    },
+    {
+      "landsd_id": "B337181638501063C0",
+      "osm_id": 1215805510,
+      "surveyed_height": 74.95,
+      "legacy_height": 14,
+      "coverage": 0.3865,
+      "difference": 60.95
+    },
+    {
+      "landsd_id": "B337201628501063C0",
+      "osm_id": 1215615441,
+      "surveyed_height": 65.24,
+      "legacy_height": 55,
+      "coverage": 0.7956,
+      "difference": 10.24
+    },
+    {
+      "landsd_id": "B337211637402063C0",
+      "osm_id": 1215805510,
+      "surveyed_height": 21.24,
+      "legacy_height": 14,
+      "coverage": 0.2988,
+      "difference": 7.24
+    },
+    {
+      "landsd_id": "B337261643001063C0",
+      "osm_id": 480225671,
+      "surveyed_height": 58.73,
+      "legacy_height": 60.9,
+      "coverage": 0.3358,
+      "difference": -2.17
+    },
+    {
+      "landsd_id": "B337291624301063C0",
+      "osm_id": 1215615451,
+      "surveyed_height": 80.75,
+      "legacy_height": 55,
+      "coverage": 0.6715,
+      "difference": 25.75
+    },
+    {
+      "landsd_id": "B337301629101063C0",
+      "osm_id": 1215615442,
+      "surveyed_height": 57.88,
+      "legacy_height": 14,
+      "coverage": 0.6189,
+      "difference": 43.88
+    },
+    {
+      "landsd_id": "B337371635901063C0",
+      "osm_id": 1467331288,
+      "surveyed_height": 52.98,
+      "legacy_height": 68,
+      "coverage": 0.4343,
+      "difference": -15.02
+    },
+    {
+      "landsd_id": "B337381636002063C0",
+      "osm_id": 1467331288,
+      "surveyed_height": 17.1,
+      "legacy_height": 68,
+      "coverage": 0.4026,
+      "difference": -50.9
+    },
+    {
+      "landsd_id": "B337431637802063C0",
+      "osm_id": 1467331287,
+      "surveyed_height": 16.7,
+      "legacy_height": 44,
+      "coverage": 0.214,
+      "difference": -27.3
+    },
+    {
+      "landsd_id": "B337451645301063C0",
+      "osm_id": 480225669,
+      "surveyed_height": 73.27,
+      "legacy_height": 66.7,
+      "coverage": 0.3055,
+      "difference": 6.57
+    }
+  ]
+}

@@ -395,7 +395,8 @@ func full_map():
 	button("BACK TO THE STREETS  [M]",Rect2(982,783,402,51),"map",true)
 	txt("Cream arrow: your bus   Coral: rivals   Gold: suggested route",Vector2(55,794),15,MUTED)
 	txt("The clock keeps running. Esc closes the map; press Esc again for a tea break.",Vector2(55,824),14,MUTED)
-	txt("Map © OpenStreetMap • ODbL 1.0   /   Terrain: Copernicus DEM via Open-Meteo",Vector2(55,848),12,MUTED)
+	txt("Map © OpenStreetMap • ODbL 1.0   /   Terrain: Copernicus DEM via Open-Meteo",Vector2(55,836),12,MUTED)
+	txt("3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK",Vector2(55,854),12,MUTED)
 
 func garage_screen():
 	draw_rect(Rect2(0,0,1440,900),Color(INK,.91))
