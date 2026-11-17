@@ -1,0 +1,63 @@
+{
+  "method": "Maximum polygon overlap with local OSM, at least 1 m\u00b2 and 20% of the LandsD footprint. Many-to-one matches allowed. Offset is planar centroid distance in game metres and can reflect differences in footprint outlines.",
+  "seam_method": "Cross-sheet overlap greater than 50% of both footprints. Keep the larger footprint, breaking area ties by building ID.",
+  "maximum_median_offset_m": 3.0,
+  "unique_ids": 3526,
+  "sheets": {
+    "11-SW-7B": {
+      "indexed": 809,
+      "seam_duplicates": 1,
+      "osm_matches": 14,
+      "median_osm_overlap_fraction": 0.4082,
+      "median_centroid_offset_m": 2.8716
+    },
+    "11-SW-7D": {
+      "indexed": 301,
+      "seam_duplicates": 0,
+      "osm_matches": 11,
+      "median_osm_overlap_fraction": 0.5847,
+      "median_centroid_offset_m": 3.8711
+    },
+    "11-SW-8A": {
+      "indexed": 762,
+      "seam_duplicates": 0,
+      "osm_matches": 427,
+      "median_osm_overlap_fraction": 0.5523,
+      "median_centroid_offset_m": 2.8699
+    },
+    "11-SW-8B": {
+      "indexed": 168,
+      "seam_duplicates": 0,
+      "osm_matches": 105,
+      "median_osm_overlap_fraction": 0.6845,
+      "median_centroid_offset_m": 2.6038
+    },
+    "11-SW-8C": {
+      "indexed": 710,
+      "seam_duplicates": 0,
+      "osm_matches": 266,
+      "median_osm_overlap_fraction": 0.6005,
+      "median_centroid_offset_m": 3.0378
+    },
+    "11-SW-8D": {
+      "indexed": 776,
+      "seam_duplicates": 0,
+      "osm_matches": 270,
+      "median_osm_overlap_fraction": 0.5282,
+      "median_centroid_offset_m": 2.8414
+    }
+  },
+  "seams": [
+    {
+      "discarded_sheet": "11-SW-7B",
+      "discarded_id": "B327761620002063C0",
+      "kept_sheet": "11-SW-7D",
+      "kept_id": "B327801619501063C0",
+      "overlap_fraction_of_larger": 0.9025
+    }
+  ],
+  "failed_sheets": [
+    "11-SW-7D",
+    "11-SW-8C"
+  ]
+}

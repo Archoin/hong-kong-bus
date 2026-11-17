@@ -1,3 +1,50 @@
+# City geometry rebuild — projection gate
+
+On **2026-11-17**, all six committed LandsD sheets indexed locally. The projection check stopped the rebuild before block generation because **11-SW-7D** and **11-SW-8C** exceeded the **3 m** median centroid-offset limit in the [city geometry guide](CITY_GEOMETRY_GUIDE.md).
+
+| Sheet | Buildings indexed | OSM matches | Median survey footprint overlap | Median centroid offset (game m) |
+|---|---:|---:|---:|---:|
+| 11-SW-7B | 809 | 14 | 40.82% | 2.8716 |
+| 11-SW-7D | 301 | 11 | 58.47% | **3.8711** |
+| 11-SW-8A | 762 | 427 | 55.23% | 2.8699 |
+| 11-SW-8B | 168 | 105 | 68.45% | 2.6038 |
+| 11-SW-8C | 710 | 266 | 60.05% | **3.0378** |
+| 11-SW-8D | 776 | 270 | 52.82% | 2.8414 |
+
+For each surveyed footprint, the check uses the OSM polygon with the largest intersection, requiring at least 1 m² and 20% of the surveyed footprint. The centroid distance includes differences in footprint outlines. The two western sheets have few matches because the local OSM dataset covers only a narrow strip of those sheets.
+
+There are **3,526 unique IDs** and one cross-sheet pair with overlap above 50% of both footprints. The seam audit retains the larger 7D footprint `B327801619501063C0` and excludes 7B `B327761620002063C0` from matching. Their intersection covers **90.25%** of the larger footprint. The source indices retain both for traceability. [Machine-readable report](city_projection_validation.json)
+
+### Reproduce the projection check
+
+```sh
+python3 -I tools/city/landsd_index.py --all
+/path/to/city-venv/bin/python tools/city/check_projection.py
+```
+
+Use a Python environment with Shapely from `tools/city/requirements.txt`. The check writes the report before returning a nonzero exit code if any sheet exceeds the limit or has no OSM match.
+
+### Acceptance scorecard
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Sheets ingested | Pass. 6/6 sheets, 3,526 unique IDs, one cross-sheet pair recorded. The committed ZIPs total 330,645,380 bytes. |
+| 2 | Projection per sheet | Fail. Two sheets exceed 3 m. |
+| 3 | Coverage | Pending projection clearance. |
+| 4 | Heights | Pending block generation. |
+| 5 | Ground contact | Pending foundation generation. |
+| 6 | Road clearance | Pending road clipping. |
+| 7 | Stops and spawn | Pending full-city geometry. |
+| 8 | Collision | Pending block assembly and driving checks. |
+| 9 | Landmarks | Pending full-city coverage check. |
+| 10 | Mesh health | Seam audit completed. Open shells, flipped faces and other overlaps remain pending. |
+| 11 | Legacy removed | Pending. `district.tscn` is still 41,654,748 bytes. |
+| 12 | Gameplay unchanged | Existing Bonham build passed `./tests/run_checks.sh` with 37,771 checks and zero failures. Full-city physical driving remains pending. |
+| 13 | Performance | Pending standalone rebuild and clay captures. |
+| 14 | Reproducibility | Full-city GLB generation and repeat comparison pending. |
+
+---
+
 # Validation — Forward+ / Bonham review candidate
 
 Updated **2026-11-17**, Godot **4.6.1**, Metal Forward+, Apple **M5 Pro**. The project and rebuilt `builds/Hong Kong Bus.app` now use Forward+. Historical Compatibility evidence is retained below and is not a claim about the current renderer.

@@ -6,12 +6,20 @@ converts each building's HK1980 Grid position to the game's projection (see
 assets/map_data/district.json "projection"), and writes
 assets/map_data/landsd_<SHEET>_index.json.
 
-Usage: python3 -I tools/city/landsd_index.py 11-SW-8A
+Usage: python3 -I tools/city/landsd_index.py --all
+       python3 -I tools/city/landsd_index.py 11-SW-8A 11-SW-8B
 Data (c) Lands Department, HKSAR Government, via DATA.GOV.HK. See tools/map_source/landsd/SOURCE.md.
 """
-import glob, hashlib, json, math, os, sys, zipfile
+import argparse
+import glob
+import json
+import math
+import os
+import sys
+import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+SHEETS = ("11-SW-7B", "11-SW-7D", "11-SW-8A", "11-SW-8B", "11-SW-8C", "11-SW-8D")
 # HK1980 Grid (EPSG:2326): transverse Mercator, International 1924 ellipsoid.
 A, F = 6378388.0, 1 / 297.0
 E2 = 2 * F - F * F
@@ -76,10 +84,8 @@ def ensure_extracted(sheet):
     print("extracted", zip_path, "->", out)
 
 
-def main(sheet):
+def index_sheet(sheet, proj):
     ensure_extracted(sheet)
-    district = json.load(open(os.path.join(ROOT, "assets/map_data/district.json")))
-    proj = district["projection"]
     base = os.path.join(ROOT, "tools/map_source/landsd/extracted", sheet, "BUILDING")
     rows = []
     for path in sorted(glob.glob(os.path.join(base, "*", "*.gltf"))):
@@ -92,11 +98,36 @@ def main(sheet):
                      "ground": round(m[13], 2), "height": round(pos["max"][2] - pos["min"][2], 2),
                      "tris": g["accessors"][3]["count"] // 3,
                      "file": os.path.relpath(path, ROOT)})
-    out = os.path.join(ROOT, "assets/map_data/landsd_%s_index.json" % sheet)
-    json.dump({"sheet": sheet, "source": "Lands Department, HKSAR Government, via DATA.GOV.HK",
-               "buildings": rows}, open(out, "w"), separators=(",", ":"))
-    print("wrote", out, len(rows), "buildings")
+    if not rows:
+        sys.exit(f"No buildings found in {sheet}")
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sheets", nargs="*")
+    parser.add_argument("--all", action="store_true", help="Index the six committed sheets")
+    args = parser.parse_args()
+    if args.all and args.sheets:
+        parser.error("Choose --all or a list of sheets")
+    sheets = SHEETS if args.all else tuple(dict.fromkeys(args.sheets or ["11-SW-8A"]))
+    with open(os.path.join(ROOT, "assets/map_data/district.json")) as file:
+        proj = json.load(file)["projection"]
+    indices = {sheet: index_sheet(sheet, proj) for sheet in sheets}
+    occurrences = {}
+    for sheet, rows in indices.items():
+        for row in rows:
+            occurrences.setdefault(row["id"], []).append(sheet)
+    duplicates = {key: value for key, value in occurrences.items() if len(value) > 1}
+    if duplicates:
+        sys.exit("Duplicate building IDs: " + json.dumps(duplicates, sort_keys=True))
+    for sheet, rows in indices.items():
+        out = os.path.join(ROOT, f"assets/map_data/landsd_{sheet}_index.json")
+        with open(out, "w") as file:
+            json.dump({"sheet": sheet, "source": "Lands Department, HKSAR Government, via DATA.GOV.HK",
+                       "buildings": rows}, file, separators=(",", ":"))
+        print("wrote", out, len(rows), "buildings")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "11-SW-8A")
+    main()
