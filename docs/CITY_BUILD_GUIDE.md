@@ -2,6 +2,8 @@
 
 **Audience:** Codex Astra (the coding agent building the city). **Owner:** the game's designer.
 **Status:** v2, 2026-11-16. Replaces the "generate everything in GDScript" approach in [MAP_DESIGN.md](MAP_DESIGN.md) for *visual* city content. Roads, routing and collision stay as they are.
+> **Current milestone (2026-11-17): [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md).** Geometry only: rebuild all buildings from the six LandsD sheets. Lighting, materials, detail layer, props and heroes (§5–§7, most of §9.2, Phases 1–5 ordering) are **deferred** until the owner reviews it. The rest of this guide (rules, data, Blender/Godot specs, Don'ts) still applies.
+
 **Background and evidence** (screenshot-vs-photo comparison, other people's approaches, reusable tools/content, reference photos) is in [CITY_RESEARCH.md](CITY_RESEARCH.md). You do not need it to build; use it when a decision here needs justification or when you look for references.
 
 > **Goal:** the city reads as *Sheung Wan, Hong Kong* from the bus driver's seat: dense, vertical, layered, cluttered, colourful. Building geometry comes from the **Lands Department 3D data**; detail, props and street blocks are authored in **Blender**, exported as **GLB**, and assembled in **Godot** around the existing, tested road network.

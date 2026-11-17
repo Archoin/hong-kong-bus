@@ -38,3 +38,17 @@ rotates z-up into glTF y-up). One material, vertex colours, 16-bit/8-bit indices
 ## Projection correction (2026-11-16)
 
 The first indexer applied the 0.8 horizontal scale twice to building roots: `district.json` already stores scaled metres-per-degree. The corrected indexer uses those values directly, while local mesh horizontal coordinates still receive 0.8 exactly once. The raw ZIP is unchanged. Earlier approximate game-coordinate coverage and preview placement should not be treated as validated anchors. Western Market B335321647401063C0 now has root (−94.03, −134.13), and its projected surveyed footprint overlaps 97.79% of the named gameplay-adjusted OSM footprint.
+
+## Additional sheets (2026-11-17)
+
+Fetched with `tools/city/fetch_landsd.sh` (sequential, resumable `curl -C -`, descriptive User-Agent, 20 s pause between sheets; one GET per sheet, no retries needed). All zips pass `unzip -t`. Together with 11-SW-8A they cover the whole playable map plus a west margin (see `docs/CITY_GEOMETRY_GUIDE.md` section 2).
+
+| Sheet | Bytes | Buildings | Index REVISIONDATE | SHA-256 |
+|---|---|---|---|---|
+| 11-SW-7B | 56,848,775 | 809 | 20260717 | `b71f4368ee0f4ff2eb61dfcff21a265cd37632d828656fcd99d71619af0f2196` |
+| 11-SW-7D | 57,064,825 | 301 | 20260424 | `4bbd9805e3c174a5eadfa6eeef18932b0bee22feb5584070c270d7a3be0fdead` |
+| 11-SW-8B | 40,595,331 | 168 | 20251222 | `5054d4d5ae3997a3155b6182fc90d26487e987353ca04905fe88e1f863eedc4e` |
+| 11-SW-8C | 60,452,456 | 710 | 20260424 | `18b6bb372937f9c6097578f76db9cc03db0ae07b4b460cc776846dfbc9b33cbd` |
+| 11-SW-8D | 62,820,813 | 776 | 20260828 | `790818dbabd98e1681aadf7e3a54eee8f8fb79ccb898192a36dd4840eb0eb949` |
+
+Six sheets in total: 3,526 building glTFs (762 in 8A). Do not re-download; the zips are tracked with Git LFS.
