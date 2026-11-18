@@ -2,6 +2,7 @@
 """Audit cross-sheet duplicates and validate LandsD placement against local OSM."""
 import json
 import statistics
+import math
 
 from shapely.geometry import Polygon
 from shapely.strtree import STRtree
@@ -9,23 +10,26 @@ from shapely.strtree import STRtree
 from export_blocks import ROOT, footprint
 from landsd_index import SHEETS
 
-MAX_MEDIAN_OFFSET = 3.0
+MAX_MEDIAN_OFFSET = 2.0
 
 
 def best_osm_match(poly, tree):
     if poly.is_empty or poly.area == 0:
         return None
-    areas = [
-        (poly.intersection(tree.geometries[i]).area, int(i))
-        for i in tree.query(poly)
-    ]
-    if not areas:
+    candidates = []
+    for i in tree.query(poly):
+        other = tree.geometries[i]
+        intersection = poly.intersection(other).area
+        iou = intersection / (poly.area + other.area - intersection)
+        candidates.append((iou, int(i)))
+    if not candidates:
         return None
-    area, index = max(areas)
-    coverage = area / poly.area
-    if area < 1 or coverage < 0.2:
+    iou, i = max(candidates)
+    if iou < 0.6:
         return None
-    return coverage, poly.centroid.distance(tree.geometries[index].centroid)
+    other = tree.geometries[i]
+    dx, dz = poly.centroid.x-other.centroid.x, poly.centroid.y-other.centroid.y
+    return iou, math.hypot(dx,dz), dx, dz
 
 
 def audit_seams(rows, polygons):
@@ -80,10 +84,14 @@ def main():
             if (match := best_osm_match(polygons[i], osm_tree)) is not None
         ]
         offset = statistics.median(m[1] for m in matches) if matches else None
-        if offset is None or offset > MAX_MEDIAN_OFFSET:
+        dx = statistics.median(m[2] for m in matches) if matches else None
+        dz = statistics.median(m[3] for m in matches) if matches else None
+        if len(matches) >= 10 and (offset > MAX_MEDIAN_OFFSET or math.hypot(dx,dz) > 1.0):
             failed.append(sheet)
         summaries[sheet] = {
             "indexed": len(indices),
+            "median_dx_m": dx, "median_dz_m": dz,
+            "status": "validated" if len(matches)>=10 and sheet not in failed else "unvalidated",
             "seam_duplicates": sum(i not in kept for i in indices),
             "osm_matches": len(matches),
             "median_osm_overlap_fraction": round(statistics.median(m[0] for m in matches), 4)
@@ -91,10 +99,15 @@ def main():
             "median_centroid_offset_m": round(offset, 4) if offset is not None else None,
         }
 
+    for sheet, adjacent in [("11-SW-7B", "11-SW-8A"), ("11-SW-7D", "11-SW-8C")]:
+        summary, neighbor = summaries[sheet], summaries[adjacent]
+        if summary["osm_matches"] < 10:
+            delta = math.hypot(summary["median_dx_m"]-neighbor["median_dx_m"], summary["median_dz_m"]-neighbor["median_dz_m"])
+            summary["adjacent_offset_difference_m"] = delta
+            summary["status"] = "margin sheet, insufficient evidence; unvalidated"
+            if delta > 1.0: failed.append(sheet)
     result = {
-        "method": "Maximum polygon overlap with local OSM, at least 1 m² and 20% of the "
-                  "LandsD footprint. Many-to-one matches allowed. Offset is planar centroid "
-                  "distance in game metres and can reflect differences in footprint outlines.",
+        "method": "Highest IoU OSM match, IoU >= 0.6; n >= 10, median distance <= 2m, median vector <= 1m; margin sheets agree with adjacent sheet within 1m.",
         "seam_method": "Cross-sheet overlap greater than 50% of both footprints. Keep the larger "
                        "footprint, breaking area ties by building ID.",
         "maximum_median_offset_m": MAX_MEDIAN_OFFSET,

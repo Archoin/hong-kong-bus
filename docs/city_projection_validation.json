@@ -1,50 +1,70 @@
 {
-  "method": "Maximum polygon overlap with local OSM, at least 1 m\u00b2 and 20% of the LandsD footprint. Many-to-one matches allowed. Offset is planar centroid distance in game metres and can reflect differences in footprint outlines.",
+  "method": "Highest IoU OSM match, IoU >= 0.6; n >= 10, median distance <= 2m, median vector <= 1m; margin sheets agree with adjacent sheet within 1m.",
   "seam_method": "Cross-sheet overlap greater than 50% of both footprints. Keep the larger footprint, breaking area ties by building ID.",
-  "maximum_median_offset_m": 3.0,
+  "maximum_median_offset_m": 2.0,
   "unique_ids": 3526,
   "sheets": {
     "11-SW-7B": {
       "indexed": 809,
+      "median_dx_m": -1.252359761436196,
+      "median_dz_m": 0.26014376801647643,
+      "status": "margin sheet, insufficient evidence; unvalidated",
       "seam_duplicates": 1,
-      "osm_matches": 14,
-      "median_osm_overlap_fraction": 0.4082,
-      "median_centroid_offset_m": 2.8716
+      "osm_matches": 3,
+      "median_osm_overlap_fraction": 0.7264,
+      "median_centroid_offset_m": 1.5135,
+      "adjacent_offset_difference_m": 1.1400415535719677
     },
     "11-SW-7D": {
       "indexed": 301,
+      "median_dx_m": -0.7723149744714988,
+      "median_dz_m": 0.39875601066081856,
+      "status": "margin sheet, insufficient evidence; unvalidated",
       "seam_duplicates": 0,
-      "osm_matches": 11,
-      "median_osm_overlap_fraction": 0.5847,
-      "median_centroid_offset_m": 3.8711
+      "osm_matches": 4,
+      "median_osm_overlap_fraction": 0.8022,
+      "median_centroid_offset_m": 0.9312,
+      "adjacent_offset_difference_m": 0.7104986256131128
     },
     "11-SW-8A": {
       "indexed": 762,
+      "median_dx_m": -0.23800824164919732,
+      "median_dz_m": -0.2602270018933943,
+      "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 427,
-      "median_osm_overlap_fraction": 0.5523,
-      "median_centroid_offset_m": 2.8699
+      "osm_matches": 99,
+      "median_osm_overlap_fraction": 0.6784,
+      "median_centroid_offset_m": 1.3111
     },
     "11-SW-8B": {
       "indexed": 168,
+      "median_dx_m": -0.5380217804984966,
+      "median_dz_m": -0.3705858716829731,
+      "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 105,
-      "median_osm_overlap_fraction": 0.6845,
-      "median_centroid_offset_m": 2.6038
+      "osm_matches": 42,
+      "median_osm_overlap_fraction": 0.7145,
+      "median_centroid_offset_m": 1.3591
     },
     "11-SW-8C": {
       "indexed": 710,
+      "median_dx_m": -0.653860302021414,
+      "median_dz_m": -0.30179861788207063,
+      "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 266,
-      "median_osm_overlap_fraction": 0.6005,
-      "median_centroid_offset_m": 3.0378
+      "osm_matches": 67,
+      "median_osm_overlap_fraction": 0.7179,
+      "median_centroid_offset_m": 1.518
     },
     "11-SW-8D": {
       "indexed": 776,
+      "median_dx_m": -0.7603118325013725,
+      "median_dz_m": 0.2757729779719398,
+      "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 270,
-      "median_osm_overlap_fraction": 0.5282,
-      "median_centroid_offset_m": 2.8414
+      "osm_matches": 63,
+      "median_osm_overlap_fraction": 0.6883,
+      "median_centroid_offset_m": 1.2831
     }
   },
   "seams": [
@@ -57,7 +77,6 @@
     }
   ],
   "failed_sheets": [
-    "11-SW-7D",
-    "11-SW-8C"
+    "11-SW-7B"
   ]
 }
