@@ -2,7 +2,7 @@
 
 **Audience:** Codex Astra (the coding agent building the city). **Owner:** the game's designer.
 **Status:** v2, 2026-11-16. Replaces the "generate everything in GDScript" approach in [MAP_DESIGN.md](MAP_DESIGN.md) for *visual* city content. Roads, routing and collision stay as they are.
-> **Current milestone (2026-11-17): [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md).** Geometry only: rebuild all buildings from the six LandsD sheets. Lighting, materials, detail layer, props and heroes (§5–§7, most of §9.2, Phases 1–5 ordering) are **deferred** until the owner reviews it. The rest of this guide (rules, data, Blender/Godot specs, Don'ts) still applies.
+> **Current milestone (v2, 2026-11-18): [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md).** Geometry only: rebuild all buildings from the six LandsD sheets, after narrowing roads to measured street widths. Where this guide and that one disagree about roads or road clearance, **that one wins**. Lighting, materials, detail layer, props and heroes (§5–§7, most of §9.2, Phases 1–5 ordering) are **deferred** until the owner reviews it. The rest of this guide (rules, data, Blender/Godot specs, Don'ts) still applies.
 
 **Background and evidence** (screenshot-vs-photo comparison, other people's approaches, reusable tools/content, reference photos) is in [CITY_RESEARCH.md](CITY_RESEARCH.md). You do not need it to build; use it when a decision here needs justification or when you look for references.
 
@@ -24,7 +24,7 @@
 
 ## 2. Rules
 
-1. **Gameplay data stays in Godot.** `assets/map_data/district.json`, `scripts/district.gd` (`road_height`, `nearest_road`, `route`, stops…) and road collision are the source of truth. Do not change road geometry, stop positions or the 0.8× horizontal projection to suit art. If art needs a different road, ask the owner.
+1. **Gameplay data stays in Godot.** `assets/map_data/district.json`, `scripts/district.gd` (`road_height`, `nearest_road`, `route`, stops…) and road collision are the source of truth. Do not move road centrelines, change stop positions along the road or the 0.8× horizontal projection to suit art. Carriageway **widths** were narrowed to the measured street widths by owner decision (2026-11-18, [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md) §4 step 3); further road changes need the owner.
 2. **Do not extend `tools/build_city.gd`'s building code.** Keep its `terrain()`, `roads()`, markings, rails and stop furniture; its `building()` output is replaced by blocks and then removed. It remains the fallback only for areas without a Lands Department sheet yet.
 3. **Source of building geometry = Lands Department meshes** (§3). Detail on top (§5) and landmark work (§6) are authored in Blender. Every export is reproducible by a script (`blender --background --python …`, like `tools/build_bus.py`); sources live under `tools/source/city/`, outputs under `assets/city/`.
 4. **1 unit = 1 m, Y up in Godot, floor height 3.0 m.** Mind the axis mapping (§8.2).
@@ -55,7 +55,7 @@
 1. **Material.** Each glTF has one default material and `COLOR_0`. Assign our atlas/toon material (§9) to every mesh. Add UVs only where the atlas needs them (box-projected walls with per-floor repeat); that is an attribute change, not simplification.
 2. **Scale.** Real heights, but our horizontal projection is **0.8×**: scale x/z by 0.8, keep y (as `landsd_index.py` and the preview did).
 3. **Ground.** Surveyed ground differs from our smoothed terrain (`D.road_height`). Snap each building's base to game terrain and add a foundation skirt (§8.2). Do not edit the walls.
-4. **Road clearance.** Roads are widened, so some meshes will intrude into road corridors. **Do not move or shrink roads.** Test each building against the road corridor (as `tools/import_map.py` does). For the few that intrude, trim only the intruding part (Blender boolean/bisect) or, if cheaper, nudge the whole building out. Reuse the Hollywood regression (−266, 32) and the physical driving run (§10).
+4. **Road clearance.** Roads are first narrowed to measured street widths ([CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md) §4 step 3); after that only a few meshes intrude into the carriageway corridor (carriageway half-width + 0.3 m, no extra margin). Test each building against the road corridor (as `tools/import_map.py` does). For the few that intrude, trim only the intruding part (Blender boolean/bisect) or, if cheaper, nudge the whole building out. Reuse the Hollywood regression (−266, 32) and the physical driving run (§10).
 5. **Ignore** `INFRASTRUCTURE` and `TERRAIN(TB)`.
 6. **Group into street blocks** (§4). Merging meshes per block for draw-call reasons is encouraged, preserving each building's geometry.
 
@@ -234,7 +234,7 @@ Report failures honestly; don't claim a result you didn't measure.
 
 ## 12. Don'ts
 
-- Don't move/resize roads or stops for art.
+- Don't move road centrelines or stops, or widen roads, for art.
 - Don't pre-emptively simplify the LandsD meshes (§3).
 - Don't use Google 3D Tiles/photogrammetry/AI whole-city meshes, photo textures, or real logos/shop names.
 - Don't add hundreds of `Label3D` or thousands of individual `MeshInstance3D` props; use atlas signs and MultiMesh.

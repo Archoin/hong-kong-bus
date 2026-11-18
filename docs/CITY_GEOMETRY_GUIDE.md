@@ -1,106 +1,126 @@
-# City Geometry Rebuild — next step for Codex Astra
+# City Geometry Rebuild (v2) — for Codex Astra
 
-**Audience:** Codex Astra. **Owner decision (2026-11-17):** focus **only on building geometry** at this stage. **Lighting, atmosphere, materials, facade detail, signs and props are deferred.** This guide is the current milestone and takes priority over the phase order in [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) (which stays the long-term reference: rules, Blender/Godot specs, Don'ts).
+**Audience:** Codex Astra. **Status:** v2, 2026-11-18. **Replaces v1 (2026-11-17) entirely**; v1 stays in git history only. **Owner decisions:** (1) focus **only on building geometry**; lighting, atmosphere, materials, facade detail, signs and props are deferred. (2) **Narrow the roads to the measured width of the real streets** (approved 2026-11-18). This guide takes priority over the phase order in [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md), which stays the long-term reference for rules, specs and Don'ts.
 
-> **Goal:** replace *every* legacy OSM-extruded building with the surveyed Lands Department (LandsD) meshes, placed correctly on the existing roads and terrain, with proof by numbers and clay renders that the massing is right. No look work.
+> **Goal:** every in-bounds building in the game is the **surveyed Lands Department (LandsD) mesh**, placed correctly on the terrain and road network, essentially intact (not carved), proven by numbers and clay renders. No look work.
 
-## 1. In scope / out of scope
+## 0. What changed from v1, and why (owner review, 2026-11-18)
+
+Phase 0 used LandsD geometry for 11 buildings; v1's first run then stopped. The review found why:
+
+1. **v1's "never shrink roads" rule was the real problem.** The game's road widths are wider than the real streets: the measured wall-to-wall gap between LandsD buildings is 10.1 m on Bonham Strand (game road 13 m), 8.4 m on Wing Lok (13), 16.1 m on Des Voeux Road Central (23), 9.9 m on Hollywood Rd (13), 7.0 m on Wellington/Aberdeen (11.5). With Phase 0's extra 2 m margin, road clearance deleted **38 % of the footprint area of the 11 Bonham buildings** (up to 61 % of one); city-wide **22.6 % of all footprint area and 553 of 1,821 in-bounds buildings (>50 % each)** would be cut. The thin tall shafts in the Phase 0 captures are what survives. Reducing carriageway widths to 0.6× cuts the loss to 3.4 %.
+2. **v1's projection gate was a bad metric.** Centroid distance to the largest-overlap OSM polygon includes outline differences: sheet 8A, validated at ≈1 m, scored 2.87 m, and 7D/8C "failed" at 3.87/3.04 m. On strong matches (overlap-over-union ≥ 0.6) every sheet is 1.0–1.5 m with systematic offsets ≤ 0.8 m (§4 step 2). The alignment is fine; do not stop on it again.
+3. **82 % of the Phase 0 block's triangles were added props, and only 55 % of the surveyed triangles survived trimming.** Props are now switched off, and trimming should be rare.
+
+## 1. Scope
 
 | In scope | Out of scope (do not touch) |
 |---|---|
-| All LandsD buildings inside the playable bounds (+ ~150 m margin), built from the downloaded sheets, **meshes unmodified** except road clearance and foundation skirts | `Environment`, sky, fog, sun, shadows, tonemap, SSAO and any other lighting setting; `city_look.gd` look A/B; shaders |
-| Scale 0.8× horizontal, terrain snapping, road clearance, collision from footprints | Facade detail, shopfronts, signs, AC units, props, roof clutter, scaffolding, pavements, heroes' hand work |
-| Removing the legacy building pass and its 41 MB scene content | Roads, rails, stops, routing, `D.road_height`, trams, buses (unchanged: [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) rule 1) |
-| Verification scorecard, clay review renders, performance numbers | Simplification (only if the profiler demands it, [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) §3) |
+| All LandsD buildings inside the playable bounds (+ ~150 m margin), **meshes unmodified** except small road clearance and foundation skirts | `Environment`, sky, fog, sun, shadows, tonemap, SSAO and any lighting setting; `city_look.gd` looks A/B; shaders |
+| **Narrowing road carriageway widths** to the measured street widths (§4 step 3) | Facade detail, shopfronts, signs, AC units, props, roof clutter, scaffolding, decorative pavements, hand-modelled heroes |
+| 0.8× horizontal projection (unchanged), terrain snapping, collision from footprints | Road centrelines, projection, routing, `D.road_height`, trams, buses, stops' along-road positions (unchanged) |
+| Removing the legacy building pass and its 41 MB scene content | Simplification (only if the profiler demands it, [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) §3) |
+| Scorecard, clay review renders, performance numbers | Anything after the stop gate (§8) |
 
-The Phase 0 detail kit in `tools/city/build_blocks.py` (roof huts, shopfronts, AC, pavers, props) is **kept in the repo but switched off** (`--detail` flag, default off) so the six-sheet build is pure geometry. Bonham will therefore look plainer than the Phase 0 slice. That is expected; the detail layer returns on top of correct geometry later.
+The Phase 0 detail kit in `tools/city/build_blocks.py` stays in the repo behind a `--detail` flag, **default off**. Bonham will look plainer than the Phase 0 slice; the detail layer returns later on top of correct geometry.
 
 ## 2. Inputs
 
-Sheets are 1:1000 LandsD glTF sheets (≈750 × 600 m real, ≈600 × 480 m in game coordinates). Ranges below are in **game** coordinates (x east, z south); the playable bounds are x −560…560, z −330…330.
+LandsD 1:1000 sheets, zips in `tools/map_source/landsd/raw/<sheet>_GLTF0.zip` (Git LFS), provenance in `tools/map_source/landsd/SOURCE.md`. **Download nothing else.** Game coordinates (x east, z south); playable bounds x −560…560, z −330…330.
 
-| Sheet | Game x | Game z | Role | Status |
+| Sheet | Game x | Game z | Role | Buildings in zip |
 |---|---|---|---|---|
-| `11-SW-8A` | −522…78 | −383…99 | NW: Western Market, Bonham, Wing Lok, waterfront | in repo (Phase 0) |
-| `11-SW-8B` | 77…677 | −383…99 | NE: Central waterfront | fetched 2026-11-17 |
-| `11-SW-8C` | −522…78 | 99…582 | SW: Hollywood Rd, Cat St, Man Mo, PMQ hill | fetched 2026-11-17 |
-| `11-SW-8D` | 78…677 | 99…582 | SE: Central, SoHo slopes | fetched 2026-11-17 |
-| `11-SW-7B`, `11-SW-7D` | −1122…−522 | −383…582 | **West margin only:** just a ≈38 m strip lies inside the bounds; otherwise backdrop (Sai Ying Pun) | fetched 2026-11-17 |
+| `11-SW-8A` | −522…78 | −383…99 | NW: Western Market, Bonham, Wing Lok, waterfront | 762 |
+| `11-SW-8B` | 77…677 | −383…99 | NE: Central waterfront (mostly harbour) | 168 |
+| `11-SW-8C` | −522…78 | 99…582 | SW: Hollywood Rd, Cat St, Man Mo, PMQ hill | 710 |
+| `11-SW-8D` | 78…677 | 99…582 | SE: Central, SoHo slopes | 776 |
+| `11-SW-7B`, `7D` | −1122…−522 | −383…582 | West margin: only a ≈38 m strip is in bounds; otherwise backdrop | 809 / 301 |
 
-Together the six zips hold 3,526 building glTFs (8A 762, 8B 168, 8C 710, 8D 776, 7B 809, 7D 301); 8B is mostly harbour, and 7B/7D are mostly outside the bounds, so expect far fewer buildings inside the bounds than in the zips. Zips: `tools/map_source/landsd/raw/<sheet>_GLTF0.zip` (Git LFS). `tools/city/fetch_landsd.sh` fetched them politely (one at a time, resumable). **Do not download anything else.** Provenance and SHA-256 per sheet: `tools/map_source/landsd/SOURCE.md`.
+About 1,800 LandsD buildings fall inside the bounds. All six sheets are already indexed (`assets/map_data/landsd_<sheet>_index.json`, 3,526 unique ids, one seam duplicate recorded in `docs/city_projection_validation.json`).
 
-## 3. What Phase 0 built and what must change
+## 3. What Phase 0 built, and what must change
 
-Read these first: `tools/city/{landsd_index.py,landsd_to_blender.py,export_blocks.py,build_blocks.py,assemble_city.gd,build.sh}`, `scripts/city_district.gd`, `tests/test_city_blocks.gd`, `docs/CITY_PHASE0.md`. Known limitations to fix (each found in review):
+Read first: `tools/city/{landsd_index.py,landsd_to_blender.py,check_projection.py,export_blocks.py,build_blocks.py,assemble_city.gd,build.sh}`, `tools/import_map.py` (road widths, line ~64), `tools/build_city.gd`, `scripts/city_district.gd`, `tests/test_city_blocks.gd`, `docs/CITY_PHASE0.md`.
 
-1. **Hard-coded to one block / one sheet.** `build.sh`, `export_blocks.py` (a fixed x/z window around Bonham) and `build_blocks.py` (reads `bonham.json`) must become sheet- and block-generic.
-2. **Collision uses the convex hull** of each footprint (`export_blocks.py` writes `footprint = convex_hull`; `assemble_city.gd` builds prisms from it). Concave buildings (L-shapes, courtyards, podium + tower) get invisible walls. Collision must come from the **actual road-clipped footprint**, decomposed into convex pieces (`Geometry2D.decompose_polygon_in_convex` or ear-clipped prisms), with per-piece height.
-3. **One height sample per building.** `build_blocks.py` snaps the whole building to the terrain height at its root point with a fixed 3.5 m skirt. On slopes (Hollywood, Cat St, Mid-Levels) that leaves either floating corners or buried storeys. See §4 step 5.
-4. **`city_atlas.gdshader` uses `cull_disabled`.** That hides flipped normals and open shells. Geometry review must use back-face culling (§5).
-5. **Legacy adapter** `scripts/city_district.gd` loads the 41 MB legacy scene and filters triangles at startup. It was explicitly transitional. This milestone deletes it (§4 step 7).
-6. **Everything in one `city_index.json` with inline footprints.** At full scale split it: a small top-level index plus one JSON per block (`assets/city/blocks/<name>.json`).
-7. **Failure handling.** `build_blocks.py` raises on the first building whose height changed. With ~4,000 buildings, collect all failures into a report and stop only on *unexplained* ones; known exceptions live in `tools/source/city/exceptions.json` with a one-line reason each.
+1. **Hard-coded to one block / one sheet:** `build.sh`, `export_blocks.py` (a fixed window around Bonham), `build_blocks.py` (reads `bonham.json`). Make them generic.
+2. **Road clearance trims far too much** (§0): widths, plus a hard-coded `+2.0 m` margin in `export_blocks.py`. Fix the widths (step 3) and use only the carriageway plus 0.3 m.
+3. **Collision uses each footprint's convex hull** (`export_blocks.py` writes `convex_hull`; `assemble_city.gd` builds prisms from it) and so creates invisible walls at concave buildings. Use the actual clipped footprint decomposed into convex pieces.
+4. **One terrain sample and a fixed 3.5 m skirt** per building leaves floating corners or buried storeys on slopes.
+5. **`city_atlas.gdshader` uses `cull_disabled`,** hiding flipped faces and open shells. Geometry review needs back-face culling.
+6. **Legacy adapter** `scripts/city_district.gd` loads the 41 MB legacy scene and filters triangles at startup; it was transitional and is deleted in step 8.
+7. **One `city_index.json` with inline footprints.** Split into a small index plus one JSON per block.
+8. **Raises on the first failure.** Collect all failures into a report; stop only on unexplained ones; known exceptions go in `tools/source/city/exceptions.json` with a reason each.
 
 ## 4. Steps (in order; each ends with `./tests/run_checks.sh` green and a commit)
 
-1. **Extract and index all sheets.** Make `landsd_index.py` take a list of sheets (or `--all`); write `assets/map_data/landsd_<sheet>_index.json` for each. Assert **globally unique building ids** across sheets; report duplicates and buildings split at sheet seams (same footprint/overlap > 50 % in two sheets): keep one, record which.
-2. **Validate the projection per sheet** before building anything. For each sheet, compute the median centroid offset and polygon-overlap of LandsD footprints against OSM footprints (reuse the method behind `docs/city_height_comparison.json`). The HK80→WGS84 conversion is a constant-shift approximation validated only on 8A (≈0.5–1 m residual). Report per-sheet offsets; if any sheet's median offset exceeds 3 m, stop and report instead of fixing silently.
-3. **Select buildings.** Keep a building if its footprint intersects the playable bounds + 150 m. Ignore `INFRASTRUCTURE` and `TERRAIN(TB)` (see §7 for the infrastructure inventory).
-4. **Group into blocks.** Connected components of footprints buffered ~2 m, minus the widened road corridors, split on a 100 m grid when wider than ~120 m; name `block_<gx>_<gz>` by centroid, stable across rebuilds. Expect ~60–120 blocks. Persist the grouping in `tools/source/city/blocks/<name>.json`.
-5. **Build blocks (geometry only), generic and incremental.** For every block, in Blender background: import each building's glTF, apply the conversion below, merge into **one mesh per block** (one material: vertex colour = a stable per-building tint from the id so building boundaries are readable), export `assets/city/blocks/<name>.glb`. Skip blocks whose inputs are unchanged. Log time per block.
-   - **Scale:** x/z × 0.8, y unchanged; place at game (x, z) from the index.
-   - **Base height:** use the terrain height (`height_grid.json`, from `D.road_height`) at the **midpoint of the road-facing edge**, so the ground floor meets the pavement. Do not use the single root sample.
-   - **Skirt:** extrude the *clipped footprint* down to `min(terrain over the footprint) − 0.5 m` (never less than 3.5 m). Do not edit the walls.
-   - **Road clearance:** keep Phase 0's rule: bisect at road-corridor boundaries (open shells make volume booleans unreliable), never move or shrink roads. Nudge a whole building out only if bisecting fails, and record it.
-   - **Normals:** recalculate outward; report count of buildings with open shells or flipped faces (report only; do not repair unless the building is visibly broken in the clay render).
+1. **Index all sheets.** Done (`landsd_index.py --all`). Keep it reproducible.
+2. **Replace the projection gate** in `tools/city/check_projection.py`:
+   - For each LandsD footprint (after 0.8× scaling) find the OSM polygon with the highest overlap-over-union; keep pairs with **IoU ≥ 0.6**.
+   - Per sheet report pair count, median (dx, dz), median |d|.
+   - **Pass** when n ≥ 10, median |d| ≤ 2.0 m and |median (dx, dz)| ≤ 1.0 m. A sheet with n < 10 (7B, 7D) is "margin sheet, insufficient evidence": accept it if its offset agrees with the adjacent sheet within 1 m, and mark it unvalidated.
+   - Reference values from review: 8A n=99 |d| 1.31; 8B 42 / 1.36; 8C 67 / 1.52; 8D 64 / 1.24; 7B 3 / 1.51; 7D 4 / 0.99; offsets ≤ 0.8 m. Expect a pass. Apply no shift correction unless a systematic offset exceeds 1.0 m, and then report before applying.
+3. **Narrow the roads to measured widths** (owner-approved gameplay change):
+   - New `tools/city/measure_street_gaps.py`: for each road edge ≥ 6 m, cast rays ±40 m perpendicular from the midpoint against the LandsD footprints (all six sheets, 0.8× scaled); gap = nearest hit left + right; ignore edges where a side misses or the midpoint is inside a footprint. Aggregate by road name (n, median, p25, p75) into `docs/street_width_measurements.json`.
+   - **Width rule per road name:** `new = clamp(median_gap − 3.6, floor, old)`, where 3.6 m = two 1.8 m pavements. **Never widen.** Floors: **6.4 m** two-way street (two 3.2 m lanes; the bus is ≈2.5 m wide); **12.0 m** on tram streets (Des Voeux). If a name has < 5 valid edges, or gap/old width > 1.3, or gap < 6 m (plaza, reclamation, ray artefact), keep `old`.
+   - Expected results as a sanity check: Bonham Strand 13 → ≈6.5; Wing Lok 13 → 6.4; Des Voeux Road Central 23 → ≈12.5; Queen's Road Central 16 → ≈8.8; Hollywood Rd 13 → 6.4; Wellington/Aberdeen 11.5 → 6.4; Connaught Rd and outliers unchanged.
+   - Store the result in `assets/map_data/street_widths.json` (by road name, with the measurement that justified it). `tools/import_map.py` reads it instead of its hard-coded table and regenerates `district.json`. **Centrelines, nodes, routes and the stops' position along the road do not change.** Stop bays are recomputed from the new width: bus fully inside the carriageway, kerb side, ≥ 0.3 m from the kerb (the current `width/2 − 3.1` offset would put a stop on the centreline of a 6.4 m street). Check what else derives from `width`: pavement strip (`width + 3.8`), markings, road collision, terrain flattening (`roads_union`), tram rails, AI/rival lanes.
+   - Rebuild roads (`tools/build_city.gd`). Verify with the physical driving run (`tools/playtest.gd --policy=express --seed=20261113`) and the rival/tram behaviour. If it fails at the floors, raise them in 0.5 m steps and report to the owner. Commit `street_widths.json`, the measurements and before/after top-down captures.
+4. **Select buildings.** Keep a footprint that intersects the bounds + 150 m. Ignore `INFRASTRUCTURE` and `TERRAIN(TB)` (inventory in §7).
+5. **Group into blocks.** Connected components of footprints buffered ~2 m, minus the **new** carriageway corridors, split on a 100 m grid when wider than ~120 m; name `block_<gx>_<gz>` by centroid (stable). Expect ~60–120 blocks. Persist in `tools/source/city/blocks/<name>.json`.
+6. **Build blocks (geometry only), generic and incremental.** In Blender background, per block: import each building's glTF, apply the conversion below, merge into **one mesh per block** (one material, vertex colour = stable per-building tint from the id so boundaries read), export `assets/city/blocks/<name>.glb`. Skip unchanged blocks; log time per block.
+   - **Scale:** x/z × 0.8, y unchanged; place at the index's game (x, z).
+   - **Base height:** terrain height (`height_grid.json`) at the midpoint of the road-facing edge, so the ground floor meets the pavement.
+   - **Skirt:** extrude the clipped footprint down to `min(terrain over the footprint) − 0.5 m` (never less than 3.5 m). Do not edit the walls.
+   - **Road clearance:** corridor = **new carriageway half-width + 0.3 m** only (no pavement, no extra margin). Bisect at the corridor boundary (open shells make volume booleans unreliable). Never nudge a building unless bisecting fails; record it. Every building that still loses > 15 % of its footprint is listed with its cause (junction fan, plaza, etc.).
+   - **Normals:** recalculate outward; report buildings with open shells or flipped faces (report only; repair only if visibly broken in the clay render).
    - **Do not decimate.** Report triangles per block and in total.
-6. **Assemble.** `assemble_city.gd` (rendering on) instances all blocks into `scenes/city/district_blocks.tscn` and creates `BuildingCollision` from the clipped footprints (limitation 2). No distance culling of buildings in this milestone (skyline must read from far away); add `visibility_range` or occluders only if a measured frame-time failure requires it, and record it.
-7. **Remove the legacy building pass.** Change `tools/build_city.gd` so it generates terrain, roads, markings, rails, bridges/flyovers and stop furniture **without buildings** and without anything attached to legacy buildings (facade labels, AC, signs, roof clutter). Regenerate `scenes/district.tscn` (expect it to shrink from 41 MB to a few MB), delete `scripts/city_district.gd`, point `main.gd` at the building-free scene plus `district_blocks.tscn`. Keep non-building street furniture (stops, lamps, road signs) unless it intersects a block, and list what was dropped in `docs/VALIDATION.md`.
-8. **Review and scorecard** (§5, §6), then stop.
+7. **Assemble.** `assemble_city.gd` (rendering on) instances all blocks into `scenes/city/district_blocks.tscn` and creates `BuildingCollision` from the clipped footprints (§3.3). No distance culling of buildings (the skyline must read from far away); add visibility ranges/occluders only after a measured frame-time failure, and record it.
+8. **Remove the legacy building pass.** `tools/build_city.gd` generates terrain, roads, markings, rails, flyovers and stop furniture **without buildings** and without anything attached to them (facade labels, AC, signs, roof clutter). Regenerate `scenes/district.tscn` (expect a few MB, down from 41 MB), delete `scripts/city_district.gd`, point `main.gd` at the building-free scene plus `district_blocks.tscn`. Keep non-building street furniture (stops, lamps, road signs) unless it intersects a block; list what was dropped in `docs/VALIDATION.md`.
+9. **Review and scorecard** (§5, §6), then stop.
 
 ## 5. Clay review mode (geometry evidence)
 
-Add `--city-clay` to the existing review/capture tooling. It overrides materials with one matte grey (vertex tint kept), **back-face culling on**, and uses a **review-local** neutral `Environment` and light. It must not change the game's own lighting or look A/B. Fixed captures into `captures/city_geometry/` (git-ignored, like `captures/city_v0/`):
+Add `--city-clay` to the review/capture tooling: one matte grey material (vertex tint kept), **back-face culling on**, a **review-local** neutral `Environment` and light. It must not change the game's own lighting or looks A/B. Captures into `captures/city_geometry/` (git-ignored):
 
-- Top-down (orthographic) per sheet, with OSM roads and building footprints drawn as an overlay version, so alignment errors are visible.
-- Oblique from the harbour (north) for the whole skyline; the same from the south (hill side).
-- Street-level at all 12 stops, along the Des Voeux tram spine, Hollywood Rd uphill, and the Bonham/Wing Lok block (compare with `captures/landsd/westernmkt_oblique.png`, the raw data preview).
-- Close-ups of anything the scorecard flags (floating corners, intrusions, seams between sheets).
+- Orthographic top-down per sheet, plus an overlay version with OSM footprints and the new road corridors, so alignment and trimming are visible.
+- Oblique from the harbour (north) and from the hill side (south).
+- Street level at all 12 stops, the Des Voeux tram spine, Hollywood Rd uphill, the Bonham/Wing Lok block (compare with `captures/landsd/westernmkt_oblique.png`).
+- Close-ups of anything flagged by the scorecard.
 
 Compose labelled boards with `tools/city/compose_review.py`.
 
-## 6. Acceptance scorecard (write it into `docs/VALIDATION.md`; report every line honestly)
+## 6. Acceptance scorecard (write into `docs/VALIDATION.md`; report every line honestly)
 
 | # | Check | Pass when |
 |---|---|---|
-| 1 | Sheets ingested | 6/6 sheets indexed; building counts per sheet listed; ids unique (duplicates/seams reported) |
-| 2 | Projection per sheet | median OSM-overlap/offset per sheet reported; all ≤ 3 m, else stop and report |
-| 3 | Coverage | 100 % of buildings in bounds + margin are built, or listed in `exceptions.json` with reasons |
-| 4 | Heights | built height = surveyed height ± 1.5 m for every building |
-| 5 | Ground contact | per building, max floating gap (base above terrain at any footprint sample) = 0 after the skirt; list buildings whose skirt exceeded 5 m (steep sites) |
-| 6 | Road clearance | no building geometry or collision intrudes any road corridor (Hollywood regression at (−266, 32)); trimmed area and nudged buildings listed |
-| 7 | Stops and spawn | ≥ 2.5 m clearance at all 12 stops and the bus spawn |
-| 8 | Collision | built from clipped footprints; no convex-hull walls; a test that drives past a concave building and a courtyard |
-| 9 | Landmarks | each landmark in `district.json` (Western Market, The Center, PMQ, Man Mo Temple, Central Market) and each Tier A hero in [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) §6 that lies inside the bounds has a LandsD building within 15 m of its OSM position; heights listed, any gap reported |
-| 10 | Mesh health | counts of open shells, flipped faces, duplicate/overlapping buildings (report; overlaps between podium and tower parts are expected) |
-| 11 | Legacy removed | no legacy building geometry left; `district.tscn` size before/after; list of dropped legacy objects |
-| 12 | Gameplay unchanged | `./tests/run_checks.sh` green; physical driving run (`tools/playtest.gd --policy=express --seed=20261113`) reproduces the baseline in `docs/VALIDATION.md` (48 deliveries, 0 collisions, 0 recoveries) or differences are explained |
-| 13 | Performance | triangles, draw calls, median and p95 frame time at the fixed shots, standalone build, Forward+; total GLB size and the largest block. If 60 fps fails, apply the §3 remedies in [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) in order and record the measurement that justified each |
-| 14 | Reproducibility | one command (`tools/city/build.sh`) rebuilds everything from the committed zips; running it twice gives identical GLBs |
+| 1 | Sheets ingested | 6/6 indexed; counts per sheet; ids unique; seam duplicates listed |
+| 2 | Projection | strong-match method (§4 step 2) per sheet, all within limits or marked margin/unvalidated |
+| 3 | Street widths | `street_width_measurements.json` and `street_widths.json` committed; before/after widths per road name; nothing widened; floors respected |
+| 4 | Building loss to roads | footprint area inside the new carriageway corridors **≤ 5 %** of total in-bounds footprint area; **≤ 60** buildings lose > 30 %, each listed with its cause; no building nudged without a record |
+| 5 | Coverage | 100 % of in-bounds buildings built, or listed in `exceptions.json` with reasons |
+| 6 | Heights | built height = surveyed height ± 1.5 m for every building |
+| 7 | Ground contact | no floating gap (base above terrain at any footprint sample) after the skirt; buildings with skirt > 5 m listed |
+| 8 | Stops and spawn | bus bays inside the new carriageways; ≥ 2.5 m clearance from any building at all 12 stops and the spawn |
+| 9 | Collision | from clipped footprints, no convex-hull walls; test drives past a concave building and a courtyard |
+| 10 | Landmarks | each landmark in `district.json` and each Tier A hero ([CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) §6) inside the bounds has a LandsD building within 15 m of its OSM position; heights listed, gaps reported |
+| 11 | Mesh health | open shells, flipped faces, overlapping buildings counted (report) |
+| 12 | Legacy removed | no legacy building geometry; `district.tscn` size before/after; dropped objects listed |
+| 13 | Gameplay | `./tests/run_checks.sh` green; physical driving run reproduces the baseline in `docs/VALIDATION.md` (48 deliveries, 0 collisions, 0 recoveries) or differences are explained (route lengths do not change; narrower roads may) |
+| 14 | Performance | triangles, draw calls, median and p95 frame time at the fixed shots, standalone build, Forward+; total GLB size, largest block. If 60 fps fails, apply the [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) §3 remedies in order and record each measurement |
+| 15 | Reproducibility | `tools/city/build.sh` rebuilds everything from the committed zips; running it twice gives identical GLBs |
 
-## 7. Notes and optional inventory
+## 7. Notes
 
-- **Seams and sheet edges:** sheets can cut buildings or contain a building twice. Handle in step 1; do not hide it.
-- **`INFRASTRUCTURE` meshes** (11 per sheet; e.g. flyovers, footbridges; up to 13k triangles each): not built in this milestone. Produce a small table (id, bounding box in game coordinates, triangles, matching game flyover if any) in `docs/VALIDATION.md` so the owner can decide later.
-- **`TERRAIN(TB)`** is a regional tile (≈176k triangles, 35 MB aerial JPG, coarse spacing). Ignore for now.
-- **Size and LFS:** report the total size of committed GLBs and zips. If GLBs total more than ~200 MB or any block exceeds ~10 MB, tell the owner before committing (LFS quota). The extracted sheets stay git-ignored.
-- **Do not simplify** meshes pre-emptively. Do not change the 0.8× scale. Do not move roads or stops.
-- Missing a building you expect (e.g. a landmark)? Check the clay render and the id lookup first; report the gap instead of hand-modelling it.
+- **Seams and sheet edges:** handle in step 1 (done) and watch for them in the clay renders.
+- **`INFRASTRUCTURE` meshes** (11 per sheet; flyovers, footbridges, up to 13k triangles each) are not built now. Put a table (id, bounding box in game coordinates, triangles, matching game flyover if any) in `docs/VALIDATION.md` for the owner.
+- **`TERRAIN(TB)`** is a coarse regional tile with a 35 MB aerial JPG. Ignore.
+- **Size and LFS:** report total committed GLB and zip sizes. If GLBs exceed ~200 MB or any block ~10 MB, tell the owner before committing. Extracted sheets stay git-ignored.
+- A missing expected building (e.g. a landmark): check the clay render and the id lookup, report it, do not hand-model it.
 
 ## 8. Deliverables and stop gate
 
-Commits (LFS for GLBs/zips): generic pipeline, six-sheet blocks, assembled scene, legacy removal, tests, scorecard in `docs/VALIDATION.md`, clay boards in `captures/city_geometry/`, a short `docs/CITY_GEOMETRY.md` (how to rebuild; what was dropped; what is deferred), README attribution line for the LandsD data. **Then STOP** and show the owner the clay boards and the scorecard. The owner decides the next milestone (facade/detail layer, lighting, heroes). Do not start it.
+Commits (LFS for GLBs/zips): generic pipeline, new projection check, street-width measurement and widths, six-sheet blocks, assembled scene, legacy removal, tests, scorecard, `docs/CITY_GEOMETRY.md` (how to rebuild; what was dropped; what is deferred), README attribution for the LandsD data. Clay boards in `captures/city_geometry/`. **Then STOP** and show the owner the boards and the scorecard. Do not start facade, lighting or hero work.
 
 ## 9. Don'ts
 
-Don't touch lighting, fog, sky, tonemap, shaders or the A/B looks. Don't add detail or props. Don't simplify before measuring. Don't edit the LandsD walls. Don't move roads. Don't download more data or re-download what is in the repo. Don't commit giant generated `.tscn` files. Don't claim a check passed without the number.
+Don't touch lighting, fog, sky, tonemap, shaders or the A/B looks. Don't add detail or props. Don't pre-emptively simplify. Don't edit LandsD walls. Don't widen any road, move any centreline, change the 0.8× scale or the stops' along-road positions. Don't download more data. Don't commit giant generated `.tscn` files. If a check fails, report it with the numbers next to the reference values and keep working on steps that do not depend on it. Don't claim a check passed without the number.
