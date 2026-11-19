@@ -66,7 +66,13 @@ func _ready():
 	configure_input()
 	if "--test-mode" in OS.get_cmdline_user_args(): save_path = "user://garage_test.cfg"
 	load_progress()
-	add_child(preload("res://scripts/city_district.gd").instantiate())
+	var district: Node3D = load("res://scenes/district.tscn").instantiate()
+	add_child(district)
+	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
+	district.add_child(blocks)
+	var look_target := Node3D.new()
+	preload("res://scripts/city_look.gd").apply(look_target, district.find_children("*","WorldEnvironment",true,false)[0], district.find_children("*","DirectionalLight3D",true,false)[0], "a", false)
+	look_target.free()
 	player = Minibus.new()
 	player.name = "PlayerMinibus"
 	add_child(player)

@@ -1,0 +1,19 @@
+{
+  "nodes_unchanged": true,
+  "centrelines_unchanged": true,
+  "tram_route_unchanged": true,
+  "spawn_unchanged": false,
+  "maximum_stop_along_road_drift_m": 0.007987399999985545,
+  "terrain_unchanged": true,
+  "spawn_before": [
+    -95.72829,
+    18.242402146086345,
+    -111.94707
+  ],
+  "spawn_after": [
+    -97.24284856763427,
+    18.934774945582987,
+    -105.62790054552595
+  ],
+  "spawn_change": "Lateral pullout clamped from 10.444m off centreline to 3.946m; along-road station preserved."
+}

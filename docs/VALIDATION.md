@@ -1,49 +1,106 @@
-# City geometry rebuild — projection gate
+# City geometry v2 — review gate, 2026-11-19
 
-On **2026-11-17**, all six committed LandsD sheets indexed locally. The projection check stopped the rebuild before block generation because **11-SW-7D** and **11-SW-8C** exceeded the **3 m** median centroid-offset limit in the [city geometry guide](CITY_GEOMETRY_GUIDE.md).
+The map has been rebuilt from six local LandsD sheets, with **2,539 surveyed buildings in 117 blocks**. This is a geometry review candidate. **Acceptance is not green:** road loss, surveyed height retention, several landmark anchors and the full-bus driving baseline still fail. No facade, hero, lighting, shader or atmosphere work was started.
 
-| Sheet | Buildings indexed | OSM matches | Median survey footprint overlap | Median centroid offset (game m) |
-|---|---:|---:|---:|---:|
-| 11-SW-7B | 809 | 14 | 40.82% | 2.8716 |
-| 11-SW-7D | 301 | 11 | 58.47% | **3.8711** |
-| 11-SW-8A | 762 | 427 | 55.23% | 2.8699 |
-| 11-SW-8B | 168 | 105 | 68.45% | 2.6038 |
-| 11-SW-8C | 710 | 266 | 60.05% | **3.0378** |
-| 11-SW-8D | 776 | 270 | 52.82% | 2.8414 |
+## Acceptance scorecard
 
-For each surveyed footprint, the check uses the OSM polygon with the largest intersection, requiring at least 1 m² and 20% of the surveyed footprint. The centroid distance includes differences in footprint outlines. The two western sheets have few matches because the local OSM dataset covers only a narrow strip of those sheets.
-
-There are **3,526 unique IDs** and one cross-sheet pair with overlap above 50% of both footprints. The seam audit retains the larger 7D footprint `B327801619501063C0` and excludes 7B `B327761620002063C0` from matching. Their intersection covers **90.25%** of the larger footprint. The source indices retain both for traceability. [Machine-readable report](city_projection_validation.json)
-
-### Reproduce the projection check
-
-```sh
-python3 -I tools/city/landsd_index.py --all
-/path/to/city-venv/bin/python tools/city/check_projection.py
-```
-
-Use a Python environment with Shapely from `tools/city/requirements.txt`. The check writes the report before returning a nonzero exit code if any sheet exceeds the limit or has no OSM match.
-
-### Acceptance scorecard
-
-| # | Check | Result |
+| # | Check | Measured result |
 |---|---|---|
-| 1 | Sheets ingested | Pass. 6/6 sheets, 3,526 unique IDs, one cross-sheet pair recorded. The committed ZIPs total 330,645,380 bytes. |
-| 2 | Projection per sheet | Fail. Two sheets exceed 3 m. |
-| 3 | Coverage | Pending projection clearance. |
-| 4 | Heights | Pending block generation. |
-| 5 | Ground contact | Pending foundation generation. |
-| 6 | Road clearance | Pending road clipping. |
-| 7 | Stops and spawn | Pending full-city geometry. |
-| 8 | Collision | Pending block assembly and driving checks. |
-| 9 | Landmarks | Pending full-city coverage check. |
-| 10 | Mesh health | Seam audit completed. Open shells, flipped faces and other overlaps remain pending. |
-| 11 | Legacy removed | Pending. `district.tscn` is still 41,654,748 bytes. |
-| 12 | Gameplay unchanged | Existing Bonham build passed `./tests/run_checks.sh` with 37,771 checks and zero failures. Full-city physical driving remains pending. |
-| 13 | Performance | Pending standalone rebuild and clay captures. |
-| 14 | Reproducibility | Full-city GLB generation and repeat comparison pending. |
+| 1 | Sheets ingested | **Pass:** 6/6, 3,526 unique IDs. Counts: 7B 809; 7D 301; 8A 762; 8B 168; 8C 710; 8D 776. One cross-sheet duplicate retained in the seam report and excluded from selection. |
+| 2 | Projection | **Pass with unvalidated margins:** four main sheets meet n≥10, median distance≤2m and median vector≤1m; 7B/7D agree with their neighbours within 1m. Table below. No shifts applied. |
+| 3 | Street widths | **Pass with documented driving trial:** 40/83 road names narrowed, none widened. Two-way minimum raised once from 6.4 to **6.9m** after the failed physical run, as allowed by step 3; tram floor 12m. Full measurements and per-name old/new widths below. |
+| 4 | Building loss to roads | **Fail:** 7.686% (27066.7/352153.2m²), versus ≤5%. **176** in-bounds buildings lose >30%, versus ≤60; this includes fully covered exceptions. Every >15% case and intersecting road/cause is listed in `city_geometry_selection.json`. Zero nudges. |
+| 5 | Coverage | **Accounted, with exceptions:** 2550 selected in bounds +150m; 2539 exported; 11 wholly inside road corridors listed in `exceptions.json`. 1821 surveyed footprints intersect playable bounds. Exceptions are omissions, not successful geometry retention. |
+| 6 | Heights | **Fail:** 13 buildings exceed ±1.5m after clearance removes surveyed extrema. Every original/built height is in per-block manifests; failing IDs and values in `city_mesh_failures.json` and `exceptions.json`. |
+| 7 | Ground contact | **Numeric pass:** foundation bottom ≤ minimum sampled terrain−0.5m and depth≥3.5m for every exported building. 18 skirts exceed 5m and are listed. Samples include footprint vertices and interior 2m grid points; margin terrain sampling clamps to the playable grid. This is not exhaustive visual proof for every corner. |
+| 8 | Stops and spawn | **Pass numerically:** all 12 bays + spawn ≥2.5m from clipped survey. Bays reserve 1.05m from nominal kerb to a 2.5m-wide bus; 2.8m bay paint fits. Spawn pulled laterally inside the narrowed carriageway, along-road station retained. Stops' maximum along-road rounding drift 0.0080m. |
+| 9 | Collision | **Pass for exact footprint coverage:** zero convex-partition mismatches or nonconvex pieces. 35,947 authored convex shapes preserve holes and concavities. Two 1m physical probes sweep through a surveyed concavity and Central Market courtyard without collision. Full-size bus traversability is separately limited by the failed driving result; the probe is not a bus driving test. |
+| 10 | Landmarks | **Partial:** all five named `district.json` anchors have a survey footprint within 15m (table below). Tier A local OSM audit has 4 distance failures among 32 POI/outline anchors: Hollywood Road Park and three ferry POIs. Park gate/pavilions, MTR vent identity and seafood corner identity remain unvalidated; no substitutes hand-modelled. |
+| 11 | Mesh health | **Reported:** 2525 open-shell source buildings; 34059 faces reoriented by normal recalculation; 938 overlapping footprint pairs >0.1m² (includes legitimate podium/tower stacking, not a 3D intersection test). Back-face-culling clay views reviewed; no blanket shell repair. |
+| 12 | Legacy removed | **Pass:** old building pass, landmark replacements, fake boundary/Kowloon buildings and runtime adapter removed. `district.tscn`: 41,654,748 → 258,828 bytes; building instance scene 57,678 bytes. Meshes/collisions are external binary assets, not giant generated text. 220 intersecting furniture boxes/labels dropped with positions/sizes recorded. |
+| 13 | Gameplay | **Automated checks pass (55,900 checks, zero failures); physical baseline fails.** 6.4m trial: 13 deliveries / 16 collisions / 8 recoveries. Final 6.9m trial with junction and bay fixes: **34 / 18 / 8**, versus **48 / 0 / 0**. Existing digital driver catches surveyed street corners and approaches. Rival fares: 1110 / 1684 / 931; trams still use the unchanged rail route. No routing/controller changes made to hide the regression. |
+| 14 | Performance | **Pass on tested machine:** standalone macOS debug, Godot 4.6.1, Metal Forward+, M5 Pro, 1440×900. 35 fixed views, 30 warmup +60 timed frames each; median 7.799–8.307ms; worst p95 9.621ms. Exported triangles **2,445,835**. GLBs **218,890,648 bytes (208.8MiB)**; largest `block_6_4` **20,956,640 bytes**. Size thresholds exceeded and reported before commit. No simplification, auto LODs or distance culling. |
+| 15 | Reproducibility | **Pass for GLBs:** all 117 SHA-256 hashes identical after forced second Blender export. Documented full pipeline also retains those hashes. Hashes include source glTF and buffers; unchanged blocks skip. Full local rebuild command and checks exercised. |
+
+## Evidence and interpretation
+
+The strong-match projection report changes when `import_map.py` regenerates its OSM comparison footprints using narrower roads. On the original widened-road dataset, 7B had only three matches and a 1.14m neighbour-offset difference; this historical discrepancy is recorded. On the regenerated dataset it has four matches and falls within the 1m margin rule. It remains **unvalidated**, not promoted to a validated sheet.
+
+| Sheet | Indexed | Strong pairs | Median dx/dz (m) | Median distance (m) | Status |
+|---|---:|---:|---|---:|---|
+| 11-SW-7B | 809 | 4 | -0.926, -0.014 | 1.566 | margin sheet, insufficient evidence; unvalidated |
+| 11-SW-7D | 301 | 4 | -0.772, 0.399 | 0.931 | margin sheet, insufficient evidence; unvalidated |
+| 11-SW-8A | 762 | 206 | -0.294, -0.048 | 1.061 | validated |
+| 11-SW-8B | 168 | 57 | -0.475, -0.356 | 1.237 | validated |
+| 11-SW-8C | 710 | 81 | -0.661, -0.302 | 1.294 | validated |
+| 11-SW-8D | 776 | 116 | -0.882, 0.276 | 1.380 | validated |
+
+Road centrelines, graph nodes, tram route and terrain are byte-equivalent as JSON values to the previous map. Only lateral stop/spawn placement changed. See [network invariance](city_network_invariance.json). Round corridor ends close otherwise-untrimmed junction wedges; this increases reported loss slightly and avoids residual invisible corner walls.
+
+| Road | Before (m) | After (m) | Samples | Median wall gap (m) |
+|---|---:|---:|---:|---:|
+| Aberdeen Street | 11.500 | 6.900 | 19 | 7.040 |
+| Bonham Strand | 13.000 | 6.900 | 33 | 9.185 |
+| Bonham Strand West | 11.500 | 6.900 | 13 | 8.054 |
+| Bridges Street | 11.500 | 6.900 | 18 | 9.242 |
+| Caine Road | 11.500 | 11.245 | 15 | 14.845 |
+| Cleverly Street | 11.500 | 6.900 | 13 | 7.467 |
+| Des Voeux Road Central | 23.000 | 12.492 | 105 | 16.092 |
+| Des Voeux Road West | 23.000 | 12.145 | 38 | 15.745 |
+| Gage Street | 11.500 | 6.900 | 10 | 9.312 |
+| Harbour View Street | 11.500 | 7.761 | 7 | 11.361 |
+| Hillier Street | 11.500 | 6.900 | 16 | 6.495 |
+| Hollywood Road | 13.000 | 6.900 | 45 | 9.842 |
+| Jervois Street | 13.000 | 6.900 | 21 | 8.493 |
+| Jubilee Street | 11.500 | 6.900 | 12 | 9.072 |
+| Kau U Fong | 11.500 | 7.318 | 8 | 10.918 |
+| Ko Shing Street | 11.500 | 6.900 | 12 | 7.145 |
+| Lok Ku Road | 11.500 | 9.986 | 12 | 13.586 |
+| Lyndhurst Terrace | 11.500 | 7.262 | 14 | 10.862 |
+| Mercer Street | 11.500 | 6.900 | 5 | 6.717 |
+| Morrison Street | 11.500 | 10.414 | 12 | 14.014 |
+| New Street | 11.500 | 6.900 | 10 | 6.669 |
+| Peel Street | 11.500 | 6.900 | 12 | 6.286 |
+| Po Yan Street | 11.500 | 6.900 | 7 | 9.060 |
+| Possession Street | 11.500 | 8.141 | 5 | 11.741 |
+| Pottinger Street | 11.500 | 6.900 | 10 | 8.037 |
+| Queen Street | 11.500 | 7.156 | 7 | 10.756 |
+| Queen Victoria Street | 11.500 | 6.900 | 10 | 9.596 |
+| Queen's Road Central | 16.000 | 8.843 | 61 | 12.443 |
+| Queen's Road West | 16.000 | 7.516 | 24 | 11.116 |
+| Rumsey Street | 11.500 | 6.900 | 5 | 9.061 |
+| Sai Street | 11.500 | 6.900 | 5 | 6.073 |
+| Square Street | 11.500 | 6.900 | 9 | 6.043 |
+| Stanley Street | 11.500 | 6.900 | 12 | 6.363 |
+| Staunton Street | 11.500 | 6.900 | 15 | 10.228 |
+| Sutherland Street | 11.500 | 6.900 | 8 | 6.889 |
+| Tai Ping Shan Street | 11.500 | 6.900 | 12 | 7.032 |
+| Tung Street | 11.500 | 6.900 | 5 | 7.117 |
+| Wellington Street | 11.500 | 6.900 | 21 | 6.974 |
+| Wilmer Street | 11.500 | 6.900 | 7 | 6.407 |
+| Wing Lok Street | 13.000 | 6.900 | 43 | 8.197 |
+
+Unchanged roads and rejected/outlier measurements are retained in [street_widths.json](../assets/map_data/street_widths.json) and [measurements](street_width_measurements.json). Further widening trades driving clearance against additional survey loss; it is not silently applied past the first documented 0.5m trial.
+
+| Landmark | LandsD ID | Distance (m) | Survey height (m) |
+|---|---|---:|---:|
+| Western Market | B335321647401063C0 | 0.00 | 20.75 |
+| The Center | B339821618801063C0 | 0.00 | 346.67 |
+| PMQ | B336681604701063C0 | 0.00 | 33.27 |
+| Man Mo Temple | B334991609102063C0 | 12.85 | 18.97 |
+| Central Market | B340941615601063C0 | 2.39 | 23.54 |
+
+All height failures, skirts over 5m, stop distances, overlapping footprint pairs and mesh counts: [geometry audit](city_geometry_audit.json). Per-shot triangles and draw calls: [performance](city_geometry_performance.json). Driving runs: [trial summary](city_driving_trials.json). Fully removed buildings and known height/size issues: [exceptions](../tools/source/city/exceptions.json). Furniture omissions: [dropped objects](city_dropped_furniture.json).
+
+Raw committed ZIPs total **330,645,380 bytes**. The infrastructure inventory contains **110 local files** (more than the guide's approximate 11-per-sheet count); all are excluded from this building pass. [Full infrastructure table](city_infrastructure_inventory.json) records ID, sheet, game bounds, triangles and unresolved game-flyover matching. `TERRAIN(TB)` and aerial imagery were not used.
+
+Review boards (git-ignored): `captures/city_geometry/overview_board.png`, `street_board.png`, `sheet_board.png`, `overlay_board.png`, `road_width_board.png`, and the complete 424-target `flags/` capture set with labelled boards. The ferry approach faces nearby surveyed structures; the camera record is retained rather than hiding that constrained approach. The fixed Hollywood camera was moved onto the road for a valid uphill view after its old coordinate landed inside the expanded survey.
+
+Stop here for owner geometry/gameplay review. Facades, signs, roof detail, heroes, lighting and atmosphere remain deferred. Rebuild instructions: [CITY_GEOMETRY.md](CITY_GEOMETRY.md).
 
 ---
+
+# Historical Phase 0 evidence (not current acceptance)
 
 # Validation — Forward+ / Bonham review candidate
 

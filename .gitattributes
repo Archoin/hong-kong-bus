@@ -4,3 +4,6 @@ tools/map_source/landsd/raw/*.zip filter=lfs diff=lfs merge=lfs -text
 assets/city/**/*.glb filter=lfs diff=lfs merge=lfs -text
 assets/city/**/*.png filter=lfs diff=lfs merge=lfs -text
 tools/source/city/**/*.glb filter=lfs diff=lfs merge=lfs -text
+
+assets/city/**/*.res filter=lfs diff=lfs merge=lfs -text
+assets/city/**/*.scn filter=lfs diff=lfs merge=lfs -text

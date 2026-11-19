@@ -14,5 +14,25 @@ def sheet(files,labels,path,rows):
         im=Image.open(file).convert('RGB').resize((720,450),Image.Resampling.LANCZOS)
         result.paste(im,(x,y+40))
     result.save(path)
-sheet([OUT/f'bonham_reverse_{look}_{time}.png' for time in ['day','night'] for look in ['a','b']],['A · Flat toon / day','B · Brushed / day','A · Flat toon / night','B · Brushed / night'],OUT/'look_comparison.png',2)
-sheet([OUT/'compatibility/map_bonham.png',OUT/'forward_plus/map_bonham.png'],['Existing city · Compatibility','Existing city · Forward+'],OUT/'renderer_comparison.png',1)
+if __name__=='__main__':
+    import argparse, math
+    parser=argparse.ArgumentParser();parser.add_argument('--city-clay',action='store_true');args=parser.parse_args()
+    if args.city_clay:
+        OUT=ROOT/'captures/city_geometry'
+        for name,pattern in [('street_board','stop_*_clay_day.png'),('sheet_board','sheet_*_clay_day.png'),('overlay_board','overlay_*.png')]:
+            files=sorted(OUT.glob(pattern))
+            if files:sheet(files,[p.stem for p in files],OUT/(name+'.png'),math.ceil(len(files)/2))
+        files=[OUT/(n+'_clay_day.png') for n in ['harbour','hill','bonham_reverse','hollywood','tram','overview']]
+        sheet(files,[p.stem for p in files],OUT/'overview_board.png',3)
+        sheet([OUT/'roads_before.png',OUT/'roads_after.png'],['Original widths','Measured widths'],OUT/'road_width_board.png',1)
+        import json
+        reasons={r['id']: ', '.join(r['reasons']) for r in json.loads((ROOT/'assets/city/review_flags.json').read_text())}
+        files=sorted((OUT/'flags').glob('flag_*_clay_day.png'))
+        for start in range(0,len(files),12):
+            group=files[start:start+12]
+            labels=[p.stem.removeprefix('flag_').removesuffix('_clay_day') for p in group]
+            labels=[label+' · '+reasons.get(label,'') for label in labels]
+            sheet(group,labels,OUT/'flags'/('board_%02d.png'%(start//12+1)),math.ceil(len(group)/2))
+
+    else:
+        sheet([OUT/f'bonham_reverse_{look}_{time}.png' for time in ['day','night'] for look in ['a','b']],['A · Flat toon / day','B · Brushed / day','A · Flat toon / night','B · Brushed / night'],OUT/'look_comparison.png',2)

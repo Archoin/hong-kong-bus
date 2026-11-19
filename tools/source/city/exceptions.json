@@ -1,0 +1,168 @@
+{
+  "buildings": [
+    {
+      "id": "B329591661601063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-7B",
+      "in_bounds": true
+    },
+    {
+      "id": "B330141623501063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8A",
+      "in_bounds": true
+    },
+    {
+      "id": "B332321664101063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8A",
+      "in_bounds": true
+    },
+    {
+      "id": "B333661655802063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8A",
+      "in_bounds": true
+    },
+    {
+      "id": "B335241652401063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8A",
+      "in_bounds": true
+    },
+    {
+      "id": "B335641656901063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8A",
+      "in_bounds": true
+    },
+    {
+      "id": "B339201639102063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8B",
+      "in_bounds": true
+    },
+    {
+      "id": "B340661630501063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8B",
+      "in_bounds": true
+    },
+    {
+      "id": "B333671611402063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8C",
+      "in_bounds": true
+    },
+    {
+      "id": "B337771591801063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8D",
+      "in_bounds": true
+    },
+    {
+      "id": "B342151611801063C0",
+      "reason": "Entire survey footprint intersects retained carriageway corridor",
+      "sheet": "11-SW-8D",
+      "in_bounds": true
+    }
+  ],
+  "projection": [
+    {
+      "sheet": "11-SW-7B",
+      "reason": "Three strong matches; median offset differs from 8A by 1.14m against 1m gate. No correction applied; unvalidated margin."
+    }
+  ],
+  "height_losses": [
+    {
+      "id": "B336221648701063C0",
+      "survey": 111.06,
+      "built": 97.1950055360794,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B335571605802063C0",
+      "survey": 9.1,
+      "built": 7.372956275939941,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B335051658601063C0",
+      "survey": 9.04,
+      "built": 6.1532299518585205,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B333121620801063C0",
+      "survey": 22.67,
+      "built": 20.975668907165527,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B332331658301063C0",
+      "survey": 113.04,
+      "built": 102.31899833679199,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B332581657901063C0",
+      "survey": 75.06,
+      "built": 71.90300273895264,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B331281613301063C0",
+      "survey": 64.75,
+      "built": 62.399003982543945,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B330931622001063C0",
+      "survey": 100.93,
+      "built": 99.149010181427,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B331161611702063C0",
+      "survey": 11.99,
+      "built": 10.073640823364258,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B330851606702063C0",
+      "survey": 5.42,
+      "built": 2.9610061198472977,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B331161607202063C0",
+      "survey": 11.48,
+      "built": 8.355995178222656,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B336621647801063C0",
+      "survey": 116.09,
+      "built": 114.11359214782715,
+      "reason": "Road clearance removes survey extrema"
+    },
+    {
+      "id": "B337541597001063C0",
+      "survey": 28.91,
+      "built": 26.002891302108765,
+      "reason": "Road clearance removes survey extrema"
+    }
+  ],
+  "large_blocks": [
+    {
+      "name": "block_5_0",
+      "bytes": 14437608,
+      "reason": "Survey retained without simplification; reported before commit"
+    },
+    {
+      "name": "block_6_4",
+      "bytes": 20956640,
+      "reason": "Survey retained without simplification; reported before commit"
+    }
+  ]
+}

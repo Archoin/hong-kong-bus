@@ -8,6 +8,7 @@ func build():
 		quit(1)
 		return
 	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/city_index.json"))
+	DirAccess.make_dir_recursive_absolute("res://assets/city/collision")
 	var city := Node3D.new()
 	city.name="DistrictBlocks"
 	for block in index.blocks:
@@ -21,22 +22,31 @@ func build():
 		solid.name="BuildingCollision"
 		city.add_child(solid)
 		solid.owner=city
-		for building in block.buildings:
-			var points:=PackedVector2Array()
-			for p in building.footprint: points.append(Vector2(p[0],p[1]))
-			var indices:=Geometry2D.triangulate_polygon(points)
-			for i in range(0,indices.size(),3):
+		var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
+		for building in manifest.buildings:
+			for piece in building.collision_pieces:
 				var vertices:=PackedVector3Array()
-				for j in 3:
-					var p:=points[indices[i+j]]
-					vertices.append(Vector3(p.x,building.ground-3.5,p.y))
-					vertices.append(Vector3(p.x,building.ground+building.built_height,p.y))
+				for p in piece:
+					vertices.append(Vector3(p[0],building.skirt_bottom,p[1]))
+					vertices.append(Vector3(p[0],building.ground+building.built_height,p[1]))
 				var shape:=ConvexPolygonShape3D.new()
 				shape.points=vertices
 				var collider:=CollisionShape3D.new()
 				collider.shape=shape
 				solid.add_child(collider)
-				collider.owner=city
+				collider.owner=solid
+
+		var collision_scene:=PackedScene.new()
+		collision_scene.pack(solid)
+		var collision_path:String="res://assets/city/collision/%s.scn"%block.name
+		ResourceSaver.save(collision_scene,collision_path)
+		city.remove_child(solid)
+		solid.free()
+		var collision_instance:Node=load(collision_path).instantiate()
+		city.add_child(collision_instance)
+		collision_instance.name=block.name+"_collision"
+		collision_instance.owner=city
+
 	var packed:=PackedScene.new()
 	packed.pack(city)
 	ResourceSaver.save(packed,"res://scenes/city/district_blocks.tscn")

@@ -46,7 +46,7 @@ Street alignment and footprint shapes come from geographic data, but roads are w
 
 ## City build review
 
-The Bonham/Wing Lok vertical slice now uses 11 surveyed Lands Department building meshes, original facade/sign atlases, and swappable day/night looks. Other blocks retain the legacy buildings. See [Phase 0 build and review notes](docs/CITY_PHASE0.md) and [validation](docs/VALIDATION.md); art-direction approval precedes expansion.
+The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with measured carriageway widths and footprint collision. See [geometry rebuild instructions](docs/CITY_GEOMETRY.md) and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
 
 ## Saves
 
@@ -111,4 +111,4 @@ The macOS build is locally ad-hoc signed for review, not notarized for public di
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Terrain: Copernicus DEM via [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api), adapted for gameplay. Original source data and the importer are retained under `tools/map_source/` and `tools/import_map.py`. Reference street photographs are linked in the atlas; they are not shipped as game textures.
 
-3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. Non-textured sheet 11-SW-8A is retained in Git LFS; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.
+3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. The six non-textured sheets 11-SW-7B, 7D, 8A, 8B, 8C and 8D are retained in Git LFS; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.

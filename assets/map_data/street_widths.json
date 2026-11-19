@@ -1,0 +1,998 @@
+{
+  "": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Aberdeen Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 19,
+      "median": 7.039768787688233,
+      "p25": 6.279925565718247,
+      "p75": 8.724304578137883
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Bonham Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 24,
+      "median": 28.02301614387611,
+      "p25": 19.306502185550183,
+      "p75": 32.821439073520295
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Bonham Strand": {
+    "old": 13,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 33,
+      "median": 9.184654006185665,
+      "p25": 8.12104603852352,
+      "p75": 22.18096582610578
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Bonham Strand West": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 13,
+      "median": 8.054009857114137,
+      "p25": 7.392497641080569,
+      "p75": 8.43120346267654
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Breezy Path": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 11.7925947897693,
+      "p25": 8.808891809730211,
+      "p75": 14.854326603772108
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Bridges Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 18,
+      "median": 9.242332417596124,
+      "p25": 8.440607863048509,
+      "p75": 14.023777355595575
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Burd Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 7,
+      "median": 4.6147002909645884,
+      "p25": 4.4038835061991985,
+      "p75": 5.199763745114444
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Caine Lane": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 2,
+      "median": 25.600536500292232,
+      "p25": 21.34706289852607,
+      "p75": 29.854010102058396
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Caine Road": {
+    "old": 11.5,
+    "width": 11.245,
+    "floor": 6.9,
+    "measurement": {
+      "n": 15,
+      "median": 14.845394488333408,
+      "p25": 10.261330414635438,
+      "p75": 23.993965619729796
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Castle Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 36.261020419773416,
+      "p25": 28.903214161110256,
+      "p75": 46.231780397104146
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Chung King Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 1,
+      "median": 11.891035584934231,
+      "p25": 11.891035584934231,
+      "p75": 11.891035584934231
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Chung Kong Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 13.790396779980652,
+      "p25": 13.36143601947035,
+      "p75": 14.042453166484805
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Cleverly Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 13,
+      "median": 7.4669372563415415,
+      "p25": 7.228310924565827,
+      "p75": 7.70792050802851
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Cochrane Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 10.166949400785072,
+      "p25": 9.907289216928014,
+      "p75": 10.948649173988137
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Connaught Road Central": {
+    "old": 26,
+    "width": 26,
+    "floor": 6.9,
+    "measurement": {
+      "n": 112,
+      "median": 41.53485402175919,
+      "p25": 36.034005237757256,
+      "p75": 42.74071149466337
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Connaught Road West": {
+    "old": 26,
+    "width": 26,
+    "floor": 6.9,
+    "measurement": {
+      "n": 30,
+      "median": 45.227112950323566,
+      "p25": 41.44551925600522,
+      "p75": 47.454341207683
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Des Voeux Road Central": {
+    "old": 23,
+    "width": 12.492,
+    "floor": 12.0,
+    "measurement": {
+      "n": 105,
+      "median": 16.09224018056704,
+      "p25": 14.779157039736354,
+      "p75": 18.59675645013495
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Des Voeux Road West": {
+    "old": 23,
+    "width": 12.145,
+    "floor": 12.0,
+    "measurement": {
+      "n": 38,
+      "median": 15.744836555860248,
+      "p25": 15.3575638223714,
+      "p75": 17.244663604698808
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Elgin Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 1,
+      "median": 5.063856854221262,
+      "p25": 5.063856854221262,
+      "p75": 5.063856854221262
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Finance Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 32.36434354250824,
+      "p25": 31.67136767959982,
+      "p75": 35.312200568910896
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Gage Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 10,
+      "median": 9.312269198191256,
+      "p25": 7.029627011094708,
+      "p75": 20.72972367978054
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Gilman Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 6,
+      "median": 23.31348108828542,
+      "p25": 10.656737454292154,
+      "p75": 25.12519963271933
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Gough Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 8,
+      "median": 5.5138034179376065,
+      "p25": 5.200750362478631,
+      "p75": 6.58944462716136
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Graham Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 6.163076798445587,
+      "p25": 6.050412439045601,
+      "p75": 6.238203263538113
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Harbour View Street": {
+    "old": 11.5,
+    "width": 7.761,
+    "floor": 6.9,
+    "measurement": {
+      "n": 7,
+      "median": 11.361321296970726,
+      "p25": 10.723024472779588,
+      "p75": 13.024325644572219
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "High Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 6,
+      "median": 29.129361600076713,
+      "p25": 21.890495840870216,
+      "p75": 41.02125195888669
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Hillier Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 16,
+      "median": 6.49455157513067,
+      "p25": 6.092554276326028,
+      "p75": 7.964325627634897
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Hollywood Road": {
+    "old": 13,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 45,
+      "median": 9.842338063439698,
+      "p25": 8.872260438118087,
+      "p75": 18.08853749617648
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Hospital Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 15,
+      "median": 19.584882978620424,
+      "p25": 13.708749273027898,
+      "p75": 28.76656326991192
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Jervois Street": {
+    "old": 13,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 21,
+      "median": 8.493064167103846,
+      "p25": 8.073040925182806,
+      "p75": 9.095599041738723
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Jubilee Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 9.072041926489122,
+      "p25": 8.883815919172886,
+      "p75": 9.716427065387116
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Kau U Fong": {
+    "old": 11.5,
+    "width": 7.318,
+    "floor": 6.9,
+    "measurement": {
+      "n": 8,
+      "median": 10.917741449955999,
+      "p25": 7.810240996984843,
+      "p75": 18.690689713993393
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Ko Shing Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 7.144870640356154,
+      "p25": 6.064537474774609,
+      "p75": 9.03260284719974
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Kong Chung Lane": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Kui In Fong": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 29.46998156101869,
+      "p25": 23.539967708405324,
+      "p75": 30.034782733921837
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Ladder Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Lok Ku Road": {
+    "old": 11.5,
+    "width": 9.986,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 13.585920296319683,
+      "p25": 12.53289624809305,
+      "p75": 16.262291072028564
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Lyndhurst Terrace": {
+    "old": 11.5,
+    "width": 7.262,
+    "floor": 6.9,
+    "measurement": {
+      "n": 14,
+      "median": 10.861698657826723,
+      "p25": 9.331661209130207,
+      "p75": 22.69045635565102
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Lyttelton Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 10.019946089542813,
+      "p25": 9.868573074252533,
+      "p75": 10.080910051687733
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Cheung Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 18,
+      "median": 38.87735635962946,
+      "p25": 35.6445865987085,
+      "p75": 43.13717064983802
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Chiu Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Fai Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 1,
+      "median": 21.149561335780483,
+      "p25": 21.149561335780483,
+      "p75": 21.149561335780483
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Kat Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 6,
+      "median": 34.65229910900987,
+      "p25": 32.720327875191835,
+      "p75": 49.38557435161094
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Kwong Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Man Wa Lane": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 17.72059348007659,
+      "p25": 17.684352900695007,
+      "p75": 22.802447653784153
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Mercer Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 6.717298560335127,
+      "p25": 6.456911100907728,
+      "p75": 6.935691926130184
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Morrison Street": {
+    "old": 11.5,
+    "width": 10.414,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 14.014475321826016,
+      "p25": 12.727139558927542,
+      "p75": 17.247771123022368
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "New Market Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 7.712079787055112,
+      "p25": 7.67970456952232,
+      "p75": 11.22301850145793
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "New Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 10,
+      "median": 6.6689151085878065,
+      "p25": 6.457359954239346,
+      "p75": 6.887028941716422
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "On Tai Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 1,
+      "median": 39.83586547984041,
+      "p25": 39.83586547984041,
+      "p75": 39.83586547984041
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Park Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 10,
+      "median": 30.99835806730445,
+      "p25": 19.39740604914039,
+      "p75": 37.92267462964398
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Pedder Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 17.28642301212256,
+      "p25": 17.283280772790807,
+      "p75": 17.289557920445773
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Peel Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 6.286000043046924,
+      "p25": 6.010494391111184,
+      "p75": 6.403953151268249
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Pier Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 0,
+      "median": null,
+      "p25": null,
+      "p75": null
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Po Hing Fong": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 2,
+      "median": 23.944896027408873,
+      "p25": 15.761347584934613,
+      "p75": 32.128444469883135
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Po Yan Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 7,
+      "median": 9.059918665380224,
+      "p25": 8.027345434081635,
+      "p75": 13.214793911218875
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Po Yee Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 8.33585066431402,
+      "p25": 8.303925996486358,
+      "p75": 15.64606921502374
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Possession Street": {
+    "old": 11.5,
+    "width": 8.141,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 11.740531636096263,
+      "p25": 11.631586262771654,
+      "p75": 12.256836142244985
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Pottinger Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 10,
+      "median": 8.036637325691547,
+      "p25": 7.135561719752914,
+      "p75": 8.727051309006029
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Pound Lane": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 3,
+      "median": 4.597199065150783,
+      "p25": 4.315619100309032,
+      "p75": 6.499335652398203
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Queen Street": {
+    "old": 11.5,
+    "width": 7.156,
+    "floor": 6.9,
+    "measurement": {
+      "n": 7,
+      "median": 10.756285729998437,
+      "p25": 9.847509852414486,
+      "p75": 20.358404603611618
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Queen Victoria Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 10,
+      "median": 9.595596550854069,
+      "p25": 9.243959572252518,
+      "p75": 9.913536326418388
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Queen's Road Central": {
+    "old": 16,
+    "width": 8.843,
+    "floor": 6.9,
+    "measurement": {
+      "n": 61,
+      "median": 12.44336587405026,
+      "p25": 10.982221456770118,
+      "p75": 15.636355593864053
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Queen's Road West": {
+    "old": 16,
+    "width": 7.516,
+    "floor": 6.9,
+    "measurement": {
+      "n": 24,
+      "median": 11.11565758751499,
+      "p25": 10.068316368435633,
+      "p75": 11.762359743020715
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Robinson Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 14,
+      "median": 22.267158775102665,
+      "p25": 18.92105823397862,
+      "p75": 29.72381092773519
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Rumsey Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 9.061135638765005,
+      "p25": 7.346655205516697,
+      "p75": 9.265476672400137
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Sai Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 6.0732496075619835,
+      "p25": 5.782057621273259,
+      "p75": 6.411738556959715
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Seymour Road": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 43.01801643150059,
+      "p25": 40.15198470550492,
+      "p75": 43.522043273168755
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Shing Wong Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 1,
+      "median": 7.028976613611318,
+      "p25": 7.028976613611318,
+      "p75": 7.028976613611318
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Square Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 9,
+      "median": 6.042540668823757,
+      "p25": 5.923877284789418,
+      "p75": 8.099396642563711
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Stanley Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 6.3626734777739795,
+      "p25": 5.7995873809344065,
+      "p75": 8.8545493923476
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Staunton Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 15,
+      "median": 10.228069698625976,
+      "p25": 7.618344541827016,
+      "p75": 17.54014046719515
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Sutherland Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 8,
+      "median": 6.888538081427054,
+      "p25": 5.680296148309397,
+      "p75": 7.788534533484575
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Tai Ping Shan Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 12,
+      "median": 7.032087086137073,
+      "p25": 6.6480627469161995,
+      "p75": 8.79880054995996
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Tank Lane": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 2,
+      "median": 12.798542080424852,
+      "p25": 11.79951533560941,
+      "p75": 13.797568825240294
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Tung Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 7.1170762063390764,
+      "p25": 6.175340572685778,
+      "p75": 17.777959157516353
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Upper Station Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 6,
+      "median": 5.982307876674641,
+      "p25": 5.4663711540399245,
+      "p75": 6.178859896623566
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Wellington Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 21,
+      "median": 6.973885033967287,
+      "p25": 6.467228715499769,
+      "p75": 8.315669857157065
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Western Fire Services Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 5,
+      "median": 20.719557996687808,
+      "p25": 20.031948989953722,
+      "p75": 21.09599657463139
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  },
+  "Wilmer Street": {
+    "old": 11.5,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 7,
+      "median": 6.4068931807412515,
+      "p25": 6.12778142161358,
+      "p75": 7.526555148553884
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Wing Lok Street": {
+    "old": 13,
+    "width": 6.9,
+    "floor": 6.9,
+    "measurement": {
+      "n": 43,
+      "median": 8.196519886277825,
+      "p25": 7.4095583773442115,
+      "p75": 9.921115496211707
+    },
+    "reason": "measured gap minus two 1.8m pavements"
+  },
+  "Wing Wo Street": {
+    "old": 11.5,
+    "width": 11.5,
+    "floor": 6.9,
+    "measurement": {
+      "n": 4,
+      "median": 10.389923684850583,
+      "p25": 10.306198535951104,
+      "p75": 10.470022021119298
+    },
+    "reason": "insufficient or outlier measurements; retained"
+  }
+}

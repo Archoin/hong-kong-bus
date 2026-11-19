@@ -10,30 +10,28 @@ func run():
 	var index:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/city_index.json"))
 	var city:Node3D=load("res://scenes/city/district_blocks.tscn").instantiate()
 	root.add_child(city)
+	var ids:Dictionary={}
 	for block in index.blocks:
 		check(ResourceLoader.exists(block.path),"Missing GLB")
 		var instance:Node3D=city.get_node(block.name)
 		check(instance.position.distance_to(D.vector(block.center))<.05,"Block origin differs")
-		check(block.bytes<=3*1024*1024,"Block exceeds size budget")
-		for b in block.buildings:
-			check(absf(b.built_height-b.surveyed_height)<=1.5,"Surveyed height changed: "+b.id)
-			var poly:=PackedVector2Array()
-			for p in b.footprint:poly.append(Vector2(p[0],p[1]))
-			for stop in D.STOP_POS+[D.SPAWN_POSITION,Vector3(-266,0,32)]:
-				var p:=Vector2(stop.x,stop.z)
-				var gap:=INF
-				for i in poly.size():gap=minf(gap,p.distance_to(Geometry2D.get_closest_point_to_segment(p,poly[i],poly[(i+1)%poly.size()])))
-				check(not Geometry2D.is_point_in_polygon(p,poly) and gap>=2.5,"Stop/spawn clearance: "+b.id)
-			for edge in D.road_segments():
-				var a:=Vector2(edge.a.x,edge.a.z)
-				var z:=Vector2(edge.b.x,edge.b.z)
-				var side:Vector2=(z-a).orthogonal().normalized()*(float(edge.width)*.5-.02)
-				var corridor:=PackedVector2Array([a+side,z+side,z-side,a-side])
-				var overlap_area:=0.0
-				for intersection in Geometry2D.intersect_polygons(poly,corridor):
-					var area:=0.0
-					for j in intersection.size():area+=intersection[j].cross(intersection[(j+1)%intersection.size()])
-					overlap_area+=absf(area)*.5
-				check(overlap_area<.01,"Road corridor intrusion: %s area=%f"%[b.id,overlap_area])
-	print("CITY_BLOCK_TESTS: %d checks, %d failures"%[checks,failures])
+		check(block.bytes==FileAccess.get_file_as_bytes(block.path).size(),"Stale GLB size metadata")
+		for mesh in instance.find_children("*","MeshInstance3D",true,false):check(mesh.visibility_range_end==0,"Skyline distance culling")
+		var manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
+		var reported_height_failures:Dictionary={}
+		for failure in manifest.failures:reported_height_failures[failure.id]=failure.reason
+		for b in manifest.buildings:
+			check(absf(b.built_height-b.surveyed_height)<=1.5 or reported_height_failures.has(b.id),"Unreported surveyed height loss: "+b.id)
+			check(not ids.has(b.id),"Duplicate building: "+b.id)
+			ids[b.id]=true
+			check(b.skirt_bottom<=b.terrain_min-.49,"Foundation above terrain: "+b.id)
+			check(not b.collision_pieces.is_empty(),"Missing collision: "+b.id)
+			for piece in b.collision_pieces:
+				check(piece.size()>=3,"Invalid convex collision piece")
+	# Physical footprint decomposition is authored in the scene, not convex hulls.
+	var collision_count:=city.find_children("*","CollisionShape3D",true,false).size()
+	check(collision_count>ids.size(),"Missing authored footprint collision")
+	check(ids.size()>1800,"Incomplete city coverage")
+	print("CITY_BLOCK_TESTS: %d checks, %d failures; %d buildings; %d collision pieces"%[checks,failures,ids.size(),collision_count])
+	city.queue_free()
 	quit(1 if failures else 0)

@@ -48,6 +48,7 @@ def line_parts(g):
  return []
 ROAD_TYPES={'primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','trunk'}
 raw=[];flyovers=[];pedestrian=[]
+street_widths=json.loads((ROOT/'assets/map_data/street_widths.json').read_text())
 for oid,t,ps in ways:
  line=LineString(ps); clipped=line.intersection(REGION)
  if clipped.is_empty:continue
@@ -62,6 +63,7 @@ for oid,t,ps in ways:
   continue
  if 'Bypass' in name:continue
  width=26 if name.startswith('Connaught') else 23 if name.startswith('Des Voeux') else 16 if "Queen's" in name else 13 if name in ['Hollywood Road','Bonham Strand','Wing Lok Street','Jervois Street'] else 11.5
+ width=street_widths.get(name,{}).get('width',width)
  for part in line_parts(clipped):
   # Keep source junction vertices; densify long edges for hillside conformity.
   ps=list(part.coords)
@@ -236,12 +238,33 @@ for idx,(name,short,lon,lat,zone,pref) in enumerate(sites):
  # Make stop direction eastward on horizontal streets / northward on steep cross streets.
  if (abs(dx)>abs(dz) and dx<0) or (abs(dx)<=abs(dz) and dz>0):dx=-dx;dz=-dz
  left=(dz,-dx)
- offset=edge['width']/2-3.1
+ offset=edge['width']/2-2.3 # 1.05m kerb clearance; >=2.5m to the clipped survey
  pos=(x+left[0]*offset,z+left[1]*offset); curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
  stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width']})
+original_spawn=json.loads((ROOT/'assets/map_data/district.json').read_text())['spawn']
 spawn=stops[0]['position'][:];t=stops[0]['tangent'];spawn=[spawn[0]-t[0]*14,spawn[1],spawn[2]-t[2]*14];spawn[0]-=t[2]*5.5;spawn[2]+=t[0]*5.5;spawn[1]=terrain(spawn[0],spawn[2])
+# Preserve the spawn's along-road station; bring its old wide-road pullout
+# laterally inside the new carriageway with the same clearance as stop bays.
+spawn_point=Point(original_spawn[0],original_spawn[2])
+spawn_edge=min(edges,key=lambda e:LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).distance(spawn_point))
+spawn_line=LineString([(spawn_edge['a'][0],spawn_edge['a'][2]),(spawn_edge['b'][0],spawn_edge['b'][2])])
+spawn_anchor=spawn_line.interpolate(spawn_line.project(spawn_point))
+spawn_distance=spawn_anchor.distance(spawn_point)
+spawn_offset=min(spawn_distance,spawn_edge['width']/2-2.3)
+spawn=[spawn_anchor.x+(spawn_point.x-spawn_anchor.x)*spawn_offset/max(spawn_distance,.0001),0,spawn_anchor.y+(spawn_point.y-spawn_anchor.y)*spawn_offset/max(spawn_distance,.0001)]
+spawn[1]=terrain(spawn[0],spawn[2])
 output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-t[0],-t[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
+# Runtime constants are generated from the same source as the district.
+import re
+script=ROOT/'scripts/district.gd'
+text=script.read_text()
+for constant,key in [('STOP_POS','position'),('STOP_CURBS','curb'),('STOP_TANGENTS','tangent')]:
+ value='['+','.join('Vector3('+','.join(map(str,stop[key]))+')' for stop in stops)+']'
+ text=re.sub(r'^const '+constant+r' = .*$',lambda m:'const '+constant+' = '+value,text,flags=re.M)
+text=re.sub(r'^const SPAWN_POSITION = .*$',lambda m:'const SPAWN_POSITION = Vector3('+','.join(map(str,spawn))+')',text,flags=re.M)
+script.write_text(text)
+
 print('Map:',len(verts3),'nodes,',len(edges),'edges,',len(buildings),'building footprints,',len(flyovers),'flyover pieces')
 print('Disconnected components:',sorted([len(c) for c in components],reverse=True)[:10])
 print('Road length:',round(sum(math.dist(e['a'],e['b']) for e in edges)), 'm')

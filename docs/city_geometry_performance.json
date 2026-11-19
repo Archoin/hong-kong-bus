@@ -1,0 +1,287 @@
+{
+  "runtime": "Standalone macOS debug export, Godot 4.6.1, Metal Forward+, Apple M5 Pro, 1440x900; automatic LODs disabled",
+  "samples_per_shot": 60,
+  "warmup_frames": 30,
+  "shots": [
+    {
+      "draw_calls": 260.0,
+      "focused": false,
+      "median_frame_ms": 7.938,
+      "p95_frame_ms": 9.303,
+      "shot": "bonham_clay_day",
+      "triangles": 3927286.0
+    },
+    {
+      "draw_calls": 218.0,
+      "focused": false,
+      "median_frame_ms": 7.878,
+      "p95_frame_ms": 9.12,
+      "shot": "block_clay_day",
+      "triangles": 3054168.0
+    },
+    {
+      "draw_calls": 244.0,
+      "focused": false,
+      "median_frame_ms": 7.928,
+      "p95_frame_ms": 9.201,
+      "shot": "bonham_reverse_clay_day",
+      "triangles": 3188931.0
+    },
+    {
+      "draw_calls": 258.0,
+      "focused": false,
+      "median_frame_ms": 7.898,
+      "p95_frame_ms": 9.161,
+      "shot": "western_clay_day",
+      "triangles": 3851204.0
+    },
+    {
+      "draw_calls": 282.0,
+      "focused": false,
+      "median_frame_ms": 7.915,
+      "p95_frame_ms": 9.186,
+      "shot": "seafood_clay_day",
+      "triangles": 4350426.0
+    },
+    {
+      "draw_calls": 169.0,
+      "focused": false,
+      "median_frame_ms": 7.846,
+      "p95_frame_ms": 9.114,
+      "shot": "manmo_clay_day",
+      "triangles": 2844830.0
+    },
+    {
+      "draw_calls": 267.0,
+      "focused": false,
+      "median_frame_ms": 7.892,
+      "p95_frame_ms": 9.159,
+      "shot": "hollywood_clay_day",
+      "triangles": 4341770.0
+    },
+    {
+      "draw_calls": 241.0,
+      "focused": false,
+      "median_frame_ms": 7.87,
+      "p95_frame_ms": 9.135,
+      "shot": "tram_clay_day",
+      "triangles": 3348207.0
+    },
+    {
+      "draw_calls": 152.0,
+      "focused": false,
+      "median_frame_ms": 7.845,
+      "p95_frame_ms": 9.101,
+      "shot": "overview_clay_day",
+      "triangles": 2516895.0
+    },
+    {
+      "draw_calls": 174.0,
+      "focused": false,
+      "median_frame_ms": 7.829,
+      "p95_frame_ms": 9.154,
+      "shot": "harbour_clay_day",
+      "triangles": 2961459.0
+    },
+    {
+      "draw_calls": 166.0,
+      "focused": false,
+      "median_frame_ms": 7.84,
+      "p95_frame_ms": 9.083,
+      "shot": "hill_clay_day",
+      "triangles": 2946640.0
+    },
+    {
+      "draw_calls": 255.0,
+      "focused": false,
+      "median_frame_ms": 7.878,
+      "p95_frame_ms": 9.121,
+      "shot": "stop_00_clay_day",
+      "triangles": 3826265.0
+    },
+    {
+      "draw_calls": 192.0,
+      "focused": false,
+      "median_frame_ms": 7.799,
+      "p95_frame_ms": 9.034,
+      "shot": "stop_01_clay_day",
+      "triangles": 2068095.0
+    },
+    {
+      "draw_calls": 262.0,
+      "focused": false,
+      "median_frame_ms": 7.953,
+      "p95_frame_ms": 9.21,
+      "shot": "stop_02_clay_day",
+      "triangles": 3718242.0
+    },
+    {
+      "draw_calls": 280.0,
+      "focused": false,
+      "median_frame_ms": 7.84,
+      "p95_frame_ms": 9.123,
+      "shot": "stop_03_clay_day",
+      "triangles": 4437152.0
+    },
+    {
+      "draw_calls": 263.0,
+      "focused": false,
+      "median_frame_ms": 7.928,
+      "p95_frame_ms": 9.192,
+      "shot": "stop_04_clay_day",
+      "triangles": 4033066.0
+    },
+    {
+      "draw_calls": 230.0,
+      "focused": false,
+      "median_frame_ms": 7.939,
+      "p95_frame_ms": 9.287,
+      "shot": "stop_05_clay_day",
+      "triangles": 4239380.0
+    },
+    {
+      "draw_calls": 249.0,
+      "focused": false,
+      "median_frame_ms": 8.192,
+      "p95_frame_ms": 9.621,
+      "shot": "stop_06_clay_day",
+      "triangles": 3818450.0
+    },
+    {
+      "draw_calls": 201.0,
+      "focused": false,
+      "median_frame_ms": 8.213,
+      "p95_frame_ms": 9.413,
+      "shot": "stop_07_clay_day",
+      "triangles": 3612384.0
+    },
+    {
+      "draw_calls": 259.0,
+      "focused": false,
+      "median_frame_ms": 8.168,
+      "p95_frame_ms": 9.393,
+      "shot": "stop_08_clay_day",
+      "triangles": 3835385.0
+    },
+    {
+      "draw_calls": 249.0,
+      "focused": false,
+      "median_frame_ms": 8.183,
+      "p95_frame_ms": 9.487,
+      "shot": "stop_09_clay_day",
+      "triangles": 3332968.0
+    },
+    {
+      "draw_calls": 271.0,
+      "focused": false,
+      "median_frame_ms": 8.248,
+      "p95_frame_ms": 9.615,
+      "shot": "stop_10_clay_day",
+      "triangles": 3830967.0
+    },
+    {
+      "draw_calls": 240.0,
+      "focused": false,
+      "median_frame_ms": 8.143,
+      "p95_frame_ms": 9.53,
+      "shot": "stop_11_clay_day",
+      "triangles": 3209578.0
+    },
+    {
+      "draw_calls": 233.0,
+      "focused": false,
+      "median_frame_ms": 8.13,
+      "p95_frame_ms": 9.326,
+      "shot": "flag_B336221648701063C0_clay_day",
+      "triangles": 2982062.0
+    },
+    {
+      "draw_calls": 237.0,
+      "focused": false,
+      "median_frame_ms": 8.193,
+      "p95_frame_ms": 9.479,
+      "shot": "flag_B335571605802063C0_clay_day",
+      "triangles": 3483085.0
+    },
+    {
+      "draw_calls": 216.0,
+      "focused": false,
+      "median_frame_ms": 8.158,
+      "p95_frame_ms": 9.352,
+      "shot": "flag_B335051658601063C0_clay_day",
+      "triangles": 2566811.0
+    },
+    {
+      "draw_calls": 224.0,
+      "focused": false,
+      "median_frame_ms": 8.185,
+      "p95_frame_ms": 9.517,
+      "shot": "flag_B333121620801063C0_clay_day",
+      "triangles": 3270035.0
+    },
+    {
+      "draw_calls": 214.0,
+      "focused": false,
+      "median_frame_ms": 8.154,
+      "p95_frame_ms": 9.37,
+      "shot": "flag_B332331658301063C0_clay_day",
+      "triangles": 2538622.0
+    },
+    {
+      "draw_calls": 213.0,
+      "focused": false,
+      "median_frame_ms": 8.09,
+      "p95_frame_ms": 9.444,
+      "shot": "flag_B332581657901063C0_clay_day",
+      "triangles": 2525687.0
+    },
+    {
+      "draw_calls": 396.0,
+      "focused": false,
+      "median_frame_ms": 8.181,
+      "p95_frame_ms": 9.615,
+      "shot": "sheet_7B_clay_day",
+      "triangles": 6118342.0
+    },
+    {
+      "draw_calls": 236.0,
+      "focused": false,
+      "median_frame_ms": 8.109,
+      "p95_frame_ms": 9.375,
+      "shot": "sheet_7D_clay_day",
+      "triangles": 4113331.0
+    },
+    {
+      "draw_calls": 500.0,
+      "focused": false,
+      "median_frame_ms": 8.301,
+      "p95_frame_ms": 9.602,
+      "shot": "sheet_8A_clay_day",
+      "triangles": 7943312.0
+    },
+    {
+      "draw_calls": 456.0,
+      "focused": false,
+      "median_frame_ms": 8.293,
+      "p95_frame_ms": 9.383,
+      "shot": "sheet_8B_clay_day",
+      "triangles": 8421025.0
+    },
+    {
+      "draw_calls": 368.0,
+      "focused": false,
+      "median_frame_ms": 8.129,
+      "p95_frame_ms": 9.46,
+      "shot": "sheet_8C_clay_day",
+      "triangles": 6713644.0
+    },
+    {
+      "draw_calls": 381.0,
+      "focused": false,
+      "median_frame_ms": 8.307,
+      "p95_frame_ms": 9.385,
+      "shot": "sheet_8D_clay_day",
+      "triangles": 8452067.0
+    }
+  ]
+}

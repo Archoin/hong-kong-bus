@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "deliveries": 48,
+    "collisions": 0,
+    "recoveries": 0
+  },
+  "trials": [
+    {
+      "floor": 6.4,
+      "delivered": 13,
+      "collisions": 16,
+      "recoveries": 8,
+      "cash": 339,
+      "distance_m": 505.622996947743,
+      "time": 180.000000000035,
+      "rival_cash": [
+        1333,
+        1047,
+        1026
+      ],
+      "seed": 20261113,
+      "policy": "express",
+      "record": "captures/city_geometry/driving_floor_6_4.json",
+      "note": "6.9m trial also includes joined corridor ends, inward bays and corrected lateral spawn."
+    },
+    {
+      "floor": 6.9,
+      "delivered": 34,
+      "collisions": 18,
+      "recoveries": 8,
+      "cash": 1009,
+      "distance_m": 1642.69240036131,
+      "time": 180.000000000035,
+      "rival_cash": [
+        1110,
+        1684,
+        931
+      ],
+      "seed": 20261113,
+      "policy": "express",
+      "record": "captures/city_geometry/driving_floor_6_9.json",
+      "note": "6.9m trial also includes joined corridor ends, inward bays and corrected lateral spawn."
+    }
+  ]
+}

@@ -1,1018 +1,823 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-1.glb" id="1_sev1m"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-1.glb" id="1_23xjb"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-1.scn" id="2_7lx0s"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-2.glb" id="3_uqjmy"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-2.scn" id="4_ejrf6"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-3.glb" id="5_xe1gs"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-3.scn" id="6_1tfe0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-4.glb" id="7_ssclk"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-4.scn" id="8_jgo5i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_0.glb" id="9_ydgyy"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_0.scn" id="10_runq7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_1.glb" id="11_ya4ng"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_1.scn" id="12_7gjgf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_2.glb" id="13_gqcug"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_2.scn" id="14_hkhox"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_3.glb" id="15_hracd"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_3.scn" id="16_b14q1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_4.glb" id="17_l5n5w"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_4.scn" id="18_vfp4v"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-1.glb" id="19_jjawx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-1.scn" id="20_fjj80"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-2.glb" id="21_nikiq"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-2.scn" id="22_wth25"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-3.glb" id="23_61eng"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-3.scn" id="24_onhe8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-4.glb" id="25_hpkts"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-4.scn" id="26_oxyfk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_0.glb" id="27_3evke"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_0.scn" id="28_jryoy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_1.glb" id="29_aslg6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_1.scn" id="30_ictu2"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_2.glb" id="31_fp2kj"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_2.scn" id="32_1skgs"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_3.glb" id="33_yjels"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_3.scn" id="34_2yj2x"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_4.glb" id="35_u1jet"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_4.scn" id="36_h4p64"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-1.glb" id="37_5mdta"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-1.scn" id="38_ptv8s"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-2.glb" id="39_c8gqh"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-2.scn" id="40_e2fss"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-3.glb" id="41_op7qa"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-3.scn" id="42_lnuac"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-4.glb" id="43_4t27n"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-4.scn" id="44_2bvlr"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_0.glb" id="45_5ekq0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_0.scn" id="46_x3wqf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_1.glb" id="47_dcayp"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_1.scn" id="48_gl38q"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_2.glb" id="49_jybgr"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_2.scn" id="50_sejrn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_3.glb" id="51_lhqub"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_3.scn" id="52_4ken5"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_4.glb" id="53_46mdu"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_4.scn" id="54_bqmmy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-1.glb" id="55_eh0q1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-1.scn" id="56_402ou"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-2.glb" id="57_6bw4m"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-2.scn" id="58_a5ddp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-3.glb" id="59_pggeo"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-3.scn" id="60_wqqld"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-4.glb" id="61_ecw4f"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-4.scn" id="62_xj01c"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_0.glb" id="63_v7r46"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_0.scn" id="64_f2l2k"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_1.glb" id="65_nhu0t"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_1.scn" id="66_vqrq0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_2.glb" id="67_8q3d8"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_2.scn" id="68_sr30i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_3.glb" id="69_wt6l1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_3.scn" id="70_0tvif"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-1.glb" id="71_7bs1d"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-1.scn" id="72_okxyd"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-2.glb" id="73_drvni"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-2.scn" id="74_ol8w5"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-3.glb" id="75_d5c5u"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-3.scn" id="76_oapkx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-4.glb" id="77_5q72n"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-4.scn" id="78_s6xb0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_0.glb" id="79_xsdi0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_0.scn" id="80_wp8ro"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_1.glb" id="81_qsytn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_1.scn" id="82_6aits"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_2.glb" id="83_2t142"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_2.scn" id="84_qa61h"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_3.glb" id="85_088mc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_3.scn" id="86_jds4y"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-1.glb" id="87_wmpue"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-1.scn" id="88_h035a"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-2.glb" id="89_n62tf"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-2.scn" id="90_ovh4t"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-3.glb" id="91_i5y33"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-3.scn" id="92_5jfyr"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-4.glb" id="93_oxeq5"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-4.scn" id="94_m2jp7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_0.glb" id="95_4leu5"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_0.scn" id="96_ckcj1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_1.glb" id="97_v4456"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_1.scn" id="98_6w6dy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_2.glb" id="99_1ph8c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_2.scn" id="100_umibk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_3.glb" id="101_v36kj"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_3.scn" id="102_a77rb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-1.glb" id="103_kaqm4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-1.scn" id="104_4aduy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-2.glb" id="105_q7sk1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-2.scn" id="106_xmmc1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-3.glb" id="107_gi1is"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-3.scn" id="108_367wg"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-4.glb" id="109_rrs71"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-4.scn" id="110_aaprx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_0.glb" id="111_wydt4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_0.scn" id="112_ui5e4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_1.glb" id="113_22gex"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_1.scn" id="114_b3hyf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_2.glb" id="115_p53dx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_2.scn" id="116_qrw1h"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_3.glb" id="117_c17r1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_3.scn" id="118_urde7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_4.glb" id="119_ofmbn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_4.scn" id="120_l3s8j"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-1.glb" id="121_oe5fn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-1.scn" id="122_hxnhc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-2.glb" id="123_44xf6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-2.scn" id="124_lehi8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_0.glb" id="125_dx6k0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_0.scn" id="126_74gj0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_1.glb" id="127_apque"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_1.scn" id="128_dc3mx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-1.glb" id="129_3rvyw"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-1.scn" id="130_cxn2l"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-2.glb" id="131_gm7y1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-2.scn" id="132_5nc8o"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-3.glb" id="133_dxr85"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-3.scn" id="134_1b67m"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-4.glb" id="135_qcdu6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-4.scn" id="136_nt258"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_0.glb" id="137_wf1i0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_0.scn" id="138_atodx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_1.glb" id="139_gylm8"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_1.scn" id="140_oe342"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_2.glb" id="141_ixqci"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_2.scn" id="142_uqpkg"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_3.glb" id="143_3k24d"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_3.scn" id="144_0s5nc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_4.glb" id="145_54ht1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_4.scn" id="146_531cp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_-1.glb" id="147_khhsn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_-1.scn" id="148_0giwu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_-2.glb" id="149_c710q"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_-2.scn" id="150_2nnwk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_0.glb" id="151_t3o54"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_0.scn" id="152_l0t57"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_1.glb" id="153_atagg"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_1.scn" id="154_in6gc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_2.glb" id="155_ypspm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_2.scn" id="156_svqo0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_3.glb" id="157_3s4ex"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_3.scn" id="158_qky61"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_4.glb" id="159_735mm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_4.scn" id="160_pr1wx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_-1.glb" id="161_g8350"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_-1.scn" id="162_hise0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_-2.glb" id="163_6j31c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_-2.scn" id="164_kw8jb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_0.glb" id="165_www3n"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_0.scn" id="166_b7evw"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_1.glb" id="167_2s1h1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_1.scn" id="168_vcljb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_2.glb" id="169_4ghh1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_2.scn" id="170_5ppe8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_3.glb" id="171_iupw1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_3.scn" id="172_lkfyn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_4.glb" id="173_ypvlc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_4.scn" id="174_pejed"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_-1.glb" id="175_rdpgr"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_-1.scn" id="176_jodom"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_-2.glb" id="177_ssiih"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_-2.scn" id="178_f40s4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_-3.glb" id="179_l5c42"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_-3.scn" id="180_q7hmn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_0.glb" id="181_67vme"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_0.scn" id="182_y8u1h"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_1.glb" id="183_twbgx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_1.scn" id="184_a3v68"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_2.glb" id="185_a2yn6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_2.scn" id="186_r6yik"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_3.glb" id="187_gi0op"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_3.scn" id="188_c1rul"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_4.glb" id="189_vrp3a"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_4.scn" id="190_3wv5b"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_-1.glb" id="191_7g7il"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_-1.scn" id="192_hw7xb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_-2.glb" id="193_xvw05"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_-2.scn" id="194_8e7ct"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_-3.glb" id="195_7yc0k"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_-3.scn" id="196_g50rb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_0.glb" id="197_bcifq"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_0.scn" id="198_5oe5r"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_1.glb" id="199_gsjay"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_1.scn" id="200_0akfn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_2.glb" id="201_hjn5y"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_2.scn" id="202_1gg8a"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_3.glb" id="203_gqprm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_3.scn" id="204_pgnce"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_4.glb" id="205_x2vh0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_4.scn" id="206_xu6f3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_-1.glb" id="207_le1ae"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_-1.scn" id="208_yeamw"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_-2.glb" id="209_17lql"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_-2.scn" id="210_qugkp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_0.glb" id="211_v18hv"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_0.scn" id="212_bd6ap"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_1.glb" id="213_pwaq4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_1.scn" id="214_vnqcs"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_2.glb" id="215_5tr01"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_2.scn" id="216_crf4i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_3.glb" id="217_cnmjy"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_3.scn" id="218_ih0le"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_4.glb" id="219_252ag"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_4.scn" id="220_28ouu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_-1.glb" id="221_1l2fc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_-1.scn" id="222_e34hl"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_-2.glb" id="223_4gi3c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_-2.scn" id="224_4ari3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_0.glb" id="225_vxh40"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_0.scn" id="226_p4s81"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_1.glb" id="227_eyq52"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_1.scn" id="228_6jcbu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_2.glb" id="229_a00vp"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_2.scn" id="230_uh15x"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_3.glb" id="231_oreur"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_3.scn" id="232_wt0qs"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_4.glb" id="233_km867"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_4.scn" id="234_myd70"]
+
+[node name="DistrictBlocks" type="Node3D" unique_id=289933179]
+
+[node name="block_-1_-1" type="Node3D" parent="." unique_id=549293882 instance=ExtResource("1_23xjb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 24.621422, -50)
+
+[node name="block_-1_-1_collision" type="StaticBody3D" parent="." unique_id=1608513517 instance=ExtResource("2_7lx0s")]
+
+[node name="block_-1_-2" type="Node3D" parent="." unique_id=769091020 instance=ExtResource("3_uqjmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 13.125567, -150)
+
+[node name="block_-1_-2_collision" type="StaticBody3D" parent="." unique_id=464943289 instance=ExtResource("4_ejrf6")]
+
+[node name="block_-1_-3" type="Node3D" parent="." unique_id=1068038866 instance=ExtResource("5_xe1gs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 2.7331026, -250)
+
+[node name="block_-1_-3_collision" type="StaticBody3D" parent="." unique_id=821503226 instance=ExtResource("6_1tfe0")]
+
+[node name="block_-1_-4" type="Node3D" parent="." unique_id=623438336 instance=ExtResource("7_ssclk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0.40614584, -350)
+
+[node name="block_-1_-4_collision" type="StaticBody3D" parent="." unique_id=294277713 instance=ExtResource("8_jgo5i")]
+
+[node name="block_-1_0" type="Node3D" parent="." unique_id=820919626 instance=ExtResource("9_ydgyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 33.42208, 50)
+
+[node name="block_-1_0_collision" type="StaticBody3D" parent="." unique_id=35173675 instance=ExtResource("10_runq7")]
+
+[node name="block_-1_1" type="Node3D" parent="." unique_id=1571250609 instance=ExtResource("11_ya4ng")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 42.519993, 150)
+
+[node name="block_-1_1_collision" type="StaticBody3D" parent="." unique_id=477512254 instance=ExtResource("12_7gjgf")]
+
+[node name="block_-1_2" type="Node3D" parent="." unique_id=1052772462 instance=ExtResource("13_gqcug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 53.75241, 250)
+
+[node name="block_-1_2_collision" type="StaticBody3D" parent="." unique_id=1774442916 instance=ExtResource("14_hkhox")]
+
+[node name="block_-1_3" type="Node3D" parent="." unique_id=593019729 instance=ExtResource("15_hracd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 62.359478, 350)
+
+[node name="block_-1_3_collision" type="StaticBody3D" parent="." unique_id=1972369657 instance=ExtResource("16_b14q1")]
+
+[node name="block_-1_4" type="Node3D" parent="." unique_id=1913536668 instance=ExtResource("17_l5n5w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 62.359478, 450)
+
+[node name="block_-1_4_collision" type="StaticBody3D" parent="." unique_id=483540757 instance=ExtResource("18_vfp4v")]
+
+[node name="block_-2_-1" type="Node3D" parent="." unique_id=1870388324 instance=ExtResource("19_jjawx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 23.8243, -50)
+
+[node name="block_-2_-1_collision" type="StaticBody3D" parent="." unique_id=313467121 instance=ExtResource("20_fjj80")]
+
+[node name="block_-2_-2" type="Node3D" parent="." unique_id=1879061209 instance=ExtResource("21_nikiq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 12.881085, -150)
+
+[node name="block_-2_-2_collision" type="StaticBody3D" parent="." unique_id=1172990255 instance=ExtResource("22_wth25")]
+
+[node name="block_-2_-3" type="Node3D" parent="." unique_id=2054125284 instance=ExtResource("23_61eng")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 2.6228096, -250)
+
+[node name="block_-2_-3_collision" type="StaticBody3D" parent="." unique_id=560087415 instance=ExtResource("24_onhe8")]
+
+[node name="block_-2_-4" type="Node3D" parent="." unique_id=257921453 instance=ExtResource("25_hpkts")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0.40759066, -350)
+
+[node name="block_-2_-4_collision" type="StaticBody3D" parent="." unique_id=1029134159 instance=ExtResource("26_oxyfk")]
+
+[node name="block_-2_0" type="Node3D" parent="." unique_id=559890734 instance=ExtResource("27_3evke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 32.32715, 50)
+
+[node name="block_-2_0_collision" type="StaticBody3D" parent="." unique_id=606754593 instance=ExtResource("28_jryoy")]
+
+[node name="block_-2_1" type="Node3D" parent="." unique_id=975949244 instance=ExtResource("29_aslg6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 42.23043, 150)
+
+[node name="block_-2_1_collision" type="StaticBody3D" parent="." unique_id=1736937116 instance=ExtResource("30_ictu2")]
+
+[node name="block_-2_2" type="Node3D" parent="." unique_id=51306951 instance=ExtResource("31_fp2kj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 55.46967, 250)
+
+[node name="block_-2_2_collision" type="StaticBody3D" parent="." unique_id=1350060680 instance=ExtResource("32_1skgs")]
+
+[node name="block_-2_3" type="Node3D" parent="." unique_id=1593056085 instance=ExtResource("33_yjels")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 66.32763, 350)
+
+[node name="block_-2_3_collision" type="StaticBody3D" parent="." unique_id=502119872 instance=ExtResource("34_2yj2x")]
+
+[node name="block_-2_4" type="Node3D" parent="." unique_id=1997537557 instance=ExtResource("35_u1jet")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 66.32763, 450)
+
+[node name="block_-2_4_collision" type="StaticBody3D" parent="." unique_id=748110138 instance=ExtResource("36_h4p64")]
+
+[node name="block_-3_-1" type="Node3D" parent="." unique_id=1798182107 instance=ExtResource("37_5mdta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 21.647814, -50)
+
+[node name="block_-3_-1_collision" type="StaticBody3D" parent="." unique_id=1491015330 instance=ExtResource("38_ptv8s")]
+
+[node name="block_-3_-2" type="Node3D" parent="." unique_id=1946581120 instance=ExtResource("39_c8gqh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 11.795505, -150)
+
+[node name="block_-3_-2_collision" type="StaticBody3D" parent="." unique_id=899334329 instance=ExtResource("40_e2fss")]
+
+[node name="block_-3_-3" type="Node3D" parent="." unique_id=1936354441 instance=ExtResource("41_op7qa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 2.3776538, -250)
+
+[node name="block_-3_-3_collision" type="StaticBody3D" parent="." unique_id=844018340 instance=ExtResource("42_lnuac")]
+
+[node name="block_-3_-4" type="Node3D" parent="." unique_id=2090035562 instance=ExtResource("43_4t27n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 0.42216498, -350)
+
+[node name="block_-3_-4_collision" type="StaticBody3D" parent="." unique_id=873388602 instance=ExtResource("44_2bvlr")]
+
+[node name="block_-3_0" type="Node3D" parent="." unique_id=1561288494 instance=ExtResource("45_5ekq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 30.561375, 50)
+
+[node name="block_-3_0_collision" type="StaticBody3D" parent="." unique_id=436898888 instance=ExtResource("46_x3wqf")]
+
+[node name="block_-3_1" type="Node3D" parent="." unique_id=1622370203 instance=ExtResource("47_dcayp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 41.804596, 150)
+
+[node name="block_-3_1_collision" type="StaticBody3D" parent="." unique_id=903455683 instance=ExtResource("48_gl38q")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ceb52"]
-points = PackedVector3Array(-218.32825, 15.186514, -88.60029, -218.32825, 41.758514, -88.60029, -218.32932, 15.186514, -88.60118, -218.32932, 41.758514, -88.60118, -215.20009, 15.186514, -92.31987, -215.20009, 41.758514, -92.31987)
+[node name="block_-3_2" type="Node3D" parent="." unique_id=873671572 instance=ExtResource("49_jybgr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 55.36458, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_n2la3"]
-points = PackedVector3Array(-215.20009, 15.186514, -92.31987, -215.20009, 41.758514, -92.31987, -215.94363, 15.186514, -92.94554, -215.94363, 41.758514, -92.94554, -211.08145, 15.186514, -98.80793, -211.08145, 41.758514, -98.80793)
+[node name="block_-3_2_collision" type="StaticBody3D" parent="." unique_id=666115952 instance=ExtResource("50_sejrn")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kmxy6"]
-points = PackedVector3Array(-211.06781, 15.186514, -98.82437, -211.06781, 41.758514, -98.82437, -208.54985, 15.186514, -101.86031, -208.54985, 41.758514, -101.86031, -205.57329, 15.186514, -99.35875, -205.57329, 41.758514, -99.35875)
+[node name="block_-3_3" type="Node3D" parent="." unique_id=1360533868 instance=ExtResource("51_lhqub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 66.222534, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kl313"]
-points = PackedVector3Array(-205.57329, 15.186514, -99.35875, -205.57329, 41.758514, -99.35875, -213.06407, 15.186514, -90.520676, -213.06407, 41.758514, -90.520676, -215.19724, 15.186514, -92.31746, -215.19724, 41.758514, -92.31746)
+[node name="block_-3_3_collision" type="StaticBody3D" parent="." unique_id=323486287 instance=ExtResource("52_4ken5")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gcvqn"]
-points = PackedVector3Array(-215.19724, 15.186514, -92.31746, -215.19724, 41.758514, -92.31746, -218.32825, 15.186514, -88.60029, -218.32825, 41.758514, -88.60029, -215.20009, 15.186514, -92.31987, -215.20009, 41.758514, -92.31987)
+[node name="block_-3_4" type="Node3D" parent="." unique_id=243769388 instance=ExtResource("53_46mdu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 66.222534, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_i5fs7"]
-points = PackedVector3Array(-215.20009, 15.186514, -92.31987, -215.20009, 41.758514, -92.31987, -211.08145, 15.186514, -98.80793, -211.08145, 41.758514, -98.80793, -211.06781, 15.186514, -98.82437, -211.06781, 41.758514, -98.82437)
+[node name="block_-3_4_collision" type="StaticBody3D" parent="." unique_id=2096312145 instance=ExtResource("54_bqmmy")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xnhjr"]
-points = PackedVector3Array(-211.06781, 15.186514, -98.82437, -211.06781, 41.758514, -98.82437, -205.57329, 15.186514, -99.35875, -205.57329, 41.758514, -99.35875, -215.19724, 15.186514, -92.31746, -215.19724, 41.758514, -92.31746)
+[node name="block_-4_-1" type="Node3D" parent="." unique_id=238226603 instance=ExtResource("55_eh0q1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 20.717657, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ao1pw"]
-points = PackedVector3Array(-215.19724, 15.186514, -92.31746, -215.19724, 41.758514, -92.31746, -215.20009, 15.186514, -92.31987, -215.20009, 41.758514, -92.31987, -211.06781, 15.186514, -98.82437, -211.06781, 41.758514, -98.82437)
+[node name="block_-4_-1_collision" type="StaticBody3D" parent="." unique_id=459289188 instance=ExtResource("56_402ou")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aq2qi"]
-points = PackedVector3Array(-219.57329, 13.8931675, -101.14359, -219.57329, 88.39017, -101.14359, -222.0734, 13.8931675, -98.10366, -222.0734, 88.39017, -98.10366, -225.41696, 13.8931675, -100.91724, -225.41696, 88.39017, -100.91724)
+[node name="block_-4_-2" type="Node3D" parent="." unique_id=2043544012 instance=ExtResource("57_6bw4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 10.916289, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c0vkq"]
-points = PackedVector3Array(-225.41696, 13.8931675, -100.91724, -225.41696, 88.39017, -100.91724, -227.985, 13.8931675, -103.08284, -227.985, 88.39017, -103.08284, -223.66, 13.8931675, -108.22094, -223.66, 88.39017, -108.22094)
+[node name="block_-4_-2_collision" type="StaticBody3D" parent="." unique_id=983172072 instance=ExtResource("58_a5ddp")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mvokk"]
-points = PackedVector3Array(-218.0639, 13.8931675, -112.724846, -218.0639, 88.39017, -112.724846, -219.11937, 13.8931675, -113.61547, -219.11937, 88.39017, -113.61547, -218.49594, 13.8931675, -114.35766, -218.49594, 88.39017, -114.35766)
+[node name="block_-4_-3" type="Node3D" parent="." unique_id=1357203357 instance=ExtResource("59_pggeo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 2.323959, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g00om"]
-points = PackedVector3Array(-218.49594, 13.8931675, -114.35766, -218.49594, 88.39017, -114.35766, -217.56548, 13.8931675, -115.46234, -217.56548, 88.39017, -115.46234, -217.53802, 13.8931675, -115.49492, -217.53802, 88.39017, -115.49492)
+[node name="block_-4_-3_collision" type="StaticBody3D" parent="." unique_id=2135800317 instance=ExtResource("60_wqqld")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6ft1s"]
-points = PackedVector3Array(-217.53802, 13.8931675, -115.49492, -217.53802, 88.39017, -115.49492, -214.81157, 13.8931675, -118.735, -214.81157, 88.39017, -118.735, -214.71413, 13.8931675, -118.85077, -214.71413, 88.39017, -118.85077)
+[node name="block_-4_-4" type="Node3D" parent="." unique_id=194096332 instance=ExtResource("61_ecw4f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 0.51015764, -350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l55tw"]
-points = PackedVector3Array(-214.71413, 13.8931675, -118.85077, -214.71413, 88.39017, -118.85077, -209.05478, 13.8931675, -113.93591, -209.05478, 88.39017, -113.93591, -213.35374, 13.8931675, -108.70688, -213.35374, 88.39017, -108.70688)
+[node name="block_-4_-4_collision" type="StaticBody3D" parent="." unique_id=612050098 instance=ExtResource("62_xj01c")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vu7gx"]
-points = PackedVector3Array(-215.21234, 13.8931675, -108.83969, -215.21234, 88.39017, -108.83969, -218.30376, 13.8931675, -105.07797, -218.30376, 88.39017, -105.07797, -219.02094, 13.8931675, -104.20609, -219.02094, 88.39017, -104.20609)
+[node name="block_-4_0" type="Node3D" parent="." unique_id=1199779045 instance=ExtResource("63_v7r46")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 30.862587, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f4u3p"]
-points = PackedVector3Array(-219.02094, 13.8931675, -104.20609, -219.02094, 88.39017, -104.20609, -217.84828, 13.8931675, -103.242035, -217.84828, 88.39017, -103.242035, -219.57329, 13.8931675, -101.14359, -219.57329, 88.39017, -101.14359)
+[node name="block_-4_0_collision" type="StaticBody3D" parent="." unique_id=1066522956 instance=ExtResource("64_f2l2k")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_khbjq"]
-points = PackedVector3Array(-219.57329, 13.8931675, -101.14359, -219.57329, 88.39017, -101.14359, -225.41696, 13.8931675, -100.91724, -225.41696, 88.39017, -100.91724, -223.66, 13.8931675, -108.22094, -223.66, 88.39017, -108.22094)
+[node name="block_-4_1" type="Node3D" parent="." unique_id=622232691 instance=ExtResource("65_nhu0t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 43.241398, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vxvi3"]
-points = PackedVector3Array(-218.0639, 13.8931675, -112.724846, -218.0639, 88.39017, -112.724846, -218.49594, 13.8931675, -114.35766, -218.49594, 88.39017, -114.35766, -217.53802, 13.8931675, -115.49492, -217.53802, 88.39017, -115.49492)
+[node name="block_-4_1_collision" type="StaticBody3D" parent="." unique_id=1850547159 instance=ExtResource("66_vqrq0")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tjw1y"]
-points = PackedVector3Array(-217.53802, 13.8931675, -115.49492, -217.53802, 88.39017, -115.49492, -214.71413, 13.8931675, -118.85077, -214.71413, 88.39017, -118.85077, -213.35374, 13.8931675, -108.70688, -213.35374, 88.39017, -108.70688)
+[node name="block_-4_2" type="Node3D" parent="." unique_id=478177042 instance=ExtResource("67_8q3d8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 56.898155, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xy40b"]
-points = PackedVector3Array(-219.02094, 13.8931675, -104.20609, -219.02094, 88.39017, -104.20609, -219.57329, 13.8931675, -101.14359, -219.57329, 88.39017, -101.14359, -223.66, 13.8931675, -108.22094, -223.66, 88.39017, -108.22094)
+[node name="block_-4_2_collision" type="StaticBody3D" parent="." unique_id=1183205979 instance=ExtResource("68_sr30i")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mwj64"]
-points = PackedVector3Array(-218.0639, 13.8931675, -112.724846, -218.0639, 88.39017, -112.724846, -217.53802, 13.8931675, -115.49492, -217.53802, 88.39017, -115.49492, -213.35374, 13.8931675, -108.70688, -213.35374, 88.39017, -108.70688)
+[node name="block_-4_3" type="Node3D" parent="." unique_id=1658269797 instance=ExtResource("69_wt6l1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 67.75611, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wttm0"]
-points = PackedVector3Array(-219.02094, 13.8931675, -104.20609, -219.02094, 88.39017, -104.20609, -223.66, 13.8931675, -108.22094, -223.66, 88.39017, -108.22094, -222.60687, 13.8931675, -107.338905, -222.60687, 88.39017, -107.338905)
+[node name="block_-4_3_collision" type="StaticBody3D" parent="." unique_id=2063490900 instance=ExtResource("70_0tvif")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d2x2c"]
-points = PackedVector3Array(-218.0639, 13.8931675, -112.724846, -218.0639, 88.39017, -112.724846, -213.35374, 13.8931675, -108.70688, -213.35374, 88.39017, -108.70688, -214.52719, 13.8931675, -109.67172, -214.52719, 88.39017, -109.67172)
+[node name="block_-5_-1" type="Node3D" parent="." unique_id=1181082979 instance=ExtResource("71_7bs1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 20.52759, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rdi6c"]
-points = PackedVector3Array(-215.21234, 13.8931675, -108.83969, -215.21234, 88.39017, -108.83969, -219.02094, 13.8931675, -104.20609, -219.02094, 88.39017, -104.20609, -222.60687, 13.8931675, -107.338905, -222.60687, 88.39017, -107.338905)
+[node name="block_-5_-1_collision" type="StaticBody3D" parent="." unique_id=849653827 instance=ExtResource("72_okxyd")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vfnna"]
-points = PackedVector3Array(-218.75609, 13.8931675, -111.90297, -218.75609, 88.39017, -111.90297, -218.0639, 13.8931675, -112.724846, -218.0639, 88.39017, -112.724846, -214.52719, 13.8931675, -109.67172, -214.52719, 88.39017, -109.67172)
+[node name="block_-5_-2" type="Node3D" parent="." unique_id=911233295 instance=ExtResource("73_drvni")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 10.360348, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xq4vx"]
-points = PackedVector3Array(-214.52719, 13.8931675, -109.67172, -214.52719, 88.39017, -109.67172, -215.21234, 13.8931675, -108.83969, -215.21234, 88.39017, -108.83969, -222.60687, 13.8931675, -107.338905, -222.60687, 88.39017, -107.338905)
+[node name="block_-5_-2_collision" type="StaticBody3D" parent="." unique_id=557776289 instance=ExtResource("74_ol8w5")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wqewa"]
-points = PackedVector3Array(-221.91078, 13.8931675, -108.16391, -221.91078, 88.39017, -108.16391, -218.75609, 13.8931675, -111.90297, -218.75609, 88.39017, -111.90297, -214.52719, 13.8931675, -109.67172, -214.52719, 88.39017, -109.67172)
+[node name="block_-5_-3" type="Node3D" parent="." unique_id=1156275633 instance=ExtResource("75_d5c5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 2.3671756, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_45m05"]
-points = PackedVector3Array(-214.52719, 13.8931675, -109.67172, -214.52719, 88.39017, -109.67172, -222.60687, 13.8931675, -107.338905, -222.60687, 88.39017, -107.338905, -221.91078, 13.8931675, -108.16391, -221.91078, 88.39017, -108.16391)
+[node name="block_-5_-3_collision" type="StaticBody3D" parent="." unique_id=120567265 instance=ExtResource("76_oapkx")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_82sv1"]
-points = PackedVector3Array(-213.1725, 14.338237, -96.6775, -213.1725, 94.75824, -96.6775, -216.13504, 14.338237, -93.10661, -216.13504, 94.75824, -93.10661, -222.03937, 14.338237, -98.07503, -222.03937, 94.75824, -98.07503)
+[node name="block_-5_-4" type="Node3D" parent="." unique_id=926161800 instance=ExtResource("77_5q72n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 0.6455103, -350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wh4vl"]
-points = PackedVector3Array(-217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172, -217.12563, 14.338237, -104.0525, -217.12563, 94.75824, -104.0525, -214.80908, 14.338237, -106.86819, -214.80908, 94.75824, -106.86819)
+[node name="block_-5_-4_collision" type="StaticBody3D" parent="." unique_id=1441089116 instance=ExtResource("78_s6xb0")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xi4o7"]
-points = PackedVector3Array(-214.80908, 14.338237, -106.86819, -214.80908, 94.75824, -106.86819, -209.02173, 14.338237, -113.90722, -209.02173, 94.75824, -113.90722, -206.56345, 14.338237, -111.77231, -206.56345, 94.75824, -111.77231)
+[node name="block_-5_0" type="Node3D" parent="." unique_id=1767881629 instance=ExtResource("79_xsdi0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 31.960989, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2cv70"]
-points = PackedVector3Array(-206.56345, 14.338237, -111.77231, -206.56345, 94.75824, -111.77231, -203.52676, 14.338237, -115.268974, -203.52676, 94.75824, -115.268974, -203.52515, 14.338237, -115.26758, -203.52515, 94.75824, -115.26758)
+[node name="block_-5_0_collision" type="StaticBody3D" parent="." unique_id=75863177 instance=ExtResource("80_wp8ro")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s2jd2"]
-points = PackedVector3Array(-206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924, -203.12547, 14.338237, -108.78993, -203.12547, 94.75824, -108.78993, -206.30695, 14.338237, -104.95541, -206.30695, 94.75824, -104.95541)
+[node name="block_-5_1" type="Node3D" parent="." unique_id=212245286 instance=ExtResource("81_qsytn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 45.190712, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_347eh"]
-points = PackedVector3Array(-208.32619, 14.338237, -102.521255, -208.32619, 94.75824, -102.521255, -211.22797, 14.338237, -99.02203, -211.22797, 94.75824, -99.02203, -211.22871, 14.338237, -99.02203, -211.22871, 94.75824, -99.02203)
+[node name="block_-5_1_collision" type="StaticBody3D" parent="." unique_id=1965886587 instance=ExtResource("82_6aits")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_y1veu"]
-points = PackedVector3Array(-211.22911, 14.338237, -99.02155, -211.22911, 94.75824, -99.02155, -211.22874, 14.338237, -99.02125, -211.22874, 94.75824, -99.02125, -213.1725, 14.338237, -96.6775, -213.1725, 94.75824, -96.6775)
+[node name="block_-5_2" type="Node3D" parent="." unique_id=675455450 instance=ExtResource("83_2t142")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 58.84747, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bl3st"]
-points = PackedVector3Array(-213.1725, 14.338237, -96.6775, -213.1725, 94.75824, -96.6775, -222.03937, 14.338237, -98.07503, -222.03937, 94.75824, -98.07503, -217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172)
+[node name="block_-5_2_collision" type="StaticBody3D" parent="." unique_id=1579900982 instance=ExtResource("84_qa61h")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pb0v1"]
-points = PackedVector3Array(-217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172, -214.80908, 14.338237, -106.86819, -214.80908, 94.75824, -106.86819, -206.56345, 14.338237, -111.77231, -206.56345, 94.75824, -111.77231)
+[node name="block_-5_3" type="Node3D" parent="." unique_id=977442823 instance=ExtResource("85_088mc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 69.70543, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hf0ve"]
-points = PackedVector3Array(-206.56345, 14.338237, -111.77231, -206.56345, 94.75824, -111.77231, -203.52515, 14.338237, -115.26758, -203.52515, 94.75824, -115.26758, -206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924)
+[node name="block_-5_3_collision" type="StaticBody3D" parent="." unique_id=1228222953 instance=ExtResource("86_jds4y")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_l8s5i"]
-points = PackedVector3Array(-206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924, -206.30695, 14.338237, -104.95541, -206.30695, 94.75824, -104.95541, -208.18141, 14.338237, -102.69579, -208.18141, 94.75824, -102.69579)
+[node name="block_-6_-1" type="Node3D" parent="." unique_id=1257828424 instance=ExtResource("87_wmpue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 20.813637, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r25vg"]
-points = PackedVector3Array(-211.22911, 14.338237, -99.02155, -211.22911, 94.75824, -99.02155, -213.1725, 14.338237, -96.6775, -213.1725, 94.75824, -96.6775, -217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172)
+[node name="block_-6_-1_collision" type="StaticBody3D" parent="." unique_id=48211161 instance=ExtResource("88_h035a")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_711a6"]
-points = PackedVector3Array(-217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172, -206.56345, 14.338237, -111.77231, -206.56345, 94.75824, -111.77231, -206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924)
+[node name="block_-6_-2" type="Node3D" parent="." unique_id=603223916 instance=ExtResource("89_n62tf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 10.357458, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q5j37"]
-points = PackedVector3Array(-206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924, -208.18141, 14.338237, -102.69579, -208.18141, 94.75824, -102.69579, -208.32619, 14.338237, -102.521255, -208.32619, 94.75824, -102.521255)
+[node name="block_-6_-2_collision" type="StaticBody3D" parent="." unique_id=553943614 instance=ExtResource("90_ovh4t")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o0lch"]
-points = PackedVector3Array(-211.22871, 14.338237, -99.02203, -211.22871, 94.75824, -99.02203, -211.22911, 14.338237, -99.02155, -211.22911, 94.75824, -99.02155, -217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172)
+[node name="block_-6_-3" type="Node3D" parent="." unique_id=616072695 instance=ExtResource("91_i5y33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 2.4438872, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rjb6u"]
-points = PackedVector3Array(-217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172, -206.5599, 14.338237, -111.76924, -206.5599, 94.75824, -111.76924, -208.32619, 14.338237, -102.521255, -208.32619, 94.75824, -102.521255)
+[node name="block_-6_-3_collision" type="StaticBody3D" parent="." unique_id=1439674426 instance=ExtResource("92_5jfyr")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jw1x6"]
-points = PackedVector3Array(-208.32619, 14.338237, -102.521255, -208.32619, 94.75824, -102.521255, -211.22871, 14.338237, -99.02203, -211.22871, 94.75824, -99.02203, -217.12563, 14.338237, -104.05172, -217.12563, 94.75824, -104.05172)
+[node name="block_-6_-4" type="Node3D" parent="." unique_id=1588064106 instance=ExtResource("93_oxeq5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 0.8177996, -350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ny85n"]
-points = PackedVector3Array(-206.36375, 14.335018, -104.501564, -206.36375, 42.59702, -104.501564, -202.93987, 14.335018, -108.62892, -202.93987, 42.59702, -108.62892, -200.12395, 14.335018, -106.18616, -200.12395, 42.59702, -106.18616)
+[node name="block_-6_-4_collision" type="StaticBody3D" parent="." unique_id=433270895 instance=ExtResource("94_m2jp7")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dtfjy"]
-points = PackedVector3Array(-200.12395, 14.335018, -106.18616, -200.12395, 42.59702, -106.18616, -200.90672, 14.335018, -105.24922, -200.90672, 42.59702, -105.24922, -203.50984, 14.335018, -102.13359, -203.50984, 42.59702, -102.13359)
+[node name="block_-6_0" type="Node3D" parent="." unique_id=317347977 instance=ExtResource("95_4leu5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 32.83264, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ky8tb"]
-points = PackedVector3Array(-203.50984, 14.335018, -102.13359, -203.50984, 42.59702, -102.13359, -204.99812, 14.335018, -100.353905, -204.99812, 42.59702, -100.353905, -207.845, 14.335018, -102.71484, -207.845, 42.59702, -102.71484)
+[node name="block_-6_0_collision" type="StaticBody3D" parent="." unique_id=786718949 instance=ExtResource("96_ckcj1")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6441y"]
-points = PackedVector3Array(-207.845, 14.335018, -102.71484, -207.845, 42.59702, -102.71484, -206.36375, 14.335018, -104.501564, -206.36375, 42.59702, -104.501564, -200.12395, 14.335018, -106.18616, -200.12395, 42.59702, -106.18616)
+[node name="block_-6_1" type="Node3D" parent="." unique_id=927317109 instance=ExtResource("97_v4456")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 46.44936, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t6gam"]
-points = PackedVector3Array(-200.12395, 14.335018, -106.18616, -200.12395, 42.59702, -106.18616, -203.50984, 14.335018, -102.13359, -203.50984, 42.59702, -102.13359, -207.845, 14.335018, -102.71484, -207.845, 42.59702, -102.71484)
+[node name="block_-6_1_collision" type="StaticBody3D" parent="." unique_id=972979000 instance=ExtResource("98_6w6dy")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_217ye"]
-points = PackedVector3Array(-208.25594, 15.470137, -96.26734, -208.25594, 97.794136, -96.26734, -207.45984, 15.470137, -97.206406, -207.45984, 97.794136, -97.206406, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588)
+[node name="block_-6_2" type="Node3D" parent="." unique_id=681336727 instance=ExtResource("99_1ph8c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 60.106117, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6740h"]
-points = PackedVector3Array(-203.69344, 15.470137, -97.7775, -203.69344, 97.794136, -97.7775, -205.60281, 15.470137, -99.39625, -205.60281, 97.794136, -99.39625, -200.79031, 15.470137, -105.07203, -200.79031, 97.794136, -105.07203)
+[node name="block_-6_2_collision" type="StaticBody3D" parent="." unique_id=1218484540 instance=ExtResource("100_umibk")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_62xon"]
-points = PackedVector3Array(-200.79031, 15.470137, -105.07203, -200.79031, 97.794136, -105.07203, -199.9635, 15.470137, -106.04697, -199.9635, 97.794136, -106.04697, -197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774)
+[node name="block_-6_3" type="Node3D" parent="." unique_id=421685668 instance=ExtResource("101_v36kj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 70.96407, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_77vbq"]
-points = PackedVector3Array(-188.61345, 15.470137, -96.192314, -188.61345, 97.794136, -96.192314, -185.3726, 15.470137, -99.924065, -185.3726, 97.794136, -99.924065, -185.3709, 15.470137, -99.92258, -185.3709, 97.794136, -99.92258)
+[node name="block_-6_3_collision" type="StaticBody3D" parent="." unique_id=978542203 instance=ExtResource("102_a77rb")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lib5q"]
-points = PackedVector3Array(-188.60936, 15.470137, -96.18877, -188.60936, 97.794136, -96.18877, -188.4358, 15.470137, -96.03823, -188.4358, 97.794136, -96.03823, -189.24072, 15.470137, -95.08117, -189.24072, 97.794136, -95.08117)
+[node name="block_-7_-1" type="Node3D" parent="." unique_id=295638813 instance=ExtResource("103_kaqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 20.842241, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b4g7p"]
-points = PackedVector3Array(-189.24072, 15.470137, -95.08117, -189.24072, 97.794136, -95.08117, -189.29344, 15.470137, -95.01813, -189.29344, 97.794136, -95.01813, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-7_-1_collision" type="StaticBody3D" parent="." unique_id=1553526374 instance=ExtResource("104_4aduy")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_iocef"]
-points = PackedVector3Array(-196.99457, 15.470137, -85.86169, -196.99457, 97.794136, -85.86169, -197.02782, 15.470137, -85.82203, -197.02782, 97.794136, -85.82203, -197.26663, 15.470137, -85.5382, -197.26663, 97.794136, -85.5382)
+[node name="block_-7_-2" type="Node3D" parent="." unique_id=433193168 instance=ExtResource("105_q7sk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 10.357169, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kiym6"]
-points = PackedVector3Array(-199.88835, 15.470137, -82.42092, -199.88835, 97.794136, -82.42092, -200.34422, 15.470137, -81.87828, -200.34422, 97.794136, -81.87828, -200.40993, 15.470137, -81.80076, -200.40993, 97.794136, -81.80076)
+[node name="block_-7_-2_collision" type="StaticBody3D" parent="." unique_id=525829284 instance=ExtResource("106_xmmc1")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r8rf6"]
-points = PackedVector3Array(-210.3614, 15.470137, -93.78453, -210.3614, 97.794136, -93.78453, -210.18562, 15.470137, -93.99234, -210.18562, 97.794136, -93.99234, -209.92545, 15.470137, -94.29863, -209.92545, 97.794136, -94.29863)
+[node name="block_-7_-3" type="Node3D" parent="." unique_id=1032011016 instance=ExtResource("107_gi1is")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 2.4515584, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cyaux"]
-points = PackedVector3Array(-209.92545, 15.470137, -94.29863, -209.92545, 97.794136, -94.29863, -208.25594, 15.470137, -96.26734, -208.25594, 97.794136, -96.26734, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588)
+[node name="block_-7_-3_collision" type="StaticBody3D" parent="." unique_id=907496788 instance=ExtResource("108_367wg")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ipjdt"]
-points = PackedVector3Array(-203.69344, 15.470137, -97.7775, -203.69344, 97.794136, -97.7775, -200.79031, 15.470137, -105.07203, -200.79031, 97.794136, -105.07203, -197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774)
+[node name="block_-7_-4" type="Node3D" parent="." unique_id=892164897 instance=ExtResource("109_rrs71")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 0.8350286, -350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oep6g"]
-points = PackedVector3Array(-188.61345, 15.470137, -96.192314, -188.61345, 97.794136, -96.192314, -185.3709, 15.470137, -99.92258, -185.3709, 97.794136, -99.92258, -188.60936, 15.470137, -96.18877, -188.60936, 97.794136, -96.18877)
+[node name="block_-7_-4_collision" type="StaticBody3D" parent="." unique_id=1161457777 instance=ExtResource("110_aaprx")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jp3nf"]
-points = PackedVector3Array(-188.60936, 15.470137, -96.18877, -188.60936, 97.794136, -96.18877, -189.24072, 15.470137, -95.08117, -189.24072, 97.794136, -95.08117, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-7_0" type="Node3D" parent="." unique_id=521745200 instance=ExtResource("111_wydt4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 32.919807, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sejf3"]
-points = PackedVector3Array(-190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286, -196.99457, 15.470137, -85.86169, -196.99457, 97.794136, -85.86169, -197.26663, 15.470137, -85.5382, -197.26663, 97.794136, -85.5382)
+[node name="block_-7_0_collision" type="StaticBody3D" parent="." unique_id=1063502397 instance=ExtResource("112_ui5e4")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w2ng5"]
-points = PackedVector3Array(-210.3614, 15.470137, -93.78453, -210.3614, 97.794136, -93.78453, -209.92545, 15.470137, -94.29863, -209.92545, 97.794136, -94.29863, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588)
+[node name="block_-7_1" type="Node3D" parent="." unique_id=1524297574 instance=ExtResource("113_22gex")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 46.575222, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_77n7s"]
-points = PackedVector3Array(-205.51923, 15.470137, -95.624374, -205.51923, 97.794136, -95.624374, -203.69344, 15.470137, -97.7775, -203.69344, 97.794136, -97.7775, -197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774)
+[node name="block_-7_1_collision" type="StaticBody3D" parent="." unique_id=1656986647 instance=ExtResource("114_b3hyf")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xr7id"]
-points = PackedVector3Array(-188.61345, 15.470137, -96.192314, -188.61345, 97.794136, -96.192314, -188.60936, 15.470137, -96.18877, -188.60936, 97.794136, -96.18877, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-7_2" type="Node3D" parent="." unique_id=1946089886 instance=ExtResource("115_p53dx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 60.231983, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_m8ik1"]
-points = PackedVector3Array(-212.25829, 15.470137, -91.54781, -212.25829, 97.794136, -91.54781, -210.3614, 15.470137, -93.78453, -210.3614, 97.794136, -93.78453, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588)
+[node name="block_-7_2_collision" type="StaticBody3D" parent="." unique_id=368424970 instance=ExtResource("116_qrw1h")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ohj8c"]
-points = PackedVector3Array(-205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588, -205.51923, 15.470137, -95.624374, -205.51923, 97.794136, -95.624374, -197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774)
+[node name="block_-7_3" type="Node3D" parent="." unique_id=1551670094 instance=ExtResource("117_c17r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 71.089935, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_g73m7"]
-points = PackedVector3Array(-197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774, -188.61345, 15.470137, -96.192314, -188.61345, 97.794136, -96.192314, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-7_3_collision" type="StaticBody3D" parent="." unique_id=44791329 instance=ExtResource("118_urde7")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bh1fa"]
-points = PackedVector3Array(-213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -212.25829, 15.470137, -91.54781, -212.25829, 97.794136, -91.54781, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588)
+[node name="block_-7_4" type="Node3D" parent="." unique_id=308657965 instance=ExtResource("119_ofmbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 71.089935, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0go22"]
-points = PackedVector3Array(-205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588, -197.58168, 15.470137, -103.980774, -197.58168, 97.794136, -103.980774, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-7_4_collision" type="StaticBody3D" parent="." unique_id=690625704 instance=ExtResource("120_l3s8j")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cy6mp"]
-points = PackedVector3Array(-213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -205.55008, 15.470137, -95.588, -205.55008, 97.794136, -95.588, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286)
+[node name="block_-8_-1" type="Node3D" parent="." unique_id=1135594 instance=ExtResource("121_oe5fn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 20.842241, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ko43i"]
-points = PackedVector3Array(-213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -190.70268, 15.470137, -93.34286, -190.70268, 97.794136, -93.34286, -197.26663, 15.470137, -85.5382, -197.26663, 97.794136, -85.5382)
+[node name="block_-8_-1_collision" type="StaticBody3D" parent="." unique_id=450197660 instance=ExtResource("122_hxnhc")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e2dml"]
-points = PackedVector3Array(-213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -197.26663, 15.470137, -85.5382, -197.26663, 97.794136, -85.5382, -199.88835, 15.470137, -82.42092, -199.88835, 97.794136, -82.42092)
+[node name="block_-8_-2" type="Node3D" parent="." unique_id=1328093358 instance=ExtResource("123_44xf6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 10.357169, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hohr4"]
-points = PackedVector3Array(-213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -199.88835, 15.470137, -82.42092, -199.88835, 97.794136, -82.42092, -200.40993, 15.470137, -81.80076, -200.40993, 97.794136, -81.80076)
+[node name="block_-8_-2_collision" type="StaticBody3D" parent="." unique_id=395016953 instance=ExtResource("124_lehi8")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ta4df"]
-points = PackedVector3Array(-200.40993, 15.470137, -81.80076, -200.40993, 97.794136, -81.80076, -201.36438, 15.470137, -80.665886, -201.36438, 97.794136, -80.665886, -204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746)
+[node name="block_-8_0" type="Node3D" parent="." unique_id=953336168 instance=ExtResource("125_dx6k0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 32.919807, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wdjt6"]
-points = PackedVector3Array(-204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746, -208.2927, 15.470137, -79.79319, -208.2927, 97.794136, -79.79319, -208.2927, 15.470137, -79.79319, -208.2927, 97.794136, -79.79319)
+[node name="block_-8_0_collision" type="StaticBody3D" parent="." unique_id=1399247196 instance=ExtResource("126_74gj0")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_reyx8"]
-points = PackedVector3Array(-204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746, -213.10219, 15.470137, -90.55278, -213.10219, 97.794136, -90.55278, -200.40993, 15.470137, -81.80076, -200.40993, 97.794136, -81.80076)
+[node name="block_-8_1" type="Node3D" parent="." unique_id=1622233110 instance=ExtResource("127_apque")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 46.575222, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wprcc"]
-points = PackedVector3Array(-204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746, -208.2927, 15.470137, -79.79319, -208.2927, 97.794136, -79.79319, -204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746)
+[node name="block_-8_1_collision" type="StaticBody3D" parent="." unique_id=628582499 instance=ExtResource("128_dc3mx")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qhpki"]
-points = PackedVector3Array(-204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746, -200.40993, 15.470137, -81.80076, -200.40993, 97.794136, -81.80076, -204.98723, 15.470137, -83.71746, -204.98723, 97.794136, -83.71746)
+[node name="block_0_-1" type="Node3D" parent="." unique_id=740528890 instance=ExtResource("129_3rvyw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 23.728252, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1tfds"]
-points = PackedVector3Array(-197.05605, 17.051138, -72.411446, -197.05605, 112.80214, -72.411446, -197.05634, 17.051138, -72.4117, -197.05634, 112.80214, -72.4117, -194.77724, 17.051138, -75.11746, -194.77724, 112.80214, -75.11746)
+[node name="block_0_-1_collision" type="StaticBody3D" parent="." unique_id=839346417 instance=ExtResource("130_cxn2l")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_doyjx"]
-points = PackedVector3Array(-194.77724, 17.051138, -75.11746, -194.77724, 112.80214, -75.11746, -195.61295, 17.051138, -75.82139, -195.61295, 112.80214, -75.82139, -193.35204, 17.051138, -78.407814, -193.35204, 112.80214, -78.407814)
+[node name="block_0_-2" type="Node3D" parent="." unique_id=734716304 instance=ExtResource("131_gm7y1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 12.680734, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oacw1"]
-points = PackedVector3Array(-193.35204, 17.051138, -78.407814, -193.35204, 112.80214, -78.407814, -193.3786, 17.051138, -78.430466, -193.3786, 112.80214, -78.430466, -193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656)
+[node name="block_0_-2_collision" type="StaticBody3D" parent="." unique_id=1141143148 instance=ExtResource("132_5nc8o")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ayel4"]
-points = PackedVector3Array(-191.32234, 17.051138, -80.853905, -191.32234, 112.80214, -80.853905, -187.45515, 17.051138, -85.41172, -187.45515, 112.80214, -85.41172, -186.4364, 17.051138, -86.61094, -186.4364, 112.80214, -86.61094)
+[node name="block_0_-3" type="Node3D" parent="." unique_id=2020762818 instance=ExtResource("133_dxr85")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.5864677, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vainm"]
-points = PackedVector3Array(-185.96823, 17.051138, -86.215866, -185.96823, 112.80214, -86.215866, -185.72235, 17.051138, -86.50781, -185.72235, 112.80214, -86.50781, -181.21141, 17.051138, -82.70156, -181.21141, 112.80214, -82.70156)
+[node name="block_0_-3_collision" type="StaticBody3D" parent="." unique_id=2050593837 instance=ExtResource("134_1b67m")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tsx6v"]
-points = PackedVector3Array(-181.45828, 17.051138, -82.41016, -181.45828, 112.80214, -82.41016, -180.90437, 17.051138, -81.942184, -180.90437, 112.80214, -81.942184, -184.78406, 17.051138, -77.34375, -184.78406, 112.80214, -77.34375)
+[node name="block_0_-4" type="Node3D" parent="." unique_id=678367091 instance=ExtResource("135_qcdu6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0.37361386, -350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wpuss"]
-points = PackedVector3Array(-189.87218, 17.051138, -71.315475, -189.87218, 112.80214, -71.315475, -190.03511, 17.051138, -71.12238, -190.03511, 112.80214, -71.12238, -194.7767, 17.051138, -75.11701, -194.7767, 112.80214, -75.11701)
+[node name="block_0_-4_collision" type="StaticBody3D" parent="." unique_id=589645766 instance=ExtResource("136_nt258")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_wv53o"]
-points = PackedVector3Array(-194.7767, 17.051138, -75.11701, -194.7767, 112.80214, -75.11701, -197.05605, 17.051138, -72.411446, -197.05605, 112.80214, -72.411446, -194.77724, 17.051138, -75.11746, -194.77724, 112.80214, -75.11746)
+[node name="block_0_0" type="Node3D" parent="." unique_id=1470784740 instance=ExtResource("137_wf1i0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 32.089764, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_laxpp"]
-points = PackedVector3Array(-194.77724, 17.051138, -75.11746, -194.77724, 112.80214, -75.11746, -193.35204, 17.051138, -78.407814, -193.35204, 112.80214, -78.407814, -193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656)
+[node name="block_0_0_collision" type="StaticBody3D" parent="." unique_id=67322494 instance=ExtResource("138_atodx")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_juddr"]
-points = PackedVector3Array(-193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656, -191.32234, 17.051138, -80.853905, -191.32234, 112.80214, -80.853905, -186.4364, 17.051138, -86.61094, -186.4364, 112.80214, -86.61094)
+[node name="block_0_1" type="Node3D" parent="." unique_id=79496365 instance=ExtResource("139_gylm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 39.96312, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nrtw0"]
-points = PackedVector3Array(-185.96823, 17.051138, -86.215866, -185.96823, 112.80214, -86.215866, -181.21141, 17.051138, -82.70156, -181.21141, 112.80214, -82.70156, -181.45828, 17.051138, -82.41016, -181.45828, 112.80214, -82.41016)
+[node name="block_0_1_collision" type="StaticBody3D" parent="." unique_id=788065565 instance=ExtResource("140_oe342")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rq2g6"]
-points = PackedVector3Array(-181.45828, 17.051138, -82.41016, -181.45828, 112.80214, -82.41016, -184.78406, 17.051138, -77.34375, -184.78406, 112.80214, -77.34375, -187.96333, 17.051138, -73.57742, -187.96333, 112.80214, -73.57742)
+[node name="block_0_2" type="Node3D" parent="." unique_id=2085237882 instance=ExtResource("141_ixqci")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 48.569435, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w3n6f"]
-points = PackedVector3Array(-187.96333, 17.051138, -73.57742, -187.96333, 112.80214, -73.57742, -189.87218, 17.051138, -71.315475, -189.87218, 112.80214, -71.315475, -194.7767, 17.051138, -75.11701, -194.7767, 112.80214, -75.11701)
+[node name="block_0_2_collision" type="StaticBody3D" parent="." unique_id=1697086410 instance=ExtResource("142_uqpkg")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0856w"]
-points = PackedVector3Array(-194.7767, 17.051138, -75.11701, -194.7767, 112.80214, -75.11701, -194.77724, 17.051138, -75.11746, -194.77724, 112.80214, -75.11746, -193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656)
+[node name="block_0_3" type="Node3D" parent="." unique_id=480862843 instance=ExtResource("143_3k24d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 54.842083, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_tr35c"]
-points = PackedVector3Array(-193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656, -186.4364, 17.051138, -86.61094, -186.4364, 112.80214, -86.61094, -185.96823, 17.051138, -86.215866, -185.96823, 112.80214, -86.215866)
+[node name="block_0_3_collision" type="StaticBody3D" parent="." unique_id=1951631506 instance=ExtResource("144_0s5nc")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_upmf5"]
-points = PackedVector3Array(-185.96823, 17.051138, -86.215866, -185.96823, 112.80214, -86.215866, -181.45828, 17.051138, -82.41016, -181.45828, 112.80214, -82.41016, -187.96333, 17.051138, -73.57742, -187.96333, 112.80214, -73.57742)
+[node name="block_0_4" type="Node3D" parent="." unique_id=190773744 instance=ExtResource("145_54ht1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 54.842083, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ts1xq"]
-points = PackedVector3Array(-187.96333, 17.051138, -73.57742, -187.96333, 112.80214, -73.57742, -194.7767, 17.051138, -75.11701, -194.7767, 112.80214, -75.11701, -193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656)
+[node name="block_0_4_collision" type="StaticBody3D" parent="." unique_id=98715907 instance=ExtResource("146_531cp")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r1svv"]
-points = PackedVector3Array(-193.04266, 17.051138, -78.82656, -193.04266, 112.80214, -78.82656, -185.96823, 17.051138, -86.215866, -185.96823, 112.80214, -86.215866, -187.96333, 17.051138, -73.57742, -187.96333, 112.80214, -73.57742)
+[node name="block_1_-1" type="Node3D" parent="." unique_id=1730786050 instance=ExtResource("147_khhsn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 20.965364, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_whrl0"]
-points = PackedVector3Array(-193.33954, 16.261902, -78.45469, -193.33954, 96.879906, -78.45469, -195.62914, 16.261902, -75.83503, -195.62914, 96.879906, -75.83503, -195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826)
+[node name="block_1_-1_collision" type="StaticBody3D" parent="." unique_id=1248648358 instance=ExtResource("148_0giwu")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_soyky"]
-points = PackedVector3Array(-195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826, -201.32083, 16.261902, -80.62921, -201.32083, 96.879906, -80.62921, -199.0075, 16.261902, -83.38047, -199.0075, 96.879906, -83.38047)
+[node name="block_1_-2" type="Node3D" parent="." unique_id=655337660 instance=ExtResource("149_c710q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 11.383319, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_da3my"]
-points = PackedVector3Array(-199.0075, 16.261902, -83.38047, -199.0075, 96.879906, -83.38047, -197.01219, 16.261902, -85.74219, -197.01219, 96.879906, -85.74219, -195.95047, 16.261902, -84.85, -195.95047, 96.879906, -84.85)
+[node name="block_1_-2_collision" type="StaticBody3D" parent="." unique_id=1663492895 instance=ExtResource("150_2nnwk")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_be1e7"]
-points = PackedVector3Array(-192.10046, 16.261902, -89.435936, -192.10046, 96.879906, -89.435936, -193.16296, 16.261902, -90.328125, -193.16296, 96.879906, -90.328125, -191.46063, 16.261902, -92.35547, -191.46063, 96.879906, -92.35547)
+[node name="block_1_0" type="Node3D" parent="." unique_id=1735927949 instance=ExtResource("151_t3o54")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 28.062603, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3ndmm"]
-points = PackedVector3Array(-191.1614, 16.261902, -92.708595, -191.1614, 96.879906, -92.708595, -188.39374, 16.261902, -96.00175, -188.39374, 96.879906, -96.00175, -182.69217, 16.261902, -91.05657, -182.69217, 96.879906, -91.05657)
+[node name="block_1_0_collision" type="StaticBody3D" parent="." unique_id=727300082 instance=ExtResource("152_l0t57")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_66xd1"]
-points = PackedVector3Array(-185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066, -185.74579, 16.261902, -87.45781, -185.74579, 96.879906, -87.45781, -186.4239, 16.261902, -86.65859, -186.4239, 96.879906, -86.65859)
+[node name="block_1_1" type="Node3D" parent="." unique_id=138412590 instance=ExtResource("153_atagg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 34.253593, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qtu8e"]
-points = PackedVector3Array(-186.4239, 16.261902, -86.65859, -186.4239, 96.879906, -86.65859, -187.44266, 16.261902, -85.458595, -187.44266, 96.879906, -85.458595, -188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405)
+[node name="block_1_1_collision" type="StaticBody3D" parent="." unique_id=789587408 instance=ExtResource("154_in6gc")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_nq2hd"]
-points = PackedVector3Array(-188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405, -188.77625, 16.261902, -85.87578, -188.77625, 96.879906, -85.87578, -192.28954, 16.261902, -81.73125, -192.28954, 96.879906, -81.73125)
+[node name="block_1_2" type="Node3D" parent="." unique_id=1102901012 instance=ExtResource("155_ypspm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 40.004906, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4o3er"]
-points = PackedVector3Array(-192.28954, 16.261902, -81.73125, -192.28954, 96.879906, -81.73125, -191.2489, 16.261902, -80.84688, -191.2489, 96.879906, -80.84688, -192.99812, 16.261902, -78.845314, -192.99812, 96.879906, -78.845314)
+[node name="block_1_2_collision" type="StaticBody3D" parent="." unique_id=1504197591 instance=ExtResource("156_svqo0")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ixim2"]
-points = PackedVector3Array(-192.99812, 16.261902, -78.845314, -192.99812, 96.879906, -78.845314, -193.33954, 16.261902, -78.45469, -193.33954, 96.879906, -78.45469, -195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826)
+[node name="block_1_3" type="Node3D" parent="." unique_id=140502464 instance=ExtResource("157_3s4ex")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 44.285595, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fo4wm"]
-points = PackedVector3Array(-195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826, -199.0075, 16.261902, -83.38047, -199.0075, 96.879906, -83.38047, -195.95047, 16.261902, -84.85, -195.95047, 96.879906, -84.85)
+[node name="block_1_3_collision" type="StaticBody3D" parent="." unique_id=1678334940 instance=ExtResource("158_qky61")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lnqnd"]
-points = PackedVector3Array(-192.10046, 16.261902, -89.435936, -192.10046, 96.879906, -89.435936, -191.46063, 16.261902, -92.35547, -191.46063, 96.879906, -92.35547, -191.1614, 16.261902, -92.708595, -191.1614, 96.879906, -92.708595)
+[node name="block_1_4" type="Node3D" parent="." unique_id=1052806766 instance=ExtResource("159_735mm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 44.285595, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kttls"]
-points = PackedVector3Array(-191.1614, 16.261902, -92.708595, -191.1614, 96.879906, -92.708595, -182.69217, 16.261902, -91.05657, -182.69217, 96.879906, -91.05657, -185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066)
+[node name="block_1_4_collision" type="StaticBody3D" parent="." unique_id=1837908331 instance=ExtResource("160_pr1wx")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qg2gy"]
-points = PackedVector3Array(-185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066, -186.4239, 16.261902, -86.65859, -186.4239, 96.879906, -86.65859, -188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405)
+[node name="block_2_-1" type="Node3D" parent="." unique_id=1093598257 instance=ExtResource("161_g8350")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 15.192555, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ojvr0"]
-points = PackedVector3Array(-192.28954, 16.261902, -81.73125, -192.28954, 96.879906, -81.73125, -192.99812, 16.261902, -78.845314, -192.99812, 96.879906, -78.845314, -195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826)
+[node name="block_2_-1_collision" type="StaticBody3D" parent="." unique_id=1814234599 instance=ExtResource("162_hise0")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_f3ih3"]
-points = PackedVector3Array(-192.10046, 16.261902, -89.435936, -192.10046, 96.879906, -89.435936, -191.1614, 16.261902, -92.708595, -191.1614, 96.879906, -92.708595, -185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066)
+[node name="block_2_-2" type="Node3D" parent="." unique_id=1853742732 instance=ExtResource("163_6j31c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 7.761166, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hhk2d"]
-points = PackedVector3Array(-192.28954, 16.261902, -81.73125, -192.28954, 96.879906, -81.73125, -195.63297, 16.261902, -75.83826, -195.63297, 96.879906, -75.83826, -195.95047, 16.261902, -84.85, -195.95047, 96.879906, -84.85)
+[node name="block_2_-2_collision" type="StaticBody3D" parent="." unique_id=13338491 instance=ExtResource("164_kw8jb")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4yjjm"]
-points = PackedVector3Array(-192.46532, 16.261902, -89.00313, -192.46532, 96.879906, -89.00313, -192.10046, 16.261902, -89.435936, -192.10046, 96.879906, -89.435936, -185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066)
+[node name="block_2_0" type="Node3D" parent="." unique_id=1200762649 instance=ExtResource("165_www3n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 20.932861, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jwn3o"]
-points = PackedVector3Array(-188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405, -192.28954, 16.261902, -81.73125, -192.28954, 96.879906, -81.73125, -195.95047, 16.261902, -84.85, -195.95047, 96.879906, -84.85)
+[node name="block_2_0_collision" type="StaticBody3D" parent="." unique_id=1127756716 instance=ExtResource("166_b7evw")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vhcjk"]
-points = PackedVector3Array(-192.46532, 16.261902, -89.00313, -192.46532, 96.879906, -89.00313, -185.42235, 16.261902, -87.839066, -185.42235, 96.879906, -87.839066, -188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405)
+[node name="block_2_1" type="Node3D" parent="." unique_id=1953304512 instance=ExtResource("167_2s1h1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 25.62519, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a3ede"]
-points = PackedVector3Array(-188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405, -195.95047, 16.261902, -84.85, -195.95047, 96.879906, -84.85, -195.55293, 16.261902, -85.32353, -195.55293, 96.879906, -85.32353)
+[node name="block_2_1_collision" type="StaticBody3D" parent="." unique_id=1404161555 instance=ExtResource("168_vcljb")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_n8t5u"]
-points = PackedVector3Array(-195.55293, 16.261902, -85.32353, -195.55293, 96.879906, -85.32353, -195.55293, 16.261902, -85.32353, -195.55293, 96.879906, -85.32353, -192.46532, 16.261902, -89.00313, -192.46532, 96.879906, -89.00313)
+[node name="block_2_2" type="Node3D" parent="." unique_id=572855634 instance=ExtResource("169_4ghh1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 30.382843, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_x8k8n"]
-points = PackedVector3Array(-192.46532, 16.261902, -89.00313, -192.46532, 96.879906, -89.00313, -188.42468, 16.261902, -86.291405, -188.42468, 96.879906, -86.291405, -195.55293, 16.261902, -85.32353, -195.55293, 96.879906, -85.32353)
+[node name="block_2_2_collision" type="StaticBody3D" parent="." unique_id=1987427677 instance=ExtResource("170_5ppe8")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r6keq"]
-points = PackedVector3Array(-186.33563, 16.793476, -86.5325, -186.33563, 37.321476, -86.5325, -182.57977, 16.793476, -90.95909, -182.57977, 37.321476, -90.95909, -179.64899, 16.793476, -88.417114, -179.64899, 37.321476, -88.417114)
+[node name="block_2_3" type="Node3D" parent="." unique_id=1550512506 instance=ExtResource("171_iupw1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 34.29178, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mvngv"]
-points = PackedVector3Array(-179.64899, 16.793476, -88.417114, -179.64899, 37.321476, -88.417114, -177.22963, 16.793476, -86.305984, -177.22963, 37.321476, -86.305984, -178.54735, 16.793476, -84.74422, -178.54735, 37.321476, -84.74422)
+[node name="block_2_3_collision" type="StaticBody3D" parent="." unique_id=1315354562 instance=ExtResource("172_lkfyn")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_q30e4"]
-points = PackedVector3Array(-182.80907, 16.793476, -79.695, -182.80907, 37.321476, -79.695, -190.0399, 16.793476, -71.12642, -190.0399, 37.321476, -71.12642, -194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701)
+[node name="block_2_4" type="Node3D" parent="." unique_id=1651884013 instance=ExtResource("173_ypvlc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 34.29178, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b4qra"]
-points = PackedVector3Array(-197.26262, 16.793476, -72.166245, -197.26262, 37.321476, -72.166245, -197.29929, 16.793476, -72.12271, -197.29929, 37.321476, -72.12271, -197.29956, 16.793476, -72.12294, -197.29956, 37.321476, -72.12294)
+[node name="block_2_4_collision" type="StaticBody3D" parent="." unique_id=1761038673 instance=ExtResource("174_pejed")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jc7o4"]
-points = PackedVector3Array(-194.77724, 16.793476, -75.11746, -194.77724, 37.321476, -75.11746, -195.64944, 16.793476, -75.852135, -195.64944, 37.321476, -75.852135, -186.4403, 16.793476, -86.62156, -186.4403, 37.321476, -86.62156)
+[node name="block_3_-1" type="Node3D" parent="." unique_id=853986100 instance=ExtResource("175_rdpgr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 10.519178, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_54uaj"]
-points = PackedVector3Array(-186.33563, 16.793476, -86.5325, -186.33563, 37.321476, -86.5325, -179.64899, 16.793476, -88.417114, -179.64899, 37.321476, -88.417114, -178.54735, 16.793476, -84.74422, -178.54735, 37.321476, -84.74422)
+[node name="block_3_-1_collision" type="StaticBody3D" parent="." unique_id=169974558 instance=ExtResource("176_jodom")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vrt4l"]
-points = PackedVector3Array(-178.54735, 16.793476, -84.74422, -178.54735, 37.321476, -84.74422, -182.80907, 16.793476, -79.695, -182.80907, 37.321476, -79.695, -194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701)
+[node name="block_3_-2" type="Node3D" parent="." unique_id=1189158728 instance=ExtResource("177_ssiih")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 5.1420302, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2qiwp"]
-points = PackedVector3Array(-194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701, -197.26262, 16.793476, -72.166245, -197.26262, 37.321476, -72.166245, -197.29956, 16.793476, -72.12294, -197.29956, 37.321476, -72.12294)
+[node name="block_3_-2_collision" type="StaticBody3D" parent="." unique_id=2064812986 instance=ExtResource("178_f40s4")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dtfne"]
-points = PackedVector3Array(-194.77724, 16.793476, -75.11746, -194.77724, 37.321476, -75.11746, -186.4403, 16.793476, -86.62156, -186.4403, 37.321476, -86.62156, -186.33563, 16.793476, -86.5325, -186.33563, 37.321476, -86.5325)
+[node name="block_3_-3" type="Node3D" parent="." unique_id=1217543020 instance=ExtResource("179_l5c42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 0.85263896, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ui5u3"]
-points = PackedVector3Array(-186.33563, 16.793476, -86.5325, -186.33563, 37.321476, -86.5325, -178.54735, 16.793476, -84.74422, -178.54735, 37.321476, -84.74422, -194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701)
+[node name="block_3_-3_collision" type="StaticBody3D" parent="." unique_id=1086719293 instance=ExtResource("180_q7hmn")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_chvqq"]
-points = PackedVector3Array(-194.77724, 16.793476, -75.11746, -194.77724, 37.321476, -75.11746, -186.33563, 16.793476, -86.5325, -186.33563, 37.321476, -86.5325, -194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701)
+[node name="block_3_0" type="Node3D" parent="." unique_id=545273231 instance=ExtResource("181_67vme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 14.944467, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ar8p6"]
-points = PackedVector3Array(-197.2629, 16.793476, -72.16646, -197.2629, 37.321476, -72.16646, -194.77724, 16.793476, -75.11746, -194.77724, 37.321476, -75.11746, -194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701)
+[node name="block_3_0_collision" type="StaticBody3D" parent="." unique_id=448628159 instance=ExtResource("182_y8u1h")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uanwr"]
-points = PackedVector3Array(-194.7767, 16.793476, -75.11701, -194.7767, 37.321476, -75.11701, -197.29956, 16.793476, -72.12294, -197.29956, 37.321476, -72.12294, -197.2629, 16.793476, -72.16646, -197.2629, 37.321476, -72.16646)
+[node name="block_3_1" type="Node3D" parent="." unique_id=156161321 instance=ExtResource("183_twbgx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 18.94284, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_62g2i"]
-points = PackedVector3Array(-174.42938, 17.407343, -72.21656, -174.42938, 100.78134, -72.21656, -176.18283, 17.407343, -70.138565, -176.18283, 100.78134, -70.138565, -178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571)
+[node name="block_3_1_collision" type="StaticBody3D" parent="." unique_id=1793567978 instance=ExtResource("184_a3v68")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_5uo4c"]
-points = PackedVector3Array(-178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571, -186.057, 17.407343, -67.770966, -186.057, 100.78134, -67.770966, -190.03905, 17.407343, -71.125694, -190.03905, 100.78134, -71.125694)
+[node name="block_3_2" type="Node3D" parent="." unique_id=698166086 instance=ExtResource("185_a2yn6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 23.608683, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dctos"]
-points = PackedVector3Array(-190.03905, 17.407343, -71.125694, -190.03905, 100.78134, -71.125694, -182.8161, 17.407343, -79.68375, -182.8161, 100.78134, -79.68375, -181.44861, 17.407343, -78.523224, -181.44861, 100.78134, -78.523224)
+[node name="block_3_2_collision" type="StaticBody3D" parent="." unique_id=1418178513 instance=ExtResource("186_r6yik")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hffc0"]
-points = PackedVector3Array(-178.42186, 17.407343, -82.10964, -178.42186, 100.78134, -82.10964, -177.18407, 17.407343, -83.57672, -177.18407, 100.78134, -83.57672, -175.87672, 17.407343, -85.12544, -175.87672, 100.78134, -85.12544)
+[node name="block_3_3" type="Node3D" parent="." unique_id=1733894336 instance=ExtResource("187_gi0op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 27.789566, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rwpuh"]
-points = PackedVector3Array(-175.87672, 17.407343, -85.12544, -175.87672, 100.78134, -85.12544, -171.63295, 17.407343, -81.42234, -171.63295, 100.78134, -81.42234, -177.26688, 17.407343, -75.00172, -177.26688, 100.78134, -75.00172)
+[node name="block_3_3_collision" type="StaticBody3D" parent="." unique_id=1937732554 instance=ExtResource("188_c1rul")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_37rf4"]
-points = PackedVector3Array(-177.26688, 17.407343, -75.00172, -177.26688, 100.78134, -75.00172, -174.23718, 17.407343, -72.44469, -174.23718, 100.78134, -72.44469, -174.23718, 17.407343, -72.44391, -174.23718, 100.78134, -72.44391)
+[node name="block_3_4" type="Node3D" parent="." unique_id=665658069 instance=ExtResource("189_vrp3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 27.789566, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lwjos"]
-points = PackedVector3Array(-174.23718, 17.407343, -72.44391, -174.23718, 100.78134, -72.44391, -174.42938, 17.407343, -72.21656, -174.42938, 100.78134, -72.21656, -178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571)
+[node name="block_3_4_collision" type="StaticBody3D" parent="." unique_id=248635423 instance=ExtResource("190_3wv5b")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_42wwc"]
-points = PackedVector3Array(-178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571, -190.03905, 17.407343, -71.125694, -190.03905, 100.78134, -71.125694, -181.44861, 17.407343, -78.523224, -181.44861, 100.78134, -78.523224)
+[node name="block_4_-1" type="Node3D" parent="." unique_id=1895556646 instance=ExtResource("191_7g7il")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 7.228767, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_55l6t"]
-points = PackedVector3Array(-178.42186, 17.407343, -82.10964, -178.42186, 100.78134, -82.10964, -175.87672, 17.407343, -85.12544, -175.87672, 100.78134, -85.12544, -177.26688, 17.407343, -75.00172, -177.26688, 100.78134, -75.00172)
+[node name="block_4_-1_collision" type="StaticBody3D" parent="." unique_id=1946866619 instance=ExtResource("192_hw7xb")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_oo3xk"]
-points = PackedVector3Array(-177.26688, 17.407343, -75.00172, -177.26688, 100.78134, -75.00172, -174.23718, 17.407343, -72.44391, -174.23718, 100.78134, -72.44391, -178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571)
+[node name="block_4_-2" type="Node3D" parent="." unique_id=1218074645 instance=ExtResource("193_xvw05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 3.3975382, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vhlj8"]
-points = PackedVector3Array(-178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571, -181.44861, 17.407343, -78.523224, -181.44861, 100.78134, -78.523224, -178.42186, 17.407343, -82.10964, -178.42186, 100.78134, -82.10964)
+[node name="block_4_-2_collision" type="StaticBody3D" parent="." unique_id=35461597 instance=ExtResource("194_8e7ct")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1ovx6"]
-points = PackedVector3Array(-178.42186, 17.407343, -82.10964, -178.42186, 100.78134, -82.10964, -177.26688, 17.407343, -75.00172, -177.26688, 100.78134, -75.00172, -178.57193, 17.407343, -69.56571, -178.57193, 100.78134, -69.56571)
+[node name="block_4_-3" type="Node3D" parent="." unique_id=668041576 instance=ExtResource("195_7yc0k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 0.4443687, -250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_le61n"]
-points = PackedVector3Array(-174.20125, 17.33355, -72.46484, -174.20125, 36.06155, -72.46484, -172.49341, 17.33355, -71.0232, -172.49341, 36.06155, -71.0232, -178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571)
+[node name="block_4_-3_collision" type="StaticBody3D" parent="." unique_id=1967593343 instance=ExtResource("196_g50rb")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_obwi1"]
-points = PackedVector3Array(-178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571, -186.057, 17.33355, -67.770966, -186.057, 36.06155, -67.770966, -190.02798, 17.33355, -71.11638, -190.02798, 36.06155, -71.11638)
+[node name="block_4_0" type="Node3D" parent="." unique_id=895700338 instance=ExtResource("197_bcifq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 10.649363, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jxko6"]
-points = PackedVector3Array(-190.02798, 17.33355, -71.11638, -190.02798, 36.06155, -71.11638, -182.78015, 17.33355, -79.7039, -182.78015, 36.06155, -79.7039, -182.7797, 17.33355, -79.70352, -182.7797, 36.06155, -79.70352)
+[node name="block_4_0_collision" type="StaticBody3D" parent="." unique_id=871356004 instance=ExtResource("198_5oe5r")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qp2nk"]
-points = PackedVector3Array(-182.7797, 17.33355, -79.70352, -182.7797, 36.06155, -79.70352, -182.77937, 17.33355, -79.7039, -182.77937, 36.06155, -79.7039, -181.40985, 17.33355, -78.546875, -181.40985, 36.06155, -78.546875)
+[node name="block_4_1" type="Node3D" parent="." unique_id=1743469909 instance=ExtResource("199_gsjay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 14.291573, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_usic4"]
-points = PackedVector3Array(-177.14813, 17.33355, -83.59688, -177.14813, 36.06155, -83.59688, -178.51843, 17.33355, -84.75313, -178.51843, 36.06155, -84.75313, -177.21716, 17.33355, -86.295105, -177.21716, 36.06155, -86.295105)
+[node name="block_4_1_collision" type="StaticBody3D" parent="." unique_id=4098580 instance=ExtResource("200_0akfn")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_arbv4"]
-points = PackedVector3Array(-174.20152, 17.33355, -72.46484, -174.20152, 36.06155, -72.46484, -174.20125, 17.33355, -72.46484, -174.20125, 36.06155, -72.46484, -178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571)
+[node name="block_4_2" type="Node3D" parent="." unique_id=1052940152 instance=ExtResource("201_hjn5y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 19.019722, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2xuc0"]
-points = PackedVector3Array(-178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571, -190.02798, 17.33355, -71.11638, -190.02798, 36.06155, -71.11638, -182.7797, 17.33355, -79.70352, -182.7797, 36.06155, -79.70352)
+[node name="block_4_2_collision" type="StaticBody3D" parent="." unique_id=1076303110 instance=ExtResource("202_1gg8a")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xlk2w"]
-points = PackedVector3Array(-177.14813, 17.33355, -83.59688, -177.14813, 36.06155, -83.59688, -177.21716, 17.33355, -86.295105, -177.21716, 36.06155, -86.295105, -171.62299, 17.33355, -81.41364, -171.62299, 36.06155, -81.41364)
+[node name="block_4_3" type="Node3D" parent="." unique_id=1631201409 instance=ExtResource("203_gqprm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 23.385403, 350)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_xfdg8"]
-points = PackedVector3Array(-177.23094, 17.33355, -75.02187, -177.23094, 36.06155, -75.02187, -174.20152, 17.33355, -72.46484, -174.20152, 36.06155, -72.46484, -178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571)
+[node name="block_4_3_collision" type="StaticBody3D" parent="." unique_id=1275857557 instance=ExtResource("204_pgnce")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_my4n1"]
-points = PackedVector3Array(-178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571, -182.7797, 17.33355, -79.70352, -182.7797, 36.06155, -79.70352, -181.40985, 17.33355, -78.546875, -181.40985, 36.06155, -78.546875)
+[node name="block_4_4" type="Node3D" parent="." unique_id=155257128 instance=ExtResource("205_x2vh0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 23.385403, 450)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_773yf"]
-points = PackedVector3Array(-181.40985, 17.33355, -78.546875, -181.40985, 36.06155, -78.546875, -177.14813, 17.33355, -83.59688, -177.14813, 36.06155, -83.59688, -171.62299, 17.33355, -81.41364, -171.62299, 36.06155, -81.41364)
+[node name="block_4_4_collision" type="StaticBody3D" parent="." unique_id=1985843718 instance=ExtResource("206_xu6f3")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mrt1n"]
-points = PackedVector3Array(-177.23094, 17.33355, -75.02187, -177.23094, 36.06155, -75.02187, -178.57193, 17.33355, -69.56571, -178.57193, 36.06155, -69.56571, -181.40985, 17.33355, -78.546875, -181.40985, 36.06155, -78.546875)
+[node name="block_5_-1" type="Node3D" parent="." unique_id=572462473 instance=ExtResource("207_le1ae")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 6.0831757, -50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_15m3g"]
-points = PackedVector3Array(-181.40985, 17.33355, -78.546875, -181.40985, 36.06155, -78.546875, -171.62299, 17.33355, -81.41364, -171.62299, 36.06155, -81.41364, -177.23094, 17.33355, -75.02187, -177.23094, 36.06155, -75.02187)
+[node name="block_5_-1_collision" type="StaticBody3D" parent="." unique_id=652117712 instance=ExtResource("208_yeamw")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c4g0e"]
-points = PackedVector3Array(-175.68156, 17.486563, -76.62953, -175.68156, 70.29956, -76.62953, -171.61266, 17.486563, -81.40463, -171.61266, 70.29956, -81.40463, -169.76857, 17.486563, -79.79548, -169.76857, 70.29956, -79.79548)
+[node name="block_5_-2" type="Node3D" parent="." unique_id=1743197423 instance=ExtResource("209_17lql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 2.6954155, -150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_j4hts"]
-points = PackedVector3Array(-169.76857, 17.486563, -79.79548, -169.76857, 70.29956, -79.79548, -166.34332, 17.486563, -83.720825, -166.34332, 70.29956, -83.720825, -166.3419, 17.486563, -83.71959, -166.3419, 70.29956, -83.71959)
+[node name="block_5_-2_collision" type="StaticBody3D" parent="." unique_id=1225711405 instance=ExtResource("210_qugkp")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ueewi"]
-points = PackedVector3Array(-169.7649, 17.486563, -79.792274, -169.7649, 70.29956, -79.792274, -163.15341, 17.486563, -74.029785, -163.15341, 70.29956, -74.029785, -163.22574, 17.486563, -73.24538, -163.22574, 70.29956, -73.24538)
+[node name="block_5_0" type="Node3D" parent="." unique_id=1727822892 instance=ExtResource("211_v18hv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 9.189418, 50)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mkw2p"]
-points = PackedVector3Array(-167.81192, 17.486563, -72.14571, -167.81192, 70.29956, -72.14571, -169.87993, 17.486563, -71.64985, -169.87993, 70.29956, -71.64985, -175.68156, 17.486563, -76.62953, -175.68156, 70.29956, -76.62953)
+[node name="block_5_0_collision" type="StaticBody3D" parent="." unique_id=1898943540 instance=ExtResource("212_bd6ap")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ttc0m"]
-points = PackedVector3Array(-169.76857, 17.486563, -79.79548, -169.76857, 70.29956, -79.79548, -166.3419, 17.486563, -83.71959, -166.3419, 70.29956, -83.71959, -169.7649, 17.486563, -79.792274, -169.7649, 70.29956, -79.792274)
+[node name="block_5_1" type="Node3D" parent="." unique_id=237813913 instance=ExtResource("213_pwaq4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 12.451989, 150)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3e6ty"]
-points = PackedVector3Array(-169.7649, 17.486563, -79.792274, -169.7649, 70.29956, -79.792274, -163.22574, 17.486563, -73.24538, -163.22574, 70.29956, -73.24538, -167.81192, 17.486563, -72.14571, -167.81192, 70.29956, -72.14571)
+[node name="block_5_1_collision" type="StaticBody3D" parent="." unique_id=112805337 instance=ExtResource("214_vnqcs")]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4lxbl"]
-points = PackedVector3Array(-167.81192, 17.486563, -72.14571, -167.81192, 70.29956, -72.14571, -175.68156, 17.486563, -76.62953, -175.68156, 70.29956, -76.62953, -169.76857, 17.486563, -79.79548, -169.76857, 70.29956, -79.79548)
+[node name="block_5_2" type="Node3D" parent="." unique_id=895679447 instance=ExtResource("215_5tr01")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 16.685907, 250)
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_o68wi"]
-points = PackedVector3Array(-169.76857, 17.486563, -79.79548, -169.76857, 70.29956, -79.79548, -169.7649, 17.486563, -79.792274, -169.7649, 70.29956, -79.792274, -167.81192, 17.486563, -72.14571, -167.81192, 70.29956, -72.14571)
+[node name="block_5_2_collision" type="StaticBody3D" parent="." unique_id=638706049 instance=ExtResource("216_crf4i")]
 
-[node name="DistrictBlocks" type="Node3D" unique_id=179993800]
+[node name="block_5_3" type="Node3D" parent="." unique_id=1387472235 instance=ExtResource("217_cnmjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 20.373384, 350)
 
-[node name="block_-2_-1" type="Node3D" parent="." unique_id=1272153513 instance=ExtResource("1_sev1m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.29433, 19.149788, -91.72441)
+[node name="block_5_3_collision" type="StaticBody3D" parent="." unique_id=804977953 instance=ExtResource("218_ih0le")]
 
-[node name="BuildingCollision" type="StaticBody3D" parent="." unique_id=241912563]
+[node name="block_5_4" type="Node3D" parent="." unique_id=844610640 instance=ExtResource("219_252ag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 20.373384, 450)
 
-[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="BuildingCollision" unique_id=1371264819]
-shape = SubResource("ConvexPolygonShape3D_ceb52")
+[node name="block_5_4_collision" type="StaticBody3D" parent="." unique_id=594503202 instance=ExtResource("220_28ouu")]
 
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="BuildingCollision" unique_id=322803685]
-shape = SubResource("ConvexPolygonShape3D_n2la3")
+[node name="block_6_-1" type="Node3D" parent="." unique_id=1556821980 instance=ExtResource("221_1l2fc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 5.9686165, -50)
 
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="BuildingCollision" unique_id=1500837461]
-shape = SubResource("ConvexPolygonShape3D_kmxy6")
+[node name="block_6_-1_collision" type="StaticBody3D" parent="." unique_id=1762965741 instance=ExtResource("222_e34hl")]
 
-[node name="@CollisionShape3D@5" type="CollisionShape3D" parent="BuildingCollision" unique_id=1933832543]
-shape = SubResource("ConvexPolygonShape3D_kl313")
+[node name="block_6_-2" type="Node3D" parent="." unique_id=1173501217 instance=ExtResource("223_4gi3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 2.6252034, -150)
 
-[node name="@CollisionShape3D@6" type="CollisionShape3D" parent="BuildingCollision" unique_id=370223573]
-shape = SubResource("ConvexPolygonShape3D_gcvqn")
+[node name="block_6_-2_collision" type="StaticBody3D" parent="." unique_id=148373952 instance=ExtResource("224_4ari3")]
 
-[node name="@CollisionShape3D@7" type="CollisionShape3D" parent="BuildingCollision" unique_id=1607642365]
-shape = SubResource("ConvexPolygonShape3D_i5fs7")
+[node name="block_6_0" type="Node3D" parent="." unique_id=1614226588 instance=ExtResource("225_vxh40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 9.043424, 50)
 
-[node name="@CollisionShape3D@8" type="CollisionShape3D" parent="BuildingCollision" unique_id=1381687361]
-shape = SubResource("ConvexPolygonShape3D_xnhjr")
+[node name="block_6_0_collision" type="StaticBody3D" parent="." unique_id=1452860810 instance=ExtResource("226_p4s81")]
 
-[node name="@CollisionShape3D@9" type="CollisionShape3D" parent="BuildingCollision" unique_id=489211099]
-shape = SubResource("ConvexPolygonShape3D_ao1pw")
+[node name="block_6_1" type="Node3D" parent="." unique_id=2125724396 instance=ExtResource("227_eyq52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 12.268031, 150)
 
-[node name="@CollisionShape3D@10" type="CollisionShape3D" parent="BuildingCollision" unique_id=902476428]
-shape = SubResource("ConvexPolygonShape3D_aq2qi")
+[node name="block_6_1_collision" type="StaticBody3D" parent="." unique_id=1812273056 instance=ExtResource("228_6jcbu")]
 
-[node name="@CollisionShape3D@11" type="CollisionShape3D" parent="BuildingCollision" unique_id=1646734644]
-shape = SubResource("ConvexPolygonShape3D_c0vkq")
+[node name="block_6_2" type="Node3D" parent="." unique_id=1213713271 instance=ExtResource("229_a00vp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 16.452526, 250)
 
-[node name="@CollisionShape3D@12" type="CollisionShape3D" parent="BuildingCollision" unique_id=868642546]
-shape = SubResource("ConvexPolygonShape3D_mvokk")
+[node name="block_6_2_collision" type="StaticBody3D" parent="." unique_id=1006329652 instance=ExtResource("230_uh15x")]
 
-[node name="@CollisionShape3D@13" type="CollisionShape3D" parent="BuildingCollision" unique_id=1475768158]
-shape = SubResource("ConvexPolygonShape3D_g00om")
+[node name="block_6_3" type="Node3D" parent="." unique_id=1199816999 instance=ExtResource("231_oreur")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 20.072182, 350)
 
-[node name="@CollisionShape3D@14" type="CollisionShape3D" parent="BuildingCollision" unique_id=1431230230]
-shape = SubResource("ConvexPolygonShape3D_6ft1s")
+[node name="block_6_3_collision" type="StaticBody3D" parent="." unique_id=850772957 instance=ExtResource("232_wt0qs")]
 
-[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="BuildingCollision" unique_id=1351634525]
-shape = SubResource("ConvexPolygonShape3D_l55tw")
+[node name="block_6_4" type="Node3D" parent="." unique_id=1690727292 instance=ExtResource("233_km867")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 20.072182, 450)
 
-[node name="@CollisionShape3D@16" type="CollisionShape3D" parent="BuildingCollision" unique_id=356949318]
-shape = SubResource("ConvexPolygonShape3D_vu7gx")
-
-[node name="@CollisionShape3D@17" type="CollisionShape3D" parent="BuildingCollision" unique_id=1978970523]
-shape = SubResource("ConvexPolygonShape3D_f4u3p")
-
-[node name="@CollisionShape3D@18" type="CollisionShape3D" parent="BuildingCollision" unique_id=269734600]
-shape = SubResource("ConvexPolygonShape3D_khbjq")
-
-[node name="@CollisionShape3D@19" type="CollisionShape3D" parent="BuildingCollision" unique_id=1242830931]
-shape = SubResource("ConvexPolygonShape3D_vxvi3")
-
-[node name="@CollisionShape3D@20" type="CollisionShape3D" parent="BuildingCollision" unique_id=1375043457]
-shape = SubResource("ConvexPolygonShape3D_tjw1y")
-
-[node name="@CollisionShape3D@21" type="CollisionShape3D" parent="BuildingCollision" unique_id=440698541]
-shape = SubResource("ConvexPolygonShape3D_xy40b")
-
-[node name="@CollisionShape3D@22" type="CollisionShape3D" parent="BuildingCollision" unique_id=486655953]
-shape = SubResource("ConvexPolygonShape3D_mwj64")
-
-[node name="@CollisionShape3D@23" type="CollisionShape3D" parent="BuildingCollision" unique_id=1422277201]
-shape = SubResource("ConvexPolygonShape3D_wttm0")
-
-[node name="@CollisionShape3D@24" type="CollisionShape3D" parent="BuildingCollision" unique_id=1811569711]
-shape = SubResource("ConvexPolygonShape3D_d2x2c")
-
-[node name="@CollisionShape3D@25" type="CollisionShape3D" parent="BuildingCollision" unique_id=908472335]
-shape = SubResource("ConvexPolygonShape3D_rdi6c")
-
-[node name="@CollisionShape3D@26" type="CollisionShape3D" parent="BuildingCollision" unique_id=553365858]
-shape = SubResource("ConvexPolygonShape3D_vfnna")
-
-[node name="@CollisionShape3D@27" type="CollisionShape3D" parent="BuildingCollision" unique_id=270838586]
-shape = SubResource("ConvexPolygonShape3D_xq4vx")
-
-[node name="@CollisionShape3D@28" type="CollisionShape3D" parent="BuildingCollision" unique_id=541712615]
-shape = SubResource("ConvexPolygonShape3D_wqewa")
-
-[node name="@CollisionShape3D@29" type="CollisionShape3D" parent="BuildingCollision" unique_id=841400140]
-shape = SubResource("ConvexPolygonShape3D_45m05")
-
-[node name="@CollisionShape3D@30" type="CollisionShape3D" parent="BuildingCollision" unique_id=1939113292]
-shape = SubResource("ConvexPolygonShape3D_82sv1")
-
-[node name="@CollisionShape3D@31" type="CollisionShape3D" parent="BuildingCollision" unique_id=1773233481]
-shape = SubResource("ConvexPolygonShape3D_wh4vl")
-
-[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="BuildingCollision" unique_id=2092686982]
-shape = SubResource("ConvexPolygonShape3D_xi4o7")
-
-[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="BuildingCollision" unique_id=1997141790]
-shape = SubResource("ConvexPolygonShape3D_2cv70")
-
-[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="BuildingCollision" unique_id=131129376]
-shape = SubResource("ConvexPolygonShape3D_s2jd2")
-
-[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="BuildingCollision" unique_id=1919626280]
-shape = SubResource("ConvexPolygonShape3D_347eh")
-
-[node name="@CollisionShape3D@36" type="CollisionShape3D" parent="BuildingCollision" unique_id=83024809]
-shape = SubResource("ConvexPolygonShape3D_y1veu")
-
-[node name="@CollisionShape3D@37" type="CollisionShape3D" parent="BuildingCollision" unique_id=1205247813]
-shape = SubResource("ConvexPolygonShape3D_bl3st")
-
-[node name="@CollisionShape3D@38" type="CollisionShape3D" parent="BuildingCollision" unique_id=85604570]
-shape = SubResource("ConvexPolygonShape3D_pb0v1")
-
-[node name="@CollisionShape3D@39" type="CollisionShape3D" parent="BuildingCollision" unique_id=1682600148]
-shape = SubResource("ConvexPolygonShape3D_hf0ve")
-
-[node name="@CollisionShape3D@40" type="CollisionShape3D" parent="BuildingCollision" unique_id=1731962719]
-shape = SubResource("ConvexPolygonShape3D_l8s5i")
-
-[node name="@CollisionShape3D@41" type="CollisionShape3D" parent="BuildingCollision" unique_id=2117886668]
-shape = SubResource("ConvexPolygonShape3D_r25vg")
-
-[node name="@CollisionShape3D@42" type="CollisionShape3D" parent="BuildingCollision" unique_id=487432069]
-shape = SubResource("ConvexPolygonShape3D_711a6")
-
-[node name="@CollisionShape3D@43" type="CollisionShape3D" parent="BuildingCollision" unique_id=453948739]
-shape = SubResource("ConvexPolygonShape3D_q5j37")
-
-[node name="@CollisionShape3D@44" type="CollisionShape3D" parent="BuildingCollision" unique_id=322819350]
-shape = SubResource("ConvexPolygonShape3D_o0lch")
-
-[node name="@CollisionShape3D@45" type="CollisionShape3D" parent="BuildingCollision" unique_id=1062447108]
-shape = SubResource("ConvexPolygonShape3D_rjb6u")
-
-[node name="@CollisionShape3D@46" type="CollisionShape3D" parent="BuildingCollision" unique_id=1824663081]
-shape = SubResource("ConvexPolygonShape3D_jw1x6")
-
-[node name="@CollisionShape3D@47" type="CollisionShape3D" parent="BuildingCollision" unique_id=1668574261]
-shape = SubResource("ConvexPolygonShape3D_ny85n")
-
-[node name="@CollisionShape3D@48" type="CollisionShape3D" parent="BuildingCollision" unique_id=16795602]
-shape = SubResource("ConvexPolygonShape3D_dtfjy")
-
-[node name="@CollisionShape3D@49" type="CollisionShape3D" parent="BuildingCollision" unique_id=2134373566]
-shape = SubResource("ConvexPolygonShape3D_ky8tb")
-
-[node name="@CollisionShape3D@50" type="CollisionShape3D" parent="BuildingCollision" unique_id=746911216]
-shape = SubResource("ConvexPolygonShape3D_6441y")
-
-[node name="@CollisionShape3D@51" type="CollisionShape3D" parent="BuildingCollision" unique_id=2014577055]
-shape = SubResource("ConvexPolygonShape3D_t6gam")
-
-[node name="@CollisionShape3D@52" type="CollisionShape3D" parent="BuildingCollision" unique_id=1623978452]
-shape = SubResource("ConvexPolygonShape3D_217ye")
-
-[node name="@CollisionShape3D@53" type="CollisionShape3D" parent="BuildingCollision" unique_id=1166197753]
-shape = SubResource("ConvexPolygonShape3D_6740h")
-
-[node name="@CollisionShape3D@54" type="CollisionShape3D" parent="BuildingCollision" unique_id=847021536]
-shape = SubResource("ConvexPolygonShape3D_62xon")
-
-[node name="@CollisionShape3D@55" type="CollisionShape3D" parent="BuildingCollision" unique_id=15666595]
-shape = SubResource("ConvexPolygonShape3D_77vbq")
-
-[node name="@CollisionShape3D@56" type="CollisionShape3D" parent="BuildingCollision" unique_id=542064430]
-shape = SubResource("ConvexPolygonShape3D_lib5q")
-
-[node name="@CollisionShape3D@57" type="CollisionShape3D" parent="BuildingCollision" unique_id=648214234]
-shape = SubResource("ConvexPolygonShape3D_b4g7p")
-
-[node name="@CollisionShape3D@58" type="CollisionShape3D" parent="BuildingCollision" unique_id=2125622829]
-shape = SubResource("ConvexPolygonShape3D_iocef")
-
-[node name="@CollisionShape3D@59" type="CollisionShape3D" parent="BuildingCollision" unique_id=1751383958]
-shape = SubResource("ConvexPolygonShape3D_kiym6")
-
-[node name="@CollisionShape3D@60" type="CollisionShape3D" parent="BuildingCollision" unique_id=936215687]
-shape = SubResource("ConvexPolygonShape3D_r8rf6")
-
-[node name="@CollisionShape3D@61" type="CollisionShape3D" parent="BuildingCollision" unique_id=2015247561]
-shape = SubResource("ConvexPolygonShape3D_cyaux")
-
-[node name="@CollisionShape3D@62" type="CollisionShape3D" parent="BuildingCollision" unique_id=458652328]
-shape = SubResource("ConvexPolygonShape3D_ipjdt")
-
-[node name="@CollisionShape3D@63" type="CollisionShape3D" parent="BuildingCollision" unique_id=589576967]
-shape = SubResource("ConvexPolygonShape3D_oep6g")
-
-[node name="@CollisionShape3D@64" type="CollisionShape3D" parent="BuildingCollision" unique_id=1017798157]
-shape = SubResource("ConvexPolygonShape3D_jp3nf")
-
-[node name="@CollisionShape3D@65" type="CollisionShape3D" parent="BuildingCollision" unique_id=1121794164]
-shape = SubResource("ConvexPolygonShape3D_sejf3")
-
-[node name="@CollisionShape3D@66" type="CollisionShape3D" parent="BuildingCollision" unique_id=1882935090]
-shape = SubResource("ConvexPolygonShape3D_w2ng5")
-
-[node name="@CollisionShape3D@67" type="CollisionShape3D" parent="BuildingCollision" unique_id=1249792238]
-shape = SubResource("ConvexPolygonShape3D_77n7s")
-
-[node name="@CollisionShape3D@68" type="CollisionShape3D" parent="BuildingCollision" unique_id=1274839859]
-shape = SubResource("ConvexPolygonShape3D_xr7id")
-
-[node name="@CollisionShape3D@69" type="CollisionShape3D" parent="BuildingCollision" unique_id=985803968]
-shape = SubResource("ConvexPolygonShape3D_m8ik1")
-
-[node name="@CollisionShape3D@70" type="CollisionShape3D" parent="BuildingCollision" unique_id=1937346096]
-shape = SubResource("ConvexPolygonShape3D_ohj8c")
-
-[node name="@CollisionShape3D@71" type="CollisionShape3D" parent="BuildingCollision" unique_id=1846233205]
-shape = SubResource("ConvexPolygonShape3D_g73m7")
-
-[node name="@CollisionShape3D@72" type="CollisionShape3D" parent="BuildingCollision" unique_id=435038467]
-shape = SubResource("ConvexPolygonShape3D_bh1fa")
-
-[node name="@CollisionShape3D@73" type="CollisionShape3D" parent="BuildingCollision" unique_id=1940981289]
-shape = SubResource("ConvexPolygonShape3D_0go22")
-
-[node name="@CollisionShape3D@74" type="CollisionShape3D" parent="BuildingCollision" unique_id=469207238]
-shape = SubResource("ConvexPolygonShape3D_cy6mp")
-
-[node name="@CollisionShape3D@75" type="CollisionShape3D" parent="BuildingCollision" unique_id=810639822]
-shape = SubResource("ConvexPolygonShape3D_ko43i")
-
-[node name="@CollisionShape3D@76" type="CollisionShape3D" parent="BuildingCollision" unique_id=1285656149]
-shape = SubResource("ConvexPolygonShape3D_e2dml")
-
-[node name="@CollisionShape3D@77" type="CollisionShape3D" parent="BuildingCollision" unique_id=612684730]
-shape = SubResource("ConvexPolygonShape3D_hohr4")
-
-[node name="@CollisionShape3D@78" type="CollisionShape3D" parent="BuildingCollision" unique_id=1105077904]
-shape = SubResource("ConvexPolygonShape3D_ta4df")
-
-[node name="@CollisionShape3D@79" type="CollisionShape3D" parent="BuildingCollision" unique_id=132575133]
-shape = SubResource("ConvexPolygonShape3D_wdjt6")
-
-[node name="@CollisionShape3D@80" type="CollisionShape3D" parent="BuildingCollision" unique_id=1620213011]
-shape = SubResource("ConvexPolygonShape3D_reyx8")
-
-[node name="@CollisionShape3D@81" type="CollisionShape3D" parent="BuildingCollision" unique_id=969309835]
-shape = SubResource("ConvexPolygonShape3D_wprcc")
-
-[node name="@CollisionShape3D@82" type="CollisionShape3D" parent="BuildingCollision" unique_id=761673893]
-shape = SubResource("ConvexPolygonShape3D_qhpki")
-
-[node name="@CollisionShape3D@83" type="CollisionShape3D" parent="BuildingCollision" unique_id=33934605]
-shape = SubResource("ConvexPolygonShape3D_1tfds")
-
-[node name="@CollisionShape3D@84" type="CollisionShape3D" parent="BuildingCollision" unique_id=1820350444]
-shape = SubResource("ConvexPolygonShape3D_doyjx")
-
-[node name="@CollisionShape3D@85" type="CollisionShape3D" parent="BuildingCollision" unique_id=1567360665]
-shape = SubResource("ConvexPolygonShape3D_oacw1")
-
-[node name="@CollisionShape3D@86" type="CollisionShape3D" parent="BuildingCollision" unique_id=270632798]
-shape = SubResource("ConvexPolygonShape3D_ayel4")
-
-[node name="@CollisionShape3D@87" type="CollisionShape3D" parent="BuildingCollision" unique_id=999126865]
-shape = SubResource("ConvexPolygonShape3D_vainm")
-
-[node name="@CollisionShape3D@88" type="CollisionShape3D" parent="BuildingCollision" unique_id=491122855]
-shape = SubResource("ConvexPolygonShape3D_tsx6v")
-
-[node name="@CollisionShape3D@89" type="CollisionShape3D" parent="BuildingCollision" unique_id=12597090]
-shape = SubResource("ConvexPolygonShape3D_wpuss")
-
-[node name="@CollisionShape3D@90" type="CollisionShape3D" parent="BuildingCollision" unique_id=827302219]
-shape = SubResource("ConvexPolygonShape3D_wv53o")
-
-[node name="@CollisionShape3D@91" type="CollisionShape3D" parent="BuildingCollision" unique_id=1739608515]
-shape = SubResource("ConvexPolygonShape3D_laxpp")
-
-[node name="@CollisionShape3D@92" type="CollisionShape3D" parent="BuildingCollision" unique_id=1438695255]
-shape = SubResource("ConvexPolygonShape3D_juddr")
-
-[node name="@CollisionShape3D@93" type="CollisionShape3D" parent="BuildingCollision" unique_id=1824969108]
-shape = SubResource("ConvexPolygonShape3D_nrtw0")
-
-[node name="@CollisionShape3D@94" type="CollisionShape3D" parent="BuildingCollision" unique_id=1971081850]
-shape = SubResource("ConvexPolygonShape3D_rq2g6")
-
-[node name="@CollisionShape3D@95" type="CollisionShape3D" parent="BuildingCollision" unique_id=1222298662]
-shape = SubResource("ConvexPolygonShape3D_w3n6f")
-
-[node name="@CollisionShape3D@96" type="CollisionShape3D" parent="BuildingCollision" unique_id=1717772797]
-shape = SubResource("ConvexPolygonShape3D_0856w")
-
-[node name="@CollisionShape3D@97" type="CollisionShape3D" parent="BuildingCollision" unique_id=2093228230]
-shape = SubResource("ConvexPolygonShape3D_tr35c")
-
-[node name="@CollisionShape3D@98" type="CollisionShape3D" parent="BuildingCollision" unique_id=2116730586]
-shape = SubResource("ConvexPolygonShape3D_upmf5")
-
-[node name="@CollisionShape3D@99" type="CollisionShape3D" parent="BuildingCollision" unique_id=1798757307]
-shape = SubResource("ConvexPolygonShape3D_ts1xq")
-
-[node name="@CollisionShape3D@100" type="CollisionShape3D" parent="BuildingCollision" unique_id=1301441177]
-shape = SubResource("ConvexPolygonShape3D_r1svv")
-
-[node name="@CollisionShape3D@101" type="CollisionShape3D" parent="BuildingCollision" unique_id=1729131908]
-shape = SubResource("ConvexPolygonShape3D_whrl0")
-
-[node name="@CollisionShape3D@102" type="CollisionShape3D" parent="BuildingCollision" unique_id=1363496635]
-shape = SubResource("ConvexPolygonShape3D_soyky")
-
-[node name="@CollisionShape3D@103" type="CollisionShape3D" parent="BuildingCollision" unique_id=102422256]
-shape = SubResource("ConvexPolygonShape3D_da3my")
-
-[node name="@CollisionShape3D@104" type="CollisionShape3D" parent="BuildingCollision" unique_id=661365704]
-shape = SubResource("ConvexPolygonShape3D_be1e7")
-
-[node name="@CollisionShape3D@105" type="CollisionShape3D" parent="BuildingCollision" unique_id=238091047]
-shape = SubResource("ConvexPolygonShape3D_3ndmm")
-
-[node name="@CollisionShape3D@106" type="CollisionShape3D" parent="BuildingCollision" unique_id=294280629]
-shape = SubResource("ConvexPolygonShape3D_66xd1")
-
-[node name="@CollisionShape3D@107" type="CollisionShape3D" parent="BuildingCollision" unique_id=1694613122]
-shape = SubResource("ConvexPolygonShape3D_qtu8e")
-
-[node name="@CollisionShape3D@108" type="CollisionShape3D" parent="BuildingCollision" unique_id=1366821167]
-shape = SubResource("ConvexPolygonShape3D_nq2hd")
-
-[node name="@CollisionShape3D@109" type="CollisionShape3D" parent="BuildingCollision" unique_id=1323276064]
-shape = SubResource("ConvexPolygonShape3D_4o3er")
-
-[node name="@CollisionShape3D@110" type="CollisionShape3D" parent="BuildingCollision" unique_id=1146629170]
-shape = SubResource("ConvexPolygonShape3D_ixim2")
-
-[node name="@CollisionShape3D@111" type="CollisionShape3D" parent="BuildingCollision" unique_id=1912602020]
-shape = SubResource("ConvexPolygonShape3D_fo4wm")
-
-[node name="@CollisionShape3D@112" type="CollisionShape3D" parent="BuildingCollision" unique_id=2072610042]
-shape = SubResource("ConvexPolygonShape3D_lnqnd")
-
-[node name="@CollisionShape3D@113" type="CollisionShape3D" parent="BuildingCollision" unique_id=809838174]
-shape = SubResource("ConvexPolygonShape3D_kttls")
-
-[node name="@CollisionShape3D@114" type="CollisionShape3D" parent="BuildingCollision" unique_id=1295993390]
-shape = SubResource("ConvexPolygonShape3D_qg2gy")
-
-[node name="@CollisionShape3D@115" type="CollisionShape3D" parent="BuildingCollision" unique_id=1626131291]
-shape = SubResource("ConvexPolygonShape3D_ojvr0")
-
-[node name="@CollisionShape3D@116" type="CollisionShape3D" parent="BuildingCollision" unique_id=1334306482]
-shape = SubResource("ConvexPolygonShape3D_f3ih3")
-
-[node name="@CollisionShape3D@117" type="CollisionShape3D" parent="BuildingCollision" unique_id=165832671]
-shape = SubResource("ConvexPolygonShape3D_hhk2d")
-
-[node name="@CollisionShape3D@118" type="CollisionShape3D" parent="BuildingCollision" unique_id=716316707]
-shape = SubResource("ConvexPolygonShape3D_4yjjm")
-
-[node name="@CollisionShape3D@119" type="CollisionShape3D" parent="BuildingCollision" unique_id=1267721712]
-shape = SubResource("ConvexPolygonShape3D_jwn3o")
-
-[node name="@CollisionShape3D@120" type="CollisionShape3D" parent="BuildingCollision" unique_id=1673235740]
-shape = SubResource("ConvexPolygonShape3D_vhcjk")
-
-[node name="@CollisionShape3D@121" type="CollisionShape3D" parent="BuildingCollision" unique_id=1242174184]
-shape = SubResource("ConvexPolygonShape3D_a3ede")
-
-[node name="@CollisionShape3D@122" type="CollisionShape3D" parent="BuildingCollision" unique_id=1543205112]
-shape = SubResource("ConvexPolygonShape3D_n8t5u")
-
-[node name="@CollisionShape3D@123" type="CollisionShape3D" parent="BuildingCollision" unique_id=405077340]
-shape = SubResource("ConvexPolygonShape3D_x8k8n")
-
-[node name="@CollisionShape3D@124" type="CollisionShape3D" parent="BuildingCollision" unique_id=429294095]
-shape = SubResource("ConvexPolygonShape3D_r6keq")
-
-[node name="@CollisionShape3D@125" type="CollisionShape3D" parent="BuildingCollision" unique_id=1158958238]
-shape = SubResource("ConvexPolygonShape3D_mvngv")
-
-[node name="@CollisionShape3D@126" type="CollisionShape3D" parent="BuildingCollision" unique_id=1375837732]
-shape = SubResource("ConvexPolygonShape3D_q30e4")
-
-[node name="@CollisionShape3D@127" type="CollisionShape3D" parent="BuildingCollision" unique_id=949193970]
-shape = SubResource("ConvexPolygonShape3D_b4qra")
-
-[node name="@CollisionShape3D@128" type="CollisionShape3D" parent="BuildingCollision" unique_id=1737067816]
-shape = SubResource("ConvexPolygonShape3D_jc7o4")
-
-[node name="@CollisionShape3D@129" type="CollisionShape3D" parent="BuildingCollision" unique_id=471879097]
-shape = SubResource("ConvexPolygonShape3D_54uaj")
-
-[node name="@CollisionShape3D@130" type="CollisionShape3D" parent="BuildingCollision" unique_id=1487558605]
-shape = SubResource("ConvexPolygonShape3D_vrt4l")
-
-[node name="@CollisionShape3D@131" type="CollisionShape3D" parent="BuildingCollision" unique_id=1059383208]
-shape = SubResource("ConvexPolygonShape3D_2qiwp")
-
-[node name="@CollisionShape3D@132" type="CollisionShape3D" parent="BuildingCollision" unique_id=887507195]
-shape = SubResource("ConvexPolygonShape3D_dtfne")
-
-[node name="@CollisionShape3D@133" type="CollisionShape3D" parent="BuildingCollision" unique_id=1386068323]
-shape = SubResource("ConvexPolygonShape3D_ui5u3")
-
-[node name="@CollisionShape3D@134" type="CollisionShape3D" parent="BuildingCollision" unique_id=2089365221]
-shape = SubResource("ConvexPolygonShape3D_chvqq")
-
-[node name="@CollisionShape3D@135" type="CollisionShape3D" parent="BuildingCollision" unique_id=761683070]
-shape = SubResource("ConvexPolygonShape3D_ar8p6")
-
-[node name="@CollisionShape3D@136" type="CollisionShape3D" parent="BuildingCollision" unique_id=1302902255]
-shape = SubResource("ConvexPolygonShape3D_uanwr")
-
-[node name="@CollisionShape3D@137" type="CollisionShape3D" parent="BuildingCollision" unique_id=296976574]
-shape = SubResource("ConvexPolygonShape3D_62g2i")
-
-[node name="@CollisionShape3D@138" type="CollisionShape3D" parent="BuildingCollision" unique_id=1028412925]
-shape = SubResource("ConvexPolygonShape3D_5uo4c")
-
-[node name="@CollisionShape3D@139" type="CollisionShape3D" parent="BuildingCollision" unique_id=1838382157]
-shape = SubResource("ConvexPolygonShape3D_dctos")
-
-[node name="@CollisionShape3D@140" type="CollisionShape3D" parent="BuildingCollision" unique_id=1821167931]
-shape = SubResource("ConvexPolygonShape3D_hffc0")
-
-[node name="@CollisionShape3D@141" type="CollisionShape3D" parent="BuildingCollision" unique_id=36949102]
-shape = SubResource("ConvexPolygonShape3D_rwpuh")
-
-[node name="@CollisionShape3D@142" type="CollisionShape3D" parent="BuildingCollision" unique_id=670320170]
-shape = SubResource("ConvexPolygonShape3D_37rf4")
-
-[node name="@CollisionShape3D@143" type="CollisionShape3D" parent="BuildingCollision" unique_id=927354766]
-shape = SubResource("ConvexPolygonShape3D_lwjos")
-
-[node name="@CollisionShape3D@144" type="CollisionShape3D" parent="BuildingCollision" unique_id=347733620]
-shape = SubResource("ConvexPolygonShape3D_42wwc")
-
-[node name="@CollisionShape3D@145" type="CollisionShape3D" parent="BuildingCollision" unique_id=2115067560]
-shape = SubResource("ConvexPolygonShape3D_55l6t")
-
-[node name="@CollisionShape3D@146" type="CollisionShape3D" parent="BuildingCollision" unique_id=1512338381]
-shape = SubResource("ConvexPolygonShape3D_oo3xk")
-
-[node name="@CollisionShape3D@147" type="CollisionShape3D" parent="BuildingCollision" unique_id=1519648068]
-shape = SubResource("ConvexPolygonShape3D_vhlj8")
-
-[node name="@CollisionShape3D@148" type="CollisionShape3D" parent="BuildingCollision" unique_id=1481607305]
-shape = SubResource("ConvexPolygonShape3D_1ovx6")
-
-[node name="@CollisionShape3D@149" type="CollisionShape3D" parent="BuildingCollision" unique_id=1808175312]
-shape = SubResource("ConvexPolygonShape3D_le61n")
-
-[node name="@CollisionShape3D@150" type="CollisionShape3D" parent="BuildingCollision" unique_id=267377035]
-shape = SubResource("ConvexPolygonShape3D_obwi1")
-
-[node name="@CollisionShape3D@151" type="CollisionShape3D" parent="BuildingCollision" unique_id=1608019083]
-shape = SubResource("ConvexPolygonShape3D_jxko6")
-
-[node name="@CollisionShape3D@152" type="CollisionShape3D" parent="BuildingCollision" unique_id=1492194379]
-shape = SubResource("ConvexPolygonShape3D_qp2nk")
-
-[node name="@CollisionShape3D@153" type="CollisionShape3D" parent="BuildingCollision" unique_id=191884103]
-shape = SubResource("ConvexPolygonShape3D_usic4")
-
-[node name="@CollisionShape3D@154" type="CollisionShape3D" parent="BuildingCollision" unique_id=617695747]
-shape = SubResource("ConvexPolygonShape3D_arbv4")
-
-[node name="@CollisionShape3D@155" type="CollisionShape3D" parent="BuildingCollision" unique_id=734253057]
-shape = SubResource("ConvexPolygonShape3D_2xuc0")
-
-[node name="@CollisionShape3D@156" type="CollisionShape3D" parent="BuildingCollision" unique_id=189061266]
-shape = SubResource("ConvexPolygonShape3D_xlk2w")
-
-[node name="@CollisionShape3D@157" type="CollisionShape3D" parent="BuildingCollision" unique_id=898908781]
-shape = SubResource("ConvexPolygonShape3D_xfdg8")
-
-[node name="@CollisionShape3D@158" type="CollisionShape3D" parent="BuildingCollision" unique_id=1411494947]
-shape = SubResource("ConvexPolygonShape3D_my4n1")
-
-[node name="@CollisionShape3D@159" type="CollisionShape3D" parent="BuildingCollision" unique_id=1042022162]
-shape = SubResource("ConvexPolygonShape3D_773yf")
-
-[node name="@CollisionShape3D@160" type="CollisionShape3D" parent="BuildingCollision" unique_id=399386255]
-shape = SubResource("ConvexPolygonShape3D_mrt1n")
-
-[node name="@CollisionShape3D@161" type="CollisionShape3D" parent="BuildingCollision" unique_id=930869800]
-shape = SubResource("ConvexPolygonShape3D_15m3g")
-
-[node name="@CollisionShape3D@162" type="CollisionShape3D" parent="BuildingCollision" unique_id=1662348547]
-shape = SubResource("ConvexPolygonShape3D_c4g0e")
-
-[node name="@CollisionShape3D@163" type="CollisionShape3D" parent="BuildingCollision" unique_id=648590841]
-shape = SubResource("ConvexPolygonShape3D_j4hts")
-
-[node name="@CollisionShape3D@164" type="CollisionShape3D" parent="BuildingCollision" unique_id=1509189895]
-shape = SubResource("ConvexPolygonShape3D_ueewi")
-
-[node name="@CollisionShape3D@165" type="CollisionShape3D" parent="BuildingCollision" unique_id=1325873828]
-shape = SubResource("ConvexPolygonShape3D_mkw2p")
-
-[node name="@CollisionShape3D@166" type="CollisionShape3D" parent="BuildingCollision" unique_id=1041549068]
-shape = SubResource("ConvexPolygonShape3D_ttc0m")
-
-[node name="@CollisionShape3D@167" type="CollisionShape3D" parent="BuildingCollision" unique_id=20197935]
-shape = SubResource("ConvexPolygonShape3D_3e6ty")
-
-[node name="@CollisionShape3D@168" type="CollisionShape3D" parent="BuildingCollision" unique_id=697917181]
-shape = SubResource("ConvexPolygonShape3D_4lxbl")
-
-[node name="@CollisionShape3D@169" type="CollisionShape3D" parent="BuildingCollision" unique_id=974754082]
-shape = SubResource("ConvexPolygonShape3D_o68wi")
+[node name="block_6_4_collision" type="StaticBody3D" parent="." unique_id=1657582156 instance=ExtResource("234_myd70")]

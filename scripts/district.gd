@@ -4,12 +4,12 @@ extends RefCounted
 const STOP_NAMES = ["Western Market", "Macau Ferry Terminal", "Waterfront Park", "Dried Seafood Street", "Bonham Strand", "Hollywood Road Park", "Cat Street / Lok Ku", "Man Mo Temple", "PMQ / Aberdeen St", "Central Market", "SoHo / Gage Street", "Sheung Wan Station"]
 const STOP_SHORT = ["WESTERN", "FERRY", "WATERFRONT", "SEAFOOD", "BONHAM", "HOLLYWOOD", "CAT ST", "MAN MO", "PMQ", "CENTRAL", "SOHO", "MTR"]
 const STOP_ZONES = ["market", "harbour", "harbour", "market", "market", "heritage", "heritage", "heritage", "creative", "business", "nightlife", "business"]
-const STOP_POS = [Vector3(-80.8,18.016,-113.79),Vector3(42.46,10.86,-164.24),Vector3(-434.77,1.975,-267.43),Vector3(-362.11,8.617,-169.67),Vector3(-173.07,21.92,-65.64),Vector3(-301.41,27.273,21.8),Vector3(-221.93,31.123,50.72),Vector3(-104.75,41.753,145.02),Vector3(72.38,43.671,209.91),Vector3(342.94,18.231,124.45),Vector3(173.15,37.895,252.22),Vector3(100.61,22.008,-55.68)]
-const STOP_CURBS = [Vector3(-79.65,17.41,-118.24),Vector3(38.09,10.71,-165.67),Vector3(-435.57,1.877,-271.96),Vector3(-361.67,8.106,-174.25),Vector3(-174.15,21.498,-70.11),Vector3(-298.51,26.874,18.23),Vector3(-224.99,30.752,47.29),Vector3(-102.3,41.282,141.13),Vector3(69.05,43.651,206.74),Vector3(339.31,18.569,127.28),Vector3(169.4,38.397,254.89),Vector3(101.76,21.597,-60.13)]
+const STOP_POS = [Vector3(-81.91,18.588,-109.47),Vector3(41.7,10.834,-164.49),Vector3(-434.91,1.958,-268.22),Vector3(-362.55,9.13,-165.06),Vector3(-172.55,22.127,-63.45),Vector3(-302.83,27.47,23.55),Vector3(-221.96,31.12,50.69),Vector3(-105.95,41.985,146.93),Vector3(73.47,43.676,210.95),Vector3(346.46,17.904,121.72),Vector3(174.37,37.731,251.35),Vector3(99.5,22.407,-51.36)]
+const STOP_CURBS = [Vector3(-80.96,18.102,-113.15),Vector3(38.09,10.71,-165.67),Vector3(-435.57,1.877,-271.96),Vector3(-362.19,8.709,-168.85),Vector3(-173.43,21.778,-67.15),Vector3(-300.43,27.138,20.6),Vector3(-224.49,30.814,47.85),Vector3(-103.93,41.594,143.71),Vector3(70.72,43.662,208.33),Vector3(343.46,18.183,124.05),Vector3(171.27,38.146,253.55),Vector3(100.45,22.066,-55.04)]
 const STOP_TANGENTS = [Vector3(0.96854,0,0.24886),Vector3(0.31053,0,-0.95056),Vector3(0.98489,0,-0.17316),Vector3(0.99546,0,0.09518),Vector3(0.97244,0,-0.23317),Vector3(0.77628,0,0.63039),Vector3(0.74651,0,-0.66537),Vector3(0.84575,0,0.53358),Vector3(0.68942,0,-0.72436),Vector3(-0.61427,0,-0.7891),Vector3(-0.58009,0,-0.81455),Vector3(0.96841,0,0.24938)]
 const STOP_COLORS = [Color("efb64b"),Color("5cd9dd"),Color("80c6ad"),Color("ea926d"),Color("e2b789"),Color("badd72"),Color("ed8fbd"),Color("d6da78"),Color("aa9fe3"),Color("ff9175"),Color("d98bcc"),Color("87b9e8")]
 const MAP_BOUNDS = Rect2(-560,-330,1120,660)
-const SPAWN_POSITION = Vector3(-95.72829,18.242402146086345,-111.94707)
+const SPAWN_POSITION = Vector3(-97.24284856763427,18.934774945582987,-105.62790054552595)
 const SPAWN_HEADING = -1.8222992411563148
 
 static var _data: Dictionary = {}
@@ -97,7 +97,8 @@ static func lane_route(from: Vector3, to: Vector3, offset: float = 2.6) -> Array
 		var left := Vector3.UP.cross(incoming.normalized())
 		var next_left := Vector3.UP.cross(outgoing.normalized())
 		var miter := (left+next_left).normalized()
-		var p := path[i]+miter*minf(offset/maxf(0.6,miter.dot(left)),offset*1.5)
+		var lane_offset := minf(offset, float(_closest(path[i]).edge.width)*.5-1.55)
+		var p := path[i]+miter*minf(lane_offset/maxf(0.6,miter.dot(left)),lane_offset*1.5)
 		p.y=road_height(p)
 		result.append(p)
 	return result
