@@ -59,10 +59,6 @@ def main():
     group_tree=STRtree(groups);blocks={};exceptions=[];losses=[]
     for i in selected:
         sheet,source=rows[i];poly=polys[i];safe=poly.difference(roads)
-        if safe.is_empty:
-            exceptions.append({'id':source['id'],'reason':'Entire survey footprint intersects retained carriageway corridor','sheet':sheet,'in_bounds':poly.intersects(bounds)})
-            losses.append({'id':source['id'],'fraction':1.0,'in_bounds':poly.intersects(bounds),'cause':'Entire survey footprint inside carriageway corridor'})
-            continue
         candidates=[(groups[j].intersection(poly).area,int(j)) for j in group_tree.query(poly)]
         group=groups[max(candidates)[1]] if candidates else poly
         gx,gz=math.floor(group.centroid.x/100),math.floor(group.centroid.y/100)
@@ -77,10 +73,10 @@ def main():
         mids=[Point((a[0]+b[0])/2,(a[1]+b[1])/2) for p in polygons(poly) for a,b in zip(p.exterior.coords,list(p.exterior.coords)[1:])]
         anchor=min(mids,key=lambda p:p.distance(lines[road_tree.nearest(p)]))
         base=height(anchor.x,anchor.y)
-        samples=[(x,z) for p in polygons(safe) for ring in [p.exterior,*p.interiors] for x,z in ring.coords]
-        for x in range(math.floor(safe.bounds[0]),math.ceil(safe.bounds[2])+1,2):
-            for z in range(math.floor(safe.bounds[1]),math.ceil(safe.bounds[3])+1,2):
-                if safe.covers(Point(x,z)):samples.append((x,z))
+        samples=[(x,z) for p in polygons(poly) for ring in [p.exterior,*p.interiors] for x,z in ring.coords]
+        for x in range(math.floor(poly.bounds[0]),math.ceil(poly.bounds[2])+1,2):
+            for z in range(math.floor(poly.bounds[1]),math.ceil(poly.bounds[3])+1,2):
+                if poly.covers(Point(x,z)):samples.append((x,z))
         terrain_min=min(height(x,z) for x,z in samples)
         row.update(ground=base,anchor=[anchor.x,anchor.y],skirt_bottom=min(base-3.5,terrain_min-.5),terrain_min=terrain_min,nudge=[0,0])
         if row['trim_fraction']>.15:

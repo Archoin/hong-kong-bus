@@ -16,7 +16,7 @@ def main():
         pieces=[Polygon(v) for v in r['collision_pieces']];union=unary_union(pieces)
         if union.symmetric_difference(p).area>1e-4:failures.append({'id':r['id'],'reason':'Collision union differs from clipped footprint'})
         if any(v.convex_hull.area-v.area>1e-5 for v in pieces):failures.append({'id':r['id'],'reason':'Nonconvex collision piece'})
-        if abs(r['built_height']-r['surveyed_height'])>1.5:height_errors.append({'id':r['id'],'survey':r['surveyed_height'],'built':r['built_height'],'reason':'Road clearance removes survey extrema'})
+        if abs(r['built_height']-r['surveyed_height'])>.01:height_errors.append({'id':r['id'],'survey':r['surveyed_height'],'built':r['built_height'],'reason':'Source height differs'})
         if r['ground']-r['skirt_bottom']>5:skirts.append({'id':r['id'],'depth':r['ground']-r['skirt_bottom']})
         for j in tree.query(p):
             if j>i:

@@ -16,8 +16,14 @@ def sheet(files,labels,path,rows):
     result.save(path)
 if __name__=='__main__':
     import argparse, math
-    parser=argparse.ArgumentParser();parser.add_argument('--city-clay',action='store_true');args=parser.parse_args()
-    if args.city_clay:
+    parser=argparse.ArgumentParser();parser.add_argument('--city-clay',action='store_true');parser.add_argument('--city-backface',action='store_true');args=parser.parse_args()
+    if args.city_backface:
+        OUT=ROOT/'captures/city_geometry'
+        files=sorted(OUT.glob('stop_*_backface_day.png'))
+        if files:sheet(files,[p.stem for p in files],OUT/'backface_stops.png',math.ceil(len(files)/2))
+        files=[OUT/(n+'_backface_day.png') for n in ['block','aerial_hollywood','aerial_central']]
+        if all(p.exists() for p in files):sheet(files,[p.stem for p in files],OUT/'backface_aerials.png',2)
+    elif args.city_clay:
         OUT=ROOT/'captures/city_geometry'
         for name,pattern in [('street_board','stop_*_clay_day.png'),('sheet_board','sheet_*_clay_day.png'),('overlay_board','overlay_*.png')]:
             files=sorted(OUT.glob(pattern))

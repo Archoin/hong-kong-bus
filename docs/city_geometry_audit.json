@@ -1,8 +1,8 @@
 {
-  "buildings": 2539,
+  "buildings": 2550,
   "blocks": 117,
-  "triangles": 2445835,
-  "glb_bytes": 218890648,
+  "triangles": 1840555,
+  "glb_bytes": 207975224,
   "largest_block": {
     "name": "block_6_4",
     "path": "res://assets/city/blocks/block_6_4.glb",
@@ -11,93 +11,22 @@
       20.0721824341431,
       450
     ],
-    "triangles": 195059,
-    "bytes": 20956640,
+    "triangles": 195159,
+    "bytes": 23322968,
     "manifest": "res://assets/city/manifests/block_6_4.json",
     "building_count": 5
   },
   "collision_failures": [],
-  "height_errors": [
-    {
-      "id": "B336221648701063C0",
-      "survey": 111.06,
-      "built": 97.1950055360794,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B335571605802063C0",
-      "survey": 9.1,
-      "built": 7.372956275939941,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B335051658601063C0",
-      "survey": 9.04,
-      "built": 6.1532299518585205,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B333121620801063C0",
-      "survey": 22.67,
-      "built": 20.975668907165527,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B332331658301063C0",
-      "survey": 113.04,
-      "built": 102.31899833679199,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B332581657901063C0",
-      "survey": 75.06,
-      "built": 71.90300273895264,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B331281613301063C0",
-      "survey": 64.75,
-      "built": 62.399003982543945,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B330931622001063C0",
-      "survey": 100.93,
-      "built": 99.149010181427,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B331161611702063C0",
-      "survey": 11.99,
-      "built": 10.073640823364258,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B330851606702063C0",
-      "survey": 5.42,
-      "built": 2.9610061198472977,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B331161607202063C0",
-      "survey": 11.48,
-      "built": 8.355995178222656,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B336621647801063C0",
-      "survey": 116.09,
-      "built": 114.11359214782715,
-      "reason": "Road clearance removes survey extrema"
-    },
-    {
-      "id": "B337541597001063C0",
-      "survey": 28.91,
-      "built": 26.002891302108765,
-      "reason": "Road clearance removes survey extrema"
-    }
-  ],
+  "height_errors": [],
   "skirts_over_5m": [
+    {
+      "id": "B335321647401063C0",
+      "depth": 5.509955798623777
+    },
+    {
+      "id": "B336161646802063C0",
+      "depth": 5.739333397142866
+    },
     {
       "id": "B336211614702063C0",
       "depth": 5.4477911347736665
@@ -145,6 +74,10 @@
     {
       "id": "B337181666002063C0",
       "depth": 5.460888006715019
+    },
+    {
+      "id": "B336791612401063C0",
+      "depth": 5.127015700284659
     },
     {
       "id": "B338591626501063C0",
@@ -288,8 +221,8 @@
       "pass": true
     }
   ],
-  "open_shell_buildings": 2525,
-  "reoriented_faces": 34059,
+  "open_shell_buildings": 2550,
+  "reoriented_faces": 0,
   "overlapping_footprints": [
     {
       "a": "B335331632302063C0",
@@ -4985,7 +4918,7 @@
   "raw_zip_bytes": 330645380,
   "selection": {
     "selected": 2550,
-    "built_candidates": 2539,
+    "built_candidates": 2550,
     "blocks": 117,
     "in_bounds": 1821,
     "in_bounds_area": 352153.21596622356,

@@ -176,3 +176,13 @@ The city uses real topology/footprints, widened roads, smoothed terrain and orig
 ## Standalone build
 
 Both the debug and final release app launched independently of the editor and rendered the enlarged city with the new gameplay HUD. Release `builds/Hong Kong Bus.app` reports version **0.2.0**, passed `codesign --verify --deep --strict`, and saved `v02_release_smoke.png` without script/resource errors. The release preview is copied to `captures/v2/release_smoke.png`. `git diff --check` also passed. The app is locally ad-hoc signed for review, not notarized for public distribution.
+
+## Geometry v3 — Stage A (2026-11-19)
+
+Restored 2,550 selected buildings (1,821 intersect bounds) in 117 blocks. No visual cuts, omissions, nudges, welding or normal recalculation. Source-coordinate signed volume: zero negative buildings, zero flipped faces. All source triangles retained plus full-footprint skirts; surveyed height tolerance 0.01 m passes. 1,840,555 exported triangles; 207,975,224 GLB bytes. Two full exports produced identical GLB hashes. All five Godot suites and Python projection checks pass. Exact collision partition audit: zero failures.
+
+Fixed Blender back-face shares (v2 → Stage A; allowed maximum): Bonham 9.1% → 3.68% (4.47%); Hollywood 20.9% → 1.92% (2.47%); Central 5.8% → 1.32% (2.26%). All three numerical gates pass. Godot `--city-backface` captured all 12 stops and three aerials. The stop board still shows red base bands, most prominently PMQ (stop 9), Cat Street (7) and SoHo (11); their world-space patch areas are not measured, so the stop-view gate is NOT claimed passed. No large upper-storey red walls like v2 remain in these captures. All 2,550 un-welded source meshes have boundary edges, reported without modifying their topology.
+
+Ground-level overlap: 2,142.994 m² / 24,504.211 m² = 8.7454%; 430 buildings exceed 5%. This FAILS the Stage B target (0.5% total, no building >5%). Full ranked list and top 30 are in `city_road_overlaps.json`. Ground footprints follow the specified triangle-band definition; empty footprints are listed explicitly. Restored visual intersections are expected at this stage. Driving is deferred to the road refit; no gameplay success is claimed.
+
+Review board: `captures/city_geometry/backface_stops.png`; aerial board: `captures/city_geometry/backface_aerials.png`. Captures are git-ignored.

@@ -32,50 +32,44 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
     bs=material.node_tree.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.9
     color=material.node_tree.nodes.new('ShaderNodeVertexColor');color.layer_name='Color';material.node_tree.links.new(color.outputs['Color'],bs.inputs['Base Color'])
     vertices=[];faces=[];colors=[];records=[];block_failures=[]
-    def append_mesh(bm,tint):
-        bm.verts.ensure_lookup_table();bm.verts.index_update();offset=len(vertices)
-        vertices.extend(tuple(v.co) for v in bm.verts)
-        faces.extend(tuple(offset+v.index for v in f.verts) for f in bm.faces)
-        colors.extend([tint]*len(bm.faces))
     for row in manifest['buildings']:
         raw,indices=read_mesh(row);base=row['ground'];low=min(p[2] for p in raw)
         coords=[(row['x']+x*.8-cx,-row['z']+y*.8+cz,base+z-low-cy) for x,y,z in raw]
         mesh=bpy.data.meshes.new('Source');mesh.from_pydata(coords,[],[indices[i:i+3] for i in range(0,len(indices),3)]);mesh.update()
         original=bmesh.new();original.from_mesh(mesh);bpy.data.meshes.remove(mesh)
-        bmesh.ops.remove_doubles(original,verts=list(original.verts),dist=.00001)
-        before=[f.normal.copy() for f in original.faces]
-        bmesh.ops.recalc_face_normals(original,faces=list(original.faces));original.normal_update()
+        # Inspect a throw-away BMesh; never weld, repair or reorient source faces.
+        original.normal_update()
         open_edges=sum(e.is_boundary for e in original.edges)
-        flipped=sum(a.dot(f.normal)<-.5 for a,f in zip(before,original.faces))
-        seed=int(hashlib.sha256(row['id'].encode()).hexdigest()[:8],16);t=.60+(seed%19)/100
-        tint=(t,t,t,1);heights=[];start_faces=len(faces)
-        if row['clearance_trim_m2']<1e-5:
-            append_mesh(original,tint);heights=[v.co.z for v in original.verts]
-        else:
-            # Convex partition is essential: applying all concave boundary planes
-            # to one mesh would erase valid wings and courtyard walls.
-            for cell in row['collision_pieces']:
-                bm=original.copy();center=[sum(p[j] for p in cell)/len(cell) for j in range(2)]
-                for a,b in zip(cell,cell[1:]+cell[:1]):
-                    dx,dz=b[0]-a[0],b[1]-a[1];nx,nz=dz,-dx
-                    if nx*(center[0]-a[0])+nz*(center[1]-a[1])>0:nx,nz=-nx,-nz
-                    bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),dist=.000001,plane_co=(a[0]-cx,-a[1]+cz,0),plane_no=(nx,-nz,0),clear_outer=True)
-                if bm.faces:
-                    append_mesh(bm,tint);heights.extend(v.co.z for f in bm.faces for v in f.verts)
-                bm.free()
+        # Open survey shells have origin-dependent signed volume. Evaluate
+        # in source coordinates, before terrain/block translations.
+        volume=0.0
+        for i in range(0,len(indices),3):
+            a,b,c=(raw[j] for j in indices[i:i+3])
+            volume+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6.0
         original.free()
-        actual=max(heights)-min(heights) if heights else 0
-        if abs(actual-row['height'])>1.5:block_failures.append({'id':row['id'],'reason':'Height differs after road clearance','survey':row['height'],'built':actual})
-        # One skirt shell for each polygon, including courtyard rings. No internal
-        # partition walls, no changes to the surveyed facade above ground.
-        geom=row['clipped_geometry'];parts=[geom['coordinates']] if geom['type']=='Polygon' else geom['coordinates']
+        source_faces=[tuple(indices[i:i+3]) for i in range(0,len(indices),3)]
+        flipped=0
+        if volume<0:
+            source_faces=[tuple(reversed(f)) for f in source_faces]
+            flipped=len(source_faces)
+            print('CITY_NEGATIVE_VOLUME',row['id'],volume,flush=True)
+        seed=int(hashlib.sha256(row['id'].encode()).hexdigest()[:8],16);t=.60+(seed%19)/100
+        tint=(t,t,t,1);start_faces=len(faces);offset=len(vertices)
+        vertices.extend(coords)
+        faces.extend(tuple(offset+i for i in f) for f in source_faces)
+        colors.extend([tint]*len(source_faces))
+        actual=max(p[2] for p in coords)-min(p[2] for p in coords)
+        if abs(actual-row['height'])>.01:block_failures.append({'id':row['id'],'reason':'Source height differs','survey':row['height'],'built':actual})
+        # Full footprint shells including courtyard rings; collision is independent.
+        geom=row['footprint_geometry'];parts=[geom['coordinates']] if geom['type']=='Polygon' else geom['coordinates']
+        skirt_faces=0
         for part in parts:
             for ring in part:
                 for a,b in zip(ring,ring[1:]):
                     offset=len(vertices)
                     vertices.extend([(x-cx,-z+cz,y-cy) for x,z,y in [(a[0],a[1],row['skirt_bottom']),(b[0],b[1],row['skirt_bottom']),(b[0],b[1],base),(a[0],a[1],base)]])
-                    faces.append((offset,offset+1,offset+2,offset+3));colors.append(tint)
-        records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
+                    faces.append((offset,offset+1,offset+2,offset+3));colors.append(tint);skirt_faces+=2
+        records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'signed_volume':volume,'visual_cut':False,'skirt_triangles':skirt_faces,'output_triangles':len(source_faces)+skirt_faces,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
     attr=mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')
     for face,tint in zip(mesh.polygons,colors):

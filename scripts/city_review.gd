@@ -10,7 +10,8 @@ func capture():
 	var flags_only:bool="--city-flags" in OS.get_cmdline_user_args()
 	var legacy:bool="--city-legacy" in OS.get_cmdline_user_args()
 	var world:Node3D=load("res://scenes/district.tscn").instantiate()
-	var clay:bool="--city-clay" in OS.get_cmdline_user_args()
+	var backface:bool="--city-backface" in OS.get_cmdline_user_args()
+	var clay:bool=backface or "--city-clay" in OS.get_cmdline_user_args()
 	var blocks:Node3D=Node3D.new() if legacy else load("res://scenes/city/district_blocks.tscn").instantiate()
 	world.add_child(blocks)
 	root.add_child(world)
@@ -47,7 +48,16 @@ func capture():
 		material.vertex_color_use_as_albedo=true
 		material.roughness=1.0
 		material.cull_mode=BaseMaterial3D.CULL_BACK
-		for mesh in blocks.find_children("*","MeshInstance3D",true,false):mesh.material_override=material
+		var review_material:Material=material
+		if backface:
+			var debug_shader:=Shader.new()
+			debug_shader.code="shader_type spatial; render_mode cull_disabled, unshaded; void fragment(){ ALBEDO = FRONT_FACING ? vec3(0.72) * COLOR.rgb : vec3(1.0,0.05,0.05); }"
+			var debug_material:=ShaderMaterial.new()
+			debug_material.shader=debug_shader
+			review_material=debug_material
+		shots.append(["aerial_hollywood",Vector3(-330,120,110),Vector3(-250,30,40)])
+		shots.append(["aerial_central",Vector3(300,160,60),Vector3(220,30,-20)])
+		for mesh in blocks.find_children("*","MeshInstance3D",true,false):mesh.material_override=review_material
 		shots.append(["harbour",Vector3(0,260,-650),Vector3(0,35,0)])
 		shots.append(["hill",Vector3(0,330,620),Vector3(0,40,0)])
 		for i in D.STOP_POS.size():shots.append(["stop_%02d"%i,D.STOP_POS[i]+Vector3(0,3.5,0),D.STOP_POS[i]+D.STOP_TANGENTS[i]*45+Vector3(0,5,0)])
@@ -74,7 +84,7 @@ func capture():
 		if argument.begins_with("--city-output="):output=argument.trim_prefix("--city-output=")
 	DirAccess.make_dir_recursive_absolute(output)
 	var report:Array=[]
-	for look in (["clay"] if clay else ["a","b"]):
+	for look in (["backface" if backface else "clay"] if clay else ["a","b"]):
 		for night in ([false] if clay else [false,true]):
 			if legacy and (look!="a" or night):continue
 			if not legacy and not clay:Look.apply(blocks,env,sun,look,night)

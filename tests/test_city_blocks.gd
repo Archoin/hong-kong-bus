@@ -21,11 +21,12 @@ func run():
 		var reported_height_failures:Dictionary={}
 		for failure in manifest.failures:reported_height_failures[failure.id]=failure.reason
 		for b in manifest.buildings:
-			check(absf(b.built_height-b.surveyed_height)<=1.5 or reported_height_failures.has(b.id),"Unreported surveyed height loss: "+b.id)
+			check(absf(b.built_height-b.surveyed_height)<=.01,"Unreported surveyed height loss: "+b.id)
 			check(not ids.has(b.id),"Duplicate building: "+b.id)
 			ids[b.id]=true
 			check(b.skirt_bottom<=b.terrain_min-.49,"Foundation above terrain: "+b.id)
-			check(not b.collision_pieces.is_empty(),"Missing collision: "+b.id)
+			check(not b.visual_cut and b.reoriented_faces==0,"Modified survey: "+b.id)
+			check(b.output_triangles==b.source_triangles+b.skirt_triangles,"Lost survey triangles: "+b.id)
 			for piece in b.collision_pieces:
 				check(piece.size()>=3,"Invalid convex collision piece")
 	# Physical footprint decomposition is authored in the scene, not convex hulls.
