@@ -234,7 +234,7 @@ Report failures honestly; don't claim a result you didn't measure.
 
 ## 12. Don'ts
 
-- Don't move road centrelines or stops, or widen roads, for art.
+- Don't change graph topology or stop order, or widen roads, for art; road geometry is refitted to the buildings only as in CITY_GEOMETRY_GUIDE.md §4.
 - Don't pre-emptively simplify the LandsD meshes (§3).
 - Don't use Google 3D Tiles/photogrammetry/AI whole-city meshes, photo textures, or real logos/shop names.
 - Don't add hundreds of `Label3D` or thousands of individual `MeshInstance3D` props; use atlas signs and MultiMesh.
