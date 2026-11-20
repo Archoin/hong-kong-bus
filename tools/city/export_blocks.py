@@ -8,6 +8,9 @@ from shapely import constrained_delaunay_triangles
 from shapely.strtree import STRtree
 from landsd_to_blender import read_mesh
 from landsd_index import SHEETS
+from ground_footprints import ground_footprint
+from corner_chamfers import chamfer
+from shapely.geometry import shape
 ROOT=Path(__file__).resolve().parents[2]
 
 def footprint(row):
@@ -52,22 +55,23 @@ def main():
     polys=[footprint(r) for s,r in rows];kept,seams=audit_seams(rows,polys)
     lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in data['edges']]
     roads=unary_union([l.buffer(e['width']/2+.3,cap_style=1) for l,e in zip(lines,data['edges'])]);road_tree=STRtree(lines)
+    if 'carriageway' in data:roads=shape(data['carriageway']).buffer(.3)
     bounds=box(-560,-330,560,330);region=box(-710,-480,710,480)
     selected=[i for i in sorted(kept) if polys[i].intersects(region)]
     # Connected parcels split by carriageways; grid splits only oversized components.
     groups=polygons(unary_union([polys[i].buffer(2) for i in selected]).difference(roads))
     group_tree=STRtree(groups);blocks={};exceptions=[];losses=[]
     for i in selected:
-        sheet,source=rows[i];poly=polys[i];safe=poly.difference(roads)
+        sheet,source=rows[i];poly=polys[i];ground_poly=ground_footprint(source);safe=chamfer(ground_poly,source['id']).difference(roads)
         candidates=[(groups[j].intersection(poly).area,int(j)) for j in group_tree.query(poly)]
         group=groups[max(candidates)[1]] if candidates else poly
         gx,gz=math.floor(group.centroid.x/100),math.floor(group.centroid.y/100)
         if max(group.bounds[2]-group.bounds[0],group.bounds[3]-group.bounds[1])>120:gx,gz=math.floor(poly.centroid.x/100),math.floor(poly.centroid.y/100)
         name=f'block_{gx}_{gz}'
         row=dict(source);row['sheet']=sheet
-        row['footprint_geometry']=mapping(poly);row['clipped_geometry']=mapping(safe)
+        row['ground_geometry']=mapping(ground_poly);row['footprint_geometry']=mapping(poly);row['clipped_geometry']=mapping(safe)
         row['collision_pieces']=cells(safe)
-        row['clearance_trim_m2']=poly.area-safe.area;row['trim_fraction']=1-safe.area/poly.area
+        row['clearance_trim_m2']=ground_poly.area-safe.area;row['trim_fraction']=1-safe.area/ground_poly.area if ground_poly.area else 0
         row['in_bounds']=poly.intersects(bounds)
         # Closest boundary segment midpoint to the road network anchors the ground floor.
         mids=[Point((a[0]+b[0])/2,(a[1]+b[1])/2) for p in polygons(poly) for a,b in zip(p.exterior.coords,list(p.exterior.coords)[1:])]
@@ -94,6 +98,6 @@ def main():
     loss=sum(polys[i].intersection(bounds).intersection(roads).area for i in selected)
     report={'selected':len(selected),'built_candidates':sum(map(len,blocks.values())),'blocks':len(blocks),'in_bounds':sum(polys[i].intersects(bounds) for i in selected),'in_bounds_area':total,'in_bounds_road_loss_area':loss,'in_bounds_road_loss_fraction':loss/total,'over_15_percent':losses,'over_30_percent_in_bounds':sum(r['in_bounds'] and r['fraction']>.3 for r in losses),'seams':seams}
     (ROOT/'docs/city_geometry_selection.json').write_text(json.dumps(report,indent=2)+'\n')
-    (ROOT/'tools/source/city/exceptions.json').write_text(json.dumps({'buildings':exceptions,'projection':[{'sheet':'11-SW-7B','reason':'Three strong matches; median offset differs from 8A by 1.14m against 1m gate. No correction applied; unvalidated margin.'}]},indent=2)+'\n')
+    (ROOT/'tools/source/city/exceptions.json').write_text(json.dumps({'buildings':exceptions,'projection':[{'sheet':sheet,'reason':result['status']} for sheet,result in json.loads((ROOT/'docs/city_projection_validation.json').read_text())['sheets'].items() if result['status']!='validated']},indent=2)+'\n')
     print({k:v for k,v in report.items() if k not in ['over_15_percent','seams']})
 if __name__=='__main__':main()

@@ -42,11 +42,11 @@ On approach, click a destination group in the queue panel to run an express trip
 - Three upgrade lines (capacity, acceleration/top speed, boarding speed) and a purchasable/equippable Jade Express variant with 23 base seats and a quicker engine. Upgrades transfer between both buses.
 - Original synthesized engine, horn, bells, boarding and fare sounds, plus an original instrumental loop.
 
-Street alignment and footprint shapes come from geographic data, but roads are widened, horizontal distances compressed, and terrain smoothed for arcade driving. Architecture is stylized original geometry, not a photogrammetric reconstruction; traffic directions and bus stop placement are adapted for free routing. The Jade Express shares the base body mesh with a different livery and specifications. This slice is local single-player with AI; it does not implement multiplayer, a campaign, scheduled traffic simulation, or a full vehicle collection.
+Street alignment and footprint shapes come from geographic data, but roads are widened, horizontal distances compressed, and terrain smoothed for arcade driving. Architecture uses surveyed Lands Department building meshes; traffic directions and bus stop placement are adapted for free routing. The Jade Express shares the base body mesh with a different livery and specifications. This slice is local single-player with AI; it does not implement multiplayer, a campaign, scheduled traffic simulation, or a full vehicle collection.
 
 ## City build review
 
-The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with measured carriageway widths and footprint collision. See [geometry rebuild instructions](docs/CITY_GEOMETRY.md) and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
+The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with a geometry-only road-fitting review candidate. Building integrity has been restored; the driving and road-overlap acceptance gates remain unresolved. See [geometry rebuild instructions](docs/CITY_GEOMETRY.md) and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
 
 ## Saves
 

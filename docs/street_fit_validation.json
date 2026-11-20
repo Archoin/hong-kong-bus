@@ -1,0 +1,511 @@
+{
+  "district_sha256": "7a11d502a0a73f0743b1e9bdf78160865f0dbeac3cba30d2d80e0499dd6210c1",
+  "topology_identical": true,
+  "max_node_move": 3.9991346426445857,
+  "widened_edges": [],
+  "stop_order_and_streets": true,
+  "routes": [
+    {
+      "stops": "1-2",
+      "before": 202.72430961857933,
+      "after": 202.79288410590274,
+      "fraction": 0.0003382647470964173
+    },
+    {
+      "stops": "1-3",
+      "before": 470.2641433353161,
+      "after": 470.3327178226395,
+      "fraction": 0.00014582121196204945
+    },
+    {
+      "stops": "1-4",
+      "before": 358.8791600365238,
+      "after": 358.9477345238472,
+      "fraction": 0.00019107960271758095
+    },
+    {
+      "stops": "1-5",
+      "before": 151.8846507918177,
+      "after": 151.81590804519467,
+      "fraction": -0.00045259837820776916
+    },
+    {
+      "stops": "1-6",
+      "before": 328.77686125064054,
+      "after": 328.7081185040175,
+      "fraction": -0.00020908632791727388
+    },
+    {
+      "stops": "1-7",
+      "before": 385.58428041476276,
+      "after": 385.51568081170285,
+      "fraction": -0.0001779107877171171
+    },
+    {
+      "stops": "1-8",
+      "before": 540.522430773785,
+      "after": 540.4538517741607,
+      "fraction": -0.0001268754000200989
+    },
+    {
+      "stops": "1-9",
+      "before": 515.7076496151819,
+      "after": 515.6877736281294,
+      "fraction": -3.854119105528575e-05
+    },
+    {
+      "stops": "1-10",
+      "before": 508.65343276090994,
+      "after": 508.5813977951768,
+      "fraction": -0.00014161895132036584
+    },
+    {
+      "stops": "1-11",
+      "before": 560.5858209072097,
+      "after": 560.6913379910845,
+      "fraction": 0.00018822645871430232
+    },
+    {
+      "stops": "1-12",
+      "before": 199.6791887846124,
+      "after": 199.61035689473061,
+      "fraction": -0.000344712387408741
+    },
+    {
+      "stops": "2-3",
+      "before": 532.6104559095875,
+      "after": 532.6104559095875,
+      "fraction": 0.0
+    },
+    {
+      "stops": "2-4",
+      "before": 469.02966350660955,
+      "after": 469.02966350660955,
+      "fraction": 0.0
+    },
+    {
+      "stops": "2-5",
+      "before": 354.60896041039695,
+      "after": 354.60879215109736,
+      "fraction": -4.744925209410056e-07
+    },
+    {
+      "stops": "2-6",
+      "before": 531.5011708692198,
+      "after": 531.5010026099202,
+      "fraction": -3.1657371390991784e-07
+    },
+    {
+      "stops": "2-7",
+      "before": 588.308590033342,
+      "after": 588.3085649176056,
+      "fraction": -4.269143250024143e-08
+    },
+    {
+      "stops": "2-8",
+      "before": 699.6397533146749,
+      "after": 699.8007207568063,
+      "fraction": 0.0002300718925258849
+    },
+    {
+      "stops": "2-9",
+      "before": 504.81345509550533,
+      "after": 505.0395810727137,
+      "fraction": 0.000447939679352638
+    },
+    {
+      "stops": "2-10",
+      "before": 474.84472344808285,
+      "after": 475.1800695332013,
+      "fraction": 0.000706222620909136
+    },
+    {
+      "stops": "2-11",
+      "before": 549.691626387533,
+      "after": 550.0431454356687,
+      "fraction": 0.0006394840875525443
+    },
+    {
+      "stops": "2-12",
+      "before": 183.37023816577,
+      "after": 183.5473089370854,
+      "fraction": 0.0009656461871163646
+    },
+    {
+      "stops": "3-4",
+      "before": 312.8337576879431,
+      "after": 312.8337576879431,
+      "fraction": 0.0
+    },
+    {
+      "stops": "3-5",
+      "before": 451.14639803378884,
+      "after": 451.1676088270162,
+      "fraction": 4.701532212103565e-05
+    },
+    {
+      "stops": "3-6",
+      "before": 560.5251341147466,
+      "after": 560.5251801735965,
+      "fraction": 8.21708914244823e-08
+    },
+    {
+      "stops": "3-7",
+      "before": 654.1552238613175,
+      "after": 654.1554130637305,
+      "fraction": 2.892316779412596e-07
+    },
+    {
+      "stops": "3-8",
+      "before": 809.0933742203396,
+      "after": 809.0935840261883,
+      "fraction": 2.593098094028079e-07
+    },
+    {
+      "stops": "3-9",
+      "before": 925.3976239868678,
+      "after": 925.4429773719957,
+      "fraction": 4.900961916520785e-05
+    },
+    {
+      "stops": "3-10",
+      "before": 969.2750909749651,
+      "after": 969.6794666048776,
+      "fraction": 0.00041719387372851635
+    },
+    {
+      "stops": "3-11",
+      "before": 970.2757952788952,
+      "after": 970.4465417349505,
+      "fraction": 0.0001759772395499848
+    },
+    {
+      "stops": "3-12",
+      "before": 665.792494298493,
+      "after": 665.6477166497219,
+      "fraction": -0.0002174516084378908
+    },
+    {
+      "stops": "4-5",
+      "before": 232.259456793925,
+      "after": 232.26216753112968,
+      "fraction": 1.1671159668047437e-05
+    },
+    {
+      "stops": "4-6",
+      "before": 263.82034686865535,
+      "after": 263.8203929275054,
+      "fraction": 1.7458414625082241e-07
+    },
+    {
+      "stops": "4-7",
+      "before": 357.45043661522607,
+      "after": 357.45062581763926,
+      "fraction": 5.29310902441793e-07
+    },
+    {
+      "stops": "4-8",
+      "before": 512.3885869742483,
+      "after": 512.3887967800971,
+      "fraction": 4.0946628043769806e-07
+    },
+    {
+      "stops": "4-9",
+      "before": 718.9480319848462,
+      "after": 718.8876326665204,
+      "fraction": -8.401068733587813e-05
+    },
+    {
+      "stops": "4-10",
+      "before": 827.4861188159551,
+      "after": 827.4842777928133,
+      "fraction": -2.2248387012702153e-06
+    },
+    {
+      "stops": "4-11",
+      "before": 805.3964363597808,
+      "after": 805.5734069274833,
+      "fraction": 0.00021973100415295654
+    },
+    {
+      "stops": "4-12",
+      "before": 553.9641315548967,
+      "after": 554.2459243959051,
+      "fraction": 0.0005086842720620766
+    },
+    {
+      "stops": "5-6",
+      "before": 176.8922104588228,
+      "after": 176.8922104588228,
+      "fraction": 0.0
+    },
+    {
+      "stops": "5-7",
+      "before": 233.699629622945,
+      "after": 233.69977276650815,
+      "fraction": 6.125108686916292e-07
+    },
+    {
+      "stops": "5-8",
+      "before": 388.6377799819672,
+      "after": 388.6379437289659,
+      "fraction": 4.2133577116132415e-07
+    },
+    {
+      "stops": "5-9",
+      "before": 528.2588082738282,
+      "after": 528.3076750333986,
+      "fraction": 9.250533792348747e-05
+    },
+    {
+      "stops": "5-10",
+      "before": 595.2266620220302,
+      "after": 595.2221102616837,
+      "fraction": -7.647104266039761e-06
+    },
+    {
+      "stops": "5-11",
+      "before": 573.1369795658559,
+      "after": 573.3112393963537,
+      "fraction": 0.00030404569363118306
+    },
+    {
+      "stops": "5-12",
+      "before": 321.704674760972,
+      "after": 321.9837568647759,
+      "fraction": 0.0008675102530333323
+    },
+    {
+      "stops": "6-7",
+      "before": 93.63008974657077,
+      "after": 93.63023289013391,
+      "fraction": 1.5288200996277368e-06
+    },
+    {
+      "stops": "6-8",
+      "before": 248.56824010559293,
+      "after": 248.56840385259173,
+      "fraction": 6.587607439545451e-07
+    },
+    {
+      "stops": "6-9",
+      "before": 455.1276851161911,
+      "after": 455.0672397390152,
+      "fraction": -0.0001328097128622252
+    },
+    {
+      "stops": "6-10",
+      "before": 772.1188724808532,
+      "after": 772.1143207205067,
+      "fraction": -5.895154889579146e-06
+    },
+    {
+      "stops": "6-11",
+      "before": 603.8740231435335,
+      "after": 603.9510469058334,
+      "fraction": 0.0001275493883625689
+    },
+    {
+      "stops": "6-12",
+      "before": 498.59688521979484,
+      "after": 498.8759673235987,
+      "fraction": 0.0005597349523769335
+    },
+    {
+      "stops": "7-8",
+      "before": 154.93815035902216,
+      "after": 154.9381709624578,
+      "fraction": 1.329784535819556e-07
+    },
+    {
+      "stops": "7-9",
+      "before": 361.49759536962034,
+      "after": 361.43700684888125,
+      "fraction": -0.00016760421511829993
+    },
+    {
+      "stops": "7-10",
+      "before": 712.0752948894742,
+      "after": 712.0752948894742,
+      "fraction": 0.0
+    },
+    {
+      "stops": "7-11",
+      "before": 510.24393339696275,
+      "after": 510.3208140156996,
+      "fraction": 0.00015067424364079152
+    },
+    {
+      "stops": "7-12",
+      "before": 555.4043043839167,
+      "after": 555.6835296312836,
+      "fraction": 0.0005027423179166934
+    },
+    {
+      "stops": "8-9",
+      "before": 206.5594450105981,
+      "after": 206.49883588642334,
+      "fraction": -0.0002934221873593934
+    },
+    {
+      "stops": "8-10",
+      "before": 657.815363158867,
+      "after": 657.9612859332568,
+      "fraction": 0.00022182938034331912
+    },
+    {
+      "stops": "8-11",
+      "before": 355.30578303794056,
+      "after": 355.3826430532418,
+      "fraction": 0.00021632075516486715
+    },
+    {
+      "stops": "8-12",
+      "before": 617.6999630081515,
+      "after": 617.6838596789675,
+      "fraction": -2.606982377917344e-05
+    },
+    {
+      "stops": "9-10",
+      "before": 462.9890649396975,
+      "after": 463.2001462491643,
+      "fraction": 0.0004559099241236986
+    },
+    {
+      "stops": "9-11",
+      "before": 160.47948481877089,
+      "after": 160.6215033691491,
+      "fraction": 0.0008849638976509144
+    },
+    {
+      "stops": "9-12",
+      "before": 422.87366478898184,
+      "after": 422.9227199948749,
+      "fraction": 0.00011600440031545034
+    },
+    {
+      "stops": "10-11",
+      "before": 397.20122409957605,
+      "after": 397.41147469869566,
+      "fraction": 0.0005293301892415059
+    },
+    {
+      "stops": "10-12",
+      "before": 308.9742439762974,
+      "after": 308.9710409004459,
+      "fraction": -1.0366805369366183e-05
+    },
+    {
+      "stops": "11-12",
+      "before": 467.7518360810096,
+      "after": 467.9262843578299,
+      "fraction": 0.0003729504907599157
+    }
+  ],
+  "route_failures": [],
+  "bays": [
+    {
+      "name": "Western Market",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 3.61303985071061
+    },
+    {
+      "name": "Macau Ferry Terminal",
+      "bus_inside_with_kerb_margin": false,
+      "center_inside": true,
+      "distance_to_kerb": 0.001445993018366641
+    },
+    {
+      "name": "Waterfront Park",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 4.54144552658654
+    },
+    {
+      "name": "Dried Seafood Street",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 9.850725849795413
+    },
+    {
+      "name": "Bonham Strand",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.3012596765051128
+    },
+    {
+      "name": "Hollywood Road Park",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.3041272914638182
+    },
+    {
+      "name": "Cat Street / Lok Ku",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 3.8970072654325114
+    },
+    {
+      "name": "Man Mo Temple",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.506602609365185
+    },
+    {
+      "name": "PMQ / Aberdeen St",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.329544290711665
+    },
+    {
+      "name": "Central Market",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.2998382813381437
+    },
+    {
+      "name": "SoHo / Gage Street",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 2.3471971230625566
+    },
+    {
+      "name": "Sheung Wan Station",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 10.190127019848084
+    },
+    {
+      "name": "Spawn",
+      "bus_inside_with_kerb_margin": true,
+      "center_inside": true,
+      "distance_to_kerb": 4.097829787234048
+    }
+  ],
+  "tram_max_step": 7.9913975005936315,
+  "chamfers": [
+    {
+      "building_id": "B335691650401063C0",
+      "corner": [
+        -76.5346875,
+        -110.9603125
+      ],
+      "depth": 1.5,
+      "junction_node": 1698,
+      "junction_distance": 8.394200946952155,
+      "reason": "Physical express trial contact at convex corner adjoining junction"
+    },
+    {
+      "building_id": "B332811626302063C0",
+      "corner": [
+        -295.54546875,
+        37.4353125
+      ],
+      "depth": 1.5,
+      "junction_node": 1219,
+      "junction_distance": 5.048033218975778,
+      "reason": "Physical express trial contact at convex corner adjoining junction"
+    }
+  ]
+}

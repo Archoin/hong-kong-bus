@@ -3,16 +3,19 @@
 import json
 from shapely.geometry import shape,Polygon,LineString
 from shapely.ops import unary_union
+from shapely import set_precision
 from export_blocks import ROOT,polygons
 records=[r for p in (ROOT/'assets/city/manifests').glob('*.json') for r in json.loads(p.read_text())['buildings']]
-all_polys=unary_union([shape(r['clipped_geometry']) for r in records]);probes={}
+# Snap only disposable probe geometry to avoid GEOS overlay degeneracies.
+# Authored collision and survey geometry remain untouched.
+all_polys=unary_union([set_precision(shape(r['clipped_geometry']),.00001) for r in records]);probes={}
 for r in records:
     if not r['in_bounds']:continue
-    poly=shape(r['clipped_geometry'])
+    poly=set_precision(shape(r['clipped_geometry']),.00001)
     for part in polygons(poly):
         regions=[('courtyard',Polygon(ring)) for ring in part.interiors]+[('concavity',part.convex_hull.difference(part))]
         for kind,region in regions:
-            if kind in probes:continue
+            if kind in probes or region.is_empty or region.area<10:continue
             safe=region.difference(all_polys).buffer(-1.5)
             if safe.is_empty:continue
             p=safe.representative_point()

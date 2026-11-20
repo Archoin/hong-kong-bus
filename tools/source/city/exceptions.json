@@ -3,7 +3,11 @@
   "projection": [
     {
       "sheet": "11-SW-7B",
-      "reason": "Three strong matches; median offset differs from 8A by 1.14m against 1m gate. No correction applied; unvalidated margin."
+      "reason": "margin sheet, insufficient evidence; unvalidated"
+    },
+    {
+      "sheet": "11-SW-7D",
+      "reason": "margin sheet, insufficient evidence; unvalidated"
     }
   ],
   "height_losses": [],

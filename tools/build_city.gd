@@ -93,8 +93,8 @@ func quad(bucket:String,a:Vector3,b:Vector3,c:Vector3,d:Vector3,uv_size:=Vector2
 func strip(a:Vector3,b:Vector3,width:float,color:String,lift:=.03):
 	var flat:=Vector3(b.x-a.x,0,b.z-a.z)
 	var side:=Vector3.UP.cross(flat.normalized())*width*.5
-	var along_count:=maxi(1,int(ceil(flat.length()/3.0)))
-	var across_count:=maxi(1,int(ceil(width/3.0)))
+	var along_count:=maxi(1,int(ceil(flat.length()/2.0)))
+	var across_count:=maxi(1,int(ceil(width/2.0)))
 	for i in along_count:
 		var begin:=a.lerp(b,float(i)/along_count)
 		var end:=a.lerp(b,float(i+1)/along_count)
@@ -118,11 +118,11 @@ func shore_z(x:float)->float:
 	return coast[0][1] if x<coast[0][0] else coast[-1][1]
 
 func terrain():
-	# 8m triangles use the same smooth function as vehicle spawning and road strips.
-	for x in range(-560,560,8):
-		for z in range(-330,330,8):
-			if z+8<shore_z(x):continue
-			quad("terrain",pos(x,z),pos(x+8,z),pos(x+8,z+8),pos(x,z+8))
+	# Match the fitted 2m height field so terrain cannot protrude through roads.
+	for x in range(-560,560,2):
+		for z in range(-330,330,2):
+			if z+2<shore_z(x):continue
+			quad("terrain",pos(x,z),pos(x+2,z),pos(x+2,z+2),pos(x,z+2))
 	box(Vector3(0,-1,-650),Vector3(2600,1,1350),"438f9b")
 	for i in 260:
 		box(Vector3(rng.randf_range(-1000,1000),-.46,rng.randf_range(-1100,-350)),Vector3(rng.randf_range(3,14),.02,.22),"83bdba")
@@ -132,6 +132,25 @@ func terrain():
 		strip(a,b,6,"c1c0aa",.04)
 		beam(a+Vector3(0,.9,0),b+Vector3(0,.9,0),.13,"566d69")
 		for p in [a,b]:box(p+Vector3(0,.5,0),Vector3(.15,1,.15),"566d69")
+
+func draped_junction(a:Vector3,b:Vector3,c:Vector3):
+	# Split long edges before sampling terrain; large planar fillets cut across hills.
+	var ab:=Vector2(a.x-b.x,a.z-b.z).length_squared()
+	var bc:=Vector2(b.x-c.x,b.z-c.z).length_squared()
+	var ca:=Vector2(c.x-a.x,c.z-a.z).length_squared()
+	if maxf(ab,maxf(bc,ca))>4:
+		if ab>=bc and ab>=ca:
+			var middle:=pos((a.x+b.x)*.5,(a.z+b.z)*.5,.045)
+			draped_junction(a,middle,c);draped_junction(middle,b,c)
+		elif bc>=ca:
+			var middle:=pos((b.x+c.x)*.5,(b.z+c.z)*.5,.045)
+			draped_junction(a,b,middle);draped_junction(a,middle,c)
+		else:
+			var middle:=pos((c.x+a.x)*.5,(c.z+a.z)*.5,.045)
+			draped_junction(a,b,middle);draped_junction(middle,b,c)
+		return
+	if (b-a).cross(c-a).y>0:add_tri("475659",a,c,b)
+	else:add_tri("475659",a,b,c)
 
 func roads():
 	var count:=0
@@ -154,6 +173,12 @@ func roads():
 			box(p-left*2+Vector3(0,7.5,0),Vector3(.6,.17,1.1),"e8ddae")
 
 		count+=1
+	for junction in data.get("junctions",[]):
+		for triangle in junction.triangles:
+			var a:=pos(triangle[0][0],triangle[0][1],.045)
+			var b:=pos(triangle[1][0],triangle[1][1],.045)
+			var c:=pos(triangle[2][0],triangle[2][1],.045)
+			draped_junction(a,b,c)
 	# Static rails and moving trams share the same actual OSM railway spine.
 	var rail_path:Array=D.tram_routes()[0]
 	var pole_distance:=0.0

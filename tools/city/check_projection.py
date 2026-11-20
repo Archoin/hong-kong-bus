@@ -63,7 +63,9 @@ def audit_seams(rows, polygons):
 
 def main():
     map_dir = ROOT / "assets/map_data"
-    district = json.loads((map_dir / "district.json").read_text())
+    baseline = ROOT / "tools/source/city/road_baseline.json"
+    # Road fitting must not change the OSM reference used to validate projection.
+    district = json.loads((baseline if baseline.exists() else map_dir / "district.json").read_text())
     osm_tree = STRtree([Polygon(b["points"]).buffer(0) for b in district["buildings"]])
     rows = [
         (sheet, row)

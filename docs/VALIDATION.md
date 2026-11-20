@@ -186,3 +186,41 @@ Fixed Blender back-face shares (v2 → Stage A; allowed maximum): Bonham 9.1% �
 Ground-level overlap: 2,142.994 m² / 24,504.211 m² = 8.7454%; 430 buildings exceed 5%. This FAILS the Stage B target (0.5% total, no building >5%). Full ranked list and top 30 are in `city_road_overlaps.json`. Ground footprints follow the specified triangle-band definition; empty footprints are listed explicitly. Restored visual intersections are expected at this stage. Driving is deferred to the road refit; no gameplay success is claimed.
 
 Review board: `captures/city_geometry/backface_stops.png`; aerial board: `captures/city_geometry/backface_aerials.png`. Captures are git-ignored.
+
+## Geometry v3 — Stage B review, 2026-11-20
+
+**NOT ACCEPTED.** The whole-building restoration is retained, but the road fit fails gameplay, overlap, full-bus ferry-bay containment and the stop-view back-face gate. The guide §4.6 requires owner input after fitting parameters, junction shape and collision-corner chamfers have been tried. No bus/controller policy, graph topology, projection, source building geometry, art look or game lighting was changed. The separate review app is `builds/City Geometry Review.app`; the ordinary playable app was not overwritten.
+
+| # | Gate | Measured result |
+|---|---|---|
+| 1 | Sheets / projection | Six committed sheets, 3,526 indexed IDs; unchanged projection and strong-match method. Four central sheets validated; 7B and 7D remain explicitly unvalidated margins. Projection uses the immutable pre-fit OSM reference so changing roads cannot change the reference evidence. |
+| 2 | Building integrity | PASS: 2,550 selected unique buildings, including 1,821 intersecting bounds, in 117 blocks. Zero cuts, nudges, omitted selected buildings or flipped faces; every height within 0.01 m. Exported triangles equal source triangles plus skirts. |
+| 3 | Back-face share | Blender aerials PASS: Bonham 3.70% ≤ 4.47%; Hollywood 1.92% ≤ 2.47%; Central 1.29% ≤ 2.26%. Godot aerial shares: 1.223%, 0.693%, 0.592% respectively (different renderer/scene coverage; not interchangeable with Blender). Stop-view gate remains OPEN/FAIL: PMQ 5.317%, SoHo 1.582%, Cat Street 0.375%, Hollywood Park 0.208% red pixels, mainly base bands. Red patches have not been measured in world-space m²; no claim that the 2 m² patch gate passes. All 12 stop images are retained. |
+| 4 | Normals | PASS on preservation: zero negative source-coordinate signed volumes, zero reoriented faces, no welding or normal recalculation. All 2,550 un-welded source meshes report boundary edges; this includes disconnected source seams, not just physical holes. Diagnostics never alter exported geometry. |
+| 5 | Road / building overlap | FAIL: 1952.640 / 24504.211 m² = 7.9686% (target ≤0.5%). 391 buildings exceed 5%. The prescribed vertex-height-band rule yields 658 empty ground footprints; these are explicitly listed. Full rankings and top 30 are in `city_road_overlaps.json`. |
+| 6 | Road fit | PASS on graph/limits: 2477 nodes / 2558 edges, identities and topology unchanged; max node move 3.9991 m; 29 fitted offsets >2 m listed and captured. No widened edges. All 66 stop-pair route lengths within ±3%; maximum absolute change 0.0966%. Stop order and streets unchanged. Tram maximum consecutive step 7.991 m, continuous. Tight: Burd edge 1114 (gap 4.725 m), Staunton edges 2150/2151 (5.324 m). |
+| 7 | Stops / spawn | Point clearance PASS: all 12 stops and spawn ≥2.5 m from ground occupancy, minimum 2.5238 m. Full bus plus 0.3 m kerb margin FAILS at Macau Ferry Terminal; 12/13 locations pass. No feasible lateral bay at its preserved station was found. |
+| 8 | Collision | Exact ground-footprint-based convex partition audit: zero failures; two physical concavity/courtyard sweeps pass. Two listed convex junction-corner chamfers, each ≤1.5 m; straight walls are untouched. No collisions are invented where the prescribed ground-footprint rule returns empty occupancy. |
+| 9 | Landmarks | Full visual footprints (not collision footprints) tested against 32 OSM anchors. 1 distance failure: Hollywood Road Park. Park subfeatures, station structures and seafood corner identity remain unvalidated; nothing hand-modelled. |
+| 10 | Gameplay | Regression suites PASS: 8,980 rules, 320 systems, 23 gameplay, 33,350 city-block checks; two physical sweeps; four Python tests. Required driving FAILS: final rendered express seed 20261113 = **15 deliveries / 22 collisions / 13 recoveries**, versus 48 / 0 / 0. Every trial is below. |
+| 11 | Performance / size | 1,840,555 GLB triangles; 207,976,452 bytes total (~208.0 MB vs v2 ~218.9 MB). Largest `block_6_4`: 23,322,968 bytes, 195,159 triangles, 5 survey buildings. Standalone, 31 fixed clay views: median of view medians 8.331 ms; maximum view p95 15.648 ms; 152–500 draw calls; 3,731,547–15,905,683 rendered primitives including scene/shadow passes. All 31/31 views were focused; every measured view p95 was below 16.67 ms. This is fixed-view performance, not a guarantee for every gameplay situation. |
+| 12 | Reproducibility | PASS: `CITY_PYTHON=/private/tmp/hkbus-city-venv/bin/python tools/city/build.sh` completes from the six committed ZIPs without downloads. A subsequent forced Blender export yields identical hashes for all 117 GLBs. Small scenes retained: district ~266 KiB, block assembly ~56 KiB. |
+
+### Driving levers, in required order
+
+| Trial | Deliveries | Collisions | Recoveries |
+|---|---:|---:|---:|
+| initial_fit (headless fixed-fps 60) | 10 | 12 | 6 |
+| floor_8 (headless fixed-fps 60) | 16 | 22 | 14 |
+| void_fillets (headless fixed-fps 60) | 16 | 26 | 15 |
+| two_1.5m_chamfers (headless fixed-fps 60) | 10 | 44 | 25 |
+| rendered_before_surface_correction (rendered, documented command, default timing) | 21 | 19 | 13 |
+| final_rendered_2m_surfaces (rendered, documented command, default timing) | 15 | 22 | 13 |
+
+The initial fit used a 6.9 m floor. The 8 m trial also corrected chain-sample orientation and lateral bay clearance. The void-fillet trial extended junction fill through available street void within the 8 m limit. The chamfer trial also enforced full-bus bay containment where feasible. These are cumulative implementation trials, not isolated causal comparisons. Headless runs used fixed 60 fps; the final rendered run used the guide's documented command and default timing. Full contact records are in `city_driving_trials.json`. A final independent correctness fix matched terrain collision/render cells and road strips to the 2m height field, corrected junction winding to match existing roads, and subdivided junction triangles before terrain draping. This removed terrain protrusions visible in the initial boards; it did not change fitting constraints or driver policy. The corrected road bake, regression suites, export, focused performance capture and rendered driving run were repeated. GLBs and their reproducibility hashes were unaffected.
+
+`block_6_4` is dominated by survey building **B344751569101063C0** (177,857 source triangles). Its other buildings are B344201571001063C0 (1,742), B344201582001063C0 (4,673), B344281572002063C0 (6,669), and B344861581201063C0 (306). No human-readable building identity is established for the heavy mesh. No simplification was performed.
+
+Review boards (git-ignored): `captures/city_geometry/clay_aerials.png`, `street_board.png`, `backface_aerials.png`, `backface_stops.png`, `raw_vs_export.png`, `street_fit_overview.png`, every `street_fit_edge_*.png` and `chamfer_*.png`, `terrain_surface_comparison.png`, and the three `overlaps/board_*.png` boards. Numerical reports are committed, including standalone per-view performance and Godot back-face shares.
+
+**Owner decision needed:** revise ground-occupancy extraction (the current literal vertex-band rule leaves 658 empty footprints) and/or permit local longitudinal stop-bay adjustments. Buildings remain authoritative. Further road/stop constraint changes require the owner decision specified by §4.6; facade and lighting phases remain deferred.

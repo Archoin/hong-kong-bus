@@ -1,0 +1,27 @@
+"""Regression gates for topology, movement and original surveyed triangle retention."""
+import json, unittest, hashlib
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+class StreetFitTests(unittest.TestCase):
+    def test_graph_and_routes(self):
+        r=json.loads((ROOT/'docs/street_fit_validation.json').read_text())
+        self.assertEqual(r['district_sha256'],hashlib.sha256((ROOT/'assets/map_data/district.json').read_bytes()).hexdigest())
+        self.assertTrue(r['topology_identical'])
+        self.assertTrue(r['stop_order_and_streets'])
+        self.assertLessEqual(r['max_node_move'],4.001)
+        self.assertEqual(r['widened_edges'],[])
+        self.assertEqual(r['route_failures'],[])
+        self.assertLess(r['tram_max_step'],12)
+    def test_source_geometry_retained(self):
+        index=json.loads((ROOT/'assets/city/city_index.json').read_text())
+        total=0
+        for block in index['blocks']:
+            report=json.loads((ROOT/block['manifest'].removeprefix('res://')).read_text())
+            for row in report['buildings']:
+                self.assertFalse(row['visual_cut'],row['id'])
+                self.assertEqual(row['reoriented_faces'],0,row['id'])
+                self.assertEqual(row['output_triangles'],row['source_triangles']+row['skirt_triangles'])
+                self.assertAlmostEqual(row['built_height'],row['surveyed_height'],delta=.01)
+                total+=1
+        self.assertEqual(total,2550)
+if __name__=='__main__':unittest.main()

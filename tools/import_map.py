@@ -5,7 +5,7 @@ Original XML is retained under tools/map_source and is not shipped in the game.
 import sys, json, math, random, collections, xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,'/tmp/hkbus-map-deps')
-from shapely.geometry import Point, LineString, Polygon, box
+from shapely.geometry import Point, LineString, Polygon, box, shape
 from shapely.ops import unary_union, split, linemerge
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
@@ -96,6 +96,27 @@ main=max(components,key=len); remap={old:new for new,old in enumerate(sorted(mai
 verts3=[[verts[i][0],round(terrain(*verts[i]),3),verts[i][1]] for i in sorted(main)]
 edges=[e for e in edges if e['i'] in main and e['j'] in main]
 for e in edges:e['i']=remap[e['i']];e['j']=remap[e['j']];e['a']=verts3[e['i']];e['b']=verts3[e['j']]
+# Fit by stable graph ids; all downstream road geometry uses these vertices.
+sys.path.insert(0,str(ROOT/'tools/city'))
+from apply_street_fit import apply as apply_street_fit, relocate
+street_fit=apply_street_fit(edges,verts3,terrain)
+baseline=json.loads((ROOT/'tools/source/city/road_baseline.json').read_text()) if street_fit else None
+if street_fit:
+ # Ramp endpoints inherit road displacement, fading over the first/last 50m.
+ for way in flyovers:
+  points=way['points'];stations=[0.0]
+  for a,b in zip(points,points[1:]):stations.append(stations[-1]+math.dist(a,b))
+  displacements=[]
+  for x,z in (points[0],points[-1]):
+   anchor,k,t=relocate([x,0,z],baseline['edges'],edges,terrain)
+   e=baseline['edges'][k];old_x=e['a'][0]*(1-t)+e['b'][0]*t;old_z=e['a'][2]*(1-t)+e['b'][2]*t
+   displacements.append((anchor[0]-old_x,anchor[2]-old_z))
+  shifted=[]
+  for (x,z),station in zip(points,stations):
+   weights=[max(0,1-station/50),max(0,1-(stations[-1]-station)/50)]
+   norm=max(1,sum(weights))
+   shifted.append([x+sum(w*d[0] for w,d in zip(weights,displacements))/norm,z+sum(w*d[1] for w,d in zip(weights,displacements))/norm])
+  way['points']=shifted
 # Tram movement follows actual railway=tram geometry, independent of car-junction topology.
 import heapq
 rail_lookup={};rail_nodes=[];rail_adj=collections.defaultdict(list)
@@ -137,12 +158,40 @@ for a,b in zip(rail_path,rail_path[1:]):
   x=a[0]+(b[0]-a[0])*j/count;z=a[1]+(b[1]-a[1])*j/count
   tram_path.append([round(x,3),round(terrain(x,z),3),round(z,3)])
 x,z=rail_path[-1];tram_path.append([x,terrain(x,z),z])
+if street_fit:
+ moved_rails=[]
+ for p in tram_path:
+  anchor,k,t=relocate(p,baseline['edges'],edges,terrain,'Des Voeux')
+  e=baseline['edges'][k]
+  old_x=e['a'][0]*(1-t)+e['b'][0]*t;old_z=e['a'][2]*(1-t)+e['b'][2]*t
+  x=p[0]+anchor[0]-old_x;z=p[2]+anchor[2]-old_z
+  moved_rails.append([x,terrain(x,z),z])
+ tram_path=moved_rails
+ rail_path=[(p[0],p[2]) for p in tram_path]
 rail_line=LineString(rail_path)
 for e in edges:
  e['tram']=rail_line.distance(Point((e['a'][0]+e['b'][0])/2,(e['a'][2]+e['b'][2])/2))<9
 
+# Flatten only fitted carriageways, blending back to the existing terrain.
+# Store a sampled field so runtime road_height remains constant-time.
+if street_fit:
+ from shapely.strtree import STRtree
+ fitted_lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in edges]
+ fitted_tree=STRtree(fitted_lines)
+ new_x=list(range(-560,561,2));new_z=list(range(-330,331,2));new_grid=[]
+ for z in new_z:
+  row=[]
+  for x in new_x:
+   p=Point(x,z);k=int(fitted_tree.nearest(p));e=edges[k];line=fitted_lines[k]
+   distance=line.distance(p);weight=max(0,min(1,(e['width']/2+2.4-distance)/2.4))
+   t=line.project(p,normalized=True);road_y=e['a'][1]*(1-t)+e['b'][1]*t
+   row.append(round(terrain(x,z)*(1-weight)+road_y*weight,4))
+  new_grid.append(row)
+ gx,gz,grid=new_x,new_z,new_grid;EW=len(gx);EH=len(gz)
+ for p in tram_path:p[1]=round(terrain(p[0],p[2]),3)
 # Continuous visible curb boundaries avoid stacked lane stripes at intersections.
 paint_union=unary_union([LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).buffer(e['width']/2-.35,cap_style=1,join_style=1) for e in edges])
+if street_fit:paint_union=shape(street_fit['carriageway']).buffer(-.35)
 paint_parts=[paint_union] if paint_union.geom_type=='Polygon' else list(paint_union.geoms)
 curb_lines=[]
 for poly in paint_parts:
@@ -151,6 +200,7 @@ for poly in paint_parts:
 
 # Road setbacks are deliberate; real narrow streets widened by 0–4m for a 6m minibus.
 roads_union=unary_union([LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).buffer(e['width']/2+2.4,cap_style=1,join_style=1) for e in edges])
+if street_fit:roads_union=shape(street_fit['carriageway']).buffer(2.4)
 landmark_names=['Western Market','Man Mo Temple','Central Market','The Center','PMQ']
 landmarks={};buildings=[];rng=random.Random(8311)
 for oid,t,ps in ways:
@@ -229,19 +279,42 @@ sites=[
  ('SoHo / Gage Street','SOHO',114.15365,22.28300,'nightlife','Gage'),
  ('Sheung Wan Station','MTR',114.15270,22.28635,'business','Des Voeux')]
 colors=['efb64b','5cd9dd','80c6ad','ea926d','e2b789','badd72','ed8fbd','d6da78','aa9fe3','ff9175','d98bcc','87b9e8']
+# Choose lateral bay position at the unchanged along-road station.
+bay_failures=[]
+if street_fit:
+ from ground_footprints import ground_footprint
+ survey_rows=[r for f in (ROOT/'tools/source/city/blocks').glob('*.json') for r in json.loads(f.read_text())['buildings']]
+ bay_polys=[ground_footprint(r) for r in survey_rows];bay_tree=STRtree(bay_polys)
+ bay_carriageway=shape(street_fit['carriageway']).buffer(-.3)
+def bay_offset(x,z,left,width,desired,label):
+ if not street_fit:return desired
+ limit=max(0,width/2-1.55)
+ offsets=[limit*k/max(1,math.ceil(limit/.05)) for k in range(math.ceil(limit/.05)+1)]
+ valid=[]
+ for offset in offsets:
+  p=Point(x+left[0]*offset,z+left[1]*offset)
+  tangent=(-left[1],left[0])
+  bus=Polygon([(p.x+tangent[0]*along+left[0]*across,p.y+tangent[1]*along+left[1]*across) for along,across in [(-3.1,-1.25),(-3.1,1.25),(3.1,1.25),(3.1,-1.25)]])
+  if p.distance(bay_polys[int(bay_tree.nearest(p))])>=2.5 and bay_carriageway.covers(bus):valid.append(offset)
+ if valid:return min(valid,key=lambda v:abs(v-desired))
+ bay_failures.append({'name':label,'reason':'No lateral bay with 2.5m building clearance and full bus/kerb clearance at preserved station'})
+ return min(limit,max(0,desired))
 stops=[]
 for idx,(name,short,lon,lat,zone,pref) in enumerate(sites):
  pt=Point(project(lon,lat)); candidates=[e for e in edges if pref in e['name']] or edges
  edge=min(candidates,key=lambda e:LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).distance(pt))
  a=edge['a'];b=edge['b'];line=LineString([(a[0],a[2]),(b[0],b[2])]);q=line.interpolate(line.project(pt));x,z=q.coords[0]
+ if street_fit:
+  anchor,k,station=relocate(baseline['stops'][idx]['position'],baseline['edges'],edges,terrain,pref)
+  edge=edges[k];a=edge['a'];b=edge['b'];x,z=anchor[0],anchor[2]
  dx=b[0]-a[0];dz=b[2]-a[2];length=math.hypot(dx,dz);dx/=length;dz/=length
  # Make stop direction eastward on horizontal streets / northward on steep cross streets.
  if (abs(dx)>abs(dz) and dx<0) or (abs(dx)<=abs(dz) and dz>0):dx=-dx;dz=-dz
  left=(dz,-dx)
- offset=edge['width']/2-2.3 # 1.05m kerb clearance; >=2.5m to the clipped survey
+ offset=bay_offset(x,z,left,edge['width'],edge['width']/2-2.3,name)
  pos=(x+left[0]*offset,z+left[1]*offset); curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
  stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width']})
-original_spawn=json.loads((ROOT/'assets/map_data/district.json').read_text())['spawn']
+original_spawn=(baseline or json.loads((ROOT/'assets/map_data/district.json').read_text()))['spawn']
 spawn=stops[0]['position'][:];t=stops[0]['tangent'];spawn=[spawn[0]-t[0]*14,spawn[1],spawn[2]-t[2]*14];spawn[0]-=t[2]*5.5;spawn[2]+=t[0]*5.5;spawn[1]=terrain(spawn[0],spawn[2])
 # Preserve the spawn's along-road station; bring its old wide-road pullout
 # laterally inside the new carriageway with the same clearance as stop bays.
@@ -252,8 +325,16 @@ spawn_anchor=spawn_line.interpolate(spawn_line.project(spawn_point))
 spawn_distance=spawn_anchor.distance(spawn_point)
 spawn_offset=min(spawn_distance,spawn_edge['width']/2-2.3)
 spawn=[spawn_anchor.x+(spawn_point.x-spawn_anchor.x)*spawn_offset/max(spawn_distance,.0001),0,spawn_anchor.y+(spawn_point.y-spawn_anchor.y)*spawn_offset/max(spawn_distance,.0001)]
+if street_fit:
+ anchor,k,station=relocate(baseline['spawn'],baseline['edges'],edges,terrain)
+ e=edges[k];dx=e['b'][0]-e['a'][0];dz=e['b'][2]-e['a'][2];length=math.hypot(dx,dz)
+ side=1 if (baseline['spawn'][0]-baseline['edges'][k]['a'][0])*(-dz)+(baseline['spawn'][2]-baseline['edges'][k]['a'][2])*dx>=0 else -1
+ offset=bay_offset(anchor[0],anchor[2],(-dz/length*side,dx/length*side),e['width'],max(0,e['width']/2-2.3),'Spawn')
+ spawn=[anchor[0]-dz/length*offset*side,0,anchor[2]+dx/length*offset*side]
 spawn[1]=terrain(spawn[0],spawn[2])
 output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-t[0],-t[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
+(ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
+if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
 # Runtime constants are generated from the same source as the district.
 import re

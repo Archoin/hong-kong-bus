@@ -7,7 +7,8 @@ func _ready():
 	call_deferred("capture")
 func capture():
 	if DisplayServer.get_name()=="headless":get_tree().quit(1);return
-	var flags_only:bool="--city-flags" in OS.get_cmdline_user_args()
+	var overlaps_only:bool="--city-overlaps" in OS.get_cmdline_user_args()
+	var flags_only:bool=overlaps_only or "--city-flags" in OS.get_cmdline_user_args()
 	var legacy:bool="--city-legacy" in OS.get_cmdline_user_args()
 	var world:Node3D=load("res://scenes/district.tscn").instantiate()
 	var backface:bool="--city-backface" in OS.get_cmdline_user_args()
@@ -75,10 +76,19 @@ func capture():
 			shots.append(["sheet_"+sheet[0],Vector3(sheet[1],900,sheet[2]),Vector3(sheet[1],0,sheet[2]+.01)])
 	if flags_only:
 		shots=[]
-		var flags:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/review_flags.json"))
+		var flags:Array=[]
+		if overlaps_only:
+			var overlap_report:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://docs/city_road_overlaps.json"))
+			for entry in overlap_report.top_30:
+				var target:Array=entry.target.duplicate()
+				var ground:=D.road_height(D.vector(target))
+				var height:float=maxf(30,(float(target[1])-ground)*2)
+				target[1]=ground+2
+				flags.append({"id":entry.id,"target":target,"height":height})
+		else:flags=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/review_flags.json"))
 		for flag in flags:
 			var target:Vector3=D.vector(flag.target)
-			shots.append(["flag_"+flag.id,target+Vector3(35,maxf(25,flag.height*.6),35),target])
+			shots.append(["flag_"+flag.id,target+Vector3(35,flag.height+60 if overlaps_only else maxf(25,flag.height*.6),35),target])
 	var output:="user://city_v0"
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("--city-output="):output=argument.trim_prefix("--city-output=")
@@ -104,8 +114,17 @@ func capture():
 				times.sort()
 				var name:String="%s_%s_%s"%[shot[0],look,"night" if night else "day"]
 				RenderingServer.force_draw(false)
-				root.get_texture().get_image().save_png(output+"/"+name+".png")
-				report.append({"shot":name,"median_frame_ms":times[times.size()/2],"p95_frame_ms":times[maxi(0,int(times.size()*.95)-1)],"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"triangles":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"focused":DisplayServer.window_is_focused()})
+				var captured:=root.get_texture().get_image()
+				captured.save_png(output+"/"+name+".png")
+				var backface_share:float=-1
+				if backface:
+					captured.convert(Image.FORMAT_RGBA8)
+					var pixels:=captured.get_data()
+					var red_pixels:=0
+					for pixel in range(0,pixels.size(),4):
+						if pixels[pixel]>240 and pixels[pixel+1]<80 and pixels[pixel+2]<80:red_pixels+=1
+					backface_share=100.0*red_pixels/(captured.get_width()*captured.get_height())
+				report.append({"shot":name,"backface_share_percent":backface_share,"median_frame_ms":times[times.size()/2],"p95_frame_ms":times[maxi(0,int(times.size()*.95)-1)],"draw_calls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"triangles":Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),"focused":DisplayServer.window_is_focused()})
 	FileAccess.open(output+"/performance.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
 	print("CITY_CAPTURE_COMPLETE")
 	if legacy:blocks.free()

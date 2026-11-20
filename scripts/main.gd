@@ -149,6 +149,8 @@ func configure_input():
 			InputMap.action_add_event(action,event)
 
 func _unhandled_input(event: InputEvent):
+	# Review startup intentionally skips gameplay action registration.
+	if "--city-review" in OS.get_cmdline_user_args():return
 	if event.is_action_pressed("mute"):
 		muted = not muted
 		AudioServer.set_bus_mute(0,muted)

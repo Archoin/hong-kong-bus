@@ -1,6 +1,6 @@
 """Measure current carriageways against the guide's ground-level footprints."""
 import json
-from shapely.geometry import LineString, box, mapping
+from shapely.geometry import LineString, box, mapping, shape
 from shapely.ops import unary_union
 from export_blocks import ROOT
 from ground_footprints import ground_footprint
@@ -8,6 +8,7 @@ from ground_footprints import ground_footprint
 def main():
     district=json.loads((ROOT/'assets/map_data/district.json').read_text())
     roads=unary_union([LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).buffer(e['width']/2) for e in district['edges']])
+    if 'carriageway' in district:roads=shape(district['carriageway'])
     bounds=box(-560,-330,560,330);rows=[];total=overlap=0;empty=[]
     for path in sorted((ROOT/'tools/source/city/blocks').glob('*.json')):
         for row in json.loads(path.read_text())['buildings']:

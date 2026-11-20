@@ -1,45 +1,8334 @@
-{
-  "baseline": {
-    "deliveries": 48,
-    "collisions": 0,
-    "recoveries": 0
+[
+  {
+    "trial": "initial_fit",
+    "delivered": 10,
+    "collisions": 12,
+    "recoveries": 6,
+    "mode": "headless fixed-fps 60",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.24,
+              18.5,
+              -110.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.24,
+              18.5,
+              -110.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.97,
+              0.0,
+              0.24
+            ],
+            "point": [
+              -77.46,
+              20.94,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.17,
+              18.5,
+              -110.22
+            ]
+          }
+        ],
+        "position": [
+          -80.33,
+          18.45,
+          -110.72
+        ],
+        "severity": 6.12,
+        "t": 6.6,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -289.61,
+              28.46,
+              35.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -289.61,
+              28.46,
+              35.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -295.19,
+              28.83,
+              37.73
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -295.21,
+              28.83,
+              37.72
+            ]
+          }
+        ],
+        "position": [
+          -292.87,
+          28.55,
+          35.54
+        ],
+        "severity": 5.52,
+        "t": 37.58,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.38,
+              28.52,
+              36.15
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.38,
+              28.52,
+              36.15
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.18
+            ],
+            "point": [
+              -296.29,
+              28.75,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.5,
+          28.54,
+          35.45
+        ],
+        "severity": 3.67,
+        "t": 38.73,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.56,
+              28.59,
+              36.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.56,
+              28.59,
+              36.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -296.51,
+              28.76,
+              36.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -296.53,
+              28.76,
+              36.49
+            ]
+          }
+        ],
+        "position": [
+          -293.49,
+          28.55,
+          35.49
+        ],
+        "severity": 3.66,
+        "t": 45.13,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.69,
+              27.14,
+              20.41
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.69,
+              27.14,
+              20.41
+            ]
+          }
+        ],
+        "position": [
+          -299.59,
+          27.05,
+          19.11
+        ],
+        "severity": 4.76,
+        "t": 49.95,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.74,
+              26.92,
+              18.41
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.74,
+              26.92,
+              18.41
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.98,
+              0.0,
+              0.18
+            ],
+            "point": [
+              -304.12,
+              28.07,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.78,
+              26.92,
+              18.38
+            ]
+          }
+        ],
+        "position": [
+          -300.96,
+          26.92,
+          17.99
+        ],
+        "severity": 5.56,
+        "t": 53.33,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -297.95,
+              27.33,
+              21.85
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -297.95,
+              27.33,
+              21.86
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -297.93,
+              27.34,
+              21.9
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -297.95,
+              27.34,
+              21.92
+            ]
+          }
+        ],
+        "position": [
+          -300.03,
+          27.11,
+          19.5
+        ],
+        "severity": 7.01,
+        "t": 54.77,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -292.3,
+              28.04,
+              30.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -292.29,
+              28.04,
+              30.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              -0.83,
+              0.0,
+              0.56
+            ],
+            "point": [
+              -287.01,
+              30.31,
+              26.9
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -292.22,
+              28.04,
+              30.0
+            ]
+          }
+        ],
+        "position": [
+          -289.82,
+          27.84,
+          28.29
+        ],
+        "severity": 5.97,
+        "t": 57.72,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.56,
+              22.96,
+              -54.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.56,
+              22.96,
+              -54.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              0.94,
+              0.0,
+              0.34
+            ],
+            "point": [
+              -173.95,
+              25.58,
+              -53.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              0.94,
+              0.0,
+              0.34
+            ],
+            "point": [
+              -173.96,
+              25.59,
+              -53.7
+            ]
+          }
+        ],
+        "position": [
+          -170.77,
+          22.97,
+          -53.93
+        ],
+        "severity": 3.89,
+        "t": 77.5,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.14,
+              23.09,
+              -54.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.14,
+              23.09,
+              -54.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              -0.93,
+              0.0,
+              -0.36
+            ],
+            "point": [
+              -164.13,
+              23.09,
+              -54.01
+            ]
+          }
+        ],
+        "position": [
+          -167.35,
+          23.06,
+          -54.03
+        ],
+        "severity": 7.99,
+        "t": 81.07,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.38,
+              28.52,
+              36.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.38,
+              28.52,
+              36.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.18
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.51,
+          28.56,
+          35.49
+        ],
+        "severity": 6.21,
+        "t": 93.65,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -291.39,
+              28.32,
+              33.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -291.39,
+              28.32,
+              33.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -296.53,
+              28.76,
+              36.49
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -296.54,
+              28.76,
+              36.48
+            ]
+          }
+        ],
+        "position": [
+          -294.61,
+          28.46,
+          33.94
+        ],
+        "severity": 5.73,
+        "t": 99.05,
+        "target": 5
+      }
+    ]
   },
-  "trials": [
-    {
-      "floor": 6.4,
-      "delivered": 13,
-      "collisions": 16,
-      "recoveries": 8,
-      "cash": 339,
-      "distance_m": 505.622996947743,
-      "time": 180.000000000035,
-      "rival_cash": [
-        1333,
-        1047,
-        1026
-      ],
-      "seed": 20261113,
-      "policy": "express",
-      "record": "captures/city_geometry/driving_floor_6_4.json",
-      "note": "6.9m trial also includes joined corridor ends, inward bays and corrected lateral spawn."
-    },
-    {
-      "floor": 6.9,
-      "delivered": 34,
-      "collisions": 18,
-      "recoveries": 8,
-      "cash": 1009,
-      "distance_m": 1642.69240036131,
-      "time": 180.000000000035,
-      "rival_cash": [
-        1110,
-        1684,
-        931
-      ],
-      "seed": 20261113,
-      "policy": "express",
-      "record": "captures/city_geometry/driving_floor_6_9.json",
-      "note": "6.9m trial also includes joined corridor ends, inward bays and corrected lateral spawn."
-    }
-  ]
-}
+  {
+    "trial": "floor_8",
+    "delivered": 16,
+    "collisions": 22,
+    "recoveries": 14,
+    "mode": "headless fixed-fps 60",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              0.12
+            ],
+            "point": [
+              -77.46,
+              20.92,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.37,
+              18.44,
+              -110.6
+            ]
+          }
+        ],
+        "position": [
+          -80.46,
+          18.35,
+          -111.48
+        ],
+        "severity": 6.05,
+        "t": 6.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.52,
+              18.31,
+              -111.47
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.51,
+              18.31,
+              -111.47
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.64,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.64,
+              -111.78
+            ]
+          }
+        ],
+        "position": [
+          -80.68,
+          18.33,
+          -111.35
+        ],
+        "severity": 5.68,
+        "t": 14.13,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -289.37,
+              28.44,
+              35.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -289.37,
+              28.44,
+              35.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -294.78,
+              28.85,
+              38.07
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -294.78,
+              28.85,
+              38.07
+            ]
+          }
+        ],
+        "position": [
+          -292.65,
+          28.55,
+          35.7
+        ],
+        "severity": 5.64,
+        "t": 39.57,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.53,
+              27.11,
+              20.12
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.53,
+              27.11,
+              20.12
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.44,
+              27.11,
+              20.11
+            ]
+          }
+        ],
+        "position": [
+          -299.34,
+          27.0,
+          18.76
+        ],
+        "severity": 4.86,
+        "t": 49.75,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.95,
+              18.79
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.96,
+              18.8
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.25,
+              27.08,
+              19.89
+            ]
+          }
+        ],
+        "position": [
+          -298.81,
+          26.91,
+          17.97
+        ],
+        "severity": 5.63,
+        "t": 55.58,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -303.14,
+          26.54,
+          14.54
+        ],
+        "severity": 6.62,
+        "t": 60.75,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.12,
+              26.91,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.33,
+              26.33,
+              12.98
+            ]
+          }
+        ],
+        "position": [
+          -303.12,
+          26.54,
+          14.55
+        ],
+        "severity": 3.3,
+        "t": 61.8,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.12,
+              26.91,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.91,
+              26.79,
+              16.11
+            ]
+          }
+        ],
+        "position": [
+          -303.12,
+          26.54,
+          14.55
+        ],
+        "severity": 4.03,
+        "t": 63.0,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.88,
+              25.86,
+              8.46
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.89,
+              25.86,
+              8.45
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.91,
+              28.45,
+              8.17
+            ]
+          }
+        ],
+        "position": [
+          -302.08,
+          26.15,
+          11.06
+        ],
+        "severity": 6.19,
+        "t": 64.37,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.01,
+              26.35,
+              13.24
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.01,
+              26.35,
+              13.24
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.63,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -302.84,
+          26.56,
+          14.72
+        ],
+        "severity": 6.61,
+        "t": 65.48,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.81,
+              26.06,
+              10.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.81,
+              26.06,
+              10.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.49,
+              28.28,
+              6.69
+            ]
+          }
+        ],
+        "position": [
+          -297.15,
+          25.86,
+          8.76
+        ],
+        "severity": 6.37,
+        "t": 71.1,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.99,
+              26.09,
+              10.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.99,
+              26.09,
+              10.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -306.07,
+              26.77,
+              15.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -306.09,
+              26.77,
+              15.64
+            ]
+          }
+        ],
+        "position": [
+          -304.06,
+          26.41,
+          13.18
+        ],
+        "severity": 6.02,
+        "t": 76.87,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -302.88,
+              26.04,
+              10.22
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -302.88,
+              26.04,
+              10.22
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.75,
+              0.0,
+              -0.66
+            ],
+            "point": [
+              -305.86,
+              26.8,
+              15.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -302.94,
+              26.05,
+              10.27
+            ]
+          }
+        ],
+        "position": [
+          -304.34,
+          26.42,
+          13.13
+        ],
+        "severity": 5.97,
+        "t": 82.7,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.62,
+              28.54,
+              9.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -304.0,
+              25.95,
+              9.33
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.6,
+              28.54,
+              8.98
+            ]
+          }
+        ],
+        "position": [
+          -303.5,
+          26.27,
+          12.26
+        ],
+        "severity": 3.49,
+        "t": 87.77,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.21,
+              26.23,
+              12.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.21,
+              26.23,
+              12.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.35,
+              0.0,
+              -0.94
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.35,
+              0.0,
+              -0.94
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -303.42,
+          26.52,
+          14.35
+        ],
+        "severity": 6.88,
+        "t": 88.95,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.98,
+              0.0,
+              0.19
+            ],
+            "point": [
+              -305.86,
+              28.8,
+              15.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.28,
+              26.33,
+              13.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.62,
+              0.0,
+              -0.78
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -303.09,
+          26.54,
+          14.54
+        ],
+        "severity": 3.66,
+        "t": 91.18,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -295.4,
+              25.64,
+              6.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -295.4,
+              25.64,
+              6.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -295.26,
+              28.2,
+              6.05
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -295.26,
+              28.2,
+              6.04
+            ]
+          }
+        ],
+        "position": [
+          -297.59,
+          25.84,
+          8.52
+        ],
+        "severity": 6.02,
+        "t": 96.73,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.29,
+              26.0,
+              9.91
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.29,
+              26.0,
+              9.91
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.65,
+              28.27,
+              6.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.27,
+              25.99,
+              9.89
+            ]
+          }
+        ],
+        "position": [
+          -297.46,
+          25.82,
+          8.36
+        ],
+        "severity": 6.33,
+        "t": 102.58,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.79,
+              28.52,
+              8.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -298.23,
+              26.14,
+              11.37
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.87,
+              28.53,
+              8.11
+            ]
+          }
+        ],
+        "position": [
+          -301.11,
+          26.03,
+          9.91
+        ],
+        "severity": 6.58,
+        "t": 106.17,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.05,
+              1.0,
+              -0.04
+            ],
+            "point": [
+              -308.27,
+              27.13,
+              19.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.05,
+              1.0,
+              -0.04
+            ],
+            "point": [
+              -308.27,
+              27.13,
+              19.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -310.93,
+              27.39,
+              24.32
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -310.93,
+              27.39,
+              24.32
+            ]
+          }
+        ],
+        "position": [
+          -308.49,
+          27.32,
+          22.24
+        ],
+        "severity": 5.85,
+        "t": 110.88,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -83.67,
+              18.34,
+              -111.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -83.67,
+              18.34,
+              -111.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              -0.11
+            ],
+            "point": [
+              -77.36,
+              18.15,
+              -112.7
+            ]
+          }
+        ],
+        "position": [
+          -80.52,
+          18.22,
+          -112.1
+        ],
+        "severity": 5.97,
+        "t": 144.72,
+        "target": 11
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              62.18,
+              22.64,
+              -58.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              62.18,
+              22.64,
+              -58.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/@Node3D@20/DingDing3",
+            "normal": [
+              -0.97,
+              -0.03,
+              -0.25
+            ],
+            "point": [
+              62.68,
+              22.94,
+              -60.51
+            ]
+          }
+        ],
+        "position": [
+          59.72,
+          22.39,
+          -60.8
+        ],
+        "severity": 4.33,
+        "t": 159.3,
+        "target": 11
+      }
+    ]
+  },
+  {
+    "trial": "void_fillets",
+    "delivered": 16,
+    "collisions": 26,
+    "recoveries": 15,
+    "mode": "headless fixed-fps 60",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              0.12
+            ],
+            "point": [
+              -77.46,
+              20.92,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.37,
+              18.44,
+              -110.6
+            ]
+          }
+        ],
+        "position": [
+          -80.46,
+          18.35,
+          -111.48
+        ],
+        "severity": 6.05,
+        "t": 6.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.51,
+              18.31,
+              -111.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.51,
+              18.31,
+              -111.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.45,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.45,
+              -111.78
+            ]
+          }
+        ],
+        "position": [
+          -80.67,
+          18.34,
+          -111.34
+        ],
+        "severity": 5.7,
+        "t": 13.85,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.35,
+              28.52,
+              36.18
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.35,
+              28.52,
+              36.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.19
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.19
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.52,
+          28.56,
+          35.52
+        ],
+        "severity": 6.45,
+        "t": 39.57,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.73,
+              27.15,
+              20.46
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.73,
+              27.15,
+              20.46
+            ]
+          }
+        ],
+        "position": [
+          -299.72,
+          27.08,
+          19.37
+        ],
+        "severity": 4.75,
+        "t": 47.42,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -292.29,
+              28.04,
+              30.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -292.29,
+              28.04,
+              30.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              -0.82,
+              0.0,
+              0.58
+            ],
+            "point": [
+              -287.01,
+              30.31,
+              26.9
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -292.22,
+              28.04,
+              30.0
+            ]
+          }
+        ],
+        "position": [
+          -289.86,
+          27.84,
+          28.24
+        ],
+        "severity": 6.01,
+        "t": 56.7,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.55,
+              22.96,
+              -54.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.55,
+              22.96,
+              -54.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              1.0,
+              0.0,
+              -0.1
+            ],
+            "point": [
+              -173.94,
+              25.45,
+              -53.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.58,
+              22.97,
+              -54.46
+            ]
+          }
+        ],
+        "position": [
+          -170.75,
+          22.97,
+          -53.97
+        ],
+        "severity": 5.64,
+        "t": 76.53,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.36,
+              23.13,
+              -53.57
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.36,
+              23.13,
+              -53.57
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              -0.93,
+              0.0,
+              -0.36
+            ],
+            "point": [
+              -164.31,
+              23.14,
+              -53.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.31,
+              23.14,
+              -53.55
+            ]
+          }
+        ],
+        "position": [
+          -167.51,
+          23.09,
+          -53.66
+        ],
+        "severity": 7.91,
+        "t": 80.25,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.4,
+              28.51,
+              36.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.4,
+              28.51,
+              36.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.99,
+              0.0,
+              -0.17
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.99,
+              0.0,
+              -0.17
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.54,
+          28.54,
+          35.27
+        ],
+        "severity": 6.3,
+        "t": 93.25,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.83,
+              27.16,
+              20.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.83,
+              27.16,
+              20.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.78,
+              27.16,
+              20.52
+            ]
+          }
+        ],
+        "position": [
+          -299.76,
+          27.08,
+          19.4
+        ],
+        "severity": 4.61,
+        "t": 100.55,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.52,
+              27.32,
+              20.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.52,
+              27.32,
+              20.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/@Node3D@947/@CharacterBody3D@948",
+            "normal": [
+              -0.33,
+              -0.12,
+              -0.94
+            ],
+            "point": [
+              -304.29,
+              27.61,
+              22.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/@Node3D@947/@CharacterBody3D@948",
+            "normal": [
+              -0.33,
+              -0.12,
+              -0.94
+            ],
+            "point": [
+              -304.36,
+              27.61,
+              22.77
+            ]
+          }
+        ],
+        "position": [
+          -303.1,
+          27.19,
+          19.86
+        ],
+        "severity": 3.26,
+        "t": 104.28,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.92,
+              18.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.92,
+              18.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.16,
+              27.07,
+              19.78
+            ]
+          }
+        ],
+        "position": [
+          -298.81,
+          26.91,
+          17.99
+        ],
+        "severity": 5.6,
+        "t": 105.75,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.44,
+              26.3,
+              12.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.44,
+              26.3,
+              12.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.55,
+              0.0,
+              -0.83
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.55,
+              0.0,
+              -0.83
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -303.15,
+          26.54,
+          14.54
+        ],
+        "severity": 6.65,
+        "t": 110.87,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.97,
+              25.88,
+              8.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.97,
+              25.88,
+              8.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.0,
+              28.46,
+              8.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.97,
+              25.87,
+              8.54
+            ]
+          }
+        ],
+        "position": [
+          -302.26,
+          26.16,
+          11.24
+        ],
+        "severity": 6.12,
+        "t": 114.4,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.14,
+              26.33,
+              13.05
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.14,
+              26.33,
+              13.05
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.79,
+              26.87,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.79,
+              26.87,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -302.91,
+          26.56,
+          14.71
+        ],
+        "severity": 6.7,
+        "t": 115.58,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -295.07,
+              25.69,
+              6.93
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -295.07,
+              25.69,
+              6.93
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.92,
+              28.24,
+              6.33
+            ]
+          }
+        ],
+        "position": [
+          -297.3,
+          25.86,
+          8.77
+        ],
+        "severity": 6.05,
+        "t": 121.13,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.73,
+              25.73,
+              7.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.73,
+              25.73,
+              7.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.5,
+              28.28,
+              6.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.73,
+              25.73,
+              7.27
+            ]
+          }
+        ],
+        "position": [
+          -297.27,
+          25.84,
+          8.54
+        ],
+        "severity": 6.3,
+        "t": 126.98,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -298.55,
+              26.2,
+              11.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -298.55,
+              26.2,
+              11.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.06,
+              28.56,
+              8.34
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.09,
+              28.56,
+              8.37
+            ]
+          }
+        ],
+        "position": [
+          -301.38,
+          26.07,
+          10.27
+        ],
+        "severity": 6.74,
+        "t": 130.63,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -312.46,
+              27.28,
+              23.04
+            ]
+          }
+        ],
+        "position": [
+          -309.68,
+          27.25,
+          21.46
+        ],
+        "severity": 6.47,
+        "t": 135.0,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.06
+            ],
+            "point": [
+              -260.15,
+              28.77,
+              32.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.06
+            ],
+            "point": [
+              -260.14,
+              28.77,
+              32.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              -0.73,
+              0.0,
+              0.69
+            ],
+            "point": [
+              -254.44,
+              30.19,
+              29.24
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.06
+            ],
+            "point": [
+              -260.13,
+              28.77,
+              32.15
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.06
+            ],
+            "point": [
+              -260.06,
+              28.78,
+              32.22
+            ]
+          }
+        ],
+        "position": [
+          -257.19,
+          28.81,
+          30.8
+        ],
+        "severity": 13.62,
+        "t": 143.78,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -219.22,
+              31.35,
+              51.8
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -219.22,
+              31.35,
+              51.81
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.65,
+              0.0,
+              -0.76
+            ],
+            "point": [
+              -223.01,
+              31.55,
+              57.06
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.65,
+              0.0,
+              -0.76
+            ],
+            "point": [
+              -223.01,
+              31.56,
+              57.07
+            ]
+          }
+        ],
+        "position": [
+          -221.12,
+          31.43,
+          54.48
+        ],
+        "severity": 5.43,
+        "t": 149.45,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.31,
+              27.08,
+              19.89
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.31,
+              27.08,
+              19.89
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.25,
+              27.08,
+              19.89
+            ]
+          }
+        ],
+        "position": [
+          -299.03,
+          26.95,
+          18.31
+        ],
+        "severity": 5.18,
+        "t": 165.25,
+        "target": 7
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -304.04,
+              26.89,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -304.04,
+              26.89,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              1.0,
+              0.0,
+              0.01
+            ],
+            "point": [
+              -304.12,
+              27.06,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              1.0,
+              0.0,
+              0.01
+            ],
+            "point": [
+              -304.12,
+              27.06,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -300.94,
+          26.92,
+          17.87
+        ],
+        "severity": 6.17,
+        "t": 168.68,
+        "target": 7
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              27.02,
+              19.4
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              27.02,
+              19.41
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.03,
+              27.05,
+              19.63
+            ]
+          }
+        ],
+        "position": [
+          -298.59,
+          26.88,
+          17.71
+        ],
+        "severity": 5.68,
+        "t": 169.9,
+        "target": 7
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.85,
+              26.77,
+              16.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.85,
+              26.77,
+              16.02
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -303.11,
+          26.54,
+          14.55
+        ],
+        "severity": 6.8,
+        "t": 175.07,
+        "target": 7
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.78,
+              25.85,
+              8.39
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.78,
+              25.85,
+              8.39
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.81,
+              28.43,
+              8.05
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.78,
+              25.85,
+              8.32
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.79,
+              28.43,
+              8.02
+            ]
+          }
+        ],
+        "position": [
+          -302.03,
+          26.13,
+          10.98
+        ],
+        "severity": 6.15,
+        "t": 178.62,
+        "target": 7
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.84,
+              26.36,
+              13.3
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.84,
+              26.36,
+              13.3
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.68,
+              0.0,
+              -0.74
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.68,
+              0.0,
+              -0.74
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -302.82,
+          26.55,
+          14.69
+        ],
+        "severity": 6.48,
+        "t": 179.87,
+        "target": 7
+      }
+    ]
+  },
+  {
+    "trial": "two_1.5m_chamfers",
+    "delivered": 10,
+    "collisions": 44,
+    "recoveries": 25,
+    "mode": "headless fixed-fps 60",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.4,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              0.12
+            ],
+            "point": [
+              -77.46,
+              20.92,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.37,
+              18.44,
+              -110.6
+            ]
+          }
+        ],
+        "position": [
+          -80.46,
+          18.35,
+          -111.48
+        ],
+        "severity": 6.05,
+        "t": 6.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.51,
+              18.31,
+              -111.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.51,
+              18.31,
+              -111.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.45,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.45,
+              -111.78
+            ]
+          }
+        ],
+        "position": [
+          -80.67,
+          18.34,
+          -111.34
+        ],
+        "severity": 5.7,
+        "t": 13.85,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.35,
+              28.52,
+              36.18
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.35,
+              28.52,
+              36.19
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.19
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.19
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.52,
+          28.56,
+          35.52
+        ],
+        "severity": 6.45,
+        "t": 39.57,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.79,
+              27.15,
+              20.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.78,
+              27.15,
+              20.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.74,
+              27.15,
+              20.48
+            ]
+          }
+        ],
+        "position": [
+          -299.7,
+          27.07,
+          19.29
+        ],
+        "severity": 4.53,
+        "t": 48.2,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.87,
+              26.94,
+              18.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.87,
+              26.94,
+              18.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.89,
+              0.0,
+              0.46
+            ],
+            "point": [
+              -304.12,
+              29.57,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.92,
+              26.94,
+              18.53
+            ]
+          }
+        ],
+        "position": [
+          -301.11,
+          26.96,
+          18.28
+        ],
+        "severity": 5.89,
+        "t": 51.6,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.91,
+              27.18,
+              20.68
+            ]
+          }
+        ],
+        "position": [
+          -299.75,
+          27.06,
+          19.23
+        ],
+        "severity": 6.83,
+        "t": 52.78,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.05,
+              0.0,
+              -1.0
+            ],
+            "point": [
+              -304.79,
+              26.89,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.9,
+              26.59,
+              14.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              1.0,
+              -0.02,
+              -0.05
+            ],
+            "point": [
+              -305.86,
+              26.76,
+              15.83
+            ]
+          }
+        ],
+        "position": [
+          -302.97,
+          26.67,
+          15.63
+        ],
+        "severity": 8.0,
+        "t": 56.57,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.04,
+              27.04,
+              19.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.04,
+              27.04,
+              19.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.0,
+              27.05,
+              19.6
+            ]
+          }
+        ],
+        "position": [
+          -298.6,
+          26.88,
+          17.73
+        ],
+        "severity": 6.46,
+        "t": 57.73,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.0,
+              26.61,
+              15.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.0,
+              26.61,
+              15.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.09,
+              27.13,
+              19.7
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.96,
+              26.62,
+              15.57
+            ]
+          }
+        ],
+        "position": [
+          -298.53,
+          26.85,
+          17.64
+        ],
+        "severity": 5.84,
+        "t": 63.45,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.12,
+              0.0,
+              -0.99
+            ],
+            "point": [
+              -304.79,
+              26.9,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.97,
+              26.6,
+              14.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.99,
+              0.0,
+              -0.12
+            ],
+            "point": [
+              -305.86,
+              26.76,
+              15.83
+            ]
+          }
+        ],
+        "position": [
+          -302.93,
+          26.67,
+          15.5
+        ],
+        "severity": 8.0,
+        "t": 67.28,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              27.01,
+              19.31
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              27.01,
+              19.31
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.68,
+              27.0,
+              19.22
+            ]
+          }
+        ],
+        "position": [
+          -298.35,
+          26.85,
+          17.44
+        ],
+        "severity": 6.32,
+        "t": 68.53,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.81,
+              26.59,
+              15.33
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.81,
+              26.59,
+              15.33
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.74,
+              27.07,
+              19.28
+            ]
+          }
+        ],
+        "position": [
+          -298.28,
+          26.82,
+          17.35
+        ],
+        "severity": 5.95,
+        "t": 74.25,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.21,
+              0.0,
+              -0.98
+            ],
+            "point": [
+              -304.79,
+              26.9,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.21
+            ],
+            "point": [
+              -305.86,
+              26.76,
+              15.83
+            ]
+          }
+        ],
+        "position": [
+          -302.95,
+          26.65,
+          15.32
+        ],
+        "severity": 8.0,
+        "t": 78.08,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              27.01,
+              19.24
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.32,
+              26.94,
+              18.78
+            ]
+          }
+        ],
+        "position": [
+          -298.02,
+          26.79,
+          17.06
+        ],
+        "severity": 5.9,
+        "t": 79.37,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.52,
+              26.55,
+              15.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.52,
+              26.55,
+              15.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.35,
+              27.02,
+              18.82
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.52,
+              26.56,
+              15.06
+            ]
+          }
+        ],
+        "position": [
+          -297.94,
+          26.77,
+          16.95
+        ],
+        "severity": 6.01,
+        "t": 85.07,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.26,
+              0.0,
+              -0.97
+            ],
+            "point": [
+              -304.79,
+              26.9,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.26,
+              0.0,
+              -0.97
+            ],
+            "point": [
+              -304.79,
+              26.9,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -306.08,
+              26.62,
+              14.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.96,
+              0.0,
+              -0.26
+            ],
+            "point": [
+              -305.86,
+              26.76,
+              15.83
+            ]
+          }
+        ],
+        "position": [
+          -302.98,
+          26.64,
+          15.2
+        ],
+        "severity": 8.0,
+        "t": 88.92,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.99,
+              19.09
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.99,
+              19.09
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.1,
+              26.91,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.84,
+          26.77,
+          16.86
+        ],
+        "severity": 6.17,
+        "t": 90.2,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.4,
+              26.53,
+              14.86
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.4,
+              26.53,
+              14.86
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.13,
+              26.98,
+              18.55
+            ]
+          }
+        ],
+        "position": [
+          -297.76,
+          26.74,
+          16.74
+        ],
+        "severity": 6.06,
+        "t": 95.92,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.57,
+              26.88,
+              17.13
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.57,
+              26.88,
+              17.13
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.65,
+              26.88,
+              17.07
+            ]
+          }
+        ],
+        "position": [
+          -301.97,
+          26.64,
+          15.33
+        ],
+        "severity": 5.89,
+        "t": 99.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.99,
+              19.08
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.0,
+              26.99,
+              19.09
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -295.1,
+              26.91,
+              18.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -295.1,
+              26.91,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.62,
+          26.75,
+          16.74
+        ],
+        "severity": 6.04,
+        "t": 101.0,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.22,
+              26.53,
+              14.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.22,
+              26.53,
+              14.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.56,
+              0.0,
+              -0.83
+            ],
+            "point": [
+              -295.1,
+              26.98,
+              18.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.56,
+              0.0,
+              -0.83
+            ],
+            "point": [
+              -295.1,
+              26.98,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.5,
+          26.73,
+          16.6
+        ],
+        "severity": 5.97,
+        "t": 106.73,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.15,
+              26.59,
+              14.71
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.15,
+              26.59,
+              14.71
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.59,
+              26.89,
+              17.12
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.6,
+              26.89,
+              17.11
+            ]
+          }
+        ],
+        "position": [
+          -302.08,
+          26.62,
+          15.15
+        ],
+        "severity": 6.33,
+        "t": 110.47,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.57,
+              0.0,
+              -0.82
+            ],
+            "point": [
+              -295.1,
+              26.9,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.28,
+          26.71,
+          16.47
+        ],
+        "severity": 6.53,
+        "t": 111.8,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.0,
+              26.51,
+              14.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.0,
+              26.51,
+              14.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.55,
+              0.0,
+              -0.84
+            ],
+            "point": [
+              -295.1,
+              26.97,
+              18.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.55,
+              0.0,
+              -0.84
+            ],
+            "point": [
+              -295.1,
+              26.97,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.31,
+          26.71,
+          16.46
+        ],
+        "severity": 6.45,
+        "t": 117.35,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.65,
+              26.89,
+              17.07
+            ]
+          }
+        ],
+        "position": [
+          -302.34,
+          26.6,
+          14.89
+        ],
+        "severity": 6.38,
+        "t": 121.15,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.39,
+              26.81,
+              17.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.39,
+              26.81,
+              17.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.35,
+              26.82,
+              17.92
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.35,
+              26.82,
+              17.92
+            ]
+          }
+        ],
+        "position": [
+          -297.08,
+          26.68,
+          16.25
+        ],
+        "severity": 5.78,
+        "t": 122.55,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -292.86,
+              25.97,
+              9.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -292.86,
+              25.97,
+              9.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.33,
+              28.33,
+              6.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -292.86,
+              25.97,
+              9.14
+            ]
+          }
+        ],
+        "position": [
+          -295.91,
+          26.0,
+          9.86
+        ],
+        "severity": 3.89,
+        "t": 126.53,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.92,
+              26.49,
+              14.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.92,
+              26.49,
+              14.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.55,
+              0.0,
+              -0.84
+            ],
+            "point": [
+              -295.1,
+              26.97,
+              18.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.55,
+              0.0,
+              -0.84
+            ],
+            "point": [
+              -295.1,
+              26.97,
+              18.52
+            ]
+          }
+        ],
+        "position": [
+          -297.21,
+          26.7,
+          16.39
+        ],
+        "severity": 6.23,
+        "t": 128.05,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -304.97,
+              26.62,
+              15.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -304.97,
+              26.62,
+              15.01
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.25,
+              26.91,
+              17.38
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.26,
+              26.91,
+              17.37
+            ]
+          }
+        ],
+        "position": [
+          -301.88,
+          26.63,
+          15.25
+        ],
+        "severity": 6.64,
+        "t": 134.03,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.15,
+              26.77,
+              17.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.15,
+              26.77,
+              17.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.08,
+              26.78,
+              17.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.08,
+              26.78,
+              17.61
+            ]
+          }
+        ],
+        "position": [
+          -296.97,
+          26.7,
+          16.23
+        ],
+        "severity": 6.09,
+        "t": 135.37,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.86,
+              26.51,
+              14.73
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.86,
+              26.51,
+              14.73
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.15,
+              26.89,
+              17.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.15,
+              26.89,
+              17.69
+            ]
+          }
+        ],
+        "position": [
+          -296.99,
+          26.69,
+          16.23
+        ],
+        "severity": 5.85,
+        "t": 141.03,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.25,
+              26.62,
+              14.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.25,
+              26.62,
+              14.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.37,
+              26.91,
+              17.29
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.38,
+              26.91,
+              17.28
+            ]
+          }
+        ],
+        "position": [
+          -302.14,
+          26.6,
+          15.01
+        ],
+        "severity": 6.91,
+        "t": 144.8,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.02,
+              26.76,
+              17.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.02,
+              26.76,
+              17.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.0,
+              26.76,
+              17.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.0,
+              26.77,
+              17.51
+            ]
+          }
+        ],
+        "position": [
+          -296.83,
+          26.65,
+          16.01
+        ],
+        "severity": 6.34,
+        "t": 146.15,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.69,
+              28.29,
+              6.52
+            ]
+          }
+        ],
+        "position": [
+          -296.07,
+          25.98,
+          9.66
+        ],
+        "severity": 3.29,
+        "t": 150.17,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.75,
+              26.49,
+              14.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.75,
+              26.49,
+              14.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.21,
+              26.89,
+              17.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.77,
+              26.5,
+              14.56
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.77,
+              26.5,
+              14.57
+            ]
+          }
+        ],
+        "position": [
+          -297.01,
+          26.68,
+          16.17
+        ],
+        "severity": 5.98,
+        "t": 151.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.26,
+              26.61,
+              14.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.26,
+              26.61,
+              14.87
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.47,
+              26.9,
+              17.21
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.47,
+              26.9,
+              17.21
+            ]
+          }
+        ],
+        "position": [
+          -302.16,
+          26.61,
+          15.0
+        ],
+        "severity": 6.79,
+        "t": 155.53,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.17,
+              26.78,
+              17.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.17,
+              26.78,
+              17.61
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.12,
+              26.78,
+              17.65
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.12,
+              26.78,
+              17.65
+            ]
+          }
+        ],
+        "position": [
+          -296.93,
+          26.68,
+          16.12
+        ],
+        "severity": 6.15,
+        "t": 156.85,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.81,
+              26.49,
+              14.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.81,
+              26.49,
+              14.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.32,
+              26.91,
+              17.89
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.32,
+              26.91,
+              17.9
+            ]
+          }
+        ],
+        "position": [
+          -297.06,
+          26.68,
+          16.24
+        ],
+        "severity": 5.94,
+        "t": 162.4,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.48,
+              26.9,
+              17.2
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.55,
+              26.9,
+              17.15
+            ]
+          }
+        ],
+        "position": [
+          -302.26,
+          26.6,
+          14.93
+        ],
+        "severity": 6.52,
+        "t": 166.27,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.2,
+              26.78,
+              17.63
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.2,
+              26.78,
+              17.63
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.15,
+              26.79,
+              17.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.15,
+              26.79,
+              17.69
+            ]
+          }
+        ],
+        "position": [
+          -296.94,
+          26.67,
+          16.11
+        ],
+        "severity": 6.33,
+        "t": 167.6,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.07,
+              26.08,
+              10.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.07,
+              26.08,
+              10.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.5,
+              28.31,
+              6.68
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.03,
+              26.07,
+              10.69
+            ]
+          }
+        ],
+        "position": [
+          -295.96,
+          25.99,
+          9.79
+        ],
+        "severity": 3.28,
+        "t": 171.62,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.79,
+              26.48,
+              14.42
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.79,
+              26.48,
+              14.42
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.37,
+              26.91,
+              17.95
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.37,
+              26.91,
+              17.95
+            ]
+          }
+        ],
+        "position": [
+          -297.06,
+          26.68,
+          16.23
+        ],
+        "severity": 6.28,
+        "t": 173.12,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.4,
+              26.6,
+              14.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -305.4,
+              26.6,
+              14.74
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.63,
+              26.89,
+              17.09
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.64,
+              26.89,
+              17.09
+            ]
+          }
+        ],
+        "position": [
+          -302.3,
+          26.6,
+          14.91
+        ],
+        "severity": 6.44,
+        "t": 176.98,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.32,
+              26.8,
+              17.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.31,
+              26.8,
+              17.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.26,
+              26.8,
+              17.82
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -294.26,
+              26.81,
+              17.82
+            ]
+          }
+        ],
+        "position": [
+          -297.02,
+          26.69,
+          16.19
+        ],
+        "severity": 6.28,
+        "t": 178.32,
+        "target": 4
+      }
+    ]
+  },
+  {
+    "trial": "rendered_before_surface_correction",
+    "delivered": 21,
+    "collisions": 19,
+    "recoveries": 13,
+    "mode": "rendered, documented command, default timing",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.41,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.41,
+              18.44,
+              -110.6
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              0.12
+            ],
+            "point": [
+              -77.46,
+              20.92,
+              -111.78
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.38,
+              18.44,
+              -110.6
+            ]
+          }
+        ],
+        "position": [
+          -80.46,
+          18.36,
+          -111.47
+        ],
+        "severity": 6.05,
+        "t": 6.63,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.48,
+              18.31,
+              -111.47
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.48,
+              18.31,
+              -111.47
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -1.0,
+              0.0,
+              -0.05
+            ],
+            "point": [
+              -77.46,
+              20.66,
+              -111.78
+            ]
+          }
+        ],
+        "position": [
+          -80.68,
+          18.33,
+          -111.34
+        ],
+        "severity": 6.03,
+        "t": 13.8,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.3,
+              28.52,
+              36.16
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.3,
+              28.52,
+              36.16
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.2
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.98,
+              0.0,
+              -0.2
+            ],
+            "point": [
+              -296.29,
+              28.78,
+              36.69
+            ]
+          }
+        ],
+        "position": [
+          -293.52,
+          28.57,
+          35.53
+        ],
+        "severity": 6.32,
+        "t": 39.15,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.49,
+              27.12,
+              20.18
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.45,
+              27.12,
+              20.13
+            ]
+          }
+        ],
+        "position": [
+          -299.37,
+          27.02,
+          18.81
+        ],
+        "severity": 4.66,
+        "t": 49.08,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -295.93,
+              27.04,
+              19.5
+            ]
+          }
+        ],
+        "position": [
+          -298.57,
+          26.88,
+          17.71
+        ],
+        "severity": 5.19,
+        "t": 54.87,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -303.85,
+              26.9,
+              17.62
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -303.85,
+              26.9,
+              17.62
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.6,
+              0.0,
+              -0.8
+            ],
+            "point": [
+              -304.79,
+              26.86,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -303.13,
+          26.54,
+          14.55
+        ],
+        "severity": 6.62,
+        "t": 60.03,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.88,
+              25.87,
+              8.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.88,
+              25.87,
+              8.51
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.92,
+              28.45,
+              8.17
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -303.88,
+              25.86,
+              8.44
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.89,
+              28.44,
+              8.14
+            ]
+          }
+        ],
+        "position": [
+          -302.14,
+          26.14,
+          11.11
+        ],
+        "severity": 6.13,
+        "t": 63.58,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.94,
+              26.36,
+              13.3
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.94,
+              26.36,
+              13.3
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.66,
+              0.0,
+              -0.75
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.66,
+              0.0,
+              -0.75
+            ],
+            "point": [
+              -304.12,
+              26.9,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -302.85,
+          26.55,
+          14.69
+        ],
+        "severity": 6.88,
+        "t": 64.82,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.73,
+              25.73,
+              7.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.73,
+              25.73,
+              7.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.53,
+              28.28,
+              6.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -294.74,
+              25.73,
+              7.26
+            ]
+          }
+        ],
+        "position": [
+          -297.16,
+          25.86,
+          8.75
+        ],
+        "severity": 6.28,
+        "t": 70.4,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -295.78,
+              28.18,
+              5.61
+            ]
+          }
+        ],
+        "position": [
+          -296.98,
+          25.88,
+          8.84
+        ],
+        "severity": 6.12,
+        "t": 76.15,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.76,
+              25.94,
+              9.44
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.76,
+              25.94,
+              9.44
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.53,
+              28.48,
+              7.71
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.87,
+              25.94,
+              9.44
+            ]
+          }
+        ],
+        "position": [
+          -301.03,
+          26.03,
+          9.92
+        ],
+        "severity": 7.18,
+        "t": 79.73,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.05,
+              1.0,
+              -0.04
+            ],
+            "point": [
+              -308.48,
+              27.1,
+              18.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.05,
+              1.0,
+              -0.04
+            ],
+            "point": [
+              -308.48,
+              27.1,
+              18.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -311.87,
+              27.37,
+              23.53
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -311.87,
+              27.37,
+              23.53
+            ]
+          }
+        ],
+        "position": [
+          -309.16,
+          27.31,
+          21.82
+        ],
+        "severity": 6.23,
+        "t": 83.88,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              1.0,
+              0.0,
+              -0.09
+            ],
+            "point": [
+              -173.94,
+              25.54,
+              -53.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              1.0,
+              0.0,
+              -0.09
+            ],
+            "point": [
+              -173.94,
+              25.54,
+              -53.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.56,
+              22.99,
+              -54.27
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -167.55,
+              23.0,
+              -54.19
+            ]
+          }
+        ],
+        "position": [
+          -170.73,
+          22.99,
+          -53.8
+        ],
+        "severity": 5.68,
+        "t": 106.57,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.38,
+              23.13,
+              -53.56
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.38,
+              23.13,
+              -53.56
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              -0.93,
+              0.0,
+              -0.36
+            ],
+            "point": [
+              -164.31,
+              23.14,
+              -53.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -164.31,
+              23.14,
+              -53.54
+            ]
+          }
+        ],
+        "position": [
+          -167.52,
+          23.11,
+          -53.5
+        ],
+        "severity": 7.8,
+        "t": 110.38,
+        "target": 6
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -222.06,
+              31.05,
+              48.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -222.06,
+              31.05,
+              48.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.4,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -226.48,
+              31.15,
+              53.36
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.4,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -226.48,
+              31.15,
+              53.36
+            ]
+          }
+        ],
+        "position": [
+          -224.42,
+          31.07,
+          51.04
+        ],
+        "severity": 6.08,
+        "t": 132.17,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -224.31,
+              31.03,
+              50.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -224.31,
+              31.03,
+              50.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.08,
+              0.0,
+              1.0
+            ],
+            "point": [
+              -223.04,
+              33.48,
+              44.62
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -224.32,
+              31.02,
+              50.96
+            ]
+          }
+        ],
+        "position": [
+          -223.6,
+          30.93,
+          47.84
+        ],
+        "severity": 7.97,
+        "t": 135.68,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -221.51,
+              31.12,
+              49.57
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.06,
+              1.0,
+              -0.05
+            ],
+            "point": [
+              -221.52,
+              31.12,
+              49.57
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.57,
+              0.0,
+              -0.82
+            ],
+            "point": [
+              -226.48,
+              31.15,
+              53.36
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_0_collision",
+            "normal": [
+              0.57,
+              0.0,
+              -0.82
+            ],
+            "point": [
+              -226.48,
+              31.15,
+              53.36
+            ]
+          }
+        ],
+        "position": [
+          -224.26,
+          31.09,
+          51.32
+        ],
+        "severity": 6.16,
+        "t": 136.88,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.87,
+              18.47,
+              -110.29
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -77.86,
+              18.47,
+              -110.29
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              -0.11
+            ],
+            "point": [
+              -77.35,
+              18.14,
+              -112.72
+            ]
+          }
+        ],
+        "position": [
+          -80.51,
+          18.22,
+          -112.08
+        ],
+        "severity": 6.34,
+        "t": 173.65,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -83.8,
+              18.2,
+              -112.45
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.02,
+              0.99,
+              -0.14
+            ],
+            "point": [
+              -83.8,
+              18.2,
+              -112.45
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.9,
+              0.0,
+              0.44
+            ],
+            "point": [
+              -77.4,
+              20.92,
+              -111.66
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.9,
+              0.0,
+              0.44
+            ],
+            "point": [
+              -77.4,
+              20.92,
+              -111.66
+            ]
+          }
+        ],
+        "position": [
+          -80.56,
+          18.26,
+          -111.84
+        ],
+        "severity": 3.2,
+        "t": 179.38,
+        "target": 4
+      }
+    ]
+  },
+  {
+    "trial": "final_rendered_2m_surfaces",
+    "delivered": 15,
+    "collisions": 22,
+    "recoveries": 13,
+    "mode": "rendered, documented command, default timing",
+    "policy": "express",
+    "seed": 20261113,
+    "impacts": [
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              0.99,
+              -0.13
+            ],
+            "point": [
+              -83.46,
+              18.2,
+              -112.42
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              0.99,
+              -0.13
+            ],
+            "point": [
+              -83.46,
+              18.2,
+              -112.42
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              -0.01,
+              0.1
+            ],
+            "point": [
+              -77.46,
+              18.56,
+              -111.78
+            ]
+          }
+        ],
+        "position": [
+          -80.41,
+          18.51,
+          -111.5
+        ],
+        "severity": 6.23,
+        "t": 6.65,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.07,
+              0.98,
+              -0.18
+            ],
+            "point": [
+              -78.0,
+              19.06,
+              -110.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.07,
+              0.98,
+              -0.18
+            ],
+            "point": [
+              -78.0,
+              19.06,
+              -110.0
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.9,
+              0.0,
+              0.44
+            ],
+            "point": [
+              -77.4,
+              21.44,
+              -111.67
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.07,
+              0.98,
+              -0.18
+            ],
+            "point": [
+              -78.0,
+              19.06,
+              -110.0
+            ]
+          }
+        ],
+        "position": [
+          -80.39,
+          18.61,
+          -111.32
+        ],
+        "severity": 3.96,
+        "t": 13.75,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.16
+            ],
+            "point": [
+              -295.45,
+              28.76,
+              37.92
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.04,
+              0.99,
+              -0.16
+            ],
+            "point": [
+              -295.45,
+              28.76,
+              37.92
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.39,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -295.48,
+              28.77,
+              37.93
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.39,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -295.49,
+              28.77,
+              37.92
+            ]
+          }
+        ],
+        "position": [
+          -293.09,
+          28.62,
+          35.8
+        ],
+        "severity": 4.21,
+        "t": 38.57,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.75,
+              27.47,
+              20.49
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.75,
+              27.47,
+              20.49
+            ]
+          }
+        ],
+        "position": [
+          -299.7,
+          27.33,
+          19.29
+        ],
+        "severity": 4.79,
+        "t": 46.08,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.89,
+              26.9,
+              18.55
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -297.89,
+              26.9,
+              18.54
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.88,
+              0.0,
+              0.48
+            ],
+            "point": [
+              -304.12,
+              29.65,
+              17.48
+            ]
+          }
+        ],
+        "position": [
+          -301.08,
+          26.97,
+          18.23
+        ],
+        "severity": 5.95,
+        "t": 49.52,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.09,
+              0.98,
+              -0.2
+            ],
+            "point": [
+              -298.87,
+              27.47,
+              22.18
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.09,
+              0.98,
+              -0.2
+            ],
+            "point": [
+              -298.86,
+              27.47,
+              22.18
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.9,
+              27.15,
+              20.66
+            ]
+          }
+        ],
+        "position": [
+          -299.75,
+          27.07,
+          19.21
+        ],
+        "severity": 6.54,
+        "t": 50.67,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.13,
+              0.0,
+              -0.99
+            ],
+            "point": [
+              -304.79,
+              26.99,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.81,
+              26.55,
+              15.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.99,
+              0.0,
+              0.13
+            ],
+            "point": [
+              -305.86,
+              26.81,
+              15.83
+            ]
+          }
+        ],
+        "position": [
+          -302.89,
+          26.75,
+          15.98
+        ],
+        "severity": 8.0,
+        "t": 54.77,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.4,
+              26.55,
+              15.15
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.4,
+              26.55,
+              15.15
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.82,
+              27.15,
+              20.57
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -299.33,
+              26.56,
+              15.27
+            ]
+          }
+        ],
+        "position": [
+          -299.21,
+          26.96,
+          18.44
+        ],
+        "severity": 8.73,
+        "t": 55.92,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -167.54,
+              23.06,
+              -54.29
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -167.54,
+              23.06,
+              -54.29
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              0.94,
+              0.0,
+              0.34
+            ],
+            "point": [
+              -173.95,
+              25.68,
+              -53.75
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              0.94,
+              0.0,
+              0.34
+            ],
+            "point": [
+              -173.96,
+              25.68,
+              -53.7
+            ]
+          }
+        ],
+        "position": [
+          -170.77,
+          23.06,
+          -53.83
+        ],
+        "severity": 4.05,
+        "t": 79.3,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -168.32,
+              22.89,
+              -55.94
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -168.32,
+              22.89,
+              -55.94
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              0.97,
+              0.0,
+              -0.26
+            ],
+            "point": [
+              -173.94,
+              23.1,
+              -53.76
+            ]
+          }
+        ],
+        "position": [
+          -170.94,
+          23.07,
+          -53.95
+        ],
+        "severity": 5.97,
+        "t": 85.07,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -164.53,
+              23.22,
+              -53.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.02,
+              1.0,
+              -0.09
+            ],
+            "point": [
+              -164.52,
+              23.22,
+              -53.14
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              -0.93,
+              0.0,
+              -0.36
+            ],
+            "point": [
+              -164.47,
+              23.23,
+              -53.12
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-2_-1_collision",
+            "normal": [
+              -0.93,
+              0.0,
+              -0.36
+            ],
+            "point": [
+              -164.47,
+              23.23,
+              -53.12
+            ]
+          }
+        ],
+        "position": [
+          -167.64,
+          23.14,
+          -53.57
+        ],
+        "severity": 7.81,
+        "t": 88.57,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.73,
+              28.48,
+              33.82
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              -0.03,
+              1.0,
+              -0.08
+            ],
+            "point": [
+              -290.73,
+              28.48,
+              33.82
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.65,
+              0.0,
+              -0.76
+            ],
+            "point": [
+              -295.91,
+              28.79,
+              37.67
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.65,
+              0.0,
+              -0.76
+            ],
+            "point": [
+              -295.93,
+              28.79,
+              37.66
+            ]
+          }
+        ],
+        "position": [
+          -293.36,
+          28.62,
+          35.74
+        ],
+        "severity": 4.91,
+        "t": 101.62,
+        "target": 5
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -302.63,
+              27.43,
+              20.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.03,
+              0.99,
+              -0.12
+            ],
+            "point": [
+              -302.63,
+              27.43,
+              20.83
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.71,
+              27.59,
+              20.44
+            ]
+          }
+        ],
+        "position": [
+          -299.73,
+          27.42,
+          19.39
+        ],
+        "severity": 4.53,
+        "t": 109.12,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.58,
+              26.85,
+              18.1
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -296.58,
+              26.85,
+              18.1
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.77,
+              0.0,
+              -0.64
+            ],
+            "point": [
+              -296.81,
+              27.17,
+              20.56
+            ]
+          }
+        ],
+        "position": [
+          -299.59,
+          27.07,
+          18.97
+        ],
+        "severity": 5.32,
+        "t": 114.98,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.46,
+              26.2,
+              11.76
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -301.46,
+              26.2,
+              11.77
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.26,
+              0.0,
+              -0.97
+            ],
+            "point": [
+              -304.79,
+              26.97,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.26,
+              0.0,
+              -0.97
+            ],
+            "point": [
+              -304.79,
+              26.97,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -303.42,
+          26.57,
+          14.31
+        ],
+        "severity": 6.6,
+        "t": 119.88,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -304.91,
+              26.0,
+              9.7
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -304.91,
+              26.0,
+              9.69
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.93,
+              28.58,
+              9.36
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -304.91,
+              25.99,
+              9.64
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -304.91,
+              28.58,
+              9.34
+            ]
+          }
+        ],
+        "position": [
+          -303.2,
+          26.28,
+          12.33
+        ],
+        "severity": 4.72,
+        "t": 123.17,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.86,
+              26.25,
+              12.2
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -300.86,
+              26.25,
+              12.2
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.39,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -304.79,
+              26.96,
+              16.97
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.39,
+              0.0,
+              -0.92
+            ],
+            "point": [
+              -304.79,
+              26.96,
+              16.97
+            ]
+          }
+        ],
+        "position": [
+          -303.19,
+          26.58,
+          14.47
+        ],
+        "severity": 6.47,
+        "t": 124.42,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -294.82,
+              25.64,
+              6.77
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -294.82,
+              25.64,
+              6.77
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -294.76,
+              28.22,
+              6.47
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -294.81,
+              25.64,
+              6.74
+            ]
+          }
+        ],
+        "position": [
+          -297.38,
+          25.86,
+          8.63
+        ],
+        "severity": 5.95,
+        "t": 132.45,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -294.22,
+              25.7,
+              7.33
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.0,
+              0.99,
+              -0.1
+            ],
+            "point": [
+              -294.22,
+              25.7,
+              7.33
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              -0.64,
+              0.0,
+              0.77
+            ],
+            "point": [
+              -296.03,
+              28.15,
+              5.4
+            ]
+          }
+        ],
+        "position": [
+          -297.11,
+          25.87,
+          8.7
+        ],
+        "severity": 6.15,
+        "t": 138.2,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.82,
+              28.54,
+              8.06
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.01,
+              0.99,
+              -0.11
+            ],
+            "point": [
+              -298.63,
+              26.21,
+              11.98
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-3_-1_collision",
+            "normal": [
+              0.76,
+              0.0,
+              0.65
+            ],
+            "point": [
+              -303.91,
+              28.56,
+              8.16
+            ]
+          }
+        ],
+        "position": [
+          -301.33,
+          26.08,
+          10.25
+        ],
+        "severity": 7.03,
+        "t": 141.85,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.07,
+              0.98,
+              -0.18
+            ],
+            "point": [
+              -311.85,
+              27.33,
+              23.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictCollision",
+            "normal": [
+              0.07,
+              0.98,
+              -0.18
+            ],
+            "point": [
+              -311.86,
+              27.33,
+              23.5
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -311.88,
+              27.33,
+              23.52
+            ]
+          },
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-4_0_collision",
+            "normal": [
+              0.64,
+              0.0,
+              -0.77
+            ],
+            "point": [
+              -311.88,
+              27.33,
+              23.52
+            ]
+          }
+        ],
+        "position": [
+          -309.09,
+          27.3,
+          21.94
+        ],
+        "severity": 6.43,
+        "t": 145.95,
+        "target": 4
+      },
+      {
+        "collisions": [
+          {
+            "collider": "/root/HongKongBus/SheungWanCentral/DistrictBlocks/block_-1_-2_collision",
+            "normal": [
+              -0.99,
+              0.0,
+              -0.11
+            ],
+            "point": [
+              -77.36,
+              18.27,
+              -112.63
+            ]
+          }
+        ],
+        "position": [
+          -80.51,
+          18.47,
+          -112.06
+        ],
+        "severity": 5.94,
+        "t": 178.83,
+        "target": 4
+      }
+    ]
+  }
+]
