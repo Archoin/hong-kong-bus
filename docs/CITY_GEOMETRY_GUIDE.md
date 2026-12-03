@@ -1,6 +1,6 @@
 # City Geometry Rebuild (v3) — for Codex Astra
 
-**Audience:** Codex Astra. **Status:** v3, 2026-11-19. **Replaces v2 entirely** (v1 and v2 live in git history only). **Owner decisions:** (1) geometry only: lighting, atmosphere, materials, facade detail, signs and props stay deferred. (2) **The surveyed buildings are the truth; the roads adapt to them** (2026-11-19). This guide takes priority over [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) wherever they disagree about roads, clearance or buildings.
+**Audience:** Codex Astra. **Status:** v3, 2026-11-19. **Replaces v2 entirely** (v1 and v2 live in git history only). **Owner decisions:** (1) geometry only: lighting, atmosphere, materials, facade detail, signs and props stay deferred. (2) **The surveyed buildings are the truth; the roads adapt to them** (2026-11-19). (3) **Scale is 1:1** (2026-12-02; replaces the 0.8× projection referenced in earlier versions). This guide takes priority over [CITY_BUILD_GUIDE.md](CITY_BUILD_GUIDE.md) wherever they disagree about roads, clearance or buildings.
 
 > **Goal:** every in-bounds surveyed LandsD building appears in the game **whole and unmodified** (no cuts, no omissions, no nudges, no normal "repair"), and the roads, junctions, stop bays and rails are rebuilt to fit between them while the game stays drivable.
 
@@ -26,8 +26,8 @@
 |---|---|
 | All LandsD buildings inside bounds (+ ~150 m), whole, from the committed zips | `Environment`, sky, fog, sun, shadows, tonemap, SSAO and any lighting; `city_look.gd` looks A/B; shaders |
 | Refitting road centrelines, widths, junctions, stop bays, tram rails, markings and the terrain function under them | Facades, shopfronts, signs, AC units, props, roof clutter, scaffolding, decorative pavements, hand-modelled heroes |
-| Back-face gate, clay and back-face review modes, scorecard | The 0.8× projection, graph topology and routes, bus/tram/rival behaviour and AI policy |
-| Everything in the 0.8× projection, terrain snapping, skirts | Simplification (only if profiling demands it) |
+| Back-face gate, clay and back-face review modes, scorecard | The 1:1 projection, graph topology and routes, bus/tram/rival behaviour and AI policy |
+| Everything in the 1:1 projection, terrain snapping, skirts | Simplification (only if profiling demands it) |
 
 The Phase 0 detail kit stays behind `--detail`, default off.
 
@@ -98,4 +98,4 @@ Two reviewable commits (Stage A, Stage B) plus tests, scorecard, `docs/CITY_GEOM
 
 ## 8. Don'ts
 
-Don't cut, trim, bisect, weld, recalculate normals on, nudge, shrink or omit a surveyed building. Don't hide a problem by switching the review material to culled or double-sided; the back-face share is the measure. Don't widen any road, change graph topology or the 0.8× scale, or edit the bus/driver policy to pass the driving run. Don't touch lighting, shaders or looks. Don't download more data. Don't simplify before measuring. Don't commit giant generated `.tscn` files. If a check fails, report it with the number next to the baseline and keep working on steps that do not depend on it.
+Don't cut, trim, bisect, weld, recalculate normals on, nudge, shrink or omit a surveyed building. Don't hide a problem by switching the review material to culled or double-sided; the back-face share is the measure. Don't widen any road, change graph topology or the 1:1 scale, or edit the bus/driver policy to pass the driving run. Don't touch lighting, shaders or looks. Don't download more data. Don't simplify before measuring. Don't commit giant generated `.tscn` files. If a check fails, report it with the number next to the baseline and keep working on steps that do not depend on it.

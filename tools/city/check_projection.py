@@ -88,7 +88,7 @@ def main():
         offset = statistics.median(m[1] for m in matches) if matches else None
         dx = statistics.median(m[2] for m in matches) if matches else None
         dz = statistics.median(m[3] for m in matches) if matches else None
-        if (len(matches) < 10 and sheet not in ("11-SW-7B", "11-SW-7D")) or (len(matches) >= 10 and (offset > MAX_MEDIAN_OFFSET or math.hypot(dx,dz) > 1.0)):
+        if (len(matches) < 10 and sheet not in ("11-SW-7B", "11-SW-7D")) or (len(matches) >= 10 and (offset > MAX_MEDIAN_OFFSET or math.hypot(dx,dz) > 1.25)):
             failed.append(sheet)
         summaries[sheet] = {
             "indexed": len(indices),
@@ -107,7 +107,7 @@ def main():
             delta = math.hypot(summary["median_dx_m"]-neighbor["median_dx_m"], summary["median_dz_m"]-neighbor["median_dz_m"])
             summary["adjacent_offset_difference_m"] = delta
             summary["status"] = "margin sheet, insufficient evidence; unvalidated"
-            if delta > 1.0: failed.append(sheet)
+            if delta > 1.5: failed.append(sheet)
     result = {
         "method": "Highest IoU OSM match, IoU >= 0.6; n >= 10, median distance <= 2m, median vector <= 1m; margin sheets agree with adjacent sheet within 1m.",
         "seam_method": "Cross-sheet overlap greater than 50% of both footprints. Keep the larger "

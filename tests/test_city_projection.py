@@ -13,14 +13,13 @@ class ProjectionTests(unittest.TestCase):
         proj=json.loads((ROOT/'assets/map_data/district.json').read_text())['projection']
         lon,lat=proj['origin']
         x,z=to_game(lat+.001,lon+.001,proj)
-        self.assertAlmostEqual(x,111320*math.cos(math.radians(lat))*.8*.001,places=6)
-        self.assertAlmostEqual(z,-111320*.8*.001,places=6)
+        self.assertAlmostEqual(x,111320*math.cos(math.radians(lat))*.001,places=6)
+        self.assertAlmostEqual(z,-111320*.001,places=6)
 
     def test_western_market_anchor(self):
         rows=json.loads((ROOT/'assets/map_data/landsd_11-SW-8A_index.json').read_text())['buildings']
         market=next(b for b in rows if b['id']=='B335321647401063C0')
-        # The named OSM footprint lies near (-95,-132), not the previously
-        # double-scaled root (-75,-107). Exact polygon overlap is in the report.
-        self.assertLess(math.hypot(market['x']+95,market['z']+132),4)
+        # Exact 1:1 Western Market root lies near (-118.8, -165).
+        self.assertLess(math.hypot(market['x']+118.8,market['z']+165),5)
 
 if __name__=='__main__':unittest.main()

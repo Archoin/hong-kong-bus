@@ -4,12 +4,12 @@ extends RefCounted
 const STOP_NAMES = ["Western Market", "Macau Ferry Terminal", "Waterfront Park", "Dried Seafood Street", "Bonham Strand", "Hollywood Road Park", "Cat Street / Lok Ku", "Man Mo Temple", "PMQ / Aberdeen St", "Central Market", "SoHo / Gage Street", "Sheung Wan Station"]
 const STOP_SHORT = ["WESTERN", "FERRY", "WATERFRONT", "SEAFOOD", "BONHAM", "HOLLYWOOD", "CAT ST", "MAN MO", "PMQ", "CENTRAL", "SOHO", "MTR"]
 const STOP_ZONES = ["market", "harbour", "harbour", "market", "market", "heritage", "heritage", "heritage", "creative", "business", "nightlife", "business"]
-const STOP_POS = [Vector3(-82.1,18.575,-109.47),Vector3(41.7,10.992,-164.49),Vector3(-434.91,2.03,-268.22),Vector3(-362.55,9.022,-165.07),Vector3(-172.55,22.232,-63.45),Vector3(-302.83,27.569,23.55),Vector3(-221.96,31.143,50.69),Vector3(-105.95,42.104,146.93),Vector3(73.47,43.682,210.95),Vector3(346.46,17.615,121.72),Vector3(174.49,37.606,251.26),Vector3(99.5,22.76,-51.36)]
-const STOP_CURBS = [Vector3(-81.22,18.032,-113.16),Vector3(38.09,10.807,-165.67),Vector3(-435.57,2.014,-271.96),Vector3(-362.19,8.563,-168.85),Vector3(-173.44,21.917,-67.15),Vector3(-300.43,27.268,20.6),Vector3(-224.49,30.871,47.85),Vector3(-103.92,41.791,143.71),Vector3(70.72,43.668,208.33),Vector3(343.46,17.967,124.05),Vector3(171.27,37.95,253.55),Vector3(100.45,21.885,-55.04)]
-const STOP_TANGENTS = [Vector3(0.97248,0,0.23298),Vector3(0.31053,0,-0.95056),Vector3(0.98489,0,-0.17316),Vector3(0.99546,0,0.09518),Vector3(0.97244,0,-0.23317),Vector3(0.77628,0,0.63039),Vector3(0.74651,0,-0.66537),Vector3(0.84575,0,0.53358),Vector3(0.68942,0,-0.72436),Vector3(-0.61427,0,-0.7891),Vector3(-0.58009,0,-0.81455),Vector3(0.96841,0,0.24938)]
+const STOP_POS = [Vector3(-103.77,18.768,-134.35),Vector3(51.71,11.36,-201.54),Vector3(-543.49,2.031,-334.42),Vector3(-452.39,8.719,-214.98),Vector3(-216.04,22.106,-80.89),Vector3(-377.97,27.545,28.73),Vector3(-276.25,31.245,63.64),Vector3(-131.71,42.11,182.53),Vector3(95.43,43.686,267.1),Vector3(434.16,17.906,151.41),Vector3(219.21,37.468,313.36),Vector3(126.92,22.243,-73.86)]
+const STOP_CURBS = [Vector3(-105.47,18.462,-137.75),Vector3(48.09,11.24,-202.72),Vector3(-544.15,2.033,-338.16),Vector3(-452.09,8.04,-218.76),Vector3(-216.93,21.873,-84.59),Vector3(-375.58,27.29,25.78),Vector3(-277.8,31.065,60.18),Vector3(-129.66,41.747,179.33),Vector3(92.53,43.695,264.65),Vector3(431.2,18.078,153.78),Vector3(216.21,37.77,315.66),Vector3(127.9,21.708,-77.53)]
+const STOP_TANGENTS = [Vector3(0.89406,0,-0.44795),Vector3(0.3111,0,-0.95038),Vector3(0.98483,0,-0.17353),Vector3(0.99677,0,0.0803),Vector3(0.97252,0,-0.23283),Vector3(0.77686,0,0.62968),Vector3(0.9132,0,-0.40751),Vector3(0.84197,0,0.53953),Vector3(0.64533,0,-0.76391),Vector3(-0.62413,0,-0.78132),Vector3(-0.60842,0,-0.79361),Vector3(0.96609,0,0.25819)]
 const STOP_COLORS = [Color("efb64b"),Color("5cd9dd"),Color("80c6ad"),Color("ea926d"),Color("e2b789"),Color("badd72"),Color("ed8fbd"),Color("d6da78"),Color("aa9fe3"),Color("ff9175"),Color("d98bcc"),Color("87b9e8")]
-const MAP_BOUNDS = Rect2(-560,-330,1120,660)
-const SPAWN_POSITION = Vector3(-97.66187917919181,19.304342112680224,-103.8795855594769)
+const MAP_BOUNDS = Rect2(-700,-412,1400,824)
+const SPAWN_POSITION = Vector3(-122.0359128639536,19.275428823491726,-130.01678671698176)
 const SPAWN_HEADING = -1.8222992411563148
 
 static var _data: Dictionary = {}
@@ -121,9 +121,9 @@ static func stop_curb_position(stop: int) -> Vector3:
 	return STOP_CURBS[stop]
 
 static func district_name_at(point: Vector3) -> String:
-	if point.z < -180: return "VICTORIA HARBOUR"
-	if point.x > 220: return "CENTRAL"
-	if point.z > 100: return "SOHO / MID-LEVELS" if point.x>0 else "TAI PING SHAN"
+	if point.z < -225: return "VICTORIA HARBOUR"
+	if point.x > 275: return "CENTRAL"
+	if point.z > 125: return "SOHO / MID-LEVELS" if point.x>0 else "TAI PING SHAN"
 	return "SHEUNG WAN"
 
 static func road_distance(a: Vector3,b: Vector3) -> float:

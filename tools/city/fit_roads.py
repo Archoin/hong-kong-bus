@@ -5,16 +5,20 @@ from collections import defaultdict
 from shapely.geometry import Point, LineString, mapping
 from shapely.strtree import STRtree
 from shapely.ops import unary_union
-from export_blocks import ROOT
+from export_blocks import ROOT, footprint
+from check_projection import audit_seams
 from ground_footprints import ground_footprint
+from landsd_index import SHEETS
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--floor',type=float,default=6.9);parser.add_argument('--fillet-radius',type=float,default=8);parser.add_argument('--fillet-shape',choices=['circle','void'],default='circle')
+    parser=argparse.ArgumentParser();parser.add_argument('--floor',type=float,default=6.9);parser.add_argument('--fillet-radius',type=float,default=8);parser.add_argument('--fillet-shape',choices=['circle','void'],default='void')
     args=parser.parse_args()
-    if not 6.9<=args.floor<=8 or not 3<=args.fillet_radius<=8:parser.error('Guide limits: floor 6.9–8, fillets 3–8')
+    if not 6.0<=args.floor<=8.5 or not 3<=args.fillet_radius<=8:parser.error('Limits: floor 6.0–8.5, fillets 3–8')
     source_path=ROOT/'tools/source/city/road_baseline.json'
     data=json.loads(source_path.read_text())
-    rows=[r for path in sorted((ROOT/'tools/source/city/blocks').glob('*.json')) for r in json.loads(path.read_text())['buildings']]
+    indexed=[(s,r) for s in SHEETS for r in json.loads((ROOT/f'assets/map_data/landsd_{s}_index.json').read_text())['buildings']]
+    kept,_=audit_seams(indexed,[footprint(r) for _,r in indexed])
+    rows=[indexed[i][1] for i in sorted(kept)]
     footprints=[ground_footprint(r) for r in rows];tree=STRtree(footprints)
     edges=data['edges'];adj=defaultdict(list);samples=[];by_edge=defaultdict(list)
     for k,e in enumerate(edges):
@@ -44,15 +48,35 @@ def main():
                 visited.add(other);oe=edges[other];length=math.dist(oe['a'],oe['b'])
                 nearby.update(i for i in by_edge[other] if (samples[i]['station'] if oe['i']==node else length-samples[i]['station'])+distance<=30)
                 queue.append((oe['j'] if oe['i']==node else oe['i'],other,distance+length))
-        valid=[samples[i] for i in nearby if not samples[i]['inside'] and samples[i]['left'] is not None and samples[i]['right'] is not None]
+        valid=[samples[i] for i in nearby if not samples[i]['inside']]
         a,b=e['a'],e['b'];length=math.hypot(b[0]-a[0],b[2]-a[2]);normal=(-(b[2]-a[2])/length,(b[0]-a[0])/length)
-        gap=statistics.median(r['left']+r['right'] for r in valid) if valid else None
-        old=e['width'];floor=12 if e['tram'] else args.floor;offset=0;width=old
-        if gap is not None and gap<=old*1.3:
-            width=min(old,max(gap-3.6,min(floor,gap-.6)))
-            # Orient neighboring sample offsets into this edge's normal.
-            offset=max(-4,min(4,statistics.median((r['left']-r['right'])/2*(r['normal'][0]*normal[0]+r['normal'][1]*normal[1]) for r in valid)))
+        left_hits=[];right_hits=[]
+        for r in valid:
+            align=r['normal'][0]*normal[0]+r['normal'][1]*normal[1]
+            l_val,r_val=(r['left'],r['right']) if align>=0 else (r['right'],r['left'])
+            if l_val is not None:left_hits.append(l_val)
+            if r_val is not None:right_hits.append(r_val)
+        l_med=statistics.median(left_hits) if left_hits else None
+        r_med=statistics.median(right_hits) if right_hits else None
+        gap=(l_med+r_med) if (l_med is not None and r_med is not None) else None
+        old=e['width'];floor=12 if e['tram'] else args.floor;offset=0.0;width=old
+        max_shift=5.0
+        if l_med is not None and r_med is not None:
+            offset=max(-max_shift,min(max_shift,(l_med-r_med)/2))
+            avail=min(l_med-offset,r_med+offset)
+            width=min(old,max(gap-3.6 if gap<=old*1.3 else old,min(floor,max(4.8,2*avail-.6))))
+            width=min(width,max(4.8,2*avail-.6))
             if gap-.6<5:tight.append({'edge':k,'street':e['name'],'gap':gap})
+        elif l_med is not None:
+            need=max(0.0,min(old,floor)/2+.4-l_med)
+            offset=-min(max_shift,need)
+            avail=l_med-offset
+            width=min(old,max(4.8,2*avail-.6))
+        elif r_med is not None:
+            need=max(0.0,min(old,floor)/2+.4-r_med)
+            offset=min(max_shift,need)
+            avail=r_med+offset
+            width=min(old,max(4.8,2*avail-.6))
         fits[str(k)]={'i':e['i'],'j':e['j'],'name':e['name'],'width':round(max(.1,width),3),'old_width':old,'offset':offset,'normal':normal,'gap':gap,'floor':floor}
         if abs(offset)>2:moved.append(k)
     nodes={}
@@ -60,6 +84,14 @@ def main():
         dx=statistics.mean(fits[str(k)]['normal'][0]*fits[str(k)]['offset'] for k in incident)
         dz=statistics.mean(fits[str(k)]['normal'][1]*fits[str(k)]['offset'] for k in incident)
         p=data['nodes'][node];nodes[str(node)]=[round(p[0]+dx,4),round(p[2]+dz,4)]
+    # Clamp fitted edge widths against actual post-node-move wall clearances.
+    for k,e in enumerate(edges):
+        seg=LineString([nodes[str(e['i'])],nodes[str(e['j'])]])
+        hits=[seg.distance(footprints[i]) for i in tree.query(seg.buffer(fits[str(k)]['width']/2+.5))]
+        if hits:
+            clearance=min(hits)
+            floor_w=12.0 if e['tram'] else 6.0
+            fits[str(k)]['width']=round(min(fits[str(k)]['width'],max(4.6,2*clearance-.6) if clearance>0.1 else floor_w),3)
     # Flat-ended strips plus corner fillets constrained to surveyed street void.
     # Spatial queries keep junction work local.
     strips=[]

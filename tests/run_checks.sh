@@ -13,7 +13,7 @@ for suite in test_rules test_gameplay_systems test_gameplay test_city_blocks tes
     exit 1
   fi
   cat "$test_log"
-  if rg -q 'SCRIPT ERROR:|ERROR:|FAIL:' "$test_log"; then
+  if grep -qE 'SCRIPT ERROR:|ERROR:|FAIL:' "$test_log"; then
     rm -f "$test_log"
     exit 1
   fi

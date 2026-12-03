@@ -119,13 +119,13 @@ func shore_z(x:float)->float:
 
 func terrain():
 	# Match the fitted 2m height field so terrain cannot protrude through roads.
-	for x in range(-560,560,2):
-		for z in range(-330,330,2):
+	for x in range(-700,700,2):
+		for z in range(-412,412,2):
 			if z+2<shore_z(x):continue
 			quad("terrain",pos(x,z),pos(x+2,z),pos(x+2,z+2),pos(x,z+2))
-	box(Vector3(0,-1,-650),Vector3(2600,1,1350),"438f9b")
+	box(Vector3(0,-1,-800),Vector3(3200,1,1650),"438f9b")
 	for i in 260:
-		box(Vector3(rng.randf_range(-1000,1000),-.46,rng.randf_range(-1100,-350)),Vector3(rng.randf_range(3,14),.02,.22),"83bdba")
+		box(Vector3(rng.randf_range(-1250,1250),-.46,rng.randf_range(-1350,-420)),Vector3(rng.randf_range(3,14),.02,.22),"83bdba")
 	for i in range(data.coast.size()-1):
 		var a=pos(data.coast[i][0],data.coast[i][1])
 		var b=pos(data.coast[i+1][0],data.coast[i+1][1])
@@ -140,13 +140,13 @@ func draped_junction(a:Vector3,b:Vector3,c:Vector3):
 	var ca:=Vector2(c.x-a.x,c.z-a.z).length_squared()
 	if maxf(ab,maxf(bc,ca))>4:
 		if ab>=bc and ab>=ca:
-			var middle:=pos((a.x+b.x)*.5,(a.z+b.z)*.5,.045)
+			var middle:=pos((a.x+b.x)*.5,(a.z+b.z)*.5,.06)
 			draped_junction(a,middle,c);draped_junction(middle,b,c)
 		elif bc>=ca:
-			var middle:=pos((b.x+c.x)*.5,(b.z+c.z)*.5,.045)
+			var middle:=pos((b.x+c.x)*.5,(b.z+c.z)*.5,.06)
 			draped_junction(a,b,middle);draped_junction(a,middle,c)
 		else:
-			var middle:=pos((c.x+a.x)*.5,(c.z+a.z)*.5,.045)
+			var middle:=pos((c.x+a.x)*.5,(c.z+a.z)*.5,.06)
 			draped_junction(a,b,middle);draped_junction(middle,b,c)
 		return
 	if (b-a).cross(c-a).y>0:add_tri("475659",a,c,b)
@@ -160,11 +160,11 @@ func roads():
 		var tangent:=(b-a).normalized()
 		tangent.y=0
 		var left:=Vector3.UP.cross(tangent).normalized()
-		strip(a,b,e.width+3.8,"bdb7a5",.025)
-		strip(a,b,e.width,"475659",.045)
+		strip(a,b,e.width+3.8,"bdb7a5",.005)
+		strip(a,b,e.width,"475659",.06)
 		# Curbs are painted on the union boundary below, never across junctions.
 		if not e.tram and (b-a).length()>6:
-			strip(a.lerp(b,.25),a.lerp(b,.6),.12,"dbd5b8",.075)
+			strip(a.lerp(b,.25),a.lerp(b,.6),.12,"dbd5b8",.085)
 		if count%6==0 and (b-a).length()>7:
 			var p:Vector3=a+left*(e.width*.5+1)
 			p.y=D.road_height(p)
@@ -175,9 +175,9 @@ func roads():
 		count+=1
 	for junction in data.get("junctions",[]):
 		for triangle in junction.triangles:
-			var a:=pos(triangle[0][0],triangle[0][1],.045)
-			var b:=pos(triangle[1][0],triangle[1][1],.045)
-			var c:=pos(triangle[2][0],triangle[2][1],.045)
+			var a:=pos(triangle[0][0],triangle[0][1],.06)
+			var b:=pos(triangle[1][0],triangle[1][1],.06)
+			var c:=pos(triangle[2][0],triangle[2][1],.06)
 			draped_junction(a,b,c)
 	# Static rails and moving trams share the same actual OSM railway spine.
 	var rail_path:Array=D.tram_routes()[0]
@@ -187,7 +187,7 @@ func roads():
 		var b:Vector3=rail_path[i+1]
 		var tangent:=(b-a).normalized()
 		var side:=Vector3.UP.cross(tangent).normalized()
-		for offset in [-2.8,-1.35,1.35,2.8]:strip(a+side*offset,b+side*offset,.12,"a1aba4",.09)
+		for offset in [-2.8,-1.35,1.35,2.8]:strip(a+side*offset,b+side*offset,.12,"a1aba4",.105)
 		for offset in [-2.075,2.075]:beam(a+side*offset+Vector3(0,6.2,0),b+side*offset+Vector3(0,6.2,0),.04,"48575a")
 		pole_distance+=a.distance_to(b)
 		if pole_distance>35:
@@ -195,7 +195,7 @@ func roads():
 			beam(a-side*10+Vector3(0,6.5,0),a+side*10+Vector3(0,6.5,0),.055,"48575a")
 	for line in data.curb_lines:
 		for i in range(line.size()-1):
-			strip(pos(line[i][0],line[i][1]),pos(line[i+1][0],line[i+1][1]),.12,"d5b261",.08)
+			strip(pos(line[i][0],line[i][1]),pos(line[i+1][0],line[i+1][1]),.12,"d5b261",.095)
 	# Pedestrian streets remain rendered, but absent from the bus routing graph.
 	for way in data.pedestrian:
 		for i in range(way.points.size()-1):
@@ -337,8 +337,8 @@ func street_furniture():
 		var t:Vector3=D.stop_tangent(i)
 		var side:=Vector3.UP.cross(t)
 		var rot:=atan2(t.x,t.z)
-		strip(p-t*7,p+t*7,2.8,"d8b768",.09)
-		strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.10)
+		strip(p-t*7,p+t*7,2.8,"d8b768",.11)
+		strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.12)
 		# Shelter deliberately on the sidewalk, parallel to street.
 		box(q+Vector3(0,2.8,0),Vector3(2.5,.22,6),"44776b",false,rot)
 		for along in [-2.6,2.6]:box(q+t*along+side*.7+Vector3(0,1.4,0),Vector3(.12,2.8,.12),"c5c4aa")
@@ -368,9 +368,9 @@ func street_furniture():
 			placed+=1
 	# Trees frame harbour and Hollywood Road Park; seeded placement avoids roadway.
 	for i in 120:
-		var x:=rng.randf_range(-540,530)
+		var x:=rng.randf_range(-675,660)
 		var z:=shore_z(x)+rng.randf_range(8,16)
-		if i>75:x=rng.randf_range(-360,-310);z=rng.randf_range(-5,40)
+		if i>75:x=rng.randf_range(-450,-385);z=rng.randf_range(-6,50)
 		var p:=pos(x,z)
 		if p.distance_to(D.nearest_road(p))<17:continue
 		box(p+Vector3(0,2,0),Vector3(.45,4,.45),"807a55")
@@ -380,7 +380,7 @@ func street_furniture():
 	var closed:Dictionary={}
 	for e in D.road_segments():
 		for point in [e.a,e.b]:
-			if absf(point.x)<555 and point.z<325:continue
+			if absf(point.x)<694 and point.z<406:continue
 			var key:=Vector2i(int(point.x/16),int(point.z/16))
 			if closed.has(key):continue
 			closed[key]=true
@@ -395,5 +395,5 @@ func street_furniture():
 
 	filter_furniture=false
 	# Physical boundary barriers prevent escape; road-end construction stripes explain closure.
-	for x in [-562,562]:box(pos(x,0)+Vector3(0,90,0),Vector3(2,220,665),"718b7e",true)
-	box(pos(0,332)+Vector3(0,65,0),Vector3(1124,180,2),"718b7e",true)
+	for x in [-702,702]:box(pos(x,0)+Vector3(0,90,0),Vector3(2,220,830),"718b7e",true)
+	box(pos(0,414)+Vector3(0,65,0),Vector3(1404,180,2),"718b7e",true)

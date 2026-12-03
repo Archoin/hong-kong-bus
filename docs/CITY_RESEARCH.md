@@ -60,7 +60,7 @@ Open these in a browser while working. Do not add them to the repo or use them a
 | More: Western Market exterior | [Category](https://commons.wikimedia.org/wiki/Category:Exterior_of_Western_Market) |
 | Older context for Des Voeux shopfront arcades | [HKU Hong Kong in Transition](https://arthistory.hku.hk/HKinTransition/image_detail.php?id=25793) |
 
-**Method note:** the analysis in section A used these Commons photos, not Google Street View (Street View cannot be embedded in a script and its terms forbid reuse). The owner can open Google Street View at the stop coordinates (`D.STOP_POS` → lat/lon via the projection in `district.json`: origin 114.1515 E, 22.2858 N, 0.8× scale) for extra checking. Use it for looking only.
+**Method note:** the analysis in section A used these Commons photos, not Google Street View (Street View cannot be embedded in a script and its terms forbid reuse). The owner can open Google Street View at the stop coordinates (`D.STOP_POS` → lat/lon via the projection in `district.json`: origin 114.1515 E, 22.2858 N, 1:1 scale) for extra checking. Use it for looking only.
 
 ---
 

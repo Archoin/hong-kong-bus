@@ -1,6 +1,6 @@
 # Sheung Wan → western Central map design
 
-The rebuilt map uses actual OpenStreetMap road and building geometry rather than a repeated rectangular lattice. The playable bounds are 1,120 × 660 game metres (739,200 m²), versus the previous 260 × 218 (56,680 m²): 13.04× bounding area, 11.48× land area after the sampled harbour cutout (650,909 m²; buildings included). Horizontal projection is 0.8× real local metres, centred at 114.1515 E, 22.2858 N. Streets retain their relative alignment and names; the map is a playable adaptation, not navigation data.
+The rebuilt map uses actual OpenStreetMap road and building geometry rather than a repeated rectangular lattice. The playable bounds are 1,400 × 824 game metres (1,153,600 m²), versus the previous 260 × 218 (56,680 m²): 20.35× bounding area. Horizontal projection is 1:1 real local metres (owner decision 2026-12-02; it was 0.8× until then, when the bounds were 1,120 × 660), centred at 114.1515 E, 22.2858 N. Streets retain their relative alignment and names; the map is a playable adaptation, not navigation data.
 
 ## Evidence and reference board
 

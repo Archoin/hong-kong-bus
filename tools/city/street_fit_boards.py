@@ -38,7 +38,7 @@ def draw_view(name,bounds):
                 draw.ellipse((x-r,y-r,x+r,y+r),outline='#ff5454',width=3)
     draw.text((20,15),name+' | grey: ground; orange/cyan: old/fitted lines + corridor edges; red: chamfer',fill='white')
     image.save(out/(name+'.png'))
-draw_view('street_fit_overview',(-560,-330,560,330))
+draw_view('street_fit_overview',(-700,-412,700,412))
 for k in sorted(set(fit['edges_moved_over_2m']+[r['edge'] for r in fit['tight']])):
     e=new['edges'][k];x=(e['a'][0]+e['b'][0])/2;z=(e['a'][2]+e['b'][2])/2
     draw_view('street_fit_edge_%04d'%k,(x-45,z-32,x+45,z+32))

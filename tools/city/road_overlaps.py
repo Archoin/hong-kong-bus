@@ -9,7 +9,7 @@ def main():
     district=json.loads((ROOT/'assets/map_data/district.json').read_text())
     roads=unary_union([LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).buffer(e['width']/2) for e in district['edges']])
     if 'carriageway' in district:roads=shape(district['carriageway'])
-    bounds=box(-560,-330,560,330);rows=[];total=overlap=0;empty=[]
+    bounds=box(-700,-412,700,412);rows=[];total=overlap=0;empty=[]
     for path in sorted((ROOT/'tools/source/city/blocks').glob('*.json')):
         for row in json.loads(path.read_text())['buildings']:
             p=ground_footprint(row)

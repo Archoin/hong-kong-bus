@@ -1,2397 +1,261 @@
 {
-  "selected": 2550,
-  "built_candidates": 2550,
-  "blocks": 117,
-  "in_bounds": 1821,
-  "in_bounds_area": 352153.21596622356,
-  "in_bounds_road_loss_area": 25461.271515487802,
-  "in_bounds_road_loss_fraction": 0.07230168676900539,
+  "selected": 2518,
+  "built_candidates": 2518,
+  "blocks": 171,
+  "in_bounds": 1819,
+  "in_bounds_area": 549729.8197854726,
+  "in_bounds_road_loss_area": 11459.122059849366,
+  "in_bounds_road_loss_fraction": 0.02084500721521927,
   "over_15_percent": [
     {
-      "id": "B329511656301063C0",
-      "fraction": 0.47926883091521133,
+      "id": "B330141623501063C0",
+      "fraction": 0.9763575989001226,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Wilmer Street"
-    },
-    {
-      "id": "B329561653701063C0",
-      "fraction": 0.6792734656054287,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Wilmer Street"
-    },
-    {
-      "id": "B329591661601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B329811659501063C0",
-      "fraction": 0.28227746094258777,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Wilmer Street"
-    },
-    {
-      "id": "B329811659602063C0",
-      "fraction": 0.9977716806530795,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Wilmer Street"
-    },
-    {
-      "id": "B329841657001063C0",
-      "fraction": 0.9997276354709485,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Wilmer Street"
-    },
-    {
-      "id": "B329641606801063C0",
-      "fraction": 0.538469562123851,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lyttelton Road"
-    },
-    {
-      "id": "B329801605202063C0",
-      "fraction": 0.711007779611333,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lyttelton Road, Park Road"
-    },
-    {
-      "id": "B330061631601063C0",
-      "fraction": 0.9646033174891187,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hospital Road"
-    },
-    {
-      "id": "B330191651701063C0",
-      "fraction": 0.23730225860924492,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B330241621401063C0",
-      "fraction": 0.9960694730646622,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Road"
-    },
-    {
-      "id": "B330271652902063C0",
-      "fraction": 0.5314251156008634,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Ko Shing Street"
-    },
-    {
-      "id": "B330311631801063C0",
-      "fraction": 0.6977461817407324,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hospital Road"
-    },
-    {
-      "id": "B330341652801063C0",
-      "fraction": 0.5757317748045003,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Ko Shing Street"
-    },
-    {
-      "id": "B330351649402063C0",
-      "fraction": 0.5663845763239932,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B330381653201063C0",
-      "fraction": 0.5741698833003246,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Ko Shing Street"
-    },
-    {
-      "id": "B330411641501063C0",
-      "fraction": 0.4489816149273854,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road West"
-    },
-    {
-      "id": "B330441652701063C0",
-      "fraction": 0.48675533823472905,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B330471653101063C0",
-      "fraction": 0.48439219130865285,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B330491648202063C0",
-      "fraction": 0.15144179136463876,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B330521655701063C0",
-      "fraction": 0.9280415404265738,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B330531652601063C0",
-      "fraction": 0.46849573915899134,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B330551650302063C0",
-      "fraction": 0.7766209820367661,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street, Sutherland Street"
-    },
-    {
-      "id": "B330571653001063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Sutherland Street"
-    },
-    {
-      "id": "B330701628801063C0",
-      "fraction": 0.8917347489555392,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hospital Road"
-    },
-    {
-      "id": "B330721650901063C0",
-      "fraction": 0.5267465687962108,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sutherland Street"
-    },
-    {
-      "id": "B330791648101063C0",
-      "fraction": 0.9986574014417025,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street, Sutherland Street"
-    },
-    {
-      "id": "B330791655801063C0",
-      "fraction": 0.4396259189765245,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Sutherland Street"
-    },
-    {
-      "id": "B330861623202063C0",
-      "fraction": 0.32607509926010747,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps High Street, Hospital Road"
-    },
-    {
-      "id": "B330861651302063C0",
-      "fraction": 0.2251915359432386,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Sutherland Street"
-    },
-    {
-      "id": "B330921659801063C0",
-      "fraction": 0.7161783071005035,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Sutherland Street"
-    },
-    {
-      "id": "B330941655301063C0",
-      "fraction": 0.999719960513474,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331011646901063C0",
-      "fraction": 0.689956006979622,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B331061645601063C0",
-      "fraction": 0.2232427134508187,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B331061655501063C0",
-      "fraction": 0.9998768467331826,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331111652302063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331141647001063C0",
-      "fraction": 0.6979847862165816,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B331161659601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B331191655001063C0",
-      "fraction": 0.3541678684457946,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331211652302063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331231647201063C0",
-      "fraction": 0.6882462914625385,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B331281634401063C0",
-      "fraction": 0.32615374383100726,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331281636401063C0",
-      "fraction": 0.40260800208502157,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331281652301063C0",
-      "fraction": 0.9944757542268667,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331291658402063C0",
-      "fraction": 0.9997025695711201,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B331351651402063C0",
-      "fraction": 0.9997056835873739,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331411659401063C0",
-      "fraction": 0.15385309762732002,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B331421645601063C0",
-      "fraction": 0.226534001873258,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ko Shing Street"
-    },
-    {
-      "id": "B331441633001063C0",
-      "fraction": 0.30232045515243566,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331461651202063C0",
-      "fraction": 0.9329094441983342,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331501655501063C0",
-      "fraction": 0.9861619079606244,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331531655602063C0",
-      "fraction": 0.9459146587836276,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331591658901063C0",
-      "fraction": 0.9997025365474916,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B331601633601063C0",
-      "fraction": 0.21692943354492777,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331611651901063C0",
-      "fraction": 0.620223280752443,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West, Ko Shing Street"
-    },
-    {
-      "id": "B331691659101063C0",
-      "fraction": 0.9982378291257811,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
+      "cause": "Survey footprint overlaps High Street"
     },
     {
       "id": "B331721647802063C0",
-      "fraction": 0.9999052292782251,
+      "fraction": 0.15067171559811365,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Ko Shing Street"
     },
     {
-      "id": "B331751654801063C0",
-      "fraction": 1.0,
+      "id": "B332081627101063C0",
+      "fraction": 0.45871034065609706,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331801658002063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B331811632601063C0",
-      "fraction": 0.5336291434591139,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331821651801063C0",
-      "fraction": 0.2481823532428713,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331851654401063C0",
-      "fraction": 0.9999693562596794,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road West"
-    },
-    {
-      "id": "B331871632101063C0",
-      "fraction": 0.6994865981568343,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331901631901063C0",
-      "fraction": 0.5845207946348995,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331911629901063C0",
-      "fraction": 0.6737278887241438,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B331931631601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street"
-    },
-    {
-      "id": "B332021658801063C0",
-      "fraction": 0.6526200642839014,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B332181622002063C0",
-      "fraction": 0.832396625818605,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Po Hing Fong, Po Yan Street, Po Yee Street"
-    },
-    {
-      "id": "B332281629401063C0",
-      "fraction": 0.3593626141328504,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps New Street, Po Yan Street"
-    },
-    {
-      "id": "B332301656902063C0",
-      "fraction": 0.7122175485733291,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Des Voeux Road West, Queen Street"
-    },
-    {
-      "id": "B332421669601063C0",
-      "fraction": 0.1547158583478394,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Western Fire Services Street"
-    },
-    {
-      "id": "B332461629202063C0",
-      "fraction": 0.18003317088017678,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hollywood Road, Po Yan Street"
-    },
-    {
-      "id": "B332491657602063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Des Voeux Road West"
-    },
-    {
-      "id": "B332501651102063C0",
-      "fraction": 0.22697366566135335,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West, Des Voeux Road West"
-    },
-    {
-      "id": "B332531622301063C0",
-      "fraction": 0.5031209563630574,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Po Yee Street"
-    },
-    {
-      "id": "B332611658002063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Des Voeux Road West"
-    },
-    {
-      "id": "B332691649802063C0",
-      "fraction": 0.2842425743755176,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B332701663401063C0",
-      "fraction": 0.9653109624369488,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Western Fire Services Street"
-    },
-    {
-      "id": "B332801622302063C0",
-      "fraction": 0.5627354123430431,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Pound Lane, Tai Ping Shan Street"
-    },
-    {
-      "id": "B332811626302063C0",
-      "fraction": 0.3887164263801356,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Pound Lane, Tai Ping Shan Street"
+      "cause": "Survey footprint overlaps Po Yan Street"
     },
     {
       "id": "B332871624601063C0",
-      "fraction": 0.36663623041851534,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Pound Lane, Tai Ping Shan Street"
-    },
-    {
-      "id": "B332891655901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Des Voeux Road West"
-    },
-    {
-      "id": "B332961622101063C0",
-      "fraction": 0.8455179115176066,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Upper Station Street"
-    },
-    {
-      "id": "B332981643701063C0",
-      "fraction": 0.5237339101645779,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road West"
-    },
-    {
-      "id": "B333021625901063C0",
-      "fraction": 0.8331728839592171,
+      "fraction": 0.22752442788954697,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Pound Lane"
     },
     {
-      "id": "B333071657102063C0",
-      "fraction": 0.6932782373286024,
+      "id": "B333021625901063C0",
+      "fraction": 0.4211005543589038,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
+      "cause": "Survey footprint overlaps Pound Lane"
     },
     {
-      "id": "B333121620801063C0",
-      "fraction": 0.17143040189372383,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Upper Station Street"
-    },
-    {
-      "id": "B333211657101063C0",
-      "fraction": 0.9996682230414021,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Wing Lok Street"
-    },
-    {
-      "id": "B333221622201063C0",
-      "fraction": 0.4083414252796813,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Upper Station Street"
-    },
-    {
-      "id": "B333221653101063C0",
-      "fraction": 0.8206282624547442,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B333231624001063C0",
-      "fraction": 0.3611297411349519,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Upper Station Street"
-    },
-    {
-      "id": "B333251622601063C0",
-      "fraction": 0.8785581457249896,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Upper Station Street"
-    },
-    {
-      "id": "B333331656401063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Wing Lok Street"
-    },
-    {
-      "id": "B333381647301063C0",
-      "fraction": 0.9758318500907576,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B333391651501063C0",
-      "fraction": 0.17838844586857194,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B333421620701063C0",
-      "fraction": 0.9230135539155239,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333481655302063C0",
-      "fraction": 0.52646136390441,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, Wing Lok Street"
-    },
-    {
-      "id": "B333501650601063C0",
-      "fraction": 0.502448739067207,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West, Wing Lok Street"
-    },
-    {
-      "id": "B333511620101063C0",
-      "fraction": 0.982940860309992,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333531652701063C0",
-      "fraction": 0.3660047559406415,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B333541655401063C0",
-      "fraction": 0.6039769066233044,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B333591671701063C0",
-      "fraction": 0.5279453909604704,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Western Fire Services Street"
-    },
-    {
-      "id": "B333591671902063C0",
-      "fraction": 0.709805436400278,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Chung Kong Road, Western Fire Services Street"
-    },
-    {
-      "id": "B333701625401063C0",
-      "fraction": 0.1635775400168108,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lok Ku Road, Sai Street"
-    },
-    {
-      "id": "B333731622601063C0",
-      "fraction": 0.9359737406579596,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333731648601063C0",
-      "fraction": 0.6837126751682803,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West, Wing Lok Street"
-    },
-    {
-      "id": "B333801623501063C0",
-      "fraction": 0.9000171187629972,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333811643501063C0",
-      "fraction": 0.8990589341683392,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B333831620101063C0",
-      "fraction": 0.3720558760564874,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333851624001063C0",
-      "fraction": 0.19433110537012166,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333871655301063C0",
-      "fraction": 0.9997094266902886,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B333881647301063C0",
-      "fraction": 0.20184758495706778,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B333921636601063C0",
-      "fraction": 0.9989864939353156,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand, Queen's Road Central"
-    },
-    {
-      "id": "B333951646701063C0",
-      "fraction": 0.40362458978216686,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West, Wing Lok Street"
-    },
-    {
-      "id": "B334031620701063C0",
-      "fraction": 0.5723272234313186,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B334071621101063C0",
-      "fraction": 0.931847562828167,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B334101645401063C0",
-      "fraction": 0.2670937395834344,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West, Wing Lok Street"
-    },
-    {
-      "id": "B334101652301063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B334111636602063C0",
-      "fraction": 0.9968861709412928,
+      "id": "B336971621802063C0",
+      "fraction": 0.1810286161556699,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Queen's Road Central"
-    },
-    {
-      "id": "B334191635601063C0",
-      "fraction": 0.998002311405618,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road Central"
-    },
-    {
-      "id": "B334201644501063C0",
-      "fraction": 0.1868016454628224,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B334221635401063C0",
-      "fraction": 0.9771192058342675,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road Central"
-    },
-    {
-      "id": "B334241622701063C0",
-      "fraction": 0.5835961633815223,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hollywood Road"
-    },
-    {
-      "id": "B334281641502063C0",
-      "fraction": 0.607163793738762,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand West"
-    },
-    {
-      "id": "B334311654201063C0",
-      "fraction": 0.9980961600877326,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B334361645201063C0",
-      "fraction": 0.6387242449844988,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B334381638002063C0",
-      "fraction": 0.8727573895769049,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand, Queen's Road Central"
-    },
-    {
-      "id": "B334401644801063C0",
-      "fraction": 0.6561809598596167,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B334431653901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B334471628801063C0",
-      "fraction": 0.9939400984752508,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lok Ku Road"
-    },
-    {
-      "id": "B334481634401063C0",
-      "fraction": 0.5094554188769825,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road Central"
-    },
-    {
-      "id": "B334481645002063C0",
-      "fraction": 0.4362267605865071,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B334501653601063C0",
-      "fraction": 0.8246919197946345,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B334521638702063C0",
-      "fraction": 0.6770343220272619,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand, Wing Lok Street"
-    },
-    {
-      "id": "B334561660901063C0",
-      "fraction": 0.18720855884298204,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Chung King Road"
-    },
-    {
-      "id": "B334581652701063C0",
-      "fraction": 0.2567748852878424,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B334771652901063C0",
-      "fraction": 0.9994581018266161,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, New Market Street"
-    },
-    {
-      "id": "B334791647302063C0",
-      "fraction": 0.7133346977756272,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, New Market Street, On Tai Street"
-    },
-    {
-      "id": "B334981631201063C0",
-      "fraction": 0.46449434432611447,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Morrison Street, Queen's Road Central"
-    },
-    {
-      "id": "B335041633101063C0",
-      "fraction": 0.15488891500227553,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Morrison Street"
-    },
-    {
-      "id": "B335051658601063C0",
-      "fraction": 0.5063188036716663,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B335071638401063C0",
-      "fraction": 0.3038416760580679,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand"
-    },
-    {
-      "id": "B335111652001063C0",
-      "fraction": 0.9853489848442613,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West, New Market Street"
-    },
-    {
-      "id": "B335131628501063C0",
-      "fraction": 0.3320881536372543,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen's Road Central"
-    },
-    {
-      "id": "B335161633901063C0",
-      "fraction": 0.7174054793700202,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street, Morrison Street"
-    },
-    {
-      "id": "B335241652401063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road West"
-    },
-    {
-      "id": "B335291646101063C0",
-      "fraction": 0.29765943431451725,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B335321647401063C0",
-      "fraction": 0.5182788544306234,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Connaught Road West, Morrison Street, New Market Street, On Tai Street"
-    },
-    {
-      "id": "B335331632302063C0",
-      "fraction": 0.9998534830319226,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335391631102063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335391631901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335461631201063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335481630401063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335491638502063C0",
-      "fraction": 0.2813095019655565,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Morrison Street"
-    },
-    {
-      "id": "B335621629702063C0",
-      "fraction": 0.9967751635512646,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B335651625402063C0",
-      "fraction": 0.3542188699177953,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street"
-    },
-    {
-      "id": "B335691650401063C0",
-      "fraction": 0.9996412535510062,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Connaught Road West, Des Voeux Road Central, Morrison Street"
-    },
-    {
-      "id": "B335721629002063C0",
-      "fraction": 0.41029904910098025,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street, Jervois Street"
-    },
-    {
-      "id": "B335791649102063C0",
-      "fraction": 0.7197398433379518,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B335811642701063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B335851640402063C0",
-      "fraction": 0.7017871802115373,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Wing Lok Street"
-    },
-    {
-      "id": "B335911649901063C0",
-      "fraction": 0.19991358188495767,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B336071657401063C0",
-      "fraction": 0.3424694850128498,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Connaught Road West"
-    },
-    {
-      "id": "B336111631301063C0",
-      "fraction": 0.15556723216656398,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street"
-    },
-    {
-      "id": "B336111641801063C0",
-      "fraction": 0.8658609299806376,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street, Des Voeux Road Central"
-    },
-    {
-      "id": "B336161646802063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central"
-    },
-    {
-      "id": "B336171622801063C0",
-      "fraction": 0.5765239924919989,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336221635201063C0",
-      "fraction": 0.8608308562395786,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street"
-    },
-    {
-      "id": "B336231628201063C0",
-      "fraction": 0.9790238376736518,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336231628601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336231644301063C0",
-      "fraction": 0.5556979762039318,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street, Des Voeux Road Central"
-    },
-    {
-      "id": "B336291622201063C0",
-      "fraction": 0.3848070601291145,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street, Jervois Street"
-    },
-    {
-      "id": "B336291637001063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street"
-    },
-    {
-      "id": "B336351647402063C0",
-      "fraction": 0.39799856798124855,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street, Connaught Road Central, Des Voeux Road Central"
-    },
-    {
-      "id": "B336351648601063C0",
-      "fraction": 0.5451155021867846,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B336431626801063C0",
-      "fraction": 0.48691894776992484,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Hillier Street"
-    },
-    {
-      "id": "B336461624202063C0",
-      "fraction": 0.22331550792864352,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336461625001063C0",
-      "fraction": 0.9999228852798662,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Hillier Street"
-    },
-    {
-      "id": "B336491638702063C0",
-      "fraction": 0.6417223808464368,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cleverly Street, Wing Lok Street"
-    },
-    {
-      "id": "B336501643801063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B336571623801063C0",
-      "fraction": 0.8581443306860015,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Jervois Street"
-    },
-    {
-      "id": "B336571626901063C0",
-      "fraction": 0.7855625764512681,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Hillier Street"
-    },
-    {
-      "id": "B336611643301063C0",
-      "fraction": 0.9905400703359213,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B336621627501063C0",
-      "fraction": 0.9983361077177207,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336621647801063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B336641627901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336661628201063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336681630601063C0",
-      "fraction": 0.9927038586113528,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336691624201063C0",
-      "fraction": 0.547991108643912,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Jervois Street"
-    },
-    {
-      "id": "B336701626501063C0",
-      "fraction": 0.914046505531993,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336711629001063C0",
-      "fraction": 0.994148971257859,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336711643001063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B336751626501063C0",
-      "fraction": 0.9995173427520144,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336751629601063C0",
-      "fraction": 0.9984128345886212,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street"
-    },
-    {
-      "id": "B336761647101063C0",
-      "fraction": 0.9872189294281715,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B336811626501063C0",
-      "fraction": 0.9981068456570668,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336851630801063C0",
-      "fraction": 0.8485327585348081,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hillier Street, Mercer Street"
-    },
-    {
-      "id": "B336871629901063C0",
-      "fraction": 0.8029536915996707,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B336881629201063C0",
-      "fraction": 0.9983865495710765,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B336881637001063C0",
-      "fraction": 0.5231169791730507,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B336881639901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B336891628601063C0",
-      "fraction": 0.9982310340309228,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B336891642601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B336911627201063C0",
-      "fraction": 0.5247207656323948,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street"
-    },
-    {
-      "id": "B336961646102063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B337001630601063C0",
-      "fraction": 0.6749184978885456,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand, Mercer Street"
-    },
-    {
-      "id": "B337011628801063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337011629201063C0",
-      "fraction": 0.9932433939409306,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337011629902063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337021628301063C0",
-      "fraction": 0.9946104333035026,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337041627101063C0",
-      "fraction": 0.9925379188550324,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Mercer Street"
-    },
-    {
-      "id": "B337061625901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Burd Street, Mercer Street"
-    },
-    {
-      "id": "B337071643102063C0",
-      "fraction": 0.7835112846484137,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Hillier Street"
-    },
-    {
-      "id": "B337131644901063C0",
-      "fraction": 0.6746894688012739,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B337141624402063C0",
-      "fraction": 0.6740246155223923,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337151624401063C0",
-      "fraction": 0.27614743722633917,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Mercer Street"
-    },
-    {
-      "id": "B337261643001063C0",
-      "fraction": 0.315445131380121,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B337301643802063C0",
-      "fraction": 0.713359265127609,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Hillier Street"
-    },
-    {
-      "id": "B337371641701063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B337411624701063C0",
-      "fraction": 0.29366551052384937,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B337451645301063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B337521629401063C0",
-      "fraction": 0.18239913393985197,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand"
-    },
-    {
-      "id": "B337541627801063C0",
-      "fraction": 0.8795910621348246,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand"
-    },
-    {
-      "id": "B337611633601063C0",
-      "fraction": 0.7571043631983146,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wing Lok Street"
-    },
-    {
-      "id": "B337681626101063C0",
-      "fraction": 0.9630480353068208,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand"
-    },
-    {
-      "id": "B337761626501063C0",
-      "fraction": 0.39724406730529394,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Strand"
-    },
-    {
-      "id": "B337781625101063C0",
-      "fraction": 0.383648033605271,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Jervois Street"
-    },
-    {
-      "id": "B338091644001063C0",
-      "fraction": 0.6007341557503387,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Man Wa Lane"
-    },
-    {
-      "id": "B338521633802063C0",
-      "fraction": 0.6396421646888831,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Rumsey Street, Wing Lok Street"
-    },
-    {
-      "id": "B338521634601063C0",
-      "fraction": 0.7251936352550825,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Wing Lok Street"
-    },
-    {
-      "id": "B338691649401063C0",
-      "fraction": 0.35948958125247,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B338841641001063C0",
-      "fraction": 0.4578498692051287,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central"
-    },
-    {
-      "id": "B339111630901063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Wing Lok Street, Wing Wo Street"
-    },
-    {
-      "id": "B339181635001063C0",
-      "fraction": 0.6044255789088181,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Wing Wo Street"
-    },
-    {
-      "id": "B339341629301063C0",
-      "fraction": 0.999088556499234,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
     },
     {
       "id": "B339571631201063C0",
-      "fraction": 1.0,
+      "fraction": 0.2353346856213292,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Des Voeux Road Central"
     },
     {
-      "id": "B339591627901063C0",
-      "fraction": 0.48187362297990377,
+      "id": "B331481612501063C0",
+      "fraction": 0.18220579886273292,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
+      "cause": "Survey footprint overlaps Hospital Road"
     },
     {
-      "id": "B339601636301063C0",
-      "fraction": 0.6107576572347161,
+      "id": "B331621611601063C0",
+      "fraction": 0.22114092003036756,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Wing Wo Street"
+      "cause": "Survey footprint overlaps Hospital Road"
     },
     {
-      "id": "B339741627001063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B339861634701063C0",
-      "fraction": 0.9995046729998516,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B339871626101063C0",
-      "fraction": 0.19060276545092658,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B339991624002063C0",
-      "fraction": 0.9962654806246016,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340061633501063C0",
-      "fraction": 0.9967258549805826,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Gilman Street"
-    },
-    {
-      "id": "B340141627701063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Gilman Street"
-    },
-    {
-      "id": "B340221653701063C0",
-      "fraction": 0.23963720901394325,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Man Fai Street"
-    },
-    {
-      "id": "B340251623801063C0",
-      "fraction": 0.18614436829791015,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340341627502063C0",
-      "fraction": 0.77383706838287,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340351622302063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340421625901063C0",
-      "fraction": 0.9870126996994029,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340441622001063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340491621301063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340541620801063C0",
-      "fraction": 0.9999284749209946,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340621624201063C0",
-      "fraction": 0.9904743923348247,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340771622201063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340861621001063C0",
-      "fraction": 0.5614276921592914,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340881627601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B340971657101063C0",
-      "fraction": 0.4202190149730741,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Man Fai Street"
-    },
-    {
-      "id": "B342191624502063C0",
-      "fraction": 0.7654990255050852,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Finance Street, Man Cheung Street"
-    },
-    {
-      "id": "B342341626801063C0",
-      "fraction": 0.6233516652440407,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Man Cheung Street"
-    },
-    {
-      "id": "B330521612502063C0",
-      "fraction": 0.9924400618498948,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Breezy Path, Park Road"
-    },
-    {
-      "id": "B330851606702063C0",
-      "fraction": 0.9820174058967801,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Breezy Path"
-    },
-    {
-      "id": "B330981597802063C0",
-      "fraction": 0.9990906576520215,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Park Road, Robinson Road"
-    },
-    {
-      "id": "B331061612702063C0",
-      "fraction": 0.5010252051221885,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Road, Hospital Road"
-    },
-    {
-      "id": "B331161611702063C0",
-      "fraction": 0.9930854986155533,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Road, Hospital Road"
-    },
-    {
-      "id": "B331251610902063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Road, Hospital Road"
-    },
-    {
-      "id": "B331381609501063C0",
-      "fraction": 0.2168633961599945,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bonham Road"
-    },
-    {
-      "id": "B331731618801063C0",
-      "fraction": 0.1601589699300473,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Po Hing Fong, Po Yan Street"
-    },
-    {
-      "id": "B332751614301063C0",
-      "fraction": 0.9988573220174918,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Po Hing Fong"
-    },
-    {
-      "id": "B333081611401063C0",
-      "fraction": 0.4081059233918537,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Po Hing Fong"
-    },
-    {
-      "id": "B333231610201063C0",
-      "fraction": 0.9999991984156905,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Lane, Kui In Fong, Po Hing Fong"
-    },
-    {
-      "id": "B333301619201063C0",
-      "fraction": 0.22841828048603263,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street"
-    },
-    {
-      "id": "B333431618001063C0",
-      "fraction": 0.5601009926624375,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street, Tai Ping Shan Street"
-    },
-    {
-      "id": "B333471619501063C0",
-      "fraction": 0.2749363354630716,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Sai Street, Tai Ping Shan Street"
-    },
-    {
-      "id": "B333481604801063C0",
-      "fraction": 0.6321682316717419,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Lane"
-    },
-    {
-      "id": "B333671611402063C0",
-      "fraction": 1.0,
+      "id": "B333771615201063C0",
+      "fraction": 0.46562241898391254,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Kui In Fong"
     },
     {
-      "id": "B333691618401063C0",
-      "fraction": 0.4306296807221157,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333721618901063C0",
-      "fraction": 0.9886317443608625,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333771619301063C0",
-      "fraction": 0.33345882154222206,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333801619701063C0",
-      "fraction": 0.9218707598102429,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333811612801063C0",
-      "fraction": 0.997463828550703,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kui In Fong, Tank Lane"
-    },
-    {
-      "id": "B333931619401063C0",
-      "fraction": 0.9936131935473056,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Tung Street"
-    },
-    {
-      "id": "B333951617002063C0",
-      "fraction": 0.45733263592744955,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kui In Fong, Square Street, Tai Ping Shan Street"
-    },
-    {
-      "id": "B334041600302063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road, Seymour Road"
-    },
-    {
       "id": "B334041616101063C0",
-      "fraction": 0.4576261440904682,
+      "fraction": 0.6160810112541966,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Square Street"
     },
     {
       "id": "B334121602501063C0",
-      "fraction": 0.9984316362768767,
+      "fraction": 0.1570405081161368,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Caine Road"
     },
     {
-      "id": "B334191597901063C0",
-      "fraction": 0.9997659253961482,
+      "id": "B334131613901063C0",
+      "fraction": 0.5695277126181435,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Seymour Road"
+      "cause": "Survey footprint overlaps Bridges Street, Tank Lane"
     },
     {
-      "id": "B334381619601063C0",
-      "fraction": 0.4994804990572612,
+      "id": "B334531617001063C0",
+      "fraction": 0.4420851331314093,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Square Street"
-    },
-    {
-      "id": "B334461601101063C0",
-      "fraction": 0.9492054547629165,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road"
-    },
-    {
-      "id": "B334641598501063C0",
-      "fraction": 0.2666090147444645,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road"
     },
     {
       "id": "B334671617001063C0",
-      "fraction": 0.28381883273517117,
+      "fraction": 0.5517868379317878,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Square Street"
-    },
-    {
-      "id": "B334681613801063C0",
-      "fraction": 0.9875410062030496,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Square Street"
-    },
-    {
-      "id": "B334701591201063C0",
-      "fraction": 0.514515226099092,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Castle Road, Seymour Road"
-    },
-    {
-      "id": "B334731589602063C0",
-      "fraction": 0.18597335417197036,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Castle Road, Seymour Road"
-    },
-    {
-      "id": "B334771600302063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road"
-    },
-    {
-      "id": "B334791612901063C0",
-      "fraction": 0.9977984807207299,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Square Street"
-    },
-    {
-      "id": "B334821612601063C0",
-      "fraction": 0.9970514716914501,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Ladder Street, Square Street"
-    },
-    {
-      "id": "B334871597602063C0",
-      "fraction": 0.9751370806234501,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road"
     },
     {
       "id": "B334891613601063C0",
-      "fraction": 0.37742929840588946,
+      "fraction": 0.2657607673528236,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Ladder Street, Square Street"
+      "cause": "Survey footprint overlaps Hollywood Road, Square Street"
     },
     {
-      "id": "B335011616201063C0",
-      "fraction": 0.3960187716441701,
+      "id": "B334901614901063C0",
+      "fraction": 0.29150299251086376,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Hollywood Road"
-    },
-    {
-      "id": "B335081616302063C0",
-      "fraction": 0.23053782699862868,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Hollywood Road, Ladder Street"
-    },
-    {
-      "id": "B335101598101063C0",
-      "fraction": 0.9760167378087796,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Caine Road"
-    },
-    {
-      "id": "B335441605701063C0",
-      "fraction": 0.8262384776844569,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Bridges Street"
+      "cause": "Survey footprint overlaps Hollywood Road, Square Street"
     },
     {
       "id": "B335471607701063C0",
-      "fraction": 0.8832369469668988,
+      "fraction": 0.9513016591419436,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Bridges Street"
     },
     {
-      "id": "B336471593601063C0",
-      "fraction": 0.4542523862052348,
+      "id": "B335531607501063C0",
+      "fraction": 0.7250890520795241,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B336601596201063C0",
-      "fraction": 0.43201256209870753,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B336791612401063C0",
-      "fraction": 0.9846022104002782,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street, Shing Wong Street"
-    },
-    {
-      "id": "B336871619601063C0",
-      "fraction": 0.24762409006907382,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street, Shing Wong Street"
+      "cause": "Survey footprint overlaps Bridges Street"
     },
     {
       "id": "B336971599501063C0",
-      "fraction": 0.999388131207003,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street, Staunton Street"
-    },
-    {
-      "id": "B336981600101063C0",
-      "fraction": 0.24424742676637767,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B337151615401063C0",
-      "fraction": 0.5247955160955753,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337221601601063C0",
-      "fraction": 0.24198370290468174,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B337231616201063C0",
-      "fraction": 0.18130469846290498,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337341592901063C0",
-      "fraction": 0.1537995775078338,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Peel Street"
-    },
-    {
-      "id": "B337351592101063C0",
-      "fraction": 0.20041436234086707,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Elgin Street, Peel Street"
-    },
-    {
-      "id": "B337431593201063C0",
-      "fraction": 0.7898676831929421,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Peel Street, Staunton Street"
-    },
-    {
-      "id": "B337531592501063C0",
-      "fraction": 0.9941043249291034,
+      "fraction": 0.9078024856873278,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337541597001063C0",
-      "fraction": 0.22053841602489865,
+      "id": "B336981600101063C0",
+      "fraction": 0.5012243589085443,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Staunton Street"
+    },
+    {
+      "id": "B337231595401063C0",
+      "fraction": 0.6331560782539876,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Peel Street"
     },
     {
-      "id": "B337611591701063C0",
-      "fraction": 0.7239222654873867,
+      "id": "B337301596301063C0",
+      "fraction": 0.2890324807372212,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Graham Street, Staunton Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337641606401063C0",
-      "fraction": 0.6228701952000686,
+      "id": "B337371604201063C0",
+      "fraction": 0.21329216480180613,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Aberdeen Street"
+    },
+    {
+      "id": "B337491605101063C0",
+      "fraction": 0.5502718549263708,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Aberdeen Street, Hollywood Road"
     },
     {
-      "id": "B337661591201063C0",
-      "fraction": 0.41664326823647635,
+      "id": "B337541594001063C0",
+      "fraction": 0.21590580209129517,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Graham Street, Staunton Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337671609101063C0",
-      "fraction": 0.6654948287792282,
+      "id": "B337581593601063C0",
+      "fraction": 0.2054641575598536,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337701607601063C0",
-      "fraction": 0.7425363381325345,
+      "id": "B337611593301063C0",
+      "fraction": 0.24182083046566183,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337701613701063C0",
-      "fraction": 0.4282149591046094,
+      "id": "B337641593001063C0",
+      "fraction": 0.5902927203159141,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337701614801063C0",
-      "fraction": 0.34240697067690196,
+      "id": "B337681592701063C0",
+      "fraction": 0.27360925920008294,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
+      "cause": "Survey footprint overlaps Staunton Street"
     },
     {
-      "id": "B337721618101063C1",
-      "fraction": 0.5201974698684273,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kau U Fong"
-    },
-    {
-      "id": "B337741613501063C0",
-      "fraction": 0.3561171810735694,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337751596401063C0",
-      "fraction": 0.9595792036545715,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Peel Street"
-    },
-    {
-      "id": "B337761608201063C0",
-      "fraction": 0.7988535744721331,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B337761614601063C0",
-      "fraction": 0.3115348444752596,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337771591801063C0",
-      "fraction": 0.6486769938550585,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Graham Street, Staunton Street"
-    },
-    {
-      "id": "B337781613401063C0",
-      "fraction": 0.5372942459001064,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337781619401063C0",
-      "fraction": 0.8140402187895226,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kau U Fong"
-    },
-    {
-      "id": "B337811608801063C0",
-      "fraction": 0.9937634271422531,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B337811614401063C0",
-      "fraction": 0.6699539071748477,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337831619101063C0",
-      "fraction": 0.9934975095494374,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kau U Fong"
-    },
-    {
-      "id": "B337841594201063C0",
-      "fraction": 0.8503482832530987,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Graham Street, Peel Street"
-    },
-    {
-      "id": "B337871592701063C0",
-      "fraction": 0.6072632453786493,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Graham Street"
-    },
-    {
-      "id": "B337871614201063C0",
+      "id": "B337931601601063C0",
       "fraction": 1.0,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
+      "cause": "Survey footprint overlaps Hollywood Road, Peel Street"
     },
     {
-      "id": "B337951612001063C0",
-      "fraction": 0.3090754350955761,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gough Street"
-    },
-    {
-      "id": "B337971610701063C0",
-      "fraction": 0.4963375769168933,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street, Gage Street"
-    },
-    {
-      "id": "B337971618701063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Kau U Fong"
-    },
-    {
-      "id": "B338081611701063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street, Gage Street, Gough Street"
-    },
-    {
-      "id": "B338131608401063C0",
-      "fraction": 0.9998200241650611,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street"
-    },
-    {
-      "id": "B338131613901063C0",
-      "fraction": 0.6712420890236201,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Aberdeen Street"
-    },
-    {
-      "id": "B338181607701063C0",
-      "fraction": 0.9987021104587102,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street"
-    },
-    {
-      "id": "B338261606601063C0",
-      "fraction": 0.6083921180162914,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street"
-    },
-    {
-      "id": "B338321605101063C0",
-      "fraction": 0.878034866679327,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street, Peel Street"
-    },
-    {
-      "id": "B338341602201063C0",
-      "fraction": 0.4531953565295589,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Peel Street"
-    },
-    {
-      "id": "B338451595501063C0",
-      "fraction": 0.4442532295582978,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lyndhurst Terrace"
-    },
-    {
-      "id": "B338651601001063C0",
-      "fraction": 0.3539116825593248,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street"
-    },
-    {
-      "id": "B338681600701063C0",
-      "fraction": 0.7798550615488169,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Gage Street"
-    },
-    {
-      "id": "B338821611401063C0",
-      "fraction": 0.810981782237192,
+      "id": "B338791614301063C0",
+      "fraction": 0.2962846064865047,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Wellington Street"
     },
     {
       "id": "B339051607602063C0",
-      "fraction": 0.4170846417349826,
+      "fraction": 0.23193782966869225,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Wellington Street"
     },
     {
-      "id": "B339551600602063C0",
-      "fraction": 0.26012984511687964,
+      "id": "B339061598501063C0",
+      "fraction": 0.28724368843017634,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Cochrane Street, Wellington Street"
-    },
-    {
-      "id": "B339561604001063C0",
-      "fraction": 0.6514055404683228,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B339661602501063C0",
-      "fraction": 0.21145508941249058,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cochrane Street, Wellington Street"
-    },
-    {
-      "id": "B339721603101063C0",
-      "fraction": 0.1991754646013223,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cochrane Street"
-    },
-    {
-      "id": "B339751601301063C0",
-      "fraction": 0.7714197291719821,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B339771598701063C0",
-      "fraction": 0.5268158729145951,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B339821600301063C0",
-      "fraction": 0.9462671486943001,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B339821604201063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Cochrane Street, Stanley Street"
-    },
-    {
-      "id": "B339901599201063C0",
-      "fraction": 0.48464347036533695,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B339981598001063C0",
-      "fraction": 0.4449999647333458,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
+      "cause": "Survey footprint overlaps Gage Street"
     },
     {
       "id": "B340001604802063C0",
-      "fraction": 1.0,
+      "fraction": 0.19292920566435157,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Cochrane Street, Stanley Street"
+      "cause": "Survey footprint overlaps Queen's Road Central, Stanley Street"
     },
     {
-      "id": "B340031597401063C0",
-      "fraction": 0.3770655010883358,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
-    },
-    {
-      "id": "B340051597001063C0",
-      "fraction": 0.846684042599679,
+      "id": "B340151593501063C0",
+      "fraction": 0.9493595122122029,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Wellington Street"
     },
     {
-      "id": "B340081596701063C0",
-      "fraction": 0.294263320891042,
-      "in_bounds": true,
+      "id": "B340331591001063C0",
+      "fraction": 0.3687377596107322,
+      "in_bounds": false,
       "cause": "Survey footprint overlaps Wellington Street"
     },
     {
-      "id": "B340101596301063C0",
-      "fraction": 0.6875405499264382,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Lyndhurst Terrace, Wellington Street"
-    },
-    {
-      "id": "B340181599002063C0",
-      "fraction": 0.3662385596734282,
+      "id": "B340501598201063C0",
+      "fraction": 0.20837743796337826,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Stanley Street"
     },
     {
-      "id": "B340401596801063C0",
-      "fraction": 0.48552001873108874,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Stanley Street"
-    },
-    {
-      "id": "B340681619001063C0",
-      "fraction": 0.9843815286353081,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B340721593001063C0",
-      "fraction": 0.9987953236769921,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Stanley Street"
-    },
-    {
-      "id": "B340721609301063C0",
-      "fraction": 0.3814920394088286,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen Victoria Street"
-    },
-    {
-      "id": "B340791592101063C0",
-      "fraction": 0.4139349258575278,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Stanley Street"
-    },
-    {
-      "id": "B340851591301063C0",
-      "fraction": 0.17704016203052475,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Stanley Street"
-    },
-    {
-      "id": "B340991603401063C0",
-      "fraction": 0.19525691110728027,
+      "id": "B342151611801063C0",
+      "fraction": 0.39894033582110644,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Pottinger Street"
-    },
-    {
-      "id": "B341011592002063C0",
-      "fraction": 0.2328043998044378,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Stanley Street"
-    },
-    {
-      "id": "B341011611501063C0",
-      "fraction": 0.16622963963476,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen Victoria Street"
-    },
-    {
-      "id": "B341051604001063C0",
-      "fraction": 0.3245810742552059,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Pottinger Street"
-    },
-    {
-      "id": "B341121609401063C0",
-      "fraction": 0.36990152749656946,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Queen Victoria Street"
-    },
-    {
-      "id": "B341301610801063C0",
-      "fraction": 0.9997886423729488,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B341341618702063C0",
-      "fraction": 0.28015975103309976,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Jubilee Street"
-    },
-    {
-      "id": "B341451613401063C0",
-      "fraction": 0.5869255361368555,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Queen Victoria Street"
-    },
-    {
-      "id": "B341631611201063C0",
-      "fraction": 0.5684161696817792,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central, Pottinger Street"
-    },
-    {
-      "id": "B341851603801063C0",
-      "fraction": 0.8156674924685035,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B341851608301063C0",
-      "fraction": 0.6658506330082758,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central, Pottinger Street"
-    },
-    {
-      "id": "B342111606801063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B342121597402063C0",
-      "fraction": 0.8935279338793056,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B342121604701063C0",
-      "fraction": 0.4986916497938364,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central"
-    },
-    {
-      "id": "B342201603601063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
     },
     {
       "id": "B342231619801063C0",
-      "fraction": 0.428562356165603,
+      "fraction": 0.23041512465778924,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Harbour View Street"
-    },
-    {
-      "id": "B342341609101063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B342351603201063C0",
-      "fraction": 0.9665538927589268,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Des Voeux Road Central"
-    },
-    {
-      "id": "B342491618101063C0",
-      "fraction": 0.1577157970693318,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central"
-    },
-    {
-      "id": "B342781599201063C0",
-      "fraction": 1.0,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Connaught Road Central, Des Voeux Road Central"
-    },
-    {
-      "id": "B343651592302063C0",
-      "fraction": 0.3436540439154382,
-      "in_bounds": true,
-      "cause": "Survey footprint overlaps Pedder Street"
+      "cause": "Survey footprint overlaps Harbour View Street"
     }
   ],
-  "over_30_percent_in_bounds": 337,
+  "over_30_percent_in_bounds": 18,
   "seams": [
     {
       "discarded_sheet": "11-SW-7B",
       "discarded_id": "B327761620002063C0",
       "kept_sheet": "11-SW-7D",
       "kept_id": "B327801619501063C0",
-      "overlap_fraction_of_larger": 0.9025
+      "overlap_fraction_of_larger": 0.9024
     }
   ]
 }

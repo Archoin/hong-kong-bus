@@ -17,7 +17,7 @@ for e in osm.findall('way')+osm.findall('node'):
         if len(points)<3:continue
         center=Polygon(points).buffer(0).centroid
     else:center=Point(project(e))
-    if not (-560<=center.x<=560 and -330<=center.y<=330):continue
+    if not (-700<=center.x<=700 and -412<=center.y<=412):continue
     i=int(tree.nearest(center));distance=center.distance(polys[i]);anchors.append({'name':name,'osm_id':e.attrib['id'],'osm_type':e.tag,'anchor':[center.x,center.y],'landsd_id':records[i]['id'],'distance_m':distance,'height':records[i]['height'],'pass':distance<=15,'note':'Nearest geometry only; a park/station POI does not identify a pavilion, gate or vent shaft.'})
 for name,index in [('Dried Seafood Street corner block',3)]:
     p=j['stops'][index]['curb'];center=Point(p[0],p[2]);i=int(tree.nearest(center));anchors.append({'name':name,'anchor':[center.x,center.y],'landsd_id':records[i]['id'],'distance_m':center.distance(polys[i]),'height':records[i]['height'],'note':'No named OSM corner-building anchor; stop curb proxy, unvalidated identity.'})

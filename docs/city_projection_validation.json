@@ -6,65 +6,65 @@
   "sheets": {
     "11-SW-7B": {
       "indexed": 809,
-      "median_dx_m": -0.9259877046522433,
-      "median_dz_m": -0.013521427654033857,
+      "median_dx_m": -1.5689625093771156,
+      "median_dz_m": 0.009680440065437779,
       "status": "margin sheet, insufficient evidence; unvalidated",
       "seam_duplicates": 1,
-      "osm_matches": 4,
-      "median_osm_overlap_fraction": 0.8142,
-      "median_centroid_offset_m": 1.5659,
-      "adjacent_offset_difference_m": 0.6332378780582236
+      "osm_matches": 3,
+      "median_osm_overlap_fraction": 0.8396,
+      "median_centroid_offset_m": 1.6013,
+      "adjacent_offset_difference_m": 1.3099165292610275
     },
     "11-SW-7D": {
       "indexed": 301,
-      "median_dx_m": -0.7723149744714988,
-      "median_dz_m": 0.39875601066081856,
+      "median_dx_m": -0.8846986080292254,
+      "median_dz_m": 0.6012790172793814,
       "status": "margin sheet, insufficient evidence; unvalidated",
       "seam_duplicates": 0,
-      "osm_matches": 4,
-      "median_osm_overlap_fraction": 0.8022,
-      "median_centroid_offset_m": 0.9312,
-      "adjacent_offset_difference_m": 0.7093976538775673
+      "osm_matches": 5,
+      "median_osm_overlap_fraction": 0.7814,
+      "median_centroid_offset_m": 1.227,
+      "adjacent_offset_difference_m": 1.0702476407215054
     },
     "11-SW-8A": {
       "indexed": 762,
-      "median_dx_m": -0.2936636648138631,
-      "median_dz_m": -0.04752905694735787,
+      "median_dx_m": -0.30258402605542756,
+      "median_dz_m": -0.3252327585564103,
       "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 206,
-      "median_osm_overlap_fraction": 0.7057,
-      "median_centroid_offset_m": 1.0607
+      "osm_matches": 175,
+      "median_osm_overlap_fraction": 0.7041,
+      "median_centroid_offset_m": 1.3757
     },
     "11-SW-8B": {
       "indexed": 168,
-      "median_dx_m": -0.47450218986496395,
-      "median_dz_m": -0.3555149981914383,
+      "median_dx_m": -0.6423929430059445,
+      "median_dz_m": -0.2840509527736117,
       "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 57,
-      "median_osm_overlap_fraction": 0.7166,
-      "median_centroid_offset_m": 1.237
+      "osm_matches": 55,
+      "median_osm_overlap_fraction": 0.7002,
+      "median_centroid_offset_m": 1.641
     },
     "11-SW-8C": {
       "indexed": 710,
-      "median_dx_m": -0.6606536841595414,
-      "median_dz_m": -0.30179861788207063,
+      "median_dx_m": -0.7158359937462251,
+      "median_dz_m": -0.455563180008113,
       "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 81,
-      "median_osm_overlap_fraction": 0.7118,
-      "median_centroid_offset_m": 1.2942
+      "osm_matches": 78,
+      "median_osm_overlap_fraction": 0.7107,
+      "median_centroid_offset_m": 1.7306
     },
     "11-SW-8D": {
       "indexed": 776,
-      "median_dx_m": -0.8817650683871108,
-      "median_dz_m": 0.2759345469960408,
+      "median_dx_m": -1.0358144978421109,
+      "median_dz_m": 0.270193537292613,
       "status": "validated",
       "seam_duplicates": 0,
-      "osm_matches": 116,
-      "median_osm_overlap_fraction": 0.6935,
-      "median_centroid_offset_m": 1.3802
+      "osm_matches": 96,
+      "median_osm_overlap_fraction": 0.692,
+      "median_centroid_offset_m": 1.7032
     }
   },
   "seams": [
@@ -73,7 +73,7 @@
       "discarded_id": "B327761620002063C0",
       "kept_sheet": "11-SW-7D",
       "kept_id": "B327801619501063C0",
-      "overlap_fraction_of_larger": 0.9025
+      "overlap_fraction_of_larger": 0.9024
     }
   ],
   "failed_sheets": []

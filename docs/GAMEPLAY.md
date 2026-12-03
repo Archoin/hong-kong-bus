@@ -94,7 +94,7 @@ An experiment-quality issue was found: dispatch generation originally consumed t
 
 ### Round 2 — twelve-stop district and driving-speed sensitivity
 
-The enlarged Sheung Wan–western Central graph now has twelve stops across 1,120 × 660 metres. The same six paired seeds were run at 18, 14 and 10 m/s player cruise speed; rivals remain at 14 m/s. Every run includes the 0.65-second door-opening grace, 0.25-second boarding and 0.17-second alighting. These are **abstract graph-time runs**, not physical driving or human playtests. They do not establish fun.
+The enlarged Sheung Wan–western Central graph now has twelve stops across 1,120 × 660 metres (the earlier 0.8× projection; the map is now 1:1, 1,400 × 824 m, and these runs have not been repeated at the new scale). The same six paired seeds were run at 18, 14 and 10 m/s player cruise speed; rivals remain at 14 m/s. Every run includes the 0.65-second door-opening grace, 0.25-second boarding and 0.17-second alighting. These are **abstract graph-time runs**, not physical driving or human playtests. They do not establish fun.
 
 | Player cruise | Mixed cash / deliveries | Express cash / deliveries | Dispatch cash / deliveries | Dispatch jobs |
 | --- | --- | --- | --- | --- |

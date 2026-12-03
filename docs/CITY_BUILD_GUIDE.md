@@ -24,7 +24,7 @@
 
 ## 2. Rules
 
-1. **Gameplay data stays in Godot.** `assets/map_data/district.json`, `scripts/district.gd` (`road_height`, `nearest_road`, `route`, stops…) and road collision are the source of truth. Do not change graph topology, stop order or the 0.8× horizontal projection to suit art. Road centrelines, widths and junctions are refitted to the surveyed buildings by owner decision (2026-11-19, [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md) §4); graph topology and routes stay.
+1. **Gameplay data stays in Godot.** `assets/map_data/district.json`, `scripts/district.gd` (`road_height`, `nearest_road`, `route`, stops…) and road collision are the source of truth. Do not change graph topology, stop order or the 1:1 horizontal projection to suit art (the projection moved from 0.8× to 1:1 by owner decision, 2026-12-02). Road centrelines, widths and junctions are refitted to the surveyed buildings by owner decision (2026-11-19, [CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md) §4); graph topology and routes stay.
 2. **Do not extend `tools/build_city.gd`'s building code.** Keep its `terrain()`, `roads()`, markings, rails and stop furniture; its `building()` output is replaced by blocks and then removed. It remains the fallback only for areas without a Lands Department sheet yet.
 3. **Source of building geometry = Lands Department meshes** (§3). Detail on top (§5) and landmark work (§6) are authored in Blender. Every export is reproducible by a script (`blender --background --python …`, like `tools/build_bus.py`); sources live under `tools/source/city/`, outputs under `assets/city/`.
 4. **1 unit = 1 m, Y up in Godot, floor height 3.0 m.** Mind the axis mapping (§8.2).
@@ -42,7 +42,7 @@
 
 **What we have.** Sheet `11-SW-8A` (non-textured glTF) is in the repo: `tools/map_source/landsd/raw/11-SW-8A_GLTF0.zip` (Git LFS; run `git lfs pull` after cloning). `python3 -I tools/city/landsd_index.py 11-SW-8A` extracts it to the git-ignored `tools/map_source/landsd/extracted/11-SW-8A/` and writes `assets/map_data/landsd_11-SW-8A_index.json` (id, game x/z, ground, height, tris, file). Provenance, SHA-256 and the download route are in `tools/map_source/landsd/SOURCE.md`; licence and attribution in `docs/ASSET_LICENSES.md`.
 
-**Coverage.** `11-SW-8A` covers the western half of the game map (game x −418…64, z −300…80): Western Market, Bonham Strand, Dried Seafood Street, much of the waterfront. The eastern half and the Hollywood / Man Mo / PMQ hills are in neighbouring 1:1000 sheets (expect roughly 3–5 sheets in total). Get each one **when the phase that needs it starts**.
+**Coverage.** `11-SW-8A` covers the western half of the game map (game x −523…80, z −375…100 at 1:1): Western Market, Bonham Strand, Dried Seafood Street, much of the waterfront. The eastern half and the Hollywood / Man Mo / PMQ hills are in neighbouring 1:1000 sheets (expect roughly 3–5 sheets in total). Get each one **when the phase that needs it starts**.
 
 **What the sheet contains.** 762 buildings, one glTF each (`BUILDING/<id>/<id>.gltf`), 376k triangles in total (median 249, max 19.6k; 23 buildings above 2,000). Heights: 493 below 30 m, 112 at 30–60 m, 130 at 60–100 m, 27 above 100 m. Real podium/tower steps, set-backs, pitched roofs, colonnades, some recessed windows. **Untextured, one material, vertex colour, no facade detail** (no balconies, AC units, signs, shopfronts). Also `INFRASTRUCTURE` (11) and `TERRAIN(TB)` (half the data): ignore both. Each building's root node matrix is in **HK1980 Grid** metres: translation = (Easting, ground height, −Northing); mesh local axes are x east, y north, z up. The conversion in `landsd_index.py` was validated against OSM footprints (median offset ≈0.5–1 m).
 
@@ -53,7 +53,7 @@
 ### Required conversion (geometry stays as is)
 
 1. **Material.** Each glTF has one default material and `COLOR_0`. Assign our atlas/toon material (§9) to every mesh. Add UVs only where the atlas needs them (box-projected walls with per-floor repeat); that is an attribute change, not simplification.
-2. **Scale.** Real heights, but our horizontal projection is **0.8×**: scale x/z by 0.8, keep y (as `landsd_index.py` and the preview did).
+2. **Scale.** **1:1** horizontally and vertically (owner decision 2026-12-02; previously 0.8× horizontal). Use survey x/y/z as metres without rescaling.
 3. **Ground.** Surveyed ground differs from our smoothed terrain (`D.road_height`). Snap each building's base to game terrain and add a foundation skirt (§8.2). Do not edit the walls.
 4. **Road clearance.** Never cut, trim or nudge a surveyed building; the roads adapt to the buildings ([CITY_GEOMETRY_GUIDE.md](CITY_GEOMETRY_GUIDE.md) §3–§4). Collision may be clipped by the carriageway; visuals are untouched. Reuse the Hollywood regression (−266, 32) and the physical driving run (§10).
 5. **Ignore** `INFRASTRUCTURE` and `TERRAIN(TB)`.

@@ -51,7 +51,7 @@ for cam_name, (eye, tgt) in CAMERAS.items():
             src = json.loads((ROOT / 'tools/source/city/blocks' / (b['name'] + '.json')).read_text())
             for row in src['buildings']:
                 raw, ids = read_mesh(row); base = row['ground']; low = min(p[2] for p in raw)
-                co = [(row['x'] + x * .8, -row['z'] + y * .8, base + z - low) for x, y, z in raw]
+                co = [(row['x'] + x, -row['z'] + y, base + z - low) for x, y, z in raw]
                 me = bpy.data.meshes.new('s'); me.from_pydata(co, [], [ids[i:i + 3] for i in range(0, len(ids), 3)]); me.update()
                 me.materials.append(mat); ob = bpy.data.objects.new('s', me); bpy.context.collection.objects.link(ob)
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 16; sc.cycles.device = 'CPU'

@@ -9,9 +9,9 @@ from shapely.geometry import Point, LineString, Polygon, box, shape
 from shapely.ops import unary_union, split, linemerge
 from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
-ORIGIN=(114.1515,22.2858); SCALE=.8
+ORIGIN=(114.1515,22.2858); SCALE=1.0
 XMET=111320*math.cos(math.radians(ORIGIN[1]))*SCALE; ZMET=111320*SCALE
-BOUNDS=(-560,-330,560,330); REGION=box(*BOUNDS)
+BOUNDS=(-700,-412,700,412); REGION=box(*BOUNDS)
 def project(lon,lat):return ((lon-ORIGIN[0])*XMET,(ORIGIN[1]-lat)*ZMET)
 def unproject(x,z):return ORIGIN[0]+x/XMET,ORIGIN[1]-z/ZMET
 root=ET.parse(ROOT/'tools/map_source/sheung_wan.osm').getroot()
@@ -63,7 +63,7 @@ for oid,t,ps in ways:
   continue
  if 'Bypass' in name:continue
  width=26 if name.startswith('Connaught') else 23 if name.startswith('Des Voeux') else 16 if "Queen's" in name else 13 if name in ['Hollywood Road','Bonham Strand','Wing Lok Street','Jervois Street'] else 11.5
- width=street_widths.get(name,{}).get('width',width)
+ width=street_widths.get(name,{}).get('old',width)
  for part in line_parts(clipped):
   # Keep source junction vertices; densify long edges for hillside conformity.
   ps=list(part.coords)
@@ -178,7 +178,7 @@ if street_fit:
  from shapely.strtree import STRtree
  fitted_lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in edges]
  fitted_tree=STRtree(fitted_lines)
- new_x=list(range(-560,561,2));new_z=list(range(-330,331,2));new_grid=[]
+ new_x=list(range(-700,701,2));new_z=list(range(-412,413,2));new_grid=[]
  for z in new_z:
   row=[]
   for x in new_x:
@@ -263,7 +263,7 @@ def shore_z(x):
  for a,b in zip(clean,clean[1:]):
   if a[0]<=x<=b[0]:return a[1]+(b[1]-a[1])*(x-a[0])/max(.01,b[0]-a[0])
  return clean[0][1] if x<clean[0][0] else clean[-1][1]
-shore=[[round(x,2),round(shore_z(x),2)] for x in range(-560,561,16)]
+shore=[[round(x,2),round(shore_z(x),2)] for x in range(-700,701,16)]
 # Stop sites are real places; service bays are projected to the nearest connected drivable street.
 sites=[
  ('Western Market','WESTERN',114.15044,22.28708,'market','Des Voeux'),
@@ -283,22 +283,39 @@ colors=['efb64b','5cd9dd','80c6ad','ea926d','e2b789','badd72','ed8fbd','d6da78',
 bay_failures=[]
 if street_fit:
  from ground_footprints import ground_footprint
- survey_rows=[r for f in (ROOT/'tools/source/city/blocks').glob('*.json') for r in json.loads(f.read_text())['buildings']]
+ from landsd_index import SHEETS
+ from check_projection import audit_seams
+ from export_blocks import footprint
+ indexed=[(s,r) for s in SHEETS for r in json.loads((ROOT/f'assets/map_data/landsd_{s}_index.json').read_text())['buildings']]
+ kept,_=audit_seams(indexed,[footprint(r) for _,r in indexed])
+ survey_rows=[indexed[i][1] for i in sorted(kept)]
  bay_polys=[ground_footprint(r) for r in survey_rows];bay_tree=STRtree(bay_polys)
  bay_carriageway=shape(street_fit['carriageway']).buffer(-.3)
-def bay_offset(x,z,left,width,desired,label):
- if not street_fit:return desired
- limit=max(0,width/2-1.55)
- offsets=[limit*k/max(1,math.ceil(limit/.05)) for k in range(math.ceil(limit/.05)+1)]
- valid=[]
- for offset in offsets:
-  p=Point(x+left[0]*offset,z+left[1]*offset)
-  tangent=(-left[1],left[0])
-  bus=Polygon([(p.x+tangent[0]*along+left[0]*across,p.y+tangent[1]*along+left[1]*across) for along,across in [(-3.1,-1.25),(-3.1,1.25),(3.1,1.25),(3.1,-1.25)]])
-  if p.distance(bay_polys[int(bay_tree.nearest(p))])>=2.5 and bay_carriageway.covers(bus):valid.append(offset)
- if valid:return min(valid,key=lambda v:abs(v-desired))
- bay_failures.append({'name':label,'reason':'No lateral bay with 2.5m building clearance and full bus/kerb clearance at preserved station'})
- return min(limit,max(0,desired))
+def bay_offset(x,z,left,width,desired,label,edge=None):
+ if not street_fit:return desired,x,z
+ def valid_at(px,pz):
+  limit=max(0,width/2-1.55)
+  offsets=[limit*k/max(1,math.ceil(limit/.05)) for k in range(math.ceil(limit/.05)+1)]
+  valid=[]
+  for offset in offsets:
+   p=Point(px+left[0]*offset,pz+left[1]*offset)
+   tangent=(-left[1],left[0])
+   bus=Polygon([(p.x+tangent[0]*along+left[0]*across,p.y+tangent[1]*along+left[1]*across) for along,across in [(-3.1,-1.25),(-3.1,1.25),(3.1,1.25),(3.1,-1.25)]])
+   if p.distance(bay_polys[int(bay_tree.nearest(p))])>=2.5 and bay_carriageway.covers(bus):valid.append(offset)
+  return valid
+ valid=valid_at(x,z)
+ if valid:return min(valid,key=lambda v:abs(v-desired)),x,z
+ if edge is not None:
+  ex,ez=edge['b'][0]-edge['a'][0],edge['b'][2]-edge['a'][2];elen=math.hypot(ex,ez)
+  if elen>1e-3:
+   tx,tz=ex/elen,ez/elen
+   for delta in sorted([d for d in range(-10,11,2) if d!=0],key=abs):
+    nx,nz=x+tx*delta,z+tz*delta
+    if Point(nx,nz).distance(LineString([(edge['a'][0],edge['a'][2]),(edge['b'][0],edge['b'][2])]))<0.5:
+     v2=valid_at(nx,nz)
+     if v2:return min(v2,key=lambda v:abs(v-desired)),nx,nz
+ bay_failures.append({'name':label,'reason':'No lateral bay with 2.5m building clearance and full bus/kerb clearance'})
+ return min(max(0,width/2-1.55),max(0,desired)),x,z
 stops=[]
 for idx,(name,short,lon,lat,zone,pref) in enumerate(sites):
  pt=Point(project(lon,lat)); candidates=[e for e in edges if pref in e['name']] or edges
@@ -311,7 +328,7 @@ for idx,(name,short,lon,lat,zone,pref) in enumerate(sites):
  # Make stop direction eastward on horizontal streets / northward on steep cross streets.
  if (abs(dx)>abs(dz) and dx<0) or (abs(dx)<=abs(dz) and dz>0):dx=-dx;dz=-dz
  left=(dz,-dx)
- offset=bay_offset(x,z,left,edge['width'],edge['width']/2-2.3,name)
+ offset,x,z=bay_offset(x,z,left,edge['width'],edge['width']/2-2.3,name,edge)
  pos=(x+left[0]*offset,z+left[1]*offset); curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
  stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width']})
 original_spawn=(baseline or json.loads((ROOT/'assets/map_data/district.json').read_text()))['spawn']
@@ -325,14 +342,17 @@ spawn_anchor=spawn_line.interpolate(spawn_line.project(spawn_point))
 spawn_distance=spawn_anchor.distance(spawn_point)
 spawn_offset=min(spawn_distance,spawn_edge['width']/2-2.3)
 spawn=[spawn_anchor.x+(spawn_point.x-spawn_anchor.x)*spawn_offset/max(spawn_distance,.0001),0,spawn_anchor.y+(spawn_point.y-spawn_anchor.y)*spawn_offset/max(spawn_distance,.0001)]
+spawn_tangent=stops[0]['tangent']
 if street_fit:
  anchor,k,station=relocate(baseline['spawn'],baseline['edges'],edges,terrain)
  e=edges[k];dx=e['b'][0]-e['a'][0];dz=e['b'][2]-e['a'][2];length=math.hypot(dx,dz)
+ if dx*stops[0]['tangent'][0]+dz*stops[0]['tangent'][2]<0:dx=-dx;dz=-dz
+ spawn_tangent=[dx/length,0,dz/length]
  side=1 if (baseline['spawn'][0]-baseline['edges'][k]['a'][0])*(-dz)+(baseline['spawn'][2]-baseline['edges'][k]['a'][2])*dx>=0 else -1
- offset=bay_offset(anchor[0],anchor[2],(-dz/length*side,dx/length*side),e['width'],max(0,e['width']/2-2.3),'Spawn')
- spawn=[anchor[0]-dz/length*offset*side,0,anchor[2]+dx/length*offset*side]
+ offset,ax,az=bay_offset(anchor[0],anchor[2],(-dz/length*side,dx/length*side),e['width'],max(0,e['width']/2-2.3),'Spawn',e)
+ spawn=[ax-dz/length*offset*side,0,az+dx/length*offset*side]
 spawn[1]=terrain(spawn[0],spawn[2])
-output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-t[0],-t[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
+output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
 (ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
 if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
@@ -356,9 +376,9 @@ W,H=1680,1100;im=Image.new('RGB',(W,H),'#142d3c');d=ImageDraw.Draw(im)
 fontpath='/System/Library/Fonts/Supplemental/Arial.ttf'
 try:font=ImageFont.truetype(fontpath,20);small=ImageFont.truetype(fontpath,16);title=ImageFont.truetype(fontpath,36)
 except:font=small=title=ImageFont.load_default()
-def pix(p):return (int(50+(p[0]+560)/1120*(W-100)),int(125+(p[1]+330)/660*(H-200)))
+def pix(p):return (int(50+(p[0]+700)/1400*(W-100)),int(125+(p[1]+412)/824*(H-200)))
 d.text((50,30),'HONG KONG BUS / GEOGRAPHIC REFERENCE ATLAS',fill='#ffe4a5',font=title)
-d.text((50,78),'Sheung Wan → western Central   |   OSM street & building geometry   |   1,120 × 660 game metres',fill='#b5d7da',font=font)
+d.text((50,78),'Sheung Wan → western Central   |   OSM street & building geometry   |   1,400 × 824 game metres',fill='#b5d7da',font=font)
 for b in buildings:d.polygon([pix(p) for p in b['points']],fill='#687777' if b['style']=='tenement' else '#6a919e')
 for e in edges:d.line([pix((e['a'][0],e['a'][2])),pix((e['b'][0],e['b'][2]))],fill='#e2ad62' if e['tram'] else '#9bb0ac',width=max(2,int(e['width']*.45)))
 d.line([pix(p) for p in shore],fill='#55c9d4',width=4)

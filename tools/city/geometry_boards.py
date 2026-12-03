@@ -20,5 +20,5 @@ def board(name,bounds,old=False):
         width=widths[e['name']]['old'] if old else e['width']
         d.line([p((e['a'][0],e['a'][2])),p((e['b'][0],e['b'][2]))],fill='#cf8855',width=max(1,round((width+.6)*scale)))
     d.rectangle((0,0,1440,58),fill='#20282d');d.text((24,15),name+' | survey grey · OSM cyan · carriageway + 0.3m amber',font=font,fill='white');im.save(OUT/(name+'.png'))
-board('roads_before',(-710,-480,710,480),True);board('roads_after',(-710,-480,710,480))
-for sheet,bounds in [('7B',(-710,-383,-522,99)),('7D',(-710,99,-522,480)),('8A',(-522,-383,78,99)),('8B',(78,-383,678,99)),('8C',(-522,99,78,581)),('8D',(78,99,678,581))]:board('overlay_'+sheet,bounds)
+board('roads_before',(-880,-592,880,592),True);board('roads_after',(-880,-592,880,592))
+for sheet,bounds in [('7B',(-880,-480,-650,124)),('7D',(-880,124,-650,592)),('8A',(-650,-480,98,124)),('8B',(98,-480,848,124)),('8C',(-650,124,98,726)),('8D',(98,124,848,726))]:board('overlay_'+sheet,bounds)

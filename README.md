@@ -32,7 +32,7 @@ On approach, click a destination group in the queue panel to run an express trip
 
 ## Included
 
-- One 1,120 × 660 m Sheung Wan–western Central district with **12 stops**, using actual OpenStreetMap street topology and building footprints. Its bounding area is **13×** the original map (roughly 10× useful land). Hills, waterfront, Western Market, Man Mo Temple, PMQ/Central destinations, shopfronts, signs, AC units, scaffolding and tram wires give routes distinct landmarks.
+- One 1,400 × 824 m Sheung Wan–western Central district at real 1:1 scale with **12 stops**, using actual OpenStreetMap street topology and building footprints. Its bounding area is about **20×** the original map. Hills, waterfront, Western Market, Man Mo Temple, PMQ/Central destinations, shopfronts, signs, AC units, scaffolding and tram wires give routes distinct landmarks.
 - Original Blender-built cream/red minibus, custom three-band toon shader, opening side door, brake lights, moving wheels, chassis lean, collision and rescue.
 - Clustered random passenger queues, persistent destinations, 19-seat default capacity, faster service, local/express boarding, timed group dispatch, comfort/commuter tips, and precise-stop rewards.
 - Moving original double-deck trams on the actual Des Voeux corridor; they stop for the player, while rivals yield to trams.

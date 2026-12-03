@@ -34,7 +34,7 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
     vertices=[];faces=[];colors=[];records=[];block_failures=[]
     for row in manifest['buildings']:
         raw,indices=read_mesh(row);base=row['ground'];low=min(p[2] for p in raw)
-        coords=[(row['x']+x*.8-cx,-row['z']+y*.8+cz,base+z-low-cy) for x,y,z in raw]
+        coords=[(row['x']+x-cx,-row['z']+y+cz,base+z-low-cy) for x,y,z in raw]
         mesh=bpy.data.meshes.new('Source');mesh.from_pydata(coords,[],[indices[i:i+3] for i in range(0,len(indices),3)]);mesh.update()
         original=bmesh.new();original.from_mesh(mesh);bpy.data.meshes.remove(mesh)
         # Inspect a throw-away BMesh; never weld, repair or reorient source faces.
@@ -65,10 +65,13 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
         skirt_faces=0
         for part in parts:
             for ring in part:
+                # Positive signed area in (x,z) is CCW in 2D, which maps to CW in Blender (x,-z)
+                # so outward normal requires reversing the horizontal edge order.
+                ccw=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(ring,ring[1:]))>0
                 for a,b in zip(ring,ring[1:]):
                     offset=len(vertices)
                     vertices.extend([(x-cx,-z+cz,y-cy) for x,z,y in [(a[0],a[1],row['skirt_bottom']),(b[0],b[1],row['skirt_bottom']),(b[0],b[1],base),(a[0],a[1],base)]])
-                    faces.append((offset,offset+1,offset+2,offset+3));colors.append(tint);skirt_faces+=2
+                    faces.append((offset,offset+3,offset+2,offset+1) if ccw else (offset,offset+1,offset+2,offset+3));colors.append(tint);skirt_faces+=2
         records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','ground_geometry','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'signed_volume':volume,'visual_cut':False,'skirt_triangles':skirt_faces,'output_triangles':len(source_faces)+skirt_faces,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
     attr=mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')

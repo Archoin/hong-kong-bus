@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def footprint(row):
     v,ids=read_mesh(row)
-    points=[(row['x']+x*.8,row['z']-y*.8) for x,y,z in v]
+    points=[(row['x']+x,row['z']-y) for x,y,z in v]
     faces=[Polygon([points[j] for j in ids[i:i+3]]) for i in range(0,len(ids),3)]
     return unary_union([p for p in faces if p.area>1e-6]).buffer(0)
 
@@ -56,7 +56,7 @@ def main():
     lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in data['edges']]
     roads=unary_union([l.buffer(e['width']/2+.3,cap_style=1) for l,e in zip(lines,data['edges'])]);road_tree=STRtree(lines)
     if 'carriageway' in data:roads=shape(data['carriageway']).buffer(.3)
-    bounds=box(-560,-330,560,330);region=box(-710,-480,710,480)
+    bounds=box(-700,-412,700,412);region=box(-880,-592,880,592)
     selected=[i for i in sorted(kept) if polys[i].intersects(region)]
     # Connected parcels split by carriageways; grid splits only oversized components.
     groups=polygons(unary_union([polys[i].buffer(2) for i in selected]).difference(roads))
