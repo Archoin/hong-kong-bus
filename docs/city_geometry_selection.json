@@ -4,8 +4,8 @@
   "blocks": 171,
   "in_bounds": 1819,
   "in_bounds_area": 549729.8197854726,
-  "in_bounds_road_loss_area": 11459.122059849366,
-  "in_bounds_road_loss_fraction": 0.02084500721521927,
+  "in_bounds_road_loss_area": 11352.881811433374,
+  "in_bounds_road_loss_fraction": 0.02065174819125464,
   "over_15_percent": [
     {
       "id": "B330141623501063C0",
@@ -27,7 +27,7 @@
     },
     {
       "id": "B332871624601063C0",
-      "fraction": 0.22752442788954697,
+      "fraction": 0.19989062953214554,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Pound Lane"
     },
@@ -60,6 +60,12 @@
       "fraction": 0.22114092003036756,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Hospital Road"
+    },
+    {
+      "id": "B332751614301063C0",
+      "fraction": 0.36539039370528237,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Po Hing Fong"
     },
     {
       "id": "B333771615201063C0",
@@ -123,13 +129,13 @@
     },
     {
       "id": "B336971599501063C0",
-      "fraction": 0.9078024856873278,
+      "fraction": 0.9078024856873279,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
     {
       "id": "B336981600101063C0",
-      "fraction": 0.5012243589085443,
+      "fraction": 0.5012243588884437,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
@@ -159,7 +165,7 @@
     },
     {
       "id": "B337541594001063C0",
-      "fraction": 0.21590580209129517,
+      "fraction": 0.21590580209116383,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
@@ -201,7 +207,7 @@
     },
     {
       "id": "B339051607602063C0",
-      "fraction": 0.23193782966869225,
+      "fraction": 0.2300305107124293,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Wellington Street"
     },
@@ -248,7 +254,7 @@
       "cause": "Survey footprint overlaps Harbour View Street"
     }
   ],
-  "over_30_percent_in_bounds": 18,
+  "over_30_percent_in_bounds": 19,
   "seams": [
     {
       "discarded_sheet": "11-SW-7B",

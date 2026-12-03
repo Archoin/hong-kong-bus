@@ -42,7 +42,7 @@ On approach, click a destination group in the queue panel to run an express trip
 - Three upgrade lines (capacity, acceleration/top speed, boarding speed) and a purchasable/equippable Jade Express variant with 23 base seats and a quicker engine. Upgrades transfer between both buses.
 - Original synthesized engine, horn, bells, boarding and fare sounds, plus an original instrumental loop.
 
-Street alignment and footprint shapes come from geographic data, but roads are widened, horizontal distances compressed, and terrain smoothed for arcade driving. Architecture uses surveyed Lands Department building meshes; traffic directions and bus stop placement are adapted for free routing. The Jade Express shares the base body mesh with a different livery and specifications. This slice is local single-player with AI; it does not implement multiplayer, a campaign, scheduled traffic simulation, or a full vehicle collection.
+Street alignment and footprint shapes come from geographic data, but roads are widened, horizontal distances compressed, and terrain smoothed for arcade driving. Architecture uses surveyed Lands Department building meshes; traffic directions are adapted for free routing. The 12 stops sit on real Transport Department bus and green-minibus stop points (`tools/map_source/td_stops/`), on the side of the road the real stop serves. The Jade Express shares the base body mesh with a different livery and specifications. This slice is local single-player with AI; it does not implement multiplayer, a campaign, scheduled traffic simulation, or a full vehicle collection.
 
 ## City build review
 
@@ -110,5 +110,7 @@ The macOS build is locally ad-hoc signed for review, not notarized for public di
 ## Geographic attribution
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Terrain: Copernicus DEM via [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api), adapted for gameplay. Original source data and the importer are retained under `tools/map_source/` and `tools/import_map.py`. Reference street photographs are linked in the atlas; they are not shipped as game textures.
+
+Bus stop data: © Transport Department, HKSAR Government, via DATA.GOV.HK; source and terms in `tools/map_source/td_stops/SOURCE.md`.
 
 3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. The six non-textured sheets 11-SW-7B, 7D, 8A, 8B, 8C and 8D are retained in Git LFS; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.

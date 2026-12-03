@@ -82,6 +82,8 @@ func run():
 				stop=best
 			game.player.reset_at(game.D.STOP_POS[stop])
 		game._process(.1)
+		# Trams move in physics; step them too so rivals do not queue behind frozen trams.
+		game.trams._physics_process(.1)
 	game._process(.2)
 	check(game.state=="results","full 180-second match reaches results")
 	check(game.race.delivered>0,"full shift delivers passengers")

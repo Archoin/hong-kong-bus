@@ -30,7 +30,7 @@ def main():
         values=sorted(measurements[name]);n=len(values);median=statistics.median(values) if n else None
         q=statistics.quantiles(values,n=4,method='inclusive') if n>1 else [median]*3
         row={'n':n,'median':median,'p25':q[0],'p75':q[2]};report[name]=row
-        floor=12.0 if name.startswith('Des Voeux') else 6.9 # First +0.5m driving-floor trial, guide step 3
+        floor=12.0 if name.startswith('Des Voeux') else 0.0 # Tram streets only; no general minimum width
         valid=n>=5 and median>=6 and median/old[name]<=1.3
         width=min(old[name],max(floor,median-3.6)) if valid else old[name]
         widths[name]={'old':old[name],'width':round(width,3),'floor':floor,'measurement':row,'reason':'measured gap minus two 1.8m pavements' if valid else 'insufficient or outlier measurements; retained'}

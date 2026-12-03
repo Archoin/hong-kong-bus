@@ -8,6 +8,8 @@ class StreetFitTests(unittest.TestCase):
         self.assertEqual(r['district_sha256'],hashlib.sha256((ROOT/'assets/map_data/district.json').read_bytes()).hexdigest())
         self.assertTrue(r['topology_identical'])
         self.assertTrue(r['stop_order_and_streets'])
+        # Every bay sits on its real Transport Department stop (tools/map_source/td_stops).
+        self.assertLessEqual(r['td_stop_max_distance'],5.0,r['td_stops'])
         self.assertLessEqual(r['max_node_move'],5.5)
         self.assertEqual(r['widened_edges'],[])
         self.assertTrue(all(abs(x['fraction'])<.06 for x in r['routes']),r['route_failures'])

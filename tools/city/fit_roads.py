@@ -11,9 +11,9 @@ from ground_footprints import ground_footprint
 from landsd_index import SHEETS
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--floor',type=float,default=6.9);parser.add_argument('--fillet-radius',type=float,default=8);parser.add_argument('--fillet-shape',choices=['circle','void'],default='void')
+    parser=argparse.ArgumentParser();parser.add_argument('--fillet-radius',type=float,default=8);parser.add_argument('--fillet-shape',choices=['circle','void'],default='void')
     args=parser.parse_args()
-    if not 6.0<=args.floor<=8.5 or not 3<=args.fillet_radius<=8:parser.error('Limits: floor 6.0–8.5, fillets 3–8')
+    if not 3<=args.fillet_radius<=8:parser.error('Limits: fillets 3–8')
     source_path=ROOT/'tools/source/city/road_baseline.json'
     data=json.loads(source_path.read_text())
     indexed=[(s,r) for s in SHEETS for r in json.loads((ROOT/f'assets/map_data/landsd_{s}_index.json').read_text())['buildings']]
@@ -59,21 +59,25 @@ def main():
         l_med=statistics.median(left_hits) if left_hits else None
         r_med=statistics.median(right_hits) if right_hits else None
         gap=(l_med+r_med) if (l_med is not None and r_med is not None) else None
-        old=e['width'];floor=12 if e['tram'] else args.floor;offset=0.0;width=old
+        # No general minimum width: streets follow the measured survey gap.
+        # Tram streets keep a 12m minimum for the twin track.
+        old=e['width'];floor=12 if e['tram'] else 0.0;offset=0.0;width=old
         max_shift=5.0
         if l_med is not None and r_med is not None:
             offset=max(-max_shift,min(max_shift,(l_med-r_med)/2))
             avail=min(l_med-offset,r_med+offset)
-            width=min(old,max(gap-3.6 if gap<=old*1.3 else old,min(floor,max(4.8,2*avail-.6))))
+            preferred=gap-3.6 if gap<=old*1.3 else old
+            width=min(old,max(preferred,min(floor,max(4.8,2*avail-.6))))
             width=min(width,max(4.8,2*avail-.6))
             if gap-.6<5:tight.append({'edge':k,'street':e['name'],'gap':gap})
         elif l_med is not None:
-            need=max(0.0,min(old,floor)/2+.4-l_med)
+            # One-sided: only tram streets shift away from the wall to fit their minimum.
+            need=max(0.0,min(old,floor)/2+.4-l_med) if floor else 0.0
             offset=-min(max_shift,need)
             avail=l_med-offset
             width=min(old,max(4.8,2*avail-.6))
         elif r_med is not None:
-            need=max(0.0,min(old,floor)/2+.4-r_med)
+            need=max(0.0,min(old,floor)/2+.4-r_med) if floor else 0.0
             offset=min(max_shift,need)
             avail=r_med+offset
             width=min(old,max(4.8,2*avail-.6))
@@ -109,7 +113,7 @@ def main():
         fill=neighborhood.convex_hull.intersection(p.buffer(radius)).difference(void_obstacles.buffer(.3))
         junctions.append({'node':node,'radius':radius,'geometry':mapping(fill),'triangles':[[list(v) for v in t.exterior.coords[:3]] for t in __import__('shapely').constrained_delaunay_triangles(fill).geoms]})
     corridor=unary_union(strips+[__import__('shapely').geometry.shape(j['geometry']) for j in junctions])
-    result={'carriageway':mapping(corridor),'junctions':junctions,'parameters':{'floor':args.floor,'fillet_radius':args.fillet_radius,'fillet_shape':args.fillet_shape},'version':3,'edges':fits,'nodes':nodes,'baseline':'tools/source/city/road_baseline.json'}
+    result={'carriageway':mapping(corridor),'junctions':junctions,'parameters':{'fillet_radius':args.fillet_radius,'fillet_shape':args.fillet_shape},'version':3,'edges':fits,'nodes':nodes,'baseline':'tools/source/city/road_baseline.json'}
     (ROOT/'assets/map_data/street_fit.json').write_text(json.dumps(result,indent=2)+'\n')
     report={'samples':samples,'tight':tight,'edges_moved_over_2m':moved,'max_node_move':max(math.dist((data['nodes'][int(n)][0],data['nodes'][int(n)][2]),p) for n,p in nodes.items()),'edge_count':len(edges),'node_count':len(nodes)}
     (ROOT/'docs/street_fit_measurements.json').write_text(json.dumps(report,indent=2)+'\n')

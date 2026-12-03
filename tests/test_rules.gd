@@ -63,7 +63,8 @@ func _initialize():
 	# diagonal streets. Each leg must lie wholly on one recorded road segment;
 	# checking endpoints alone would allow cutting across a city block.
 	# Stops are lane/bay targets, not centerline nodes: only the first/last
-	# leg may connect to its exact nearest-road projection, within eight metres.
+	# leg may connect to its exact nearest-road projection, within eight metres
+	# or half the stop's carriageway width (kerb bays on wide trunk roads).
 	var diagonal_edges := 0
 	for edge in D.road_segments():
 		if absf(edge.a.x-edge.b.x)>1 and absf(edge.a.z-edge.b.z)>1: diagonal_edges+=1
@@ -79,9 +80,9 @@ func _initialize():
 			for point in path:
 				var bay_connector := false
 				if previous==D.STOP_POS[a]:
-					bay_connector=point.distance_to(D.nearest_road(previous))<=.4 and previous.distance_to(point)<=8.0
+					bay_connector=point.distance_to(D.nearest_road(previous))<=.4 and previous.distance_to(point)<=bay_reach(previous)
 				if point==D.STOP_POS[b]:
-					bay_connector=bay_connector or (previous.distance_to(D.nearest_road(point))<=.4 and previous.distance_to(point)<=8.0)
+					bay_connector=bay_connector or (previous.distance_to(D.nearest_road(point))<=.4 and previous.distance_to(point)<=bay_reach(point))
 				check(bay_connector or leg_on_road(previous,point),"route %d to %d follows roads or its short bay connector"%[a,b])
 				total+=previous.distance_to(point)
 				previous=point
@@ -99,3 +100,6 @@ func leg_on_road(a: Vector3, b: Vector3) -> bool:
 	for edge in D.road_segments():
 		if point_on_segment(a,edge.a,edge.b) and point_on_segment(b,edge.a,edge.b): return true
 	return false
+
+func bay_reach(stop: Vector3) -> float:
+	return maxf(8.0,float(D._closest(stop).edge.width)/2.0+.5)

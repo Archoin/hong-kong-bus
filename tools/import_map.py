@@ -265,19 +265,22 @@ def shore_z(x):
  return clean[0][1] if x<clean[0][0] else clean[-1][1]
 shore=[[round(x,2),round(shore_z(x),2)] for x in range(-700,701,16)]
 # Stop sites are real places; service bays are projected to the nearest connected drivable street.
+# Each game stop is a real Transport Department stop (tools/map_source/td_stops).
+# (game name, short label, TD stop id, zone, road the stop point sits on)
 sites=[
- ('Western Market','WESTERN',114.15044,22.28708,'market','Des Voeux'),
- ('Macau Ferry Terminal','FERRY',114.15165,22.28805,'harbour','Chung Kong'),
- ('Waterfront Park','WATERFRONT',114.14555,22.28875,'harbour','Western Fire'),
- ('Dried Seafood Street','SEAFOOD',114.14710,22.28765,'market','Des Voeux'),
- ('Bonham Strand','BONHAM',114.14950,22.28615,'market','Bonham'),
- ('Hollywood Road Park','HOLLYWOOD',114.14775,22.28545,'heritage','Hollywood'),
- ('Cat Street / Lok Ku','CAT ST',114.14920,22.28475,'heritage','Lok Ku'),
- ('Man Mo Temple','MAN MO',114.15018,22.28410,'heritage','Hollywood'),
- ('PMQ / Aberdeen St','PMQ',114.15220,22.28360,'creative','Aberdeen'),
- ('Central Market','CENTRAL',114.15545,22.28425,'business','Des Voeux'),
- ('SoHo / Gage Street','SOHO',114.15365,22.28300,'nightlife','Gage'),
- ('Sheung Wan Station','MTR',114.15270,22.28635,'business','Des Voeux')]
+ ('Western Market','WESTERN','3024','market','Connaught Road West'),
+ ('Macau Ferry Terminal','FERRY','1499','harbour','Connaught Road Central'),
+ ('Waterfront Park','WATERFRONT','12875','harbour','Connaught Road West'),
+ ('Dried Seafood Street','SEAFOOD','624','market','Des Voeux Road West'),
+ ('Bonham Strand','BONHAM','323',"market","Queen's Road Central"),
+ ('Hollywood Road Park','HOLLYWOOD','1507','heritage','Hollywood Road'),
+ ('Cat Street / Lok Ku','CAT ST','1508','heritage','Hollywood Road'),
+ ('Man Mo Temple','MAN MO','1509','heritage','Hollywood Road'),
+ ('PMQ / Aberdeen St','PMQ','1511','creative','Hollywood Road'),
+ ('Central Market','CENTRAL','8001','business','Des Voeux Road Central'),
+ ('SoHo / Gage Street','SOHO','20003519','nightlife',"Queen's Road Central"),
+ ('Sheung Wan Station','MTR','8010','business','Des Voeux Road Central')]
+td_stops={str(r['stop_id']):r for r in json.loads((ROOT/'tools/map_source/td_stops/stops_in_bounds.json').read_text())['stops']}
 colors=['efb64b','5cd9dd','80c6ad','ea926d','e2b789','badd72','ed8fbd','d6da78','aa9fe3','ff9175','d98bcc','87b9e8']
 # Choose lateral bay position at the unchanged along-road station.
 bay_failures=[]
@@ -316,41 +319,31 @@ def bay_offset(x,z,left,width,desired,label,edge=None):
      if v2:return min(v2,key=lambda v:abs(v-desired)),nx,nz
  bay_failures.append({'name':label,'reason':'No lateral bay with 2.5m building clearance and full bus/kerb clearance'})
  return min(max(0,width/2-1.55),max(0,desired)),x,z
+def edge_line(e):return LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])])
 stops=[]
-for idx,(name,short,lon,lat,zone,pref) in enumerate(sites):
- pt=Point(project(lon,lat)); candidates=[e for e in edges if pref in e['name']] or edges
- edge=min(candidates,key=lambda e:LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).distance(pt))
- a=edge['a'];b=edge['b'];line=LineString([(a[0],a[2]),(b[0],b[2])]);q=line.interpolate(line.project(pt));x,z=q.coords[0]
- if street_fit:
-  anchor,k,station=relocate(baseline['stops'][idx]['position'],baseline['edges'],edges,terrain,pref)
-  edge=edges[k];a=edge['a'];b=edge['b'];x,z=anchor[0],anchor[2]
+for idx,(name,short,stop_id,zone,road) in enumerate(sites):
+ real=td_stops[stop_id];rx,rz=project(real['lon'],real['lat']);pt=Point(rx,rz)
+ candidates=[e for e in edges if e['name']==road]
+ assert candidates,f'{name}: road {road} is not in the game network'
+ edge=min(candidates,key=lambda e:edge_line(e).distance(pt))
+ a=edge['a'];b=edge['b'];line=edge_line(edge);q=line.interpolate(line.project(pt));x,z=q.coords[0]
  dx=b[0]-a[0];dz=b[2]-a[2];length=math.hypot(dx,dz);dx/=length;dz/=length
- # Make stop direction eastward on horizontal streets / northward on steep cross streets.
- if (abs(dx)>abs(dz) and dx<0) or (abs(dx)<=abs(dz) and dz>0):dx=-dx;dz=-dz
+ # Hong Kong drives on the left: travel so the real stop's kerb is on the left.
+ if (rx-x)*dz-(rz-z)*dx<0:dx=-dx;dz=-dz
  left=(dz,-dx)
  offset,x,z=bay_offset(x,z,left,edge['width'],edge['width']/2-2.3,name,edge)
  pos=(x+left[0]*offset,z+left[1]*offset); curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
- stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width']})
-original_spawn=(baseline or json.loads((ROOT/'assets/map_data/district.json').read_text()))['spawn']
-spawn=stops[0]['position'][:];t=stops[0]['tangent'];spawn=[spawn[0]-t[0]*14,spawn[1],spawn[2]-t[2]*14];spawn[0]-=t[2]*5.5;spawn[2]+=t[0]*5.5;spawn[1]=terrain(spawn[0],spawn[2])
-# Preserve the spawn's along-road station; bring its old wide-road pullout
-# laterally inside the new carriageway with the same clearance as stop bays.
-spawn_point=Point(original_spawn[0],original_spawn[2])
-spawn_edge=min(edges,key=lambda e:LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).distance(spawn_point))
-spawn_line=LineString([(spawn_edge['a'][0],spawn_edge['a'][2]),(spawn_edge['b'][0],spawn_edge['b'][2])])
-spawn_anchor=spawn_line.interpolate(spawn_line.project(spawn_point))
-spawn_distance=spawn_anchor.distance(spawn_point)
-spawn_offset=min(spawn_distance,spawn_edge['width']/2-2.3)
-spawn=[spawn_anchor.x+(spawn_point.x-spawn_anchor.x)*spawn_offset/max(spawn_distance,.0001),0,spawn_anchor.y+(spawn_point.y-spawn_anchor.y)*spawn_offset/max(spawn_distance,.0001)]
-spawn_tangent=stops[0]['tangent']
-if street_fit:
- anchor,k,station=relocate(baseline['spawn'],baseline['edges'],edges,terrain)
- e=edges[k];dx=e['b'][0]-e['a'][0];dz=e['b'][2]-e['a'][2];length=math.hypot(dx,dz)
- if dx*stops[0]['tangent'][0]+dz*stops[0]['tangent'][2]<0:dx=-dx;dz=-dz
- spawn_tangent=[dx/length,0,dz/length]
- side=1 if (baseline['spawn'][0]-baseline['edges'][k]['a'][0])*(-dz)+(baseline['spawn'][2]-baseline['edges'][k]['a'][2])*dx>=0 else -1
- offset,ax,az=bay_offset(anchor[0],anchor[2],(-dz/length*side,dx/length*side),e['width'],max(0,e['width']/2-2.3),'Spawn',e)
- spawn=[ax-dz/length*offset*side,0,az+dx/length*offset*side]
+ stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width'],
+  'td_stop':{'id':stop_id,'kind':real['kind'],'name_en':real['name_en'],'name_zh':real['name_zh'],'routes':real['routes'],'point':[round(rx,2),round(rz,2)],'bay_distance_m':round(math.hypot(pos[0]-rx,pos[1]-rz),2)}})
+# Spawn 20m behind the first stop on the same road, in the same kerb lane, facing the bay.
+t=stops[0]['tangent'];back=Point(stops[0]['position'][0]-t[0]*20,stops[0]['position'][2]-t[2]*20)
+spawn_edge=min([e for e in edges if e['name']==stops[0]['street']],key=lambda e:edge_line(e).distance(back))
+spawn_line=edge_line(spawn_edge);spawn_anchor=spawn_line.interpolate(spawn_line.project(back))
+ex=spawn_edge['b'][0]-spawn_edge['a'][0];ez=spawn_edge['b'][2]-spawn_edge['a'][2];length=math.hypot(ex,ez);ex/=length;ez/=length
+if ex*t[0]+ez*t[2]<0:ex=-ex;ez=-ez
+spawn_tangent=[ex,0,ez];left=(ez,-ex)
+offset,ax,az=bay_offset(spawn_anchor.x,spawn_anchor.y,left,spawn_edge['width'],spawn_edge['width']/2-2.3,'Spawn',spawn_edge)
+spawn=[ax+left[0]*offset,0,az+left[1]*offset]
 spawn[1]=terrain(spawn[0],spawn[2])
 output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
 (ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
@@ -364,6 +357,7 @@ for constant,key in [('STOP_POS','position'),('STOP_CURBS','curb'),('STOP_TANGEN
  value='['+','.join('Vector3('+','.join(map(str,stop[key]))+')' for stop in stops)+']'
  text=re.sub(r'^const '+constant+r' = .*$',lambda m:'const '+constant+' = '+value,text,flags=re.M)
 text=re.sub(r'^const SPAWN_POSITION = .*$',lambda m:'const SPAWN_POSITION = Vector3('+','.join(map(str,spawn))+')',text,flags=re.M)
+text=re.sub(r'^const SPAWN_HEADING = .*$',lambda m:'const SPAWN_HEADING = '+repr(output['spawn_heading']),text,flags=re.M)
 script.write_text(text)
 
 print('Map:',len(verts3),'nodes,',len(edges),'edges,',len(buildings),'building footprints,',len(flyovers),'flyover pieces')

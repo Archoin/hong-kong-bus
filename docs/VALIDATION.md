@@ -1,3 +1,41 @@
+# Real bus stops — 2026-12-03
+
+The 12 stops were moved from hand-picked landmark coordinates to real Transport Department stop points (DATA.GOV.HK routes-and-fares GeoJSON; 71 franchised-bus and 30 green-minibus stops fall inside the map). Game names and zones are unchanged; each stop records its TD ID, bilingual name and routes in `district.json`.
+
+| Game stop | TD stop | Road | Bay to real point |
+|---|---|---|---:|
+| Western Market | 3024 Western Market | Connaught Road West | 0.1 m |
+| Macau Ferry Terminal | 1499 Macao Ferry | Connaught Road Central | 0.8 m |
+| Waterfront Park | 12875 Western Fire Services Street | Connaught Road West | 1.3 m |
+| Dried Seafood Street | 624 Ko Shing Street | Des Voeux Road West | 0.7 m |
+| Bonham Strand | 323 Sheung Wan Civic Centre | Queen's Road Central | 4.0 m |
+| Hollywood Road Park | 1507 Hollywood Road Park | Hollywood Road | 2.5 m |
+| Cat Street / Lok Ku | 1508 Lok Ku Road | Hollywood Road | 1.1 m |
+| Man Mo Temple | 1509 Man Mo Temple | Hollywood Road | 1.6 m |
+| PMQ / Aberdeen St | 1511 Peel Street | Hollywood Road | 0.8 m |
+| Central Market | 8001 Central Market | Des Voeux Road Central | 1.6 m |
+| SoHo / Gage Street | 20003519 (green minibus) Queen's Road Central near Peel Street | Queen's Road Central | 0.4 m |
+| Sheung Wan Station | 8010 Sheung Wan Station | Des Voeux Road Central | 0.0 m |
+
+Results on the 1:1 map, same seed (`express/20261113`):
+
+- Bays: 0 bay failures (PMQ failed before); every bay and the spawn ≥2.5 m from ground occupancy (minimum 2.61 m); every bus box inside the carriageway with 0.3 m kerb margin.
+- Routes: 0 of 66 stop pairs beyond ±3% between baseline and fitted graphs (5 before). The check now uses the same stop points on both graphs.
+- Rendered driving trial: **23 deliveries / 0 collisions / 0 recoveries**, 2,233 m driven (before: 30 / 23 / 10, 1,406 m). Headless fixed-60 run: 31 / 0 / 0. Fewer deliveries reflect longer real stop spacing; the 48 / 0 / 0 baseline was the 0.8× map.
+- Tests: rules, gameplay systems, gameplay, city blocks and street-fit pass. Two test changes: the bay connector limit is now max(8 m, half the stop's road width + 0.5 m), since kerb bays on 20–26 m trunk roads are 8–11 m from the centreline; the accelerated full-shift test now steps trams, which previously stayed frozen and held rivals indefinitely. `test_city_collision` still fails with "Missing courtyard/concavity probes" (unchanged, unrelated to stops).
+- Landmark audit unchanged at 3 distance failures; only the Dried Seafood stop-curb proxy entry moved with its stop.
+
+## 6.9 m width floor removed — 2026-12-03 (owner decision)
+
+`fit_roads.py` no longer has a `--floor` minimum width; non-tram streets take the measured gap minus two 1.8 m pavements, clamped to wall clearance. Tram streets keep 12 m. Streets below 6.9 m are no longer a failure gate.
+
+- 259 of 2,481 non-tram segments narrowed (median 5.05 m), none widened; 6 centreline offsets changed (one-sided streets no longer shift to make room for the floor). Segments under 5 m: 251 (was 142). Narrowest: Burd Street 2.25 m; three Burd Street segments are now narrower than the 2.5 m bus.
+- Full `tools/city/build.sh` rebuild: 43 blocks re-exported, 128 unchanged; all collision scenes reassembled. 0 collision/height/stop failures; 0 bay failures; 0 of 66 routes beyond ±3%.
+- Driving trial `express/20261113`: headless 31 / 0 / 0, rendered 31 / 0 / 0 (its route stays on trunk roads, whose widths did not change).
+- Tests: all suites pass except the unchanged `test_city_collision` courtyard-probe failure.
+
+---
+
 # City geometry v2 — review gate, 2026-11-19
 
 The map has been rebuilt from six local LandsD sheets, with **2,539 surveyed buildings in 117 blocks**. This is a geometry review candidate. **Acceptance is not green:** road loss, surveyed height retention, several landmark anchors and the full-bus driving baseline still fail. No facade, hero, lighting, shader or atmosphere work was started.

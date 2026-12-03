@@ -2,7 +2,7 @@
   "buildings": 2518,
   "blocks": 171,
   "triangles": 1824103,
-  "glb_bytes": 204066568,
+  "glb_bytes": 204065708,
   "largest_block": {
     "name": "block_8_6",
     "path": "res://assets/city/blocks/block_8_6.glb",
@@ -84,10 +84,6 @@
       "depth": 5.46108470397663
     },
     {
-      "id": "B336791612401063C0",
-      "depth": 5.04511925052811
-    },
-    {
       "id": "B337601651901063C0",
       "depth": 5.863692885080054
     },
@@ -115,80 +111,80 @@
   "stops": [
     {
       "name": "Western Market",
-      "building_gap": 8.603399497334532,
-      "nearest": "B335691650401063C0",
+      "building_gap": 2.8701396029456983,
+      "nearest": "B334771652901063C0",
       "pass": true
     },
     {
       "name": "Macau Ferry Terminal",
-      "building_gap": 14.98989705138935,
-      "nearest": "B336871654501063C0",
+      "building_gap": 7.417666684220393,
+      "nearest": "B336071657401063C0",
       "pass": true
     },
     {
       "name": "Waterfront Park",
-      "building_gap": 57.09209688452831,
+      "building_gap": 56.03145719960038,
       "nearest": "B330921659801063C0",
       "pass": true
     },
     {
       "name": "Dried Seafood Street",
-      "building_gap": 3.722457878045836,
-      "nearest": "B331991654601063C0",
+      "building_gap": 2.606029142442841,
+      "nearest": "B330271652902063C0",
       "pass": true
     },
     {
       "name": "Bonham Strand",
-      "building_gap": 4.147612442709018,
-      "nearest": "B334281641502063C0",
+      "building_gap": 3.4356425703521274,
+      "nearest": "B334031633801063C0",
       "pass": true
     },
     {
       "name": "Hollywood Road Park",
-      "building_gap": 3.849192252927898,
-      "nearest": "B332791630801063C0",
+      "building_gap": 7.342071617756063,
+      "nearest": "B332461629202063C0",
       "pass": true
     },
     {
       "name": "Cat Street / Lok Ku",
-      "building_gap": 7.392237290483392,
-      "nearest": "B333701625401063C0",
+      "building_gap": 4.1293039853556515,
+      "nearest": "B333571628701063C0",
       "pass": true
     },
     {
       "name": "Man Mo Temple",
-      "building_gap": 15.491071235156554,
+      "building_gap": 17.158699521312663,
       "nearest": "B335081616302063C0",
       "pass": true
     },
     {
       "name": "PMQ / Aberdeen St",
-      "building_gap": 0.0,
-      "nearest": "B337491605101063C0",
-      "pass": false
+      "building_gap": 2.8930267886765444,
+      "nearest": "B337861602901063C0",
+      "pass": true
     },
     {
       "name": "Central Market",
-      "building_gap": 11.98813168347663,
+      "building_gap": 4.5638893712364395,
       "nearest": "B340941615601063C0",
       "pass": true
     },
     {
       "name": "SoHo / Gage Street",
-      "building_gap": 4.4616147581341,
-      "nearest": "B338681600701063C0",
+      "building_gap": 4.54871929788936,
+      "nearest": "B339351612801063C0",
       "pass": true
     },
     {
       "name": "Sheung Wan Station",
-      "building_gap": 2.601104399358289,
-      "nearest": "B338091644001063C0",
+      "building_gap": 4.599578963845487,
+      "nearest": "B338521633802063C0",
       "pass": true
     },
     {
       "name": "Spawn",
-      "building_gap": 3.033171368360288,
-      "nearest": "B335291646101063C0",
+      "building_gap": 2.894481643796812,
+      "nearest": "B334931651401063C0",
       "pass": true
     }
   ],
@@ -1515,7 +1511,7 @@
     {
       "a": "B331331632602063C0",
       "b": "B331441633001063C0",
-      "area": 85.78860617144205
+      "area": 85.78860617144208
     },
     {
       "a": "B330721650501063C0",
@@ -2290,7 +2286,7 @@
     {
       "a": "B336821623701063C0",
       "b": "B336941625001063C0",
-      "area": 0.4207704945554573
+      "area": 0.4245022031474141
     },
     {
       "a": "B337021628301063C0",
@@ -2580,7 +2576,7 @@
     {
       "a": "B338071599701063C0",
       "b": "B338081599802063C0",
-      "area": 156.23353635585258
+      "area": 156.2335363558526
     },
     {
       "a": "B338171598602063C0",
@@ -2690,7 +2686,7 @@
     {
       "a": "B339051607602063C0",
       "b": "B339061608301063C0",
-      "area": 110.74547484231087
+      "area": 110.74547484231093
     },
     {
       "a": "B338371597801063C0",
@@ -3120,8 +3116,8 @@
     "blocks": 171,
     "in_bounds": 1819,
     "in_bounds_area": 549729.8197854726,
-    "in_bounds_road_loss_area": 11459.122059849366,
-    "in_bounds_road_loss_fraction": 0.02084500721521927,
-    "over_30_percent_in_bounds": 18
+    "in_bounds_road_loss_area": 11352.881811433374,
+    "in_bounds_road_loss_fraction": 0.02065174819125464,
+    "over_30_percent_in_bounds": 19
   }
 }

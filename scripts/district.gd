@@ -4,13 +4,13 @@ extends RefCounted
 const STOP_NAMES = ["Western Market", "Macau Ferry Terminal", "Waterfront Park", "Dried Seafood Street", "Bonham Strand", "Hollywood Road Park", "Cat Street / Lok Ku", "Man Mo Temple", "PMQ / Aberdeen St", "Central Market", "SoHo / Gage Street", "Sheung Wan Station"]
 const STOP_SHORT = ["WESTERN", "FERRY", "WATERFRONT", "SEAFOOD", "BONHAM", "HOLLYWOOD", "CAT ST", "MAN MO", "PMQ", "CENTRAL", "SOHO", "MTR"]
 const STOP_ZONES = ["market", "harbour", "harbour", "market", "market", "heritage", "heritage", "heritage", "creative", "business", "nightlife", "business"]
-const STOP_POS = [Vector3(-103.77,18.768,-134.35),Vector3(51.71,11.36,-201.54),Vector3(-543.49,2.031,-334.42),Vector3(-452.39,8.719,-214.98),Vector3(-216.04,22.106,-80.89),Vector3(-377.97,27.545,28.73),Vector3(-276.25,31.245,63.64),Vector3(-131.71,42.11,182.53),Vector3(95.43,43.686,267.1),Vector3(434.16,17.906,151.41),Vector3(219.21,37.468,313.36),Vector3(126.92,22.243,-73.86)]
-const STOP_CURBS = [Vector3(-105.47,18.462,-137.75),Vector3(48.09,11.24,-202.72),Vector3(-544.15,2.033,-338.16),Vector3(-452.09,8.04,-218.76),Vector3(-216.93,21.873,-84.59),Vector3(-375.58,27.29,25.78),Vector3(-277.8,31.065,60.18),Vector3(-129.66,41.747,179.33),Vector3(92.53,43.695,264.65),Vector3(431.2,18.078,153.78),Vector3(216.21,37.77,315.66),Vector3(127.9,21.708,-77.53)]
-const STOP_TANGENTS = [Vector3(0.89406,0,-0.44795),Vector3(0.3111,0,-0.95038),Vector3(0.98483,0,-0.17353),Vector3(0.99677,0,0.0803),Vector3(0.97252,0,-0.23283),Vector3(0.77686,0,0.62968),Vector3(0.9132,0,-0.40751),Vector3(0.84197,0,0.53953),Vector3(0.64533,0,-0.76391),Vector3(-0.62413,0,-0.78132),Vector3(-0.60842,0,-0.79361),Vector3(0.96609,0,0.25819)]
+const STOP_POS = [Vector3(-173.08,9.95,-211.39),Vector3(-35.52,10.41,-221.94),Vector3(-572.87,2.063,-336.85),Vector3(-621.77,7.361,-216.23),Vector3(-244.05,25.55,-19.48),Vector3(-395.46,26.421,14.7),Vector3(-300.51,29.508,43.76),Vector3(-130.79,42.196,183.99),Vector3(131.54,43.538,302.64),Vector3(450.54,17.324,172.29),Vector3(278.66,27.59,186.78),Vector3(214.86,21.711,-20.58)]
+const STOP_CURBS = [Vector3(-174.07,10.448,-207.72),Vector3(-33.66,9.558,-225.25),Vector3(-573.16,1.906,-344.99),Vector3(-622.13,7.961,-212.45),Vector3(-245.29,25.866,-15.89),Vector3(-393.12,26.16,11.71),Vector3(-298.51,29.224,40.53),Vector3(-128.94,41.911,180.68),Vector3(134.53,43.224,300.31),Vector3(447.54,17.749,174.62),Vector3(276.86,27.963,190.12),Vector3(211.8,22.302,-15.72)]
+const STOP_TANGENTS = [Vector3(-0.96556,0,-0.26018),Vector3(0.87146,0,0.49047),Vector3(0.99937,0,-0.03558),Vector3(-0.99551,0,-0.09471),Vector3(-0.94483,0,-0.32756),Vector3(0.78801,0,0.61566),Vector3(0.85028,0,0.52633),Vector3(0.87253,0,0.48855),Vector3(0.61501,0,0.78852),Vector3(-0.61375,0,-0.7895),Vector3(-0.8798,0,-0.47533),Vector3(-0.84599,0,-0.53319)]
 const STOP_COLORS = [Color("efb64b"),Color("5cd9dd"),Color("80c6ad"),Color("ea926d"),Color("e2b789"),Color("badd72"),Color("ed8fbd"),Color("d6da78"),Color("aa9fe3"),Color("ff9175"),Color("d98bcc"),Color("87b9e8")]
 const MAP_BOUNDS = Rect2(-700,-412,1400,824)
-const SPAWN_POSITION = Vector3(-122.0359128639536,19.275428823491726,-130.01678671698176)
-const SPAWN_HEADING = -1.8222992411563148
+const SPAWN_POSITION = Vector3(-153.8577602511034,10.544660177549495,-205.85625248425907)
+const SPAWN_HEADING = 1.3075915363005979
 
 static var _data: Dictionary = {}
 static var _segments: Array = []
