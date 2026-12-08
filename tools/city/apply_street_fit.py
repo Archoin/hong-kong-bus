@@ -20,7 +20,8 @@ def apply(edges, nodes, terrain):
     return fit
 
 def relocate(point, old_edges, edges, terrain, preferred=None):
-    candidates=[i for i,e in enumerate(old_edges) if preferred is None or preferred in e['name']]
+    if callable(preferred):candidates=[i for i,e in enumerate(old_edges) if preferred(e)]
+    else:candidates=[i for i,e in enumerate(old_edges) if preferred is None or preferred in e['name']]
     k=min(candidates,key=lambda i:LineString([(old_edges[i]['a'][0],old_edges[i]['a'][2]),(old_edges[i]['b'][0],old_edges[i]['b'][2])]).distance(Point(point[0],point[2])))
     old=old_edges[k];new=edges[k]
     line=LineString([(old['a'][0],old['a'][2]),(old['b'][0],old['b'][2])]);t=line.project(Point(point[0],point[2]),normalized=True)

@@ -1,88 +1,383 @@
 {
  "source": "Transport Department, HKSAR Government, via DATA.GOV.HK: Routes and fares of public transport (GeoJSON) JSON_BUS.json and JSON_GMB.json",
- "downloaded": "2026-12-03",
- "filter": "stops whose WGS84 point projects inside game bounds (-700..700, -412..412) with origin 114.1515,22.2858 at 1:1",
+ "downloaded": "2026-12-08",
+ "filter": "stops whose WGS84 point projects inside game bounds (-2906, -475, 2344, 1325) with origin 114.1515,22.2858 at 1:1",
  "stops": [
   {
-   "stop_id": 10000060,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Central (Macao Ferry)",
-   "name_zh": "中環 (港澳碼頭)",
-   "lon": 114.150538,
-   "lat": 22.288107,
-   "routes": [
-    "18",
-    "18X",
-    "952P",
-    "962",
-    "962P",
-    "969P",
-    "B13"
-   ]
-  },
-  {
-   "stop_id": 10000173,
-   "kind": "franchised_bus",
-   "operators": [
-    "KMB+CTB"
-   ],
-   "name_en": "Wing Kut Street, Des Voeux Road Central",
-   "name_zh": "永吉街, 德輔道中",
-   "lon": 114.154148,
-   "lat": 22.285642,
-   "routes": [
-    "681P"
-   ]
-  },
-  {
-   "stop_id": 10000400,
-   "kind": "franchised_bus",
-   "operators": [
-    "XB"
-   ],
-   "name_en": "Connaught Road Central westbound outside house no. 50 (departure during the period from 7:15 a.m. to 8:35 p.m.)",
-   "name_zh": "干諾道中西行50號對出 (上午7時15分至晚上8 時35分的時段內開出的班次)",
-   "lon": 114.155866,
-   "lat": 22.285389,
-   "routes": [
-    "Wan Chai - Huanggang"
-   ]
-  },
-  {
-   "stop_id": 10246,
+   "stop_id": 19,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
-   "name_en": "QUEEN STREET",
-   "name_zh": "皇后街",
-   "lon": 114.147404,
-   "lat": 22.288422,
+   "name_en": "Fenwick Street, Gloucester Road",
+   "name_zh": "分域街, 告士打道",
+   "lon": 114.17082,
+   "lat": 22.27916,
    "routes": [
-    "900",
-    "914",
-    "930",
-    "930X",
-    "948",
-    "950",
+    "115",
+    "115P",
+    "260",
+    "302",
+    "307",
+    "307A",
+    "373",
+    "511",
+    "600X",
+    "603",
+    "603S",
+    "619P",
+    "641",
+    "680X",
+    "681P",
+    "690",
+    "690P",
+    "690S",
+    "70",
+    "70P",
+    "720",
+    "720A",
+    "720P",
+    "722",
+    "780",
+    "780P",
+    "788",
+    "789"
+   ]
+  },
+  {
+   "stop_id": 21,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Statue Square, Connaught Road Central",
+   "name_zh": "皇后像廣場, 干諾道中",
+   "lon": 114.160136,
+   "lat": 22.281958,
+   "routes": [
+    "101X",
+    "115",
+    "115P",
+    "12",
+    "18",
+    "18P",
+    "18X",
+    "260",
+    "30X",
+    "511",
+    "600",
+    "600X",
+    "603",
+    "603S",
+    "619",
+    "619P",
+    "619X",
+    "673P",
+    "679",
+    "680X",
+    "690",
+    "690P",
+    "70",
+    "70P",
+    "720",
+    "720P",
+    "720X",
+    "780",
+    "780P",
+    "788",
+    "955",
+    "960C",
+    "960P",
+    "960S",
+    "967",
+    "967X",
+    "980X",
+    "981P",
+    "A11",
+    "B13",
+    "H2K",
+    "N691",
+    "NA11",
+    "NA12",
+    "X15",
+    "X9",
+    "X962"
+   ]
+  },
+  {
+   "stop_id": 22,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "The Landmark, Des Voeux Road Central",
+   "name_zh": "置地廣場, 德輔道中",
+   "lon": 114.158263,
+   "lat": 22.281308,
+   "routes": [
+    "1",
+    "10",
+    "101",
+    "104",
+    "113",
+    "1P",
+    "2",
+    "25",
+    "26",
+    "37A",
+    "5B",
+    "603A",
+    "722",
+    "907C",
+    "90B",
+    "936",
+    "936A",
+    "982X",
+    "985",
+    "N121",
+    "N8X",
+    "N90"
+   ]
+  },
+  {
+   "stop_id": 23,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "DB",
+    "KMB",
+    "PI"
+   ],
+   "name_en": "Pottinger Street, Connaught Road Central",
+   "name_zh": "砵典乍街, 干諾道中",
+   "lon": 114.157506,
+   "lat": 22.283313,
+   "routes": [
+    "115",
+    "115P",
+    "18",
+    "18P",
+    "18X",
+    "30X",
+    "4",
+    "4X",
+    "5X",
+    "600",
+    "600X",
+    "603",
+    "603S",
+    "619",
+    "619P",
+    "619X",
+    "673P",
+    "720",
+    "720P",
+    "720X",
+    "788",
+    "88X",
+    "930A",
     "952",
-    "960",
-    "961",
+    "952C",
+    "955",
+    "960A",
+    "960C",
+    "960P",
+    "960S",
     "962",
+    "962C",
     "962X",
     "967",
     "967X",
-    "968",
-    "969",
-    "978",
-    "978A",
+    "969B",
+    "969C",
     "980X",
     "981P",
+    "A11",
+    "A17",
+    "B13",
+    "DB08R",
+    "E11",
+    "E11A",
+    "E11B",
+    "N691",
+    "N952",
+    "N962",
+    "NA11",
+    "NA12",
+    "NR338",
+    "X9",
+    "X962"
+   ]
+  },
+  {
+   "stop_id": 24,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Central Market, Des Voeux Road Central",
+   "name_zh": "中環街市, 德輔道中",
+   "lon": 114.155381,
+   "lat": 22.284857,
+   "routes": [
+    "1",
+    "111",
+    "111P",
+    "113",
+    "1P",
+    "2",
+    "25",
+    "26",
+    "5B",
+    "722",
+    "905",
+    "905A",
+    "914",
+    "930",
+    "930X",
+    "N11",
+    "N121",
+    "N182",
+    "N619",
+    "N680",
+    "N8X",
+    "N90",
+    "N930",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 26,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hang Seng Bank Headquarters, Des Voeux Road Central",
+   "name_zh": "恒生銀行總行大廈, 德輔道中",
+   "lon": 114.155886,
+   "lat": 22.284495,
+   "routes": [
+    "1",
+    "10",
+    "11",
+    "18",
+    "25",
+    "5B",
+    "961P",
+    "961S",
+    "N307",
+    "N368",
+    "N373",
+    "N680",
+    "N691"
+   ]
+  },
+  {
+   "stop_id": 27,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Douglas Street, Des Voeux Road Central",
+   "name_zh": "德忌利士街, 德輔道中",
+   "lon": 114.156905,
+   "lat": 22.283258,
+   "routes": [
+    "109",
+    "113",
+    "182",
+    "182X",
+    "25",
+    "307",
+    "373",
+    "5B",
+    "601P",
+    "603",
+    "603A",
+    "603P",
+    "619",
+    "619X",
+    "641",
+    "673",
+    "673A",
+    "681P",
+    "690",
+    "690S",
+    "961P",
+    "961S",
+    "969N",
+    "N11",
+    "N182",
+    "N307",
+    "N368",
+    "N373",
+    "N619",
+    "N8X",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 28,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Jardine House, Connaught Road Central",
+   "name_zh": "怡和大廈, 干諾道中",
+   "lon": 114.159263,
+   "lat": 22.282681,
+   "routes": [
+    "12",
+    "12A",
+    "13",
+    "18",
+    "2",
+    "37B",
+    "37X",
+    "40M",
+    "600",
+    "600X",
+    "680X",
+    "720",
+    "720P",
+    "722",
+    "780",
+    "788",
+    "905",
+    "905P",
+    "90B",
+    "90C",
+    "914",
+    "930",
+    "930A",
+    "930B",
+    "930X",
+    "934",
+    "934A",
+    "935",
+    "936",
+    "936A",
+    "948P",
+    "948X",
+    "950",
+    "952",
+    "960",
+    "960C",
+    "960S",
+    "961",
+    "962",
+    "962X",
+    "968",
+    "968A",
+    "969",
+    "979",
     "A11",
     "E11",
     "E11A",
@@ -91,8 +386,3674 @@
     "N952",
     "N960",
     "N962",
+    "NA11",
+    "P960",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 30,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "The HK Academy for Performing Arts, Gloucester Road",
+   "name_zh": "香港演藝學院, 告士打道",
+   "lon": 114.1695,
+   "lat": 22.279674,
+   "routes": [
+    "18",
+    "18P",
+    "720",
+    "720P",
+    "722",
+    "780",
+    "788",
+    "936",
+    "936A",
+    "NA12"
+   ]
+  },
+  {
+   "stop_id": 31,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "IMMIGRATION TOWER",
+   "name_zh": "入境事務大樓",
+   "lon": 114.172915,
+   "lat": 22.279476,
+   "routes": [
+    "104",
+    "18",
+    "18P",
+    "2",
+    "260",
+    "307",
+    "373",
+    "40M",
+    "70",
+    "70P",
+    "720",
+    "720P",
+    "722",
+    "780",
+    "788",
+    "900",
+    "900X",
+    "930",
+    "930A",
+    "936",
+    "936A",
+    "967X",
+    "969X",
+    "97",
+    "NA12",
+    "P960",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 119,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Fleming Road, Hennessy Road",
+   "name_zh": "菲林明道, 軒尼詩道",
+   "lon": 114.17407,
+   "lat": 22.277597,
+   "routes": [
+    "40",
+    "600",
+    "621",
+    "679",
+    "900",
+    "905",
+    "905A",
+    "934",
+    "934A",
+    "935",
+    "936",
+    "936A",
+    "950",
+    "952",
+    "960",
+    "960C",
+    "960P",
+    "960S",
+    "961",
+    "962",
+    "962G",
+    "962X",
+    "967X",
+    "968",
+    "969",
+    "969B",
+    "978A",
+    "E11",
+    "E11A",
+    "E11B",
+    "N121",
+    "N368",
+    "N8X",
+    "N952",
+    "N960",
+    "N962",
+    "N969",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 120,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Southorn Playground, Hennessy Road",
+   "name_zh": "修頓球場, 軒尼詩道",
+   "lon": 114.172042,
+   "lat": 22.277408,
+   "routes": [
+    "1",
+    "101",
+    "11",
+    "111",
+    "111P",
+    "23",
+    "23B",
+    "25",
+    "26",
+    "37A",
+    "40",
+    "5B",
+    "5X",
+    "673",
+    "673A",
+    "690",
+    "75",
+    "90",
+    "914",
+    "930",
+    "930X",
+    "948",
+    "97",
+    "N121",
+    "N307",
+    "N619",
+    "N680",
+    "N8X",
+    "N90",
+    "N930"
+   ]
+  },
+  {
+   "stop_id": 121,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "LUARD ROAD",
+   "name_zh": "盧押道",
+   "lon": 114.171256,
+   "lat": 22.277462,
+   "routes": [
+    "900",
+    "905",
+    "905A",
+    "934",
+    "934A",
+    "935",
+    "936",
+    "936A",
+    "950",
+    "952",
+    "960",
+    "961",
+    "962",
+    "962X",
+    "968",
+    "969",
+    "969B",
+    "978",
+    "978A",
+    "979",
+    "E11",
+    "E11A",
+    "E11B",
+    "N368",
+    "N952",
+    "N960",
+    "N962",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 122,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "PACIFIC PLACE",
+   "name_zh": "太古廣場",
+   "lon": 114.165124,
+   "lat": 22.278021,
+   "routes": [
+    "1",
+    "10",
+    "101",
+    "104",
+    "113",
+    "15",
+    "1P",
+    "23",
+    "23B",
+    "26",
+    "37A",
+    "40",
+    "5B",
+    "5X",
+    "6",
+    "603A",
+    "621",
+    "6X",
+    "75",
+    "90",
+    "900",
+    "90C",
+    "930",
+    "930A",
+    "930X",
+    "934",
+    "934A",
+    "935",
+    "936",
+    "936A",
+    "950",
+    "952",
+    "960",
+    "961",
+    "962",
+    "962X",
+    "968",
+    "969",
+    "969B",
+    "97",
+    "978",
+    "978A",
+    "979",
+    "A17",
+    "E11",
+    "E11A",
+    "E11B",
+    "N11",
+    "N121",
+    "N368",
+    "N373",
+    "N680",
+    "N8X",
+    "N90",
+    "N930",
+    "N952",
+    "N960",
+    "N962",
+    "N969",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 124,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Wing Kut Street, Des Voeux Road Central",
+   "name_zh": "永吉街, 德輔道中",
+   "lon": 114.154245,
+   "lat": 22.285588,
+   "routes": [
+    "307",
+    "307A",
+    "967",
+    "967X",
+    "969",
+    "979",
+    "N307",
+    "N8X",
+    "N90",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 125,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Central (Macao Ferry)",
+   "name_zh": "中環 (港澳碼頭)",
+   "lon": 114.150034,
+   "lat": 22.288558,
+   "routes": [
+    "1",
+    "109",
+    "111",
+    "111P",
+    "115",
+    "115P",
+    "182",
+    "182X",
+    "2",
+    "619",
+    "619P",
+    "619X",
+    "641",
+    "680X",
+    "720",
+    "788",
+    "88X",
+    "962A",
+    "969B",
+    "N11",
+    "N121",
+    "N182",
+    "N619",
+    "N680",
+    "N691",
+    "N90"
+   ]
+  },
+  {
+   "stop_id": 127,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Rumsey Street, Des Voeux Road Central",
+   "name_zh": "林士街, 德輔道中",
+   "lon": 114.153925,
+   "lat": 22.285967,
+   "routes": [
+    "1",
+    "101",
+    "104",
+    "109",
+    "11",
+    "111",
+    "111P",
+    "113",
+    "115",
+    "18",
+    "182",
+    "182X",
+    "25",
+    "307",
+    "373",
+    "601P",
+    "673",
+    "673A",
+    "681P",
+    "720",
+    "780",
+    "788",
+    "88X",
+    "N11",
+    "N121",
+    "N182",
+    "N307",
+    "N373",
+    "N680",
+    "N691",
+    "N8X",
+    "N90"
+   ]
+  },
+  {
+   "stop_id": 128,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Statue Square, Des Voeux Road Central",
+   "name_zh": "皇后像廣場, 德輔道中",
+   "lon": 114.159835,
+   "lat": 22.280721,
+   "routes": [
+    "101",
+    "104",
+    "109",
+    "111",
+    "111P",
+    "113",
+    "115",
+    "182",
+    "182X",
+    "26",
+    "307",
+    "373",
+    "601P",
+    "603",
+    "603A",
+    "603P",
+    "619",
+    "619X",
+    "641",
+    "673",
+    "673A",
+    "681P",
+    "690",
+    "690S",
+    "722",
+    "961P",
+    "961S",
+    "969N",
+    "E11S",
+    "E18",
+    "H1",
+    "N11",
+    "N121",
+    "N182",
+    "N307",
+    "N368",
+    "N373",
+    "N619",
+    "N680",
+    "N691",
+    "N8X",
+    "N90",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 129,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Chater Garden, Des Voeux Road Central",
+   "name_zh": "遮打花園, 德輔道中",
+   "lon": 114.16067,
+   "lat": 22.280134,
+   "routes": [
+    "1",
+    "10",
+    "11",
+    "25",
+    "5B",
+    "969N",
+    "N121",
+    "N182",
+    "N680",
+    "N691",
+    "N8X",
+    "N90",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 130,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Admiralty - Admiralty Garden, Queensway",
+   "name_zh": "金鐘 - 金鐘花園, 金鐘道",
+   "lon": 114.164163,
+   "lat": 22.278662,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "23X",
+    "260",
+    "40",
+    "40M",
+    "6",
+    "6A",
+    "6X",
+    "720",
+    "722",
+    "900",
+    "900X",
+    "907C",
+    "960P",
+    "A11",
+    "A17",
+    "E11",
+    "E11A",
+    "E11B",
+    "E11S",
+    "E18",
+    "H1",
+    "N373",
+    "NA11",
+    "X15"
+   ]
+  },
+  {
+   "stop_id": 131,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Arsenal Street, Hennessy Road",
+   "name_zh": "軍器廠街, 軒尼詩道",
+   "lon": 114.169568,
+   "lat": 22.277814,
+   "routes": [
+    "1",
+    "101",
+    "103",
+    "104",
+    "111",
+    "111P",
+    "115",
+    "182",
+    "182X",
+    "37B",
+    "37X",
+    "603",
+    "603A",
+    "603P",
+    "621",
+    "641",
+    "673",
+    "673A",
+    "680",
+    "680X",
+    "681",
+    "681P",
+    "75",
+    "789",
+    "90",
+    "907C",
+    "934",
+    "934A",
+    "935",
+    "950",
+    "952",
+    "952P",
+    "960",
+    "960C",
+    "960P",
+    "960S",
+    "961",
+    "961P",
+    "961S",
+    "962",
+    "962P",
+    "962X",
+    "968",
+    "968A",
+    "969",
+    "969B",
+    "969N",
+    "969P",
+    "97",
+    "980A",
+    "980X",
+    "981P",
+    "982X",
+    "985",
+    "985A",
+    "985B",
+    "N121",
+    "N182",
+    "N307",
+    "N368",
+    "N373",
+    "N680",
+    "N8X",
+    "N90",
+    "N952",
+    "N960",
+    "N962",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 132,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Fleming Road, Hennessy Road",
+   "name_zh": "菲林明道, 軒尼詩道",
+   "lon": 114.173808,
+   "lat": 22.277787,
+   "routes": [
+    "40",
+    "600",
+    "600X",
+    "601",
+    "601P",
+    "603",
+    "603A",
+    "603P",
+    "619",
+    "619X",
+    "621",
+    "641",
+    "673",
+    "673A",
+    "690",
+    "690S",
+    "907C",
+    "914",
+    "930B",
+    "930X",
+    "934",
+    "934A",
+    "935",
+    "948",
+    "948A",
+    "948B",
+    "948P",
+    "948X",
+    "950",
+    "952",
+    "952P",
+    "960",
+    "960C",
+    "960P",
+    "960S",
+    "961",
+    "961P",
+    "961S",
+    "962",
+    "962P",
+    "962X",
+    "968",
+    "968A",
+    "969",
+    "969B",
+    "969N",
+    "969P",
+    "980A",
+    "980X",
+    "981P",
+    "982X",
+    "985",
+    "985A",
+    "985B",
+    "A11",
+    "E11",
+    "E11A",
+    "E11B",
+    "E11S",
+    "E18",
+    "N11",
+    "N307",
+    "N368",
+    "N373",
+    "N619",
+    "N691",
+    "N930",
+    "N952",
+    "N960",
+    "N962",
     "N969",
     "NA11"
+   ]
+  },
+  {
+   "stop_id": 163,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Rumsey Street, Connaught Road Central",
+   "name_zh": "林士街, 干諾道中",
+   "lon": 114.154148,
+   "lat": 22.286419,
+   "routes": [
+    "115",
+    "115P",
+    "603",
+    "603A",
+    "603P",
+    "619",
+    "619P",
+    "619X",
+    "680X",
+    "71",
+    "980X",
+    "981P",
+    "A11",
+    "E11",
+    "E11A",
+    "E11B",
+    "N11",
+    "N619",
+    "N691",
+    "NA11"
+   ]
+  },
+  {
+   "stop_id": 232,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Luard Road",
+   "name_zh": "盧押道",
+   "lon": 114.171635,
+   "lat": 22.278437,
+   "routes": [
+    "600",
+    "601",
+    "679",
+    "680",
+    "680B",
+    "680P",
+    "960C",
+    "960P",
+    "960S",
+    "967X"
+   ]
+  },
+  {
+   "stop_id": 233,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Admiralty - Rodney Street",
+   "name_zh": "金鐘 - 樂禮街",
+   "lon": 114.165968,
+   "lat": 22.27887,
+   "routes": [
+    "789"
+   ]
+  },
+  {
+   "stop_id": 240,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "CENTRAL (CENTRAL FERRY PIERS)",
+   "name_zh": "中環渡輪碼頭",
+   "lon": 114.15999,
+   "lat": 22.286013,
+   "routes": [
+    "11",
+    "307",
+    "511",
+    "603",
+    "603P",
+    "7",
+    "71P",
+    "722",
+    "780",
+    "780P",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 241,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Two International Finance Centre, Man Yiu Street",
+   "name_zh": "國際金融中心二期, 民耀街",
+   "lon": 114.159825,
+   "lat": 22.284767,
+   "routes": [
+    "2",
+    "30X",
+    "3A",
+    "4",
+    "4X",
+    "5X",
+    "7",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 244,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hong Kong Park, Cotton Tree Drive",
+   "name_zh": "香港公園, 紅棉路",
+   "lon": 114.160399,
+   "lat": 22.277642,
+   "routes": [
+    "103",
+    "12A",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 245,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Kennedy Heights, Kennedy Road",
+   "name_zh": "堅麗閣, 堅尼地道",
+   "lon": 114.157507,
+   "lat": 22.276476,
+   "routes": [
+    "103",
+    "12A",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 246,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Caritas Centre, Caine Road",
+   "name_zh": "明愛中心, 堅道",
+   "lon": 114.154208,
+   "lat": 22.279393,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 247,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Dr Sun Yat-sen Museum, Caine Road",
+   "name_zh": "孫中山紀念館, 堅道",
+   "lon": 114.151888,
+   "lat": 22.281352,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 248,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Ladder Street, Caine Road",
+   "name_zh": "樓梯街, 堅道",
+   "lon": 114.149394,
+   "lat": 22.282878,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 249,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Seymour Road, Caine Road",
+   "name_zh": "西摩道, 堅道",
+   "lon": 114.147939,
+   "lat": 22.283122,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 250,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Jadestone Court, Seymour Road",
+   "name_zh": "寶玉閣, 西摩道",
+   "lon": 114.14887,
+   "lat": 22.282851,
+   "routes": [
+    "12",
+    "40P"
+   ]
+  },
+  {
+   "stop_id": 252,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Robinson Road, Seymour Road",
+   "name_zh": "羅便臣道, 西摩道",
+   "lon": 114.150714,
+   "lat": 22.280882,
+   "routes": [
+    "12",
+    "40P"
+   ]
+  },
+  {
+   "stop_id": 253,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Raimondi College, Robinson Road",
+   "name_zh": "高主教書院, 羅便臣道",
+   "lon": 114.153267,
+   "lat": 22.278652,
+   "routes": [
+    "12",
+    "12M",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "40P",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 254,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Garden Terrace, Robinson Road",
+   "name_zh": "花園台, 羅便臣道",
+   "lon": 114.154936,
+   "lat": 22.276034,
+   "routes": [
+    "12",
+    "12M",
+    "23",
+    "23X",
+    "40",
+    "40P",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 255,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "HK Zoological & Botanical Garden, Garden Road",
+   "name_zh": "香港動植物公園, 花園道",
+   "lon": 114.157701,
+   "lat": 22.277515,
+   "routes": [
+    "12",
+    "12M",
+    "23",
+    "23X",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 256,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "St. John's Cathedral, Garden Road",
+   "name_zh": "聖約翰座堂, 花園道",
+   "lon": 114.159671,
+   "lat": 22.278283,
+   "routes": [
+    "103",
+    "12",
+    "12A",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "40M",
+    "H2K"
+   ]
+  },
+  {
+   "stop_id": 257,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "HSBC Main Building, Queen's Road Central",
+   "name_zh": "匯豐總行大廈, 皇后大道中",
+   "lon": 114.159108,
+   "lat": 22.27989,
+   "routes": [
+    "12",
+    "12A",
+    "12M",
+    "13",
+    "40M",
+    "5X",
+    "952",
+    "962",
+    "962X",
+    "E11",
+    "E11A",
+    "E11B",
+    "N952",
+    "N962",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 258,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Pedder Street",
+   "name_zh": "畢打街",
+   "lon": 114.157468,
+   "lat": 22.281904,
+   "routes": [
+    "11",
+    "12A",
+    "13",
+    "15",
+    "15C",
+    "5X",
+    "6",
+    "621",
+    "681",
+    "690",
+    "690S",
+    "6X",
+    "720A",
+    "75",
+    "90",
+    "90C",
+    "97",
+    "E11",
+    "E11A",
+    "E11B"
+   ]
+  },
+  {
+   "stop_id": 259,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Two International Finance Centre, Man Yiu Street",
+   "name_zh": "國際金融中心二期, 民耀街",
+   "lon": 114.159728,
+   "lat": 22.285029,
+   "routes": [
+    "11",
+    "12",
+    "15",
+    "15C",
+    "511",
+    "X15"
+   ]
+  },
+  {
+   "stop_id": 261,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Lan Kwai Fong, D'Aguilar Street",
+   "name_zh": "蘭桂坊, 德己立街",
+   "lon": 114.15608,
+   "lat": 22.281443,
+   "routes": [
+    "12",
+    "12M",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 262,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Lyndhurst Terrace",
+   "name_zh": "擺花街",
+   "lon": 114.154188,
+   "lat": 22.282463,
+   "routes": [
+    "12",
+    "12M",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 263,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Tai Kwun Hollywood Road",
+   "name_zh": "大館, 荷李活道",
+   "lon": 114.154275,
+   "lat": 22.28194,
+   "routes": [
+    "12",
+    "12M",
+    "13",
+    "26",
+    "H1"
+   ]
+  },
+  {
+   "stop_id": 264,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "The Centrium, Arbuthnot Road",
+   "name_zh": "中央廣場, 亞畢諾道",
+   "lon": 114.154591,
+   "lat": 22.280013,
+   "routes": [
+    "12",
+    "12M",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 265,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Euston Court, Bonham Road",
+   "name_zh": "豫苑, 般咸道",
+   "lon": 114.144853,
+   "lat": 22.284819,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 266,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Eastern Street, Bonham Road",
+   "name_zh": "東邊街, 般咸道",
+   "lon": 114.144241,
+   "lat": 22.284159,
+   "routes": [
+    "103",
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 267,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Stephen's Girls' College, Park Road",
+   "name_zh": "聖士提反女子中學, 柏道",
+   "lon": 114.143504,
+   "lat": 22.283897,
+   "routes": [
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 268,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Euston Court, Park Road",
+   "name_zh": "豫苑, 柏道",
+   "lon": 114.144998,
+   "lat": 22.284412,
+   "routes": [
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 269,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Ying Wa Girls' School, Robinson Road",
+   "name_zh": "英華女學校, 羅便臣道",
+   "lon": 114.146813,
+   "lat": 22.28257,
+   "routes": [
+    "12",
+    "12M",
+    "13",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 270,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Peaksville, Robinson Road",
+   "name_zh": "蔚巒閣, 羅便臣道",
+   "lon": 114.147531,
+   "lat": 22.282209,
+   "routes": [
+    "12M",
+    "23",
+    "23X",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 271,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Seymour Road, Robinson Road",
+   "name_zh": "西摩道, 羅便臣道",
+   "lon": 114.150578,
+   "lat": 22.280566,
+   "routes": [
+    "12M",
+    "23",
+    "23B",
+    "23X",
+    "40",
+    "93",
+    "93A"
+   ]
+  },
+  {
+   "stop_id": 274,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "WAN CHAI (HKCECE) BUS TERMINUS",
+   "name_zh": "灣仔會展巴士總站",
+   "lon": 114.174167,
+   "lat": 22.284117,
+   "routes": [
+    "15B",
+    "961"
+   ]
+  },
+  {
+   "stop_id": 318,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "ANTON STREET",
+   "name_zh": "晏頓街",
+   "lon": 114.168986,
+   "lat": 22.277651,
+   "routes": [
+    "1",
+    "11",
+    "23",
+    "23B",
+    "25",
+    "26",
+    "37A",
+    "40",
+    "5B",
+    "5X",
+    "75",
+    "90",
+    "930",
+    "930A",
+    "930X",
+    "934A",
+    "935",
+    "936A",
+    "97",
+    "N90",
+    "N930"
+   ]
+  },
+  {
+   "stop_id": 319,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "BANK OF CHINA TOWER",
+   "name_zh": "中銀大廈",
+   "lon": 114.162135,
+   "lat": 22.279475,
+   "routes": [
+    "1",
+    "10",
+    "101",
+    "104",
+    "11",
+    "113",
+    "15",
+    "1P",
+    "25",
+    "26",
+    "37A",
+    "5B",
+    "5X",
+    "603A",
+    "690",
+    "75",
+    "90",
+    "900",
+    "905",
+    "905A",
+    "90C",
+    "914",
+    "930",
+    "930X",
+    "934",
+    "934A",
+    "936",
+    "936A",
+    "950",
+    "960",
+    "961",
+    "97",
+    "978",
+    "978A",
+    "N11",
+    "N121",
+    "N182",
+    "N373",
+    "N619",
+    "N680",
+    "N8X",
+    "N90",
+    "N930",
+    "N960",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 320,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Central Market, Queen Victoria Street",
+   "name_zh": "中環街市, 域多利皇后街",
+   "lon": 114.15574,
+   "lat": 22.283899,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "37A",
+    "90B"
+   ]
+  },
+  {
+   "stop_id": 321,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "The Center, Queen's Road Central",
+   "name_zh": "中環中心, 皇后大道中",
+   "lon": 114.153925,
+   "lat": 22.284315,
+   "routes": [
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 322,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hollywood Terrace, Queen's Road Central",
+   "name_zh": "荷李活華庭, 皇后大道中",
+   "lon": 114.151247,
+   "lat": 22.28445,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 323,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sheung Wan Civic Centre, Queen's Road Central",
+   "name_zh": "上環文娛中心, 皇后大道中",
+   "lon": 114.149093,
+   "lat": 22.285984,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 324,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Sutherland Street, Queen's Road West",
+   "name_zh": "修打蘭街, 皇后大道西",
+   "lon": 114.145308,
+   "lat": 22.286625,
+   "routes": [
+    "10",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 325,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Centre Street, Queen's Road West",
+   "name_zh": "正街, 皇后大道西",
+   "lon": 114.142785,
+   "lat": 22.286832,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 326,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Western Street, Queen's Road West",
+   "name_zh": "西邊街, 皇后大道西",
+   "lon": 114.141553,
+   "lat": 22.286904,
+   "routes": [
+    "10",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 327,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Li Sing Primary School, Pok Fu Lam Road",
+   "name_zh": "李陞小學, 薄扶林道",
+   "lon": 114.139952,
+   "lat": 22.285477,
+   "routes": [
+    "30X",
+    "33X",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 328,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "HKU West Gate, Pok Fu Lam Road",
+   "name_zh": "香港大學西閘, 薄扶林道",
+   "lon": 114.135615,
+   "lat": 22.283616,
+   "routes": [
+    "103",
+    "23",
+    "30X",
+    "33X",
+    "37A",
+    "3A",
+    "4",
+    "40",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 329,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Lady Ho Tung Hall, Pok Fu Lam Road",
+   "name_zh": "何東夫人堂, 薄扶林道",
+   "lon": 114.133374,
+   "lat": 22.283741,
+   "routes": [
+    "103",
+    "23",
+    "33X",
+    "37A",
+    "3A",
+    "4",
+    "40",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 330,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Pokfield Road",
+   "name_zh": "蒲飛路",
+   "lon": 114.132336,
+   "lat": 22.281664,
+   "routes": [
+    "103",
+    "23",
+    "23X"
+   ]
+  },
+  {
+   "stop_id": 331,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Pok Fu Lam Road Playground, Pok Fu Lam Road",
+   "name_zh": "薄扶林道遊樂場, 薄扶林道",
+   "lon": 114.131134,
+   "lat": 22.278259,
+   "routes": [
+    "37A",
+    "3A",
+    "4",
+    "40",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 346,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "HKCCCU Pok Fu Lam Road Cemetery, Pok Fu Lam Road",
+   "name_zh": "香港華人基督教聯會薄扶林道墳場, 薄扶林道",
+   "lon": 114.129893,
+   "lat": 22.273942,
+   "routes": [
+    "37B",
+    "37X",
+    "4",
+    "40",
+    "40M",
+    "40P",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "93",
+    "93A",
+    "93C",
+    "970",
+    "970X",
+    "973",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 347,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Mount Davis Road, Pok Fu Lam Road",
+   "name_zh": "摩星嶺道, 薄扶林道",
+   "lon": 114.13094,
+   "lat": 22.278331,
+   "routes": [
+    "37B",
+    "37X",
+    "3A",
+    "4",
+    "40",
+    "40M",
+    "40P",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "93",
+    "93A",
+    "93C",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 348,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Pokfield Road, Pok Fu Lam Road",
+   "name_zh": "蒲飛路, 薄扶林道",
+   "lon": 114.132287,
+   "lat": 22.282152,
+   "routes": [
+    "103",
+    "23",
+    "23X",
+    "33X",
+    "37B",
+    "37X",
+    "3A",
+    "4",
+    "40",
+    "40M",
+    "40P",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "93",
+    "93A",
+    "93C",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 349,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Lady Ho Tung Hall, Pok Fu Lam Road",
+   "name_zh": "何東夫人堂, 薄扶林道",
+   "lon": 114.132966,
+   "lat": 22.283624,
+   "routes": [
+    "103",
+    "23",
+    "23X",
+    "33X",
+    "37B",
+    "37X",
+    "3A",
+    "4",
+    "40",
+    "40M",
+    "40P",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "93",
+    "93A",
+    "93C",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 350,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "HKU Centennial Campus, Pok Fu Lam Road",
+   "name_zh": "香港大學百周年校園, 薄扶林道",
+   "lon": 114.134819,
+   "lat": 22.284347,
+   "routes": [
+    "30X",
+    "33X",
+    "37B",
+    "37X",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "970",
+    "970X",
+    "973",
+    "H4",
+    "X970"
+   ]
+  },
+  {
+   "stop_id": 351,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Stephen's Church College, Pok Fu Lam Road",
+   "name_zh": "聖士提反堂中學, 薄扶林道",
+   "lon": 114.138448,
+   "lat": 22.285278,
+   "routes": [
+    "37B",
+    "3A",
+    "4",
+    "7",
+    "71",
+    "71P",
+    "91",
+    "970",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 352,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Second Street",
+   "name_zh": "第二街",
+   "lon": 114.139573,
+   "lat": 22.286208,
+   "routes": [
+    "37B",
+    "3A",
+    "4",
+    "7",
+    "71",
+    "71P",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 353,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Western Police Station, Des Voeux Road West",
+   "name_zh": "西區警署, 德輔道西",
+   "lon": 114.140398,
+   "lat": 22.287988,
+   "routes": [
+    "10",
+    "18P",
+    "37B",
+    "3A",
+    "4",
+    "5B",
+    "7",
+    "71",
+    "71P",
+    "905",
+    "905P",
+    "91",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 354,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Centre Street, Des Voeux Road West",
+   "name_zh": "正街, 德輔道西",
+   "lon": 114.141727,
+   "lat": 22.288024,
+   "routes": [
+    "10",
+    "101X",
+    "104",
+    "18P",
+    "37B",
+    "3A",
+    "4",
+    "5B",
+    "7",
+    "71",
+    "71P",
+    "905",
+    "905P",
+    "91",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 355,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Eastern Street, Des Voeux Road West",
+   "name_zh": "東邊街, 德輔道西",
+   "lon": 114.144027,
+   "lat": 22.287952,
+   "routes": [
+    "10",
+    "101",
+    "113",
+    "37B",
+    "3A",
+    "4",
+    "5B",
+    "7",
+    "71",
+    "71P",
+    "905",
+    "905P",
+    "91",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 356,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sutherland Street, Des Voeux Road West",
+   "name_zh": "修打蘭街, 德輔道西",
+   "lon": 114.146307,
+   "lat": 22.287808,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "113",
+    "37B",
+    "3A",
+    "4",
+    "5B",
+    "7",
+    "71",
+    "71P",
+    "905",
+    "905P",
+    "91",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 359,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "DB",
+    "KMB",
+    "PI"
+   ],
+   "name_en": "CENTRAL FERRY PIER NO.3",
+   "name_zh": "中環三號碼頭",
+   "lon": 114.156962,
+   "lat": 22.287656,
+   "routes": [
+    "12",
+    "2",
+    "25",
+    "307",
+    "4",
+    "4X",
+    "603",
+    "722",
+    "780",
+    "780P",
+    "948",
+    "948A",
+    "948B",
+    "960P",
+    "962A",
+    "DB08R",
+    "NR338",
+    "NR338S"
+   ]
+  },
+  {
+   "stop_id": 360,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Central Ferry - Star Ferry",
+   "name_zh": "中環碼頭 - 天星小輪",
+   "lon": 114.160194,
+   "lat": 22.286699,
+   "routes": [
+    "12",
+    "15",
+    "2",
+    "25",
+    "3A",
+    "629",
+    "722",
+    "H1",
+    "H2",
+    "H2K",
+    "X15",
+    "X9"
+   ]
+  },
+  {
+   "stop_id": 362,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Southorn Playground, Johnston Road",
+   "name_zh": "修頓球場, 莊士敦道",
+   "lon": 114.1721,
+   "lat": 22.27655,
+   "routes": [
+    "37B",
+    "37X",
+    "75",
+    "90",
+    "97",
+    "N90"
+   ]
+  },
+  {
+   "stop_id": 377,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "King's College, Bonham Road",
+   "name_zh": "英皇書院, 般咸道",
+   "lon": 114.139836,
+   "lat": 22.284258,
+   "routes": [
+    "103",
+    "23",
+    "23X",
+    "40",
+    "40M",
+    "40P",
+    "93",
+    "93A",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 378,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Ning Yeung Terrace, Bonham Road",
+   "name_zh": "寧養台, 般咸道",
+   "lon": 114.141252,
+   "lat": 22.284863,
+   "routes": [
+    "103",
+    "23",
+    "23X",
+    "40",
+    "40M",
+    "40P",
+    "93",
+    "93A",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 379,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Central (Rumsey Street)",
+   "name_zh": "中環 (林士街)",
+   "lon": 114.154468,
+   "lat": 22.286807,
+   "routes": [
+    "3A",
+    "4",
+    "600",
+    "600X",
+    "673A",
+    "673P",
+    "71",
+    "720X",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 380,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Centre Street, Bonham Road",
+   "name_zh": "正街, 般咸道",
+   "lon": 114.142184,
+   "lat": 22.284439,
+   "routes": [
+    "103",
+    "23",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 381,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "HKU East Gate, Bonham Road",
+   "name_zh": "香港大學東閘, 般咸道",
+   "lon": 114.138604,
+   "lat": 22.284077,
+   "routes": [
+    "103",
+    "23",
+    "40"
+   ]
+  },
+  {
+   "stop_id": 382,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Yat Fu Lane, Queen's Road West",
+   "name_zh": "日富里, 皇后大道西",
+   "lon": 114.133712,
+   "lat": 22.286387,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104"
+   ]
+  },
+  {
+   "stop_id": 384,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hill Road, Des Voeux Road West",
+   "name_zh": "山道, 德輔道西",
+   "lon": 114.134314,
+   "lat": 22.287218,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "5X",
+    "88X",
+    "904",
+    "971",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 385,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Ka On Street, Des Voeux Road West",
+   "name_zh": "嘉安街, 德輔道西",
+   "lon": 114.137196,
+   "lat": 22.287093,
+   "routes": [
+    "10",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "5X",
+    "88X",
+    "A12",
+    "N8X",
+    "NA12"
+   ]
+  },
+  {
+   "stop_id": 388,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Statue Square, Chater Road",
+   "name_zh": "皇后像廣場, 遮打道",
+   "lon": 114.159991,
+   "lat": 22.281525,
+   "routes": [
+    "1",
+    "10",
+    "12A",
+    "26",
+    "40M",
+    "5B",
+    "900",
+    "900X",
+    "907C",
+    "969B",
+    "980A",
+    "980X",
+    "981P",
+    "982X",
+    "985",
+    "985A",
+    "985B",
+    "H1"
+   ]
+  },
+  {
+   "stop_id": 389,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Luard Road, Hennessy Road",
+   "name_zh": "盧押道, 軒尼詩道",
+   "lon": 114.171014,
+   "lat": 22.277697,
+   "routes": [
+    "11",
+    "23",
+    "23B",
+    "25",
+    "26",
+    "40",
+    "5B",
+    "5X",
+    "600",
+    "600X",
+    "601",
+    "601P",
+    "619",
+    "619X",
+    "690",
+    "690S",
+    "914",
+    "930B",
+    "930X",
+    "948",
+    "948A",
+    "948B",
+    "948P",
+    "948X",
+    "A11",
+    "E11",
+    "E11A",
+    "E11B",
+    "E11S",
+    "E18",
+    "N11",
+    "N307",
+    "N619",
+    "N691",
+    "N930",
+    "NA11"
+   ]
+  },
+  {
+   "stop_id": 392,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sands Street, Belcher's Street",
+   "name_zh": "山市街, 卑路乍街",
+   "lon": 114.130657,
+   "lat": 22.283632,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "5X",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 393,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Luen Bong Apartment, Belcher's Street",
+   "name_zh": "聯邦新樓, 卑路乍街",
+   "lon": 114.127736,
+   "lat": 22.282476,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "113",
+    "18X",
+    "5B",
+    "5X",
+    "88X",
+    "904",
+    "971",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 394,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Ka Wai Man Road, Victoria Road",
+   "name_zh": "加惠民道, 域多利道",
+   "lon": 114.125039,
+   "lat": 22.28205,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "5B",
+    "5X",
+    "971",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 395,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Kennedy Town",
+   "name_zh": "堅尼地城",
+   "lon": 114.12335,
+   "lat": 22.282312,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "5B",
+    "5X",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 396,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sai See Street, Victoria Road",
+   "name_zh": "西市街, 域多利道",
+   "lon": 114.125068,
+   "lat": 22.282195,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "47P",
+    "5B",
+    "5X",
+    "971",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 398,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Belcher Bay Park, Kennedy Town Praya",
+   "name_zh": "卑路乍灣公園, 堅彌地城海旁",
+   "lon": 114.130171,
+   "lat": 22.284337,
+   "routes": [
+    "10",
+    "5B",
+    "5X",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 399,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sai Cheung Street, Kennedy Town Praya",
+   "name_zh": "西祥街, 堅彌地城海旁",
+   "lon": 114.131054,
+   "lat": 22.285077,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "18",
+    "18P",
+    "18X",
+    "47P",
+    "5X",
+    "88X",
+    "904",
+    "971",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 400,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Collinson Street, Kennedy Town Praya",
+   "name_zh": "歌連臣街, 堅彌地城海旁",
+   "lon": 114.131985,
+   "lat": 22.286306,
+   "routes": [
+    "10",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "5X",
+    "88X",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 401,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Admiralty - Lippo Centre, Cotton Tree Drive",
+   "name_zh": "金鐘 - 力寶中心, 紅棉路",
+   "lon": 114.163144,
+   "lat": 22.27971,
+   "routes": [
+    "914",
+    "934",
+    "934A",
+    "935",
+    "948",
+    "948A",
+    "948B",
+    "948P",
+    "948X",
+    "950",
+    "952",
+    "952P",
+    "960",
+    "960C",
+    "960S",
+    "961",
+    "962",
+    "962A",
+    "962P",
+    "962X",
+    "968",
+    "968A",
+    "969",
+    "969P",
+    "N952",
+    "N960",
+    "N962"
+   ]
+  },
+  {
+   "stop_id": 420,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Wu Chung House, Queen's Road East",
+   "name_zh": "胡忠大廈, 皇后大道東",
+   "lon": 114.172615,
+   "lat": 22.274536,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "1P",
+    "6",
+    "603A",
+    "6X",
+    "90C",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 422,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Three Pacific Place, Queen's Road East",
+   "name_zh": "太古廣場三座, 皇后大道東",
+   "lon": 114.168268,
+   "lat": 22.277209,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "1P",
+    "6",
+    "603A",
+    "6X",
+    "90C",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 425,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Three Pacific Place, Queen's Road East",
+   "name_zh": "太古廣場三座, 皇后大道東",
+   "lon": 114.167899,
+   "lat": 22.277615,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "6",
+    "6A",
+    "6X",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 426,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Lun Fat Street, Queen's Road East",
+   "name_zh": "聯發街, 皇后大道東",
+   "lon": 114.170189,
+   "lat": 22.276107,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "6",
+    "6A",
+    "6X",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 427,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Amoy Street, Queen's Road East",
+   "name_zh": "廈門街, 皇后大道東",
+   "lon": 114.171683,
+   "lat": 22.275177,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "6",
+    "6A",
+    "6X",
+    "A17",
+    "H1"
+   ]
+  },
+  {
+   "stop_id": 467,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "XB"
+   ],
+   "name_en": "Admiralty - MTR Exit B",
+   "name_zh": "金鐘 - 港鐡 B 出口",
+   "lon": 114.163862,
+   "lat": 22.279692,
+   "routes": [
+    "629",
+    "952",
+    "967",
+    "H3",
+    "Wan Chai - Huanggang",
+    "X962"
+   ]
+  },
+  {
+   "stop_id": 468,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Admiralty - MTR Exit D",
+   "name_zh": "金鐘 - 港鐵 D 出口",
+   "lon": 114.165279,
+   "lat": 22.278626,
+   "routes": [
+    "30X",
+    "37B",
+    "37X",
+    "601",
+    "680",
+    "680B",
+    "680P",
+    "70",
+    "70P",
+    "75",
+    "90",
+    "97",
+    "980X",
+    "981P",
+    "982X",
+    "985"
+   ]
+  },
+  {
+   "stop_id": 471,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "High Street, Bonham Road",
+   "name_zh": "高街, 般咸道",
+   "lon": 114.145668,
+   "lat": 22.284936,
+   "routes": [
+    "103",
+    "40M",
+    "40P",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 472,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hospital Road, Bonham Road",
+   "name_zh": "醫院道, 般咸道",
+   "lon": 114.147444,
+   "lat": 22.283645,
+   "routes": [
+    "103",
+    "40M",
+    "40P",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 473,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Ladder Street, Caine Road",
+   "name_zh": "樓梯街, 堅道",
+   "lon": 114.14887,
+   "lat": 22.28314,
+   "routes": [
+    "103",
+    "40M",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 474,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Aberdeen Street, Caine Road",
+   "name_zh": "鴨巴甸街, 堅道",
+   "lon": 114.150879,
+   "lat": 22.2824,
+   "routes": [
+    "103",
+    "40M",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 506,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Hang Seng Bank Headquarters, Connaught Road Central",
+   "name_zh": "恒生銀行總行大廈, 干諾道中",
+   "lon": 114.15638,
+   "lat": 22.28473,
+   "routes": [
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 507,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Queen's Terrace, Queen's Road West",
+   "name_zh": "帝后華庭, 皇后大道西",
+   "lon": 114.147404,
+   "lat": 22.286535,
+   "routes": [
+    "10",
+    "101",
+    "104",
+    "37A",
+    "3A",
+    "4",
+    "4X",
+    "7",
+    "71",
+    "90B",
+    "91"
+   ]
+  },
+  {
+   "stop_id": 508,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Eastern Street, Queen's Road West",
+   "name_zh": "東邊街, 皇后大道西",
+   "lon": 114.144542,
+   "lat": 22.286968,
+   "routes": [
+    "10"
+   ]
+  },
+  {
+   "stop_id": 510,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "IFC Mall, Man Cheung Street",
+   "name_zh": "國際金融中心商場, 民祥街",
+   "lon": 114.158583,
+   "lat": 22.28511,
+   "routes": [
+    "3A",
+    "621",
+    "681",
+    "7",
+    "71P",
+    "91",
+    "914P",
+    "914X",
+    "B13"
+   ]
+  },
+  {
+   "stop_id": 518,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Admiralty - Tamar Street",
+   "name_zh": "金鐘 - 添馬街",
+   "lon": 114.163979,
+   "lat": 22.27915,
+   "routes": [
+    "12",
+    "12A",
+    "12M",
+    "13",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 588,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Queen Victoria Street, Connaught Road Central",
+   "name_zh": "域多利皇后街, 干諾道中",
+   "lon": 114.156652,
+   "lat": 22.284414,
+   "routes": [
+    "12",
+    "680X",
+    "690",
+    "690S",
+    "722",
+    "780",
+    "780P"
+   ]
+  },
+  {
+   "stop_id": 589,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Alexandra House, Des Voeux Road Central",
+   "name_zh": "歷山大廈, 德輔道中",
+   "lon": 114.158273,
+   "lat": 22.281543,
+   "routes": [
+    "1",
+    "10",
+    "11",
+    "25",
+    "5B",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 604,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "YWCA, MacDonnell Road",
+   "name_zh": "女青年會, 麥當勞道",
+   "lon": 114.156207,
+   "lat": 22.275826,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 605,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Tramway Path, MacDonnell Road",
+   "name_zh": "纜車徑, 麥當勞道",
+   "lon": 114.157197,
+   "lat": 22.275628,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 606,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Paul's Co-educational College, MacDonnell Road",
+   "name_zh": "聖保羅男女中學, 麥當勞道",
+   "lon": 114.158031,
+   "lat": 22.275438,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 607,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Dragon View, MacDonnell Road",
+   "name_zh": "龍景樓, 麥當勞道",
+   "lon": 114.159264,
+   "lat": 22.275384,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 608,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Office of The PRC Ministry of Foreign Affairs, MacDonnell Road",
+   "name_zh": "外交部駐港特派員公署, 麥當勞道",
+   "lon": 114.161291,
+   "lat": 22.275409,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 609,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Joseph's College, Kennedy Road",
+   "name_zh": "聖若瑟書院, 堅尼地道",
+   "lon": 114.159157,
+   "lat": 22.276278,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 611,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Wellington Street, Queen's Road Central",
+   "name_zh": "威靈頓街, 皇后大道中",
+   "lon": 114.153236,
+   "lat": 22.284892,
+   "routes": [
+    "10",
+    "101",
+    "104"
+   ]
+  },
+  {
+   "stop_id": 612,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Chiu Kwong Street, Queen's Road West",
+   "name_zh": "朝光街, 皇后大道西",
+   "lon": 114.13968,
+   "lat": 22.28675,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 613,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Shek Tong Tsui Complex, Queen's Road West",
+   "name_zh": "石塘咀市政大廈, 皇后大道西",
+   "lon": 114.135333,
+   "lat": 22.286036,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 616,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Murray Road",
+   "name_zh": "美利道",
+   "lon": 114.161931,
+   "lat": 22.28027,
+   "routes": [
+    "10",
+    "103",
+    "5B"
+   ]
+  },
+  {
+   "stop_id": 617,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "The Zenith, Queen's Road East",
+   "name_zh": "尚翹峰, 皇后大道東",
+   "lon": 114.173915,
+   "lat": 22.274491,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "6",
+    "6A",
+    "6X",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 621,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Cleverly Street, Des Voeux Road Central",
+   "name_zh": "急庇利街, 德輔道中",
+   "lon": 114.151509,
+   "lat": 22.286608,
+   "routes": [
+    "1",
+    "113",
+    "26",
+    "5B",
+    "907C",
+    "936",
+    "936A",
+    "982X",
+    "985",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 623,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Queen Street, Des Voeux Road West",
+   "name_zh": "皇后街, 德輔道西",
+   "lon": 114.146705,
+   "lat": 22.287628,
+   "routes": [
+    "113",
+    "5B",
+    "905",
+    "905A",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 624,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Ko Shing Street, Des Voeux Road West",
+   "name_zh": "高陞街, 德輔道西",
+   "lon": 114.145463,
+   "lat": 22.287736,
+   "routes": [
+    "113",
+    "5B",
+    "905",
+    "905A",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 625,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Centre Street, Des Voeux Road West",
+   "name_zh": "正街, 德輔道西",
+   "lon": 114.141815,
+   "lat": 22.287852,
+   "routes": [
+    "113",
+    "5B",
+    "905",
+    "905A",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 626,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Water Street, Des Voeux Road West",
+   "name_zh": "水街, 德輔道西",
+   "lon": 114.138108,
+   "lat": 22.287174,
+   "routes": [
+    "113",
+    "5B",
+    "905",
+    "905A",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 627,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Hill Road, Des Voeux Road West",
+   "name_zh": "山道, 德輔道西",
+   "lon": 114.136148,
+   "lat": 22.286632,
+   "routes": [
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "88X",
+    "904",
+    "905",
+    "905A",
+    "930A",
+    "971",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 628,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Kennedy Town Swimming Pool, Kennedy Town Praya",
+   "name_zh": "堅尼地城游泳池, 堅彌地城海旁",
+   "lon": 114.131762,
+   "lat": 22.285502,
+   "routes": [
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "88X",
+    "904",
+    "971",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 629,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Sands Street, Kennedy Town Praya",
+   "name_zh": "山市街, 堅彌地城海旁",
+   "lon": 114.130288,
+   "lat": 22.284246,
+   "routes": [
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "88X",
+    "904",
+    "971",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 637,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "The Westwood, Belcher's Street",
+   "name_zh": "西寶城, 卑路乍街",
+   "lon": 114.132723,
+   "lat": 22.286279,
+   "routes": [
+    "10",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 647,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "City Hall, Connaught Road Central",
+   "name_zh": "大會堂, 干諾道中",
+   "lon": 114.161252,
+   "lat": 22.281958,
+   "routes": [
+    "13",
+    "15",
+    "15C",
+    "18",
+    "2",
+    "260",
+    "30X",
+    "37B",
+    "37X",
+    "5X",
+    "6",
+    "600",
+    "600X",
+    "621",
+    "680X",
+    "681",
+    "6A",
+    "6X",
+    "70",
+    "70P",
+    "720",
+    "720P",
+    "722",
+    "75",
+    "780",
+    "788",
+    "90",
+    "952P",
+    "962P",
+    "967",
+    "969P",
+    "97",
+    "A11",
+    "NA11"
+   ]
+  },
+  {
+   "stop_id": 673,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Eastern Street, Bonham Road",
+   "name_zh": "東邊街, 般咸道",
+   "lon": 114.143475,
+   "lat": 22.284358,
+   "routes": [
+    "103",
+    "40M",
+    "40P",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 674,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Caritas Centre, Caine Road",
+   "name_zh": "明愛中心, 堅道",
+   "lon": 114.154004,
+   "lat": 22.280115,
+   "routes": [
+    "103",
+    "13",
+    "23B",
+    "40M",
+    "93C"
+   ]
+  },
+  {
+   "stop_id": 675,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Alexandra House, Ice House Street",
+   "name_zh": "歷山大廈, 雪廠街",
+   "lon": 114.158807,
+   "lat": 22.281353,
+   "routes": [
+    "11",
+    "12",
+    "13",
+    "15C",
+    "40M",
+    "5X",
+    "930A"
+   ]
+  },
+  {
+   "stop_id": 734,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Admiralty - High Court, Queensway",
+   "name_zh": "金鐘 - 高等法院, 金鐘道",
+   "lon": 114.163862,
+   "lat": 22.278419,
+   "routes": [
+    "109",
+    "11",
+    "111",
+    "111P",
+    "182",
+    "25",
+    "673",
+    "673A",
+    "681",
+    "690",
+    "905",
+    "905A",
+    "914",
+    "948",
+    "N182",
+    "N307",
+    "N619",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 776,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "O'Brien Road, Gloucester Road",
+   "name_zh": "柯布連道, 告士打道",
+   "lon": 114.173469,
+   "lat": 22.279142,
+   "routes": [
+    "103",
+    "2",
+    "619",
+    "619X",
+    "673P",
+    "690",
+    "A11",
+    "N11",
+    "N691",
+    "NA11",
+    "P960"
+   ]
+  },
+  {
+   "stop_id": 777,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Government House, Upper Albert Road",
+   "name_zh": "香港禮賓府, 上亞厘畢道",
+   "lon": 114.15641,
+   "lat": 22.278743,
+   "routes": [
+    "103",
+    "13",
+    "23B",
+    "40M"
+   ]
+  },
+  {
+   "stop_id": 778,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "HSBC Main Building, Des Voeux Road Central",
+   "name_zh": "匯豐總行大廈, 德輔道中",
+   "lon": 114.159146,
+   "lat": 22.280712,
+   "routes": [
+    "109",
+    "111",
+    "111P",
+    "182",
+    "302",
+    "307",
+    "307A",
+    "373",
+    "5X",
+    "601P",
+    "641",
+    "673",
+    "673A",
+    "681P",
+    "934",
+    "934A",
+    "935",
+    "948",
+    "968",
+    "969",
+    "969B",
+    "979",
+    "N11",
+    "N182",
+    "N307",
+    "N368",
+    "N373",
+    "N619",
+    "N680",
+    "N90",
+    "N969",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 877,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB",
+    "PI"
+   ],
+   "name_en": "Gloucester Luk Kwok, Gloucester Road",
+   "name_zh": "六國酒店, 告士打道",
+   "lon": 114.172353,
+   "lat": 22.279006,
+   "routes": [
+    "104",
+    "182",
+    "601P",
+    "681",
+    "N182",
+    "N373",
+    "NR338"
+   ]
+  },
+  {
+   "stop_id": 886,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "LI YUEN STREET EAST",
+   "name_zh": "利源東街",
+   "lon": 114.156895,
+   "lat": 22.283024,
+   "routes": [
+    "302",
+    "307",
+    "307A",
+    "601P",
+    "681P",
+    "900",
+    "905",
+    "905A",
+    "914",
+    "930",
+    "930X",
+    "950",
+    "960",
+    "961",
+    "978",
+    "978A",
+    "979",
+    "N11",
+    "N121",
+    "N307",
+    "N680",
+    "N90",
+    "N930",
+    "N960",
+    "N969",
+    "P960"
+   ]
+  },
+  {
+   "stop_id": 981,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "MAN WA LANE",
+   "name_zh": "文華里",
+   "lon": 114.152654,
+   "lat": 22.286328,
+   "routes": [
+    "900",
+    "905",
+    "905A",
+    "914",
+    "950",
+    "960",
+    "961",
+    "978",
+    "978A",
+    "979",
+    "N960",
+    "N969",
+    "P960"
    ]
   },
   {
@@ -116,8 +4077,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Harbour Building, Pier Road",
    "name_zh": "海港政府大樓, 統一碼頭道",
@@ -176,260 +4136,26 @@
    ]
   },
   {
-   "stop_id": 124,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Wing Kut Street, Des Voeux Road Central",
-   "name_zh": "永吉街, 德輔道中",
-   "lon": 114.154245,
-   "lat": 22.285588,
-   "routes": [
-    "307",
-    "307A",
-    "967",
-    "967X",
-    "969",
-    "979",
-    "N307",
-    "N8X",
-    "N90",
-    "N969"
-   ]
-  },
-  {
-   "stop_id": 12469,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Wing On Centre, Des Voeux Road Central",
-   "name_zh": "永安中心, 德輔道中",
-   "lon": 114.153042,
-   "lat": 22.286391,
-   "routes": [
-    "10",
-    "5B"
-   ]
-  },
-  {
-   "stop_id": 125,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Central (Macao Ferry)",
-   "name_zh": "中環 (港澳碼頭)",
-   "lon": 114.150034,
-   "lat": 22.288558,
-   "routes": [
-    "1",
-    "109",
-    "111",
-    "111P",
-    "115",
-    "115P",
-    "182",
-    "182X",
-    "2",
-    "619",
-    "619P",
-    "619X",
-    "641",
-    "680X",
-    "720",
-    "788",
-    "88X",
-    "962A",
-    "969B",
-    "N11",
-    "N121",
-    "N182",
-    "N619",
-    "N680",
-    "N691",
-    "N90"
-   ]
-  },
-  {
-   "stop_id": 12523,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Woodlands Terrace, Castle Road",
-   "name_zh": "活倫台, 衛城道",
-   "lon": 114.150384,
-   "lat": 22.282156,
-   "routes": [
-    "13",
-    "23B"
-   ]
-  },
-  {
-   "stop_id": 12544,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
-   ],
-   "name_en": "CENTRAL (HONG KONG STATION) BUS TERMINUS",
-   "name_zh": "中環(香港站)總站",
-   "lon": 114.156875,
-   "lat": 22.286031,
-   "routes": [
-    "373",
-    "621",
-    "673",
-    "673A",
-    "679",
-    "681",
-    "979"
-   ]
-  },
-  {
-   "stop_id": 12568,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Queen Street",
-   "name_zh": "皇后街",
-   "lon": 114.147491,
-   "lat": 22.286959,
-   "routes": [
-    "26"
-   ]
-  },
-  {
-   "stop_id": 12570,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Hillier Street, Connaught Road Central",
-   "name_zh": "禧利街, 干諾道中",
-   "lon": 114.152052,
-   "lat": 22.287141,
-   "routes": [
-    "71"
-   ]
-  },
-  {
-   "stop_id": 127,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
-   ],
-   "name_en": "Rumsey Street, Des Voeux Road Central",
-   "name_zh": "林士街, 德輔道中",
-   "lon": 114.153925,
-   "lat": 22.285967,
-   "routes": [
-    "1",
-    "101",
-    "104",
-    "109",
-    "11",
-    "111",
-    "111P",
-    "113",
-    "115",
-    "18",
-    "182",
-    "182X",
-    "25",
-    "307",
-    "373",
-    "601P",
-    "673",
-    "673A",
-    "681P",
-    "720",
-    "780",
-    "788",
-    "88X",
-    "N11",
-    "N121",
-    "N182",
-    "N307",
-    "N373",
-    "N680",
-    "N691",
-    "N8X",
-    "N90"
-   ]
-  },
-  {
-   "stop_id": 12875,
+   "stop_id": 1243,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
     "KMB"
    ],
-   "name_en": "WESTERN FIRE SERVICES STREET",
-   "name_zh": "西消防街",
-   "lon": 114.145938,
-   "lat": 22.288838,
+   "name_en": "GENERAL POST OFFICE",
+   "name_zh": "郵政總局",
+   "lon": 114.159515,
+   "lat": 22.28334,
    "routes": [
-    "930",
-    "930A",
-    "930B",
-    "930X",
-    "967",
-    "968",
-    "968A",
-    "969",
-    "N930",
-    "NR88"
-   ]
-  },
-  {
-   "stop_id": 13120,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "DB",
-    "KMB",
-    "KMB+CTB",
-    "XB"
-   ],
-   "name_en": "Macao Ferry, Connaught Road Central",
-   "name_zh": "港澳碼頭, 干諾道中",
-   "lon": 114.149975,
-   "lat": 22.288107,
-   "routes": [
-    "900",
-    "900X",
-    "907C",
-    "934",
-    "934A",
-    "935",
-    "936",
-    "936A",
+    "5X",
+    "948",
+    "948A",
+    "948B",
     "960P",
-    "961P",
-    "961S",
+    "962A",
     "978",
     "978A",
-    "978B",
-    "980A",
-    "980X",
-    "981P",
-    "985",
-    "985A",
-    "985B",
-    "DB08R",
-    "N368",
-    "N373",
-    "NR88",
-    "Wan Chai - Huanggang"
+    "978B"
    ]
   },
   {
@@ -449,11 +4175,40 @@
    ]
   },
   {
+   "stop_id": 1438,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Wyndham Street",
+   "name_zh": "雲咸街",
+   "lon": 114.154964,
+   "lat": 22.280531,
+   "routes": [
+    "26"
+   ]
+  },
+  {
+   "stop_id": 1439,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Zetland Street, Ice House Street",
+   "name_zh": "泄蘭街, 雪廠街",
+   "lon": 114.156575,
+   "lat": 22.279827,
+   "routes": [
+    "26",
+    "H1"
+   ]
+  },
+  {
    "stop_id": 1441,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Central (Exchange Square)",
    "name_zh": "中環 (交易廣場)",
@@ -490,12 +4245,82 @@
    ]
   },
   {
+   "stop_id": 1475,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Lun Fat Street, Queen's Road East",
+   "name_zh": "聯發街, 皇后大道東",
+   "lon": 114.17017,
+   "lat": 22.275981,
+   "routes": [
+    "10",
+    "109",
+    "113",
+    "15",
+    "1P",
+    "6",
+    "603A",
+    "6X",
+    "90C",
+    "A17"
+   ]
+  },
+  {
+   "stop_id": 1487,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Fulham Garden, Pok Fu Lam Road",
+   "name_zh": "富林苑, 薄扶林道",
+   "lon": 114.131308,
+   "lat": 22.280047,
+   "routes": [
+    "37B",
+    "37X",
+    "3A",
+    "4",
+    "40",
+    "40M",
+    "40P",
+    "4X",
+    "7",
+    "71",
+    "71P",
+    "90B",
+    "91",
+    "93",
+    "93A",
+    "93C",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 1489,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Sai Ying Pun Post Office, Pok Fu Lam Road",
+   "name_zh": "西營盤郵政局, 薄扶林道",
+   "lon": 114.139923,
+   "lat": 22.285956,
+   "routes": [
+    "970",
+    "973"
+   ]
+  },
+  {
    "stop_id": 1499,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Macao Ferry, Connaught Road Central",
    "name_zh": "港澳碼頭, 干諾道中",
@@ -642,12 +4467,25 @@
    ]
   },
   {
+   "stop_id": 1512,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "New Henry House, Ice House Street",
+   "name_zh": "新顯利大廈, 雪廠街",
+   "lon": 114.158419,
+   "lat": 22.280703,
+   "routes": [
+    "26"
+   ]
+  },
+  {
    "stop_id": 1574,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
     "KMB",
-    "KMB+CTB",
     "PI"
    ],
    "name_en": "Hong Kong Station, Man Cheung Street",
@@ -692,376 +4530,48 @@
    ]
   },
   {
-   "stop_id": 163,
+   "stop_id": 3018,
    "kind": "franchised_bus",
    "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
+    "CTB"
    ],
-   "name_en": "Rumsey Street, Connaught Road Central",
-   "name_zh": "林士街, 干諾道中",
-   "lon": 114.154148,
-   "lat": 22.286419,
+   "name_en": "Garden Road",
+   "name_zh": "花園道",
+   "lon": 114.159418,
+   "lat": 22.277732,
    "routes": [
-    "115",
-    "115P",
-    "603",
-    "603A",
-    "603P",
-    "619",
-    "619P",
-    "619X",
-    "680X",
-    "71",
-    "980X",
-    "981P",
-    "A11",
-    "E11",
-    "E11A",
-    "E11B",
-    "N11",
-    "N619",
-    "N691",
-    "NA11"
+    "15C"
    ]
   },
   {
-   "stop_id": 23,
+   "stop_id": 3022,
    "kind": "franchised_bus",
    "operators": [
-    "CTB",
-    "DB",
-    "KMB",
-    "KMB+CTB",
-    "PI"
+    "CTB"
    ],
-   "name_en": "Pottinger Street, Connaught Road Central",
-   "name_zh": "砵典乍街, 干諾道中",
-   "lon": 114.157506,
-   "lat": 22.283313,
+   "name_en": "HK Convention & Exhibition Centre, Harbour Road",
+   "name_zh": "香港會議展覽中心, 港灣道",
+   "lon": 114.173653,
+   "lat": 22.280568,
    "routes": [
-    "115",
-    "115P",
     "18",
     "18P",
-    "18X",
-    "30X",
-    "4",
-    "4X",
-    "5X",
-    "600",
-    "600X",
-    "603",
-    "603S",
-    "619",
-    "619P",
-    "619X",
-    "673P",
-    "720",
-    "720P",
-    "720X",
-    "788",
-    "88X",
-    "930A",
-    "952",
-    "952C",
-    "955",
-    "960A",
-    "960C",
-    "960P",
-    "960S",
-    "962",
-    "962C",
-    "962X",
-    "967",
-    "967X",
-    "969B",
-    "969C",
-    "980X",
-    "981P",
-    "A11",
-    "A17",
-    "B13",
-    "DB08R",
-    "E11",
-    "E11A",
-    "E11B",
-    "N691",
-    "N952",
-    "N962",
-    "NA11",
-    "NA12",
-    "NR338",
-    "X9",
-    "X962"
+    "H2"
    ]
   },
   {
-   "stop_id": 24,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Central Market, Des Voeux Road Central",
-   "name_zh": "中環街市, 德輔道中",
-   "lon": 114.155381,
-   "lat": 22.284857,
-   "routes": [
-    "1",
-    "111",
-    "111P",
-    "113",
-    "1P",
-    "2",
-    "25",
-    "26",
-    "5B",
-    "722",
-    "905",
-    "905A",
-    "914",
-    "930",
-    "930X",
-    "N11",
-    "N121",
-    "N182",
-    "N619",
-    "N680",
-    "N8X",
-    "N90",
-    "N930",
-    "N969"
-   ]
-  },
-  {
-   "stop_id": 248,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Ladder Street, Caine Road",
-   "name_zh": "樓梯街, 堅道",
-   "lon": 114.149394,
-   "lat": 22.282878,
-   "routes": [
-    "103",
-    "12",
-    "12M",
-    "13",
-    "23",
-    "23B",
-    "40"
-   ]
-  },
-  {
-   "stop_id": 249,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Seymour Road, Caine Road",
-   "name_zh": "西摩道, 堅道",
-   "lon": 114.147939,
-   "lat": 22.283122,
-   "routes": [
-    "103",
-    "12",
-    "12M",
-    "13",
-    "23",
-    "23B",
-    "40"
-   ]
-  },
-  {
-   "stop_id": 250,
+   "stop_id": 3023,
    "kind": "franchised_bus",
    "operators": [
     "CTB"
    ],
-   "name_en": "Jadestone Court, Seymour Road",
-   "name_zh": "寶玉閣, 西摩道",
-   "lon": 114.14887,
-   "lat": 22.282851,
+   "name_en": "Shui On Centre, Harbour Road",
+   "name_zh": "瑞安中心, 港灣道",
+   "lon": 114.171848,
+   "lat": 22.280433,
    "routes": [
-    "12",
-    "40P"
-   ]
-  },
-  {
-   "stop_id": 26,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
-   ],
-   "name_en": "Hang Seng Bank Headquarters, Des Voeux Road Central",
-   "name_zh": "恒生銀行總行大廈, 德輔道中",
-   "lon": 114.155886,
-   "lat": 22.284495,
-   "routes": [
-    "1",
-    "10",
-    "11",
     "18",
-    "25",
-    "5B",
-    "961P",
-    "961S",
-    "N307",
-    "N368",
-    "N373",
-    "N680",
-    "N691"
-   ]
-  },
-  {
-   "stop_id": 262,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Lyndhurst Terrace",
-   "name_zh": "擺花街",
-   "lon": 114.154188,
-   "lat": 22.282463,
-   "routes": [
-    "12",
-    "12M",
-    "13"
-   ]
-  },
-  {
-   "stop_id": 265,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Euston Court, Bonham Road",
-   "name_zh": "豫苑, 般咸道",
-   "lon": 114.144853,
-   "lat": 22.284819,
-   "routes": [
-    "103",
-    "12",
-    "12M",
-    "13",
-    "23",
-    "23B",
-    "40"
-   ]
-  },
-  {
-   "stop_id": 268,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Euston Court, Park Road",
-   "name_zh": "豫苑, 柏道",
-   "lon": 114.144998,
-   "lat": 22.284412,
-   "routes": [
-    "12",
-    "12M",
-    "13",
-    "23",
-    "23B",
-    "23X",
-    "40",
-    "93",
-    "93A"
-   ]
-  },
-  {
-   "stop_id": 269,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Ying Wa Girls' School, Robinson Road",
-   "name_zh": "英華女學校, 羅便臣道",
-   "lon": 114.146813,
-   "lat": 22.28257,
-   "routes": [
-    "12",
-    "12M",
-    "13",
-    "23",
-    "23B",
-    "23X",
-    "40",
-    "93",
-    "93A"
-   ]
-  },
-  {
-   "stop_id": 27,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
-   ],
-   "name_en": "Douglas Street, Des Voeux Road Central",
-   "name_zh": "德忌利士街, 德輔道中",
-   "lon": 114.156905,
-   "lat": 22.283258,
-   "routes": [
-    "109",
-    "113",
-    "182",
-    "182X",
-    "25",
-    "307",
-    "373",
-    "5B",
-    "601P",
-    "603",
-    "603A",
-    "603P",
-    "619",
-    "619X",
-    "641",
-    "673",
-    "673A",
-    "681P",
-    "690",
-    "690S",
-    "961P",
-    "961S",
-    "969N",
-    "N11",
-    "N182",
-    "N307",
-    "N368",
-    "N373",
-    "N619",
-    "N8X",
-    "N969"
-   ]
-  },
-  {
-   "stop_id": 270,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Peaksville, Robinson Road",
-   "name_zh": "蔚巒閣, 羅便臣道",
-   "lon": 114.147531,
-   "lat": 22.282209,
-   "routes": [
-    "12M",
-    "23",
-    "23X",
-    "40"
+    "18P"
    ]
   },
   {
@@ -1069,7 +4579,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Western Market, Connaught Road West",
    "name_zh": "西港城, 干諾道西",
@@ -1084,6 +4594,64 @@
     "905A",
     "H1",
     "N8X"
+   ]
+  },
+  {
+   "stop_id": 3025,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "North Street, Belcher's Street",
+   "name_zh": "北街, 卑路乍街",
+   "lon": 114.128716,
+   "lat": 22.282647,
+   "routes": [
+    "18",
+    "18P",
+    "18X",
+    "904",
+    "971",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 3027,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Belcher Bay",
+   "name_zh": "卑路乍灣",
+   "lon": 114.128424,
+   "lat": 22.284499,
+   "routes": [
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "88X",
+    "904"
+   ]
+  },
+  {
+   "stop_id": 3028,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Holland Street",
+   "name_zh": "荷蘭街",
+   "lon": 114.130782,
+   "lat": 22.284454,
+   "routes": [
+    "113",
+    "18",
+    "18P"
    ]
   },
   {
@@ -1108,112 +4676,160 @@
    ]
   },
   {
-   "stop_id": 320,
+   "stop_id": 3116,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB+CTB"
+    "KMB"
    ],
-   "name_en": "Central Market, Queen Victoria Street",
-   "name_zh": "中環街市, 域多利皇后街",
-   "lon": 114.15574,
-   "lat": 22.283899,
+   "name_en": "Chiu Sheung School Hong Kong, Pok Fu Lam Road",
+   "name_zh": "香港潮商學校, 薄扶林道",
+   "lon": 114.136081,
+   "lat": 22.283616,
    "routes": [
-    "10",
-    "101",
-    "104",
-    "37A",
-    "90B"
+    "103",
+    "23",
+    "23X",
+    "40",
+    "40M",
+    "40P",
+    "93",
+    "93A",
+    "93C"
    ]
   },
   {
-   "stop_id": 321,
+   "stop_id": 3173,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Fenwick Street, Gloucester Road",
+   "name_zh": "分域街, 告士打道",
+   "lon": 114.171004,
+   "lat": 22.279069,
+   "routes": [
+    "103",
+    "2",
+    "619",
+    "619X",
+    "673P",
+    "962G",
+    "A11",
+    "N11",
+    "N691",
+    "NA11",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 3185,
    "kind": "franchised_bus",
    "operators": [
     "CTB"
    ],
-   "name_en": "The Center, Queen's Road Central",
-   "name_zh": "中環中心, 皇后大道中",
-   "lon": 114.153925,
-   "lat": 22.284315,
+   "name_en": "Pokfield Road, Pok Fu Lam Road",
+   "name_zh": "蒲飛路, 薄扶林道",
+   "lon": 114.132472,
+   "lat": 22.281962,
    "routes": [
+    "30X",
+    "33X",
     "37A",
     "3A",
     "4",
-    "4X",
-    "7",
-    "90B",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 322,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Hollywood Terrace, Queen's Road Central",
-   "name_zh": "荷李活華庭, 皇后大道中",
-   "lon": 114.151247,
-   "lat": 22.28445,
-   "routes": [
-    "10",
-    "101",
-    "104",
-    "37A",
-    "3A",
-    "4",
-    "4X",
-    "7",
-    "90B",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 323,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Sheung Wan Civic Centre, Queen's Road Central",
-   "name_zh": "上環文娛中心, 皇后大道中",
-   "lon": 114.149093,
-   "lat": 22.285984,
-   "routes": [
-    "10",
-    "101",
-    "104",
-    "37A",
-    "3A",
-    "4",
-    "4X",
-    "7",
-    "90B",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 324,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Sutherland Street, Queen's Road West",
-   "name_zh": "修打蘭街, 皇后大道西",
-   "lon": 114.145308,
-   "lat": 22.286625,
-   "routes": [
-    "10",
-    "37A",
-    "3A",
-    "4",
+    "40",
     "4X",
     "7",
     "71",
     "90B",
-    "91"
+    "91",
+    "970",
+    "970X",
+    "973"
+   ]
+  },
+  {
+   "stop_id": 3186,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "On Lee, Mount Davis Road",
+   "name_zh": "安利別墅, 摩星嶺道",
+   "lon": 114.129165,
+   "lat": 22.275396,
+   "routes": [
+    "3A",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 3187,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Greenvale, Mount Davis Road",
+   "name_zh": "翠暉臺, 摩星嶺道",
+   "lon": 114.127458,
+   "lat": 22.274474,
+   "routes": [
+    "3A",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 3195,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Greenery Garden, Mount Davis Road",
+   "name_zh": "怡林閣, 摩星嶺道",
+   "lon": 114.128515,
+   "lat": 22.274926,
+   "routes": [
+    "3A",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 3196,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Western Police Station, Des Voeux Road West",
+   "name_zh": "西區警署, 德輔道西",
+   "lon": 114.14,
+   "lat": 22.287861,
+   "routes": [
+    "101",
+    "101X",
+    "104",
+    "113"
+   ]
+  },
+  {
+   "stop_id": 3251,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Golden Star Building, Lockhart Road",
+   "name_zh": "金星大廈, 駱克道",
+   "lon": 114.169946,
+   "lat": 22.278193,
+   "routes": [
+    "2",
+    "720",
+    "722"
    ]
   },
   {
@@ -1221,8 +4837,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "CENTRAL GOVERNMENT PIER",
    "name_zh": "中區政府碼頭",
@@ -1247,313 +4862,11 @@
    ]
   },
   {
-   "stop_id": 356,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Sutherland Street, Des Voeux Road West",
-   "name_zh": "修打蘭街, 德輔道西",
-   "lon": 114.146307,
-   "lat": 22.287808,
-   "routes": [
-    "10",
-    "101",
-    "104",
-    "113",
-    "37B",
-    "3A",
-    "4",
-    "5B",
-    "7",
-    "71",
-    "71P",
-    "905",
-    "905P",
-    "91",
-    "N8X"
-   ]
-  },
-  {
-   "stop_id": 359,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "DB",
-    "KMB",
-    "KMB+CTB",
-    "PI"
-   ],
-   "name_en": "CENTRAL FERRY PIER NO.3",
-   "name_zh": "中環三號碼頭",
-   "lon": 114.156962,
-   "lat": 22.287656,
-   "routes": [
-    "12",
-    "2",
-    "25",
-    "307",
-    "4",
-    "4X",
-    "603",
-    "722",
-    "780",
-    "780P",
-    "948",
-    "948A",
-    "948B",
-    "960P",
-    "962A",
-    "DB08R",
-    "NR338",
-    "NR338S"
-   ]
-  },
-  {
-   "stop_id": 379,
+   "stop_id": 8001,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
     "KMB"
-   ],
-   "name_en": "Central (Rumsey Street)",
-   "name_zh": "中環 (林士街)",
-   "lon": 114.154468,
-   "lat": 22.286807,
-   "routes": [
-    "3A",
-    "4",
-    "600",
-    "600X",
-    "673A",
-    "673P",
-    "71",
-    "720X",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 471,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "High Street, Bonham Road",
-   "name_zh": "高街, 般咸道",
-   "lon": 114.145668,
-   "lat": 22.284936,
-   "routes": [
-    "103",
-    "40M",
-    "40P",
-    "93C"
-   ]
-  },
-  {
-   "stop_id": 472,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Hospital Road, Bonham Road",
-   "name_zh": "醫院道, 般咸道",
-   "lon": 114.147444,
-   "lat": 22.283645,
-   "routes": [
-    "103",
-    "40M",
-    "40P",
-    "93C"
-   ]
-  },
-  {
-   "stop_id": 473,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Ladder Street, Caine Road",
-   "name_zh": "樓梯街, 堅道",
-   "lon": 114.14887,
-   "lat": 22.28314,
-   "routes": [
-    "103",
-    "40M",
-    "93C"
-   ]
-  },
-  {
-   "stop_id": 474,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Aberdeen Street, Caine Road",
-   "name_zh": "鴨巴甸街, 堅道",
-   "lon": 114.150879,
-   "lat": 22.2824,
-   "routes": [
-    "103",
-    "40M",
-    "93C"
-   ]
-  },
-  {
-   "stop_id": 506,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB"
-   ],
-   "name_en": "Hang Seng Bank Headquarters, Connaught Road Central",
-   "name_zh": "恒生銀行總行大廈, 干諾道中",
-   "lon": 114.15638,
-   "lat": 22.28473,
-   "routes": [
-    "3A",
-    "4",
-    "4X",
-    "7",
-    "71",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 507,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Queen's Terrace, Queen's Road West",
-   "name_zh": "帝后華庭, 皇后大道西",
-   "lon": 114.147404,
-   "lat": 22.286535,
-   "routes": [
-    "10",
-    "101",
-    "104",
-    "37A",
-    "3A",
-    "4",
-    "4X",
-    "7",
-    "71",
-    "90B",
-    "91"
-   ]
-  },
-  {
-   "stop_id": 588,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Queen Victoria Street, Connaught Road Central",
-   "name_zh": "域多利皇后街, 干諾道中",
-   "lon": 114.156652,
-   "lat": 22.284414,
-   "routes": [
-    "12",
-    "680X",
-    "690",
-    "690S",
-    "722",
-    "780",
-    "780P"
-   ]
-  },
-  {
-   "stop_id": 611,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Wellington Street, Queen's Road Central",
-   "name_zh": "威靈頓街, 皇后大道中",
-   "lon": 114.153236,
-   "lat": 22.284892,
-   "routes": [
-    "10",
-    "101",
-    "104"
-   ]
-  },
-  {
-   "stop_id": 621,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB",
-    "KMB+CTB"
-   ],
-   "name_en": "Cleverly Street, Des Voeux Road Central",
-   "name_zh": "急庇利街, 德輔道中",
-   "lon": 114.151509,
-   "lat": 22.286608,
-   "routes": [
-    "1",
-    "113",
-    "26",
-    "5B",
-    "907C",
-    "936",
-    "936A",
-    "982X",
-    "985",
-    "N8X"
-   ]
-  },
-  {
-   "stop_id": 623,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Queen Street, Des Voeux Road West",
-   "name_zh": "皇后街, 德輔道西",
-   "lon": 114.146705,
-   "lat": 22.287628,
-   "routes": [
-    "113",
-    "5B",
-    "905",
-    "905A",
-    "N8X"
-   ]
-  },
-  {
-   "stop_id": 624,
-   "kind": "franchised_bus",
-   "operators": [
-    "CTB",
-    "KMB+CTB"
-   ],
-   "name_en": "Ko Shing Street, Des Voeux Road West",
-   "name_zh": "高陞街, 德輔道西",
-   "lon": 114.145463,
-   "lat": 22.287736,
-   "routes": [
-    "113",
-    "5B",
-    "905",
-    "905A",
-    "N8X"
-   ]
-  },
-  {
-   "stop_id": 8001,
-   "kind": "franchised_bus",
-   "operators": [
-    "KMB",
-    "KMB+CTB"
    ],
    "name_en": "Central Market, Des Voeux Road Central",
    "name_zh": "中環街市, 德輔道中",
@@ -1579,7 +4892,8 @@
    "stop_id": 8002,
    "kind": "franchised_bus",
    "operators": [
-    "KMB+CTB"
+    "CTB",
+    "KMB"
    ],
    "name_en": "Pottinger Street, Des Voeux Road Central",
    "name_zh": "砵典乍街, 德輔道中",
@@ -1595,12 +4909,25 @@
    ]
   },
   {
+   "stop_id": 8003,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Chater House, Chater Road",
+   "name_zh": "遮打大廈, 遮打道",
+   "lon": 114.158448,
+   "lat": 22.281904,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
    "stop_id": 8004,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Central Market, Des Voeux Road Central",
    "name_zh": "中環街市, 德輔道中",
@@ -1643,7 +4970,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "Jubilee Street, Connaught Road Central",
    "name_zh": "租庇利街, 干諾道中",
@@ -1680,8 +5007,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "WING KUT STREET",
    "name_zh": "永吉街",
@@ -1740,8 +5066,7 @@
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
    "name_en": "SHEUNG WAN STATION",
    "name_zh": "上環站",
@@ -1763,7 +5088,8 @@
    "stop_id": 8011,
    "kind": "franchised_bus",
    "operators": [
-    "KMB+CTB"
+    "CTB",
+    "KMB"
    ],
    "name_en": "Wilmer Street, Des Voeux Road West",
    "name_zh": "威利麻街, 德輔道西",
@@ -1774,72 +5100,1198 @@
    ]
   },
   {
-   "stop_id": 886,
+   "stop_id": 8013,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
-    "KMB",
-    "KMB+CTB"
+    "KMB"
    ],
-   "name_en": "LI YUEN STREET EAST",
-   "name_zh": "利源東街",
-   "lon": 114.156895,
-   "lat": 22.283024,
+   "name_en": "Connaught Garden, Connaught Road West",
+   "name_zh": "高樂花園, 干諾道西",
+   "lon": 114.141756,
+   "lat": 22.288539,
    "routes": [
-    "302",
-    "307",
-    "307A",
-    "601P",
-    "681P",
-    "900",
-    "905",
-    "905A",
-    "914",
-    "930",
-    "930X",
-    "950",
-    "960",
-    "961",
-    "978",
-    "978A",
-    "979",
-    "N11",
-    "N121",
-    "N307",
-    "N680",
-    "N90",
-    "N930",
-    "N960",
-    "N969",
-    "P960"
+    "101X",
+    "18",
+    "18P",
+    "18X",
+    "33X",
+    "4X",
+    "88X",
+    "930A",
+    "970",
+    "970X",
+    "973",
+    "A10",
+    "NA10"
    ]
   },
   {
-   "stop_id": 981,
+   "stop_id": 8015,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Water Street",
+   "name_zh": "水街",
+   "lon": 114.138641,
+   "lat": 22.28777,
+   "routes": [
+    "18",
+    "5X",
+    "970",
+    "971",
+    "973",
+    "A10",
+    "A12",
+    "NA10",
+    "NA12"
+   ]
+  },
+  {
+   "stop_id": 8016,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Kwan Yick Building Phase II, Des Voeux Road West",
+   "name_zh": "均益大廈第二期, 德輔道西",
+   "lon": 114.137817,
+   "lat": 22.287264,
+   "routes": [
+    "101",
+    "101X",
+    "104",
+    "113",
+    "904",
+    "905",
+    "905P",
+    "971",
+    "A10",
+    "A12",
+    "NA10",
+    "NA12"
+   ]
+  },
+  {
+   "stop_id": 8017,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Kennedy Town Swimming Pool Sitting-out Area, Des Voeux Road West",
+   "name_zh": "堅尼地城游泳池休憩處, 德輔道西",
+   "lon": 114.13247,
+   "lat": 22.287092,
+   "routes": [
+    "10",
+    "101",
+    "101X",
+    "104",
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "5B",
+    "5X",
+    "88X",
+    "904",
+    "971",
+    "A10",
+    "N8X",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 8019,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Davis Street, Catchick Street",
+   "name_zh": "爹核士街, 吉席街",
+   "lon": 114.127552,
+   "lat": 22.283234,
+   "routes": [
+    "10",
+    "18X",
+    "47P",
+    "5B",
+    "5X",
+    "88X",
+    "971",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 8050,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "ADMIRALTY CENTRE",
+   "name_zh": "海富中心",
+   "lon": 114.165192,
+   "lat": 22.27953,
+   "routes": [
+    "2",
+    "260",
+    "302",
+    "307",
+    "307A",
+    "373",
+    "511",
+    "600",
+    "600X",
+    "601",
+    "601P",
+    "603",
+    "641",
+    "673P",
+    "680",
+    "680B",
+    "680P",
+    "681P",
+    "690",
+    "690S",
+    "720",
+    "720A",
+    "720P",
+    "722",
+    "780",
+    "780P",
+    "788",
+    "967X",
+    "N691",
+    "P960",
+    "X15"
+   ]
+  },
+  {
+   "stop_id": 8051,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Admiralty - United Centre, Queensway",
+   "name_zh": "金鐘 - 統一中心, 金鐘道",
+   "lon": 114.165201,
+   "lat": 22.278337,
+   "routes": [
+    "103",
+    "104",
+    "111",
+    "111P",
+    "115",
+    "182",
+    "182X",
+    "307",
+    "373",
+    "600",
+    "600X",
+    "601P",
+    "603",
+    "603A",
+    "603P",
+    "619",
+    "619X",
+    "621",
+    "641",
+    "673",
+    "673A",
+    "680X",
+    "681",
+    "681P",
+    "690",
+    "690S",
+    "907C",
+    "930A",
+    "961P",
+    "961S",
+    "969B",
+    "969N",
+    "980A",
+    "980X",
+    "981P",
+    "982X",
+    "985",
+    "985A",
+    "985B",
+    "N11",
+    "N121",
+    "N182",
+    "N307",
+    "N368",
+    "N619",
+    "N680",
+    "N691",
+    "N930",
+    "N952",
+    "N962",
+    "N969"
+   ]
+  },
+  {
+   "stop_id": 8053,
    "kind": "franchised_bus",
    "operators": [
     "CTB",
     "KMB",
-    "KMB+CTB"
+    "XB"
    ],
-   "name_en": "MAN WA LANE",
-   "name_zh": "文華里",
-   "lon": 114.152654,
-   "lat": 22.286328,
+   "name_en": "O'Brien Road, Hennessy Road",
+   "name_zh": "柯布連道, 軒尼詩道",
+   "lon": 114.172644,
+   "lat": 22.277661,
    "routes": [
-    "900",
-    "905",
-    "905A",
-    "914",
-    "950",
-    "960",
-    "961",
+    "1",
+    "101",
+    "103",
+    "111",
+    "111P",
+    "115",
+    "182",
+    "182X",
+    "23",
+    "680",
+    "680X",
+    "681",
+    "681P",
+    "789",
+    "N121",
+    "N182",
+    "N680",
+    "N8X",
+    "Wan Chai - Huanggang"
+   ]
+  },
+  {
+   "stop_id": 8054,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Methodist House, Hennessy Road",
+   "name_zh": "循道衛理大廈, 軒尼詩道",
+   "lon": 114.169811,
+   "lat": 22.277579,
+   "routes": [
+    "104",
+    "182",
+    "621",
+    "681",
+    "N11",
+    "N121",
+    "N182",
+    "N307",
+    "N373",
+    "N680",
+    "N8X"
+   ]
+  },
+  {
+   "stop_id": 10241,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "CENTRAL FERRY PIER NO.5",
+   "name_zh": "中環五號碼頭",
+   "lon": 114.159194,
+   "lat": 22.287006,
+   "routes": [
+    "12",
+    "15",
+    "2",
+    "25",
+    "373",
+    "4",
+    "4X",
+    "673",
+    "722",
+    "780",
+    "780P",
+    "962A",
     "978",
     "978A",
-    "979",
+    "978B"
+   ]
+  },
+  {
+   "stop_id": 10246,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "QUEEN STREET",
+   "name_zh": "皇后街",
+   "lon": 114.147404,
+   "lat": 22.288422,
+   "routes": [
+    "900",
+    "914",
+    "930",
+    "930X",
+    "948",
+    "950",
+    "952",
+    "960",
+    "961",
+    "962",
+    "962X",
+    "967",
+    "967X",
+    "968",
+    "969",
+    "978",
+    "978A",
+    "980X",
+    "981P",
+    "A11",
+    "E11",
+    "E11A",
+    "E11B",
+    "N930",
+    "N952",
     "N960",
+    "N962",
     "N969",
-    "P960"
+    "NA11"
+   ]
+  },
+  {
+   "stop_id": 10298,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Stephen's Girls' College, Lyttelton Road",
+   "name_zh": "聖士提反女子中學, 列堤頓道",
+   "lon": 114.143747,
+   "lat": 22.283157,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 10299,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Villa Veneto, Oaklands Avenue",
+   "name_zh": "威都閣, 屋蘭士街",
+   "lon": 114.143931,
+   "lat": 22.282723,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 10300,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Alpine Court, Kotewall Road",
+   "name_zh": "嘉賢大廈, 旭龢道",
+   "lon": 114.142117,
+   "lat": 22.281775,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 10301,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Alpine Court, Kotewall Road",
+   "name_zh": "嘉賢大廈, 旭龢道",
+   "lon": 114.142233,
+   "lat": 22.281928,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 10303,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "St. Stephen's Girls' College, Lyttelton Road",
+   "name_zh": "聖士提反女子中學, 列堤頓道",
+   "lon": 114.143582,
+   "lat": 22.283202,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 10307,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "HONG KONG CONVENTION & EXHIBITION CENTRE",
+   "name_zh": "香港會議展覽中心",
+   "lon": 114.174196,
+   "lat": 22.281146,
+   "routes": [
+    "15B",
+    "900",
+    "900X",
+    "907C",
+    "961"
+   ]
+  },
+  {
+   "stop_id": 12469,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Wing On Centre, Des Voeux Road Central",
+   "name_zh": "永安中心, 德輔道中",
+   "lon": 114.153042,
+   "lat": 22.286391,
+   "routes": [
+    "10",
+    "5B"
+   ]
+  },
+  {
+   "stop_id": 12473,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Cheung Kong Center, Queen's Road Central",
+   "name_zh": "長江集團中心, 皇后大道中",
+   "lon": 114.159944,
+   "lat": 22.279827,
+   "routes": [
+    "6",
+    "621",
+    "681",
+    "690S",
+    "6X",
+    "720A"
+   ]
+  },
+  {
+   "stop_id": 12521,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Villa Veneto, Oaklands Avenue",
+   "name_zh": "威都閣, 屋蘭士街",
+   "lon": 114.143786,
+   "lat": 22.282723,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 12522,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Kotewall Road",
+   "name_zh": "旭龢道",
+   "lon": 114.14006,
+   "lat": 22.281224,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 12523,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Woodlands Terrace, Castle Road",
+   "name_zh": "活倫台, 衛城道",
+   "lon": 114.150384,
+   "lat": 22.282156,
+   "routes": [
+    "13",
+    "23B"
+   ]
+  },
+  {
+   "stop_id": 12524,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Hatton Road, Kotewall Road",
+   "name_zh": "克頓道, 旭龢道",
+   "lon": 114.140099,
+   "lat": 22.281052,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 12529,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Sai Cheung Street",
+   "name_zh": "西祥街",
+   "lon": 114.131879,
+   "lat": 22.284897,
+   "routes": [
+    "5X"
+   ]
+  },
+  {
+   "stop_id": 12544,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "CENTRAL (HONG KONG STATION) BUS TERMINUS",
+   "name_zh": "中環(香港站)總站",
+   "lon": 114.156875,
+   "lat": 22.286031,
+   "routes": [
+    "373",
+    "621",
+    "673",
+    "673A",
+    "679",
+    "681",
+    "979"
+   ]
+  },
+  {
+   "stop_id": 12568,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Queen Street",
+   "name_zh": "皇后街",
+   "lon": 114.147491,
+   "lat": 22.286959,
+   "routes": [
+    "26"
+   ]
+  },
+  {
+   "stop_id": 12570,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Hillier Street, Connaught Road Central",
+   "name_zh": "禧利街, 干諾道中",
+   "lon": 114.152052,
+   "lat": 22.287141,
+   "routes": [
+    "71"
+   ]
+  },
+  {
+   "stop_id": 12580,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Sun Yat Sen Memorial Park, Connaught Road West",
+   "name_zh": "中山紀念公園, 干諾道西",
+   "lon": 114.144512,
+   "lat": 22.289018,
+   "routes": [
+    "18",
+    "18P",
+    "18X",
+    "4X",
+    "5X",
+    "88X",
+    "90B"
+   ]
+  },
+  {
+   "stop_id": 12583,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "FLEMING ROAD",
+   "name_zh": "菲林明道",
+   "lon": 114.173536,
+   "lat": 22.277543,
+   "routes": [
+    "111",
+    "111P",
+    "680",
+    "680B",
+    "680P",
+    "930A",
+    "978",
+    "979"
+   ]
+  },
+  {
+   "stop_id": 12875,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "WESTERN FIRE SERVICES STREET",
+   "name_zh": "西消防街",
+   "lon": 114.145938,
+   "lat": 22.288838,
+   "routes": [
+    "930",
+    "930A",
+    "930B",
+    "930X",
+    "967",
+    "968",
+    "968A",
+    "969",
+    "N930",
+    "NR88"
+   ]
+  },
+  {
+   "stop_id": 12985,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Cadogan Street",
+   "name_zh": "加多近街",
+   "lon": 114.125912,
+   "lat": 22.282647,
+   "routes": [
+    "113",
+    "18",
+    "18P",
+    "18X",
+    "88X",
+    "904"
+   ]
+  },
+  {
+   "stop_id": 12986,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Hong Kong Park, Kennedy Road",
+   "name_zh": "香港公園, 堅尼地道",
+   "lon": 114.160855,
+   "lat": 22.275836,
+   "routes": [
+    "12A"
+   ]
+  },
+  {
+   "stop_id": 13050,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Central (Hong Kong Observation Wheel)",
+   "name_zh": "中環 (香港摩天輪)",
+   "lon": 114.161688,
+   "lat": 22.286049,
+   "routes": [
+    "15",
+    "15C",
+    "25",
+    "H3",
+    "H4"
+   ]
+  },
+  {
+   "stop_id": 13051,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "On Lee, Mount Davis Road",
+   "name_zh": "安利別墅, 摩星嶺道",
+   "lon": 114.129349,
+   "lat": 22.275811,
+   "routes": [
+    "3A",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 13071,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "CENTRAL GOVERNMENT OFFICES",
+   "name_zh": "政府總部",
+   "lon": 114.165163,
+   "lat": 22.280053,
+   "routes": [
+    "18",
+    "720",
+    "780",
+    "905",
+    "905P",
+    "914P",
+    "914X",
+    "936",
+    "936A",
+    "97",
+    "978",
+    "978A",
+    "978B",
+    "979",
+    "P960",
+    "P968"
+   ]
+  },
+  {
+   "stop_id": 13120,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "DB",
+    "KMB",
+    "XB"
+   ],
+   "name_en": "Macao Ferry, Connaught Road Central",
+   "name_zh": "港澳碼頭, 干諾道中",
+   "lon": 114.149975,
+   "lat": 22.288107,
+   "routes": [
+    "900",
+    "900X",
+    "907C",
+    "934",
+    "934A",
+    "935",
+    "936",
+    "936A",
+    "960P",
+    "961P",
+    "961S",
+    "978",
+    "978A",
+    "978B",
+    "980A",
+    "980X",
+    "981P",
+    "985",
+    "985A",
+    "985B",
+    "DB08R",
+    "N368",
+    "N373",
+    "NR88",
+    "Wan Chai - Huanggang"
+   ]
+  },
+  {
+   "stop_id": 13154,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Peaksville, Robinson Road",
+   "name_zh": "蔚巒閣, 羅便臣道",
+   "lon": 114.147628,
+   "lat": 22.281948,
+   "routes": [
+    "12",
+    "13",
+    "23B"
+   ]
+  },
+  {
+   "stop_id": 10000043,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "CITIC TOWER",
+   "name_zh": "中信大廈",
+   "lon": 114.167375,
+   "lat": 22.281092,
+   "routes": [
+    "905",
+    "905P",
+    "914P",
+    "914X",
+    "978",
+    "978A",
+    "978B"
+   ]
+  },
+  {
+   "stop_id": 10000044,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "HONG KONG CONVENTION & EXHIBITION CENTRE",
+   "name_zh": "香港會議展覽中心",
+   "lon": 114.173488,
+   "lat": 22.280686,
+   "routes": [
+    "905",
+    "905P",
+    "914P",
+    "914X",
+    "978",
+    "978A",
+    "978B"
+   ]
+  },
+  {
+   "stop_id": 10000060,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Central (Macao Ferry)",
+   "name_zh": "中環 (港澳碼頭)",
+   "lon": 114.150538,
+   "lat": 22.288107,
+   "routes": [
+    "18",
+    "18X",
+    "952P",
+    "962",
+    "962P",
+    "969P",
+    "B13"
+   ]
+  },
+  {
+   "stop_id": 10000141,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Golden Bauhinia Square, Expo Drive East",
+   "name_zh": "金紫荊廣場, 博覽道東",
+   "lon": 114.173895,
+   "lat": 22.284361,
+   "routes": [
+    "H3"
+   ]
+  },
+  {
+   "stop_id": 10000173,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Wing Kut Street, Des Voeux Road Central",
+   "name_zh": "永吉街, 德輔道中",
+   "lon": 114.154148,
+   "lat": 22.285642,
+   "routes": [
+    "681P"
+   ]
+  },
+  {
+   "stop_id": 10000249,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Central Harbourfront Event Space, Lung Wo Road",
+   "name_zh": "中環海濱活動空間, 龍和道",
+   "lon": 114.163852,
+   "lat": 22.282798,
+   "routes": [
+    "H2K"
+   ]
+  },
+  {
+   "stop_id": 10000285,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Admiralty - Queensway Plaza, Queensway",
+   "name_zh": "金鐘 - 金鐘廊, 金鐘道",
+   "lon": 114.164697,
+   "lat": 22.278464,
+   "routes": [
+    "1",
+    "11",
+    "2",
+    "23",
+    "23B",
+    "25",
+    "26",
+    "5B",
+    "5X",
+    "930",
+    "930B",
+    "930X",
+    "N8X",
+    "N90"
+   ]
+  },
+  {
+   "stop_id": 10000286,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Admiralty - MTR Exit C",
+   "name_zh": "金鐘 - 港鐡 C 出口",
+   "lon": 114.164619,
+   "lat": 22.27915,
+   "routes": [
+    "30X",
+    "90B"
+   ]
+  },
+  {
+   "stop_id": 10000306,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB",
+    "KMB"
+   ],
+   "name_en": "Smithfield, Catchick Street",
+   "name_zh": "士美菲路, 吉席街",
+   "lon": 114.128444,
+   "lat": 22.283397,
+   "routes": [
+    "101",
+    "101X",
+    "104",
+    "47P",
+    "904",
+    "971",
+    "A10",
+    "NA10"
+   ]
+  },
+  {
+   "stop_id": 10000331,
+   "kind": "franchised_bus",
+   "operators": [
+    "CTB"
+   ],
+   "name_en": "Kennedy Town New Praya",
+   "name_zh": "堅彌地城新海旁",
+   "lon": 114.128376,
+   "lat": 22.284607,
+   "routes": [
+    "H4"
+   ]
+  },
+  {
+   "stop_id": 10000399,
+   "kind": "franchised_bus",
+   "operators": [
+    "XB"
+   ],
+   "name_en": "Hennessy Road outside house no. 138",
+   "name_zh": "軒尼詩道138號對出",
+   "lon": 114.173003,
+   "lat": 22.27748,
+   "routes": [
+    "Wan Chai - Huanggang"
+   ]
+  },
+  {
+   "stop_id": 10000400,
+   "kind": "franchised_bus",
+   "operators": [
+    "XB"
+   ],
+   "name_en": "Connaught Road Central westbound outside house no. 50 (departure during the period from 7:15 a.m. to 8:35 p.m.)",
+   "name_zh": "干諾道中西行50號對出 (上午7時15分至晚上8 時35分的時段內開出的班次)",
+   "lon": 114.155866,
+   "lat": 22.285389,
+   "routes": [
+    "Wan Chai - Huanggang"
+   ]
+  },
+  {
+   "stop_id": 20000007,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, outside Three Pacific Place",
+   "name_zh": "皇后大道東, 太古廣場第三座外",
+   "lon": 114.168277,
+   "lat": 22.277191,
+   "routes": [
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20000008,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, West Gate of The University of Hong Kong",
+   "name_zh": "薄扶林道, 香港大學西閘",
+   "lon": 114.136527,
+   "lat": 22.283453,
+   "routes": [
+    "10",
+    "10P",
+    "22",
+    "22S",
+    "22X",
+    "28",
+    "28M",
+    "31",
+    "55",
+    "8X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000009,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, opposite The Belcher's",
+   "name_zh": "薄扶林道, 寶翠園對面",
+   "lon": 114.133694,
+   "lat": 22.284058,
+   "routes": [
+    "10",
+    "10P",
+    "22",
+    "22S",
+    "22X",
+    "28",
+    "28M",
+    "31",
+    "55",
+    "8X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000010,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pokfield Road Bus Terminus, Pok Fu Lam Road",
+   "name_zh": "薄扶林道, 蒲飛路巴士總站",
+   "lon": 114.132578,
+   "lat": 22.282071,
+   "routes": [
+    "22",
+    "22S",
+    "22X",
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20000012,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, outside The Belcher's",
+   "name_zh": "薄扶林道, 寶翠園外",
+   "lon": 114.133577,
+   "lat": 22.284229,
+   "routes": [
+    "13",
+    "22",
+    "22S",
+    "22X",
+    "28",
+    "28M",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20000013,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road western end of bus bay west of Hill Road flyover",
+   "name_zh": "薄扶林道山道天橋以西巴士停車處西端",
+   "lon": 114.134276,
+   "lat": 22.28441,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20000015,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, house no. 53",
+   "name_zh": "般咸道53號",
+   "lon": 114.141204,
+   "lat": 22.284863,
+   "routes": [
+    "10",
+    "22",
+    "22S",
+    "31",
+    "8",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000016,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, near Sai Ying Pun Station Exit C",
+   "name_zh": "般咸道, 近西營盤站 C 出口",
+   "lon": 114.143319,
+   "lat": 22.284385,
+   "routes": [
+    "22",
+    "22S",
+    "56",
+    "56B",
+    "8"
    ]
   },
   {
@@ -1887,6 +6339,324 @@
    ]
   },
   {
+   "stop_id": 20000019,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Caine Road, Peel Street",
+   "name_zh": "堅道, 卑利街",
+   "lon": 114.151675,
+   "lat": 22.281677,
+   "routes": [
+    "10",
+    "22",
+    "22S",
+    "28",
+    "28S",
+    "31",
+    "8",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000020,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queensway, near Admiralty Station Exit C1",
+   "name_zh": "金鐘道, 近金鐘站C1出口",
+   "lon": 114.164687,
+   "lat": 22.278464,
+   "routes": [
+    "10",
+    "10P",
+    "31",
+    "31X",
+    "56",
+    "56A",
+    "56B",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000024,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pedder Street, near Central Station Exit D1",
+   "name_zh": "畢打街, 近中環站 D1 出口",
+   "lon": 114.157283,
+   "lat": 22.281777,
+   "routes": [
+    "1",
+    "1A",
+    "2",
+    "3",
+    "3A",
+    "8",
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20000026,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Cotton Tree Drive, outside Hong Kong Squash Centre",
+   "name_zh": "紅棉路, 香港壁球中心外",
+   "lon": 114.160418,
+   "lat": 22.277624,
+   "routes": [
+    "1",
+    "1A",
+    "2",
+    "22",
+    "22S",
+    "28",
+    "3",
+    "3A",
+    "56",
+    "56A",
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20000052,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No.145 Hennessy Road",
+   "name_zh": "軒尼詩道145號",
+   "lon": 114.173168,
+   "lat": 22.277688,
+   "routes": [
+    "49S"
+   ]
+  },
+  {
+   "stop_id": 20000066,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Drake Street, near MTR exit",
+   "name_zh": "德立街, 近港鐵站入口",
+   "lon": 114.164813,
+   "lat": 22.279132,
+   "routes": [
+    "24A",
+    "24M"
+   ]
+  },
+  {
+   "stop_id": 20000072,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, outside Chiu Sheung School Hong Kong",
+   "name_zh": "薄扶林道, 香港潮商學校外",
+   "lon": 114.135955,
+   "lat": 22.28367,
+   "routes": [
+    "13",
+    "8"
+   ]
+  },
+  {
+   "stop_id": 20000075,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bowen Road, opposite Borrett Mansions",
+   "name_zh": "寶雲道, 寶德臺對面",
+   "lon": 114.161845,
+   "lat": 22.274364,
+   "routes": [
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20000080,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kwun Lung Lau",
+   "name_zh": "觀龍樓",
+   "lon": 114.12862,
+   "lat": 22.279776,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20000081,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Catchick Street, near Timley Court",
+   "name_zh": "吉席街, 近添利閣",
+   "lon": 114.126834,
+   "lat": 22.283116,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000082,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Des Voeux Road West, eastern end of Hong Kong Plaza",
+   "name_zh": "德輔道西, 香港商業中心東端",
+   "lon": 114.136031,
+   "lat": 22.286785,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20000085,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Sun Shing Building",
+   "name_zh": "卑路乍街, 近新城大樓",
+   "lon": 114.132732,
+   "lat": 22.286306,
+   "routes": [
+    "12",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000088,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Smithfield, near Man Kwong Court",
+   "name_zh": "士美菲路, 近文光閣",
+   "lon": 114.128319,
+   "lat": 22.282133,
+   "routes": [
+    "12",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000089,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No.12R Smithfield",
+   "name_zh": "士美菲路12R",
+   "lon": 114.12926,
+   "lat": 22.280435,
+   "routes": [
+    "23",
+    "23M"
+   ]
+  },
+  {
+   "stop_id": 20000090,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Ka Wai Man Road, near Sai Wan Estate",
+   "name_zh": "加惠民道, 近西環邨",
+   "lon": 114.125321,
+   "lat": 22.281147,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000091,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Cadogan Street, outside Cadogan Street Garden",
+   "name_zh": "加多近街,加多近街花園外",
+   "lon": 114.125883,
+   "lat": 22.2828,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000092,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, opposite St. Stephen's Church College",
+   "name_zh": "薄扶林道, 聖士提反堂中學對面",
+   "lon": 114.138351,
+   "lat": 22.285314,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20000137,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No.213 Queen's Road East",
+   "name_zh": "皇后大道東213號",
+   "lon": 114.172702,
+   "lat": 22.2745,
+   "routes": [
+    "24A",
+    "24M"
+   ]
+  },
+  {
+   "stop_id": 20000138,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, outside Hopewell Centre",
+   "name_zh": "皇后大道東, 合和中心外",
+   "lon": 114.17179,
+   "lat": 22.274969,
+   "routes": [
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20000139,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Lockhart Road near Luard Road",
+   "name_zh": "駱克道, 近盧押道",
+   "lon": 114.171538,
+   "lat": 22.278049,
+   "routes": [
+    "24A",
+    "24M"
+   ]
+  },
+  {
    "stop_id": 20000173,
    "kind": "green_minibus",
    "operators": [
@@ -1907,6 +6677,63 @@
    ]
   },
   {
+   "stop_id": 20000174,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, Pok Field Road",
+   "name_zh": "薄扶林道, 蒲飛路",
+   "lon": 114.132045,
+   "lat": 22.281772,
+   "routes": [
+    "10",
+    "10P",
+    "13",
+    "22",
+    "22S",
+    "22X",
+    "28",
+    "28M",
+    "28S",
+    "31",
+    "31X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000284,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Central (Central Ferry Piers)",
+   "name_zh": "中環(中環碼頭)",
+   "lon": 114.160135,
+   "lat": 22.286717,
+   "routes": [
+    "22S",
+    "22X",
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20000289,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Imperial Kennedy",
+   "name_zh": "卑路乍街, 近Imperial Kennedy",
+   "lon": 114.128648,
+   "lat": 22.282629,
+   "routes": [
+    "12",
+    "13",
+    "54"
+   ]
+  },
+  {
    "stop_id": 20000294,
    "kind": "green_minibus",
    "operators": [
@@ -1919,6 +6746,26 @@
    "routes": [
     "54",
     "55"
+   ]
+  },
+  {
+   "stop_id": 20000295,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Connaught Place, outside Exchange Square",
+   "name_zh": "康樂廣場, 交易廣場外",
+   "lon": 114.158583,
+   "lat": 22.283231,
+   "routes": [
+    "1",
+    "2",
+    "22",
+    "22S",
+    "3",
+    "3A",
+    "54"
    ]
   },
   {
@@ -1951,6 +6798,83 @@
    ]
   },
   {
+   "stop_id": 20000298,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Centre Street",
+   "name_zh": "皇后大道西, 近正街",
+   "lon": 114.142504,
+   "lat": 22.286859,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20000299,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Western Street",
+   "name_zh": "皇后大道西, 近西邊街",
+   "lon": 114.141165,
+   "lat": 22.286904,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20000300,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, outside Li Sing Primary School",
+   "name_zh": "薄扶林道, 李陞小學外",
+   "lon": 114.139845,
+   "lat": 22.285396,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20000302,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, opposite Serene Court",
+   "name_zh": "羅便臣道, 秀麗閣對面",
+   "lon": 114.143145,
+   "lat": 22.282723,
+   "routes": [
+    "45A",
+    "45S",
+    "56",
+    "56A",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20000303,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, Centre Street",
+   "name_zh": "般咸道, 正街",
+   "lon": 114.142136,
+   "lat": 22.284574,
+   "routes": [
+    "22",
+    "22S",
+    "56",
+    "56B"
+   ]
+  },
+  {
    "stop_id": 20000304,
    "kind": "green_minibus",
    "operators": [
@@ -1963,6 +6887,206 @@
    "routes": [
     "56",
     "56B"
+   ]
+  },
+  {
+   "stop_id": 20000305,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Caine Road, house no. 19",
+   "name_zh": "堅道19號",
+   "lon": 114.153994,
+   "lat": 22.280133,
+   "routes": [
+    "31",
+    "56",
+    "56B",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000307,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, near Queensway",
+   "name_zh": "皇后大道東, 近金鐘道",
+   "lon": 114.167938,
+   "lat": 22.277579,
+   "routes": [
+    "24A",
+    "24M",
+    "56",
+    "56A",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20000308,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, opposite to Hopewell Centre",
+   "name_zh": "皇后大道東, 合和中心對面",
+   "lon": 114.171809,
+   "lat": 22.275114,
+   "routes": [
+    "24A",
+    "24M",
+    "56",
+    "56A",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20000309,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, near Wan Chai Road",
+   "name_zh": "皇后大道東, 近灣仔道",
+   "lon": 114.173934,
+   "lat": 22.2745,
+   "routes": [
+    "24A",
+    "24M",
+    "56",
+    "56A",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20000324,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queensway, outside Pacific Place",
+   "name_zh": "金鐘道, 太古廣場外",
+   "lon": 114.16526,
+   "lat": 22.278003,
+   "routes": [
+    "10",
+    "31",
+    "56",
+    "56A",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20000325,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, near Right Mansion",
+   "name_zh": "羅便臣道, 近利德大廈",
+   "lon": 114.151627,
+   "lat": 22.279194,
+   "routes": [
+    "45A",
+    "45S",
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20002403,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Mount Davis Road, Pok Fu Lam Road",
+   "name_zh": "薄扶林道, 摩星嶺道",
+   "lon": 114.130659,
+   "lat": 22.277645,
+   "routes": [
+    "10",
+    "10P",
+    "23",
+    "31",
+    "31X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20002406,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Centre Street, Bonham Road",
+   "name_zh": "般咸道, 正街",
+   "lon": 114.142145,
+   "lat": 22.284448,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20002407,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, East Gate of The University of Hong Kong",
+   "name_zh": "般咸道, 香港大學東閘",
+   "lon": 114.139002,
+   "lat": 22.283842,
+   "routes": [
+    "22",
+    "22S",
+    "22X",
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20002713,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No.1 Robinson Road",
+   "name_zh": "羅便臣道1號",
+   "lon": 114.154916,
+   "lat": 22.276584,
+   "routes": [
+    "3"
+   ]
+  },
+  {
+   "stop_id": 20002719,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Mount Davis Road opposite Greenery Garden",
+   "name_zh": "摩星嶺道, 怡林閣對面",
+   "lon": 114.128719,
+   "lat": 22.274998,
+   "routes": [
+    "54",
+    "54S"
+   ]
+  },
+  {
+   "stop_id": 20002839,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Town Praya, near Sai Cheung Street",
+   "name_zh": "堅尼地城海旁, 近西祥街",
+   "lon": 114.131093,
+   "lat": 22.285104,
+   "routes": [
+    "54"
    ]
   },
   {
@@ -2011,6 +7135,193 @@
    ]
   },
   {
+   "stop_id": 20003279,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Forbes Street Playground",
+   "name_zh": "科士街遊樂場",
+   "lon": 114.12797,
+   "lat": 22.281383,
+   "routes": [
+    "23",
+    "23M"
+   ]
+  },
+  {
+   "stop_id": 20003404,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near Office of The PRC Ministry of Foreign Affairs",
+   "name_zh": "堅尼地道, 近中國外交部駐港特派員公署",
+   "lon": 114.161456,
+   "lat": 22.275881,
+   "routes": [
+    "28",
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20003468,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Praya, Kennedy Town, outside Belcher Bay Park",
+   "name_zh": "堅彌地城海旁, 卑路乍灣公園外",
+   "lon": 114.130365,
+   "lat": 22.284535,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20003469,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Des Voeux Road West, opposite Kwan Yick Building Phase 1",
+   "name_zh": "德輔道西, 均益大廈一期對面",
+   "lon": 114.134498,
+   "lat": 22.287164,
+   "routes": [
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20003470,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Des Voeux Road West, outside Kwan Yick Building Phase 2 (In front of Bus Stop)",
+   "name_zh": "德輔道西, 均益大廈二期外 (巴士站前)",
+   "lon": 114.137914,
+   "lat": 22.287301,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20003471,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Centre Street, opposite Island Pacific Hotel",
+   "name_zh": "正街, 港島太平洋酒店對面",
+   "lon": 114.142261,
+   "lat": 22.288187,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20003472,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "High Street, opposite Sai Ying un Community Complex",
+   "name_zh": "高街, 西營盤社區綜合大樓對面",
+   "lon": 114.144105,
+   "lat": 22.285126,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20003474,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Water Street",
+   "name_zh": "皇后大道西, 近水街",
+   "lon": 114.138904,
+   "lat": 22.286524,
+   "routes": [
+    "12",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20003475,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, outside Shek Tong Tsui Municipal Services Building",
+   "name_zh": "皇后大道西, 石塘咀市政大廈外",
+   "lon": 114.13608,
+   "lat": 22.285819,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20003476,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pokfield Road opposite University Height",
+   "name_zh": "蒲飛路, 翰林軒對面",
+   "lon": 114.129871,
+   "lat": 22.281438,
+   "routes": [
+    "13",
+    "23"
+   ]
+  },
+  {
+   "stop_id": 20003497,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Borrett Road, outside Carmel School",
+   "name_zh": "波老道, 猶太教國際學校外",
+   "lon": 114.163455,
+   "lat": 22.274174,
+   "routes": [
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20003498,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near St. Joseph's College",
+   "name_zh": "堅尼地道, 近聖若瑟書院",
+   "lon": 114.158759,
+   "lat": 22.276224,
+   "routes": [
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20003510,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Mount Davis Road outside Greenery Garden",
+   "name_zh": "摩星嶺道, 怡林閣外",
+   "lon": 114.128457,
+   "lat": 22.27489,
+   "routes": [
+    "54",
+    "54S"
+   ]
+  },
+  {
    "stop_id": 20003514,
    "kind": "green_minibus",
    "operators": [
@@ -2022,6 +7333,48 @@
    "lat": 22.286816,
    "routes": [
     "54",
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20003515,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Man Yiu Street outside Two IFC",
+   "name_zh": "民耀街, 國際金融中心二期外",
+   "lon": 114.159796,
+   "lat": 22.285155,
+   "routes": [
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20003517,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Third Street, near Kwong Fung Lane",
+   "name_zh": "第三街, 近廣豐里",
+   "lon": 114.138089,
+   "lat": 22.286036,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20003518,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Des Voeux Road West, near Chiu Kwong Street",
+   "name_zh": "德輔道西, 近朝光街",
+   "lon": 114.139204,
+   "lat": 22.287644,
+   "routes": [
     "55"
    ]
   },
@@ -2040,6 +7393,37 @@
    ]
   },
   {
+   "stop_id": 20003559,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Oaklands Avenue",
+   "name_zh": "屋蘭士里",
+   "lon": 114.143029,
+   "lat": 22.283184,
+   "routes": [
+    "56",
+    "56A",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20003565,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, near Yin Yee Mansion",
+   "name_zh": "羅便臣道, 近燕貽大廈",
+   "lon": 114.149812,
+   "lat": 22.280909,
+   "routes": [
+    "56",
+    "56A"
+   ]
+  },
+  {
    "stop_id": 20003566,
    "kind": "green_minibus",
    "operators": [
@@ -2055,6 +7439,23 @@
    ]
   },
   {
+   "stop_id": 20003567,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Lyttelton Road, near Babington Path",
+   "name_zh": "列堤頓道, 近巴丙頓道",
+   "lon": 114.141399,
+   "lat": 22.282904,
+   "routes": [
+    "45A",
+    "45S",
+    "56",
+    "56A"
+   ]
+  },
+  {
    "stop_id": 20003568,
    "kind": "green_minibus",
    "operators": [
@@ -2064,6 +7465,48 @@
    "name_zh": "羅便臣道, 近英華女學校",
    "lon": 114.14725,
    "lat": 22.282399,
+   "routes": [
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20003569,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, outside Carlos Court",
+   "name_zh": "羅便臣道, 嘉樂園外",
+   "lon": 114.150452,
+   "lat": 22.280675,
+   "routes": [
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20003570,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "4 Robinson Road, outside Bishop Lei International House",
+   "name_zh": "羅便臣道, 宏基國際賓館外",
+   "lon": 114.153267,
+   "lat": 22.278508,
+   "routes": [
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20003571,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Garden Road",
+   "name_zh": "花園道",
+   "lon": 114.159671,
+   "lat": 22.278229,
    "routes": [
     "56A"
    ]
@@ -2104,6 +7547,42 @@
    ]
   },
   {
+   "stop_id": 20004107,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Man Cheung Street, outisde Two International Finance Centre",
+   "name_zh": "民祥街, 國際金融中心二期外",
+   "lon": 114.158602,
+   "lat": 22.285074,
+   "routes": [
+    "1",
+    "2",
+    "22X",
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20004541,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, Eastern Street",
+   "name_zh": "般咸道, 東邊街",
+   "lon": 114.143368,
+   "lat": 22.284259,
+   "routes": [
+    "10",
+    "22",
+    "22S",
+    "31",
+    "N31"
+   ]
+  },
+  {
    "stop_id": 20004542,
    "kind": "green_minibus",
    "operators": [
@@ -2122,6 +7601,312 @@
    ]
   },
   {
+   "stop_id": 20004544,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Caine Road, Shelly Street",
+   "name_zh": "堅道, 些利街",
+   "lon": 114.152189,
+   "lat": 22.281027,
+   "routes": [
+    "10",
+    "22",
+    "22S",
+    "28",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20004545,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Caritas Centre, Caine Road",
+   "name_zh": "堅道, 明愛中心",
+   "lon": 114.154179,
+   "lat": 22.279366,
+   "routes": [
+    "10",
+    "22",
+    "22S",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20004546,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Playground, Pok Fu Lam Road",
+   "name_zh": "薄扶林道, 薄扶林遊樂場",
+   "lon": 114.131163,
+   "lat": 22.278322,
+   "routes": [
+    "22",
+    "22S",
+    "22X",
+    "23",
+    "31",
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20004552,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Wyndham Street, house no. 41",
+   "name_zh": "雲咸街41號",
+   "lon": 114.154945,
+   "lat": 22.280657,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20004553,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Wyndham Street, Fringe Club",
+   "name_zh": "雲咸街藝穗會",
+   "lon": 114.155818,
+   "lat": 22.280242,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20004563,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Heights, Kennedy Road",
+   "name_zh": "堅尼地道, 堅麗閣",
+   "lon": 114.15743,
+   "lat": 22.276513,
+   "routes": [
+    "22"
+   ]
+  },
+  {
+   "stop_id": 20004571,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "New World Tower, Queen's Road Central",
+   "name_zh": "皇后大道中, 新世界大廈",
+   "lon": 114.157477,
+   "lat": 22.280603,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20004590,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "UniversityHeights, Pokfield Road",
+   "name_zh": "蒲飛路, 翰林軒",
+   "lon": 114.129959,
+   "lat": 22.281284,
+   "routes": [
+    "23"
+   ]
+  },
+  {
+   "stop_id": 20004591,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Davis Street",
+   "name_zh": "爹核士街",
+   "lon": 114.126873,
+   "lat": 22.281798,
+   "routes": [
+    "23",
+    "23M"
+   ]
+  },
+  {
+   "stop_id": 20005056,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Lockhart Road, outside The Broadway",
+   "name_zh": "駱克道, 博匯大廈外",
+   "lon": 114.170431,
+   "lat": 22.27804,
+   "routes": [
+    "49S"
+   ]
+  },
+  {
+   "stop_id": 20006946,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Oaklands Avenue",
+   "name_zh": "屋蘭士街",
+   "lon": 114.143854,
+   "lat": 22.282543,
+   "routes": [
+    "45A",
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20006948,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Praya, Kennedy Town, outside Kennedy Town Swimming Pool",
+   "name_zh": "堅彌地城海旁, 堅尼地城游泳池外",
+   "lon": 114.131694,
+   "lat": 22.285764,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20006949,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Luen Wah Mansion",
+   "name_zh": "皇后大道西, 近聯華大廈",
+   "lon": 114.134887,
+   "lat": 22.286108,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20006958,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Connaught Road Central, near City Hall",
+   "name_zh": "干諾道中, 近香港大會堂",
+   "lon": 114.16133,
+   "lat": 22.281931,
+   "routes": [
+    "1",
+    "1A",
+    "2",
+    "3",
+    "3A",
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20006979,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Central (Exchange Square)",
+   "name_zh": "中環(交易廣場)",
+   "lon": 114.158467,
+   "lat": 22.283719,
+   "routes": [
+    "22",
+    "22X",
+    "8",
+    "8X",
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20007022,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Catchick Street near the Merton",
+   "name_zh": "吉席街近泓都",
+   "lon": 114.126572,
+   "lat": 22.283053,
+   "routes": [
+    "54",
+    "54M",
+    "54S",
+    "58",
+    "58A",
+    "58M",
+    "59"
+   ]
+  },
+  {
+   "stop_id": 20007057,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Connaught Road West, outside Sun Yat Sen Memorial Park",
+   "name_zh": "干諾道西, 中山紀念公園外",
+   "lon": 114.144269,
+   "lat": 22.289045,
+   "routes": [
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20007066,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, Kai Ming Temple",
+   "name_zh": "薄扶林道, 啟明寺",
+   "lon": 114.129874,
+   "lat": 22.274087,
+   "routes": [
+    "22",
+    "22S",
+    "22X",
+    "23",
+    "23M"
+   ]
+  },
+  {
+   "stop_id": 20007067,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, Kenyon Street",
+   "name_zh": "般咸道, 錦翠園",
+   "lon": 114.144251,
+   "lat": 22.284277,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
    "stop_id": 20007068,
    "kind": "green_minibus",
    "operators": [
@@ -2137,6 +7922,289 @@
    ]
   },
   {
+   "stop_id": 20007069,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Old Bailey Street, near no.22 Hollywood Road 22 Hollywood Road",
+   "name_zh": "奧比利街, 近荷李活道22號",
+   "lon": 114.153771,
+   "lat": 22.28193,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20007070,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Hollywood Road, outside Post Office",
+   "name_zh": "荷利活道, 郵政局外",
+   "lon": 114.154887,
+   "lat": 22.281596,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20007408,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No. 2 Murray Road",
+   "name_zh": "美利道2號",
+   "lon": 114.161863,
+   "lat": 22.280161,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20007409,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Hollywood Road, outside Aus Building",
+   "name_zh": "荷利活道, 歐氏大廈外",
+   "lon": 114.154101,
+   "lat": 22.281985,
+   "routes": [
+    "22",
+    "22S"
+   ]
+  },
+  {
+   "stop_id": 20007656,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Second Street, near Hoi Sing Building",
+   "name_zh": "第二街, 近海昇大廈",
+   "lon": 114.139573,
+   "lat": 22.286199,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20009370,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bowen Road, near View Mansion",
+   "name_zh": "寶雲道, 近景雲大廈",
+   "lon": 114.157944,
+   "lat": 22.274544,
+   "routes": [
+    "9"
+   ]
+  },
+  {
+   "stop_id": 20009733,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Town Station",
+   "name_zh": "堅尼地城站",
+   "lon": 114.12893,
+   "lat": 22.281356,
+   "routes": [
+    "23",
+    "23M",
+    "54M",
+    "54S",
+    "58",
+    "58A",
+    "58M",
+    "59",
+    "59X"
+   ]
+  },
+  {
+   "stop_id": 20011571,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, outside Wu Chung House",
+   "name_zh": "皇后大道東, 胡忠大廈外",
+   "lon": 114.172983,
+   "lat": 22.2744,
+   "routes": [
+    "35M"
+   ]
+  },
+  {
+   "stop_id": 20011572,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Spring Garden Lane, house no. 57",
+   "name_zh": "春園街57號",
+   "lon": 114.17246,
+   "lat": 22.275141,
+   "routes": [
+    "35M"
+   ]
+  },
+  {
+   "stop_id": 20011573,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Johnston Road, house no. 76",
+   "name_zh": "莊士敦道76號",
+   "lon": 114.1721,
+   "lat": 22.276387,
+   "routes": [
+    "35M",
+    "4B"
+   ]
+  },
+  {
+   "stop_id": 20011574,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Johnston Road, outside Methodist House",
+   "name_zh": "莊士敦道, 循道衛理大廈外",
+   "lon": 114.170082,
+   "lat": 22.277335,
+   "routes": [
+    "35M"
+   ]
+  },
+  {
+   "stop_id": 20011589,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Johnston Road, house no. 141-147",
+   "name_zh": "莊士敦道141-147號",
+   "lon": 114.173905,
+   "lat": 22.27673,
+   "routes": [
+    "35M"
+   ]
+  },
+  {
+   "stop_id": 20011625,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Johnston Road, outside Southern Playground",
+   "name_zh": "莊士敦道,修頓遊樂場外",
+   "lon": 114.172295,
+   "lat": 22.276568,
+   "routes": [
+    "35M",
+    "4B"
+   ]
+  },
+  {
+   "stop_id": 20011631,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No. 3-5 Tai Wong Street East",
+   "name_zh": "大王東街3-5號",
+   "lon": 114.17115,
+   "lat": 22.275647,
+   "routes": [
+    "4B"
+   ]
+  },
+  {
+   "stop_id": 20011779,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Smithfield, near Wai Wah Court",
+   "name_zh": "士美菲路, 近慧華閣",
+   "lon": 114.129192,
+   "lat": 22.28048,
+   "routes": [
+    "12",
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20012373,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, near HKU Station Exit C1",
+   "name_zh": "薄扶林道, 近香港大學站C1出口",
+   "lon": 114.134305,
+   "lat": 22.284437,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20012959,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "First Street, near Centre Street Market",
+   "name_zh": "第一街, 近正街街市",
+   "lon": 114.142164,
+   "lat": 22.28648,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012960,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, opposite to Skyline Mansion",
+   "name_zh": "干德道, 年豐園對面",
+   "lon": 114.142117,
+   "lat": 22.281558,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012961,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Imperial Court",
+   "name_zh": "干德道, 近帝豪閣",
+   "lon": 114.144523,
+   "lat": 22.281875,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
    "stop_id": 20012962,
    "kind": "green_minibus",
    "operators": [
@@ -2146,6 +8214,116 @@
    "name_zh": "干德道, 近嘉富臺",
    "lon": 114.146008,
    "lat": 22.282317,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012963,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Blessings Garden Phase 2",
+   "name_zh": "干德道, 近殷樺花園２期",
+   "lon": 114.148085,
+   "lat": 22.281072,
+   "routes": [
+    "3",
+    "3A",
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012964,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near The Icon",
+   "name_zh": "干德道, 近The Icon",
+   "lon": 114.14954,
+   "lat": 22.280259,
+   "routes": [
+    "3",
+    "3A",
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012965,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Elegant Garden Block B",
+   "name_zh": "干德道, 近慧豪閣",
+   "lon": 114.150627,
+   "lat": 22.279049,
+   "routes": [
+    "3",
+    "3A",
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012966,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Tycoon Court",
+   "name_zh": "干德道, 近麗豪閣",
+   "lon": 114.151976,
+   "lat": 22.278471,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012967,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, near East Sun Mansion",
+   "name_zh": "羅便臣道, 近宜新大廈",
+   "lon": 114.150734,
+   "lat": 22.279618,
+   "routes": [
+    "45A",
+    "45S"
+   ]
+  },
+  {
+   "stop_id": 20012968,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Lyttelton Road, near St Stephen's Girls' College",
+   "name_zh": "列堤頓道, 近聖士提反女子中學",
+   "lon": 114.143426,
+   "lat": 22.283184,
+   "routes": [
+    "45A"
+   ]
+  },
+  {
+   "stop_id": 20012969,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "First Street, near Centre Street Market",
+   "name_zh": "第一街, 近正街街市",
+   "lon": 114.142222,
+   "lat": 22.286489,
    "routes": [
     "45A",
     "45S"
@@ -2167,6 +8345,34 @@
    ]
   },
   {
+   "stop_id": 20013165,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Catchick Street, near Timley Court",
+   "name_zh": "吉席街, 近添利閣",
+   "lon": 114.126853,
+   "lat": 22.283107,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20013166,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Des Voeux Road West, near Fung Yip Building",
+   "name_zh": "德輔道西, 近豐業大廈",
+   "lon": 114.136672,
+   "lat": 22.286948,
+   "routes": [
+    "12"
+   ]
+  },
+  {
    "stop_id": 20013167,
    "kind": "green_minibus",
    "operators": [
@@ -2178,6 +8384,306 @@
    "lat": 22.283672,
    "routes": [
     "12"
+   ]
+  },
+  {
+   "stop_id": 20013192,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, opposite Andes Plaza",
+   "name_zh": "皇后大道西, 安達中心對面",
+   "lon": 114.141902,
+   "lat": 22.286877,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20013193,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Luen Wah Mansion",
+   "name_zh": "皇后大道西, 近聯華大廈",
+   "lon": 114.134731,
+   "lat": 22.286153,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20013194,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Yue Yee Mansion",
+   "name_zh": "卑路乍街, 近如意大樓",
+   "lon": 114.13088,
+   "lat": 22.283813,
+   "routes": [
+    "12"
+   ]
+  },
+  {
+   "stop_id": 20013195,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Lungga Mansion",
+   "name_zh": "卑路乍街, 近隆基大樓",
+   "lon": 114.129444,
+   "lat": 22.282765,
+   "routes": [
+    "12",
+    "13",
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20014491,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "ICE HOUSE STREET, near Printing House",
+   "name_zh": "雪廠街, 近印刷行",
+   "lon": 114.157245,
+   "lat": 22.279718,
+   "routes": [
+    "1",
+    "1A",
+    "2",
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014492,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Hong Kong Station Minibus Terminus",
+   "name_zh": "香港站小巴總站",
+   "lon": 114.158447,
+   "lat": 22.285914,
+   "routes": [
+    "1",
+    "1A",
+    "2",
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014495,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Macdonnell Road, near Y.W.C.A. Headquarters",
+   "name_zh": "麥當勞道, 近基督教女青年會總部",
+   "lon": 114.155722,
+   "lat": 22.27625,
+   "routes": [
+    "1A"
+   ]
+  },
+  {
+   "stop_id": 20014496,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Macdonnell Road, near Hill View",
+   "name_zh": "麥當勞道, 近半山樓",
+   "lon": 114.15708,
+   "lat": 22.275673,
+   "routes": [
+    "1A"
+   ]
+  },
+  {
+   "stop_id": 20014497,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Macdonnell Road, near St. Paul's Co-educational College",
+   "name_zh": "麥當勞道, 近聖保羅男女中學",
+   "lon": 114.158128,
+   "lat": 22.275537,
+   "routes": [
+    "1A"
+   ]
+  },
+  {
+   "stop_id": 20014498,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Macdonnell Road, near Mackenny Court",
+   "name_zh": "麥當勞道, 近麥堅尼大廈",
+   "lon": 114.160748,
+   "lat": 22.27551,
+   "routes": [
+    "1A"
+   ]
+  },
+  {
+   "stop_id": 20014522,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "May Road, near Dynasty Court Tower 3",
+   "name_zh": "梅道, 近帝景園第３座",
+   "lon": 114.153287,
+   "lat": 22.275347,
+   "routes": [
+    "2"
+   ]
+  },
+  {
+   "stop_id": 20014527,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, near Sai Ying Pun Station Exit C",
+   "name_zh": "般咸道, 近西營盤C出口",
+   "lon": 114.143455,
+   "lat": 22.284385,
+   "routes": [
+    "10",
+    "28",
+    "28S",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014528,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Chater Road, near The Cenotaph",
+   "name_zh": "遮打道, 近和平紀念碑",
+   "lon": 114.160485,
+   "lat": 22.281389,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014529,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Chater Road, near CCB Tower",
+   "name_zh": "遮打道, 近中國建設銀行大廈",
+   "lon": 114.161398,
+   "lat": 22.281137,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014530,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near The Royal Court",
+   "name_zh": "堅尼地道, 近帝景閣",
+   "lon": 114.158186,
+   "lat": 22.276323,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20014531,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road near Hong Kong Visual Arts Centre",
+   "name_zh": "堅尼地道, 近香港公園香港視覺藝術中心",
+   "lon": 114.159516,
+   "lat": 22.276404,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20014532,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near Hong Kong Park",
+   "name_zh": "堅尼地道, 近香港公園",
+   "lon": 114.163377,
+   "lat": 22.276938,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20014533,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near Monmouth Park",
+   "name_zh": "堅尼地道, 近萬茂公園",
+   "lon": 114.16689,
+   "lat": 22.275701,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20014534,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near St. Francis Canossian College",
+   "name_zh": "堅尼地道, 近嘉諾撒聖方濟各書院",
+   "lon": 114.168937,
+   "lat": 22.274743,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20014535,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, outside Hopewell Centre",
+   "name_zh": "堅尼地道, 合和中心外",
+   "lon": 114.17113,
+   "lat": 22.274428,
+   "routes": [
+    "28",
+    "28S"
    ]
   },
   {
@@ -2197,6 +8703,372 @@
    ]
   },
   {
+   "stop_id": 20014538,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near Camelot Heights",
+   "name_zh": "堅尼地道, 近金鑾閣",
+   "lon": 114.171062,
+   "lat": 22.274337,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014539,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, oppposite to St. Francis Canossian College",
+   "name_zh": "堅尼地道, 嘉諾撒聖方濟各書院對面",
+   "lon": 114.168404,
+   "lat": 22.274915,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014540,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near The Hongkong Electric Centre",
+   "name_zh": "堅尼地道, 近港燈中心",
+   "lon": 114.165648,
+   "lat": 22.274436,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014541,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near Kenville",
+   "name_zh": "堅尼地道, 近甘苑",
+   "lon": 114.159496,
+   "lat": 22.276305,
+   "routes": [
+    "28"
+   ]
+  },
+  {
+   "stop_id": 20014543,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Conduit 18",
+   "name_zh": "干德道, 近Conduit 18",
+   "lon": 114.151045,
+   "lat": 22.278706,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014544,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Panorama Block 1",
+   "name_zh": "干德道, 近全景大廈第１座",
+   "lon": 114.150152,
+   "lat": 22.27941,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014545,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near The Morgan",
+   "name_zh": "干德道, 近敦皓",
+   "lon": 114.148997,
+   "lat": 22.28044,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014546,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Skyline Mansion Block 2",
+   "name_zh": "干德道, 近年豐園二座",
+   "lon": 114.142078,
+   "lat": 22.281441,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014548,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kotewall Road, opposite to The University of Hong Kong University Lodge",
+   "name_zh": "旭龢道，香港大學校長寓所對面",
+   "lon": 114.139914,
+   "lat": 22.281106,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014549,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kotewall Road, near Hatton House",
+   "name_zh": "旭龢道, 近赫頓大廈",
+   "lon": 114.138983,
+   "lat": 22.280727,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014550,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Po Shan Road, near Po Shan Mansions Block A",
+   "name_zh": "寶珊道, 近寶城大廈Ａ座",
+   "lon": 114.141341,
+   "lat": 22.280303,
+   "routes": [
+    "3"
+   ]
+  },
+  {
+   "stop_id": 20014551,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kotewall Road, near Kotewall Road Fresh Water Service Reservoir",
+   "name_zh": "旭龢道, 近旭龢道食水配水庫",
+   "lon": 114.138934,
+   "lat": 22.280808,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014552,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kotewall Road, near The University of Hong Kong University Lodge",
+   "name_zh": "旭龢道, 近香港大學校長寓所",
+   "lon": 114.139876,
+   "lat": 22.281151,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014553,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Conduit Road Rest Garden",
+   "name_zh": "干德道, 近干德道休憩花園",
+   "lon": 114.142039,
+   "lat": 22.281495,
+   "routes": [
+    "3",
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014584,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Conduit Road, near Botanic Terrace Block A",
+   "name_zh": "干德道, 近芝蘭台Ａ座",
+   "lon": 114.151462,
+   "lat": 22.278489,
+   "routes": [
+    "3A"
+   ]
+  },
+  {
+   "stop_id": 20014867,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "HENNESSY ROAD, near Wing Cheong Building",
+   "name_zh": "軒尼詩道, 近永昌大廈",
+   "lon": 114.16885,
+   "lat": 22.277669,
+   "routes": [
+    "10",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014868,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "BONHAM ROAD, near Golden Phoenix Court",
+   "name_zh": "般咸道, 近金鳳閣",
+   "lon": 114.142107,
+   "lat": 22.284493,
+   "routes": [
+    "10",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014869,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, East Gate of The University of Hong Kong",
+   "name_zh": "般咸道, 香港大學東閘",
+   "lon": 114.138584,
+   "lat": 22.284149,
+   "routes": [
+    "10",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014870,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pokfulam Road near Pokfield Road",
+   "name_zh": "薄扶林道, 近蒲飛路",
+   "lon": 114.132549,
+   "lat": 22.282034,
+   "routes": [
+    "10",
+    "10P",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014871,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pokfulam Road near Mount Davis Road",
+   "name_zh": "薄扶林道, 近摩星嶺道",
+   "lon": 114.131173,
+   "lat": 22.278431,
+   "routes": [
+    "10",
+    "10P",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014877,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "POK FU LAM ROAD, near Lady Ho Tung Hall, THE UNIVERSITY OF HONG KONG JOCKEY CLUB STUDENT VILLAGE 1",
+   "name_zh": "薄扶林道, 近香港大學賽馬會第一舍堂村　何東夫人紀念堂",
+   "lon": 114.133529,
+   "lat": 22.284139,
+   "routes": [
+    "10",
+    "10P",
+    "31",
+    "31X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014878,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "POK FU LAM ROAD, near The Belcher's Tower 3",
+   "name_zh": "薄扶林道, 近寶翠園第三座",
+   "lon": 114.134247,
+   "lat": 22.284428,
+   "routes": [
+    "10",
+    "10P",
+    "31",
+    "31X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014879,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "BONHAM ROAD, near Saint Stephen's Church & Kindergarten",
+   "name_zh": "般咸道, 近聖士提反堂及幼稚園",
+   "lon": 114.138264,
+   "lat": 22.284754,
+   "routes": [
+    "10",
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014880,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "BONHAM ROAD, near ST PAUL'S COLLEGE",
+   "name_zh": "般咸道, 近聖保羅書院",
+   "lon": 114.13873,
+   "lat": 22.283959,
+   "routes": [
+    "10"
+   ]
+  },
+  {
    "stop_id": 20014881,
    "kind": "green_minibus",
    "operators": [
@@ -2208,6 +9080,156 @@
    "lat": 22.284729,
    "routes": [
     "10"
+   ]
+  },
+  {
+   "stop_id": 20014882,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "HENNESSY ROAD, near One Hennessy",
+   "name_zh": "軒尼詩道, 近One Hennessy",
+   "lon": 114.169005,
+   "lat": 22.277868,
+   "routes": [
+    "10"
+   ]
+  },
+  {
+   "stop_id": 20014888,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "BONHAM ROAD, near ST PAUL'S COLLEGE",
+   "name_zh": "般咸道, 近聖保羅書院",
+   "lon": 114.138827,
+   "lat": 22.283996,
+   "routes": [
+    "31",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20014889,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "HENNESSY ROAD, near One Hennessy",
+   "name_zh": "軒尼詩道, 近One Hennessy",
+   "lon": 114.168821,
+   "lat": 22.277886,
+   "routes": [
+    "10P",
+    "31",
+    "31X",
+    "N31"
+   ]
+  },
+  {
+   "stop_id": 20016927,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, house no. 144-148",
+   "name_zh": "卑路乍街144-148號",
+   "lon": 114.126824,
+   "lat": 22.282204,
+   "routes": [
+    "23",
+    "23M"
+   ]
+  },
+  {
+   "stop_id": 20017752,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, outside Ohel Leah Synagogue",
+   "name_zh": "羅便臣道, 猶太廟外",
+   "lon": 114.148715,
+   "lat": 22.281731,
+   "routes": [
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20020096,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, outside Regal Crest",
+   "name_zh": "羅便臣道, 近薈萃苑",
+   "lon": 114.153102,
+   "lat": 22.27858,
+   "routes": [
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20020097,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, outside Vantage Park",
+   "name_zh": "羅便臣道, 近慧豪閣",
+   "lon": 114.150734,
+   "lat": 22.279609,
+   "routes": [
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20020098,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Bonham Road, outside Good View Court",
+   "name_zh": "般咸道, 近好景洋樓",
+   "lon": 114.141165,
+   "lat": 22.284827,
+   "routes": [
+    "56",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20020099,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Caine Road, near Peel Street",
+   "name_zh": "堅道, 近卑利街",
+   "lon": 114.151801,
+   "lat": 22.28156,
+   "routes": [
+    "56",
+    "56B"
+   ]
+  },
+  {
+   "stop_id": 20020100,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road East, house no. 100",
+   "name_zh": "皇后大道東100號",
+   "lon": 114.169946,
+   "lat": 22.276288,
+   "routes": [
+    "56",
+    "56A",
+    "56B"
    ]
   },
   {
@@ -2223,6 +9245,63 @@
    "routes": [
     "28",
     "28S"
+   ]
+  },
+  {
+   "stop_id": 20020297,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Kennedy Road, near The Hongkong Electric Centre",
+   "name_zh": "堅尼地道，近港燈中心",
+   "lon": 114.165571,
+   "lat": 22.274481,
+   "routes": [
+    "28",
+    "28S"
+   ]
+  },
+  {
+   "stop_id": 20020689,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No. 128 Johnston Road",
+   "name_zh": "莊士敦道128號",
+   "lon": 114.173478,
+   "lat": 22.276532,
+   "routes": [
+    "4B"
+   ]
+  },
+  {
+   "stop_id": 20020690,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No. 60 Johnston Road",
+   "name_zh": "莊士敦道60號",
+   "lon": 114.171237,
+   "lat": 22.276441,
+   "routes": [
+    "4B"
+   ]
+  },
+  {
+   "stop_id": 20020956,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No. 30 Tai Wong Street East",
+   "name_zh": "大王東街30號",
+   "lon": 114.17145,
+   "lat": 22.276125,
+   "routes": [
+    "4B"
    ]
   },
   {
@@ -2283,6 +9362,66 @@
    ]
   },
   {
+   "stop_id": 20021290,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Robinson Road, outside Vantage Park",
+   "name_zh": "羅便臣道, 慧豪閣外",
+   "lon": 114.150695,
+   "lat": 22.279609,
+   "routes": [
+    "56"
+   ]
+  },
+  {
+   "stop_id": 20021451,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Luen Wai Apartments",
+   "name_zh": "卑路乍街, 近聯威新樓",
+   "lon": 114.127038,
+   "lat": 22.28234,
+   "routes": [
+    "12",
+    "13",
+    "54"
+   ]
+  },
+  {
+   "stop_id": 20021452,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Belcher's Street, near Yue Yee Mansion",
+   "name_zh": "卑路乍街, 近如意大樓",
+   "lon": 114.131016,
+   "lat": 22.283903,
+   "routes": [
+    "13"
+   ]
+  },
+  {
+   "stop_id": 20021756,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, outside Hong Kong Chinese Christian Churches Union Pok Fu Lam Road Cemetery",
+   "name_zh": "薄扶林道, 香港華人基督教聯會薄扶林道墳場外",
+   "lon": 114.129816,
+   "lat": 22.274005,
+   "routes": [
+    "54",
+    "54M",
+    "55"
+   ]
+  },
+  {
    "stop_id": 20021761,
    "kind": "green_minibus",
    "operators": [
@@ -2308,6 +9447,50 @@
    "lat": 22.285984,
    "routes": [
     "55"
+   ]
+  },
+  {
+   "stop_id": 20022306,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Pok Fu Lam Road, outside Lady Ho Tung Hall",
+   "name_zh": "薄扶林道, 何東夫人紀念堂外",
+   "lon": 114.133529,
+   "lat": 22.284166,
+   "routes": [
+    "55"
+   ]
+  },
+  {
+   "stop_id": 20023231,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "No.1A Robinson Road",
+   "name_zh": "羅便臣道1A號",
+   "lon": 114.154751,
+   "lat": 22.276901,
+   "routes": [
+    "3",
+    "56",
+    "56A"
+   ]
+  },
+  {
+   "stop_id": 20023791,
+   "kind": "green_minibus",
+   "operators": [
+    "GMB"
+   ],
+   "name_en": "Queen's Road West, near Shek Tong Tsui Complex",
+   "name_zh": "皇后大道西, 近石塘咀市政大廈",
+   "lon": 114.135731,
+   "lat": 22.285882,
+   "routes": [
+    "54"
    ]
   }
  ]

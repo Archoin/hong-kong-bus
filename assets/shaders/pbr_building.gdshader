@@ -117,8 +117,11 @@ void fragment() {
 			float sid = floor(u / sbay);
 			float sx = fract(u / sbay);
 			float sr = h1(vec2(sid, seed * 17.0));
+			// Fascia band; the real signs (pbr_sign) carry the colour, so most bands are
+			// weathered panels and only some keep a muted painted strip.
 			float sign_band = step(shop_h - 1.25, h) * step(h, shop_h - 0.15);
-			vec3 sign_col = pick(sr, vec3(0.75, 0.12, 0.10), vec3(0.95, 0.75, 0.20), vec3(0.15, 0.35, 0.70), vec3(0.12, 0.55, 0.32), vec3(0.92, 0.90, 0.85));
+			vec3 sign_col = pick(sr, vec3(0.55, 0.16, 0.13), vec3(0.62, 0.52, 0.24), vec3(0.18, 0.30, 0.45), vec3(0.18, 0.38, 0.28), vec3(0.62, 0.60, 0.56));
+			sign_col = mix(wall * 0.7, sign_col, step(0.55, h1(vec2(sid, 5.3))) * 0.8);
 			float opening = boxmask(vec2(sx, h), vec2(0.06, 0.05), vec2(0.94, shop_h - 1.35), vec2(aa.x, 0.02));
 			bool shutter = sr > 0.72;
 			vec3 interior = mix(vec3(0.05, 0.05, 0.05), vec3(0.18, 0.16, 0.12), h1(vec2(sid, 3.1)));
@@ -134,7 +137,7 @@ void fragment() {
 			float open_now = shutter ? 0.0 : step(sr, 0.15 + 0.85 * shop_open);
 			vec3 warm = mix(vec3(1.0, 0.82, 0.58), vec3(0.85, 0.93, 1.0), step(0.5, h1(vec2(sid, 9.7))));
 			emit += warm * opening * open_now * (0.6 + 0.4 * sr) * 1.4;
-			emit += sign_col * sign_band * (0.6 + 0.9 * step(0.5, sr)) * (0.25 + 0.75 * shop_open);
+			emit += sign_col * sign_band * 0.35 * step(0.6, sr) * shop_open;
 			emit *= night;
 		} else {
 			float wx0, wx1, wy0, wy1;

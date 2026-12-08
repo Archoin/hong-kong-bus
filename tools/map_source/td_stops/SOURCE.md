@@ -23,3 +23,10 @@ routes that serve it: 71 franchised-bus stops and 30 green-minibus stops. Names 
 Red minibuses have no fixed stops, so the game uses real franchised-bus and green-minibus stop points
 as boarding bays. Stop points are kerb-side positions; the importer snaps them to the fitted game
 carriageway on the named road and keeps the side of the road the real stop is on.
+
+## Refresh for the expanded map (2026-12-08)
+
+Re-downloaded both files (`JSON_BUS.json` SHA-256 prefix `6ed40fb0`, `JSON_GMB.json` prefix `2a620f6d`) and
+re-filtered with `filter_stops.py` to the Kennedy Town → Wan Chai bounds (−2906…2344 × −475…1325 m):
+459 stops (244 franchised bus, 215 green minibus). All 12 race stop IDs are still present. The importer
+picks 40 free-roam stops from these (at least 320 m apart, ranked by routes served).

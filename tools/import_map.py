@@ -11,42 +11,44 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN=(114.1515,22.2858); SCALE=1.0
 XMET=111320*math.cos(math.radians(ORIGIN[1]))*SCALE; ZMET=111320*SCALE
-BOUNDS=(-700,-412,700,412); REGION=box(*BOUNDS)
+# Kennedy Town -> Wan Chai: the union of the 15 surveyed Lands Department sheets.
+BOUNDS=(-2906,-475,2344,1325)
+sys.path.insert(0,str(ROOT/'tools/city'))
+import numpy as np
+from landsd_index import SHEETS as SURVEY_SHEETS
+from landsd_terrain import sheet_tile, Projector
+_projector=Projector({'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET})
+def _tile_polygon(sheet):
+ e0,n0,e1,n1=sheet_tile(sheet)
+ return Polygon([tuple(_projector(e,n)) for e,n in [(e0,n0),(e1,n0),(e1,n1),(e0,n1)]])
+REGION=unary_union([_tile_polygon(sh) for sh in SURVEY_SHEETS]).buffer(-1.0).intersection(box(*BOUNDS))
 def project(lon,lat):return ((lon-ORIGIN[0])*XMET,(ORIGIN[1]-lat)*ZMET)
 def unproject(x,z):return ORIGIN[0]+x/XMET,ORIGIN[1]-z/ZMET
-root=ET.parse(ROOT/'tools/map_source/sheung_wan.osm').getroot()
+root=ET.parse(ROOT/'tools/map_source/osm_raw/north_shore.osm').getroot()
 nodes={int(n.attrib['id']):project(float(n.attrib['lon']),float(n.attrib['lat'])) for n in root.findall('node')}
 ways=[]
 for way in root.findall('way'):
  tags={t.attrib['k']:t.attrib['v'] for t in way.findall('tag')}
  points=[nodes[int(n.attrib['ref'])] for n in way.findall('nd') if int(n.attrib['ref']) in nodes]
  if len(points)>1:ways.append((int(way.attrib['id']),tags,points))
-# DEM is a coarse surface model. Smooth building noise and cap grid gradients for arcade handling.
-elev=json.loads((ROOT/'tools/map_source/elevation.json').read_text()); EW=len(elev['lons']);EH=len(elev['lats'])
-grid=[[max(0,elev['elevation'][r*EW+c]-5)*.70 for c in range(EW)] for r in range(EH)]
-for _ in range(2):
- grid=[[sum(grid[min(EH-1,max(0,r+dr))][min(EW-1,max(0,c+dc))]*(4 if dr==dc==0 else 1) for dr in [-1,0,1] for dc in [-1,0,1])/12 for c in range(EW)] for r in range(EH)]
-# Keep the reclamation/harbor edge almost level; retain the rising Hollywood/SoHo ground.
-for r in range(EH):
- for c in range(EW):
-  if r<=1:grid[r][c]*=.15 if r==0 else .40
-for _ in range(15):
- for r in range(EH):
-  for c in range(EW):
-   neighbors=[grid[rr][cc]+15 for rr,cc in [(r-1,c),(r+1,c),(r,c-1),(r,c+1)] if 0<=rr<EH and 0<=cc<EW]
-   grid[r][c]=min(grid[r][c],min(neighbors))
-gx=[project(v,ORIGIN[1])[0] for v in elev['lons']];gz=[project(ORIGIN[0],v)[1] for v in elev['lats']]
+# Surveyed bare-earth terrain (Lands Department TERRAIN meshes, tools/city/landsd_terrain.py),
+# 2 m grid in metres above Principal Datum. Sea and gaps read as the harbour level.
+WATER_LEVEL=1.3
+_tg=np.load(ROOT/'tools/source/city/terrain_grid.npz')
+_TH=np.nan_to_num(_tg['heights'].astype(np.float64),nan=WATER_LEVEL);_TX0,_TZ0=[float(v) for v in _tg['origin']];_TS=float(_tg['step'])
+_TNZ,_TNX=_TH.shape
 def terrain(x,z):
- fx=max(0,min(EW-1.000001,(x-gx[0])/(gx[-1]-gx[0])*(EW-1)));fz=max(0,min(EH-1.000001,(z-gz[0])/(gz[-1]-gz[0])*(EH-1)))
+ fx=max(0,min(_TNX-1.000001,(x-_TX0)/_TS));fz=max(0,min(_TNZ-1.000001,(z-_TZ0)/_TS))
  c=int(fx);r=int(fz);u=fx-c;v=fz-r
- return (grid[r][c]*(1-u)+grid[r][c+1]*u)*(1-v)+(grid[r+1][c]*(1-u)+grid[r+1][c+1]*u)*v
+ return float((_TH[r,c]*(1-u)+_TH[r,c+1]*u)*(1-v)+(_TH[r+1,c]*(1-u)+_TH[r+1,c+1]*u)*v)
 
 def line_parts(g):
  if g.is_empty:return []
  if g.geom_type=='LineString':return [g]
  if hasattr(g,'geoms'):return [v for v in g.geoms if v.geom_type=='LineString']
  return []
-ROAD_TYPES={'primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','trunk'}
+ROAD_TYPES={'primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','trunk','trunk_link'}
+CLASS_WIDTH={'trunk':20,'trunk_link':9,'primary':16,'primary_link':9,'secondary':13,'secondary_link':8,'tertiary':11,'tertiary_link':8,'residential':8,'unclassified':8}
 raw=[];flyovers=[];pedestrian=[]
 street_widths=json.loads((ROOT/'assets/map_data/street_widths.json').read_text())
 for oid,t,ps in ways:
@@ -62,8 +64,12 @@ for oid,t,ps in ways:
    for part in line_parts(clipped):flyovers.append({'points':[list(p) for p in part.coords],'name':name})
   continue
  if 'Bypass' in name:continue
- width=26 if name.startswith('Connaught') else 23 if name.startswith('Des Voeux') else 16 if "Queen's" in name else 13 if name in ['Hollywood Road','Bonham Strand','Wing Lok Street','Jervois Street'] else 11.5
- width=street_widths.get(name,{}).get('old',width)
+ width=26 if name.startswith('Connaught') else 23 if name.startswith('Des Voeux') else 16 if "Queen's Road Central" in name else 13 if name in ['Hollywood Road','Bonham Strand','Wing Lok Street','Jervois Street'] else 11.5
+ if name in street_widths:width=street_widths[name].get('old',width)
+ else:
+  # Outside the original district: OSM lane count when mapped, else the road class.
+  try:width=min(26,max(7,float(t.get('lanes','').split(';')[0])*3.3+1.5))
+  except ValueError:width=CLASS_WIDTH.get(t.get('highway'),9)
  for part in line_parts(clipped):
   # Keep source junction vertices; densify long edges for hillside conformity.
   ps=list(part.coords)
@@ -161,7 +167,7 @@ x,z=rail_path[-1];tram_path.append([x,terrain(x,z),z])
 if street_fit:
  moved_rails=[]
  for p in tram_path:
-  anchor,k,t=relocate(p,baseline['edges'],edges,terrain,'Des Voeux')
+  anchor,k,t=relocate(p,baseline['edges'],edges,terrain,lambda e:e.get('tram'))
   e=baseline['edges'][k]
   old_x=e['a'][0]*(1-t)+e['b'][0]*t;old_z=e['a'][2]*(1-t)+e['b'][2]*t
   x=p[0]+anchor[0]-old_x;z=p[2]+anchor[2]-old_z
@@ -172,23 +178,8 @@ rail_line=LineString(rail_path)
 for e in edges:
  e['tram']=rail_line.distance(Point((e['a'][0]+e['b'][0])/2,(e['a'][2]+e['b'][2])/2))<9
 
-# Flatten only fitted carriageways, blending back to the existing terrain.
-# Store a sampled field so runtime road_height remains constant-time.
-if street_fit:
- from shapely.strtree import STRtree
- fitted_lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in edges]
- fitted_tree=STRtree(fitted_lines)
- new_x=list(range(-700,701,2));new_z=list(range(-412,413,2));new_grid=[]
- for z in new_z:
-  row=[]
-  for x in new_x:
-   p=Point(x,z);k=int(fitted_tree.nearest(p));e=edges[k];line=fitted_lines[k]
-   distance=line.distance(p);weight=max(0,min(1,(e['width']/2+2.4-distance)/2.4))
-   t=line.project(p,normalized=True);road_y=e['a'][1]*(1-t)+e['b'][1]*t
-   row.append(round(terrain(x,z)*(1-weight)+road_y*weight,4))
-  new_grid.append(row)
- gx,gz,grid=new_x,new_z,new_grid;EW=len(gx);EH=len(gz)
- for p in tram_path:p[1]=round(terrain(p[0],p[2]),3)
+# Roads already lie on the surveyed ground; no flattening is applied.
+for p in tram_path:p[1]=round(terrain(p[0],p[2]),3)
 # Continuous visible curb boundaries avoid stacked lane stripes at intersections.
 paint_union=unary_union([LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]).buffer(e['width']/2-.35,cap_style=1,join_style=1) for e in edges])
 if street_fit:paint_union=shape(street_fit['carriageway']).buffer(-.35)
@@ -250,20 +241,23 @@ for oid,t,ps in ways:
  if t.get('natural')=='coastline':
   for p in line_parts(LineString(ps).intersection(REGION)):
    coastlines.append([list(c) for c in p.coords])
-# A shoreline sampled from the OSM mainland run (north of coastal highways), excluding terminal fingers.
-maincoast=[]
-for oid,t,ps in ways:
- if oid in [1117392693,1117392694,1117392695,1117392696,1117392697,1117392698,1117603244,276452994]:
-  maincoast.extend(ps)
-maincoast.sort(key=lambda p:p[0]); clean=[]
-for p in maincoast:
- if not clean or abs(p[0]-clean[-1][0])>1:clean.append(p)
-# At any east-west position, use the outermost sampled mainland boundary.
+# Shoreline from the surveyed terrain: for each x, the northernmost z where at
+# least 60 m of continuous ground (above harbour level) starts. Piers shorter than
+# that are excluded; the result is median-filtered across 80 m.
+_first=[]
+for x in range(BOUNDS[0],BOUNDS[2]+1,16):
+ i=int(round((x-_TX0)/_TS));col=_TH[:,max(0,min(_TNX-1,i))]>WATER_LEVEL+0.45;found=BOUNDS[1]
+ run=0
+ for j in range(_TNZ):
+  run=run+1 if col[j] else 0
+  if run*_TS>=60:found=_TZ0+(j-run+1)*_TS;break
+ _first.append((x,found))
+clean=[(x,sorted(z for xx,z in _first if abs(xx-x)<=40)[len([1 for xx,_ in _first if abs(xx-x)<=40])//2]) for x,_ in _first]
 def shore_z(x):
  for a,b in zip(clean,clean[1:]):
   if a[0]<=x<=b[0]:return a[1]+(b[1]-a[1])*(x-a[0])/max(.01,b[0]-a[0])
  return clean[0][1] if x<clean[0][0] else clean[-1][1]
-shore=[[round(x,2),round(shore_z(x),2)] for x in range(-700,701,16)]
+shore=[[round(x,2),round(shore_z(x),2)] for x in range(BOUNDS[0],BOUNDS[2]+1,16)]
 # Stop sites are real places; service bays are projected to the nearest connected drivable street.
 # Each game stop is a real Transport Department stop (tools/map_source/td_stops).
 # (game name, short label, TD stop id, zone, road the stop point sits on)
@@ -335,6 +329,59 @@ for idx,(name,short,stop_id,zone,road) in enumerate(sites):
  pos=(x+left[0]*offset,z+left[1]*offset); curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
  stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':colors[idx],'zone':zone,'street':edge['name'],'width':edge['width'],
   'td_stop':{'id':stop_id,'kind':real['kind'],'name_en':real['name_en'],'name_zh':real['name_zh'],'routes':real['routes'],'point':[round(rx,2),round(rz,2)],'bay_distance_m':round(math.hypot(pos[0]-rx,pos[1]-rz),2)}})
+# Free roam: the race stops plus real TD stops spread across the expanded map.
+import colorsys
+from shapely.strtree import STRtree as _Tree
+def district_of(x,z):
+ if x<-2150:return 'Kennedy Town'
+ if x<-1250:return 'Shek Tong Tsui'
+ if x<-650:return 'Sai Ying Pun'
+ if x<300:return 'Sheung Wan'
+ if x<1150:return 'Central'
+ if x<1750:return 'Admiralty'
+ return 'Wan Chai'
+def pretty(name):
+ name=name.split(',')[0].strip()
+ if name.isupper() or name.islower():name=' '.join(w.capitalize() if len(w)>2 or i==0 else w.lower() for i,w in enumerate(name.split()))
+ return name.replace(' Of ',' of ').replace(' And ',' and ')
+roam_stops=[dict(s,race_index=i,district=district_of(s['position'][0],s['position'][2])) for i,s in enumerate(stops)]
+chosen=[(s['position'][0],s['position'][2]) for s in stops]
+_lines=[edge_line(e) for e in edges];_tree=_Tree(_lines)
+inner=REGION.buffer(-40)
+cands=[]
+for r in td_stops.values():
+ rx,rz=project(r['lon'],r['lat'])
+ if not inner.contains(Point(rx,rz)):continue
+ cands.append((len(r['routes'])+(3 if r['kind']=='franchised_bus' else 0),str(r['stop_id']),r,rx,rz))
+cands.sort(key=lambda c:(-c[0],c[1]))
+names=set(s['name'] for s in roam_stops)
+for score,sid,real,rx,rz in cands:
+ if len(roam_stops)>=60:break
+ if any(math.hypot(rx-x,rz-z)<320 for x,z in chosen):continue
+ pt=Point(rx,rz);edge=edges[int(_tree.nearest(pt))];line=edge_line(edge)
+ if line.distance(pt)>edge['width']/2+12 or edge['width']<6.5:continue
+ a=edge['a'];b=edge['b'];q=line.interpolate(line.project(pt));x,z=q.coords[0]
+ dx=b[0]-a[0];dz=b[2]-a[2];length=math.hypot(dx,dz)
+ if length<1:continue
+ dx/=length;dz/=length
+ if (rx-x)*dz-(rz-z)*dx<0:dx=-dx;dz=-dz
+ left=(dz,-dx)
+ before=len(bay_failures)
+ offset,x,z=bay_offset(x,z,left,edge['width'],edge['width']/2-2.3,sid,edge)
+ if len(bay_failures)>before:
+  bay_failures.pop();continue
+ name=pretty(real['name_en'])
+ if not name or name in names:name=(name+' / '+edge['name']) if name else edge['name']
+ if name in names:continue
+ names.add(name)
+ pos=(x+left[0]*offset,z+left[1]*offset);curb=(x+left[0]*(edge['width']/2+1.5),z+left[1]*(edge['width']/2+1.5))
+ hue=(len(roam_stops)*0.618034)%1.0;rgb=colorsys.hsv_to_rgb(hue,.45,.92)
+ short=name.upper().replace('STREET','ST').replace('ROAD','RD')
+ short=' '.join(short.split()[:2])[:12]
+ roam_stops.append({'name':name,'short':short,'position':[round(pos[0],2),round(terrain(*pos),3),round(pos[1],2)],'curb':[round(curb[0],2),round(terrain(*curb),3),round(curb[1],2)],'tangent':[round(dx,5),0,round(dz,5)],'color':'%02x%02x%02x'%tuple(int(c*255) for c in rgb),'zone':district_of(pos[0],pos[1]).lower(),'district':district_of(pos[0],pos[1]),'street':edge['name'],'width':edge['width'],'race_index':-1,
+  'td_stop':{'id':sid,'kind':real['kind'],'name_en':real['name_en'],'name_zh':real['name_zh'],'routes':real['routes'],'point':[round(rx,2),round(rz,2)],'bay_distance_m':round(math.hypot(pos[0]-rx,pos[1]-rz),2)}})
+ chosen.append(pos)
+print('Free-roam stops:',len(roam_stops))
 # Spawn 20m behind the first stop on the same road, in the same kerb lane, facing the bay.
 t=stops[0]['tangent'];back=Point(stops[0]['position'][0]-t[0]*20,stops[0]['position'][2]-t[2]*20)
 spawn_edge=min([e for e in edges if e['name']==stops[0]['street']],key=lambda e:edge_line(e).distance(back))
@@ -345,15 +392,18 @@ spawn_tangent=[ex,0,ez];left=(ez,-ex)
 offset,ax,az=bay_offset(spawn_anchor.x,spawn_anchor.y,left,spawn_edge['width'],spawn_edge['width']/2-2.3,'Spawn',spawn_edge)
 spawn=[ax+left[0]*offset,0,az+left[1]*offset]
 spawn[1]=terrain(spawn[0],spawn[2])
-output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'x':gx,'z':gz,'heights':grid,'attribution':'Copernicus DEM GLO-90 via Open-Meteo; smoothed and grade-limited for gameplay'}}
+output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'origin':[_TX0,_TZ0],'step':_TS,'nx':_TNX,'nz':_TNZ,'file':'res://assets/map_data/terrain_heights.bin','water_level':WATER_LEVEL,'attribution':'Lands Department 3D Visualisation Map terrain (surveyed), via DATA.GOV.HK'},'region':[list(c) for c in REGION.exterior.coords],'roam_stops':roam_stops}
 (ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
 if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
+(ROOT/'assets/map_data/terrain_heights.bin').write_bytes(_TH.astype('<f4').tobytes())
+# Build-time grid for tools/city (export_blocks, headroom_cuts): same surveyed heights.
+(ROOT/'assets/map_data/height_grid.json').write_text(json.dumps({'origin':[_TX0,_TZ0],'step':_TS,'heights':[[round(float(v),3) for v in row] for row in _TH]},separators=(',',':')))
 # Runtime constants are generated from the same source as the district.
 import re
 script=ROOT/'scripts/district.gd'
 text=script.read_text()
-for constant,key in [('STOP_POS','position'),('STOP_CURBS','curb'),('STOP_TANGENTS','tangent')]:
+for constant,key in [('RACE_STOP_POS','position'),('RACE_STOP_CURBS','curb'),('RACE_STOP_TANGENTS','tangent')]:
  value='['+','.join('Vector3('+','.join(map(str,stop[key]))+')' for stop in stops)+']'
  text=re.sub(r'^const '+constant+r' = .*$',lambda m:'const '+constant+' = '+value,text,flags=re.M)
 text=re.sub(r'^const SPAWN_POSITION = .*$',lambda m:'const SPAWN_POSITION = Vector3('+','.join(map(str,spawn))+')',text,flags=re.M)
@@ -366,13 +416,13 @@ print('Road length:',round(sum(math.dist(e['a'],e['b']) for e in edges)), 'm')
 print('Stops:')
 for i,s in enumerate(stops):print(i,s['name'],s['street'],s['position'])
 # A source-derived geographic atlas: real footprint locations and drivable network.
-W,H=1680,1100;im=Image.new('RGB',(W,H),'#142d3c');d=ImageDraw.Draw(im)
+W,H=2400,1000;im=Image.new('RGB',(W,H),'#142d3c');d=ImageDraw.Draw(im)
 fontpath='/System/Library/Fonts/Supplemental/Arial.ttf'
 try:font=ImageFont.truetype(fontpath,20);small=ImageFont.truetype(fontpath,16);title=ImageFont.truetype(fontpath,36)
 except:font=small=title=ImageFont.load_default()
-def pix(p):return (int(50+(p[0]+700)/1400*(W-100)),int(125+(p[1]+412)/824*(H-200)))
+def pix(p):return (int(50+(p[0]-BOUNDS[0])/(BOUNDS[2]-BOUNDS[0])*(W-100)),int(125+(p[1]-BOUNDS[1])/(BOUNDS[3]-BOUNDS[1])*(H-200)))
 d.text((50,30),'HONG KONG BUS / GEOGRAPHIC REFERENCE ATLAS',fill='#ffe4a5',font=title)
-d.text((50,78),'Sheung Wan → western Central   |   OSM street & building geometry   |   1,400 × 824 game metres',fill='#b5d7da',font=font)
+d.text((50,78),'Kennedy Town → Wan Chai   |   OSM streets, surveyed Lands Department terrain   |   5,250 × 1,800 game metres',fill='#b5d7da',font=font)
 for b in buildings:d.polygon([pix(p) for p in b['points']],fill='#687777' if b['style']=='tenement' else '#6a919e')
 for e in edges:d.line([pix((e['a'][0],e['a'][2])),pix((e['b'][0],e['b'][2]))],fill='#e2ad62' if e['tram'] else '#9bb0ac',width=max(2,int(e['width']*.45)))
 d.line([pix(p) for p in shore],fill='#55c9d4',width=4)

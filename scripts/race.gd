@@ -68,16 +68,21 @@ func begin(capacity: int = 19, seed_value: int = 0):
 		for _j in rng.randi_range(9,13): spawn(i)
 	if dispatch_enabled: _refill_offers(true)
 
+var _matrix_roam := false
 func _cache_distances():
 	var count := D.STOP_POS.size()
-	if distance_matrix.size()==count: return
+	if distance_matrix.size()==count and _matrix_roam==D.roam_set: return
+	_matrix_roam = D.roam_set
 	distance_matrix.clear()
 	nearby_stops.clear()
 	for a in count:
 		var row: Array[float] = []
 		var near: Array[int] = []
 		for b in count:
-			row.append(0.0 if a==b else D.stop_distance(a,b))
+			# Free roam has many stops: a street-factor estimate avoids hundreds of
+			# graph searches at start. Race distances stay exact road lengths.
+			if D.roam_set: row.append(0.0 if a==b else Vector2(D.STOP_POS[a].x-D.STOP_POS[b].x,D.STOP_POS[a].z-D.STOP_POS[b].z).length()*1.35)
+			else: row.append(0.0 if a==b else D.stop_distance(a,b))
 			if a!=b: near.append(b)
 		distance_matrix.append(row)
 		near.sort_custom(func(left,right): return row[left]<row[right])
@@ -90,6 +95,7 @@ func stop_distance(a: int, b: int) -> float:
 func fare_for(a: int, b: int) -> int:
 	# The expanded district should pay for useful distance without making
 	# a single cross-map trip dominate a three-minute race.
+	if free_roam: return 12 + mini(68,int(stop_distance(a,b)/45.0))
 	return 18 + mini(36,int(stop_distance(a,b)/28.0))
 
 func spawn(stop: int):
@@ -102,7 +108,7 @@ func spawn(stop: int):
 	else:
 		# Visible local waves create batches worth taking express. They rotate
 		# on a 45-second rhythm, while a minority still want longer journeys.
-		var local_count := mini(3,choices.size())
+		var local_count := mini(4 if free_roam else 3,choices.size())
 		var favourite := (stop+int(elapsed()/45.0))%local_count
 		var roll := rng.randf()
 		if roll<.58: dest=choices[favourite]

@@ -25,7 +25,7 @@ HEADROOM = 5.1  # m, Hong Kong standard minimum headroom over carriageways
 EPS = 1e-6
 
 district = json.loads((ROOT / 'assets/map_data/district.json').read_text())
-T = district['terrain']; H = np.array(T['heights']); X0, Z0 = T['x'][0], T['z'][0]
+_t = district['terrain']; H = np.fromfile(ROOT / 'assets/map_data/terrain_heights.bin', dtype='<f4').reshape(_t['nz'], _t['nx']); X0, Z0 = _t['origin']
 
 def road_h(x, z):
     u = min(max((x - X0) / 2, 0), H.shape[1] - 1.00001); v = min(max((z - Z0) / 2, 0), H.shape[0] - 1.00001)

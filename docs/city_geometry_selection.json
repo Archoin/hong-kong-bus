@@ -1,12 +1,102 @@
 {
-  "selected": 2518,
-  "built_candidates": 2518,
-  "blocks": 171,
-  "in_bounds": 1819,
-  "in_bounds_area": 549729.8197854726,
-  "in_bounds_road_loss_area": 11352.881811433374,
-  "in_bounds_road_loss_fraction": 0.02065174819125464,
+  "selected": 5738,
+  "built_candidates": 5738,
+  "blocks": 513,
+  "in_bounds": 5737,
+  "in_bounds_area": 2427243.621709343,
+  "in_bounds_road_loss_area": 33426.373134338784,
+  "in_bounds_road_loss_fraction": 0.01377133009450401,
   "over_15_percent": [
+    {
+      "id": "B323671631801063C0",
+      "fraction": 0.19463544732679072,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Water Street"
+    },
+    {
+      "id": "B323691631402063C0",
+      "fraction": 0.197196122174367,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Water Street"
+    },
+    {
+      "id": "B323851633001063C0",
+      "fraction": 0.2177678047925503,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Third Street"
+    },
+    {
+      "id": "B324921637601063C0",
+      "fraction": 0.2208933382571805,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Second Street"
+    },
+    {
+      "id": "B325131631901063C0",
+      "fraction": 0.327518385496836,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Fuk Sau Lane, Third Street"
+    },
+    {
+      "id": "B325361640101063C0",
+      "fraction": 0.5261062536216898,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Western Street"
+    },
+    {
+      "id": "B326741641101063C0",
+      "fraction": 1.0,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps First Street"
+    },
+    {
+      "id": "B328271628301063C0",
+      "fraction": 0.5963641684041242,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Eastern Street"
+    },
+    {
+      "id": "B321101616201063C0",
+      "fraction": 0.9985017814780829,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Hill Road"
+    },
+    {
+      "id": "B321191616801063C0",
+      "fraction": 0.998329531692812,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Hill Road"
+    },
+    {
+      "id": "B321311616601063C0",
+      "fraction": 1.0,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Hill Road"
+    },
+    {
+      "id": "B326151595101063C0",
+      "fraction": 0.1691653105062948,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Babington Path"
+    },
+    {
+      "id": "B327181593402063C0",
+      "fraction": 0.27781072729306744,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Babington Path, Kotewall Road, Robinson Road"
+    },
+    {
+      "id": "B327881592102063C0",
+      "fraction": 0.5512779387397096,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Kotewall Road"
+    },
+    {
+      "id": "B329481597401063C0",
+      "fraction": 0.1819300784904191,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Robinson Road"
+    },
     {
       "id": "B330141623501063C0",
       "fraction": 0.9763575989001226,
@@ -63,7 +153,7 @@
     },
     {
       "id": "B332751614301063C0",
-      "fraction": 0.36539039370528237,
+      "fraction": 0.36539039370527926,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Po Hing Fong"
     },
@@ -116,8 +206,20 @@
       "cause": "Survey footprint overlaps Hollywood Road, Square Street"
     },
     {
+      "id": "B335201592302063C0",
+      "fraction": 0.43345114770865867,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Castle Road"
+    },
+    {
+      "id": "B335211588201063C0",
+      "fraction": 0.19162386788035124,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Seymour Road"
+    },
+    {
       "id": "B335471607701063C0",
-      "fraction": 0.9513016591419436,
+      "fraction": 0.9513016591411065,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Bridges Street"
     },
@@ -128,28 +230,70 @@
       "cause": "Survey footprint overlaps Bridges Street"
     },
     {
+      "id": "B336581590901063C0",
+      "fraction": 0.9947249236092484,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Caine Road, Peel Street"
+    },
+    {
+      "id": "B336641587901063C0",
+      "fraction": 0.5351370856974049,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Peel Street"
+    },
+    {
+      "id": "B336701568701063C0",
+      "fraction": 0.5517813159315232,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Mosque Street"
+    },
+    {
+      "id": "B336751568301063C0",
+      "fraction": 0.7035329471067564,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Mosque Street"
+    },
+    {
       "id": "B336971599501063C0",
-      "fraction": 0.9078024856873279,
+      "fraction": 0.9078024856873252,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
     {
       "id": "B336981600101063C0",
-      "fraction": 0.5012243588884437,
+      "fraction": 0.5012243588884393,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
     {
       "id": "B337231595401063C0",
-      "fraction": 0.6331560782539876,
+      "fraction": 0.6394753199197607,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Peel Street"
+    },
+    {
+      "id": "B337251591301063C0",
+      "fraction": 0.23258522869497322,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Elgin Street"
+    },
+    {
+      "id": "B337291590401063C0",
+      "fraction": 0.5313978023229933,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Elgin Street"
     },
     {
       "id": "B337301596301063C0",
       "fraction": 0.2890324807372212,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
+    },
+    {
+      "id": "B337311590001063C0",
+      "fraction": 0.43260269385383243,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Elgin Street"
     },
     {
       "id": "B337371604201063C0",
@@ -159,15 +303,21 @@
     },
     {
       "id": "B337491605101063C0",
-      "fraction": 0.5502718549263708,
+      "fraction": 0.5502718549263705,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Aberdeen Street, Hollywood Road"
     },
     {
       "id": "B337541594001063C0",
-      "fraction": 0.21590580209116383,
+      "fraction": 0.2159058020908352,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
+    },
+    {
+      "id": "B337551584801063C0",
+      "fraction": 0.27828122946131106,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Elgin Street"
     },
     {
       "id": "B337581593601063C0",
@@ -183,13 +333,19 @@
     },
     {
       "id": "B337641593001063C0",
-      "fraction": 0.5902927203159141,
+      "fraction": 0.5901495520070783,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
     {
       "id": "B337681592701063C0",
-      "fraction": 0.27360925920008294,
+      "fraction": 0.2648206069332887,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Staunton Street"
+    },
+    {
+      "id": "B337931588701063C0",
+      "fraction": 0.8545781732412459,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Staunton Street"
     },
@@ -198,6 +354,12 @@
       "fraction": 1.0,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Hollywood Road, Peel Street"
+    },
+    {
+      "id": "B338301575401063C0",
+      "fraction": 0.34207130353544346,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Caine Road, Old Bailey Street"
     },
     {
       "id": "B338791614301063C0",
@@ -213,7 +375,7 @@
     },
     {
       "id": "B339061598501063C0",
-      "fraction": 0.28724368843017634,
+      "fraction": 0.2873274370336131,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Gage Street"
     },
@@ -224,22 +386,40 @@
       "cause": "Survey footprint overlaps Queen's Road Central, Stanley Street"
     },
     {
-      "id": "B340151593501063C0",
-      "fraction": 0.9493595122122029,
+      "id": "B340311578601063C0",
+      "fraction": 0.26168965032515634,
       "in_bounds": true,
-      "cause": "Survey footprint overlaps Wellington Street"
+      "cause": "Survey footprint overlaps D'Aguilar Street"
     },
     {
-      "id": "B340331591001063C0",
-      "fraction": 0.3687377596107322,
-      "in_bounds": false,
-      "cause": "Survey footprint overlaps Wellington Street"
+      "id": "B340481584901063C0",
+      "fraction": 0.31920004074366193,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Wo On Lane"
     },
     {
       "id": "B340501598201063C0",
-      "fraction": 0.20837743796337826,
+      "fraction": 0.20907505060395615,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Stanley Street"
+    },
+    {
+      "id": "B340541583901063C0",
+      "fraction": 0.7242457805728066,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Wo On Lane"
+    },
+    {
+      "id": "B340611581301063C0",
+      "fraction": 0.25182195745959945,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps D'Aguilar Street"
+    },
+    {
+      "id": "B340631582901063C0",
+      "fraction": 0.4582309734650962,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps D'Aguilar Street, Wo On Lane"
     },
     {
       "id": "B342151611801063C0",
@@ -252,10 +432,77 @@
       "fraction": 0.23041512465778924,
       "in_bounds": true,
       "cause": "Survey footprint overlaps Harbour View Street"
+    },
+    {
+      "id": "B342351568501063C0",
+      "fraction": 0.2253295080244937,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Duddell Street"
+    },
+    {
+      "id": "B342791569501063C0",
+      "fraction": 0.5391559550306229,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Duddell Street, Ice House Street"
+    },
+    {
+      "id": "B345671521002063C0",
+      "fraction": 0.238297472091613,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Macdonnell Road"
+    },
+    {
+      "id": "B350511521801063C0",
+      "fraction": 0.26927262145594044,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps carriageway at map edge"
+    },
+    {
+      "id": "B354701524001063C0",
+      "fraction": 0.3785479086137471,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Kwong Ming Street"
+    },
+    {
+      "id": "B354771523702063C0",
+      "fraction": 0.2699368373149921,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Kwong Ming Street"
+    },
+    {
+      "id": "B358591522801063C0",
+      "fraction": 0.3993290999887935,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Spring Garden Lane"
+    },
+    {
+      "id": "B358601521801063C0",
+      "fraction": 0.3584009644557471,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Spring Garden Lane"
+    },
+    {
+      "id": "B358601522301063C0",
+      "fraction": 0.21101683605273924,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Spring Garden Lane"
+    },
+    {
+      "id": "B359471500901063C0",
+      "fraction": 0.955440165780454,
+      "in_bounds": true,
+      "cause": "Survey footprint overlaps Wan Chai Gap Road"
     }
   ],
-  "over_30_percent_in_bounds": 19,
+  "over_30_percent_in_bounds": 43,
   "seams": [
+    {
+      "discarded_sheet": "11-SW-7C",
+      "discarded_id": "B322341606301063C0",
+      "kept_sheet": "11-SW-7D",
+      "kept_id": "B322731604802063C0",
+      "overlap_fraction_of_larger": 0.5892
+    },
     {
       "discarded_sheet": "11-SW-7B",
       "discarded_id": "B327761620002063C0",

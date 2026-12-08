@@ -19,7 +19,7 @@ import sys
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-SHEETS = ("11-SW-7B", "11-SW-7D", "11-SW-8A", "11-SW-8B", "11-SW-8C", "11-SW-8D")
+SHEETS = ("11-SW-6D", "11-SW-7A", "11-SW-7B", "11-SW-7C", "11-SW-7D", "11-SW-8A", "11-SW-8B", "11-SW-8C", "11-SW-8D", "11-SW-9A", "11-SW-9C", "11-SW-9D", "11-SW-13B", "11-SW-14A", "11-SW-14B")
 # HK1980 Grid (EPSG:2326): transverse Mercator, International 1924 ellipsoid.
 A, F = 6378388.0, 1 / 297.0
 E2 = 2 * F - F * F
@@ -89,7 +89,12 @@ def index_sheet(sheet, proj):
     base = os.path.join(ROOT, "tools/map_source/landsd/extracted", sheet, "BUILDING")
     rows = []
     for path in sorted(glob.glob(os.path.join(base, "*", "*.gltf"))):
-        g = json.load(open(path))
+        try:
+            g = json.load(open(path))
+        except ValueError:
+            # A few source files ship zero-filled inside valid zips; skip and report them.
+            print("SKIP unreadable source glTF", os.path.relpath(path, ROOT))
+            continue
         m = g["nodes"][0]["matrix"]          # translation = (Easting, ground height, -Northing)
         pos = g["accessors"][0]
         lat, lon = hk80_to_wgs84(m[12], -m[14])

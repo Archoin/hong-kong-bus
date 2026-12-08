@@ -12,6 +12,12 @@ var shop_count := 0
 var filter_furniture := false
 var survey_polygons: Array = []
 var dropped_furniture: Array = []
+var heights := PackedFloat32Array()
+var grid_nx := 0
+var grid_nz := 0
+var grid_origin := Vector2.ZERO
+var region := PackedVector2Array()
+var terrain_nodes: Array = []
 const PALETTE = ["b3b5a7","a9bcae","d2c4a9","b8aba2","95acac","c7b9aa","aeb3a9","c4baa7"]
 const SHOPS = ["永樂海味","好運茶餐廳","德記藥房","陳記燒臘","華昌辦館","生記粥品","同發五金","新記麵家","恆生找換","美香餅家","永安參茸","合興茶莊"]
 const ENGLISH = ["WING LOK SEAFOOD","GOOD LUCK CAFE","TAK KEE MEDICINE","CHAN'S ROAST MEAT","WAH CHEONG STORE","SANG KEE CONGEE","TUNG FAT HARDWARE","SUN KEE NOODLES","MONEY EXCHANGE","MEI HEUNG BAKERY","WING ON HERBS","HOP HING TEA"]
@@ -107,12 +113,11 @@ func strip(a:Vector3,b:Vector3,width:float,color:String,lift:=.03):
 # layer lies exactly on the terrain plane plus its lift. Independently triangulated
 # layers drifted up to 0.5m apart on slopes and poked through the road.
 func grid_height(i:int,j:int)->float:
-	var h:Array=data.terrain.heights
-	return float(h[clampi(j,0,h.size()-1)][clampi(i,0,h[0].size()-1)])
+	return heights[clampi(j,0,grid_nz-1)*grid_nx+clampi(i,0,grid_nx-1)]
 
 func drape(bucket:String,poly:PackedVector2Array,lift:float):
-	var x0:float=data.terrain.x[0]
-	var z0:float=data.terrain.z[0]
+	var x0:float=grid_origin.x
+	var z0:float=grid_origin.y
 	var lo:=Vector2(INF,INF)
 	var hi:=Vector2(-INF,-INF)
 	for q in poly:
@@ -161,20 +166,113 @@ func shore_z(x:float)->float:
 	return coast[0][1] if x<coast[0][0] else coast[-1][1]
 
 func terrain():
-	# Match the fitted 2m height field so terrain cannot protrude through roads.
-	for x in range(-700,700,2):
-		for z in range(-412,412,2):
-			if z+2<shore_z(x):continue
-			quad("terrain",pos(x,z),pos(x+2,z),pos(x+2,z+2),pos(x,z+2))
-	box(Vector3(0,-1,-800),Vector3(3200,1,1650),"438f9b")
-	for i in 260:
-		box(Vector3(rng.randf_range(-1250,1250),-.46,rng.randf_range(-1350,-420)),Vector3(rng.randf_range(3,14),.02,.22),"83bdba")
-	for i in range(data.coast.size()-1):
-		var a=pos(data.coast[i][0],data.coast[i][1])
-		var b=pos(data.coast[i+1][0],data.coast[i+1][1])
-		strip(a,b,6,"c1c0aa",.04)
-		beam(a+Vector3(0,.9,0),b+Vector3(0,.9,0),.13,"566d69")
-		for p in [a,b]:box(p+Vector3(0,.5,0),Vector3(.15,1,.15),"566d69")
+	# One ground mesh per survey sheet, cut on the same 2 m grid and diagonal as
+	# drape(), with UVs into that sheet's orthophoto. Sea cells are left open.
+	var water:float=D.water_level()
+	var apron:=Geometry2D.offset_polygon(region,150)[0]
+	var ortho:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/ortho/ortho_index.json"))
+	for sheet in ortho.sheets:
+		var o:=Vector2(sheet.origin[0],sheet.origin[1])
+		var ua:=Vector2(sheet.u_axis[0],sheet.u_axis[1])
+		var va:=Vector2(sheet.v_axis[0],sheet.v_axis[1])
+		var tile:=PackedVector2Array([o,o+ua,o+ua+va,o+va])
+		var inverse:=Transform2D(ua,va,o).affine_inverse()
+		var lo:=Vector2(INF,INF)
+		var hi:=Vector2(-INF,-INF)
+		for q in tile:
+			lo=Vector2(minf(lo.x,q.x),minf(lo.y,q.y))
+			hi=Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
+		var i0:=clampi(int(floor((lo.x-grid_origin.x)/2.0)),0,grid_nx-2)
+		var i1:=clampi(int(ceil((hi.x-grid_origin.x)/2.0)),0,grid_nx-2)
+		var j0:=clampi(int(floor((lo.y-grid_origin.y)/2.0)),0,grid_nz-2)
+		var j1:=clampi(int(ceil((hi.y-grid_origin.y)/2.0)),0,grid_nz-2)
+		var w:=i1-i0+2
+		var index:=PackedInt32Array()
+		index.resize(w*(j1-j0+2))
+		index.fill(-1)
+		var verts:=PackedVector3Array()
+		var normals:=PackedVector3Array()
+		var uvs:=PackedVector2Array()
+		var tris:=PackedInt32Array()
+		for j in range(j0,j1+1):
+			for i in range(i0,i1+1):
+				var centre:=grid_origin+Vector2(i*2+1,j*2+1)
+				if not Geometry2D.is_point_in_polygon(centre,tile):continue
+				if not Geometry2D.is_point_in_polygon(centre,apron):continue
+				if maxf(maxf(grid_height(i,j),grid_height(i+1,j)),maxf(grid_height(i,j+1),grid_height(i+1,j+1)))<water+1.0:continue # survey sea surface sits a little above datum
+				var ids:=[]
+				for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,1)]:
+					var ci:int=i+corner.x
+					var cj:int=j+corner.y
+					var k:=(cj-j0)*w+(ci-i0)
+					if index[k]<0:
+						index[k]=verts.size()
+						var p:=grid_origin+Vector2(ci*2,cj*2)
+						verts.append(Vector3(p.x,grid_height(ci,cj),p.y))
+						var n:=Vector3(grid_height(ci-1,cj)-grid_height(ci+1,cj),4.0,grid_height(ci,cj-1)-grid_height(ci,cj+1)).normalized()
+						normals.append(n)
+						uvs.append(inverse*p)
+					ids.append(index[k])
+				# Triangles (a,b,c) and (a,c,d): clockwise seen from above, Godot's front face.
+				tris.append_array(PackedInt32Array([ids[0],ids[1],ids[2],ids[0],ids[2],ids[3]]))
+		if tris.is_empty():continue
+		var arrays:=[]
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX]=verts
+		arrays[Mesh.ARRAY_NORMAL]=normals
+		arrays[Mesh.ARRAY_TEX_UV]=uvs
+		arrays[Mesh.ARRAY_INDEX]=tris
+		var mesh:=ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+		var path:="res://assets/city/roads/terrain_%s.res"%sheet.sheet
+		ResourceSaver.save(mesh,path,ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
+		mesh.take_over_path(path)
+		var instance:=MeshInstance3D.new()
+		instance.mesh=mesh
+		instance.name="Surface_terrain_"+sheet.sheet
+		instance.set_meta("ortho",sheet.texture)
+		instance.material_override=material("aca894")
+		instance.position.y=-.18 # Visual ground sits below roads; collision keeps exact survey elevation.
+		terrain_nodes.append(instance)
+	# Exact survey heights as one heightfield collider (uniform scale 2 = 2 m spacing).
+	var field:=HeightMapShape3D.new()
+	field.map_width=grid_nx
+	field.map_depth=grid_nz
+	var halved:=PackedFloat32Array()
+	halved.resize(heights.size())
+	for k in heights.size():halved[k]=heights[k]*.5
+	field.map_data=halved
+	ResourceSaver.save(field,"res://assets/city/roads/terrain_collision.res",ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
+	field.take_over_path("res://assets/city/roads/terrain_collision.res")
+	var collider:=CollisionShape3D.new()
+	collider.name="TerrainField"
+	collider.shape=field
+	collider.scale=Vector3(2,2,2)
+	collider.position=Vector3(grid_origin.x+(grid_nx-1),0,grid_origin.y+(grid_nz-1))
+	solid.add_child(collider)
+	collider.owner=city
+	# Harbour: classic flat sea and painted swell; the PBR look swaps in real water.
+	var b:Array=data.bounds
+	box(Vector3((b[0]+b[2])*.5,water-.8,(b[1]+b[3])*.5-2000),Vector3(16000,1,9000),"438f9b")
+	var dashes:=0
+	while dashes<900:
+		var p:=Vector3(rng.randf_range(b[0]-400,b[2]+400),0,rng.randf_range(b[1]-1400,b[3]))
+		if p.z>shore_z(p.x)+10 or (p.z>b[1] and D.road_height(p)>water+.05):continue
+		box(Vector3(p.x,water-.28,p.z),Vector3(rng.randf_range(3,14),.02,.22),"83bdba")
+		dashes+=1
+	# Sea wall: granite coping, railing and a solid edge so the bus stays ashore.
+	for line in data.coastlines:
+		for i in range(line.size()-1):
+			var a=pos(line[i][0],line[i][1])
+			var c=pos(line[i+1][0],line[i+1][1])
+			if a.distance_to(c)<.5:continue
+			strip(a,c,3,"c1c0aa",.04)
+			beam(a+Vector3(0,.9,0),c+Vector3(0,.9,0),.13,"566d69")
+			box(a+Vector3(0,.5,0),Vector3(.15,1,.15),"566d69")
+			var t:Vector3=c-a
+			var near:Dictionary=D._closest((a+c)*.5)
+			if Vector2(near.point.x-(a.x+c.x)*.5,near.point.z-(a.z+c.z)*.5).length()<float(near.edge.width)*.5+3:continue
+			box((a+c)*.5+Vector3(0,1.2,0),Vector3(.3,2.6,Vector2(t.x,t.z).length()+.3),"718b7e",true,atan2(t.x,t.z))
 
 func roads():
 	var count:=0
@@ -257,7 +355,7 @@ func flush():
 		st.generate_normals()
 		st.index()
 		var mesh:=st.commit()
-		ResourceSaver.save(mesh,"res://assets/city/roads/%s.res"%bucket,ResourceSaver.FLAG_CHANGE_PATH)
+		ResourceSaver.save(mesh,"res://assets/city/roads/%s.res"%bucket,ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
 		mesh.take_over_path("res://assets/city/roads/%s.res"%bucket)
 		var instance:=MeshInstance3D.new()
 		instance.mesh=mesh
@@ -271,14 +369,6 @@ func flush():
 		else:instance.material_override=material("aca894" if bucket=="terrain" else bucket)
 		city.add_child(instance)
 		instance.owner=city
-		if bucket=="terrain":
-			instance.position.y=-.18 # Visual ground sits below roads; collision retains exact reference elevation.
-			var collider:=CollisionShape3D.new()
-			collider.shape=mesh.create_trimesh_shape()
-			ResourceSaver.save(collider.shape,"res://assets/city/roads/terrain_collision.res",ResourceSaver.FLAG_CHANGE_PATH)
-			collider.shape.take_over_path("res://assets/city/roads/terrain_collision.res")
-			solid.add_child(collider)
-			collider.owner=city
 
 func _initialize():
 	if DisplayServer.get_name()=="headless":
@@ -295,6 +385,12 @@ func _initialize():
 	city.add_child(solid)
 	solid.owner=city
 	load_survey_footprints()
+	var t:Dictionary=data.terrain
+	heights=FileAccess.get_file_as_bytes(t.file).to_float32_array()
+	grid_nx=int(t.nx)
+	grid_nz=int(t.nz)
+	grid_origin=Vector2(t.origin[0],t.origin[1])
+	for q in data.region:region.append(Vector2(q[0],q[1]))
 	terrain()
 	filter_furniture=true
 	roads()
@@ -306,6 +402,9 @@ func _initialize():
 	FileAccess.open("res://docs/city_dropped_furniture.json",FileAccess.WRITE).store_string(JSON.stringify(dropped_furniture,"  "))
 	batches.erase("718b7e") # Boundary volumes are collision-only, never skyline walls.
 	flush()
+	for node in terrain_nodes:
+		city.add_child(node)
+		node.owner=city
 	lighting()
 	var packed:=PackedScene.new()
 	packed.pack(city)
@@ -354,29 +453,34 @@ func flyovers():
 				var near:=D.nearest_road(a)
 				if Vector2(a.x-near.x,a.z-near.z).length()>16:box(a-Vector3(0,5,0),Vector3(1.7,10,1.7),"99a69c",true)
 
+func stop_furniture(p:Vector3,q:Vector3,t:Vector3,number:String,short:String,street:String):
+	var side:=Vector3.UP.cross(t)
+	var rot:=atan2(t.x,t.z)
+	strip(p-t*7,p+t*7,2.8,"d8b768",.11)
+	strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.12)
+	# Shelter deliberately on the sidewalk, parallel to street.
+	box(q+Vector3(0,2.8,0),Vector3(2.5,.22,6),"44776b",false,rot)
+	for along in [-2.6,2.6]:box(q+t*along+side*.7+Vector3(0,1.4,0),Vector3(.12,2.8,.12),"c5c4aa")
+	box(q+side*.65+Vector3(0,.65,0),Vector3(.65,.18,4.3),"9c6c51",false,rot)
+	var pole:=q+t*4
+	box(pole+Vector3(0,1.7,0),Vector3(.12,3.4,.12),"bbbfa8")
+	box(pole+Vector3(0,3,0),Vector3(.18,1.1,1.1),"ac483c",false,rot)
+	text3d(number,pole-side*.14+Vector3(0,3,0),55 if number.length()<3 else 26,Color("fff0bd"),rot-PI/2)
+	text3d(short,q-side*1.28+Vector3(0,2.8,0),29,Color("fff0bd"),rot-PI/2)
+	# Paired street name signs are readable from the approach.
+	var sign:=q-t*5.5
+	box(sign+Vector3(0,1.8,0),Vector3(.1,3.6,.1),"65776a")
+	box(sign+Vector3(0,3.5,0),Vector3(3.8,.7,.12),"397166",false,rot-PI/2)
+	text3d(street,sign-side*.08+Vector3(0,3.5,0),20,Color("eee4c2"),rot-PI/2)
+
 func street_furniture():
-	for i in D.STOP_POS.size():
-		var p:Vector3=D.STOP_POS[i]
-		var q:Vector3=D.stop_curb_position(i)
-		var t:Vector3=D.stop_tangent(i)
-		var side:=Vector3.UP.cross(t)
-		var rot:=atan2(t.x,t.z)
-		strip(p-t*7,p+t*7,2.8,"d8b768",.11)
-		strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.12)
-		# Shelter deliberately on the sidewalk, parallel to street.
-		box(q+Vector3(0,2.8,0),Vector3(2.5,.22,6),"44776b",false,rot)
-		for along in [-2.6,2.6]:box(q+t*along+side*.7+Vector3(0,1.4,0),Vector3(.12,2.8,.12),"c5c4aa")
-		box(q+side*.65+Vector3(0,.65,0),Vector3(.65,.18,4.3),"9c6c51",false,rot)
-		var pole:=q+t*4
-		box(pole+Vector3(0,1.7,0),Vector3(.12,3.4,.12),"bbbfa8")
-		box(pole+Vector3(0,3,0),Vector3(.18,1.1,1.1),"ac483c",false,rot)
-		text3d(str(i+1),pole-side*.14+Vector3(0,3,0),55,Color("fff0bd"),rot-PI/2)
-		text3d(D.STOP_SHORT[i],q-side*1.28+Vector3(0,2.8,0),29,Color("fff0bd"),rot-PI/2)
-		# Paired street name signs are readable from the approach.
-		var sign:=q-t*5.5
-		box(sign+Vector3(0,1.8,0),Vector3(.1,3.6,.1),"65776a")
-		box(sign+Vector3(0,3.5,0),Vector3(3.8,.7,.12),"397166",false,rot-PI/2)
-		text3d(data.stops[i].street,sign-side*.08+Vector3(0,3.5,0),20,Color("eee4c2"),rot-PI/2)
+	for i in D.RACE_STOP_POS.size():
+		stop_furniture(D.RACE_STOP_POS[i],D.RACE_STOP_CURBS[i],D.RACE_STOP_TANGENTS[i],str(i+1),D.RACE_STOP_SHORT[i],data.stops[i].street)
+	# Free-roam stops beyond the race set: the pole flag lists real TD routes.
+	for row in data.get("roam_stops",[]):
+		if row.get("race_index",-1)>=0:continue
+		var routes:Array=row.get("td_stop",{}).get("routes",[])
+		stop_furniture(D.vector(row.position),D.vector(row.curb),D.vector(row.tangent)," ".join(routes.slice(0,3)) if routes else "BUS",row.short,row.street)
 	# Small market stalls in pedestrian lanes, clear of drivable service bays.
 	var placed:=0
 	for way in data.pedestrian:
@@ -391,10 +495,11 @@ func street_furniture():
 			for x in [-.8,0,.8]:box(p+Vector3(x,1.4,0),Vector3(.55,.45,.7),"b9ad70")
 			placed+=1
 	# Trees frame harbour and Hollywood Road Park; seeded placement avoids roadway.
-	for i in 120:
-		var x:=rng.randf_range(-675,660)
+	for i in 420:
+		var x:=rng.randf_range(-2850,2300)
 		var z:=shore_z(x)+rng.randf_range(8,16)
-		if i>75:x=rng.randf_range(-450,-385);z=rng.randf_range(-6,50)
+		if i>375:x=rng.randf_range(-450,-385);z=rng.randf_range(-6,50)
+		if not Geometry2D.is_point_in_polygon(Vector2(x,z),region) or D.road_height(Vector3(x,0,z))<D.water_level()+.3:continue
 		var p:=pos(x,z)
 		if p.distance_to(D.nearest_road(p))<17:continue
 		box(p+Vector3(0,2,0),Vector3(.45,4,.45),"807a55")
@@ -402,9 +507,10 @@ func street_furniture():
 		box(p+Vector3(0,6.2,0),Vector3(3.3,2.4,3.3),"8da877",false,.7)
 	# Street ends meet visible maintenance barriers; background buildings continue beyond bounds.
 	var closed:Dictionary={}
+	var inner:=Geometry2D.offset_polygon(region,-8)[0]
 	for e in D.road_segments():
 		for point in [e.a,e.b]:
-			if absf(point.x)<694 and point.z<406:continue
+			if Geometry2D.is_point_in_polygon(Vector2(point.x,point.z),inner):continue
 			var key:=Vector2i(int(point.x/16),int(point.z/16))
 			if closed.has(key):continue
 			closed[key]=true
@@ -419,5 +525,9 @@ func street_furniture():
 
 	filter_furniture=false
 	# Physical boundary barriers prevent escape; road-end construction stripes explain closure.
-	for x in [-702,702]:box(pos(x,0)+Vector3(0,90,0),Vector3(2,220,830),"718b7e",true)
-	box(pos(0,414)+Vector3(0,65,0),Vector3(1404,180,2),"718b7e",true)
+	for i in region.size():
+		var a:=region[i]
+		var c:=region[(i+1)%region.size()]
+		if a.distance_to(c)<.5:continue
+		var mid:=(a+c)*.5
+		box(Vector3(mid.x,D.road_height(Vector3(mid.x,0,mid.y))+40,mid.y),Vector3(2,140,a.distance_to(c)+2),"718b7e",true,atan2(c.x-a.x,c.y-a.y))

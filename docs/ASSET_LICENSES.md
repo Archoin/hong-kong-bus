@@ -8,3 +8,9 @@
 | Transport Department routes and fares of public transport (GeoJSON), trimmed to in-bounds stops in `tools/map_source/td_stops/stops_in_bounds.json` | https://data.gov.hk/en-data/dataset/hk-td-tis_23-routes-fares-geojson | data.gov.hk Terms and Conditions of Use: free commercial/non-commercial use with attribution; indemnity clause | 2026-12-03 | Positions, names and route lists of the 12 game stops | "Bus stop data: © Transport Department, HKSAR Government, via DATA.GOV.HK" in README |
 
 City atlases and detail geometry are original procedural artwork from `tools/city/build_atlas.py` and `build_blocks.py`. Text is rasterized with the locally installed macOS STHeiti font; the font itself is not redistributed. No third-party textures, photographs or logos are included.
+
+## Free roam / physically based look (2026-12-08)
+
+- `assets/city/materials/signs_atlas.png`: original shop signs from `tools/city/build_signs.py`. Shop names are invented combinations of common words; text is rasterized with the locally installed macOS STHeiti font (not redistributed).
+- `assets/city/ortho/*.jpg`: Lands Department orthophotos shipped inside the 3D Visualisation Map sheets, downscaled to 4096 px. © Lands Department, HKSAR Government, via DATA.GOV.HK (same terms as the building data).
+- Terrain heights (`assets/map_data/terrain_heights.bin`) come from the same sheets' `TERRAIN(TB)` meshes.

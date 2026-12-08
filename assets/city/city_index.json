@@ -3,15 +3,1172 @@
   "source": "\u00a9 Lands Department, HKSAR Government, via DATA.GOV.HK",
   "blocks": [
     {
+      "name": "block_-10_-1",
+      "path": "res://assets/city/blocks/block_-10_-1.glb",
+      "center": [
+        -950,
+        16.222991943359375,
+        -50
+      ],
+      "triangles": 19122,
+      "bytes": 2905584,
+      "manifest": "res://assets/city/manifests/block_-10_-1.json",
+      "building_count": 34
+    },
+    {
+      "name": "block_-10_-2",
+      "path": "res://assets/city/blocks/block_-10_-2.glb",
+      "center": [
+        -950,
+        5.751148700714111,
+        -150
+      ],
+      "triangles": 19959,
+      "bytes": 2870308,
+      "manifest": "res://assets/city/manifests/block_-10_-2.json",
+      "building_count": 52
+    },
+    {
+      "name": "block_-10_-3",
+      "path": "res://assets/city/blocks/block_-10_-3.glb",
+      "center": [
+        -950,
+        3.8419899940490723,
+        -250
+      ],
+      "triangles": 11519,
+      "bytes": 1711756,
+      "manifest": "res://assets/city/manifests/block_-10_-3.json",
+      "building_count": 22
+    },
+    {
+      "name": "block_-10_0",
+      "path": "res://assets/city/blocks/block_-10_0.glb",
+      "center": [
+        -950,
+        33.53278350830078,
+        50
+      ],
+      "triangles": 12586,
+      "bytes": 1862556,
+      "manifest": "res://assets/city/manifests/block_-10_0.json",
+      "building_count": 29
+    },
+    {
+      "name": "block_-10_1",
+      "path": "res://assets/city/blocks/block_-10_1.glb",
+      "center": [
+        -950,
+        56.560157775878906,
+        150
+      ],
+      "triangles": 8919,
+      "bytes": 1323724,
+      "manifest": "res://assets/city/manifests/block_-10_1.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_-10_2",
+      "path": "res://assets/city/blocks/block_-10_2.glb",
+      "center": [
+        -950,
+        85.81136322021484,
+        250
+      ],
+      "triangles": 13368,
+      "bytes": 2012744,
+      "manifest": "res://assets/city/manifests/block_-10_2.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_-10_3",
+      "path": "res://assets/city/blocks/block_-10_3.glb",
+      "center": [
+        -950,
+        111.89224243164062,
+        350
+      ],
+      "triangles": 9651,
+      "bytes": 1438356,
+      "manifest": "res://assets/city/manifests/block_-10_3.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_-10_4",
+      "path": "res://assets/city/blocks/block_-10_4.glb",
+      "center": [
+        -950,
+        137.6608428955078,
+        450
+      ],
+      "triangles": 7864,
+      "bytes": 1175800,
+      "manifest": "res://assets/city/manifests/block_-10_4.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-10_5",
+      "path": "res://assets/city/blocks/block_-10_5.glb",
+      "center": [
+        -950,
+        163.9870147705078,
+        550
+      ],
+      "triangles": 1118,
+      "bytes": 164156,
+      "manifest": "res://assets/city/manifests/block_-10_5.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-11_-1",
+      "path": "res://assets/city/blocks/block_-11_-1.glb",
+      "center": [
+        -1050,
+        23.966434478759766,
+        -50
+      ],
+      "triangles": 21148,
+      "bytes": 3099428,
+      "manifest": "res://assets/city/manifests/block_-11_-1.json",
+      "building_count": 60
+    },
+    {
+      "name": "block_-11_-2",
+      "path": "res://assets/city/blocks/block_-11_-2.glb",
+      "center": [
+        -1050,
+        8.303850173950195,
+        -150
+      ],
+      "triangles": 23963,
+      "bytes": 3752484,
+      "manifest": "res://assets/city/manifests/block_-11_-2.json",
+      "building_count": 46
+    },
+    {
+      "name": "block_-11_-3",
+      "path": "res://assets/city/blocks/block_-11_-3.glb",
+      "center": [
+        -1050,
+        4.157832145690918,
+        -250
+      ],
+      "triangles": 17093,
+      "bytes": 2466548,
+      "manifest": "res://assets/city/manifests/block_-11_-3.json",
+      "building_count": 26
+    },
+    {
+      "name": "block_-11_0",
+      "path": "res://assets/city/blocks/block_-11_0.glb",
+      "center": [
+        -1050,
+        44.12699890136719,
+        50
+      ],
+      "triangles": 11513,
+      "bytes": 1693208,
+      "manifest": "res://assets/city/manifests/block_-11_0.json",
+      "building_count": 24
+    },
+    {
+      "name": "block_-11_1",
+      "path": "res://assets/city/blocks/block_-11_1.glb",
+      "center": [
+        -1050,
+        56.095001220703125,
+        150
+      ],
+      "triangles": 22322,
+      "bytes": 3360756,
+      "manifest": "res://assets/city/manifests/block_-11_1.json",
+      "building_count": 27
+    },
+    {
+      "name": "block_-11_2",
+      "path": "res://assets/city/blocks/block_-11_2.glb",
+      "center": [
+        -1050,
+        75.58697509765625,
+        250
+      ],
+      "triangles": 8430,
+      "bytes": 1260524,
+      "manifest": "res://assets/city/manifests/block_-11_2.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_-11_3",
+      "path": "res://assets/city/blocks/block_-11_3.glb",
+      "center": [
+        -1050,
+        95.47100067138672,
+        350
+      ],
+      "triangles": 13280,
+      "bytes": 1993288,
+      "manifest": "res://assets/city/manifests/block_-11_3.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_-11_4",
+      "path": "res://assets/city/blocks/block_-11_4.glb",
+      "center": [
+        -1050,
+        105.8661880493164,
+        450
+      ],
+      "triangles": 12150,
+      "bytes": 1845796,
+      "manifest": "res://assets/city/manifests/block_-11_4.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_-11_5",
+      "path": "res://assets/city/blocks/block_-11_5.glb",
+      "center": [
+        -1050,
+        143.03700256347656,
+        550
+      ],
+      "triangles": 5276,
+      "bytes": 792424,
+      "manifest": "res://assets/city/manifests/block_-11_5.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-11_6",
+      "path": "res://assets/city/blocks/block_-11_6.glb",
+      "center": [
+        -1050,
+        185.57098388671875,
+        650
+      ],
+      "triangles": 3054,
+      "bytes": 466560,
+      "manifest": "res://assets/city/manifests/block_-11_6.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-12_-1",
+      "path": "res://assets/city/blocks/block_-12_-1.glb",
+      "center": [
+        -1150,
+        23.524112701416016,
+        -50
+      ],
+      "triangles": 37049,
+      "bytes": 5979336,
+      "manifest": "res://assets/city/manifests/block_-12_-1.json",
+      "building_count": 38
+    },
+    {
+      "name": "block_-12_-2",
+      "path": "res://assets/city/blocks/block_-12_-2.glb",
+      "center": [
+        -1150,
+        8.301000595092773,
+        -150
+      ],
+      "triangles": 3025,
+      "bytes": 477152,
+      "manifest": "res://assets/city/manifests/block_-12_-2.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-12_-3",
+      "path": "res://assets/city/blocks/block_-12_-3.glb",
+      "center": [
+        -1150,
+        4.248935222625732,
+        -250
+      ],
+      "triangles": 9071,
+      "bytes": 1373208,
+      "manifest": "res://assets/city/manifests/block_-12_-3.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-12_-4",
+      "path": "res://assets/city/blocks/block_-12_-4.glb",
+      "center": [
+        -1150,
+        5.845799922943115,
+        -350
+      ],
+      "triangles": 465,
+      "bytes": 67624,
+      "manifest": "res://assets/city/manifests/block_-12_-4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-12_0",
+      "path": "res://assets/city/blocks/block_-12_0.glb",
+      "center": [
+        -1150,
+        36.63753890991211,
+        50
+      ],
+      "triangles": 15106,
+      "bytes": 2273504,
+      "manifest": "res://assets/city/manifests/block_-12_0.json",
+      "building_count": 19
+    },
+    {
+      "name": "block_-12_1",
+      "path": "res://assets/city/blocks/block_-12_1.glb",
+      "center": [
+        -1150,
+        46.356998443603516,
+        150
+      ],
+      "triangles": 7716,
+      "bytes": 1197988,
+      "manifest": "res://assets/city/manifests/block_-12_1.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_-12_2",
+      "path": "res://assets/city/blocks/block_-12_2.glb",
+      "center": [
+        -1150,
+        64.39750671386719,
+        250
+      ],
+      "triangles": 5171,
+      "bytes": 774792,
+      "manifest": "res://assets/city/manifests/block_-12_2.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-12_3",
+      "path": "res://assets/city/blocks/block_-12_3.glb",
+      "center": [
+        -1150,
+        98.72882080078125,
+        350
+      ],
+      "triangles": 246,
+      "bytes": 35564,
+      "manifest": "res://assets/city/manifests/block_-12_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-12_4",
+      "path": "res://assets/city/blocks/block_-12_4.glb",
+      "center": [
+        -1150,
+        128.8826904296875,
+        450
+      ],
+      "triangles": 2344,
+      "bytes": 360376,
+      "manifest": "res://assets/city/manifests/block_-12_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-12_5",
+      "path": "res://assets/city/blocks/block_-12_5.glb",
+      "center": [
+        -1150,
+        151.12142944335938,
+        550
+      ],
+      "triangles": 6409,
+      "bytes": 978156,
+      "manifest": "res://assets/city/manifests/block_-12_5.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-12_6",
+      "path": "res://assets/city/blocks/block_-12_6.glb",
+      "center": [
+        -1150,
+        175.05999755859375,
+        650
+      ],
+      "triangles": 4290,
+      "bytes": 631320,
+      "manifest": "res://assets/city/manifests/block_-12_6.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-13_-1",
+      "path": "res://assets/city/blocks/block_-13_-1.glb",
+      "center": [
+        -1250,
+        15.531475067138672,
+        -50
+      ],
+      "triangles": 25914,
+      "bytes": 4155756,
+      "manifest": "res://assets/city/manifests/block_-13_-1.json",
+      "building_count": 29
+    },
+    {
+      "name": "block_-13_-2",
+      "path": "res://assets/city/blocks/block_-13_-2.glb",
+      "center": [
+        -1250,
+        4.16331148147583,
+        -150
+      ],
+      "triangles": 16844,
+      "bytes": 2554332,
+      "manifest": "res://assets/city/manifests/block_-13_-2.json",
+      "building_count": 25
+    },
+    {
+      "name": "block_-13_-3",
+      "path": "res://assets/city/blocks/block_-13_-3.glb",
+      "center": [
+        -1250,
+        3.3872220516204834,
+        -250
+      ],
+      "triangles": 31127,
+      "bytes": 5077724,
+      "manifest": "res://assets/city/manifests/block_-13_-3.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_-13_-4",
+      "path": "res://assets/city/blocks/block_-13_-4.glb",
+      "center": [
+        -1250,
+        8.819864273071289,
+        -350
+      ],
+      "triangles": 303,
+      "bytes": 43348,
+      "manifest": "res://assets/city/manifests/block_-13_-4.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-13_-5",
+      "path": "res://assets/city/blocks/block_-13_-5.glb",
+      "center": [
+        -1250,
+        4.251720428466797,
+        -450
+      ],
+      "triangles": 309,
+      "bytes": 47028,
+      "manifest": "res://assets/city/manifests/block_-13_-5.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-13_0",
+      "path": "res://assets/city/blocks/block_-13_0.glb",
+      "center": [
+        -1250,
+        30.1309757232666,
+        50
+      ],
+      "triangles": 31012,
+      "bytes": 4947640,
+      "manifest": "res://assets/city/manifests/block_-13_0.json",
+      "building_count": 37
+    },
+    {
+      "name": "block_-13_1",
+      "path": "res://assets/city/blocks/block_-13_1.glb",
+      "center": [
+        -1250,
+        40.448001861572266,
+        150
+      ],
+      "triangles": 13591,
+      "bytes": 2032024,
+      "manifest": "res://assets/city/manifests/block_-13_1.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_-13_2",
+      "path": "res://assets/city/blocks/block_-13_2.glb",
+      "center": [
+        -1250,
+        69.45902252197266,
+        250
+      ],
+      "triangles": 7119,
+      "bytes": 1122084,
+      "manifest": "res://assets/city/manifests/block_-13_2.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-13_3",
+      "path": "res://assets/city/blocks/block_-13_3.glb",
+      "center": [
+        -1250,
+        99.64967346191406,
+        350
+      ],
+      "triangles": 29122,
+      "bytes": 4636144,
+      "manifest": "res://assets/city/manifests/block_-13_3.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_-13_4",
+      "path": "res://assets/city/blocks/block_-13_4.glb",
+      "center": [
+        -1250,
+        124.1080093383789,
+        450
+      ],
+      "triangles": 2094,
+      "bytes": 337352,
+      "manifest": "res://assets/city/manifests/block_-13_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-13_5",
+      "path": "res://assets/city/blocks/block_-13_5.glb",
+      "center": [
+        -1250,
+        154.33560180664062,
+        550
+      ],
+      "triangles": 4481,
+      "bytes": 672472,
+      "manifest": "res://assets/city/manifests/block_-13_5.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-13_6",
+      "path": "res://assets/city/blocks/block_-13_6.glb",
+      "center": [
+        -1250,
+        168.4240264892578,
+        650
+      ],
+      "triangles": 2963,
+      "bytes": 421968,
+      "manifest": "res://assets/city/manifests/block_-13_6.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-14_-1",
+      "path": "res://assets/city/blocks/block_-14_-1.glb",
+      "center": [
+        -1350,
+        19.412540435791016,
+        -50
+      ],
+      "triangles": 62646,
+      "bytes": 10292524,
+      "manifest": "res://assets/city/manifests/block_-14_-1.json",
+      "building_count": 25
+    },
+    {
+      "name": "block_-14_-2",
+      "path": "res://assets/city/blocks/block_-14_-2.glb",
+      "center": [
+        -1350,
+        4.115993976593018,
+        -150
+      ],
+      "triangles": 14775,
+      "bytes": 2219052,
+      "manifest": "res://assets/city/manifests/block_-14_-2.json",
+      "building_count": 23
+    },
+    {
+      "name": "block_-14_-3",
+      "path": "res://assets/city/blocks/block_-14_-3.glb",
+      "center": [
+        -1350,
+        3.524756669998169,
+        -250
+      ],
+      "triangles": 6158,
+      "bytes": 941860,
+      "manifest": "res://assets/city/manifests/block_-14_-3.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-14_-4",
+      "path": "res://assets/city/blocks/block_-14_-4.glb",
+      "center": [
+        -1350,
+        4.101308822631836,
+        -350
+      ],
+      "triangles": 1231,
+      "bytes": 178724,
+      "manifest": "res://assets/city/manifests/block_-14_-4.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-14_-5",
+      "path": "res://assets/city/blocks/block_-14_-5.glb",
+      "center": [
+        -1350,
+        3.886000633239746,
+        -450
+      ],
+      "triangles": 4243,
+      "bytes": 647336,
+      "manifest": "res://assets/city/manifests/block_-14_-5.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-14_0",
+      "path": "res://assets/city/blocks/block_-14_0.glb",
+      "center": [
+        -1350,
+        38.159149169921875,
+        50
+      ],
+      "triangles": 37824,
+      "bytes": 6227368,
+      "manifest": "res://assets/city/manifests/block_-14_0.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_-14_1",
+      "path": "res://assets/city/blocks/block_-14_1.glb",
+      "center": [
+        -1350,
+        49.573280334472656,
+        150
+      ],
+      "triangles": 5583,
+      "bytes": 899460,
+      "manifest": "res://assets/city/manifests/block_-14_1.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-14_2",
+      "path": "res://assets/city/blocks/block_-14_2.glb",
+      "center": [
+        -1350,
+        69.7361831665039,
+        250
+      ],
+      "triangles": 9674,
+      "bytes": 1553368,
+      "manifest": "res://assets/city/manifests/block_-14_2.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-14_3",
+      "path": "res://assets/city/blocks/block_-14_3.glb",
+      "center": [
+        -1350,
+        90.60477447509766,
+        350
+      ],
+      "triangles": 1479,
+      "bytes": 235328,
+      "manifest": "res://assets/city/manifests/block_-14_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-14_5",
+      "path": "res://assets/city/blocks/block_-14_5.glb",
+      "center": [
+        -1350,
+        144.45774841308594,
+        550
+      ],
+      "triangles": 4858,
+      "bytes": 705468,
+      "manifest": "res://assets/city/manifests/block_-14_5.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_-14_6",
+      "path": "res://assets/city/blocks/block_-14_6.glb",
+      "center": [
+        -1350,
+        161.36285400390625,
+        650
+      ],
+      "triangles": 4024,
+      "bytes": 595316,
+      "manifest": "res://assets/city/manifests/block_-14_6.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-15_-1",
+      "path": "res://assets/city/blocks/block_-15_-1.glb",
+      "center": [
+        -1450,
+        14.551033020019531,
+        -50
+      ],
+      "triangles": 35617,
+      "bytes": 5866056,
+      "manifest": "res://assets/city/manifests/block_-15_-1.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_-15_-2",
+      "path": "res://assets/city/blocks/block_-15_-2.glb",
+      "center": [
+        -1450,
+        3.840425729751587,
+        -150
+      ],
+      "triangles": 12760,
+      "bytes": 1893972,
+      "manifest": "res://assets/city/manifests/block_-15_-2.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-15_-3",
+      "path": "res://assets/city/blocks/block_-15_-3.glb",
+      "center": [
+        -1450,
+        4.0141801834106445,
+        -250
+      ],
+      "triangles": 1972,
+      "bytes": 289820,
+      "manifest": "res://assets/city/manifests/block_-15_-3.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-15_-4",
+      "path": "res://assets/city/blocks/block_-15_-4.glb",
+      "center": [
+        -1450,
+        3.6537463665008545,
+        -350
+      ],
+      "triangles": 6869,
+      "bytes": 1041340,
+      "manifest": "res://assets/city/manifests/block_-15_-4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-15_0",
+      "path": "res://assets/city/blocks/block_-15_0.glb",
+      "center": [
+        -1450,
+        39.151058197021484,
+        50
+      ],
+      "triangles": 35358,
+      "bytes": 5833668,
+      "manifest": "res://assets/city/manifests/block_-15_0.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-15_1",
+      "path": "res://assets/city/blocks/block_-15_1.glb",
+      "center": [
+        -1450,
+        56.025882720947266,
+        150
+      ],
+      "triangles": 60020,
+      "bytes": 9863944,
+      "manifest": "res://assets/city/manifests/block_-15_1.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-15_2",
+      "path": "res://assets/city/blocks/block_-15_2.glb",
+      "center": [
+        -1450,
+        65.53197479248047,
+        250
+      ],
+      "triangles": 22953,
+      "bytes": 3781864,
+      "manifest": "res://assets/city/manifests/block_-15_2.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_-15_3",
+      "path": "res://assets/city/blocks/block_-15_3.glb",
+      "center": [
+        -1450,
+        85.91155242919922,
+        350
+      ],
+      "triangles": 6437,
+      "bytes": 1019404,
+      "manifest": "res://assets/city/manifests/block_-15_3.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-15_4",
+      "path": "res://assets/city/blocks/block_-15_4.glb",
+      "center": [
+        -1450,
+        108.70255279541016,
+        450
+      ],
+      "triangles": 1353,
+      "bytes": 215748,
+      "manifest": "res://assets/city/manifests/block_-15_4.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-16_-1",
+      "path": "res://assets/city/blocks/block_-16_-1.glb",
+      "center": [
+        -1550,
+        4.210999965667725,
+        -50
+      ],
+      "triangles": 27832,
+      "bytes": 4300764,
+      "manifest": "res://assets/city/manifests/block_-16_-1.json",
+      "building_count": 34
+    },
+    {
+      "name": "block_-16_-2",
+      "path": "res://assets/city/blocks/block_-16_-2.glb",
+      "center": [
+        -1550,
+        3.626028299331665,
+        -150
+      ],
+      "triangles": 43969,
+      "bytes": 7127964,
+      "manifest": "res://assets/city/manifests/block_-16_-2.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_-16_-4",
+      "path": "res://assets/city/blocks/block_-16_-4.glb",
+      "center": [
+        -1550,
+        3.666484832763672,
+        -350
+      ],
+      "triangles": 13188,
+      "bytes": 1905380,
+      "manifest": "res://assets/city/manifests/block_-16_-4.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-16_-5",
+      "path": "res://assets/city/blocks/block_-16_-5.glb",
+      "center": [
+        -1550,
+        2.5051207542419434,
+        -450
+      ],
+      "triangles": 1133,
+      "bytes": 174900,
+      "manifest": "res://assets/city/manifests/block_-16_-5.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-16_0",
+      "path": "res://assets/city/blocks/block_-16_0.glb",
+      "center": [
+        -1550,
+        11.066161155700684,
+        50
+      ],
+      "triangles": 34716,
+      "bytes": 5708340,
+      "manifest": "res://assets/city/manifests/block_-16_0.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_-16_1",
+      "path": "res://assets/city/blocks/block_-16_1.glb",
+      "center": [
+        -1550,
+        41.583717346191406,
+        150
+      ],
+      "triangles": 44719,
+      "bytes": 7282660,
+      "manifest": "res://assets/city/manifests/block_-16_1.json",
+      "building_count": 41
+    },
+    {
+      "name": "block_-16_2",
+      "path": "res://assets/city/blocks/block_-16_2.glb",
+      "center": [
+        -1550,
+        53.7332649230957,
+        250
+      ],
+      "triangles": 3698,
+      "bytes": 580364,
+      "manifest": "res://assets/city/manifests/block_-16_2.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-16_3",
+      "path": "res://assets/city/blocks/block_-16_3.glb",
+      "center": [
+        -1550,
+        89.69454956054688,
+        350
+      ],
+      "triangles": 1819,
+      "bytes": 294368,
+      "manifest": "res://assets/city/manifests/block_-16_3.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-17_-1",
+      "path": "res://assets/city/blocks/block_-17_-1.glb",
+      "center": [
+        -1650,
+        5.906000137329102,
+        -50
+      ],
+      "triangles": 20328,
+      "bytes": 3127580,
+      "manifest": "res://assets/city/manifests/block_-17_-1.json",
+      "building_count": 15
+    },
+    {
+      "name": "block_-17_-3",
+      "path": "res://assets/city/blocks/block_-17_-3.glb",
+      "center": [
+        -1650,
+        3.676159143447876,
+        -250
+      ],
+      "triangles": 896,
+      "bytes": 126632,
+      "manifest": "res://assets/city/manifests/block_-17_-3.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-17_-4",
+      "path": "res://assets/city/blocks/block_-17_-4.glb",
+      "center": [
+        -1650,
+        3.885999917984009,
+        -350
+      ],
+      "triangles": 7669,
+      "bytes": 1166884,
+      "manifest": "res://assets/city/manifests/block_-17_-4.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-17_0",
+      "path": "res://assets/city/blocks/block_-17_0.glb",
+      "center": [
+        -1650,
+        13.632598876953125,
+        50
+      ],
+      "triangles": 15678,
+      "bytes": 2433040,
+      "manifest": "res://assets/city/manifests/block_-17_0.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_-17_1",
+      "path": "res://assets/city/blocks/block_-17_1.glb",
+      "center": [
+        -1650,
+        42.49065399169922,
+        150
+      ],
+      "triangles": 5208,
+      "bytes": 792224,
+      "manifest": "res://assets/city/manifests/block_-17_1.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-17_2",
+      "path": "res://assets/city/blocks/block_-17_2.glb",
+      "center": [
+        -1650,
+        65.27960205078125,
+        250
+      ],
+      "triangles": 6577,
+      "bytes": 1029084,
+      "manifest": "res://assets/city/manifests/block_-17_2.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-17_3",
+      "path": "res://assets/city/blocks/block_-17_3.glb",
+      "center": [
+        -1650,
+        100.11074829101562,
+        350
+      ],
+      "triangles": 3007,
+      "bytes": 445220,
+      "manifest": "res://assets/city/manifests/block_-17_3.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-18_-1",
+      "path": "res://assets/city/blocks/block_-18_-1.glb",
+      "center": [
+        -1750,
+        4.621040344238281,
+        -50
+      ],
+      "triangles": 20977,
+      "bytes": 3120816,
+      "manifest": "res://assets/city/manifests/block_-18_-1.json",
+      "building_count": 21
+    },
+    {
+      "name": "block_-18_-2",
+      "path": "res://assets/city/blocks/block_-18_-2.glb",
+      "center": [
+        -1750,
+        3.8323919773101807,
+        -150
+      ],
+      "triangles": 8961,
+      "bytes": 1333340,
+      "manifest": "res://assets/city/manifests/block_-18_-2.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-18_-4",
+      "path": "res://assets/city/blocks/block_-18_-4.glb",
+      "center": [
+        -1750,
+        3.6607816219329834,
+        -350
+      ],
+      "triangles": 3167,
+      "bytes": 474992,
+      "manifest": "res://assets/city/manifests/block_-18_-4.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_-18_0",
+      "path": "res://assets/city/blocks/block_-18_0.glb",
+      "center": [
+        -1750,
+        9.413416862487793,
+        50
+      ],
+      "triangles": 3581,
+      "bytes": 541116,
+      "manifest": "res://assets/city/manifests/block_-18_0.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-18_1",
+      "path": "res://assets/city/blocks/block_-18_1.glb",
+      "center": [
+        -1750,
+        58.706382751464844,
+        150
+      ],
+      "triangles": 1566,
+      "bytes": 232368,
+      "manifest": "res://assets/city/manifests/block_-18_1.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-18_2",
+      "path": "res://assets/city/blocks/block_-18_2.glb",
+      "center": [
+        -1750,
+        91.12413787841797,
+        250
+      ],
+      "triangles": 18525,
+      "bytes": 2948128,
+      "manifest": "res://assets/city/manifests/block_-18_2.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-19_-1",
+      "path": "res://assets/city/blocks/block_-19_-1.glb",
+      "center": [
+        -1850,
+        4.464315891265869,
+        -50
+      ],
+      "triangles": 25704,
+      "bytes": 4117776,
+      "manifest": "res://assets/city/manifests/block_-19_-1.json",
+      "building_count": 22
+    },
+    {
+      "name": "block_-19_-2",
+      "path": "res://assets/city/blocks/block_-19_-2.glb",
+      "center": [
+        -1850,
+        3.5350000858306885,
+        -150
+      ],
+      "triangles": 8657,
+      "bytes": 1302188,
+      "manifest": "res://assets/city/manifests/block_-19_-2.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_-19_0",
+      "path": "res://assets/city/blocks/block_-19_0.glb",
+      "center": [
+        -1850,
+        16.510303497314453,
+        50
+      ],
+      "triangles": 27546,
+      "bytes": 4522184,
+      "manifest": "res://assets/city/manifests/block_-19_0.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-19_1",
+      "path": "res://assets/city/blocks/block_-19_1.glb",
+      "center": [
+        -1850,
+        58.77611541748047,
+        150
+      ],
+      "triangles": 12046,
+      "bytes": 1904040,
+      "manifest": "res://assets/city/manifests/block_-19_1.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-19_2",
+      "path": "res://assets/city/blocks/block_-19_2.glb",
+      "center": [
+        -1850,
+        82.44281768798828,
+        250
+      ],
+      "triangles": 1777,
+      "bytes": 285064,
+      "manifest": "res://assets/city/manifests/block_-19_2.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-19_3",
+      "path": "res://assets/city/blocks/block_-19_3.glb",
+      "center": [
+        -1850,
+        112.6079330444336,
+        350
+      ],
+      "triangles": 258,
+      "bytes": 36264,
+      "manifest": "res://assets/city/manifests/block_-19_3.json",
+      "building_count": 1
+    },
+    {
       "name": "block_-1_-1",
       "path": "res://assets/city/blocks/block_-1_-1.glb",
       "center": [
         -50,
-        25.6995,
+        2.8898816108703613,
         -50
       ],
-      "triangles": 14671,
-      "bytes": 2174644,
+      "triangles": 14818,
+      "bytes": 2200016,
       "manifest": "res://assets/city/manifests/block_-1_-1.json",
       "building_count": 31
     },
@@ -20,11 +1177,11 @@
       "path": "res://assets/city/blocks/block_-1_-2.glb",
       "center": [
         -50,
-        17.2343,
+        3.800126552581787,
         -150
       ],
-      "triangles": 9474,
-      "bytes": 1449208,
+      "triangles": 9624,
+      "bytes": 1474548,
       "manifest": "res://assets/city/manifests/block_-1_-2.json",
       "building_count": 9
     },
@@ -33,11 +1190,11 @@
       "path": "res://assets/city/blocks/block_-1_-3.glb",
       "center": [
         -50,
-        6.3181,
+        3.985654592514038,
         -250
       ],
       "triangles": 3502,
-      "bytes": 550376,
+      "bytes": 550688,
       "manifest": "res://assets/city/manifests/block_-1_-3.json",
       "building_count": 3
     },
@@ -46,11 +1203,11 @@
       "path": "res://assets/city/blocks/block_-1_-4.glb",
       "center": [
         -50,
-        1.861,
+        1.526065468788147,
         -350
       ],
       "triangles": 587,
-      "bytes": 81980,
+      "bytes": 81876,
       "manifest": "res://assets/city/manifests/block_-1_-4.json",
       "building_count": 3
     },
@@ -59,11 +1216,11 @@
       "path": "res://assets/city/blocks/block_-1_0.glb",
       "center": [
         -50,
-        32.7701,
+        3.4623918533325195,
         50
       ],
-      "triangles": 18080,
-      "bytes": 2658568,
+      "triangles": 18078,
+      "bytes": 2657516,
       "manifest": "res://assets/city/manifests/block_-1_0.json",
       "building_count": 41
     },
@@ -72,11 +1229,11 @@
       "path": "res://assets/city/blocks/block_-1_1.glb",
       "center": [
         -50,
-        38.6512,
+        6.054083347320557,
         150
       ],
-      "triangles": 14659,
-      "bytes": 2256932,
+      "triangles": 14706,
+      "bytes": 2265064,
       "manifest": "res://assets/city/manifests/block_-1_1.json",
       "building_count": 20
     },
@@ -85,11 +1242,11 @@
       "path": "res://assets/city/blocks/block_-1_2.glb",
       "center": [
         -50,
-        48.3485,
+        42.503334045410156,
         250
       ],
-      "triangles": 15956,
-      "bytes": 2387072,
+      "triangles": 15957,
+      "bytes": 2388796,
       "manifest": "res://assets/city/manifests/block_-1_2.json",
       "building_count": 33
     },
@@ -98,11 +1255,11 @@
       "path": "res://assets/city/blocks/block_-1_3.glb",
       "center": [
         -50,
-        56.7141,
+        66.93026733398438,
         350
       ],
-      "triangles": 21182,
-      "bytes": 3242004,
+      "triangles": 21270,
+      "bytes": 3254288,
       "manifest": "res://assets/city/manifests/block_-1_3.json",
       "building_count": 32
     },
@@ -111,11 +1268,11 @@
       "path": "res://assets/city/blocks/block_-1_4.glb",
       "center": [
         -50,
-        61.546600054,
+        80.07306671142578,
         450
       ],
       "triangles": 22990,
-      "bytes": 3686156,
+      "bytes": 3686676,
       "manifest": "res://assets/city/manifests/block_-1_4.json",
       "building_count": 18
     },
@@ -124,24 +1281,713 @@
       "path": "res://assets/city/blocks/block_-1_5.glb",
       "center": [
         -50,
-        61.546600054,
+        103.43299102783203,
         550
       ],
-      "triangles": 29438,
-      "bytes": 4738532,
+      "triangles": 31462,
+      "bytes": 5060052,
       "manifest": "res://assets/city/manifests/block_-1_5.json",
+      "building_count": 34
+    },
+    {
+      "name": "block_-1_6",
+      "path": "res://assets/city/blocks/block_-1_6.glb",
+      "center": [
+        -50,
+        101.6731948852539,
+        650
+      ],
+      "triangles": 11626,
+      "bytes": 1773704,
+      "manifest": "res://assets/city/manifests/block_-1_6.json",
+      "building_count": 19
+    },
+    {
+      "name": "block_-1_7",
+      "path": "res://assets/city/blocks/block_-1_7.glb",
+      "center": [
+        -50,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 3342,
+      "bytes": 493132,
+      "manifest": "res://assets/city/manifests/block_-1_7.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-20_-1",
+      "path": "res://assets/city/blocks/block_-20_-1.glb",
+      "center": [
+        -1950,
+        3.862699031829834,
+        -50
+      ],
+      "triangles": 13662,
+      "bytes": 2053512,
+      "manifest": "res://assets/city/manifests/block_-20_-1.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_-20_-2",
+      "path": "res://assets/city/blocks/block_-20_-2.glb",
+      "center": [
+        -1950,
+        3.762122392654419,
+        -150
+      ],
+      "triangles": 20607,
+      "bytes": 3176008,
+      "manifest": "res://assets/city/manifests/block_-20_-2.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_-20_0",
+      "path": "res://assets/city/blocks/block_-20_0.glb",
+      "center": [
+        -1950,
+        8.63598918914795,
+        50
+      ],
+      "triangles": 1921,
+      "bytes": 278340,
+      "manifest": "res://assets/city/manifests/block_-20_0.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-20_1",
+      "path": "res://assets/city/blocks/block_-20_1.glb",
+      "center": [
+        -1950,
+        50.50088119506836,
+        150
+      ],
+      "triangles": 8923,
+      "bytes": 1407060,
+      "manifest": "res://assets/city/manifests/block_-20_1.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-20_2",
+      "path": "res://assets/city/blocks/block_-20_2.glb",
+      "center": [
+        -1950,
+        67.46282958984375,
+        250
+      ],
+      "triangles": 13573,
+      "bytes": 2121668,
+      "manifest": "res://assets/city/manifests/block_-20_2.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-20_4",
+      "path": "res://assets/city/blocks/block_-20_4.glb",
+      "center": [
+        -1950,
+        78.83228302001953,
+        450
+      ],
+      "triangles": 160,
+      "bytes": 22876,
+      "manifest": "res://assets/city/manifests/block_-20_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-21_-1",
+      "path": "res://assets/city/blocks/block_-21_-1.glb",
+      "center": [
+        -2050,
+        3.874035358428955,
+        -50
+      ],
+      "triangles": 9152,
+      "bytes": 1421588,
+      "manifest": "res://assets/city/manifests/block_-21_-1.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-21_0",
+      "path": "res://assets/city/blocks/block_-21_0.glb",
+      "center": [
+        -2050,
+        3.475175142288208,
+        50
+      ],
+      "triangles": 12517,
+      "bytes": 1890900,
+      "manifest": "res://assets/city/manifests/block_-21_0.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-21_1",
+      "path": "res://assets/city/blocks/block_-21_1.glb",
+      "center": [
+        -2050,
+        4.8774237632751465,
+        150
+      ],
+      "triangles": 16794,
+      "bytes": 2583256,
+      "manifest": "res://assets/city/manifests/block_-21_1.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-21_2",
+      "path": "res://assets/city/blocks/block_-21_2.glb",
+      "center": [
+        -2050,
+        23.77628517150879,
+        250
+      ],
+      "triangles": 5740,
+      "bytes": 844712,
+      "manifest": "res://assets/city/manifests/block_-21_2.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_-21_3",
+      "path": "res://assets/city/blocks/block_-21_3.glb",
+      "center": [
+        -2050,
+        40.305999755859375,
+        350
+      ],
+      "triangles": 23288,
+      "bytes": 3490100,
+      "manifest": "res://assets/city/manifests/block_-21_3.json",
+      "building_count": 38
+    },
+    {
+      "name": "block_-21_5",
+      "path": "res://assets/city/blocks/block_-21_5.glb",
+      "center": [
+        -2050,
+        82.42121887207031,
+        550
+      ],
+      "triangles": 2087,
+      "bytes": 321660,
+      "manifest": "res://assets/city/manifests/block_-21_5.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-21_6",
+      "path": "res://assets/city/blocks/block_-21_6.glb",
+      "center": [
+        -2050,
+        97.5075912475586,
+        650
+      ],
+      "triangles": 2750,
+      "bytes": 416376,
+      "manifest": "res://assets/city/manifests/block_-21_6.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_-22_1",
+      "path": "res://assets/city/blocks/block_-22_1.glb",
+      "center": [
+        -2150,
+        3.563997983932495,
+        150
+      ],
+      "triangles": 6470,
+      "bytes": 1017572,
+      "manifest": "res://assets/city/manifests/block_-22_1.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-22_2",
+      "path": "res://assets/city/blocks/block_-22_2.glb",
+      "center": [
+        -2150,
+        4.9799981117248535,
+        250
+      ],
+      "triangles": 16749,
+      "bytes": 2475088,
+      "manifest": "res://assets/city/manifests/block_-22_2.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_-22_3",
+      "path": "res://assets/city/blocks/block_-22_3.glb",
+      "center": [
+        -2150,
+        19.672014236450195,
+        350
+      ],
+      "triangles": 8429,
+      "bytes": 1218660,
+      "manifest": "res://assets/city/manifests/block_-22_3.json",
+      "building_count": 19
+    },
+    {
+      "name": "block_-22_4",
+      "path": "res://assets/city/blocks/block_-22_4.glb",
+      "center": [
+        -2150,
+        49.48752212524414,
+        450
+      ],
+      "triangles": 4006,
+      "bytes": 635352,
+      "manifest": "res://assets/city/manifests/block_-22_4.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-22_6",
+      "path": "res://assets/city/blocks/block_-22_6.glb",
+      "center": [
+        -2150,
+        78.33074951171875,
+        650
+      ],
+      "triangles": 7155,
+      "bytes": 1047736,
+      "manifest": "res://assets/city/manifests/block_-22_6.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_-23_1",
+      "path": "res://assets/city/blocks/block_-23_1.glb",
+      "center": [
+        -2250,
+        5.462637424468994,
+        150
+      ],
+      "triangles": 925,
+      "bytes": 133616,
+      "manifest": "res://assets/city/manifests/block_-23_1.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-23_2",
+      "path": "res://assets/city/blocks/block_-23_2.glb",
+      "center": [
+        -2250,
+        4.411003112792969,
+        250
+      ],
+      "triangles": 16777,
+      "bytes": 2474212,
+      "manifest": "res://assets/city/manifests/block_-23_2.json",
+      "building_count": 18
+    },
+    {
+      "name": "block_-23_3",
+      "path": "res://assets/city/blocks/block_-23_3.glb",
+      "center": [
+        -2250,
+        4.962002754211426,
+        350
+      ],
+      "triangles": 20425,
+      "bytes": 3135080,
+      "manifest": "res://assets/city/manifests/block_-23_3.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_-23_4",
+      "path": "res://assets/city/blocks/block_-23_4.glb",
+      "center": [
+        -2250,
+        25.33219337463379,
+        450
+      ],
+      "triangles": 8803,
+      "bytes": 1365364,
+      "manifest": "res://assets/city/manifests/block_-23_4.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_-23_5",
+      "path": "res://assets/city/blocks/block_-23_5.glb",
+      "center": [
+        -2250,
+        34.33842468261719,
+        550
+      ],
+      "triangles": 8659,
+      "bytes": 1330696,
+      "manifest": "res://assets/city/manifests/block_-23_5.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-23_6",
+      "path": "res://assets/city/blocks/block_-23_6.glb",
+      "center": [
+        -2250,
+        32.48046112060547,
+        650
+      ],
+      "triangles": 3765,
+      "bytes": 559288,
+      "manifest": "res://assets/city/manifests/block_-23_6.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_-24_1",
+      "path": "res://assets/city/blocks/block_-24_1.glb",
+      "center": [
+        -2350,
+        5.007843494415283,
+        150
+      ],
+      "triangles": 1525,
+      "bytes": 210852,
+      "manifest": "res://assets/city/manifests/block_-24_1.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-24_2",
+      "path": "res://assets/city/blocks/block_-24_2.glb",
+      "center": [
+        -2350,
+        4.128003120422363,
+        250
+      ],
+      "triangles": 17308,
+      "bytes": 2568036,
+      "manifest": "res://assets/city/manifests/block_-24_2.json",
+      "building_count": 23
+    },
+    {
+      "name": "block_-24_3",
+      "path": "res://assets/city/blocks/block_-24_3.glb",
+      "center": [
+        -2350,
+        5.004383563995361,
+        350
+      ],
+      "triangles": 27506,
+      "bytes": 4345108,
+      "manifest": "res://assets/city/manifests/block_-24_3.json",
       "building_count": 31
+    },
+    {
+      "name": "block_-24_4",
+      "path": "res://assets/city/blocks/block_-24_4.glb",
+      "center": [
+        -2350,
+        9.981551170349121,
+        450
+      ],
+      "triangles": 4553,
+      "bytes": 716688,
+      "manifest": "res://assets/city/manifests/block_-24_4.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-24_5",
+      "path": "res://assets/city/blocks/block_-24_5.glb",
+      "center": [
+        -2350,
+        13.7843017578125,
+        550
+      ],
+      "triangles": 8671,
+      "bytes": 1296864,
+      "manifest": "res://assets/city/manifests/block_-24_5.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_-24_6",
+      "path": "res://assets/city/blocks/block_-24_6.glb",
+      "center": [
+        -2350,
+        40.90671157836914,
+        650
+      ],
+      "triangles": 1857,
+      "bytes": 292512,
+      "manifest": "res://assets/city/manifests/block_-24_6.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-24_7",
+      "path": "res://assets/city/blocks/block_-24_7.glb",
+      "center": [
+        -2350,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 2201,
+      "bytes": 330452,
+      "manifest": "res://assets/city/manifests/block_-24_7.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-25_2",
+      "path": "res://assets/city/blocks/block_-25_2.glb",
+      "center": [
+        -2450,
+        4.286003112792969,
+        250
+      ],
+      "triangles": 16590,
+      "bytes": 2492796,
+      "manifest": "res://assets/city/manifests/block_-25_2.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_-25_3",
+      "path": "res://assets/city/blocks/block_-25_3.glb",
+      "center": [
+        -2450,
+        5.4250030517578125,
+        350
+      ],
+      "triangles": 15787,
+      "bytes": 2313312,
+      "manifest": "res://assets/city/manifests/block_-25_3.json",
+      "building_count": 29
+    },
+    {
+      "name": "block_-25_4",
+      "path": "res://assets/city/blocks/block_-25_4.glb",
+      "center": [
+        -2450,
+        8.012408256530762,
+        450
+      ],
+      "triangles": 13638,
+      "bytes": 2076348,
+      "manifest": "res://assets/city/manifests/block_-25_4.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-25_5",
+      "path": "res://assets/city/blocks/block_-25_5.glb",
+      "center": [
+        -2450,
+        21.46770668029785,
+        550
+      ],
+      "triangles": 13318,
+      "bytes": 2058624,
+      "manifest": "res://assets/city/manifests/block_-25_5.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_-25_6",
+      "path": "res://assets/city/blocks/block_-25_6.glb",
+      "center": [
+        -2450,
+        61.12367248535156,
+        650
+      ],
+      "triangles": 1510,
+      "bytes": 235356,
+      "manifest": "res://assets/city/manifests/block_-25_6.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-25_7",
+      "path": "res://assets/city/blocks/block_-25_7.glb",
+      "center": [
+        -2450,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 706,
+      "bytes": 103440,
+      "manifest": "res://assets/city/manifests/block_-25_7.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-26_2",
+      "path": "res://assets/city/blocks/block_-26_2.glb",
+      "center": [
+        -2550,
+        3.781002998352051,
+        250
+      ],
+      "triangles": 2815,
+      "bytes": 414944,
+      "manifest": "res://assets/city/manifests/block_-26_2.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-26_3",
+      "path": "res://assets/city/blocks/block_-26_3.glb",
+      "center": [
+        -2550,
+        5.153290271759033,
+        350
+      ],
+      "triangles": 22373,
+      "bytes": 3439836,
+      "manifest": "res://assets/city/manifests/block_-26_3.json",
+      "building_count": 18
+    },
+    {
+      "name": "block_-26_4",
+      "path": "res://assets/city/blocks/block_-26_4.glb",
+      "center": [
+        -2550,
+        6.3528666496276855,
+        450
+      ],
+      "triangles": 20366,
+      "bytes": 3074352,
+      "manifest": "res://assets/city/manifests/block_-26_4.json",
+      "building_count": 19
+    },
+    {
+      "name": "block_-26_5",
+      "path": "res://assets/city/blocks/block_-26_5.glb",
+      "center": [
+        -2550,
+        22.445632934570312,
+        550
+      ],
+      "triangles": 2364,
+      "bytes": 369960,
+      "manifest": "res://assets/city/manifests/block_-26_5.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-26_6",
+      "path": "res://assets/city/blocks/block_-26_6.glb",
+      "center": [
+        -2550,
+        59.846343994140625,
+        650
+      ],
+      "triangles": 3201,
+      "bytes": 482368,
+      "manifest": "res://assets/city/manifests/block_-26_6.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-27_2",
+      "path": "res://assets/city/blocks/block_-27_2.glb",
+      "center": [
+        -2650,
+        3.6379222869873047,
+        250
+      ],
+      "triangles": 14063,
+      "bytes": 2193564,
+      "manifest": "res://assets/city/manifests/block_-27_2.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_-27_3",
+      "path": "res://assets/city/blocks/block_-27_3.glb",
+      "center": [
+        -2650,
+        5.13618803024292,
+        350
+      ],
+      "triangles": 1094,
+      "bytes": 163700,
+      "manifest": "res://assets/city/manifests/block_-27_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-27_4",
+      "path": "res://assets/city/blocks/block_-27_4.glb",
+      "center": [
+        -2650,
+        10.678686141967773,
+        450
+      ],
+      "triangles": 7252,
+      "bytes": 1123976,
+      "manifest": "res://assets/city/manifests/block_-27_4.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_-27_5",
+      "path": "res://assets/city/blocks/block_-27_5.glb",
+      "center": [
+        -2650,
+        36.87433624267578,
+        550
+      ],
+      "triangles": 3544,
+      "bytes": 546364,
+      "manifest": "res://assets/city/manifests/block_-27_5.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_-28_3",
+      "path": "res://assets/city/blocks/block_-28_3.glb",
+      "center": [
+        -2750,
+        5.078414440155029,
+        350
+      ],
+      "triangles": 110,
+      "bytes": 17380,
+      "manifest": "res://assets/city/manifests/block_-28_3.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_-28_4",
+      "path": "res://assets/city/blocks/block_-28_4.glb",
+      "center": [
+        -2750,
+        17.40083122253418,
+        450
+      ],
+      "triangles": 8021,
+      "bytes": 1245540,
+      "manifest": "res://assets/city/manifests/block_-28_4.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-29_2",
+      "path": "res://assets/city/blocks/block_-29_2.glb",
+      "center": [
+        -2850,
+        1.3000030517578125,
+        250
+      ],
+      "triangles": 68,
+      "bytes": 10244,
+      "manifest": "res://assets/city/manifests/block_-29_2.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_-29_4",
+      "path": "res://assets/city/blocks/block_-29_4.glb",
+      "center": [
+        -2850,
+        6.311002731323242,
+        450
+      ],
+      "triangles": 22612,
+      "bytes": 3721552,
+      "manifest": "res://assets/city/manifests/block_-29_4.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_-29_6",
+      "path": "res://assets/city/blocks/block_-29_6.glb",
+      "center": [
+        -2850,
+        84.47808837890625,
+        650
+      ],
+      "triangles": 60,
+      "bytes": 8756,
+      "manifest": "res://assets/city/manifests/block_-29_6.json",
+      "building_count": 1
     },
     {
       "name": "block_-2_-1",
       "path": "res://assets/city/blocks/block_-2_-1.glb",
       "center": [
         -150,
-        25.1188,
+        3.952885866165161,
         -50
       ],
       "triangles": 15121,
-      "bytes": 2265536,
+      "bytes": 2267200,
       "manifest": "res://assets/city/manifests/block_-2_-1.json",
       "building_count": 24
     },
@@ -150,11 +1996,11 @@
       "path": "res://assets/city/blocks/block_-2_-2.glb",
       "center": [
         -150,
-        17.1059,
+        3.94100022315979,
         -150
       ],
-      "triangles": 25479,
-      "bytes": 4055116,
+      "triangles": 25791,
+      "bytes": 4106700,
       "manifest": "res://assets/city/manifests/block_-2_-2.json",
       "building_count": 18
     },
@@ -163,11 +2009,11 @@
       "path": "res://assets/city/blocks/block_-2_-3.glb",
       "center": [
         -150,
-        6.6873,
+        3.34136700630188,
         -250
       ],
-      "triangles": 1265,
-      "bytes": 182980,
+      "triangles": 1263,
+      "bytes": 182656,
       "manifest": "res://assets/city/manifests/block_-2_-3.json",
       "building_count": 5
     },
@@ -176,7 +2022,7 @@
       "path": "res://assets/city/blocks/block_-2_-4.glb",
       "center": [
         -150,
-        1.8135,
+        3.7199532985687256,
         -350
       ],
       "triangles": 52,
@@ -189,11 +2035,11 @@
       "path": "res://assets/city/blocks/block_-2_0.glb",
       "center": [
         -150,
-        31.8049,
+        6.620636463165283,
         50
       ],
-      "triangles": 15249,
-      "bytes": 2269524,
+      "triangles": 15248,
+      "bytes": 2274040,
       "manifest": "res://assets/city/manifests/block_-2_0.json",
       "building_count": 28
     },
@@ -202,11 +2048,11 @@
       "path": "res://assets/city/blocks/block_-2_1.glb",
       "center": [
         -150,
-        38.5314,
+        19.098295211791992,
         150
       ],
-      "triangles": 8341,
-      "bytes": 1264100,
+      "triangles": 8330,
+      "bytes": 1262732,
       "manifest": "res://assets/city/manifests/block_-2_1.json",
       "building_count": 28
     },
@@ -215,11 +2061,11 @@
       "path": "res://assets/city/blocks/block_-2_2.glb",
       "center": [
         -150,
-        48.6551,
+        43.09927749633789,
         250
       ],
-      "triangles": 8363,
-      "bytes": 1296888,
+      "triangles": 8355,
+      "bytes": 1295384,
       "manifest": "res://assets/city/manifests/block_-2_2.json",
       "building_count": 11
     },
@@ -228,11 +2074,11 @@
       "path": "res://assets/city/blocks/block_-2_3.glb",
       "center": [
         -150,
-        59.0025,
+        76.60589599609375,
         350
       ],
-      "triangles": 17210,
-      "bytes": 2613620,
+      "triangles": 17435,
+      "bytes": 2654652,
       "manifest": "res://assets/city/manifests/block_-2_3.json",
       "building_count": 30
     },
@@ -241,11 +2087,11 @@
       "path": "res://assets/city/blocks/block_-2_4.glb",
       "center": [
         -150,
-        65.383898585,
+        98.06248474121094,
         450
       ],
-      "triangles": 15522,
-      "bytes": 2431576,
+      "triangles": 15844,
+      "bytes": 2487488,
       "manifest": "res://assets/city/manifests/block_-2_4.json",
       "building_count": 14
     },
@@ -254,11 +2100,11 @@
       "path": "res://assets/city/blocks/block_-2_5.glb",
       "center": [
         -150,
-        65.383898585,
+        118.72906494140625,
         550
       ],
-      "triangles": 9603,
-      "bytes": 1492048,
+      "triangles": 9792,
+      "bytes": 1522144,
       "manifest": "res://assets/city/manifests/block_-2_5.json",
       "building_count": 20
     },
@@ -267,24 +2113,37 @@
       "path": "res://assets/city/blocks/block_-2_6.glb",
       "center": [
         -150,
-        65.383898585,
+        145.6092071533203,
         650
       ],
-      "triangles": 3782,
-      "bytes": 586584,
+      "triangles": 14931,
+      "bytes": 2287692,
       "manifest": "res://assets/city/manifests/block_-2_6.json",
-      "building_count": 2
+      "building_count": 14
+    },
+    {
+      "name": "block_-2_7",
+      "path": "res://assets/city/blocks/block_-2_7.glb",
+      "center": [
+        -150,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 666,
+      "bytes": 101416,
+      "manifest": "res://assets/city/manifests/block_-2_7.json",
+      "building_count": 1
     },
     {
       "name": "block_-3_-1",
       "path": "res://assets/city/blocks/block_-3_-1.glb",
       "center": [
         -250,
-        23.6026,
+        4.581050872802734,
         -50
       ],
-      "triangles": 14545,
-      "bytes": 2191252,
+      "triangles": 14577,
+      "bytes": 2196544,
       "manifest": "res://assets/city/manifests/block_-3_-1.json",
       "building_count": 24
     },
@@ -293,11 +2152,11 @@
       "path": "res://assets/city/blocks/block_-3_-2.glb",
       "center": [
         -250,
-        16.3954,
+        2.606879234313965,
         -150
       ],
       "triangles": 15206,
-      "bytes": 2230524,
+      "bytes": 2230216,
       "manifest": "res://assets/city/manifests/block_-3_-2.json",
       "building_count": 30
     },
@@ -306,11 +2165,11 @@
       "path": "res://assets/city/blocks/block_-3_-3.glb",
       "center": [
         -250,
-        5.238,
+        3.3256635665893555,
         -250
       ],
-      "triangles": 8433,
-      "bytes": 1283672,
+      "triangles": 8387,
+      "bytes": 1274868,
       "manifest": "res://assets/city/manifests/block_-3_-3.json",
       "building_count": 11
     },
@@ -319,11 +2178,11 @@
       "path": "res://assets/city/blocks/block_-3_-4.glb",
       "center": [
         -250,
-        1.7134,
+        3.950460195541382,
         -350
       ],
       "triangles": 7206,
-      "bytes": 1073572,
+      "bytes": 1073464,
       "manifest": "res://assets/city/manifests/block_-3_-4.json",
       "building_count": 10
     },
@@ -332,11 +2191,11 @@
       "path": "res://assets/city/blocks/block_-3_-5.glb",
       "center": [
         -250,
-        0.4149,
+        2.6455116271972656,
         -450
       ],
       "triangles": 32,
-      "bytes": 5664,
+      "bytes": 5660,
       "manifest": "res://assets/city/manifests/block_-3_-5.json",
       "building_count": 1
     },
@@ -345,11 +2204,11 @@
       "path": "res://assets/city/blocks/block_-3_0.glb",
       "center": [
         -250,
-        30.275,
+        16.799043655395508,
         50
       ],
-      "triangles": 7653,
-      "bytes": 1149524,
+      "triangles": 7659,
+      "bytes": 1153096,
       "manifest": "res://assets/city/manifests/block_-3_0.json",
       "building_count": 14
     },
@@ -358,11 +2217,11 @@
       "path": "res://assets/city/blocks/block_-3_1.glb",
       "center": [
         -250,
-        38.0312,
+        31.721805572509766,
         150
       ],
-      "triangles": 18593,
-      "bytes": 2799812,
+      "triangles": 18601,
+      "bytes": 2804644,
       "manifest": "res://assets/city/manifests/block_-3_1.json",
       "building_count": 42
     },
@@ -371,11 +2230,11 @@
       "path": "res://assets/city/blocks/block_-3_2.glb",
       "center": [
         -250,
-        48.6613,
+        53.132083892822266,
         250
       ],
       "triangles": 14661,
-      "bytes": 2276188,
+      "bytes": 2277332,
       "manifest": "res://assets/city/manifests/block_-3_2.json",
       "building_count": 17
     },
@@ -384,11 +2243,11 @@
       "path": "res://assets/city/blocks/block_-3_3.glb",
       "center": [
         -250,
-        59.5404,
+        85.07740020751953,
         350
       ],
       "triangles": 7781,
-      "bytes": 1177328,
+      "bytes": 1177224,
       "manifest": "res://assets/city/manifests/block_-3_3.json",
       "building_count": 9
     },
@@ -397,11 +2256,11 @@
       "path": "res://assets/city/blocks/block_-3_4.glb",
       "center": [
         -250,
-        65.89329966,
+        115.91824340820312,
         450
       ],
-      "triangles": 17642,
-      "bytes": 2764828,
+      "triangles": 17689,
+      "bytes": 2772340,
       "manifest": "res://assets/city/manifests/block_-3_4.json",
       "building_count": 7
     },
@@ -410,7 +2269,7 @@
       "path": "res://assets/city/blocks/block_-3_5.glb",
       "center": [
         -250,
-        65.89329966,
+        134.34498596191406,
         550
       ],
       "triangles": 10827,
@@ -423,24 +2282,24 @@
       "path": "res://assets/city/blocks/block_-3_6.glb",
       "center": [
         -250,
-        65.89329966,
+        148.07838439941406,
         650
       ],
-      "triangles": 6355,
-      "bytes": 979808,
+      "triangles": 8515,
+      "bytes": 1306220,
       "manifest": "res://assets/city/manifests/block_-3_6.json",
-      "building_count": 3
+      "building_count": 9
     },
     {
       "name": "block_-4_-1",
       "path": "res://assets/city/blocks/block_-4_-1.glb",
       "center": [
         -350,
-        21.7727,
+        5.874792098999023,
         -50
       ],
       "triangles": 10192,
-      "bytes": 1505828,
+      "bytes": 1506036,
       "manifest": "res://assets/city/manifests/block_-4_-1.json",
       "building_count": 25
     },
@@ -449,11 +2308,11 @@
       "path": "res://assets/city/blocks/block_-4_-2.glb",
       "center": [
         -350,
-        15.1081,
+        3.106092691421509,
         -150
       ],
       "triangles": 21528,
-      "bytes": 3214856,
+      "bytes": 3214860,
       "manifest": "res://assets/city/manifests/block_-4_-2.json",
       "building_count": 40
     },
@@ -462,11 +2321,11 @@
       "path": "res://assets/city/blocks/block_-4_-3.glb",
       "center": [
         -350,
-        5.406,
+        3.4978835582733154,
         -250
       ],
-      "triangles": 8393,
-      "bytes": 1225412,
+      "triangles": 8262,
+      "bytes": 1202628,
       "manifest": "res://assets/city/manifests/block_-4_-3.json",
       "building_count": 16
     },
@@ -475,11 +2334,11 @@
       "path": "res://assets/city/blocks/block_-4_-4.glb",
       "center": [
         -350,
-        1.5957,
+        3.989999771118164,
         -350
       ],
-      "triangles": 1378,
-      "bytes": 205344,
+      "triangles": 1380,
+      "bytes": 205668,
       "manifest": "res://assets/city/manifests/block_-4_-4.json",
       "building_count": 3
     },
@@ -488,11 +2347,11 @@
       "path": "res://assets/city/blocks/block_-4_-5.glb",
       "center": [
         -350,
-        0.4265,
+        3.6479687690734863,
         -450
       ],
-      "triangles": 1936,
-      "bytes": 289292,
+      "triangles": 2101,
+      "bytes": 315500,
       "manifest": "res://assets/city/manifests/block_-4_-5.json",
       "building_count": 3
     },
@@ -501,11 +2360,11 @@
       "path": "res://assets/city/blocks/block_-4_0.glb",
       "center": [
         -350,
-        29.0929,
+        15.41818904876709,
         50
       ],
-      "triangles": 25474,
-      "bytes": 4024632,
+      "triangles": 25562,
+      "bytes": 4037544,
       "manifest": "res://assets/city/manifests/block_-4_0.json",
       "building_count": 48
     },
@@ -514,7 +2373,7 @@
       "path": "res://assets/city/blocks/block_-4_1.glb",
       "center": [
         -350,
-        37.5801,
+        36.6515007019043,
         150
       ],
       "triangles": 5809,
@@ -527,11 +2386,11 @@
       "path": "res://assets/city/blocks/block_-4_2.glb",
       "center": [
         -350,
-        48.5048,
+        50.019378662109375,
         250
       ],
       "triangles": 6803,
-      "bytes": 1034488,
+      "bytes": 1034696,
       "manifest": "res://assets/city/manifests/block_-4_2.json",
       "building_count": 12
     },
@@ -540,11 +2399,11 @@
       "path": "res://assets/city/blocks/block_-4_3.glb",
       "center": [
         -350,
-        59.069,
+        78.02412414550781,
         350
       ],
       "triangles": 6314,
-      "bytes": 934576,
+      "bytes": 934368,
       "manifest": "res://assets/city/manifests/block_-4_3.json",
       "building_count": 8
     },
@@ -553,11 +2412,11 @@
       "path": "res://assets/city/blocks/block_-4_4.glb",
       "center": [
         -350,
-        66.191097942,
+        116.15184020996094,
         450
       ],
-      "triangles": 7443,
-      "bytes": 1133804,
+      "triangles": 7452,
+      "bytes": 1134536,
       "manifest": "res://assets/city/manifests/block_-4_4.json",
       "building_count": 10
     },
@@ -566,24 +2425,37 @@
       "path": "res://assets/city/blocks/block_-4_5.glb",
       "center": [
         -350,
-        66.191097942,
+        151.2209930419922,
         550
       ],
-      "triangles": 7571,
-      "bytes": 1142896,
+      "triangles": 9562,
+      "bytes": 1447444,
       "manifest": "res://assets/city/manifests/block_-4_5.json",
-      "building_count": 5
+      "building_count": 7
+    },
+    {
+      "name": "block_-4_6",
+      "path": "res://assets/city/blocks/block_-4_6.glb",
+      "center": [
+        -350,
+        188.24610900878906,
+        650
+      ],
+      "triangles": 5064,
+      "bytes": 779084,
+      "manifest": "res://assets/city/manifests/block_-4_6.json",
+      "building_count": 2
     },
     {
       "name": "block_-5_-1",
       "path": "res://assets/city/blocks/block_-5_-1.glb",
       "center": [
         -450,
-        21.5696,
+        13.237595558166504,
         -50
       ],
-      "triangles": 23593,
-      "bytes": 3537428,
+      "triangles": 23590,
+      "bytes": 3540580,
       "manifest": "res://assets/city/manifests/block_-5_-1.json",
       "building_count": 39
     },
@@ -592,11 +2464,11 @@
       "path": "res://assets/city/blocks/block_-5_-2.glb",
       "center": [
         -450,
-        14.2054,
+        3.9736340045928955,
         -150
       ],
-      "triangles": 29604,
-      "bytes": 4708388,
+      "triangles": 29745,
+      "bytes": 4730208,
       "manifest": "res://assets/city/manifests/block_-5_-2.json",
       "building_count": 23
     },
@@ -605,11 +2477,11 @@
       "path": "res://assets/city/blocks/block_-5_-3.glb",
       "center": [
         -450,
-        5.2238,
+        3.5139999389648438,
         -250
       ],
-      "triangles": 8927,
-      "bytes": 1321272,
+      "triangles": 8876,
+      "bytes": 1313216,
       "manifest": "res://assets/city/manifests/block_-5_-3.json",
       "building_count": 14
     },
@@ -618,7 +2490,7 @@
       "path": "res://assets/city/blocks/block_-5_-4.glb",
       "center": [
         -450,
-        1.6459,
+        4.038445949554443,
         -350
       ],
       "triangles": 672,
@@ -631,7 +2503,7 @@
       "path": "res://assets/city/blocks/block_-5_-5.glb",
       "center": [
         -450,
-        0.5221,
+        4.018226146697998,
         -450
       ],
       "triangles": 62,
@@ -644,11 +2516,11 @@
       "path": "res://assets/city/blocks/block_-5_0.glb",
       "center": [
         -450,
-        29.8124,
+        19.243553161621094,
         50
       ],
       "triangles": 9201,
-      "bytes": 1390524,
+      "bytes": 1390108,
       "manifest": "res://assets/city/manifests/block_-5_0.json",
       "building_count": 11
     },
@@ -657,11 +2529,11 @@
       "path": "res://assets/city/blocks/block_-5_1.glb",
       "center": [
         -450,
-        39.3685,
+        41.86491394042969,
         150
       ],
-      "triangles": 10753,
-      "bytes": 1663892,
+      "triangles": 10745,
+      "bytes": 1663428,
       "manifest": "res://assets/city/manifests/block_-5_1.json",
       "building_count": 14
     },
@@ -670,11 +2542,11 @@
       "path": "res://assets/city/blocks/block_-5_2.glb",
       "center": [
         -450,
-        50.2939,
+        76.01697540283203,
         250
       ],
-      "triangles": 17674,
-      "bytes": 2771160,
+      "triangles": 17684,
+      "bytes": 2773200,
       "manifest": "res://assets/city/manifests/block_-5_2.json",
       "building_count": 11
     },
@@ -683,11 +2555,11 @@
       "path": "res://assets/city/blocks/block_-5_3.glb",
       "center": [
         -450,
-        61.2193,
+        100.63040161132812,
         350
       ],
       "triangles": 15041,
-      "bytes": 2351476,
+      "bytes": 2349916,
       "manifest": "res://assets/city/manifests/block_-5_3.json",
       "building_count": 10
     },
@@ -696,11 +2568,11 @@
       "path": "res://assets/city/blocks/block_-5_4.glb",
       "center": [
         -450,
-        67.980397942,
+        139.4883270263672,
         450
       ],
-      "triangles": 21069,
-      "bytes": 3284752,
+      "triangles": 21077,
+      "bytes": 3285944,
       "manifest": "res://assets/city/manifests/block_-5_4.json",
       "building_count": 19
     },
@@ -709,11 +2581,11 @@
       "path": "res://assets/city/blocks/block_-6_-1.glb",
       "center": [
         -550,
-        21.4435,
+        7.833709716796875,
         -50
       ],
       "triangles": 18173,
-      "bytes": 2761936,
+      "bytes": 2762144,
       "manifest": "res://assets/city/manifests/block_-6_-1.json",
       "building_count": 18
     },
@@ -722,11 +2594,11 @@
       "path": "res://assets/city/blocks/block_-6_-2.glb",
       "center": [
         -550,
-        13.5215,
+        3.499000072479248,
         -150
       ],
-      "triangles": 21216,
-      "bytes": 3219848,
+      "triangles": 21215,
+      "bytes": 3220520,
       "manifest": "res://assets/city/manifests/block_-6_-2.json",
       "building_count": 26
     },
@@ -735,11 +2607,11 @@
       "path": "res://assets/city/blocks/block_-6_-3.glb",
       "center": [
         -550,
-        5.0925,
+        3.3809187412261963,
         -250
       ],
-      "triangles": 12552,
-      "bytes": 1887108,
+      "triangles": 12567,
+      "bytes": 1889228,
       "manifest": "res://assets/city/manifests/block_-6_-3.json",
       "building_count": 15
     },
@@ -748,11 +2620,11 @@
       "path": "res://assets/city/blocks/block_-6_-5.glb",
       "center": [
         -550,
-        0.6283,
+        4.157722473144531,
         -450
       ],
       "triangles": 5061,
-      "bytes": 762584,
+      "bytes": 762272,
       "manifest": "res://assets/city/manifests/block_-6_-5.json",
       "building_count": 5
     },
@@ -761,11 +2633,11 @@
       "path": "res://assets/city/blocks/block_-6_0.glb",
       "center": [
         -550,
-        30.586,
+        42.76116943359375,
         50
       ],
       "triangles": 10791,
-      "bytes": 1702184,
+      "bytes": 1702600,
       "manifest": "res://assets/city/manifests/block_-6_0.json",
       "building_count": 8
     },
@@ -774,11 +2646,11 @@
       "path": "res://assets/city/blocks/block_-6_1.glb",
       "center": [
         -550,
-        41.0463,
+        55.20011901855469,
         150
       ],
-      "triangles": 15862,
-      "bytes": 2460552,
+      "triangles": 15962,
+      "bytes": 2477068,
       "manifest": "res://assets/city/manifests/block_-6_1.json",
       "building_count": 16
     },
@@ -787,11 +2659,11 @@
       "path": "res://assets/city/blocks/block_-6_2.glb",
       "center": [
         -550,
-        51.8932,
+        70.0136489868164,
         250
       ],
-      "triangles": 12481,
-      "bytes": 1929372,
+      "triangles": 12151,
+      "bytes": 1874248,
       "manifest": "res://assets/city/manifests/block_-6_2.json",
       "building_count": 19
     },
@@ -800,11 +2672,11 @@
       "path": "res://assets/city/blocks/block_-6_3.glb",
       "center": [
         -550,
-        62.8186,
+        108.19124603271484,
         350
       ],
       "triangles": 8487,
-      "bytes": 1277872,
+      "bytes": 1277768,
       "manifest": "res://assets/city/manifests/block_-6_3.json",
       "building_count": 5
     },
@@ -813,11 +2685,11 @@
       "path": "res://assets/city/blocks/block_-6_4.glb",
       "center": [
         -550,
-        69.579697942,
+        150.51441955566406,
         450
       ],
-      "triangles": 5718,
-      "bytes": 863712,
+      "triangles": 5950,
+      "bytes": 900672,
       "manifest": "res://assets/city/manifests/block_-6_4.json",
       "building_count": 9
     },
@@ -826,11 +2698,11 @@
       "path": "res://assets/city/blocks/block_-7_-1.glb",
       "center": [
         -650,
-        21.7569,
+        13.176000595092773,
         -50
       ],
       "triangles": 8970,
-      "bytes": 1359652,
+      "bytes": 1357676,
       "manifest": "res://assets/city/manifests/block_-7_-1.json",
       "building_count": 10
     },
@@ -839,11 +2711,11 @@
       "path": "res://assets/city/blocks/block_-7_-2.glb",
       "center": [
         -650,
-        13.5043,
+        5.013027667999268,
         -150
       ],
-      "triangles": 23819,
-      "bytes": 3794540,
+      "triangles": 23575,
+      "bytes": 3753340,
       "manifest": "res://assets/city/manifests/block_-7_-2.json",
       "building_count": 35
     },
@@ -852,11 +2724,11 @@
       "path": "res://assets/city/blocks/block_-7_-3.glb",
       "center": [
         -650,
-        5.115,
+        3.4517815113067627,
         -250
       ],
-      "triangles": 11546,
-      "bytes": 1730684,
+      "triangles": 11560,
+      "bytes": 1732328,
       "manifest": "res://assets/city/manifests/block_-7_-3.json",
       "building_count": 20
     },
@@ -865,7 +2737,7 @@
       "path": "res://assets/city/blocks/block_-7_0.glb",
       "center": [
         -650,
-        31.2316,
+        52.731998443603516,
         50
       ],
       "triangles": 6905,
@@ -878,11 +2750,11 @@
       "path": "res://assets/city/blocks/block_-7_1.glb",
       "center": [
         -650,
-        41.9747,
+        81.83758544921875,
         150
       ],
-      "triangles": 10022,
-      "bytes": 1504592,
+      "triangles": 10191,
+      "bytes": 1531348,
       "manifest": "res://assets/city/manifests/block_-7_1.json",
       "building_count": 14
     },
@@ -891,11 +2763,11 @@
       "path": "res://assets/city/blocks/block_-7_2.glb",
       "center": [
         -650,
-        52.9001,
+        93.82502746582031,
         250
       ],
-      "triangles": 15010,
-      "bytes": 2366836,
+      "triangles": 15004,
+      "bytes": 2364616,
       "manifest": "res://assets/city/manifests/block_-7_2.json",
       "building_count": 7
     },
@@ -904,11 +2776,11 @@
       "path": "res://assets/city/blocks/block_-7_3.glb",
       "center": [
         -650,
-        63.8256,
+        132.85955810546875,
         350
       ],
       "triangles": 2774,
-      "bytes": 431492,
+      "bytes": 431488,
       "manifest": "res://assets/city/manifests/block_-7_3.json",
       "building_count": 2
     },
@@ -917,11 +2789,11 @@
       "path": "res://assets/city/blocks/block_-7_4.glb",
       "center": [
         -650,
-        70.586597942,
+        157.7467803955078,
         450
       ],
       "triangles": 10390,
-      "bytes": 1579812,
+      "bytes": 1580020,
       "manifest": "res://assets/city/manifests/block_-7_4.json",
       "building_count": 7
     },
@@ -930,11 +2802,11 @@
       "path": "res://assets/city/blocks/block_-8_-1.glb",
       "center": [
         -750,
-        21.8923,
+        28.63873863220215,
         -50
       ],
-      "triangles": 9024,
-      "bytes": 1403864,
+      "triangles": 9123,
+      "bytes": 1419904,
       "manifest": "res://assets/city/manifests/block_-8_-1.json",
       "building_count": 6
     },
@@ -943,11 +2815,11 @@
       "path": "res://assets/city/blocks/block_-8_-2.glb",
       "center": [
         -750,
-        13.4957,
+        3.7910008430480957,
         -150
       ],
-      "triangles": 16195,
-      "bytes": 2321796,
+      "triangles": 16295,
+      "bytes": 2336748,
       "manifest": "res://assets/city/manifests/block_-8_-2.json",
       "building_count": 54
     },
@@ -956,11 +2828,11 @@
       "path": "res://assets/city/blocks/block_-8_-3.glb",
       "center": [
         -750,
-        5.1262,
+        3.1210012435913086,
         -250
       ],
-      "triangles": 8498,
-      "bytes": 1260408,
+      "triangles": 8614,
+      "bytes": 1279304,
       "manifest": "res://assets/city/manifests/block_-8_-3.json",
       "building_count": 17
     },
@@ -969,7 +2841,7 @@
       "path": "res://assets/city/blocks/block_-8_-4.glb",
       "center": [
         -750,
-        2.053,
+        4.685304641723633,
         -350
       ],
       "triangles": 56,
@@ -982,11 +2854,11 @@
       "path": "res://assets/city/blocks/block_-8_-5.glb",
       "center": [
         -750,
-        0.835,
+        4.657970905303955,
         -450
       ],
       "triangles": 10665,
-      "bytes": 1617696,
+      "bytes": 1617292,
       "manifest": "res://assets/city/manifests/block_-8_-5.json",
       "building_count": 4
     },
@@ -995,7 +2867,7 @@
       "path": "res://assets/city/blocks/block_-8_0.glb",
       "center": [
         -750,
-        31.5544,
+        38.601524353027344,
         50
       ],
       "triangles": 1346,
@@ -1008,11 +2880,11 @@
       "path": "res://assets/city/blocks/block_-8_1.glb",
       "center": [
         -750,
-        42.4782,
+        55.38228225708008,
         150
       ],
-      "triangles": 16993,
-      "bytes": 2605924,
+      "triangles": 17100,
+      "bytes": 2622736,
       "manifest": "res://assets/city/manifests/block_-8_1.json",
       "building_count": 15
     },
@@ -1021,11 +2893,11 @@
       "path": "res://assets/city/blocks/block_-8_2.glb",
       "center": [
         -750,
-        53.5209,
+        75.31165313720703,
         250
       ],
-      "triangles": 8466,
-      "bytes": 1299428,
+      "triangles": 8342,
+      "bytes": 1279340,
       "manifest": "res://assets/city/manifests/block_-8_2.json",
       "building_count": 11
     },
@@ -1034,11 +2906,11 @@
       "path": "res://assets/city/blocks/block_-8_3.glb",
       "center": [
         -750,
-        64.329,
+        108.7895736694336,
         350
       ],
-      "triangles": 10667,
-      "bytes": 1631136,
+      "triangles": 10852,
+      "bytes": 1659956,
       "manifest": "res://assets/city/manifests/block_-8_3.json",
       "building_count": 13
     },
@@ -1047,11 +2919,11 @@
       "path": "res://assets/city/blocks/block_-8_4.glb",
       "center": [
         -750,
-        71.090097942,
+        126.70500183105469,
         450
       ],
-      "triangles": 6265,
-      "bytes": 941200,
+      "triangles": 6300,
+      "bytes": 947596,
       "manifest": "res://assets/city/manifests/block_-8_4.json",
       "building_count": 9
     },
@@ -1060,11 +2932,11 @@
       "path": "res://assets/city/blocks/block_-8_5.glb",
       "center": [
         -750,
-        71.090097942,
+        179.2557830810547,
         550
       ],
       "triangles": 3822,
-      "bytes": 571104,
+      "bytes": 571016,
       "manifest": "res://assets/city/manifests/block_-8_5.json",
       "building_count": 4
     },
@@ -1073,11 +2945,11 @@
       "path": "res://assets/city/blocks/block_-9_-1.glb",
       "center": [
         -850,
-        21.8923,
+        19.021299362182617,
         -50
       ],
-      "triangles": 13508,
-      "bytes": 2012232,
+      "triangles": 13615,
+      "bytes": 2028840,
       "manifest": "res://assets/city/manifests/block_-9_-1.json",
       "building_count": 26
     },
@@ -1086,63 +2958,63 @@
       "path": "res://assets/city/blocks/block_-9_-2.glb",
       "center": [
         -850,
-        13.4957,
+        6.408796310424805,
         -150
       ],
-      "triangles": 12490,
-      "bytes": 1873528,
+      "triangles": 12198,
+      "bytes": 1829760,
       "manifest": "res://assets/city/manifests/block_-9_-2.json",
-      "building_count": 23
+      "building_count": 22
     },
     {
       "name": "block_-9_-3",
       "path": "res://assets/city/blocks/block_-9_-3.glb",
       "center": [
         -850,
-        5.1262,
+        3.688488006591797,
         -250
       ],
-      "triangles": 9276,
-      "bytes": 1334032,
+      "triangles": 11902,
+      "bytes": 1702972,
       "manifest": "res://assets/city/manifests/block_-9_-3.json",
-      "building_count": 24
+      "building_count": 32
     },
     {
       "name": "block_-9_0",
       "path": "res://assets/city/blocks/block_-9_0.glb",
       "center": [
         -850,
-        31.5544,
+        32.10633087158203,
         50
       ],
-      "triangles": 10534,
-      "bytes": 1575788,
+      "triangles": 12542,
+      "bytes": 1865620,
       "manifest": "res://assets/city/manifests/block_-9_0.json",
-      "building_count": 29
+      "building_count": 37
     },
     {
       "name": "block_-9_1",
       "path": "res://assets/city/blocks/block_-9_1.glb",
       "center": [
         -850,
-        42.4782,
+        58.42427444458008,
         150
       ],
-      "triangles": 16384,
-      "bytes": 2488652,
+      "triangles": 18797,
+      "bytes": 2867496,
       "manifest": "res://assets/city/manifests/block_-9_1.json",
-      "building_count": 18
+      "building_count": 19
     },
     {
       "name": "block_-9_2",
       "path": "res://assets/city/blocks/block_-9_2.glb",
       "center": [
         -850,
-        53.5209,
+        74.66365814208984,
         250
       ],
-      "triangles": 228,
-      "bytes": 35244,
+      "triangles": 232,
+      "bytes": 35688,
       "manifest": "res://assets/city/manifests/block_-9_2.json",
       "building_count": 1
     },
@@ -1151,11 +3023,11 @@
       "path": "res://assets/city/blocks/block_-9_3.glb",
       "center": [
         -850,
-        64.329,
+        109.4364242553711,
         350
       ],
-      "triangles": 1629,
-      "bytes": 251100,
+      "triangles": 1631,
+      "bytes": 251316,
       "manifest": "res://assets/city/manifests/block_-9_3.json",
       "building_count": 2
     },
@@ -1164,11 +3036,11 @@
       "path": "res://assets/city/blocks/block_-9_4.glb",
       "center": [
         -850,
-        71.090097942,
+        131.83505249023438,
         450
       ],
-      "triangles": 7520,
-      "bytes": 1133796,
+      "triangles": 8019,
+      "bytes": 1214740,
       "manifest": "res://assets/city/manifests/block_-9_4.json",
       "building_count": 10
     },
@@ -1177,24 +3049,24 @@
       "path": "res://assets/city/blocks/block_-9_5.glb",
       "center": [
         -850,
-        71.090097942,
+        170.3249053955078,
         550
       ],
-      "triangles": 1056,
-      "bytes": 144840,
+      "triangles": 1646,
+      "bytes": 231176,
       "manifest": "res://assets/city/manifests/block_-9_5.json",
-      "building_count": 2
+      "building_count": 4
     },
     {
       "name": "block_-9_6",
       "path": "res://assets/city/blocks/block_-9_6.glb",
       "center": [
         -850,
-        71.090097942,
+        220.7128448486328,
         650
       ],
       "triangles": 3186,
-      "bytes": 482420,
+      "bytes": 482436,
       "manifest": "res://assets/city/manifests/block_-9_6.json",
       "building_count": 2
     },
@@ -1203,11 +3075,11 @@
       "path": "res://assets/city/blocks/block_0_-1.glb",
       "center": [
         50,
-        24.9458,
+        3.1956703662872314,
         -50
       ],
-      "triangles": 18722,
-      "bytes": 2792424,
+      "triangles": 18787,
+      "bytes": 2802956,
       "manifest": "res://assets/city/manifests/block_0_-1.json",
       "building_count": 42
     },
@@ -1216,11 +3088,11 @@
       "path": "res://assets/city/blocks/block_0_-2.glb",
       "center": [
         50,
-        16.3461,
+        3.7921810150146484,
         -150
       ],
-      "triangles": 9015,
-      "bytes": 1340112,
+      "triangles": 8947,
+      "bytes": 1328992,
       "manifest": "res://assets/city/manifests/block_0_-2.json",
       "building_count": 18
     },
@@ -1229,11 +3101,11 @@
       "path": "res://assets/city/blocks/block_0_-3.glb",
       "center": [
         50,
-        6.1085,
+        4.1752519607543945,
         -250
       ],
       "triangles": 22430,
-      "bytes": 3744124,
+      "bytes": 3744540,
       "manifest": "res://assets/city/manifests/block_0_-3.json",
       "building_count": 2
     },
@@ -1242,11 +3114,11 @@
       "path": "res://assets/city/blocks/block_0_-4.glb",
       "center": [
         50,
-        1.7782,
+        1.2999999523162842,
         -350
       ],
       "triangles": 22503,
-      "bytes": 3374164,
+      "bytes": 3367092,
       "manifest": "res://assets/city/manifests/block_0_-4.json",
       "building_count": 3
     },
@@ -1255,11 +3127,11 @@
       "path": "res://assets/city/blocks/block_0_-5.glb",
       "center": [
         50,
-        0.3801,
+        1.2999999523162842,
         -450
       ],
       "triangles": 18395,
-      "bytes": 2744544,
+      "bytes": 2744532,
       "manifest": "res://assets/city/manifests/block_0_-5.json",
       "building_count": 2
     },
@@ -1268,11 +3140,11 @@
       "path": "res://assets/city/blocks/block_0_0.glb",
       "center": [
         50,
-        31.7342,
+        3.1394784450531006,
         50
       ],
       "triangles": 26038,
-      "bytes": 3986576,
+      "bytes": 3986680,
       "manifest": "res://assets/city/manifests/block_0_0.json",
       "building_count": 49
     },
@@ -1281,11 +3153,11 @@
       "path": "res://assets/city/blocks/block_0_1.glb",
       "center": [
         50,
-        37.7303,
+        21.218236923217773,
         150
       ],
-      "triangles": 15288,
-      "bytes": 2303712,
+      "triangles": 15380,
+      "bytes": 2319136,
       "manifest": "res://assets/city/manifests/block_0_1.json",
       "building_count": 43
     },
@@ -1294,11 +3166,11 @@
       "path": "res://assets/city/blocks/block_0_2.glb",
       "center": [
         50,
-        45.1213,
+        39.74532699584961,
         250
       ],
-      "triangles": 21732,
-      "bytes": 3407956,
+      "triangles": 21843,
+      "bytes": 3424904,
       "manifest": "res://assets/city/manifests/block_0_2.json",
       "building_count": 18
     },
@@ -1307,11 +3179,11 @@
       "path": "res://assets/city/blocks/block_0_3.glb",
       "center": [
         50,
-        51.863,
+        51.15556335449219,
         350
       ],
-      "triangles": 13826,
-      "bytes": 2094220,
+      "triangles": 13780,
+      "bytes": 2089364,
       "manifest": "res://assets/city/manifests/block_0_3.json",
       "building_count": 37
     },
@@ -1320,11 +3192,11 @@
       "path": "res://assets/city/blocks/block_0_4.glb",
       "center": [
         50,
-        55.90399877,
+        58.43293762207031,
         450
       ],
-      "triangles": 16210,
-      "bytes": 2510680,
+      "triangles": 17396,
+      "bytes": 2711032,
       "manifest": "res://assets/city/manifests/block_0_4.json",
       "building_count": 28
     },
@@ -1333,24 +3205,1181 @@
       "path": "res://assets/city/blocks/block_0_5.glb",
       "center": [
         50,
-        55.90399877,
+        75.45927429199219,
         550
       ],
-      "triangles": 29010,
-      "bytes": 4660176,
+      "triangles": 27537,
+      "bytes": 4425608,
       "manifest": "res://assets/city/manifests/block_0_5.json",
+      "building_count": 30
+    },
+    {
+      "name": "block_0_6",
+      "path": "res://assets/city/blocks/block_0_6.glb",
+      "center": [
+        50,
+        93.62379455566406,
+        650
+      ],
+      "triangles": 12113,
+      "bytes": 1789468,
+      "manifest": "res://assets/city/manifests/block_0_6.json",
       "building_count": 33
+    },
+    {
+      "name": "block_0_7",
+      "path": "res://assets/city/blocks/block_0_7.glb",
+      "center": [
+        50,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 4746,
+      "bytes": 706028,
+      "manifest": "res://assets/city/manifests/block_0_7.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_10_-1",
+      "path": "res://assets/city/blocks/block_10_-1.glb",
+      "center": [
+        1050,
+        4.5146355628967285,
+        -50
+      ],
+      "triangles": 25797,
+      "bytes": 4205256,
+      "manifest": "res://assets/city/manifests/block_10_-1.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_10_0",
+      "path": "res://assets/city/blocks/block_10_0.glb",
+      "center": [
+        1050,
+        5.798866271972656,
+        50
+      ],
+      "triangles": 206,
+      "bytes": 27420,
+      "manifest": "res://assets/city/manifests/block_10_0.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_10_10",
+      "path": "res://assets/city/blocks/block_10_10.glb",
+      "center": [
+        1050,
+        49.47249984741211,
+        1050
+      ],
+      "triangles": 805,
+      "bytes": 115844,
+      "manifest": "res://assets/city/manifests/block_10_10.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_10_11",
+      "path": "res://assets/city/blocks/block_10_11.glb",
+      "center": [
+        1050,
+        74.30464935302734,
+        1150
+      ],
+      "triangles": 7589,
+      "bytes": 1168900,
+      "manifest": "res://assets/city/manifests/block_10_11.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_10_12",
+      "path": "res://assets/city/blocks/block_10_12.glb",
+      "center": [
+        1050,
+        106.68948364257812,
+        1250
+      ],
+      "triangles": 3133,
+      "bytes": 462308,
+      "manifest": "res://assets/city/manifests/block_10_12.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_10_13",
+      "path": "res://assets/city/blocks/block_10_13.glb",
+      "center": [
+        1050,
+        149.4409637451172,
+        1350
+      ],
+      "triangles": 3011,
+      "bytes": 451068,
+      "manifest": "res://assets/city/manifests/block_10_13.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_10_3",
+      "path": "res://assets/city/blocks/block_10_3.glb",
+      "center": [
+        1050,
+        2.7668094635009766,
+        350
+      ],
+      "triangles": 6362,
+      "bytes": 968976,
+      "manifest": "res://assets/city/manifests/block_10_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_10_4",
+      "path": "res://assets/city/blocks/block_10_4.glb",
+      "center": [
+        1050,
+        2.860219955444336,
+        450
+      ],
+      "triangles": 10675,
+      "bytes": 1653752,
+      "manifest": "res://assets/city/manifests/block_10_4.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_10_5",
+      "path": "res://assets/city/blocks/block_10_5.glb",
+      "center": [
+        1050,
+        5.206058025360107,
+        550
+      ],
+      "triangles": 504,
+      "bytes": 67180,
+      "manifest": "res://assets/city/manifests/block_10_5.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_10_7",
+      "path": "res://assets/city/blocks/block_10_7.glb",
+      "center": [
+        1050,
+        13.623924255371094,
+        750
+      ],
+      "triangles": 42679,
+      "bytes": 6885340,
+      "manifest": "res://assets/city/manifests/block_10_7.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_10_8",
+      "path": "res://assets/city/blocks/block_10_8.glb",
+      "center": [
+        1050,
+        21.375486373901367,
+        850
+      ],
+      "triangles": 889,
+      "bytes": 119468,
+      "manifest": "res://assets/city/manifests/block_10_8.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_10_9",
+      "path": "res://assets/city/blocks/block_10_9.glb",
+      "center": [
+        1050,
+        33.67092514038086,
+        950
+      ],
+      "triangles": 2308,
+      "bytes": 345900,
+      "manifest": "res://assets/city/manifests/block_10_9.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_11_1",
+      "path": "res://assets/city/blocks/block_11_1.glb",
+      "center": [
+        1150,
+        4.958316802978516,
+        150
+      ],
+      "triangles": 72,
+      "bytes": 10280,
+      "manifest": "res://assets/city/manifests/block_11_1.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_11_10",
+      "path": "res://assets/city/blocks/block_11_10.glb",
+      "center": [
+        1150,
+        90.03201293945312,
+        1050
+      ],
+      "triangles": 663,
+      "bytes": 98976,
+      "manifest": "res://assets/city/manifests/block_11_10.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_11_11",
+      "path": "res://assets/city/blocks/block_11_11.glb",
+      "center": [
+        1150,
+        110.989990234375,
+        1150
+      ],
+      "triangles": 7280,
+      "bytes": 1104380,
+      "manifest": "res://assets/city/manifests/block_11_11.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_11_12",
+      "path": "res://assets/city/blocks/block_11_12.glb",
+      "center": [
+        1150,
+        123.21597290039062,
+        1250
+      ],
+      "triangles": 64,
+      "bytes": 9704,
+      "manifest": "res://assets/city/manifests/block_11_12.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_11_5",
+      "path": "res://assets/city/blocks/block_11_5.glb",
+      "center": [
+        1150,
+        4.38964319229126,
+        550
+      ],
+      "triangles": 4036,
+      "bytes": 612648,
+      "manifest": "res://assets/city/manifests/block_11_5.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_11_6",
+      "path": "res://assets/city/blocks/block_11_6.glb",
+      "center": [
+        1150,
+        4.589777946472168,
+        650
+      ],
+      "triangles": 3502,
+      "bytes": 497748,
+      "manifest": "res://assets/city/manifests/block_11_6.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_11_8",
+      "path": "res://assets/city/blocks/block_11_8.glb",
+      "center": [
+        1150,
+        27.775100708007812,
+        850
+      ],
+      "triangles": 3337,
+      "bytes": 486932,
+      "manifest": "res://assets/city/manifests/block_11_8.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_11_9",
+      "path": "res://assets/city/blocks/block_11_9.glb",
+      "center": [
+        1150,
+        53.149986267089844,
+        950
+      ],
+      "triangles": 64,
+      "bytes": 9608,
+      "manifest": "res://assets/city/manifests/block_11_9.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_12_10",
+      "path": "res://assets/city/blocks/block_12_10.glb",
+      "center": [
+        1250,
+        60.4350471496582,
+        1050
+      ],
+      "triangles": 2264,
+      "bytes": 337000,
+      "manifest": "res://assets/city/manifests/block_12_10.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_12_12",
+      "path": "res://assets/city/blocks/block_12_12.glb",
+      "center": [
+        1250,
+        127.96956634521484,
+        1250
+      ],
+      "triangles": 2670,
+      "bytes": 424944,
+      "manifest": "res://assets/city/manifests/block_12_12.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_12_13",
+      "path": "res://assets/city/blocks/block_12_13.glb",
+      "center": [
+        1250,
+        136.68272399902344,
+        1350
+      ],
+      "triangles": 3750,
+      "bytes": 583580,
+      "manifest": "res://assets/city/manifests/block_12_13.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_12_3",
+      "path": "res://assets/city/blocks/block_12_3.glb",
+      "center": [
+        1250,
+        4.094213008880615,
+        350
+      ],
+      "triangles": 60,
+      "bytes": 9168,
+      "manifest": "res://assets/city/manifests/block_12_3.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_12_6",
+      "path": "res://assets/city/blocks/block_12_6.glb",
+      "center": [
+        1250,
+        5.177940368652344,
+        650
+      ],
+      "triangles": 7127,
+      "bytes": 1121404,
+      "manifest": "res://assets/city/manifests/block_12_6.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_12_7",
+      "path": "res://assets/city/blocks/block_12_7.glb",
+      "center": [
+        1250,
+        5.980737686157227,
+        750
+      ],
+      "triangles": 15339,
+      "bytes": 2432720,
+      "manifest": "res://assets/city/manifests/block_12_7.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_12_8",
+      "path": "res://assets/city/blocks/block_12_8.glb",
+      "center": [
+        1250,
+        30.153947830200195,
+        850
+      ],
+      "triangles": 21569,
+      "bytes": 3466836,
+      "manifest": "res://assets/city/manifests/block_12_8.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_12_9",
+      "path": "res://assets/city/blocks/block_12_9.glb",
+      "center": [
+        1250,
+        31.130136489868164,
+        950
+      ],
+      "triangles": 426,
+      "bytes": 59012,
+      "manifest": "res://assets/city/manifests/block_12_9.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_13_10",
+      "path": "res://assets/city/blocks/block_13_10.glb",
+      "center": [
+        1350,
+        32.435997009277344,
+        1050
+      ],
+      "triangles": 4559,
+      "bytes": 678872,
+      "manifest": "res://assets/city/manifests/block_13_10.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_13_11",
+      "path": "res://assets/city/blocks/block_13_11.glb",
+      "center": [
+        1350,
+        64.6198501586914,
+        1150
+      ],
+      "triangles": 5989,
+      "bytes": 960140,
+      "manifest": "res://assets/city/manifests/block_13_11.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_13_12",
+      "path": "res://assets/city/blocks/block_13_12.glb",
+      "center": [
+        1350,
+        92.90505981445312,
+        1250
+      ],
+      "triangles": 42,
+      "bytes": 7400,
+      "manifest": "res://assets/city/manifests/block_13_12.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_13_13",
+      "path": "res://assets/city/blocks/block_13_13.glb",
+      "center": [
+        1350,
+        120.38890838623047,
+        1350
+      ],
+      "triangles": 1030,
+      "bytes": 152192,
+      "manifest": "res://assets/city/manifests/block_13_13.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_13_3",
+      "path": "res://assets/city/blocks/block_13_3.glb",
+      "center": [
+        1350,
+        4.338227272033691,
+        350
+      ],
+      "triangles": 170,
+      "bytes": 21692,
+      "manifest": "res://assets/city/manifests/block_13_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_13_6",
+      "path": "res://assets/city/blocks/block_13_6.glb",
+      "center": [
+        1350,
+        4.277430057525635,
+        650
+      ],
+      "triangles": 204,
+      "bytes": 29484,
+      "manifest": "res://assets/city/manifests/block_13_6.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_13_7",
+      "path": "res://assets/city/blocks/block_13_7.glb",
+      "center": [
+        1350,
+        5.808578014373779,
+        750
+      ],
+      "triangles": 14789,
+      "bytes": 2200412,
+      "manifest": "res://assets/city/manifests/block_13_7.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_13_8",
+      "path": "res://assets/city/blocks/block_13_8.glb",
+      "center": [
+        1350,
+        6.468188762664795,
+        850
+      ],
+      "triangles": 3756,
+      "bytes": 589752,
+      "manifest": "res://assets/city/manifests/block_13_8.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_13_9",
+      "path": "res://assets/city/blocks/block_13_9.glb",
+      "center": [
+        1350,
+        19.823448181152344,
+        950
+      ],
+      "triangles": 13848,
+      "bytes": 2215512,
+      "manifest": "res://assets/city/manifests/block_13_9.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_14_10",
+      "path": "res://assets/city/blocks/block_14_10.glb",
+      "center": [
+        1450,
+        30.874385833740234,
+        1050
+      ],
+      "triangles": 8439,
+      "bytes": 1321680,
+      "manifest": "res://assets/city/manifests/block_14_10.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_14_11",
+      "path": "res://assets/city/blocks/block_14_11.glb",
+      "center": [
+        1450,
+        51.92039489746094,
+        1150
+      ],
+      "triangles": 1982,
+      "bytes": 295912,
+      "manifest": "res://assets/city/manifests/block_14_11.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_14_12",
+      "path": "res://assets/city/blocks/block_14_12.glb",
+      "center": [
+        1450,
+        54.70534896850586,
+        1250
+      ],
+      "triangles": 424,
+      "bytes": 56404,
+      "manifest": "res://assets/city/manifests/block_14_12.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_14_13",
+      "path": "res://assets/city/blocks/block_14_13.glb",
+      "center": [
+        1450,
+        73.20399475097656,
+        1350
+      ],
+      "triangles": 3571,
+      "bytes": 562080,
+      "manifest": "res://assets/city/manifests/block_14_13.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_14_2",
+      "path": "res://assets/city/blocks/block_14_2.glb",
+      "center": [
+        1450,
+        1.299997091293335,
+        250
+      ],
+      "triangles": 259,
+      "bytes": 38608,
+      "manifest": "res://assets/city/manifests/block_14_2.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_14_3",
+      "path": "res://assets/city/blocks/block_14_3.glb",
+      "center": [
+        1450,
+        6.6130828857421875,
+        350
+      ],
+      "triangles": 42,
+      "bytes": 7084,
+      "manifest": "res://assets/city/manifests/block_14_3.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_14_4",
+      "path": "res://assets/city/blocks/block_14_4.glb",
+      "center": [
+        1450,
+        4.706535339355469,
+        450
+      ],
+      "triangles": 3091,
+      "bytes": 485976,
+      "manifest": "res://assets/city/manifests/block_14_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_14_5",
+      "path": "res://assets/city/blocks/block_14_5.glb",
+      "center": [
+        1450,
+        4.39231538772583,
+        550
+      ],
+      "triangles": 58990,
+      "bytes": 9812688,
+      "manifest": "res://assets/city/manifests/block_14_5.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_14_7",
+      "path": "res://assets/city/blocks/block_14_7.glb",
+      "center": [
+        1450,
+        5.672994613647461,
+        750
+      ],
+      "triangles": 5704,
+      "bytes": 885156,
+      "manifest": "res://assets/city/manifests/block_14_7.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_14_8",
+      "path": "res://assets/city/blocks/block_14_8.glb",
+      "center": [
+        1450,
+        5.977872848510742,
+        850
+      ],
+      "triangles": 14505,
+      "bytes": 2224604,
+      "manifest": "res://assets/city/manifests/block_14_8.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_14_9",
+      "path": "res://assets/city/blocks/block_14_9.glb",
+      "center": [
+        1450,
+        21.040821075439453,
+        950
+      ],
+      "triangles": 7120,
+      "bytes": 1131920,
+      "manifest": "res://assets/city/manifests/block_14_9.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_15_11",
+      "path": "res://assets/city/blocks/block_15_11.glb",
+      "center": [
+        1550,
+        79.18899536132812,
+        1150
+      ],
+      "triangles": 1020,
+      "bytes": 154520,
+      "manifest": "res://assets/city/manifests/block_15_11.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_15_12",
+      "path": "res://assets/city/blocks/block_15_12.glb",
+      "center": [
+        1550,
+        97.23433685302734,
+        1250
+      ],
+      "triangles": 852,
+      "bytes": 123560,
+      "manifest": "res://assets/city/manifests/block_15_12.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_15_2",
+      "path": "res://assets/city/blocks/block_15_2.glb",
+      "center": [
+        1550,
+        2.9091978073120117,
+        250
+      ],
+      "triangles": 876,
+      "bytes": 121724,
+      "manifest": "res://assets/city/manifests/block_15_2.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_15_5",
+      "path": "res://assets/city/blocks/block_15_5.glb",
+      "center": [
+        1550,
+        4.675644397735596,
+        550
+      ],
+      "triangles": 7100,
+      "bytes": 1086560,
+      "manifest": "res://assets/city/manifests/block_15_5.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_15_6",
+      "path": "res://assets/city/blocks/block_15_6.glb",
+      "center": [
+        1550,
+        3.6865622997283936,
+        650
+      ],
+      "triangles": 170,
+      "bytes": 25128,
+      "manifest": "res://assets/city/manifests/block_15_6.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_15_7",
+      "path": "res://assets/city/blocks/block_15_7.glb",
+      "center": [
+        1550,
+        6.154994964599609,
+        750
+      ],
+      "triangles": 8005,
+      "bytes": 1163492,
+      "manifest": "res://assets/city/manifests/block_15_7.json",
+      "building_count": 21
+    },
+    {
+      "name": "block_15_8",
+      "path": "res://assets/city/blocks/block_15_8.glb",
+      "center": [
+        1550,
+        5.34725284576416,
+        850
+      ],
+      "triangles": 328,
+      "bytes": 43648,
+      "manifest": "res://assets/city/manifests/block_15_8.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_15_9",
+      "path": "res://assets/city/blocks/block_15_9.glb",
+      "center": [
+        1550,
+        15.169358253479004,
+        950
+      ],
+      "triangles": 9348,
+      "bytes": 1495248,
+      "manifest": "res://assets/city/manifests/block_15_9.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_16_10",
+      "path": "res://assets/city/blocks/block_16_10.glb",
+      "center": [
+        1650,
+        16.900541305541992,
+        1050
+      ],
+      "triangles": 7676,
+      "bytes": 1113000,
+      "manifest": "res://assets/city/manifests/block_16_10.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_16_11",
+      "path": "res://assets/city/blocks/block_16_11.glb",
+      "center": [
+        1650,
+        63.923492431640625,
+        1150
+      ],
+      "triangles": 11530,
+      "bytes": 1730588,
+      "manifest": "res://assets/city/manifests/block_16_11.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_16_12",
+      "path": "res://assets/city/blocks/block_16_12.glb",
+      "center": [
+        1650,
+        85.28453826904297,
+        1250
+      ],
+      "triangles": 891,
+      "bytes": 131852,
+      "manifest": "res://assets/city/manifests/block_16_12.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_16_13",
+      "path": "res://assets/city/blocks/block_16_13.glb",
+      "center": [
+        1650,
+        134.28305053710938,
+        1350
+      ],
+      "triangles": 2682,
+      "bytes": 398908,
+      "manifest": "res://assets/city/manifests/block_16_13.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_16_3",
+      "path": "res://assets/city/blocks/block_16_3.glb",
+      "center": [
+        1650,
+        4.797725200653076,
+        350
+      ],
+      "triangles": 375,
+      "bytes": 53140,
+      "manifest": "res://assets/city/manifests/block_16_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_16_6",
+      "path": "res://assets/city/blocks/block_16_6.glb",
+      "center": [
+        1650,
+        3.6255199909210205,
+        650
+      ],
+      "triangles": 16960,
+      "bytes": 2694696,
+      "manifest": "res://assets/city/manifests/block_16_6.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_16_7",
+      "path": "res://assets/city/blocks/block_16_7.glb",
+      "center": [
+        1650,
+        5.153095722198486,
+        750
+      ],
+      "triangles": 794,
+      "bytes": 104696,
+      "manifest": "res://assets/city/manifests/block_16_7.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_16_8",
+      "path": "res://assets/city/blocks/block_16_8.glb",
+      "center": [
+        1650,
+        4.193474292755127,
+        850
+      ],
+      "triangles": 2700,
+      "bytes": 422832,
+      "manifest": "res://assets/city/manifests/block_16_8.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_16_9",
+      "path": "res://assets/city/blocks/block_16_9.glb",
+      "center": [
+        1650,
+        25.137989044189453,
+        950
+      ],
+      "triangles": 762,
+      "bytes": 105856,
+      "manifest": "res://assets/city/manifests/block_16_9.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_17_10",
+      "path": "res://assets/city/blocks/block_17_10.glb",
+      "center": [
+        1750,
+        15.80398941040039,
+        1050
+      ],
+      "triangles": 14595,
+      "bytes": 2116884,
+      "manifest": "res://assets/city/manifests/block_17_10.json",
+      "building_count": 33
+    },
+    {
+      "name": "block_17_11",
+      "path": "res://assets/city/blocks/block_17_11.glb",
+      "center": [
+        1750,
+        39.94041442871094,
+        1150
+      ],
+      "triangles": 15028,
+      "bytes": 2244952,
+      "manifest": "res://assets/city/manifests/block_17_11.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_17_12",
+      "path": "res://assets/city/blocks/block_17_12.glb",
+      "center": [
+        1750,
+        63.350990295410156,
+        1250
+      ],
+      "triangles": 9560,
+      "bytes": 1403752,
+      "manifest": "res://assets/city/manifests/block_17_12.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_17_7",
+      "path": "res://assets/city/blocks/block_17_7.glb",
+      "center": [
+        1750,
+        3.7009894847869873,
+        750
+      ],
+      "triangles": 9038,
+      "bytes": 1369736,
+      "manifest": "res://assets/city/manifests/block_17_7.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_17_8",
+      "path": "res://assets/city/blocks/block_17_8.glb",
+      "center": [
+        1750,
+        4.560833930969238,
+        850
+      ],
+      "triangles": 1508,
+      "bytes": 228472,
+      "manifest": "res://assets/city/manifests/block_17_8.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_17_9",
+      "path": "res://assets/city/blocks/block_17_9.glb",
+      "center": [
+        1750,
+        6.110620498657227,
+        950
+      ],
+      "triangles": 12735,
+      "bytes": 1895320,
+      "manifest": "res://assets/city/manifests/block_17_9.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_18_10",
+      "path": "res://assets/city/blocks/block_18_10.glb",
+      "center": [
+        1850,
+        5.676587104797363,
+        1050
+      ],
+      "triangles": 9163,
+      "bytes": 1339128,
+      "manifest": "res://assets/city/manifests/block_18_10.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_18_11",
+      "path": "res://assets/city/blocks/block_18_11.glb",
+      "center": [
+        1850,
+        32.31038284301758,
+        1150
+      ],
+      "triangles": 5802,
+      "bytes": 832496,
+      "manifest": "res://assets/city/manifests/block_18_11.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_18_12",
+      "path": "res://assets/city/blocks/block_18_12.glb",
+      "center": [
+        1850,
+        60.04376983642578,
+        1250
+      ],
+      "triangles": 6736,
+      "bytes": 1001696,
+      "manifest": "res://assets/city/manifests/block_18_12.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_18_6",
+      "path": "res://assets/city/blocks/block_18_6.glb",
+      "center": [
+        1850,
+        3.844684600830078,
+        650
+      ],
+      "triangles": 23212,
+      "bytes": 3752464,
+      "manifest": "res://assets/city/manifests/block_18_6.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_18_7",
+      "path": "res://assets/city/blocks/block_18_7.glb",
+      "center": [
+        1850,
+        3.6819894313812256,
+        750
+      ],
+      "triangles": 3373,
+      "bytes": 507012,
+      "manifest": "res://assets/city/manifests/block_18_7.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_18_8",
+      "path": "res://assets/city/blocks/block_18_8.glb",
+      "center": [
+        1850,
+        4.162989616394043,
+        850
+      ],
+      "triangles": 5214,
+      "bytes": 755648,
+      "manifest": "res://assets/city/manifests/block_18_8.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_18_9",
+      "path": "res://assets/city/blocks/block_18_9.glb",
+      "center": [
+        1850,
+        4.730989456176758,
+        950
+      ],
+      "triangles": 17478,
+      "bytes": 2588916,
+      "manifest": "res://assets/city/manifests/block_18_9.json",
+      "building_count": 26
+    },
+    {
+      "name": "block_19_10",
+      "path": "res://assets/city/blocks/block_19_10.glb",
+      "center": [
+        1950,
+        4.306045055389404,
+        1050
+      ],
+      "triangles": 23833,
+      "bytes": 3696216,
+      "manifest": "res://assets/city/manifests/block_19_10.json",
+      "building_count": 45
+    },
+    {
+      "name": "block_19_11",
+      "path": "res://assets/city/blocks/block_19_11.glb",
+      "center": [
+        1950,
+        6.710668087005615,
+        1150
+      ],
+      "triangles": 8124,
+      "bytes": 1185368,
+      "manifest": "res://assets/city/manifests/block_19_11.json",
+      "building_count": 23
+    },
+    {
+      "name": "block_19_13",
+      "path": "res://assets/city/blocks/block_19_13.glb",
+      "center": [
+        1950,
+        100.07066345214844,
+        1350
+      ],
+      "triangles": 3836,
+      "bytes": 578064,
+      "manifest": "res://assets/city/manifests/block_19_13.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_19_4",
+      "path": "res://assets/city/blocks/block_19_4.glb",
+      "center": [
+        1950,
+        4.742949962615967,
+        450
+      ],
+      "triangles": 1559,
+      "bytes": 225720,
+      "manifest": "res://assets/city/manifests/block_19_4.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_19_5",
+      "path": "res://assets/city/blocks/block_19_5.glb",
+      "center": [
+        1950,
+        3.593214273452759,
+        550
+      ],
+      "triangles": 4035,
+      "bytes": 583784,
+      "manifest": "res://assets/city/manifests/block_19_5.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_19_6",
+      "path": "res://assets/city/blocks/block_19_6.glb",
+      "center": [
+        1950,
+        3.677622079849243,
+        650
+      ],
+      "triangles": 5613,
+      "bytes": 878732,
+      "manifest": "res://assets/city/manifests/block_19_6.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_19_7",
+      "path": "res://assets/city/blocks/block_19_7.glb",
+      "center": [
+        1950,
+        3.299818277359009,
+        750
+      ],
+      "triangles": 4463,
+      "bytes": 662068,
+      "manifest": "res://assets/city/manifests/block_19_7.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_19_8",
+      "path": "res://assets/city/blocks/block_19_8.glb",
+      "center": [
+        1950,
+        3.630594253540039,
+        850
+      ],
+      "triangles": 10729,
+      "bytes": 1577948,
+      "manifest": "res://assets/city/manifests/block_19_8.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_19_9",
+      "path": "res://assets/city/blocks/block_19_9.glb",
+      "center": [
+        1950,
+        4.178989410400391,
+        950
+      ],
+      "triangles": 10483,
+      "bytes": 1572724,
+      "manifest": "res://assets/city/manifests/block_19_9.json",
+      "building_count": 8
     },
     {
       "name": "block_1_-1",
       "path": "res://assets/city/blocks/block_1_-1.glb",
       "center": [
         150,
-        22.872,
+        3.4606194496154785,
         -50
       ],
-      "triangles": 8086,
-      "bytes": 1205000,
+      "triangles": 8181,
+      "bytes": 1219664,
       "manifest": "res://assets/city/manifests/block_1_-1.json",
       "building_count": 13
     },
@@ -1359,11 +4388,11 @@
       "path": "res://assets/city/blocks/block_1_-2.glb",
       "center": [
         150,
-        16.0443,
+        4.2450103759765625,
         -150
       ],
-      "triangles": 2301,
-      "bytes": 354036,
+      "triangles": 2277,
+      "bytes": 349520,
       "manifest": "res://assets/city/manifests/block_1_-2.json",
       "building_count": 1
     },
@@ -1372,11 +4401,11 @@
       "path": "res://assets/city/blocks/block_1_-3.glb",
       "center": [
         150,
-        5.5792,
+        1.2999992370605469,
         -250
       ],
       "triangles": 3576,
-      "bytes": 565900,
+      "bytes": 566524,
       "manifest": "res://assets/city/manifests/block_1_-3.json",
       "building_count": 1
     },
@@ -1385,11 +4414,11 @@
       "path": "res://assets/city/blocks/block_1_-4.glb",
       "center": [
         150,
-        1.5649,
+        1.2999992370605469,
         -350
       ],
       "triangles": 1996,
-      "bytes": 316584,
+      "bytes": 316572,
       "manifest": "res://assets/city/manifests/block_1_-4.json",
       "building_count": 1
     },
@@ -1398,11 +4427,11 @@
       "path": "res://assets/city/blocks/block_1_0.glb",
       "center": [
         150,
-        28.8412,
+        7.304416179656982,
         50
       ],
-      "triangles": 11269,
-      "bytes": 1758300,
+      "triangles": 11066,
+      "bytes": 1725828,
       "manifest": "res://assets/city/manifests/block_1_0.json",
       "building_count": 9
     },
@@ -1411,24 +4440,76 @@
       "path": "res://assets/city/blocks/block_1_1.glb",
       "center": [
         150,
-        34.0596,
+        17.24513816833496,
         150
       ],
-      "triangles": 16115,
-      "bytes": 2435712,
+      "triangles": 16053,
+      "bytes": 2427020,
       "manifest": "res://assets/city/manifests/block_1_1.json",
       "building_count": 39
+    },
+    {
+      "name": "block_1_10",
+      "path": "res://assets/city/blocks/block_1_10.glb",
+      "center": [
+        150,
+        150.79299926757812,
+        1050
+      ],
+      "triangles": 14046,
+      "bytes": 2109268,
+      "manifest": "res://assets/city/manifests/block_1_10.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_1_11",
+      "path": "res://assets/city/blocks/block_1_11.glb",
+      "center": [
+        150,
+        149.4176788330078,
+        1150
+      ],
+      "triangles": 14767,
+      "bytes": 2220248,
+      "manifest": "res://assets/city/manifests/block_1_11.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_1_12",
+      "path": "res://assets/city/blocks/block_1_12.glb",
+      "center": [
+        150,
+        161.8792724609375,
+        1250
+      ],
+      "triangles": 11534,
+      "bytes": 1771068,
+      "manifest": "res://assets/city/manifests/block_1_12.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_1_13",
+      "path": "res://assets/city/blocks/block_1_13.glb",
+      "center": [
+        150,
+        163.20840454101562,
+        1350
+      ],
+      "triangles": 363,
+      "bytes": 46708,
+      "manifest": "res://assets/city/manifests/block_1_13.json",
+      "building_count": 2
     },
     {
       "name": "block_1_2",
       "path": "res://assets/city/blocks/block_1_2.glb",
       "center": [
         150,
-        39.5292,
+        28.800086975097656,
         250
       ],
-      "triangles": 18591,
-      "bytes": 2799488,
+      "triangles": 18669,
+      "bytes": 2811708,
       "manifest": "res://assets/city/manifests/block_1_2.json",
       "building_count": 59
     },
@@ -1437,11 +4518,11 @@
       "path": "res://assets/city/blocks/block_1_3.glb",
       "center": [
         150,
-        44.0709,
+        32.85419464111328,
         350
       ],
-      "triangles": 14216,
-      "bytes": 2161660,
+      "triangles": 14222,
+      "bytes": 2161596,
       "manifest": "res://assets/city/manifests/block_1_3.json",
       "building_count": 34
     },
@@ -1450,11 +4531,11 @@
       "path": "res://assets/city/blocks/block_1_4.glb",
       "center": [
         150,
-        47.409299099,
+        45.32162857055664,
         450
       ],
-      "triangles": 15776,
-      "bytes": 2367992,
+      "triangles": 15804,
+      "bytes": 2376064,
       "manifest": "res://assets/city/manifests/block_1_4.json",
       "building_count": 46
     },
@@ -1463,24 +4544,596 @@
       "path": "res://assets/city/blocks/block_1_5.glb",
       "center": [
         150,
-        47.409299099,
+        62.18592071533203,
         550
       ],
-      "triangles": 9056,
-      "bytes": 1391988,
+      "triangles": 12243,
+      "bytes": 1896016,
       "manifest": "res://assets/city/manifests/block_1_5.json",
-      "building_count": 22
+      "building_count": 26
+    },
+    {
+      "name": "block_1_6",
+      "path": "res://assets/city/blocks/block_1_6.glb",
+      "center": [
+        150,
+        76.86588287353516,
+        650
+      ],
+      "triangles": 12024,
+      "bytes": 1900368,
+      "manifest": "res://assets/city/manifests/block_1_6.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_1_7",
+      "path": "res://assets/city/blocks/block_1_7.glb",
+      "center": [
+        150,
+        106.35841369628906,
+        750
+      ],
+      "triangles": 26369,
+      "bytes": 4294488,
+      "manifest": "res://assets/city/manifests/block_1_7.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_1_8",
+      "path": "res://assets/city/blocks/block_1_8.glb",
+      "center": [
+        150,
+        105.2712631225586,
+        850
+      ],
+      "triangles": 18923,
+      "bytes": 2991696,
+      "manifest": "res://assets/city/manifests/block_1_8.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_1_9",
+      "path": "res://assets/city/blocks/block_1_9.glb",
+      "center": [
+        150,
+        137.41856384277344,
+        950
+      ],
+      "triangles": 2820,
+      "bytes": 416792,
+      "manifest": "res://assets/city/manifests/block_1_9.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_20_10",
+      "path": "res://assets/city/blocks/block_20_10.glb",
+      "center": [
+        2050,
+        3.966193199157715,
+        1050
+      ],
+      "triangles": 11872,
+      "bytes": 1750216,
+      "manifest": "res://assets/city/manifests/block_20_10.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_20_11",
+      "path": "res://assets/city/blocks/block_20_11.glb",
+      "center": [
+        2050,
+        4.936703681945801,
+        1150
+      ],
+      "triangles": 16751,
+      "bytes": 2411140,
+      "manifest": "res://assets/city/manifests/block_20_11.json",
+      "building_count": 44
+    },
+    {
+      "name": "block_20_12",
+      "path": "res://assets/city/blocks/block_20_12.glb",
+      "center": [
+        2050,
+        8.395968437194824,
+        1250
+      ],
+      "triangles": 22700,
+      "bytes": 3702436,
+      "manifest": "res://assets/city/manifests/block_20_12.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_20_13",
+      "path": "res://assets/city/blocks/block_20_13.glb",
+      "center": [
+        2050,
+        51.455421447753906,
+        1350
+      ],
+      "triangles": 1292,
+      "bytes": 183608,
+      "manifest": "res://assets/city/manifests/block_20_13.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_20_5",
+      "path": "res://assets/city/blocks/block_20_5.glb",
+      "center": [
+        2050,
+        7.343827247619629,
+        550
+      ],
+      "triangles": 208,
+      "bytes": 27432,
+      "manifest": "res://assets/city/manifests/block_20_5.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_20_6",
+      "path": "res://assets/city/blocks/block_20_6.glb",
+      "center": [
+        2050,
+        3.9189999103546143,
+        650
+      ],
+      "triangles": 9269,
+      "bytes": 1464760,
+      "manifest": "res://assets/city/manifests/block_20_6.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_20_7",
+      "path": "res://assets/city/blocks/block_20_7.glb",
+      "center": [
+        2050,
+        3.86112380027771,
+        750
+      ],
+      "triangles": 5031,
+      "bytes": 769792,
+      "manifest": "res://assets/city/manifests/block_20_7.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_20_8",
+      "path": "res://assets/city/blocks/block_20_8.glb",
+      "center": [
+        2050,
+        3.468207597732544,
+        850
+      ],
+      "triangles": 10256,
+      "bytes": 1493412,
+      "manifest": "res://assets/city/manifests/block_20_8.json",
+      "building_count": 20
+    },
+    {
+      "name": "block_20_9",
+      "path": "res://assets/city/blocks/block_20_9.glb",
+      "center": [
+        2050,
+        2.920762062072754,
+        950
+      ],
+      "triangles": 15404,
+      "bytes": 2291200,
+      "manifest": "res://assets/city/manifests/block_20_9.json",
+      "building_count": 28
+    },
+    {
+      "name": "block_21_1",
+      "path": "res://assets/city/blocks/block_21_1.glb",
+      "center": [
+        2150,
+        5.197135925292969,
+        150
+      ],
+      "triangles": 296,
+      "bytes": 42728,
+      "manifest": "res://assets/city/manifests/block_21_1.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_21_10",
+      "path": "res://assets/city/blocks/block_21_10.glb",
+      "center": [
+        2150,
+        4.0288987159729,
+        1050
+      ],
+      "triangles": 8376,
+      "bytes": 1231600,
+      "manifest": "res://assets/city/manifests/block_21_10.json",
+      "building_count": 11
+    },
+    {
+      "name": "block_21_11",
+      "path": "res://assets/city/blocks/block_21_11.glb",
+      "center": [
+        2150,
+        5.177987575531006,
+        1150
+      ],
+      "triangles": 19340,
+      "bytes": 2921868,
+      "manifest": "res://assets/city/manifests/block_21_11.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_21_12",
+      "path": "res://assets/city/blocks/block_21_12.glb",
+      "center": [
+        2150,
+        7.814840793609619,
+        1250
+      ],
+      "triangles": 10915,
+      "bytes": 1731840,
+      "manifest": "res://assets/city/manifests/block_21_12.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_21_13",
+      "path": "res://assets/city/blocks/block_21_13.glb",
+      "center": [
+        2150,
+        24.925554275512695,
+        1350
+      ],
+      "triangles": 3177,
+      "bytes": 470580,
+      "manifest": "res://assets/city/manifests/block_21_13.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_21_4",
+      "path": "res://assets/city/blocks/block_21_4.glb",
+      "center": [
+        2150,
+        3.6081809997558594,
+        450
+      ],
+      "triangles": 2205,
+      "bytes": 328188,
+      "manifest": "res://assets/city/manifests/block_21_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_21_5",
+      "path": "res://assets/city/blocks/block_21_5.glb",
+      "center": [
+        2150,
+        3.9090001583099365,
+        550
+      ],
+      "triangles": 4987,
+      "bytes": 804056,
+      "manifest": "res://assets/city/manifests/block_21_5.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_21_6",
+      "path": "res://assets/city/blocks/block_21_6.glb",
+      "center": [
+        2150,
+        4.374600887298584,
+        650
+      ],
+      "triangles": 3322,
+      "bytes": 486268,
+      "manifest": "res://assets/city/manifests/block_21_6.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_21_7",
+      "path": "res://assets/city/blocks/block_21_7.glb",
+      "center": [
+        2150,
+        3.710820436477661,
+        750
+      ],
+      "triangles": 4947,
+      "bytes": 714476,
+      "manifest": "res://assets/city/manifests/block_21_7.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_21_8",
+      "path": "res://assets/city/blocks/block_21_8.glb",
+      "center": [
+        2150,
+        3.6543824672698975,
+        850
+      ],
+      "triangles": 15306,
+      "bytes": 2232892,
+      "manifest": "res://assets/city/manifests/block_21_8.json",
+      "building_count": 28
+    },
+    {
+      "name": "block_21_9",
+      "path": "res://assets/city/blocks/block_21_9.glb",
+      "center": [
+        2150,
+        3.8096461296081543,
+        950
+      ],
+      "triangles": 976,
+      "bytes": 143740,
+      "manifest": "res://assets/city/manifests/block_21_9.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_22_1",
+      "path": "res://assets/city/blocks/block_22_1.glb",
+      "center": [
+        2250,
+        5.151186466217041,
+        150
+      ],
+      "triangles": 260,
+      "bytes": 38040,
+      "manifest": "res://assets/city/manifests/block_22_1.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_22_10",
+      "path": "res://assets/city/blocks/block_22_10.glb",
+      "center": [
+        2250,
+        3.913989543914795,
+        1050
+      ],
+      "triangles": 16997,
+      "bytes": 2426964,
+      "manifest": "res://assets/city/manifests/block_22_10.json",
+      "building_count": 44
+    },
+    {
+      "name": "block_22_11",
+      "path": "res://assets/city/blocks/block_22_11.glb",
+      "center": [
+        2250,
+        4.195989608764648,
+        1150
+      ],
+      "triangles": 6636,
+      "bytes": 1011484,
+      "manifest": "res://assets/city/manifests/block_22_11.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_22_12",
+      "path": "res://assets/city/blocks/block_22_12.glb",
+      "center": [
+        2250,
+        7.089249610900879,
+        1250
+      ],
+      "triangles": 16617,
+      "bytes": 2502168,
+      "manifest": "res://assets/city/manifests/block_22_12.json",
+      "building_count": 27
+    },
+    {
+      "name": "block_22_13",
+      "path": "res://assets/city/blocks/block_22_13.glb",
+      "center": [
+        2250,
+        28.796497344970703,
+        1350
+      ],
+      "triangles": 3008,
+      "bytes": 439656,
+      "manifest": "res://assets/city/manifests/block_22_13.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_22_3",
+      "path": "res://assets/city/blocks/block_22_3.glb",
+      "center": [
+        2250,
+        5.097298622131348,
+        350
+      ],
+      "triangles": 53894,
+      "bytes": 8676172,
+      "manifest": "res://assets/city/manifests/block_22_3.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_22_4",
+      "path": "res://assets/city/blocks/block_22_4.glb",
+      "center": [
+        2250,
+        3.2152650356292725,
+        450
+      ],
+      "triangles": 1860,
+      "bytes": 294552,
+      "manifest": "res://assets/city/manifests/block_22_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_22_5",
+      "path": "res://assets/city/blocks/block_22_5.glb",
+      "center": [
+        2250,
+        3.9090001583099365,
+        550
+      ],
+      "triangles": 2315,
+      "bytes": 375128,
+      "manifest": "res://assets/city/manifests/block_22_5.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_22_6",
+      "path": "res://assets/city/blocks/block_22_6.glb",
+      "center": [
+        2250,
+        3.772601366043091,
+        650
+      ],
+      "triangles": 16315,
+      "bytes": 2529472,
+      "manifest": "res://assets/city/manifests/block_22_6.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_22_7",
+      "path": "res://assets/city/blocks/block_22_7.glb",
+      "center": [
+        2250,
+        3.5839896202087402,
+        750
+      ],
+      "triangles": 6998,
+      "bytes": 1033528,
+      "manifest": "res://assets/city/manifests/block_22_7.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_22_8",
+      "path": "res://assets/city/blocks/block_22_8.glb",
+      "center": [
+        2250,
+        3.8610968589782715,
+        850
+      ],
+      "triangles": 17266,
+      "bytes": 2527636,
+      "manifest": "res://assets/city/manifests/block_22_8.json",
+      "building_count": 34
+    },
+    {
+      "name": "block_22_9",
+      "path": "res://assets/city/blocks/block_22_9.glb",
+      "center": [
+        2250,
+        4.221639156341553,
+        950
+      ],
+      "triangles": 16761,
+      "bytes": 2549936,
+      "manifest": "res://assets/city/manifests/block_22_9.json",
+      "building_count": 21
+    },
+    {
+      "name": "block_23_10",
+      "path": "res://assets/city/blocks/block_23_10.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        1050
+      ],
+      "triangles": 10844,
+      "bytes": 1587736,
+      "manifest": "res://assets/city/manifests/block_23_10.json",
+      "building_count": 24
+    },
+    {
+      "name": "block_23_11",
+      "path": "res://assets/city/blocks/block_23_11.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        1150
+      ],
+      "triangles": 4606,
+      "bytes": 673052,
+      "manifest": "res://assets/city/manifests/block_23_11.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_23_12",
+      "path": "res://assets/city/blocks/block_23_12.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        1250
+      ],
+      "triangles": 9270,
+      "bytes": 1446628,
+      "manifest": "res://assets/city/manifests/block_23_12.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_23_13",
+      "path": "res://assets/city/blocks/block_23_13.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        1350
+      ],
+      "triangles": 4902,
+      "bytes": 756472,
+      "manifest": "res://assets/city/manifests/block_23_13.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_23_4",
+      "path": "res://assets/city/blocks/block_23_4.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        450
+      ],
+      "triangles": 515,
+      "bytes": 75932,
+      "manifest": "res://assets/city/manifests/block_23_4.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_23_7",
+      "path": "res://assets/city/blocks/block_23_7.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        750
+      ],
+      "triangles": 1139,
+      "bytes": 163188,
+      "manifest": "res://assets/city/manifests/block_23_7.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_23_8",
+      "path": "res://assets/city/blocks/block_23_8.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        850
+      ],
+      "triangles": 2870,
+      "bytes": 419588,
+      "manifest": "res://assets/city/manifests/block_23_8.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_23_9",
+      "path": "res://assets/city/blocks/block_23_9.glb",
+      "center": [
+        2350,
+        1.2999999523162842,
+        950
+      ],
+      "triangles": 7696,
+      "bytes": 1127984,
+      "manifest": "res://assets/city/manifests/block_23_9.json",
+      "building_count": 16
     },
     {
       "name": "block_2_-1",
       "path": "res://assets/city/blocks/block_2_-1.glb",
       "center": [
         250,
-        18.809,
+        3.677000045776367,
         -50
       ],
       "triangles": 12632,
-      "bytes": 1940208,
+      "bytes": 1939168,
       "manifest": "res://assets/city/manifests/block_2_-1.json",
       "building_count": 5
     },
@@ -1489,11 +5142,11 @@
       "path": "res://assets/city/blocks/block_2_-2.glb",
       "center": [
         250,
-        12.9698,
+        3.7529139518737793,
         -150
       ],
-      "triangles": 772,
-      "bytes": 105188,
+      "triangles": 766,
+      "bytes": 104424,
       "manifest": "res://assets/city/manifests/block_2_-2.json",
       "building_count": 3
     },
@@ -1502,11 +5155,11 @@
       "path": "res://assets/city/blocks/block_2_0.glb",
       "center": [
         250,
-        23.944,
+        3.694824457168579,
         50
       ],
       "triangles": 17463,
-      "bytes": 2600840,
+      "bytes": 2602296,
       "manifest": "res://assets/city/manifests/block_2_0.json",
       "building_count": 40
     },
@@ -1515,24 +5168,76 @@
       "path": "res://assets/city/blocks/block_2_1.glb",
       "center": [
         250,
-        28.8869,
+        7.765416622161865,
         150
       ],
-      "triangles": 7254,
-      "bytes": 1113168,
+      "triangles": 7256,
+      "bytes": 1114016,
       "manifest": "res://assets/city/manifests/block_2_1.json",
       "building_count": 15
+    },
+    {
+      "name": "block_2_10",
+      "path": "res://assets/city/blocks/block_2_10.glb",
+      "center": [
+        250,
+        130.87600708007812,
+        1050
+      ],
+      "triangles": 22903,
+      "bytes": 3706588,
+      "manifest": "res://assets/city/manifests/block_2_10.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_2_11",
+      "path": "res://assets/city/blocks/block_2_11.glb",
+      "center": [
+        250,
+        138.70700073242188,
+        1150
+      ],
+      "triangles": 13027,
+      "bytes": 2054432,
+      "manifest": "res://assets/city/manifests/block_2_11.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_2_12",
+      "path": "res://assets/city/blocks/block_2_12.glb",
+      "center": [
+        250,
+        131.63999938964844,
+        1250
+      ],
+      "triangles": 5288,
+      "bytes": 811524,
+      "manifest": "res://assets/city/manifests/block_2_12.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_2_13",
+      "path": "res://assets/city/blocks/block_2_13.glb",
+      "center": [
+        250,
+        164.64895629882812,
+        1350
+      ],
+      "triangles": 584,
+      "bytes": 85652,
+      "manifest": "res://assets/city/manifests/block_2_13.json",
+      "building_count": 1
     },
     {
       "name": "block_2_2",
       "path": "res://assets/city/blocks/block_2_2.glb",
       "center": [
         250,
-        32.5893,
+        14.801998138427734,
         250
       ],
-      "triangles": 13088,
-      "bytes": 1992968,
+      "triangles": 13075,
+      "bytes": 1991276,
       "manifest": "res://assets/city/manifests/block_2_2.json",
       "building_count": 24
     },
@@ -1541,11 +5246,11 @@
       "path": "res://assets/city/blocks/block_2_3.glb",
       "center": [
         250,
-        36.6779,
+        26.379533767700195,
         350
       ],
-      "triangles": 25929,
-      "bytes": 4128008,
+      "triangles": 25954,
+      "bytes": 4132000,
       "manifest": "res://assets/city/manifests/block_2_3.json",
       "building_count": 50
     },
@@ -1554,11 +5259,11 @@
       "path": "res://assets/city/blocks/block_2_4.glb",
       "center": [
         250,
-        39.288699224,
+        45.52299880981445,
         450
       ],
-      "triangles": 10977,
-      "bytes": 1652960,
+      "triangles": 11370,
+      "bytes": 1716936,
       "manifest": "res://assets/city/manifests/block_2_4.json",
       "building_count": 25
     },
@@ -1567,24 +5272,76 @@
       "path": "res://assets/city/blocks/block_2_5.glb",
       "center": [
         250,
-        39.288699224,
+        55.75991439819336,
         550
       ],
-      "triangles": 7368,
-      "bytes": 1113956,
+      "triangles": 6795,
+      "bytes": 1020196,
       "manifest": "res://assets/city/manifests/block_2_5.json",
-      "building_count": 24
+      "building_count": 22
+    },
+    {
+      "name": "block_2_6",
+      "path": "res://assets/city/blocks/block_2_6.glb",
+      "center": [
+        250,
+        68.84789276123047,
+        650
+      ],
+      "triangles": 14913,
+      "bytes": 2344056,
+      "manifest": "res://assets/city/manifests/block_2_6.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_2_7",
+      "path": "res://assets/city/blocks/block_2_7.glb",
+      "center": [
+        250,
+        74.97000122070312,
+        750
+      ],
+      "triangles": 18665,
+      "bytes": 2823436,
+      "manifest": "res://assets/city/manifests/block_2_7.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_2_8",
+      "path": "res://assets/city/blocks/block_2_8.glb",
+      "center": [
+        250,
+        71.28263092041016,
+        850
+      ],
+      "triangles": 2002,
+      "bytes": 303928,
+      "manifest": "res://assets/city/manifests/block_2_8.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_2_9",
+      "path": "res://assets/city/blocks/block_2_9.glb",
+      "center": [
+        250,
+        106.21499633789062,
+        950
+      ],
+      "triangles": 14062,
+      "bytes": 2201716,
+      "manifest": "res://assets/city/manifests/block_2_9.json",
+      "building_count": 8
     },
     {
       "name": "block_3_-1",
       "path": "res://assets/city/blocks/block_3_-1.glb",
       "center": [
         350,
-        14.1084,
+        4.479996681213379,
         -50
       ],
-      "triangles": 7946,
-      "bytes": 1230156,
+      "triangles": 7958,
+      "bytes": 1233864,
       "manifest": "res://assets/city/manifests/block_3_-1.json",
       "building_count": 6
     },
@@ -1593,11 +5350,11 @@
       "path": "res://assets/city/blocks/block_3_-2.glb",
       "center": [
         350,
-        9.227,
+        4.594436168670654,
         -150
       ],
       "triangles": 42,
-      "bytes": 7708,
+      "bytes": 7600,
       "manifest": "res://assets/city/manifests/block_3_-2.json",
       "building_count": 1
     },
@@ -1606,11 +5363,11 @@
       "path": "res://assets/city/blocks/block_3_-3.glb",
       "center": [
         350,
-        3.0509,
+        3.9499998092651367,
         -250
       ],
-      "triangles": 3107,
-      "bytes": 464224,
+      "triangles": 3103,
+      "bytes": 463580,
       "manifest": "res://assets/city/manifests/block_3_-3.json",
       "building_count": 10
     },
@@ -1619,11 +5376,11 @@
       "path": "res://assets/city/blocks/block_3_0.glb",
       "center": [
         350,
-        18.5283,
+        3.6203036308288574,
         50
       ],
-      "triangles": 5312,
-      "bytes": 811980,
+      "triangles": 5168,
+      "bytes": 790004,
       "manifest": "res://assets/city/manifests/block_3_0.json",
       "building_count": 11
     },
@@ -1632,24 +5389,63 @@
       "path": "res://assets/city/blocks/block_3_1.glb",
       "center": [
         350,
-        21.7402,
+        7.373386383056641,
         150
       ],
-      "triangles": 14433,
-      "bytes": 2209092,
+      "triangles": 14362,
+      "bytes": 2196960,
       "manifest": "res://assets/city/manifests/block_3_1.json",
       "building_count": 15
+    },
+    {
+      "name": "block_3_10",
+      "path": "res://assets/city/blocks/block_3_10.glb",
+      "center": [
+        350,
+        106.7969970703125,
+        1050
+      ],
+      "triangles": 6789,
+      "bytes": 1009660,
+      "manifest": "res://assets/city/manifests/block_3_10.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_3_11",
+      "path": "res://assets/city/blocks/block_3_11.glb",
+      "center": [
+        350,
+        100.44242858886719,
+        1150
+      ],
+      "triangles": 1962,
+      "bytes": 301508,
+      "manifest": "res://assets/city/manifests/block_3_11.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_3_12",
+      "path": "res://assets/city/blocks/block_3_12.glb",
+      "center": [
+        350,
+        126.50003814697266,
+        1250
+      ],
+      "triangles": 1047,
+      "bytes": 154736,
+      "manifest": "res://assets/city/manifests/block_3_12.json",
+      "building_count": 4
     },
     {
       "name": "block_3_2",
       "path": "res://assets/city/blocks/block_3_2.glb",
       "center": [
         350,
-        25.32,
+        8.666930198669434,
         250
       ],
-      "triangles": 9239,
-      "bytes": 1431620,
+      "triangles": 9335,
+      "bytes": 1447588,
       "manifest": "res://assets/city/manifests/block_3_2.json",
       "building_count": 17
     },
@@ -1658,11 +5454,11 @@
       "path": "res://assets/city/blocks/block_3_3.glb",
       "center": [
         350,
-        28.9291,
+        22.504337310791016,
         350
       ],
-      "triangles": 15393,
-      "bytes": 2299192,
+      "triangles": 15814,
+      "bytes": 2361676,
       "manifest": "res://assets/city/manifests/block_3_3.json",
       "building_count": 31
     },
@@ -1671,11 +5467,11 @@
       "path": "res://assets/city/blocks/block_3_4.glb",
       "center": [
         350,
-        31.29369928,
+        29.93406105041504,
         450
       ],
-      "triangles": 8641,
-      "bytes": 1343064,
+      "triangles": 9153,
+      "bytes": 1427568,
       "manifest": "res://assets/city/manifests/block_3_4.json",
       "building_count": 25
     },
@@ -1684,24 +5480,76 @@
       "path": "res://assets/city/blocks/block_3_5.glb",
       "center": [
         350,
-        31.29369928,
+        34.374393463134766,
         550
       ],
-      "triangles": 15490,
-      "bytes": 2458216,
+      "triangles": 13880,
+      "bytes": 2205508,
       "manifest": "res://assets/city/manifests/block_3_5.json",
-      "building_count": 19
+      "building_count": 16
+    },
+    {
+      "name": "block_3_6",
+      "path": "res://assets/city/blocks/block_3_6.glb",
+      "center": [
+        350,
+        46.92953872680664,
+        650
+      ],
+      "triangles": 15055,
+      "bytes": 2240904,
+      "manifest": "res://assets/city/manifests/block_3_6.json",
+      "building_count": 35
+    },
+    {
+      "name": "block_3_7",
+      "path": "res://assets/city/blocks/block_3_7.glb",
+      "center": [
+        350,
+        60.71223449707031,
+        750
+      ],
+      "triangles": 2624,
+      "bytes": 396788,
+      "manifest": "res://assets/city/manifests/block_3_7.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_3_8",
+      "path": "res://assets/city/blocks/block_3_8.glb",
+      "center": [
+        350,
+        93.17595672607422,
+        850
+      ],
+      "triangles": 9798,
+      "bytes": 1475480,
+      "manifest": "res://assets/city/manifests/block_3_8.json",
+      "building_count": 16
+    },
+    {
+      "name": "block_3_9",
+      "path": "res://assets/city/blocks/block_3_9.glb",
+      "center": [
+        350,
+        98.77084350585938,
+        950
+      ],
+      "triangles": 2909,
+      "bytes": 428608,
+      "manifest": "res://assets/city/manifests/block_3_9.json",
+      "building_count": 5
     },
     {
       "name": "block_4_-1",
       "path": "res://assets/city/blocks/block_4_-1.glb",
       "center": [
         450,
-        10.5927,
+        4.1994171142578125,
         -50
       ],
       "triangles": 2926,
-      "bytes": 435212,
+      "bytes": 435216,
       "manifest": "res://assets/city/manifests/block_4_-1.json",
       "building_count": 2
     },
@@ -1710,7 +5558,7 @@
       "path": "res://assets/city/blocks/block_4_-3.glb",
       "center": [
         450,
-        2.1528,
+        4.777870178222656,
         -250
       ],
       "triangles": 336,
@@ -1723,7 +5571,7 @@
       "path": "res://assets/city/blocks/block_4_-4.glb",
       "center": [
         450,
-        0.5363,
+        1.2999992370605469,
         -350
       ],
       "triangles": 976,
@@ -1736,11 +5584,11 @@
       "path": "res://assets/city/blocks/block_4_0.glb",
       "center": [
         450,
-        13.4975,
+        3.4400365352630615,
         50
       ],
-      "triangles": 7667,
-      "bytes": 1169156,
+      "triangles": 7664,
+      "bytes": 1170336,
       "manifest": "res://assets/city/manifests/block_4_0.json",
       "building_count": 10
     },
@@ -1749,24 +5597,76 @@
       "path": "res://assets/city/blocks/block_4_1.glb",
       "center": [
         450,
-        17.168,
+        3.39031720161438,
         150
       ],
-      "triangles": 12981,
-      "bytes": 2006520,
+      "triangles": 12948,
+      "bytes": 2001588,
       "manifest": "res://assets/city/manifests/block_4_1.json",
       "building_count": 7
+    },
+    {
+      "name": "block_4_10",
+      "path": "res://assets/city/blocks/block_4_10.glb",
+      "center": [
+        450,
+        82.25800323486328,
+        1050
+      ],
+      "triangles": 10623,
+      "bytes": 1619636,
+      "manifest": "res://assets/city/manifests/block_4_10.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_4_11",
+      "path": "res://assets/city/blocks/block_4_11.glb",
+      "center": [
+        450,
+        88.6135025024414,
+        1150
+      ],
+      "triangles": 6133,
+      "bytes": 910560,
+      "manifest": "res://assets/city/manifests/block_4_11.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_4_12",
+      "path": "res://assets/city/blocks/block_4_12.glb",
+      "center": [
+        450,
+        127.22565460205078,
+        1250
+      ],
+      "triangles": 4736,
+      "bytes": 681436,
+      "manifest": "res://assets/city/manifests/block_4_12.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_4_13",
+      "path": "res://assets/city/blocks/block_4_13.glb",
+      "center": [
+        450,
+        173.70445251464844,
+        1350
+      ],
+      "triangles": 726,
+      "bytes": 106268,
+      "manifest": "res://assets/city/manifests/block_4_13.json",
+      "building_count": 1
     },
     {
       "name": "block_4_2",
       "path": "res://assets/city/blocks/block_4_2.glb",
       "center": [
         450,
-        20.5689,
+        4.559897422790527,
         250
       ],
-      "triangles": 15915,
-      "bytes": 2420780,
+      "triangles": 15934,
+      "bytes": 2424584,
       "manifest": "res://assets/city/manifests/block_4_2.json",
       "building_count": 32
     },
@@ -1775,11 +5675,11 @@
       "path": "res://assets/city/blocks/block_4_3.glb",
       "center": [
         450,
-        24.9684,
+        9.539612770080566,
         350
       ],
-      "triangles": 18352,
-      "bytes": 2847088,
+      "triangles": 18346,
+      "bytes": 2844972,
       "manifest": "res://assets/city/manifests/block_4_3.json",
       "building_count": 32
     },
@@ -1788,11 +5688,11 @@
       "path": "res://assets/city/blocks/block_4_4.glb",
       "center": [
         450,
-        27.290299197,
+        10.630191802978516,
         450
       ],
-      "triangles": 24242,
-      "bytes": 3922072,
+      "triangles": 24859,
+      "bytes": 4028952,
       "manifest": "res://assets/city/manifests/block_4_4.json",
       "building_count": 30
     },
@@ -1801,24 +5701,76 @@
       "path": "res://assets/city/blocks/block_4_5.glb",
       "center": [
         450,
-        27.290299197,
+        20.165006637573242,
         550
       ],
-      "triangles": 10656,
-      "bytes": 1638916,
+      "triangles": 10257,
+      "bytes": 1584264,
       "manifest": "res://assets/city/manifests/block_4_5.json",
-      "building_count": 29
+      "building_count": 28
+    },
+    {
+      "name": "block_4_6",
+      "path": "res://assets/city/blocks/block_4_6.glb",
+      "center": [
+        450,
+        38.32807159423828,
+        650
+      ],
+      "triangles": 5067,
+      "bytes": 774164,
+      "manifest": "res://assets/city/manifests/block_4_6.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_4_7",
+      "path": "res://assets/city/blocks/block_4_7.glb",
+      "center": [
+        450,
+        63.55288314819336,
+        750
+      ],
+      "triangles": 3584,
+      "bytes": 540872,
+      "manifest": "res://assets/city/manifests/block_4_7.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_4_8",
+      "path": "res://assets/city/blocks/block_4_8.glb",
+      "center": [
+        450,
+        80.36427307128906,
+        850
+      ],
+      "triangles": 1143,
+      "bytes": 159048,
+      "manifest": "res://assets/city/manifests/block_4_8.json",
+      "building_count": 10
+    },
+    {
+      "name": "block_4_9",
+      "path": "res://assets/city/blocks/block_4_9.glb",
+      "center": [
+        450,
+        84.27681732177734,
+        950
+      ],
+      "triangles": 589,
+      "bytes": 86152,
+      "manifest": "res://assets/city/manifests/block_4_9.json",
+      "building_count": 3
     },
     {
       "name": "block_5_-1",
       "path": "res://assets/city/blocks/block_5_-1.glb",
       "center": [
         550,
-        7.716,
+        12.9745512008667,
         -50
       ],
       "triangles": 20004,
-      "bytes": 3074468,
+      "bytes": 3076756,
       "manifest": "res://assets/city/manifests/block_5_-1.json",
       "building_count": 5
     },
@@ -1827,7 +5779,7 @@
       "path": "res://assets/city/blocks/block_5_-3.glb",
       "center": [
         550,
-        1.4194,
+        1.338624119758606,
         -250
       ],
       "triangles": 2656,
@@ -1840,11 +5792,11 @@
       "path": "res://assets/city/blocks/block_5_0.glb",
       "center": [
         550,
-        10.4777,
+        5.254782676696777,
         50
       ],
       "triangles": 9733,
-      "bytes": 1484608,
+      "bytes": 1482012,
       "manifest": "res://assets/city/manifests/block_5_0.json",
       "building_count": 3
     },
@@ -1853,24 +5805,63 @@
       "path": "res://assets/city/blocks/block_5_1.glb",
       "center": [
         550,
-        13.2529,
+        3.886258363723755,
         150
       ],
-      "triangles": 14117,
-      "bytes": 2147808,
+      "triangles": 14004,
+      "bytes": 2130124,
       "manifest": "res://assets/city/manifests/block_5_1.json",
       "building_count": 4
+    },
+    {
+      "name": "block_5_10",
+      "path": "res://assets/city/blocks/block_5_10.glb",
+      "center": [
+        550,
+        63.77300262451172,
+        1050
+      ],
+      "triangles": 13480,
+      "bytes": 2076128,
+      "manifest": "res://assets/city/manifests/block_5_10.json",
+      "building_count": 17
+    },
+    {
+      "name": "block_5_11",
+      "path": "res://assets/city/blocks/block_5_11.glb",
+      "center": [
+        550,
+        86.60175323486328,
+        1150
+      ],
+      "triangles": 8546,
+      "bytes": 1265064,
+      "manifest": "res://assets/city/manifests/block_5_11.json",
+      "building_count": 14
+    },
+    {
+      "name": "block_5_12",
+      "path": "res://assets/city/blocks/block_5_12.glb",
+      "center": [
+        550,
+        119.62914276123047,
+        1250
+      ],
+      "triangles": 8621,
+      "bytes": 1296664,
+      "manifest": "res://assets/city/manifests/block_5_12.json",
+      "building_count": 8
     },
     {
       "name": "block_5_2",
       "path": "res://assets/city/blocks/block_5_2.glb",
       "center": [
         550,
-        16.6905,
+        3.283998489379883,
         250
       ],
-      "triangles": 10456,
-      "bytes": 1588736,
+      "triangles": 10511,
+      "bytes": 1597960,
       "manifest": "res://assets/city/manifests/block_5_2.json",
       "building_count": 17
     },
@@ -1879,11 +5870,11 @@
       "path": "res://assets/city/blocks/block_5_3.glb",
       "center": [
         550,
-        20.926,
+        3.521998882293701,
         350
       ],
       "triangles": 13528,
-      "bytes": 2080576,
+      "bytes": 2081720,
       "manifest": "res://assets/city/manifests/block_5_3.json",
       "building_count": 23
     },
@@ -1892,11 +5883,11 @@
       "path": "res://assets/city/blocks/block_5_4.glb",
       "center": [
         550,
-        23.686699159,
+        5.662659645080566,
         450
       ],
-      "triangles": 7646,
-      "bytes": 1195912,
+      "triangles": 7660,
+      "bytes": 1197348,
       "manifest": "res://assets/city/manifests/block_5_4.json",
       "building_count": 5
     },
@@ -1905,24 +5896,76 @@
       "path": "res://assets/city/blocks/block_5_5.glb",
       "center": [
         550,
-        23.686699159,
+        10.56086540222168,
         550
       ],
-      "triangles": 8060,
-      "bytes": 1271400,
+      "triangles": 9667,
+      "bytes": 1515096,
       "manifest": "res://assets/city/manifests/block_5_5.json",
-      "building_count": 15
+      "building_count": 18
+    },
+    {
+      "name": "block_5_6",
+      "path": "res://assets/city/blocks/block_5_6.glb",
+      "center": [
+        550,
+        15.861212730407715,
+        650
+      ],
+      "triangles": 9441,
+      "bytes": 1503448,
+      "manifest": "res://assets/city/manifests/block_5_6.json",
+      "building_count": 12
+    },
+    {
+      "name": "block_5_7",
+      "path": "res://assets/city/blocks/block_5_7.glb",
+      "center": [
+        550,
+        46.11683654785156,
+        750
+      ],
+      "triangles": 1605,
+      "bytes": 231712,
+      "manifest": "res://assets/city/manifests/block_5_7.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_5_8",
+      "path": "res://assets/city/blocks/block_5_8.glb",
+      "center": [
+        550,
+        59.28868865966797,
+        850
+      ],
+      "triangles": 2136,
+      "bytes": 303072,
+      "manifest": "res://assets/city/manifests/block_5_8.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_5_9",
+      "path": "res://assets/city/blocks/block_5_9.glb",
+      "center": [
+        550,
+        69.45987701416016,
+        950
+      ],
+      "triangles": 927,
+      "bytes": 131024,
+      "manifest": "res://assets/city/manifests/block_5_9.json",
+      "building_count": 4
     },
     {
       "name": "block_6_-1",
       "path": "res://assets/city/blocks/block_6_-1.glb",
       "center": [
         650,
-        6.7819,
+        7.277000427246094,
         -50
       ],
       "triangles": 26370,
-      "bytes": 4272712,
+      "bytes": 4272716,
       "manifest": "res://assets/city/manifests/block_6_-1.json",
       "building_count": 3
     },
@@ -1931,11 +5974,11 @@
       "path": "res://assets/city/blocks/block_6_-2.glb",
       "center": [
         650,
-        3.8667,
+        4.9888014793396,
         -150
       ],
       "triangles": 1387,
-      "bytes": 184956,
+      "bytes": 184960,
       "manifest": "res://assets/city/manifests/block_6_-2.json",
       "building_count": 4
     },
@@ -1944,11 +5987,11 @@
       "path": "res://assets/city/blocks/block_6_-3.glb",
       "center": [
         650,
-        1.1676,
+        2.2808516025543213,
         -250
       ],
       "triangles": 2436,
-      "bytes": 379652,
+      "bytes": 379548,
       "manifest": "res://assets/city/manifests/block_6_-3.json",
       "building_count": 3
     },
@@ -1957,24 +6000,76 @@
       "path": "res://assets/city/blocks/block_6_1.glb",
       "center": [
         650,
-        11.6904,
+        3.8791234493255615,
         150
       ],
       "triangles": 58137,
-      "bytes": 9520452,
+      "bytes": 9556124,
       "manifest": "res://assets/city/manifests/block_6_1.json",
       "building_count": 2
+    },
+    {
+      "name": "block_6_10",
+      "path": "res://assets/city/blocks/block_6_10.glb",
+      "center": [
+        650,
+        54.727073669433594,
+        1050
+      ],
+      "triangles": 5019,
+      "bytes": 758380,
+      "manifest": "res://assets/city/manifests/block_6_10.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_6_11",
+      "path": "res://assets/city/blocks/block_6_11.glb",
+      "center": [
+        650,
+        82.95784759521484,
+        1150
+      ],
+      "triangles": 7112,
+      "bytes": 1107428,
+      "manifest": "res://assets/city/manifests/block_6_11.json",
+      "building_count": 13
+    },
+    {
+      "name": "block_6_12",
+      "path": "res://assets/city/blocks/block_6_12.glb",
+      "center": [
+        650,
+        122.21003723144531,
+        1250
+      ],
+      "triangles": 11870,
+      "bytes": 1776616,
+      "manifest": "res://assets/city/manifests/block_6_12.json",
+      "building_count": 15
+    },
+    {
+      "name": "block_6_13",
+      "path": "res://assets/city/blocks/block_6_13.glb",
+      "center": [
+        650,
+        147.30404663085938,
+        1350
+      ],
+      "triangles": 4486,
+      "bytes": 676292,
+      "manifest": "res://assets/city/manifests/block_6_13.json",
+      "building_count": 5
     },
     {
       "name": "block_6_2",
       "path": "res://assets/city/blocks/block_6_2.glb",
       "center": [
         650,
-        15.3514,
+        3.8234639167785645,
         250
       ],
-      "triangles": 39482,
-      "bytes": 6193388,
+      "triangles": 39986,
+      "bytes": 6271716,
       "manifest": "res://assets/city/manifests/block_6_2.json",
       "building_count": 6
     },
@@ -1983,11 +6078,11 @@
       "path": "res://assets/city/blocks/block_6_3.glb",
       "center": [
         650,
-        18.8542,
+        3.5982463359832764,
         350
       ],
-      "triangles": 4225,
-      "bytes": 668328,
+      "triangles": 4226,
+      "bytes": 668492,
       "manifest": "res://assets/city/manifests/block_6_3.json",
       "building_count": 4
     },
@@ -1996,24 +6091,24 @@
       "path": "res://assets/city/blocks/block_6_4.glb",
       "center": [
         650,
-        21.183499785,
+        4.652547359466553,
         450
       ],
-      "triangles": 1322,
-      "bytes": 211140,
+      "triangles": 1256,
+      "bytes": 200960,
       "manifest": "res://assets/city/manifests/block_6_4.json",
-      "building_count": 3
+      "building_count": 2
     },
     {
       "name": "block_6_5",
       "path": "res://assets/city/blocks/block_6_5.glb",
       "center": [
         650,
-        21.183499785,
+        4.606313228607178,
         550
       ],
-      "triangles": 3308,
-      "bytes": 512492,
+      "triangles": 3495,
+      "bytes": 542480,
       "manifest": "res://assets/city/manifests/block_6_5.json",
       "building_count": 4
     },
@@ -2022,12 +6117,51 @@
       "path": "res://assets/city/blocks/block_6_6.glb",
       "center": [
         650,
-        21.183499785,
+        10.364911079406738,
         650
       ],
-      "triangles": 2607,
-      "bytes": 402776,
+      "triangles": 4422,
+      "bytes": 690052,
       "manifest": "res://assets/city/manifests/block_6_6.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_6_7",
+      "path": "res://assets/city/blocks/block_6_7.glb",
+      "center": [
+        650,
+        46.73543930053711,
+        750
+      ],
+      "triangles": 46,
+      "bytes": 7204,
+      "manifest": "res://assets/city/manifests/block_6_7.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_6_8",
+      "path": "res://assets/city/blocks/block_6_8.glb",
+      "center": [
+        650,
+        55.28300476074219,
+        850
+      ],
+      "triangles": 6280,
+      "bytes": 932916,
+      "manifest": "res://assets/city/manifests/block_6_8.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_6_9",
+      "path": "res://assets/city/blocks/block_6_9.glb",
+      "center": [
+        650,
+        46.97100067138672,
+        950
+      ],
+      "triangles": 7754,
+      "bytes": 1218820,
+      "manifest": "res://assets/city/manifests/block_6_9.json",
       "building_count": 2
     },
     {
@@ -2035,11 +6169,11 @@
       "path": "res://assets/city/blocks/block_7_-1.glb",
       "center": [
         750,
-        6.363,
+        6.880878448486328,
         -50
       ],
       "triangles": 11400,
-      "bytes": 1811656,
+      "bytes": 1811240,
       "manifest": "res://assets/city/manifests/block_7_-1.json",
       "building_count": 2
     },
@@ -2048,11 +6182,11 @@
       "path": "res://assets/city/blocks/block_7_-2.glb",
       "center": [
         750,
-        3.657899965,
+        5.219791889190674,
         -150
       ],
       "triangles": 5034,
-      "bytes": 729508,
+      "bytes": 728672,
       "manifest": "res://assets/city/manifests/block_7_-2.json",
       "building_count": 7
     },
@@ -2061,24 +6195,50 @@
       "path": "res://assets/city/blocks/block_7_-3.glb",
       "center": [
         750,
-        1.041600051,
+        1.2999992370605469,
         -250
       ],
       "triangles": 1916,
-      "bytes": 303624,
+      "bytes": 303628,
       "manifest": "res://assets/city/manifests/block_7_-3.json",
       "building_count": 1
+    },
+    {
+      "name": "block_7_10",
+      "path": "res://assets/city/blocks/block_7_10.glb",
+      "center": [
+        750,
+        54.89356231689453,
+        1050
+      ],
+      "triangles": 10841,
+      "bytes": 1682724,
+      "manifest": "res://assets/city/manifests/block_7_10.json",
+      "building_count": 6
+    },
+    {
+      "name": "block_7_11",
+      "path": "res://assets/city/blocks/block_7_11.glb",
+      "center": [
+        750,
+        79.99800109863281,
+        1150
+      ],
+      "triangles": 34829,
+      "bytes": 5595864,
+      "manifest": "res://assets/city/manifests/block_7_11.json",
+      "building_count": 28
     },
     {
       "name": "block_7_2",
       "path": "res://assets/city/blocks/block_7_2.glb",
       "center": [
         750,
-        14.280100322,
+        4.235537528991699,
         250
       ],
       "triangles": 5148,
-      "bytes": 757220,
+      "bytes": 755868,
       "manifest": "res://assets/city/manifests/block_7_2.json",
       "building_count": 2
     },
@@ -2087,37 +6247,37 @@
       "path": "res://assets/city/blocks/block_7_3.glb",
       "center": [
         750,
-        17.907699876,
+        4.966549396514893,
         350
       ],
-      "triangles": 4765,
-      "bytes": 730120,
+      "triangles": 3622,
+      "bytes": 553484,
       "manifest": "res://assets/city/manifests/block_7_3.json",
-      "building_count": 3
+      "building_count": 2
     },
     {
       "name": "block_7_4",
       "path": "res://assets/city/blocks/block_7_4.glb",
       "center": [
         750,
-        20.072199796,
+        4.846267223358154,
         450
       ],
-      "triangles": 4678,
-      "bytes": 721336,
+      "triangles": 6016,
+      "bytes": 926652,
       "manifest": "res://assets/city/manifests/block_7_4.json",
-      "building_count": 5
+      "building_count": 7
     },
     {
       "name": "block_7_5",
       "path": "res://assets/city/blocks/block_7_5.glb",
       "center": [
         750,
-        20.072199796,
+        5.246406555175781,
         550
       ],
-      "triangles": 13210,
-      "bytes": 2072616,
+      "triangles": 13309,
+      "bytes": 2088252,
       "manifest": "res://assets/city/manifests/block_7_5.json",
       "building_count": 4
     },
@@ -2126,24 +6286,63 @@
       "path": "res://assets/city/blocks/block_7_6.glb",
       "center": [
         750,
-        20.072199796,
+        6.423051357269287,
         650
       ],
-      "triangles": 7426,
-      "bytes": 1175756,
+      "triangles": 9072,
+      "bytes": 1441800,
       "manifest": "res://assets/city/manifests/block_7_6.json",
-      "building_count": 2
+      "building_count": 3
+    },
+    {
+      "name": "block_7_7",
+      "path": "res://assets/city/blocks/block_7_7.glb",
+      "center": [
+        750,
+        30.9427433013916,
+        750
+      ],
+      "triangles": 3566,
+      "bytes": 514560,
+      "manifest": "res://assets/city/manifests/block_7_7.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_7_8",
+      "path": "res://assets/city/blocks/block_7_8.glb",
+      "center": [
+        750,
+        35.105003356933594,
+        850
+      ],
+      "triangles": 2212,
+      "bytes": 329320,
+      "manifest": "res://assets/city/manifests/block_7_8.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_7_9",
+      "path": "res://assets/city/blocks/block_7_9.glb",
+      "center": [
+        750,
+        33.47255325317383,
+        950
+      ],
+      "triangles": 6731,
+      "bytes": 1052256,
+      "manifest": "res://assets/city/manifests/block_7_9.json",
+      "building_count": 5
     },
     {
       "name": "block_8_-3",
       "path": "res://assets/city/blocks/block_8_-3.glb",
       "center": [
         850,
-        1.041600051,
+        1.2999999523162842,
         -250
       ],
       "triangles": 2122,
-      "bytes": 338352,
+      "bytes": 338348,
       "manifest": "res://assets/city/manifests/block_8_-3.json",
       "building_count": 1
     },
@@ -2152,7 +6351,7 @@
       "path": "res://assets/city/blocks/block_8_0.glb",
       "center": [
         850,
-        8.774600227,
+        8.087878227233887,
         50
       ],
       "triangles": 55493,
@@ -2161,69 +6360,316 @@
       "building_count": 1
     },
     {
+      "name": "block_8_1",
+      "path": "res://assets/city/blocks/block_8_1.glb",
+      "center": [
+        850,
+        5.956875324249268,
+        150
+      ],
+      "triangles": 78,
+      "bytes": 11352,
+      "manifest": "res://assets/city/manifests/block_8_1.json",
+      "building_count": 1
+    },
+    {
+      "name": "block_8_10",
+      "path": "res://assets/city/blocks/block_8_10.glb",
+      "center": [
+        850,
+        55.66345977783203,
+        1050
+      ],
+      "triangles": 4120,
+      "bytes": 616484,
+      "manifest": "res://assets/city/manifests/block_8_10.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_8_11",
+      "path": "res://assets/city/blocks/block_8_11.glb",
+      "center": [
+        850,
+        80.50122833251953,
+        1150
+      ],
+      "triangles": 4255,
+      "bytes": 622020,
+      "manifest": "res://assets/city/manifests/block_8_11.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_8_12",
+      "path": "res://assets/city/blocks/block_8_12.glb",
+      "center": [
+        850,
+        113.61875915527344,
+        1250
+      ],
+      "triangles": 20118,
+      "bytes": 3143060,
+      "manifest": "res://assets/city/manifests/block_8_12.json",
+      "building_count": 8
+    },
+    {
       "name": "block_8_2",
       "path": "res://assets/city/blocks/block_8_2.glb",
       "center": [
         850,
-        14.280100322,
+        2.2732670307159424,
         250
       ],
-      "triangles": 5687,
-      "bytes": 889164,
+      "triangles": 5888,
+      "bytes": 916212,
       "manifest": "res://assets/city/manifests/block_8_2.json",
-      "building_count": 2
+      "building_count": 4
     },
     {
       "name": "block_8_3",
       "path": "res://assets/city/blocks/block_8_3.glb",
       "center": [
         850,
-        17.907699876,
+        3.8078935146331787,
         350
       ],
-      "triangles": 60,
-      "bytes": 9172,
+      "triangles": 182,
+      "bytes": 25816,
       "manifest": "res://assets/city/manifests/block_8_3.json",
-      "building_count": 1
+      "building_count": 2
     },
     {
       "name": "block_8_4",
       "path": "res://assets/city/blocks/block_8_4.glb",
       "center": [
         850,
-        20.072199796,
+        3.242565631866455,
         450
       ],
-      "triangles": 2647,
-      "bytes": 402160,
+      "triangles": 2811,
+      "bytes": 427184,
       "manifest": "res://assets/city/manifests/block_8_4.json",
-      "building_count": 1
+      "building_count": 2
     },
     {
       "name": "block_8_5",
       "path": "res://assets/city/blocks/block_8_5.glb",
       "center": [
         850,
-        20.072199796,
+        3.932549238204956,
         550
       ],
-      "triangles": 562,
-      "bytes": 82072,
+      "triangles": 616,
+      "bytes": 88548,
       "manifest": "res://assets/city/manifests/block_8_5.json",
-      "building_count": 1
+      "building_count": 2
     },
     {
       "name": "block_8_6",
       "path": "res://assets/city/blocks/block_8_6.glb",
       "center": [
         850,
-        20.072199796,
+        5.937087535858154,
         650
       ],
-      "triangles": 184019,
-      "bytes": 30668932,
+      "triangles": 197619,
+      "bytes": 32828944,
       "manifest": "res://assets/city/manifests/block_8_6.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_8_7",
+      "path": "res://assets/city/blocks/block_8_7.glb",
+      "center": [
+        850,
+        21.650842666625977,
+        750
+      ],
+      "triangles": 28949,
+      "bytes": 4666880,
+      "manifest": "res://assets/city/manifests/block_8_7.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_8_8",
+      "path": "res://assets/city/blocks/block_8_8.glb",
+      "center": [
+        850,
+        24.086212158203125,
+        850
+      ],
+      "triangles": 22852,
+      "bytes": 3749904,
+      "manifest": "res://assets/city/manifests/block_8_8.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_8_9",
+      "path": "res://assets/city/blocks/block_8_9.glb",
+      "center": [
+        850,
+        31.724946975708008,
+        950
+      ],
+      "triangles": 6034,
+      "bytes": 953904,
+      "manifest": "res://assets/city/manifests/block_8_9.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_9_-1",
+      "path": "res://assets/city/blocks/block_9_-1.glb",
+      "center": [
+        950,
+        4.917520999908447,
+        -50
+      ],
+      "triangles": 142,
+      "bytes": 21416,
+      "manifest": "res://assets/city/manifests/block_9_-1.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_9_-2",
+      "path": "res://assets/city/blocks/block_9_-2.glb",
+      "center": [
+        950,
+        1.2999999523162842,
+        -150
+      ],
+      "triangles": 20932,
+      "bytes": 3357612,
+      "manifest": "res://assets/city/manifests/block_9_-2.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_9_10",
+      "path": "res://assets/city/blocks/block_9_10.glb",
+      "center": [
+        950,
+        39.97124481201172,
+        1050
+      ],
+      "triangles": 1466,
+      "bytes": 215436,
+      "manifest": "res://assets/city/manifests/block_9_10.json",
+      "building_count": 7
+    },
+    {
+      "name": "block_9_11",
+      "path": "res://assets/city/blocks/block_9_11.glb",
+      "center": [
+        950,
+        79.72171020507812,
+        1150
+      ],
+      "triangles": 7852,
+      "bytes": 1184668,
+      "manifest": "res://assets/city/manifests/block_9_11.json",
+      "building_count": 9
+    },
+    {
+      "name": "block_9_12",
+      "path": "res://assets/city/blocks/block_9_12.glb",
+      "center": [
+        950,
+        106.37299346923828,
+        1250
+      ],
+      "triangles": 8447,
+      "bytes": 1288240,
+      "manifest": "res://assets/city/manifests/block_9_12.json",
+      "building_count": 8
+    },
+    {
+      "name": "block_9_13",
+      "path": "res://assets/city/blocks/block_9_13.glb",
+      "center": [
+        950,
+        156.48406982421875,
+        1350
+      ],
+      "triangles": 2136,
+      "bytes": 339160,
+      "manifest": "res://assets/city/manifests/block_9_13.json",
       "building_count": 1
+    },
+    {
+      "name": "block_9_3",
+      "path": "res://assets/city/blocks/block_9_3.glb",
+      "center": [
+        950,
+        2.7275073528289795,
+        350
+      ],
+      "triangles": 6605,
+      "bytes": 1019160,
+      "manifest": "res://assets/city/manifests/block_9_3.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_9_4",
+      "path": "res://assets/city/blocks/block_9_4.glb",
+      "center": [
+        950,
+        3.461190700531006,
+        450
+      ],
+      "triangles": 7742,
+      "bytes": 1208864,
+      "manifest": "res://assets/city/manifests/block_9_4.json",
+      "building_count": 3
+    },
+    {
+      "name": "block_9_5",
+      "path": "res://assets/city/blocks/block_9_5.glb",
+      "center": [
+        950,
+        4.753956317901611,
+        550
+      ],
+      "triangles": 34200,
+      "bytes": 5488732,
+      "manifest": "res://assets/city/manifests/block_9_5.json",
+      "building_count": 4
+    },
+    {
+      "name": "block_9_6",
+      "path": "res://assets/city/blocks/block_9_6.glb",
+      "center": [
+        950,
+        5.599279403686523,
+        650
+      ],
+      "triangles": 1623,
+      "bytes": 258968,
+      "manifest": "res://assets/city/manifests/block_9_6.json",
+      "building_count": 2
+    },
+    {
+      "name": "block_9_8",
+      "path": "res://assets/city/blocks/block_9_8.glb",
+      "center": [
+        950,
+        17.195419311523438,
+        850
+      ],
+      "triangles": 18325,
+      "bytes": 2942868,
+      "manifest": "res://assets/city/manifests/block_9_8.json",
+      "building_count": 5
+    },
+    {
+      "name": "block_9_9",
+      "path": "res://assets/city/blocks/block_9_9.glb",
+      "center": [
+        950,
+        32.712066650390625,
+        950
+      ],
+      "triangles": 6869,
+      "bytes": 1080232,
+      "manifest": "res://assets/city/manifests/block_9_9.json",
+      "building_count": 4
     }
   ]
 }

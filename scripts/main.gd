@@ -38,6 +38,8 @@ var races_played := 0
 var save_path := "user://garage.cfg"
 var capture_mode := ""
 var capture_at := 0.0
+var fps_log := false
+var fps_clock := 0.0
 var route_guide: RouteGuide
 var trams: AmbientTrams
 var express_mode := false
@@ -104,12 +106,7 @@ func _ready():
 	camera.current = true
 	camera.position = player.position+Vector3(-11.5,7.0,-13.0)
 	camera.look_at(player.position+Vector3(0,1.7,0))
-	for i in D.STOP_POS.size():
-		var stop := BusStopVisual.new()
-		stop.stop_id = i
-		add_child(stop)
-		stop.position = D.STOP_POS[i]
-		stops.append(stop)
+	rebuild_stop_visuals()
 	route_guide = RouteGuide.new()
 	add_child(route_guide)
 	race.begin()
@@ -143,6 +140,7 @@ func _ready():
 	var args := OS.get_cmdline_user_args()
 	for arg in args:
 		if arg.begins_with("--capture="): capture_mode = arg.trim_prefix("--capture=")
+		if arg == "--fps-log": fps_log = true
 	for arg in args:
 		if arg.begins_with("--hour="): render.hour = float(arg.trim_prefix("--hour="))
 	if "--free-roam" in args:
@@ -164,7 +162,11 @@ func _ready():
 			var i := int(v[0])
 			var t: Vector3 = D.stop_tangent(i)*(1.0 if v.size()<5 else -1.0)
 			var at: Vector3 = D.STOP_POS[i]
-			fixed_view = [at-t*float(v[1])+Vector3(0,float(v[2]),0),at+t*float(v[3])+Vector3(0,float(v[2])*0.6,0)]
+			var eye: Vector3 = at-t*float(v[1])
+			var look: Vector3 = at+t*float(v[3])
+			eye.y = maxf(D.road_height(eye),at.y-2.0)+float(v[2])
+			look.y = D.road_height(look)+float(v[2])*0.6
+			fixed_view = [eye,look]
 			player.reset_at(at,atan2(-t.x,-t.z))
 	if "--showcase" in args:
 		start_race()
@@ -267,6 +269,11 @@ func _process(delta: float):
 	update_camera(delta)
 	route_guide.visible = state in ["race","countdown"] and not show_map
 	hud.queue_redraw()
+	if fps_log:
+		fps_clock += delta
+		if fps_clock > 3.0:
+			fps_clock = 0.0
+			print("FPS ",Engine.get_frames_per_second()," draw_calls ",RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)," prims ",RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 	if not capture_mode.is_empty() and elapsed > 2:
 		capture_at += delta
 		if capture_at > .3:
@@ -276,6 +283,24 @@ func _process(delta: float):
 			print("CAPTURE_SAVED ",capture_mode)
 			capture_mode = ""
 			get_tree().quit()
+
+func rebuild_stop_visuals():
+	for stop in stops:
+		remove_child(stop)
+		stop.queue_free()
+	stops.clear()
+	for i in D.STOP_POS.size():
+		var stop := BusStopVisual.new()
+		stop.stop_id = i
+		add_child(stop)
+		stop.position = D.STOP_POS[i]
+		stops.append(stop)
+
+func nearest_stop(at: Vector3) -> int:
+	var best := 0
+	for i in D.STOP_POS.size():
+		if at.distance_squared_to(D.STOP_POS[i])<at.distance_squared_to(D.STOP_POS[best]): best=i
+	return best
 
 func start_free_roam():
 	start_race(true)
@@ -299,6 +324,9 @@ func clock_label() -> String:
 func start_race(roam := false):
 	free_roam = roam
 	race.free_roam = roam
+	if D.roam_set != roam or stops.size() != D.STOP_POS.size():
+		D.use_stop_set(roam)
+		rebuild_stop_visuals()
 	render.set_mode(render_pref["roam" if roam else "race"])
 	race.dispatch_enabled = not roam
 	roam_banked = 0
@@ -338,6 +366,7 @@ func start_race(roam := false):
 	countdown = 3
 	state = "countdown"
 	if roam:
+		selected_stop = nearest_stop(player.position)
 		countdown = 0
 		state = "race"
 		race.active = true
@@ -631,6 +660,10 @@ func return_to_title():
 		free_roam = false
 		race.free_roam = false
 		render.set_mode(render_pref.race)
+		D.use_stop_set(false)
+		rebuild_stop_visuals()
+		race.begin(capacity())
+		race.active = false
 	state = "title"
 	race.active = false
 	player.enabled = false

@@ -10,6 +10,10 @@ uniform int pattern = 0; // 0 plain, 1 asphalt, 2 paving, 3 hillside, 4 paint, 5
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 emission_color : source_color = vec3(0.0);
 uniform float emission_energy = 0.0;
+// Optional survey orthophoto (pattern 3 ground): its vegetation is used as-is,
+// while built-up ground (roofs, roads, cars in the photo) becomes paving.
+uniform bool use_ortho = false;
+uniform sampler2D ortho : source_color, filter_linear_mipmap_anisotropic;
 
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -57,12 +61,25 @@ void fragment() {
 		// Hillside: vegetation on gentle slopes, shotcrete ("chunam") on steep cuts.
 		float slope = 1.0 - clamp(normalize(wnrm).y, 0.0, 1.0);
 		float n = fbm(p * 0.08);
-		vec3 green = mix(vec3(0.09, 0.15, 0.06), vec3(0.20, 0.26, 0.10), n);
-		vec3 chunam = vec3(0.55, 0.53, 0.47) * (0.85 + 0.25 * fbm(p * 0.5));
-		vec3 paved = vec3(0.40, 0.39, 0.36) * (0.85 + 0.25 * fbm(p * 0.7));
+		vec3 green = mix(vec3(0.035, 0.06, 0.025), vec3(0.08, 0.11, 0.04), n);
+		// Linear albedos, matching the sRGB-converted uniforms of the other surfaces.
+		vec3 chunam = vec3(0.30, 0.29, 0.25) * (0.85 + 0.25 * fbm(p * 0.5));
+		vec3 paved = vec3(0.17, 0.165, 0.15) * (0.85 + 0.25 * fbm(p * 0.7));
 		col = mix(paved, green, smoothstep(0.08, 0.16, slope));
 		col = mix(col, chunam, smoothstep(0.42, 0.58, slope));
-		col = mix(col, vec3(0.42, 0.40, 0.36), smoothstep(0.62, 0.72, fbm(p * 0.03 + 7.0)) * 0.5);
+		col = mix(col, vec3(0.18, 0.17, 0.15), smoothstep(0.62, 0.72, fbm(p * 0.03 + 7.0)) * 0.5);
+		if (use_ortho) {
+			vec3 photo = texture(ortho, UV).rgb;
+			vec3 soft = textureLod(ortho, UV, 5.0).rgb; // no road paint or cars at this mip
+			// HK canopy is olive: green well above blue, close to red (measured on the sheets).
+			float veg = smoothstep(1.08, 1.25, photo.g / max(photo.b, 0.002)) * smoothstep(0.85, 0.95, photo.g / max(photo.r, 0.002));
+			float soft_veg = smoothstep(1.05, 1.2, soft.g / max(soft.b, 0.002)) * smoothstep(0.82, 0.92, soft.g / max(soft.r, 0.002));
+			float shade = clamp(dot(soft, vec3(0.3, 0.55, 0.15)) / 0.12, 0.7, 1.15);
+			float steep = smoothstep(0.5, 0.7, slope);
+			vec3 cut = mix(chunam, green, soft_veg); // steep: shotcrete or scrub, by the photo
+			vec3 built = mix(paved * shade, cut, smoothstep(0.42, 0.58, slope));
+			col = mix(built, photo, veg * (1.0 - steep));
+		}
 		r = 0.95;
 	} else if (pattern == 4) {
 		col *= 0.9 + 0.15 * vnoise(p * 6.0);

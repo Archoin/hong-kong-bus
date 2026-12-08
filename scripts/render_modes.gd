@@ -10,6 +10,7 @@ const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
 const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
+const SIGN_SHADER := preload("res://assets/shaders/pbr_sign.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
 const LAMP_POOL := 40
@@ -17,7 +18,7 @@ const LAMP_POOL := 40
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
 	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"475659": {"albedo": Color(0.085, 0.085, 0.09), "rough": 0.9, "pattern": 1},
+	"475659": {"albedo": Color(0.11, 0.105, 0.10), "rough": 0.9, "pattern": 1},
 	"4d6260": {"albedo": Color(0.09, 0.085, 0.085), "rough": 0.9, "pattern": 1},
 	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
 	"b4ab95": {"albedo": Color(0.52, 0.47, 0.42), "rough": 0.88, "pattern": 2},
@@ -198,10 +199,12 @@ func _apply_pbr():
 		plane.subdivide_depth = 32
 		_water_plane.mesh = plane
 		_water_plane.material_override = _water
-		_water_plane.position = Vector3(0, -0.5, -4480)
+		_water_plane.position = Vector3(-280, preload("res://scripts/district.gd").water_level()-0.25, -3000)
 		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_water_plane)
 	_water_plane.visible = true
+	_ensure_signs()
+	for node in _signs: node.visible = true
 	_ensure_lamps()
 	_update_time()
 	_update_lamps()
@@ -224,6 +227,7 @@ func _apply_classic():
 	_env_node.environment = _classic_env
 	for property in _classic_sun: _sun.set(property,_classic_sun[property])
 	if _water_plane: _water_plane.visible = false
+	for node in _signs: node.visible = false
 	for lamp in _lamps: lamp.visible = false
 
 func _on_node_added(node: Node):
@@ -256,6 +260,10 @@ func _convert(node: GeometryInstance3D):
 		else:
 			node.material_override = _pbr_from(node.multimesh.mesh.surface_get_material(0) if node.multimesh and node.multimesh.mesh else null, 0.75)
 		return
+	if node is MeshInstance3D and name.begins_with("Surface_terrain_") and node.has_meta("ortho"):
+		_converted[node.get_instance_id()] = {"override":node.material_override}
+		node.material_override = _ortho_material(String(node.get_meta("ortho")))
+		return
 	if node is MeshInstance3D and name.begins_with("Surface_"):
 		var key := name.trim_prefix("Surface_")
 		if _surfaces.has(key):
@@ -278,6 +286,22 @@ func _convert(node: GeometryInstance3D):
 				node.set_surface_override_material(i,converted)
 				changed = true
 		if changed: _converted[node.get_instance_id()] = {"surfaces":saved}
+
+# Survey orthophoto (about 18 cm/px) draped on the bare-earth ground: real park
+# lawns, hillside woodland, pitches and plazas wherever roads don't cover it.
+var _orthos := {}
+func _ortho_material(path: String) -> Material:
+	if _orthos.has(path): return _orthos[path]
+	var m := ShaderMaterial.new()
+	m.shader = SURFACE_SHADER
+	m.set_shader_parameter("pattern", 3)
+	m.set_shader_parameter("albedo", Color(0.3, 0.3, 0.28))
+	m.set_shader_parameter("roughness", 0.95)
+	m.set_shader_parameter("use_ortho", true)
+	m.set_shader_parameter("ortho", load(path))
+	_orthos[path] = m
+	_surfaces["ortho:"+path] = m # receives wet updates with the other surfaces
+	return m
 
 func _is_survey_block(node: Node) -> bool:
 	var parent := node.get_parent()
@@ -306,6 +330,43 @@ func _pbr_from(source: Material, roughness: float) -> Material:
 	_cache[source] = result
 	return result
 
+# --- shop signs -------------------------------------------------------------
+
+var _signs: Array[MultiMeshInstance3D] = []
+var _sign_material_list: Array = []
+func _ensure_signs():
+	if not _signs.is_empty() or not FileAccess.file_exists("res://assets/map_data/signs.json"): return
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/signs.json"))
+	var atlas: Texture2D = load(data.atlas)
+	# Vertical cantilevers (8 cells, top half) and horizontal fascias (4 x 8 cells, bottom half).
+	for kind in 2:
+		var rows: Array = data.signs.filter(func(r): return int(r.k) == kind)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		var quad := QuadMesh.new()
+		mm.mesh = quad
+		mm.instance_count = rows.size()
+		for i in rows.size():
+			var r: Dictionary = rows[i]
+			var basis := Basis(Vector3.UP, float(r.yaw)).scaled(Vector3(float(r.w), float(r.h), 1))
+			mm.set_instance_transform(i, Transform3D(basis, Vector3(r.p[0], r.p[1], r.p[2])))
+			var c := int(r.cell)
+			var origin := Vector2((c % 8) * 0.125, 0.0) if kind == 0 else Vector2((c % 4) * 0.25, 0.5 + (c / 4) * 0.0625)
+			mm.set_instance_custom_data(i, Color(origin.x, origin.y, 1.0 if r.lit else 0.0, fmod(i * 0.6180339, 1.0)))
+		var m := ShaderMaterial.new()
+		m.shader = SIGN_SHADER
+		m.set_shader_parameter("atlas", atlas)
+		m.set_shader_parameter("cell_size", Vector2(0.125, 0.5) if kind == 0 else Vector2(0.25, 0.0625))
+		var node := MultiMeshInstance3D.new()
+		node.name = "ShopSigns%d" % kind
+		node.multimesh = mm
+		node.material_override = m
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+		_signs.append(node)
+		_sign_material_list.append(m)
+
 # --- time of day ------------------------------------------------------------
 
 func sun_vector(at_hour: float) -> Vector3:
@@ -326,18 +387,18 @@ func _update_time():
 	var dir := sun_vector(hour)
 	var e := rad_to_deg(asin(clampf(dir.y,-1,1)))
 	_night = 1.0-smoothstep(-5.0,6.0,e)
-	_sky.sky_top_color = _blend(e,Color(0.012,0.02,0.05),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.28,0.47,0.76))
-	_sky.sky_horizon_color = _blend(e,Color(0.16,0.11,0.10),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.70,0.77,0.84))
+	_sky.sky_top_color = _blend(e,Color(0.012,0.02,0.05),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.34,0.49,0.70))
+	_sky.sky_horizon_color = _blend(e,Color(0.24,0.16,0.13),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.78,0.80,0.80))
 	_sky.ground_horizon_color = _sky.sky_horizon_color
 	_sky.ground_bottom_color = _blend(e,Color(0.02,0.02,0.03),Color(0.10,0.10,0.12),Color(0.25,0.22,0.2),Color(0.32,0.33,0.34))
 	_sky.sun_angle_max = 10.0
 	_sky.sky_energy_multiplier = lerpf(1.0,0.6,_night)
-	var fog := _blend(e,Color(0.10,0.085,0.08),Color(0.34,0.30,0.34),Color(0.86,0.70,0.56),Color(0.70,0.75,0.80))
+	var fog := _blend(e,Color(0.10,0.085,0.08),Color(0.34,0.30,0.34),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
 	_pbr_env.fog_light_color = fog
-	_pbr_env.fog_density = lerpf(0.00042,0.0009,_night)
-	_pbr_env.ambient_light_sky_contribution = lerpf(1.0,0.45,_night)
-	_pbr_env.ambient_light_color = Color(0.32,0.27,0.25)
-	_pbr_env.ambient_light_energy = lerpf(1.0,0.5,_night)
+	_pbr_env.fog_density = lerpf(0.00026,0.0007,_night)
+	_pbr_env.ambient_light_sky_contribution = lerpf(0.6,0.45,_night)
+	_pbr_env.ambient_light_color = Color(0.42,0.33,0.27).lerp(Color(0.62,0.58,0.52),1.0-_night)
+	_pbr_env.ambient_light_energy = lerpf(1.0,0.85,_night) # city glow off low cloud
 	_pbr_env.tonemap_exposure = lerpf(1.0,1.25,_night)
 	_pbr_env.glow_intensity = lerpf(0.3,0.55,_night)
 	if e > -4.0:
@@ -356,6 +417,7 @@ func _update_time():
 	_building.set_shader_parameter("wet",wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
+	for m in _sign_material_list: m.set_shader_parameter("night",_night*(1.0 if hour>=17.5 or hour<1.5 else 0.6))
 	_lamp_material.emission_energy_multiplier = 4.0*_night
 
 func _lit_fraction(h: float) -> float:
@@ -373,7 +435,7 @@ func _ensure_lamps():
 	for i in LAMP_POOL:
 		var light := OmniLight3D.new()
 		light.light_color = Color(1.0,0.80,0.58)
-		light.omni_range = 28.0
+		light.omni_range = 34.0
 		light.omni_attenuation = 1.4
 		light.light_energy = 0.0
 		light.shadow_enabled = false
@@ -397,5 +459,5 @@ func _update_lamps():
 		if k < order.size():
 			lamp.visible = true
 			lamp.global_position = _lamp_positions[int(order[k].y)]-Vector3(0,0.5,0)
-			lamp.light_energy = 5.0*_night
+			lamp.light_energy = 11.0*_night
 		else: lamp.visible = false

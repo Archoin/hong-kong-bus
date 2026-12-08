@@ -52,3 +52,25 @@ Fetched with `tools/city/fetch_landsd.sh` (sequential, resumable `curl -C -`, de
 | 11-SW-8D | 62,820,813 | 776 | 20260828 | `790818dbabd98e1681aadf7e3a54eee8f8fb79ccb898192a36dd4840eb0eb949` |
 
 Six sheets in total: 3,526 building glTFs (762 in 8A). Do not re-download; the zips are tracked with Git LFS.
+
+## Kennedy Town → Wan Chai sheets (2026-12-08)
+
+Owner approved expanding free roam to Kennedy Town → Wan Chai. Fetched with `tools/city/fetch_landsd.sh`
+(retries capped at 5). Three source glTFs inside the Lands Department zips are zero-filled and unreadable;
+`landsd_index.py` skips them with a message (7A `B317931643301063C0`, `B317931646001063C0`; 7C `B317931602601063C0`).
+Each sheet's `TERRAIN(TB)` mesh and orthophoto are also used now (`tools/city/landsd_terrain.py`):
+bare-earth heights on a 2 m grid (`terrain_heights.bin`) and 4096 px orthophotos in `assets/city/ortho/`.
+
+| Sheet | Bytes | Buildings | SHA-256 |
+|---|---|---|---|
+| 11-SW-6D | 55,519,348 | 321 | `f84050539975abd9e55619713ba0e916425c762ba43cc5aed6eaefa51b1c445c` |
+| 11-SW-7A | 40,286,881 | 292 | `39ae5c05cb5c1a64f46b88d5aeb0ed023773c26976cc62eb01369b956f7f4076` |
+| 11-SW-7C | 64,712,109 | 188 | `af461bd84316e34af3241336cd15fa0e04a1180c727edbc8a1f3244f23163660` |
+| 11-SW-9A | 25,099,816 | 15 | `70381e84589c337b32761a34cb1665d40ff3023002b3caf1dc8e90f92d7ff166` |
+| 11-SW-9C | 46,583,229 | 70 | `7c119f0274c2273432399cebab701e8d0f7980377999f3ec4b5cca9c2050ec74` |
+| 11-SW-9D | 40,964,810 | 57 | `40d989c9476358a9a178be4036e55893cd42f287ca6b3aafc773327a0c5a19b0` |
+| 11-SW-13B | 56,690,289 | 342 | `ccfb5c33f76cdc8a46e3c16097e623c937122fad48b9e066b16c2b814370a465` |
+| 11-SW-14A | 57,213,855 | 204 | `7d0e35d9e634b02c7eee6f8568b16a18c44b2c5411974d32f268d43bce58abff` |
+| 11-SW-14B | 52,125,127 | 725 | `e20ce87818d3d76dcd9cc09fca34241823f0aea35b4d431dcca186fe45f95a0b` |
+
+Fifteen sheets in total: 5,740 indexed buildings, 5,738 built into 513 blocks.

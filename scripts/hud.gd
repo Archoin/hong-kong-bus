@@ -357,7 +357,9 @@ func map_draw(rect: Rect2, large: bool):
 			for point in building.points: polygon.append(map_point(Vector3(point[0],0,point[1]),rect,true))
 			if polygon.size()>=3: draw_colored_polygon(polygon,Color("3b5b5c"))
 	# Draw the real street graph at the same orientation as the world.
+	var view := bounds.grow(30)
 	for segment in D.road_segments():
+		if not large and not (view.has_point(Vector2(segment.a.x,segment.a.z)) or view.has_point(Vector2(segment.b.x,segment.b.z))): continue
 		var a := map_point(segment.a,rect,large)
 		var b := map_point(segment.b,rect,large)
 		var width: float = maxf(1.5,float(segment.width)/bounds.size.x*rect.size.x)
@@ -407,9 +409,17 @@ func full_map():
 	var map_rect := Rect2(outer.get_center()-map_size*factor*.5,map_size*factor)
 	map_draw(map_rect,true)
 	var counts: Array = game.race.destinations()
-	var row_height := minf(48,540.0/D.STOP_POS.size())
-	for i in D.STOP_POS.size():
-		var y := 145+i*row_height
+	# Large free-roam sets list the stops nearest the bus (plus the pinned one).
+	var ids: Array = range(D.STOP_POS.size())
+	if ids.size()>12:
+		var here: Vector3 = game.player.position
+		ids.sort_custom(func(a,b): return here.distance_squared_to(D.STOP_POS[a])<here.distance_squared_to(D.STOP_POS[b]))
+		ids=ids.slice(0,12)
+		if not game.selected_stop in ids: ids[11]=game.selected_stop
+	var row_height := minf(48,540.0/ids.size())
+	for row in ids.size():
+		var i: int = ids[row]
+		var y := 145+row*row_height
 		var rect := Rect2(980,y,404,row_height-3)
 		card(rect,Color("31545b") if game.selected_stop==i else Color("22444d"),5)
 		draw_circle(Vector2(1002,y+row_height*.46),10,D.STOP_COLORS[i])
@@ -422,8 +432,8 @@ func full_map():
 	button("BACK TO THE STREETS  [M]",Rect2(982,783,402,51),"map",true)
 	txt("Cream arrow: your bus   Coral: rivals   Gold: suggested route",Vector2(55,794),15,MUTED)
 	txt("Esc closes the map; press Esc again for a tea break." if game.free_roam else "The clock keeps running. Esc closes the map; press Esc again for a tea break.",Vector2(55,824),14,MUTED)
-	txt("Map © OpenStreetMap • ODbL 1.0   /   Terrain: Copernicus DEM via Open-Meteo",Vector2(55,836),12,MUTED)
-	txt("3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK",Vector2(55,854),12,MUTED)
+	txt("Map © OpenStreetMap • ODbL 1.0   /   Bus stops: Transport Department via DATA.GOV.HK",Vector2(55,836),12,MUTED)
+	txt("3D buildings, terrain and aerial imagery: © Lands Department, HKSAR Government, via DATA.GOV.HK",Vector2(55,854),12,MUTED)
 
 func garage_screen():
 	draw_rect(Rect2(0,0,1440,900),Color(INK,.91))

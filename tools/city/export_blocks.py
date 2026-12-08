@@ -46,17 +46,19 @@ def cells(poly):
 def main():
     from check_projection import audit_seams
     data=json.loads((ROOT/'assets/map_data/district.json').read_text())
-    grid=json.loads((ROOT/'assets/map_data/height_grid.json').read_text())
+    import numpy as np
+    t=data['terrain'];h=np.fromfile(ROOT/'assets/map_data/terrain_heights.bin',dtype='<f4').reshape(t['nz'],t['nx'])
     def height(x,z):
-        u=(x-grid['origin'][0])/grid['step'];v=(z-grid['origin'][1])/grid['step'];h=grid['heights']
-        i=max(0,min(len(h[0])-2,math.floor(u)));j=max(0,min(len(h)-2,math.floor(v)));u=max(0,min(1,u-i));v=max(0,min(1,v-j))
-        return (h[j][i]*(1-u)+h[j][i+1]*u)*(1-v)+(h[j+1][i]*(1-u)+h[j+1][i+1]*u)*v
+        u=(x-t['origin'][0])/t['step'];v=(z-t['origin'][1])/t['step']
+        i=max(0,min(t['nx']-2,math.floor(u)));j=max(0,min(t['nz']-2,math.floor(v)));u=max(0,min(1,u-i));v=max(0,min(1,v-j))
+        return float((h[j][i]*(1-u)+h[j][i+1]*u)*(1-v)+(h[j+1][i]*(1-u)+h[j+1][i+1]*u)*v)
     rows=[(s,r) for s in SHEETS for r in json.loads((ROOT/f'assets/map_data/landsd_{s}_index.json').read_text())['buildings']]
     polys=[footprint(r) for s,r in rows];kept,seams=audit_seams(rows,polys)
     lines=[LineString([(e['a'][0],e['a'][2]),(e['b'][0],e['b'][2])]) for e in data['edges']]
     roads=unary_union([l.buffer(e['width']/2+.3,cap_style=1) for l,e in zip(lines,data['edges'])]);road_tree=STRtree(lines)
     if 'carriageway' in data:roads=shape(data['carriageway']).buffer(.3)
-    bounds=box(-700,-412,700,412);region=box(-880,-592,880,592)
+    # Driveable region from the importer; a 150 m apron of buildings frames its edge.
+    bounds=Polygon(data['region']).buffer(0);region=bounds.buffer(150).intersection(box(*data['bounds']).buffer(150))
     selected=[i for i in sorted(kept) if polys[i].intersects(region)]
     # Connected parcels split by carriageways; grid splits only oversized components.
     groups=polygons(unary_union([polys[i].buffer(2) for i in selected]).difference(roads))

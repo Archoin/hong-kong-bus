@@ -18,11 +18,18 @@ func build():
 		instance.name=block.name
 		instance.owner=city
 		instance.position=D.vector(block.center)
+		var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
+		# Tall blocks stay on the skyline across the harbour; low ones drop out sooner.
+		var top:=0.0
+		for building in manifest.buildings:top=maxf(top,float(building.get("built_height",building.get("height",20))))
+		for geometry in instance.find_children("*","GeometryInstance3D",true,false):
+			geometry.visibility_range_end=clampf(1400+18*top,1600,7000)
+			geometry.visibility_range_end_margin=120
+			geometry.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		var solid:=StaticBody3D.new()
 		solid.name="BuildingCollision"
 		city.add_child(solid)
 		solid.owner=city
-		var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
 		for building in manifest.buildings:
 			for piece in building.collision_pieces:
 				var vertices:=PackedVector3Array()

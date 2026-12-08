@@ -7,3 +7,11 @@ tools/source/city/**/*.glb filter=lfs diff=lfs merge=lfs -text
 
 assets/city/**/*.res filter=lfs diff=lfs merge=lfs -text
 assets/city/**/*.scn filter=lfs diff=lfs merge=lfs -text
+# Expanded map (2026-12-08): survey orthophotos, terrain grids and large derived map data.
+assets/city/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/map_data/*.bin filter=lfs diff=lfs merge=lfs -text
+assets/map_data/district.json filter=lfs diff=lfs merge=lfs -text
+assets/map_data/height_grid.json filter=lfs diff=lfs merge=lfs -text
+assets/map_data/street_fit.json filter=lfs diff=lfs merge=lfs -text
+tools/source/city/*.npz filter=lfs diff=lfs merge=lfs -text
+tools/map_source/osm_raw/*.osm filter=lfs diff=lfs merge=lfs -text
