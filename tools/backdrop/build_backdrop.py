@@ -10,7 +10,7 @@ import json, math, struct, hashlib, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import minimum_filter
+from scipy.ndimage import maximum_filter, minimum_filter
 from scipy.interpolate import RegularGridInterpolator
 from shapely.geometry import Polygon, Point
 from shapely import constrained_delaunay_triangles
@@ -114,9 +114,15 @@ class Glb:
         path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(out)
 
 
-def terrain_mesh(glb, region, survey, dem_at, extent):
+def terrain_mesh(glb, region, survey, dem_at, extent, built=()):
     x0, z0, x1, z1 = extent
     xs = np.arange(math.ceil(x0 / CELL) * CELL, x1, CELL); zs = np.arange(math.ceil(z0 / CELL) * CELL, z1, CELL)
+    # Low flat DEM with no OSM building near it is mostly blurred coast (typhoon shelters, piers): leave it to the sea.
+    occupied = np.zeros((len(zs), len(xs)), bool)
+    for bx, bz in built:
+        i = int((bx - xs[0]) // CELL); j = int((bz - zs[0]) // CELL)
+        if 0 <= i < len(xs) and 0 <= j < len(zs): occupied[j, i] = True
+    occupied = maximum_filter(occupied, size=5)
     inner = prep(region.buffer(-CELL * 1.5)); sheets = prep(region.buffer(2))
     H = np.zeros((len(zs), len(xs))); surveyed = np.zeros(H.shape, bool)
     for j, z in enumerate(zs):
@@ -137,6 +143,7 @@ def terrain_mesh(glb, region, survey, dem_at, extent):
             corners = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
             hs = [H[b, a] for a, b in corners]
             if max(hs) < 1.6: continue  # harbour
+            if max(hs) < 6.0 and not any(surveyed[b, a] for a, b in corners) and not occupied[j, i]: continue
             if all(surveyed[b, a] for a, b in corners) and inner.contains(Point(xs[i] + CELL / 2, zs[j] + CELL / 2)): continue
             a, b, c, d = (vid(*k) for k in corners)
             idx += [a, c, b, a, d, c]
@@ -168,15 +175,26 @@ def buildings(glb, region, survey, ground_at):
     trees = [ET.parse(f).getroot() for f in sorted(SRC.glob('buildings_*.osm'))]
     nodes = {n.attrib['id']: project(float(n.attrib['lon']), float(n.attrib['lat'])) for t in trees for n in t.findall('node')}
     ways = {w.attrib['id']: w for t in trees for w in t.findall('way')}
-    skip = prep(region.buffer(170))
-    tiles = {}; count = 0
+    # Inside the driveable region the survey owns every building; beyond it, OSM fills
+    # whatever the LandsD sheets did not cover (e.g. the survey ground apron past Wan Chai).
+    inside = prep(region.buffer(10))
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    feet = []
+    for f in sorted((ROOT / 'assets/city/manifests').glob('block_*.json')):
+        for bld in json.loads(f.read_text()).get('buildings', []):
+            g = bld.get('ground_geometry')
+            if isinstance(g, dict): feet.append(shape(g).buffer(0))
+    landsd = prep(unary_union(feet).buffer(6)) if feet else prep(Polygon())
+    tiles = {}; count = 0; built = []
     for w in ways.values():
         tags = {t.attrib['k']: t.attrib['v'] for t in w.findall('tag')}
         if tags.get('building') in ('roof', 'canopy', 'bridge', 'construction', 'ruins', 'no'): continue
         pts = [nodes[n.attrib['ref']] for n in w.findall('nd') if n.attrib['ref'] in nodes]
         if len(pts) < 4: continue
         poly = Polygon(pts).buffer(0)
-        if poly.geom_type != 'Polygon' or poly.area < 25 or skip.contains(poly.centroid): continue
+        if poly.geom_type != 'Polygon' or poly.area < 25 or inside.contains(poly.centroid): continue
+        if landsd.intersects(poly) and landsd.contains(poly.representative_point()): continue
         c = poly.centroid
         seed = int(hashlib.md5(w.attrib['id'].encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
         height = parse_height(tags)
@@ -185,7 +203,7 @@ def buildings(glb, region, survey, ground_at):
         ground = s if s is not None else max(2.5, ground_at(c.x, c.y))
         if ground < 1.6: ground = 3.0
         key = (math.floor(c.x / 500), math.floor(c.y / 500))
-        tiles.setdefault(key, []).append((poly, ground, height, seed)); count += 1
+        tiles.setdefault(key, []).append((poly, ground, height, seed)); count += 1; built.append((c.x, c.y))
     mat = glb.material('backdrop_building', [0.62, 0.6, 0.56, 1], 0.8)
     children = []
     for (tx, tz), rows in sorted(tiles.items()):
@@ -218,7 +236,7 @@ def buildings(glb, region, survey, ground_at):
         m = glb.mesh(pos, nrm, tri.ravel(), mat, uv0, uv1)
         children.append(glb.node(f'block_bd_{tx}_{tz}', children=[glb.node(f'bd_{tx}_{tz}', mesh=m)], translation=[cx, 0.0, cz]))
     print('buildings', count, 'in', len(tiles), 'tiles')
-    return children
+    return children, built
 
 
 def main():
@@ -226,8 +244,8 @@ def main():
     survey = survey_sampler(grid)
     dem_at, ground_at, extent = dem_sampler(dem)
     glb = Glb()
-    kids = [terrain_mesh(glb, region, survey, dem_at, extent)]
-    if list(SRC.glob('buildings_*.osm')): kids += buildings(glb, region, survey, ground_at)
+    blds, built = buildings(glb, region, survey, ground_at) if list(SRC.glob('buildings_*.osm')) else ([], [])
+    kids = [terrain_mesh(glb, region, survey, dem_at, extent, built)] + blds
     root = glb.node('Backdrop', children=kids)
     out = ROOT / 'assets/city/backdrop/backdrop.glb'
     glb.write(out, root); print(out, out.stat().st_size, 'bytes')
