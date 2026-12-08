@@ -22,7 +22,10 @@ class StreetFitTests(unittest.TestCase):
             for row in report['buildings']:
                 self.assertFalse(row['visual_cut'],row['id'])
                 self.assertEqual(row['reoriented_faces'],0,row['id'])
-                self.assertEqual(row['output_triangles'],row['source_triangles']+row['skirt_triangles'])
+                # Only tools/city/headroom_cuts.py may change survey triangles: those
+                # inside carriageway x (road + 5.1 m), replaced by remainder + caps.
+                cut=row.get('headroom_cut') or {'removed_triangles':0,'added_triangles':0}
+                self.assertEqual(row['output_triangles'],row['source_triangles']-cut['removed_triangles']+cut['added_triangles']+row['skirt_triangles'],row['id'])
                 self.assertAlmostEqual(row['built_height'],row['surveyed_height'],delta=.01)
                 total+=1
         self.assertGreaterEqual(total,2500)

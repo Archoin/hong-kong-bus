@@ -92,18 +92,61 @@ func quad(bucket:String,a:Vector3,b:Vector3,c:Vector3,d:Vector3,uv_size:=Vector2
 
 func strip(a:Vector3,b:Vector3,width:float,color:String,lift:=.03):
 	var flat:=Vector3(b.x-a.x,0,b.z-a.z)
+	if flat.length()<.001:return
 	var side:=Vector3.UP.cross(flat.normalized())*width*.5
 	var along_count:=maxi(1,int(ceil(flat.length()/2.0)))
-	var across_count:=maxi(1,int(ceil(width/2.0)))
 	for i in along_count:
 		var begin:=a.lerp(b,float(i)/along_count)
 		var end:=a.lerp(b,float(i+1)/along_count)
-		for j in across_count:
-			var left:=side*lerpf(-1,1,float(j)/across_count)
-			var right:=side*lerpf(-1,1,float(j+1)/across_count)
-			var corners=[begin+left,begin+right,end+right,end+left]
-			for k in 4:corners[k].y=D.road_height(corners[k])+lift
-			quad(color,corners[0],corners[1],corners[2],corners[3])
+		var corners:=[begin-side,begin+side,end+side,end-side]
+		var poly:=PackedVector2Array()
+		for c in corners:poly.append(Vector2(c.x,c.z))
+		drape(color,poly,lift)
+
+# Overlays are cut along the terrain mesh's own 2m cells and diagonals, so every
+# layer lies exactly on the terrain plane plus its lift. Independently triangulated
+# layers drifted up to 0.5m apart on slopes and poked through the road.
+func grid_height(i:int,j:int)->float:
+	var h:Array=data.terrain.heights
+	return float(h[clampi(j,0,h.size()-1)][clampi(i,0,h[0].size()-1)])
+
+func drape(bucket:String,poly:PackedVector2Array,lift:float):
+	var x0:float=data.terrain.x[0]
+	var z0:float=data.terrain.z[0]
+	var lo:=Vector2(INF,INF)
+	var hi:=Vector2(-INF,-INF)
+	for q in poly:
+		lo=Vector2(minf(lo.x,q.x),minf(lo.y,q.y))
+		hi=Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
+	for i in range(int(floor((lo.x-x0)/2.0)),int(floor((hi.x-x0)/2.0))+1):
+		for j in range(int(floor((lo.y-z0)/2.0)),int(floor((hi.y-z0)/2.0))+1):
+			var gx:=x0+i*2.0
+			var gz:=z0+j*2.0
+			var ha:=grid_height(i,j)
+			var hb:=grid_height(i+1,j)
+			var hc:=grid_height(i+1,j+1)
+			var hd:=grid_height(i,j+1)
+			var a:=Vector2(gx,gz)
+			var b:=Vector2(gx+2,gz)
+			var c:=Vector2(gx+2,gz+2)
+			var d:=Vector2(gx,gz+2)
+			# Same diagonal as terrain(): triangles (a,b,c) and (a,c,d).
+			for lower in [true,false]:
+				var tri:=PackedVector2Array([a,b,c]) if lower else PackedVector2Array([a,c,d])
+				for part in Geometry2D.intersect_polygons(poly,tri):
+					if part.size()<3:continue
+					var verts:Array[Vector3]=[]
+					for q in part:
+						var u:=(q.x-gx)/2.0
+						var v:=(q.y-gz)/2.0
+						var y: float = ha+(hb-ha)*u+(hc-hb)*v if lower else ha+(hd-ha)*v+(hc-hd)*u
+						verts.append(Vector3(q.x,y+lift,q.y))
+					for k in range(1,verts.size()-1):
+						var p0:=verts[0]
+						var p1:=verts[k]
+						var p2:=verts[k+1]
+						if (p1-p0).cross(p2-p0).y>0:add_tri(bucket,p0,p2,p1)
+						else:add_tri(bucket,p0,p1,p2)
 
 func beam(a:Vector3,b:Vector3,width:float,color:String):
 	var delta:=b-a
@@ -133,25 +176,6 @@ func terrain():
 		beam(a+Vector3(0,.9,0),b+Vector3(0,.9,0),.13,"566d69")
 		for p in [a,b]:box(p+Vector3(0,.5,0),Vector3(.15,1,.15),"566d69")
 
-func draped_junction(a:Vector3,b:Vector3,c:Vector3):
-	# Split long edges before sampling terrain; large planar fillets cut across hills.
-	var ab:=Vector2(a.x-b.x,a.z-b.z).length_squared()
-	var bc:=Vector2(b.x-c.x,b.z-c.z).length_squared()
-	var ca:=Vector2(c.x-a.x,c.z-a.z).length_squared()
-	if maxf(ab,maxf(bc,ca))>4:
-		if ab>=bc and ab>=ca:
-			var middle:=pos((a.x+b.x)*.5,(a.z+b.z)*.5,.06)
-			draped_junction(a,middle,c);draped_junction(middle,b,c)
-		elif bc>=ca:
-			var middle:=pos((b.x+c.x)*.5,(b.z+c.z)*.5,.06)
-			draped_junction(a,b,middle);draped_junction(a,middle,c)
-		else:
-			var middle:=pos((c.x+a.x)*.5,(c.z+a.z)*.5,.06)
-			draped_junction(a,b,middle);draped_junction(middle,b,c)
-		return
-	if (b-a).cross(c-a).y>0:add_tri("475659",a,c,b)
-	else:add_tri("475659",a,b,c)
-
 func roads():
 	var count:=0
 	for e in D.road_segments():
@@ -160,7 +184,7 @@ func roads():
 		var tangent:=(b-a).normalized()
 		tangent.y=0
 		var left:=Vector3.UP.cross(tangent).normalized()
-		strip(a,b,e.width+3.8,"bdb7a5",.005)
+		strip(a,b,e.width+3.8,"bdb7a5",.02)
 		strip(a,b,e.width,"475659",.06)
 		# Curbs are painted on the union boundary below, never across junctions.
 		if not e.tram and (b-a).length()>6:
@@ -175,10 +199,7 @@ func roads():
 		count+=1
 	for junction in data.get("junctions",[]):
 		for triangle in junction.triangles:
-			var a:=pos(triangle[0][0],triangle[0][1],.06)
-			var b:=pos(triangle[1][0],triangle[1][1],.06)
-			var c:=pos(triangle[2][0],triangle[2][1],.06)
-			draped_junction(a,b,c)
+			drape("475659",PackedVector2Array([Vector2(triangle[0][0],triangle[0][1]),Vector2(triangle[1][0],triangle[1][1]),Vector2(triangle[2][0],triangle[2][1])]),.06)
 	# Static rails and moving trams share the same actual OSM railway spine.
 	var rail_path:Array=D.tram_routes()[0]
 	var pole_distance:=0.0
@@ -201,12 +222,15 @@ func roads():
 		for i in range(way.points.size()-1):
 			var a=pos(way.points[i][0],way.points[i][1])
 			var b=pos(way.points[i+1][0],way.points[i+1][1])
-			strip(a,b,3.6,"b4ab95",.055)
+			strip(a,b,3.6,"b4ab95",.04)
 			if way.steps:
 				var count_steps:=int(a.distance_to(b)/1.4)
 				for j in count_steps:
 					var p:Vector3=a.lerp(b,float(j)/maxi(1,count_steps))
 					var side:=Vector3.UP.cross((b-a).normalized())*1.6
+					# Mapped stairs over a carriageway are footbridges; never paint them on the road.
+					var near:=D._closest(p)
+					if Vector2(p.x-near.point.x,p.z-near.point.z).length()<float(near.edge.width)*.5+.5:continue
 					strip(p-side,p+side,.10,"dbcfad",.09)
 
 

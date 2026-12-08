@@ -453,38 +453,38 @@ fog_enabled = true
 fog_light_color = Color(0.69411767, 0.79607844, 0.7921569, 1)
 fog_density = 0.00065
 
-[node name="SheungWanCentral" type="Node3D" unique_id=907569643]
+[node name="SheungWanCentral" type="Node3D" unique_id=1901799232]
 
-[node name="DistrictCollision" type="StaticBody3D" parent="." unique_id=1973646317]
+[node name="DistrictCollision" type="StaticBody3D" parent="." unique_id=1817241513]
 
-[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="DistrictCollision" unique_id=327749044]
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="DistrictCollision" unique_id=96512884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -504.7545, 6.556716, -356.58023)
 shape = SubResource("BoxShape3D_65csr")
 
-[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="DistrictCollision" unique_id=537785533]
+[node name="@CollisionShape3D@3" type="CollisionShape3D" parent="DistrictCollision" unique_id=981539369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -554.06287, 6.6034117, -356.1238)
 shape = SubResource("BoxShape3D_0lr0p")
 
-[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="DistrictCollision" unique_id=1757954765]
+[node name="@CollisionShape3D@4" type="CollisionShape3D" parent="DistrictCollision" unique_id=1180345730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -626.75336, 6.830018, -346.7618)
 shape = SubResource("BoxShape3D_frwbj")
 
-[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="DistrictCollision" unique_id=1418917498]
+[node name="@CollisionShape3D@32" type="CollisionShape3D" parent="DistrictCollision" unique_id=1196990463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -702, 116.0925, 0)
 shape = SubResource("BoxShape3D_3vjxf")
 
-[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="DistrictCollision" unique_id=1803761037]
+[node name="@CollisionShape3D@33" type="CollisionShape3D" parent="DistrictCollision" unique_id=1952270498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 702, 97.6995, 0)
 shape = SubResource("BoxShape3D_ndtbr")
 
-[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="DistrictCollision" unique_id=2126349343]
+[node name="@CollisionShape3D@34" type="CollisionShape3D" parent="DistrictCollision" unique_id=1078356240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 125.1514, 414)
 shape = SubResource("BoxShape3D_36nba")
 
-[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="DistrictCollision" unique_id=2054150671]
+[node name="@CollisionShape3D@35" type="CollisionShape3D" parent="DistrictCollision" unique_id=799063168]
 shape = ExtResource("1_y5a44")
 
-[node name="@Label3D@5" type="Label3D" parent="." unique_id=1647850541]
+[node name="@Label3D@5" type="Label3D" parent="." unique_id=1687012996]
 transform = Transform3D(-0.9655601, 0, 0.2601801, 0, 1, 0, -0.2601801, 0, -0.9655601, -173.73698, 13.248, -208.95592)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -493,7 +493,7 @@ text = "WESTERN"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@6" type="Label3D" parent="." unique_id=1683998718]
+[node name="@Label3D@6" type="Label3D" parent="." unique_id=2107112567]
 transform = Transform3D(0.87145853, 0, -0.49046916, 0, 1, 0, 0.49046916, 0, 0.87145853, -30.242826, 12.558, -223.1661)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -502,7 +502,7 @@ text = "2"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@7" type="Label3D" parent="." unique_id=1079314479]
+[node name="@Label3D@7" type="Label3D" parent="." unique_id=842438048]
 transform = Transform3D(0.87145853, 0, -0.49046916, 0, 1, 0, 0.49046916, 0, 0.87145853, -34.2878, 12.358, -224.13454)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -511,7 +511,7 @@ text = "FERRY"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@8" type="Label3D" parent="." unique_id=1657939884]
+[node name="@Label3D@8" type="Label3D" parent="." unique_id=380313496]
 transform = Transform3D(0.87145853, 0, -0.49046916, 0, 1, 0, 0.49046916, 0, 0.87145853, -38.492268, 13.058, -227.87787)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -520,7 +520,7 @@ text = "Connaught Road Central"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@9" type="Label3D" parent="." unique_id=1848207664]
+[node name="@Label3D@9" type="Label3D" parent="." unique_id=583055150]
 transform = Transform3D(0.9993668, 0, 0.03557989, 0, 1, 0, -0.03557989, 0, 0.9993668, -569.1575, 4.906, -344.9924)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -529,7 +529,7 @@ text = "3"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@10" type="Label3D" parent="." unique_id=1069781289]
+[node name="@Label3D@10" type="Label3D" parent="." unique_id=1961532519]
 transform = Transform3D(0.9993668, 0, 0.03557989, 0, 1, 0, -0.03557989, 0, 0.9993668, -573.11444, 4.706, -343.7108)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -538,7 +538,7 @@ text = "WATERFRONT"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@11" type="Label3D" parent="." unique_id=119646229]
+[node name="@Label3D@11" type="Label3D" parent="." unique_id=2140949525]
 transform = Transform3D(0.9993668, 0, 0.03557989, 0, 1, 0, -0.03557989, 0, 0.9993668, -578.6536, 5.406, -344.71436)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -547,7 +547,7 @@ text = "Connaught Road West"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@12" type="Label3D" parent="." unique_id=1049996364]
+[node name="@Label3D@12" type="Label3D" parent="." unique_id=947836956]
 transform = Transform3D(-0.995505, 0, 0.09470942, 0, 1, 0, -0.09470942, 0, -0.995505, -616.64716, 11.461, -212.00873)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -556,7 +556,7 @@ text = "Des Voeux Road West"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@13" type="Label3D" parent="." unique_id=1141373519]
+[node name="@Label3D@13" type="Label3D" parent="." unique_id=1797859622]
 transform = Transform3D(-0.94483036, 0, 0.3275601, 0, 1, 0, -0.3275601, 0, -0.94483036, -249.02347, 28.866, -17.332518)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -565,7 +565,7 @@ text = "5"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@14" type="Label3D" parent="." unique_id=1978592568]
+[node name="@Label3D@14" type="Label3D" parent="." unique_id=251756313]
 transform = Transform3D(-0.94483036, 0, 0.3275601, 0, 1, 0, -0.3275601, 0, -0.94483036, -244.87071, 28.665998, -17.099382)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -574,7 +574,7 @@ text = "BONHAM"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@15" type="Label3D" parent="." unique_id=1386847667]
+[node name="@Label3D@15" type="Label3D" parent="." unique_id=1545170026]
 transform = Transform3D(-0.94483036, 0, 0.3275601, 0, 1, 0, -0.3275601, 0, -0.94483036, -240.06723, 29.366, -14.164006)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -583,7 +583,7 @@ text = "Queen's Road Central"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@16" type="Label3D" parent="." unique_id=389742458]
+[node name="@Label3D@16" type="Label3D" parent="." unique_id=2100990538]
 transform = Transform3D(0.7880112, 0, -0.6156609, 0, 1, 0, 0.6156609, 0, 0.7880112, -390.05414, 29.16, 14.282961)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -592,7 +592,7 @@ text = "6"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@17" type="Label3D" parent="." unique_id=1853350831]
+[node name="@Label3D@17" type="Label3D" parent="." unique_id=159490465]
 transform = Transform3D(0.7880112, 0, -0.6156609, 0, 1, 0, 0.6156609, 0, 0.7880112, -393.90805, 28.96, 12.718653)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -601,7 +601,7 @@ text = "HOLLYWOOD"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@18" type="Label3D" parent="." unique_id=1986663383]
+[node name="@Label3D@18" type="Label3D" parent="." unique_id=43557789]
 transform = Transform3D(0.7880112, 0, -0.6156609, 0, 1, 0, 0.6156609, 0, 0.7880112, -397.5033, 29.66, 8.38691)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -610,7 +610,7 @@ text = "Hollywood Road"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@19" type="Label3D" parent="." unique_id=1159027191]
+[node name="@Label3D@19" type="Label3D" parent="." unique_id=994068151]
 transform = Transform3D(0.8502803, 0, -0.5263302, 0, 1, 0, 0.5263302, 0, 0.8502803, -299.18372, 32.024002, 41.61836)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -619,7 +619,7 @@ text = "CAT ST"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@20" type="Label3D" parent="." unique_id=1521441201]
+[node name="@Label3D@20" type="Label3D" parent="." unique_id=674173851]
 transform = Transform3D(0.8502803, 0, -0.5263302, 0, 1, 0, 0.5263302, 0, 0.8502803, -303.22867, 32.724, 37.70321)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -628,7 +628,7 @@ text = "Hollywood Road"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@21" type="Label3D" parent="." unique_id=1033547787]
+[node name="@Label3D@21" type="Label3D" parent="." unique_id=144110924]
 transform = Transform3D(0.8725345, 0, -0.4885525, 0, 1, 0, 0.4885525, 0, 0.8725345, -125.51828, 44.911, 182.75633)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -637,7 +637,7 @@ text = "8"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@22" type="Label3D" parent="." unique_id=1318085239]
+[node name="@Label3D@22" type="Label3D" parent="." unique_id=386964817]
 transform = Transform3D(0.8725345, 0, -0.4885525, 0, 1, 0, 0.4885525, 0, 0.8725345, -129.56535, 44.711, 181.79683)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -646,7 +646,7 @@ text = "MAN MO"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@23" type="Label3D" parent="." unique_id=475059623]
+[node name="@Label3D@23" type="Label3D" parent="." unique_id=1501929433]
 transform = Transform3D(0.8725345, 0, -0.4885525, 0, 1, 0, 0.4885525, 0, 0.8725345, -133.778, 45.411, 178.06277)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -655,7 +655,7 @@ text = "Hollywood Road"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@24" type="Label3D" parent="." unique_id=269811947]
+[node name="@Label3D@24" type="Label3D" parent="." unique_id=143960923]
 transform = Transform3D(0.61500967, 0, -0.78851956, 0, 1, 0, 0.78851956, 0, 0.61500967, 136.87964, 46.224, 303.55017)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -664,7 +664,7 @@ text = "9"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@25" type="Label3D" parent="." unique_id=1916471056]
+[node name="@Label3D@25" type="Label3D" parent="." unique_id=2071847235]
 transform = Transform3D(0.61500967, 0, -0.78851956, 0, 1, 0, 0.78851956, 0, 0.61500967, 133.52069, 46.024, 301.0972)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -673,7 +673,7 @@ text = "PMQ"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@26" type="Label3D" parent="." unique_id=481864712]
+[node name="@Label3D@26" type="Label3D" parent="." unique_id=171976027]
 transform = Transform3D(-0.61375016, 0, 0.78950036, 0, 1, 0, -0.78950036, 0, -0.61375016, 445.19556, 20.749, 171.37607)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -682,7 +682,7 @@ text = "10"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@27" type="Label3D" parent="." unique_id=1790837568]
+[node name="@Label3D@27" type="Label3D" parent="." unique_id=1301749623]
 transform = Transform3D(-0.61375016, 0, 0.78950036, 0, 1, 0, -0.78950036, 0, -0.61375016, 448.55057, 20.549, 173.8344)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -691,7 +691,7 @@ text = "CENTRAL"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@28" type="Label3D" parent="." unique_id=2130321049]
+[node name="@Label3D@28" type="Label3D" parent="." unique_id=1908306469]
 transform = Transform3D(-0.61375016, 0, 0.78950036, 0, 1, 0, -0.78950036, 0, -0.61375016, 450.9788, 21.249, 178.91315)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -700,7 +700,7 @@ text = "Des Voeux Road Central"
 font_size = 20
 outline_size = 0
 
-[node name="@Label3D@29" type="Label3D" parent="." unique_id=1362809243]
+[node name="@Label3D@29" type="Label3D" parent="." unique_id=629980106]
 transform = Transform3D(-0.8798059, 0, 0.4753331, 0, 1, 0, -0.4753331, 0, -0.8798059, 273.40735, 30.963, 188.0955)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -709,7 +709,7 @@ text = "11"
 font_size = 55
 outline_size = 0
 
-[node name="@Label3D@30" type="Label3D" parent="." unique_id=1707524359]
+[node name="@Label3D@30" type="Label3D" parent="." unique_id=1780142080]
 transform = Transform3D(-0.8798059, 0, 0.4753331, 0, 1, 0, -0.4753331, 0, -0.8798059, 277.4684, 30.762999, 188.99385)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -718,7 +718,7 @@ text = "SOHO"
 font_size = 29
 outline_size = 0
 
-[node name="@Label3D@31" type="Label3D" parent="." unique_id=840888767]
+[node name="@Label3D@31" type="Label3D" parent="." unique_id=128902187]
 transform = Transform3D(-0.8798059, 0, 0.4753331, 0, 1, 0, -0.4753331, 0, -0.8798059, 281.7369, 31.463, 192.66393)
 visibility_range_end = 95.0
 pixel_size = 0.018
@@ -727,134 +727,134 @@ text = "Queen's Road Central"
 font_size = 20
 outline_size = 0
 
-[node name="Detail_438f9b" type="MultiMeshInstance3D" parent="." unique_id=1367207453]
+[node name="Detail_438f9b" type="MultiMeshInstance3D" parent="." unique_id=901886626]
 multimesh = SubResource("MultiMesh_w5t1d")
 
-[node name="Detail_83bdba" type="MultiMeshInstance3D" parent="." unique_id=1932102063]
+[node name="Detail_83bdba" type="MultiMeshInstance3D" parent="." unique_id=319136838]
 multimesh = SubResource("MultiMesh_3q0vu")
 
-[node name="Detail_566d69" type="MultiMeshInstance3D" parent="." unique_id=1785031615]
+[node name="Detail_566d69" type="MultiMeshInstance3D" parent="." unique_id=815450855]
 multimesh = SubResource("MultiMesh_fdrrd")
 
-[node name="Detail_66746c" type="MultiMeshInstance3D" parent="." unique_id=1159790533]
+[node name="Detail_66746c" type="MultiMeshInstance3D" parent="." unique_id=744778241]
 multimesh = SubResource("MultiMesh_70f4e")
 
-[node name="Detail_e8ddae" type="MultiMeshInstance3D" parent="." unique_id=1450494865]
+[node name="Detail_e8ddae" type="MultiMeshInstance3D" parent="." unique_id=891692522]
 multimesh = SubResource("MultiMesh_8jtcy")
 
-[node name="Detail_48575a" type="MultiMeshInstance3D" parent="." unique_id=220933017]
+[node name="Detail_48575a" type="MultiMeshInstance3D" parent="." unique_id=1354725173]
 multimesh = SubResource("MultiMesh_mdxj5")
 
-[node name="Detail_9baba3" type="MultiMeshInstance3D" parent="." unique_id=2102454614]
+[node name="Detail_9baba3" type="MultiMeshInstance3D" parent="." unique_id=981073755]
 multimesh = SubResource("MultiMesh_ouon8")
 
-[node name="Detail_99a69c" type="MultiMeshInstance3D" parent="." unique_id=237003434]
+[node name="Detail_99a69c" type="MultiMeshInstance3D" parent="." unique_id=340634578]
 multimesh = SubResource("MultiMesh_hc4qp")
 
-[node name="Detail_44776b" type="MultiMeshInstance3D" parent="." unique_id=1580081618]
+[node name="Detail_44776b" type="MultiMeshInstance3D" parent="." unique_id=776494327]
 multimesh = SubResource("MultiMesh_1magn")
 
-[node name="Detail_c5c4aa" type="MultiMeshInstance3D" parent="." unique_id=1739913645]
+[node name="Detail_c5c4aa" type="MultiMeshInstance3D" parent="." unique_id=2126407389]
 multimesh = SubResource("MultiMesh_mx0x3")
 
-[node name="Detail_9c6c51" type="MultiMeshInstance3D" parent="." unique_id=479473912]
+[node name="Detail_9c6c51" type="MultiMeshInstance3D" parent="." unique_id=564621289]
 multimesh = SubResource("MultiMesh_xkujh")
 
-[node name="Detail_bbbfa8" type="MultiMeshInstance3D" parent="." unique_id=1483532062]
+[node name="Detail_bbbfa8" type="MultiMeshInstance3D" parent="." unique_id=2037595900]
 multimesh = SubResource("MultiMesh_r2y0j")
 
-[node name="Detail_ac483c" type="MultiMeshInstance3D" parent="." unique_id=677620198]
+[node name="Detail_ac483c" type="MultiMeshInstance3D" parent="." unique_id=2054766982]
 multimesh = SubResource("MultiMesh_63f6y")
 
-[node name="Detail_65776a" type="MultiMeshInstance3D" parent="." unique_id=1126795977]
+[node name="Detail_65776a" type="MultiMeshInstance3D" parent="." unique_id=1504433584]
 multimesh = SubResource("MultiMesh_bmkj1")
 
-[node name="Detail_397166" type="MultiMeshInstance3D" parent="." unique_id=583995483]
+[node name="Detail_397166" type="MultiMeshInstance3D" parent="." unique_id=125193455]
 multimesh = SubResource("MultiMesh_qcvwt")
 
-[node name="Detail_947456" type="MultiMeshInstance3D" parent="." unique_id=1163180951]
+[node name="Detail_947456" type="MultiMeshInstance3D" parent="." unique_id=607087850]
 multimesh = SubResource("MultiMesh_1qpxp")
 
-[node name="Detail_508b72" type="MultiMeshInstance3D" parent="." unique_id=751365421]
+[node name="Detail_508b72" type="MultiMeshInstance3D" parent="." unique_id=1357729677]
 multimesh = SubResource("MultiMesh_77eyp")
 
-[node name="Detail_7d7862" type="MultiMeshInstance3D" parent="." unique_id=1132760149]
+[node name="Detail_7d7862" type="MultiMeshInstance3D" parent="." unique_id=999208354]
 multimesh = SubResource("MultiMesh_64503")
 
-[node name="Detail_b9ad70" type="MultiMeshInstance3D" parent="." unique_id=146509432]
+[node name="Detail_b9ad70" type="MultiMeshInstance3D" parent="." unique_id=159153142]
 multimesh = SubResource("MultiMesh_8ildb")
 
-[node name="Detail_b35e47" type="MultiMeshInstance3D" parent="." unique_id=503645452]
+[node name="Detail_b35e47" type="MultiMeshInstance3D" parent="." unique_id=1119219857]
 multimesh = SubResource("MultiMesh_hw8sg")
 
-[node name="Detail_807a55" type="MultiMeshInstance3D" parent="." unique_id=2121013502]
+[node name="Detail_807a55" type="MultiMeshInstance3D" parent="." unique_id=652448406]
 multimesh = SubResource("MultiMesh_1m1bh")
 
-[node name="Detail_75966b" type="MultiMeshInstance3D" parent="." unique_id=1590416906]
+[node name="Detail_75966b" type="MultiMeshInstance3D" parent="." unique_id=1528988744]
 multimesh = SubResource("MultiMesh_gl4sx")
 
-[node name="Detail_8da877" type="MultiMeshInstance3D" parent="." unique_id=666538077]
+[node name="Detail_8da877" type="MultiMeshInstance3D" parent="." unique_id=1062940220]
 multimesh = SubResource("MultiMesh_5u1qj")
 
-[node name="Detail_cfad58" type="MultiMeshInstance3D" parent="." unique_id=740373531]
+[node name="Detail_cfad58" type="MultiMeshInstance3D" parent="." unique_id=575137652]
 multimesh = SubResource("MultiMesh_5w0ot")
 
-[node name="Detail_eee0b4" type="MultiMeshInstance3D" parent="." unique_id=1122852606]
+[node name="Detail_eee0b4" type="MultiMeshInstance3D" parent="." unique_id=1828503524]
 multimesh = SubResource("MultiMesh_uan4k")
 
-[node name="Surface_terrain" type="MeshInstance3D" parent="." unique_id=218782312]
+[node name="Surface_terrain" type="MeshInstance3D" parent="." unique_id=1768397968]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
 material_override = SubResource("ShaderMaterial_lv7w6")
 mesh = ExtResource("3_rcq2r")
 
-[node name="Surface_c1c0aa" type="MeshInstance3D" parent="." unique_id=794426073]
+[node name="Surface_c1c0aa" type="MeshInstance3D" parent="." unique_id=1382898912]
 material_override = SubResource("ShaderMaterial_debx8")
 mesh = ExtResource("4_pf7fl")
 
-[node name="Surface_bdb7a5" type="MeshInstance3D" parent="." unique_id=2145432332]
+[node name="Surface_bdb7a5" type="MeshInstance3D" parent="." unique_id=922713313]
 material_override = SubResource("ShaderMaterial_af4sw")
 mesh = ExtResource("5_tof6s")
 
-[node name="Surface_475659" type="MeshInstance3D" parent="." unique_id=887481265]
+[node name="Surface_475659" type="MeshInstance3D" parent="." unique_id=39609574]
 material_override = SubResource("ShaderMaterial_wv21o")
 mesh = ExtResource("6_b4shp")
 
-[node name="Surface_dbd5b8" type="MeshInstance3D" parent="." unique_id=1417520651]
+[node name="Surface_dbd5b8" type="MeshInstance3D" parent="." unique_id=1697447401]
 material_override = SubResource("ShaderMaterial_xnlrx")
 mesh = ExtResource("7_01vwa")
 
-[node name="Surface_a1aba4" type="MeshInstance3D" parent="." unique_id=296338823]
+[node name="Surface_a1aba4" type="MeshInstance3D" parent="." unique_id=1899163289]
 material_override = SubResource("ShaderMaterial_ys35h")
 mesh = ExtResource("8_j3kds")
 
-[node name="Surface_d5b261" type="MeshInstance3D" parent="." unique_id=401457330]
+[node name="Surface_d5b261" type="MeshInstance3D" parent="." unique_id=1283396923]
 material_override = SubResource("ShaderMaterial_1hwsr")
 mesh = ExtResource("9_cmsqq")
 
-[node name="Surface_b4ab95" type="MeshInstance3D" parent="." unique_id=1687641982]
+[node name="Surface_b4ab95" type="MeshInstance3D" parent="." unique_id=821043732]
 material_override = SubResource("ShaderMaterial_txqmw")
 mesh = ExtResource("10_g8ne8")
 
-[node name="Surface_dbcfad" type="MeshInstance3D" parent="." unique_id=2042289496]
+[node name="Surface_dbcfad" type="MeshInstance3D" parent="." unique_id=1925187021]
 material_override = SubResource("ShaderMaterial_dbai1")
 mesh = ExtResource("11_fptwo")
 
-[node name="Surface_8b9993" type="MeshInstance3D" parent="." unique_id=475657713]
+[node name="Surface_8b9993" type="MeshInstance3D" parent="." unique_id=2129068000]
 material_override = SubResource("ShaderMaterial_341ip")
 mesh = ExtResource("12_g4ow0")
 
-[node name="Surface_d8b768" type="MeshInstance3D" parent="." unique_id=683008671]
+[node name="Surface_d8b768" type="MeshInstance3D" parent="." unique_id=1579633775]
 material_override = SubResource("ShaderMaterial_pujey")
 mesh = ExtResource("13_ichlx")
 
-[node name="Surface_4d6260" type="MeshInstance3D" parent="." unique_id=1068513545]
+[node name="Surface_4d6260" type="MeshInstance3D" parent="." unique_id=2077815990]
 material_override = SubResource("ShaderMaterial_8xsh3")
 mesh = ExtResource("14_xygpc")
 
-[node name="@WorldEnvironment@36" type="WorldEnvironment" parent="." unique_id=1560587710]
+[node name="@WorldEnvironment@36" type="WorldEnvironment" parent="." unique_id=768513353]
 environment = SubResource("Environment_17l00")
 
-[node name="@DirectionalLight3D@37" type="DirectionalLight3D" parent="." unique_id=1747418541]
+[node name="@DirectionalLight3D@37" type="DirectionalLight3D" parent="." unique_id=1274365172]
 transform = Transform3D(0.88294756, 0.3488854, -0.3141378, 0, 0.66913056, 0.74314487, 0.46947157, -0.656158, 0.5908072, 0, 0, 0)
 light_color = Color(1, 0.8901961, 0.7254902, 1)
 shadow_enabled = true

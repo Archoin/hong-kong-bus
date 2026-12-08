@@ -26,7 +26,10 @@ func run():
 			ids[b.id]=true
 			check(b.skirt_bottom<=b.terrain_min-.49,"Foundation above terrain: "+b.id)
 			check(not b.visual_cut and b.reoriented_faces==0,"Modified survey: "+b.id)
-			check(b.output_triangles==b.source_triangles+b.skirt_triangles,"Lost survey triangles: "+b.id)
+			# Only the recorded headroom cut (carriageway x road+5.1 m) may change survey triangles.
+			var cut:Dictionary=b.get("headroom_cut") if b.get("headroom_cut") is Dictionary else {"removed_triangles":0,"added_triangles":0,"headroom_m":5.1}
+			check(is_equal_approx(float(cut.headroom_m),5.1),"Headroom cut not at 5.1 m: "+b.id)
+			check(b.output_triangles==b.source_triangles-int(cut.removed_triangles)+int(cut.added_triangles)+b.skirt_triangles,"Lost survey triangles: "+b.id)
 			for piece in b.collision_pieces:
 				check(piece.size()>=3,"Invalid convex collision piece")
 	# Physical footprint decomposition is authored in the scene, not convex hulls.

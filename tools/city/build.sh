@@ -11,6 +11,7 @@ blender_bin="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
 "$city_python" tools/import_map.py
 "$godot_bin" --headless --log-file /tmp/city-height.log --path . --script tools/city/export_height_grid.gd
 "$city_python" tools/city/export_blocks.py
+"$city_python" tools/city/headroom_cuts.py
 "$blender_bin" --background --python-exit-code 1 --python tools/city/build_blocks.py
 "$city_python" tools/city/configure_imports.py
 "$godot_bin" --headless --log-file /tmp/city-import.log --path . --editor --import

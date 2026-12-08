@@ -18,6 +18,7 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
     for row in manifest['buildings']:
         source_path=ROOT/row['file'];source_bytes=source_path.read_bytes();hasher.update(source_bytes)
         for buffer in json.loads(source_bytes)['buffers']:hasher.update((source_path.parent/buffer['uri']).read_bytes())
+        if 'headroom_cut' in row:hasher.update((ROOT/row['headroom_cut']['file']).read_bytes())
     digest=hasher.hexdigest()
     if not args.force and path.exists() and report_path.exists():
         previous=json.loads(report_path.read_text())
@@ -53,15 +54,33 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
             source_faces=[tuple(reversed(f)) for f in source_faces]
             flipped=len(source_faces)
             print('CITY_NEGATIVE_VOLUME',row['id'],volume,flush=True)
+        cut_faces=[]
+        if 'headroom_cut' in row:
+            # tools/city/headroom_cuts.py: survey triangles inside carriageway x
+            # (road + 5.1 m) replaced by their remainder plus kerb fascia/soffit.
+            import numpy as np
+            cut=np.load(ROOT/row['headroom_cut']['file']);removed=set(int(k) for k in cut['removed'])
+            source_faces=[f for k,f in enumerate(source_faces) if k not in removed]
+            for tri in cut['added']:
+                cut_faces.append(([(row['x']+x-cx,-row['z']+y+cz,base+z-low-cy) for x,y,z in tri],tuple(reversed(range(3))) if volume<0 else (0,1,2)))
         seed=int(hashlib.sha256(row['id'].encode()).hexdigest()[:8],16);t=.60+(seed%19)/100
         tint=(t,t,t,1);start_faces=len(faces);offset=len(vertices)
         vertices.extend(coords)
         faces.extend(tuple(offset+i for i in f) for f in source_faces)
         colors.extend([tint]*len(source_faces))
+        for tri,order in cut_faces:
+            base_index=len(vertices);vertices.extend(tri);faces.append(tuple(base_index+i for i in order));colors.append(tint)
         actual=max(p[2] for p in coords)-min(p[2] for p in coords)
         if abs(actual-row['height'])>.01:block_failures.append({'id':row['id'],'reason':'Source height differs','survey':row['height'],'built':actual})
-        # Full footprint shells including courtyard rings; collision is independent.
-        geom=row['footprint_geometry'];parts=[geom['coordinates']] if geom['type']=='Polygon' else geom['coordinates']
+        # Skirts follow the ground footprint minus the carriageway (the collision
+        # shape, courtyard rings included). The full top-down footprint includes
+        # overhangs and decks over roads, whose skirts stood up out of the road.
+        def polygon_parts(geom):
+            if geom['type']=='Polygon':return [geom['coordinates']] if geom['coordinates'] else []
+            if geom['type']=='MultiPolygon':return [c for c in geom['coordinates'] if c]
+            if geom['type']=='GeometryCollection':return [p for g in geom['geometries'] for p in polygon_parts(g)]
+            return []
+        parts=polygon_parts(row['clipped_geometry'])
         skirt_faces=0
         for part in parts:
             for ring in part:
@@ -72,7 +91,7 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
                     offset=len(vertices)
                     vertices.extend([(x-cx,-z+cz,y-cy) for x,z,y in [(a[0],a[1],row['skirt_bottom']),(b[0],b[1],row['skirt_bottom']),(b[0],b[1],base),(a[0],a[1],base)]])
                     faces.append((offset,offset+3,offset+2,offset+1) if ccw else (offset,offset+1,offset+2,offset+3));colors.append(tint);skirt_faces+=2
-        records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','ground_geometry','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'signed_volume':volume,'visual_cut':False,'skirt_triangles':skirt_faces,'output_triangles':len(source_faces)+skirt_faces,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
+        records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','ground_geometry','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'signed_volume':volume,'visual_cut':False,'skirt_triangles':skirt_faces,'headroom_cut':row.get('headroom_cut'),'output_triangles':len(source_faces)+len(cut_faces)+skirt_faces,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
     attr=mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')
     for face,tint in zip(mesh.polygons,colors):

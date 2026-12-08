@@ -262,3 +262,20 @@ The initial fit used a 6.9 m floor. The 8 m trial also corrected chain-sample or
 Review boards (git-ignored): `captures/city_geometry/clay_aerials.png`, `street_board.png`, `backface_aerials.png`, `backface_stops.png`, `raw_vs_export.png`, `street_fit_overview.png`, every `street_fit_edge_*.png` and `chamfer_*.png`, `terrain_surface_comparison.png`, and the three `overlaps/board_*.png` boards. Numerical reports are committed, including standalone per-view performance and Godot back-face shares.
 
 **Owner decision needed:** revise ground-occupancy extraction (the current literal vertex-band rule leaves 658 empty footprints) and/or permit local longitudinal stop-bay adjustments. Buildings remain authoritative. Further road/stop constraint changes require the owner decision specified by §4.6; facade and lighting phases remain deferred.
+
+## Road shards and headroom cut — 2026-12-03
+
+A full-district camera tour (`tools/city_tour.gd`, 8.5 km of streets plus an aerial orbit; record with `--always-on-top` or the window stops drawing) showed three kinds of broken triangles at the road:
+
+- **Road surface shards.** Carriageway, pavement and junction layers were triangulated separately from the 2 m terrain grid, so they disagreed by up to 0.49 m and poked through each other. `tools/build_city.gd` now drapes every overlay polygon onto the terrain cell triangles exactly (`drape()`), with fixed lifts per layer.
+- **Skirts standing in the road.** Below-ground skirts used the full footprint, which included overhangs and decks. They now use `clipped_geometry` (ground footprint minus carriageway, the collision shape). 234 buildings were affected.
+- **Buildings inside the vehicle envelope.** Each building sits at one base height, so on slopes some of its parts end up inside the road. `tools/city/headroom_cuts.py` removes survey surface only inside *carriageway × below road + 5.1 m* (Hong Kong minimum headroom). It closes the cut with a two-sided soffit and a kerb-line fascia; there is no fascia where a footprint outline crosses the street. The cuts touch 224 buildings: 4,435 of the source triangles are replaced by their remainders plus caps. The record per building is in `docs/city_headroom_cuts.json` and in the block manifests (`headroom_cut`). `test_city_blocks.gd` and `test_street_fit.py` check the triangle accounting.
+
+Building surface between road + 0.3 m and road + 5.1 m, sampled every 0.5 m over the carriageway:
+
+| | buildings | area |
+|---|---|---|
+| before | 100 | 901.5 m² |
+| after | 4 | 1.0 m² (single kerb-edge samples) |
+
+Express playtest (seed 20261113): 0 bumps, 0 recoveries. All other checks pass except the known `test_city_collision` courtyard/concavity probe gate.
