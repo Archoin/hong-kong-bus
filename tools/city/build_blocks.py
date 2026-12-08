@@ -32,7 +32,7 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
     material=bpy.data.materials.new('SurveyClay');material.use_nodes=True;material.use_backface_culling=True
     bs=material.node_tree.nodes.get('Principled BSDF');bs.inputs['Roughness'].default_value=.9
     color=material.node_tree.nodes.new('ShaderNodeVertexColor');color.layer_name='Color';material.node_tree.links.new(color.outputs['Color'],bs.inputs['Base Color'])
-    vertices=[];faces=[];colors=[];records=[];block_failures=[]
+    vertices=[];faces=[];colors=[];metas=[];records=[];block_failures=[]
     for row in manifest['buildings']:
         raw,indices=read_mesh(row);base=row['ground'];low=min(p[2] for p in raw)
         coords=[(row['x']+x-cx,-row['z']+y+cz,base+z-low-cy) for x,y,z in raw]
@@ -65,11 +65,14 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
                 cut_faces.append(([(row['x']+x-cx,-row['z']+y+cz,base+z-low-cy) for x,y,z in tri],tuple(reversed(range(3))) if volume<0 else (0,1,2)))
         seed=int(hashlib.sha256(row['id'].encode()).hexdigest()[:8],16);t=.60+(seed%19)/100
         tint=(t,t,t,1);start_faces=len(faces);offset=len(vertices)
+        # Per-building facade metadata for the PBR look (classic look ignores UVs):
+        # UV0 = (seed 0..1, world ground height), UV1 = (surveyed height, footprint size).
+        meta=((seed%100003)/100003.0,base,row['height'],0.0)
         vertices.extend(coords)
         faces.extend(tuple(offset+i for i in f) for f in source_faces)
-        colors.extend([tint]*len(source_faces))
+        colors.extend([tint]*len(source_faces));metas.extend([meta]*len(source_faces))
         for tri,order in cut_faces:
-            base_index=len(vertices);vertices.extend(tri);faces.append(tuple(base_index+i for i in order));colors.append(tint)
+            base_index=len(vertices);vertices.extend(tri);faces.append(tuple(base_index+i for i in order));colors.append(tint);metas.append(meta)
         actual=max(p[2] for p in coords)-min(p[2] for p in coords)
         if abs(actual-row['height'])>.01:block_failures.append({'id':row['id'],'reason':'Source height differs','survey':row['height'],'built':actual})
         # Skirts follow the ground footprint minus the carriageway (the collision
@@ -90,15 +93,19 @@ for manifest_path in sorted((ROOT/'tools/source/city/blocks').glob('block_*.json
                 for a,b in zip(ring,ring[1:]):
                     offset=len(vertices)
                     vertices.extend([(x-cx,-z+cz,y-cy) for x,z,y in [(a[0],a[1],row['skirt_bottom']),(b[0],b[1],row['skirt_bottom']),(b[0],b[1],base),(a[0],a[1],base)]])
-                    faces.append((offset,offset+3,offset+2,offset+1) if ccw else (offset,offset+1,offset+2,offset+3));colors.append(tint);skirt_faces+=2
+                    faces.append((offset,offset+3,offset+2,offset+1) if ccw else (offset,offset+1,offset+2,offset+3));colors.append(tint);metas.append(meta);skirt_faces+=2
         records.append({k:row[k] for k in ['id','sheet','ground','skirt_bottom','terrain_min','collision_pieces','ground_geometry','clipped_geometry','in_bounds','trim_fraction','nudge'] }|{'surveyed_height':row['height'],'built_height':actual,'open_boundary_edges':open_edges,'reoriented_faces':flipped,'signed_volume':volume,'visual_cut':False,'skirt_triangles':skirt_faces,'headroom_cut':row.get('headroom_cut'),'output_triangles':len(source_faces)+len(cut_faces)+skirt_faces,'source_triangles':len(indices)//3,'output_faces':len(faces)-start_faces})
     mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update();mesh.materials.append(material)
     attr=mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')
     for face,tint in zip(mesh.polygons,colors):
         for li in face.loop_indices:attr.data[li].color=tint
+    # glTF export stores v as 1-v; pre-flip so Godot reads the raw values.
+    uv0=mesh.uv_layers.new(name='Meta');uv1=mesh.uv_layers.new(name='Meta2')
+    for face,meta in zip(mesh.polygons,metas):
+        for li in face.loop_indices:uv0.data[li].uv=(meta[0],1.0-meta[1]);uv1.data[li].uv=(meta[2],1.0-meta[3])
     obj=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(obj);obj.select_set(True);bpy.context.view_layer.objects.active=obj
     mod=obj.modifiers.new('Triangles','TRIANGULATE');bpy.ops.object.modifier_apply(modifier=mod.name)
-    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_texcoords=False,export_normals=True,export_materials='EXPORT',export_extras=False)
+    bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,export_yup=True,export_apply=True,export_texcoords=True,export_normals=True,export_materials='EXPORT',export_extras=False)
     block={'name':name,'path':'res://assets/city/blocks/'+path.name,'center':manifest['center'],'triangles':len(obj.data.polygons),'bytes':path.stat().st_size,'manifest':'res://assets/city/manifests/'+report_path.name,'building_count':len(records)}
     report_path.write_text(json.dumps({'input_hash':digest,'glb_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'block':block,'buildings':records,'failures':block_failures},separators=(',',':'))+'\n')
     failures.extend(block_failures);index.append(block);print('CITY_BUILT',name,len(records),block['triangles'],round(time.monotonic()-start,2),'seconds',flush=True)

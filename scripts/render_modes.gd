@@ -1,0 +1,401 @@
+class_name RenderModes
+extends Node
+# Switches the whole scene between the classic (toon) look and a physically
+# based look with time of day. Classic materials are stored on the nodes and
+# restored exactly; no geometry is rebuilt or duplicated.
+
+signal mode_changed(mode: String)
+
+const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
+const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
+const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
+const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
+const LATITUDE := 22.28
+const DECLINATION := 12.0 # late April / mid August sun path
+const LAMP_POOL := 40
+
+# Surface buckets written by tools/build_city.gd, keyed by their classic colour.
+const SURFACES := {
+	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
+	"475659": {"albedo": Color(0.085, 0.085, 0.09), "rough": 0.9, "pattern": 1},
+	"4d6260": {"albedo": Color(0.09, 0.085, 0.085), "rough": 0.9, "pattern": 1},
+	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
+	"b4ab95": {"albedo": Color(0.52, 0.47, 0.42), "rough": 0.88, "pattern": 2},
+	"c1c0aa": {"albedo": Color(0.56, 0.55, 0.52), "rough": 0.85, "pattern": 2},
+	"dbd5b8": {"albedo": Color(0.80, 0.80, 0.78), "rough": 0.6, "pattern": 4},
+	"d5b261": {"albedo": Color(0.86, 0.66, 0.16), "rough": 0.6, "pattern": 4},
+	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 4},
+	"a1aba4": {"albedo": Color(0.62, 0.62, 0.62), "rough": 0.3, "pattern": 0, "metal": 1.0},
+	"8b9993": {"albedo": Color(0.50, 0.50, 0.48), "rough": 0.9, "pattern": 5},
+}
+
+var mode := "classic"
+var hour := 17.0
+var auto_time := false
+var hours_per_second := 1.0/60.0
+var wet := 0.0
+var player_anchor: Node3D
+
+var _env_node: WorldEnvironment
+var _sun: DirectionalLight3D
+var _classic_env: Environment
+var _classic_sun := {}
+var _pbr_env: Environment
+var _sky: ProceduralSkyMaterial
+var _building: ShaderMaterial
+var _water: ShaderMaterial
+var _water_plane: MeshInstance3D
+var _surfaces := {}
+var _converted := {}
+var _roots: Array[Node] = []
+var _hidden: Array[Node3D] = []
+var _lamp_heads: Array[GeometryInstance3D] = []
+var _lamp_material: StandardMaterial3D
+var _lamp_positions := PackedVector3Array()
+var _lamps: Array[OmniLight3D] = []
+var _lamp_timer := 0.0
+var _night := 0.0
+
+func setup(roots: Array[Node], environment: WorldEnvironment, sun: DirectionalLight3D):
+	_roots = roots
+	_env_node = environment
+	_sun = sun
+	_classic_env = environment.environment
+	for property in ["light_color","light_energy","rotation","shadow_enabled","directional_shadow_max_distance","directional_shadow_mode","shadow_blur","light_angular_distance"]:
+		_classic_sun[property] = sun.get(property)
+	_build_materials()
+	_build_environment()
+	get_tree().node_added.connect(_on_node_added)
+
+func toggle():
+	set_mode("classic" if mode == "pbr" else "pbr")
+
+func set_mode(value: String):
+	if value == mode: return
+	mode = value
+	if mode == "pbr": _apply_pbr()
+	else: _apply_classic()
+	mode_changed.emit(mode)
+
+func shift_hour(delta_hours: float):
+	hour = fposmod(hour + delta_hours, 24.0)
+	if mode == "pbr": _update_time()
+
+func clock_text() -> String:
+	var minutes := int(hour * 60.0) % (24*60)
+	return "%02d:%02d" % [minutes/60, minutes%60]
+
+func _process(delta: float):
+	if mode != "pbr": return
+	if auto_time: hour = fposmod(hour + delta*hours_per_second, 24.0)
+	_update_time()
+	_lamp_timer -= delta
+	if _lamp_timer <= 0:
+		_lamp_timer = 0.5
+		_update_lamps()
+
+# --- materials --------------------------------------------------------------
+
+func _build_materials():
+	_building = ShaderMaterial.new()
+	_building.shader = BUILDING_SHADER
+	for key in SURFACES:
+		var spec: Dictionary = SURFACES[key]
+		var m := ShaderMaterial.new()
+		m.shader = SURFACE_SHADER
+		m.set_shader_parameter("albedo", spec.albedo)
+		m.set_shader_parameter("roughness", spec.rough)
+		m.set_shader_parameter("metallic", spec.get("metal", 0.0))
+		m.set_shader_parameter("pattern", spec.pattern)
+		_surfaces[key] = m
+	_water = ShaderMaterial.new()
+	_water.shader = WATER_SHADER
+	for slot in ["wave_a","wave_b"]:
+		var noise := FastNoiseLite.new()
+		noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		noise.frequency = 0.012 if slot == "wave_a" else 0.02
+		noise.fractal_octaves = 4
+		noise.seed = 11 if slot == "wave_a" else 29
+		var texture := NoiseTexture2D.new()
+		texture.width = 512
+		texture.height = 512
+		texture.seamless = true
+		texture.as_normal_map = true
+		texture.bump_strength = 6.0
+		texture.generate_mipmaps = true
+		texture.noise = noise
+		_water.set_shader_parameter(slot, texture)
+	_lamp_material = StandardMaterial3D.new()
+	_lamp_material.albedo_color = Color(0.85, 0.83, 0.78)
+	_lamp_material.emission_enabled = true
+	_lamp_material.emission = Color(1.0, 0.78, 0.5)
+	_lamp_material.emission_energy_multiplier = 0.0
+
+func _build_environment():
+	_pbr_env = Environment.new()
+	_pbr_env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	_sky = ProceduralSkyMaterial.new()
+	_sky.sun_angle_max = 8.0
+	_sky.sun_curve = 0.08
+	_sky.use_debanding = true
+	sky.sky_material = _sky
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	_pbr_env.sky = sky
+	_pbr_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_pbr_env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+	_pbr_env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	_pbr_env.tonemap_white = 12.0
+	_pbr_env.ssao_enabled = true
+	_pbr_env.ssao_radius = 1.6
+	_pbr_env.ssao_intensity = 2.2
+	_pbr_env.ssao_power = 1.6
+	_pbr_env.ssao_detail = 0.6
+	_pbr_env.ssil_enabled = true
+	_pbr_env.ssil_radius = 6.0
+	_pbr_env.ssil_intensity = 0.9
+	_pbr_env.ssr_enabled = true
+	_pbr_env.ssr_max_steps = 72
+	_pbr_env.ssr_fade_in = 0.12
+	_pbr_env.ssr_fade_out = 2.5
+	_pbr_env.ssr_depth_tolerance = 0.6
+	_pbr_env.glow_enabled = true
+	_pbr_env.glow_intensity = 0.55
+	_pbr_env.glow_strength = 0.9
+	_pbr_env.glow_bloom = 0.04
+	_pbr_env.glow_hdr_threshold = 1.6
+	_pbr_env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	_pbr_env.fog_enabled = true
+	_pbr_env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	_pbr_env.fog_density = 0.0005
+	_pbr_env.fog_sky_affect = 0.35
+	_pbr_env.fog_aerial_perspective = 0.35
+	_pbr_env.fog_sun_scatter = 0.25
+	_pbr_env.adjustment_enabled = true
+	_pbr_env.adjustment_saturation = 1.15
+	_pbr_env.adjustment_contrast = 1.08
+
+# --- mode switching ---------------------------------------------------------
+
+func _apply_pbr():
+	for root in _roots:
+		if is_instance_valid(root): _convert_tree(root)
+	_env_node.environment = _pbr_env
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	_sun.directional_shadow_max_distance = 420.0
+	_sun.directional_shadow_split_1 = 0.06
+	_sun.directional_shadow_split_2 = 0.18
+	_sun.directional_shadow_split_3 = 0.45
+	_sun.shadow_blur = 1.2
+	_sun.light_angular_distance = 0.5
+	if _water_plane == null:
+		_water_plane = MeshInstance3D.new()
+		_water_plane.name = "HarbourWater"
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(16000, 9000)
+		plane.subdivide_width = 32
+		plane.subdivide_depth = 32
+		_water_plane.mesh = plane
+		_water_plane.material_override = _water
+		_water_plane.position = Vector3(0, -0.5, -4480)
+		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_water_plane)
+	_water_plane.visible = true
+	_ensure_lamps()
+	_update_time()
+	_update_lamps()
+
+func _apply_classic():
+	for id in _converted.keys():
+		var node: Object = instance_from_id(id)
+		if not is_instance_valid(node):
+			_converted.erase(id)
+			continue
+		var saved: Dictionary = _converted[id]
+		if node is MeshInstance3D and saved.has("surfaces"):
+			for i in saved.surfaces.size(): node.set_surface_override_material(i,saved.surfaces[i])
+		if saved.has("override"): node.material_override = saved.override
+	_converted.clear()
+	for node in _hidden:
+		if is_instance_valid(node): node.visible = true
+	_hidden.clear()
+	_lamp_heads.clear()
+	_env_node.environment = _classic_env
+	for property in _classic_sun: _sun.set(property,_classic_sun[property])
+	if _water_plane: _water_plane.visible = false
+	for lamp in _lamps: lamp.visible = false
+
+func _on_node_added(node: Node):
+	if mode != "pbr" or not node is GeometryInstance3D: return
+	# Converting while a scene is still entering the tree is safe; deferred
+	# so meshes assigned right after add_child are also covered.
+	call_deferred("_convert_tree",node)
+
+func _convert_tree(root: Node):
+	if not is_instance_valid(root): return
+	if root is GeometryInstance3D: _convert(root)
+	for child in root.find_children("*","GeometryInstance3D",true,false): _convert(child)
+
+func _convert(node: GeometryInstance3D):
+	if _converted.has(node.get_instance_id()) or node == _water_plane: return
+	var name := String(node.name)
+	if node is MultiMeshInstance3D and name.begins_with("Detail_"):
+		var colour := name.trim_prefix("Detail_")
+		if colour in ["438f9b","83bdba"]: # stylised sea box and wave dashes
+			if node.visible:
+				node.visible = false
+				_hidden.append(node)
+			return
+		_converted[node.get_instance_id()] = {"override":node.material_override}
+		if colour == "e8ddae":
+			node.material_override = _lamp_material
+			_lamp_heads.append(node)
+			var mm: MultiMesh = node.multimesh
+			for i in mm.instance_count: _lamp_positions.append(node.global_transform*mm.get_instance_transform(i).origin)
+		else:
+			node.material_override = _pbr_from(node.multimesh.mesh.surface_get_material(0) if node.multimesh and node.multimesh.mesh else null, 0.75)
+		return
+	if node is MeshInstance3D and name.begins_with("Surface_"):
+		var key := name.trim_prefix("Surface_")
+		if _surfaces.has(key):
+			_converted[node.get_instance_id()] = {"override":node.material_override}
+			node.material_override = _surfaces[key]
+		return
+	if node is MeshInstance3D and node.mesh and _is_survey_block(node):
+		_converted[node.get_instance_id()] = {"override":node.material_override}
+		node.material_override = _building
+		return
+	if node is MeshInstance3D and node.mesh:
+		var saved: Array = []
+		var changed := false
+		for i in node.mesh.get_surface_count():
+			var current: Material = node.get_surface_override_material(i)
+			saved.append(current)
+			var source: Material = current if current else node.mesh.surface_get_material(i)
+			var converted := _pbr_from(source, 0.35)
+			if converted != source:
+				node.set_surface_override_material(i,converted)
+				changed = true
+		if changed: _converted[node.get_instance_id()] = {"surfaces":saved}
+
+func _is_survey_block(node: Node) -> bool:
+	var parent := node.get_parent()
+	while parent:
+		if String(parent.name).begins_with("block_"): return true
+		if String(parent.name) == "DistrictBlocks": return false
+		parent = parent.get_parent()
+	return false
+
+var _cache := {}
+func _pbr_from(source: Material, roughness: float) -> Material:
+	if source == null: return source
+	if _cache.has(source): return _cache[source]
+	var result: Material = source
+	if source is ShaderMaterial and source.shader == TOON_SHADER:
+		var m := StandardMaterial3D.new()
+		var paint: Color = source.get_shader_parameter("paint")
+		m.albedo_color = paint
+		m.roughness = roughness
+		result = m
+	elif source is BaseMaterial3D and source.diffuse_mode == BaseMaterial3D.DIFFUSE_TOON:
+		var m: BaseMaterial3D = source.duplicate()
+		m.diffuse_mode = BaseMaterial3D.DIFFUSE_BURLEY
+		m.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+		result = m
+	_cache[source] = result
+	return result
+
+# --- time of day ------------------------------------------------------------
+
+func sun_vector(at_hour: float) -> Vector3:
+	var lat := deg_to_rad(LATITUDE)
+	var dec := deg_to_rad(DECLINATION)
+	var h := deg_to_rad((at_hour-12.0)*15.0)
+	var east := -cos(dec)*sin(h)
+	var north := cos(lat)*sin(dec)-sin(lat)*cos(dec)*cos(h)
+	var up := sin(lat)*sin(dec)+cos(lat)*cos(dec)*cos(h)
+	return Vector3(east,up,-north).normalized()
+
+func _blend(e: float, night: Color, twilight: Color, golden: Color, day: Color) -> Color:
+	if e < -6.0: return night.lerp(twilight, smoothstep(-14.0,-6.0,e))
+	if e < 4.0: return twilight.lerp(golden, smoothstep(-6.0,4.0,e))
+	return golden.lerp(day, smoothstep(4.0,24.0,e))
+
+func _update_time():
+	var dir := sun_vector(hour)
+	var e := rad_to_deg(asin(clampf(dir.y,-1,1)))
+	_night = 1.0-smoothstep(-5.0,6.0,e)
+	_sky.sky_top_color = _blend(e,Color(0.012,0.02,0.05),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.28,0.47,0.76))
+	_sky.sky_horizon_color = _blend(e,Color(0.16,0.11,0.10),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.70,0.77,0.84))
+	_sky.ground_horizon_color = _sky.sky_horizon_color
+	_sky.ground_bottom_color = _blend(e,Color(0.02,0.02,0.03),Color(0.10,0.10,0.12),Color(0.25,0.22,0.2),Color(0.32,0.33,0.34))
+	_sky.sun_angle_max = 10.0
+	_sky.sky_energy_multiplier = lerpf(1.0,0.6,_night)
+	var fog := _blend(e,Color(0.10,0.085,0.08),Color(0.34,0.30,0.34),Color(0.86,0.70,0.56),Color(0.70,0.75,0.80))
+	_pbr_env.fog_light_color = fog
+	_pbr_env.fog_density = lerpf(0.00042,0.0009,_night)
+	_pbr_env.ambient_light_sky_contribution = lerpf(1.0,0.45,_night)
+	_pbr_env.ambient_light_color = Color(0.32,0.27,0.25)
+	_pbr_env.ambient_light_energy = lerpf(1.0,0.5,_night)
+	_pbr_env.tonemap_exposure = lerpf(1.0,1.25,_night)
+	_pbr_env.glow_intensity = lerpf(0.3,0.55,_night)
+	if e > -4.0:
+		_sun.look_at_from_position(Vector3.ZERO,-dir,Vector3.UP if absf(dir.y)<.99 else Vector3.FORWARD)
+		_sun.light_color = _blend(e,Color(0.5,0.6,0.9),Color(1.0,0.5,0.32),Color(1.0,0.74,0.5),Color(1.0,0.96,0.9))
+		_sun.light_energy = lerpf(0.0,2.2,smoothstep(-4.0,18.0,e))
+	else:
+		# Moonlight from the south-east keeps night silhouettes readable.
+		_sun.look_at_from_position(Vector3.ZERO,-Vector3(0.45,0.75,0.5).normalized(),Vector3.UP)
+		_sun.light_color = Color(0.55,0.65,0.95)
+		_sun.light_energy = 0.07
+	var lit := _lit_fraction(hour)
+	_building.set_shader_parameter("night",_night)
+	_building.set_shader_parameter("lit_fraction",lit)
+	_building.set_shader_parameter("shop_open",1.0 if hour>=9.5 and hour<23.5 else 0.15)
+	_building.set_shader_parameter("wet",wet)
+	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
+	_water.set_shader_parameter("night",_night)
+	_lamp_material.emission_energy_multiplier = 4.0*_night
+
+func _lit_fraction(h: float) -> float:
+	if h < 5.0: return lerpf(0.22,0.08,h/5.0)
+	if h < 7.0: return 0.14
+	if h < 17.0: return 0.10
+	if h < 19.5: return lerpf(0.25,0.62,(h-17.0)/2.5)
+	if h < 23.0: return 0.62
+	return lerpf(0.62,0.22,h-23.0)
+
+# --- street lights ----------------------------------------------------------
+
+func _ensure_lamps():
+	if not _lamps.is_empty(): return
+	for i in LAMP_POOL:
+		var light := OmniLight3D.new()
+		light.light_color = Color(1.0,0.80,0.58)
+		light.omni_range = 28.0
+		light.omni_attenuation = 1.4
+		light.light_energy = 0.0
+		light.shadow_enabled = false
+		light.visible = false
+		add_child(light)
+		_lamps.append(light)
+
+func _update_lamps():
+	var on := _night > 0.25 and mode == "pbr"
+	var centre := player_anchor.global_position if is_instance_valid(player_anchor) else Vector3.ZERO
+	if not on or _lamp_positions.is_empty():
+		for lamp in _lamps: lamp.visible = false
+		return
+	var order: Array = []
+	for i in _lamp_positions.size():
+		var d := _lamp_positions[i].distance_squared_to(centre)
+		if d < 260.0*260.0: order.append(Vector2(d,i))
+	order.sort()
+	for k in _lamps.size():
+		var lamp := _lamps[k]
+		if k < order.size():
+			lamp.visible = true
+			lamp.global_position = _lamp_positions[int(order[k].y)]-Vector3(0,0.5,0)
+			lamp.light_energy = 5.0*_night
+		else: lamp.visible = false

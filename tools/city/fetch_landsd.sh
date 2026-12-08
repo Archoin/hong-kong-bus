@@ -12,7 +12,10 @@ for sheet in "$@"; do
   out="$raw/${sheet}_GLTF0.zip"
   if [[ -f "$out" ]] && unzip -tq "$out" >/dev/null 2>&1; then echo "have $sheet"; continue; fi
   echo "fetching $sheet"
+  tries=0
   until curl -sS -f -C - -A "$ua" -o "$out" "https://download.map.gov.hk/api/3d-zip/GLTF0/${sheet}.zip?key=${key}"; do
+    tries=$((tries+1))
+    if (( tries >= 5 )); then echo "giving up on $sheet"; continue 2; fi
     echo "retry $sheet in 60s"; sleep 60
   done
   unzip -tq "$out" >/dev/null && shasum -a 256 "$out"

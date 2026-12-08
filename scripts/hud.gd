@@ -44,12 +44,14 @@ func _input(event: InputEvent):
 
 func act(action: String):
 	if action == "start": game.start_race()
+	elif action == "roam": game.start_free_roam()
 	elif action == "garage": game.state = "garage"
 	elif action == "title": game.return_to_title()
 	elif action == "resume": game.resume_race()
 	elif action == "pause": game.pause_race()
 	elif action == "map": game.show_map = not game.show_map
 	elif action == "quit": get_tree().quit()
+	elif action == "render": game.toggle_render_mode()
 	elif action == "express": game.toggle_express()
 	elif action.begins_with("express:"): game.run_express(int(action.trim_prefix("express:")))
 	elif action.begins_with("accept:"): game.accept_dispatch(int(action.trim_prefix("accept:")))
@@ -133,13 +135,14 @@ func title_screen():
 	txt("SMALL BUS. BIG HUSTLE.",Vector2(49,383),26,PAPER,bold)
 	paragraph("Forget the finish line. Pick up passengers, plot your own route, and turn three minutes of Hong Kong chaos into cold, hard cash.",Vector2(49,432),490,21,MUTED)
 	for i in 3:
-		var y := 554+i*42
+		var y := 540+i*38
 		draw_circle(Vector2(60,y-7),10,GOLD)
 		centered(str(i+1),Vector2(60,y-2),13,INK,bold)
 		txt(["CHOOSE a mixed load or an express run.","BOOK a party. Beat the dispatch deadline.","DRIVE clean. Keep the tips. Out-earn rivals."][i],Vector2(84,y),19,PAPER)
-	button("START YOUR SHIFT   →",Rect2(48,699,508,62),"start",true)
-	button("GARAGE",Rect2(48,778,244,49),"garage")
-	button("SOUND: "+("OFF" if game.muted else "ON"),Rect2(307,778,249,49),"mute")
+	button("START YOUR SHIFT   →",Rect2(48,654,508,56),"start",true)
+	button("FREE ROAM  •  TOUR HONG KONG",Rect2(48,722,508,50),"roam")
+	button("GARAGE",Rect2(48,784,244,46),"garage")
+	button("SOUND: "+("OFF" if game.muted else "ON"),Rect2(307,784,249,46),"mute")
 	txt("WASD / ARROWS  drive     SPACE  brake     ENTER  start",Vector2(48,866),15,MUTED)
 	card(Rect2(1016,32,390,97),Color(INK,.90),12)
 	txt("SHEUNG WAN → CENTRAL",Vector2(1040,69),22,PAPER,bold)
@@ -148,8 +151,26 @@ func title_screen():
 	txt("JADE ROOF. BIGGER DREAMS." if game.premium_equipped else "RED ROOF. GOLDEN OPPORTUNITY.",Vector2(900,772),20,GOLD,bold)
 	paragraph("%d seats • 180 seconds • HK$200 gold bonus. Every passenger has somewhere to be. Preferably alive."%game.capacity(),Vector2(900,807),478,18,PAPER)
 
+func roam_header(driver: Dictionary):
+	card(Rect2(24,24,252,91),Color(INK,.94),10)
+	txt("TOUR TAKINGS",Vector2(42,48),13,MUTED,bold)
+	txt("$%d"%driver.cash,Vector2(40,94),42,MINT if game.fare_flash>0 else GOLD,display)
+	card(Rect2(582,24,276,90),Color(INK,.90),10)
+	centered(game.district_label,Vector2(720,56),20,PAPER,bold)
+	centered(game.clock_label() if game.has_method("clock_label") else "FREE ROAM",Vector2(720,92),26,GOLD,display)
+	card(Rect2(1176,24,240,92),Color(INK,.94),10)
+	txt("GARAGE WALLET",Vector2(1193,48),13,MUTED,bold)
+	txt("HK$%d"%game.wallet,Vector2(1193,92),30,PAPER,display)
+
 func race_hud():
 	var driver: Dictionary = game.race.drivers[0]
+	if game.free_roam:
+		roam_header(driver)
+	else:
+		race_header(driver)
+	race_body(driver)
+
+func race_header(driver: Dictionary):
 	card(Rect2(24,24,252,91),Color(INK,.94),10)
 	txt("SHIFT TAKINGS",Vector2(42,48),13,MUTED,bold)
 	txt("$%d"%driver.cash,Vector2(40,94),42,MINT if game.fare_flash>0 else GOLD,display)
@@ -168,6 +189,8 @@ func race_hud():
 		txt(str(row+1),Vector2(1195,y),14,MUTED,bold)
 		txt(game.race.drivers[id].name,Vector2(1216,y),14,PAPER if id==0 else MUTED,bold)
 		txt("$%d"%game.race.drivers[id].cash,Vector2(1353,y),14,PAPER,bold)
+
+func race_body(driver: Dictionary):
 	dispatch_panel()
 	# Show only occupied destinations; the city stays visible through most of the screen.
 	var counts: Array = game.race.destinations()
@@ -371,9 +394,13 @@ func full_map():
 	txt("KNOW YOUR PATCH.",Vector2(54,82),37,PAPER,display)
 	txt("Pin a stop • inspect the queue • choose LOCAL or EXPRESS",Vector2(55,112),17,MUTED)
 	card(Rect2(1190,48,194,66),Color("24474e"),8)
-	centered("SHIFT TIME LEFT",Vector2(1287,70),11,MUTED,bold)
-	var seconds:=ceili(game.race.remaining)
-	centered("%d:%02d"%[seconds/60,seconds%60],Vector2(1287,102),29,Color("ff977c") if seconds<=30 else GOLD,bold)
+	if game.free_roam:
+		centered("TOUR TAKINGS",Vector2(1287,70),11,MUTED,bold)
+		centered("HK$%d"%game.race.drivers[0].cash,Vector2(1287,102),29,GOLD,bold)
+	else:
+		centered("SHIFT TIME LEFT",Vector2(1287,70),11,MUTED,bold)
+		var seconds:=ceili(game.race.remaining)
+		centered("%d:%02d"%[seconds/60,seconds%60],Vector2(1287,102),29,Color("ff977c") if seconds<=30 else GOLD,bold)
 	var outer := Rect2(54,142,902,620)
 	var map_size: Vector2 = D.MAP_BOUNDS.size
 	var factor := minf(outer.size.x/map_size.x,outer.size.y/map_size.y)
@@ -394,7 +421,7 @@ func full_map():
 	button("E  "+("SWITCH TO LOCAL" if game.express_mode else "RUN EXPRESS"),Rect2(982,717,402,47),"express",game.express_mode)
 	button("BACK TO THE STREETS  [M]",Rect2(982,783,402,51),"map",true)
 	txt("Cream arrow: your bus   Coral: rivals   Gold: suggested route",Vector2(55,794),15,MUTED)
-	txt("The clock keeps running. Esc closes the map; press Esc again for a tea break.",Vector2(55,824),14,MUTED)
+	txt("Esc closes the map; press Esc again for a tea break." if game.free_roam else "The clock keeps running. Esc closes the map; press Esc again for a tea break.",Vector2(55,824),14,MUTED)
 	txt("Map © OpenStreetMap • ODbL 1.0   /   Terrain: Copernicus DEM via Open-Meteo",Vector2(55,836),12,MUTED)
 	txt("3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK",Vector2(55,854),12,MUTED)
 
@@ -474,8 +501,9 @@ func pause_screen():
 	draw_rect(Rect2(0,0,1440,900),Color(INK,.8))
 	card(Rect2(440,199,560,510),Color("183c47"),18,Color("5c7774"))
 	centered("TEA BREAK",Vector2(720,283),60,GOLD,display)
-	centered("The meter is paused. The kettle is on.",Vector2(720,330),21,PAPER)
-	button("BACK TO THE HUSTLE   [ESC]",Rect2(485,378,470,59),"resume",true)
+	centered("Fares so far are already in your wallet." if game.free_roam else "The meter is paused. The kettle is on.",Vector2(720,330),21,PAPER)
+	button("BACK TO THE ROAD   [ESC]" if game.free_roam else "BACK TO THE HUSTLE   [ESC]",Rect2(485,378,470,59),"resume",true)
 	button("SOUND: "+("OFF" if game.muted else "ON"),Rect2(485,454,470,51),"mute")
-	button("ABANDON SHIFT → MENU",Rect2(485,522,470,51),"title")
-	paragraph("WASD / arrows: drive • SPACE: brake • H: horn • R: rescue (3-second penalty) • C: camera • M: map • E: express • F/G: bookings",Vector2(485,623),470,17,MUTED)
+	button("END TOUR → MENU" if game.free_roam else "ABANDON SHIFT → MENU",Rect2(485,522,470,51),"title")
+	button("LOOK: "+("PHYSICALLY BASED" if game.render.mode=="pbr" else "CLASSIC")+"   [F2]",Rect2(485,590,470,45),"render")
+	paragraph("WASD / arrows: drive • SPACE: brake • H: horn • R: rescue • C: camera • M: map • E: express • F2: look • T: time of day",Vector2(485,660),470,15,MUTED)

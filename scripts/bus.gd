@@ -281,7 +281,9 @@ func _recolor(n: Node):
 		for i in n.mesh.get_surface_count():
 			var original: Material = n.mesh.surface_get_material(i)
 			if original and "Chilli" in original.resource_name:
-				n.get_surface_override_material(i).set_shader_parameter("paint",body_color)
+				var current: Material = n.get_surface_override_material(i)
+				if current is ShaderMaterial: current.set_shader_parameter("paint",body_color)
+				elif current is BaseMaterial3D: current.albedo_color = body_color
 	for child in n.get_children(): _recolor(child)
 
 func little_box(parent: Node3D, where: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:

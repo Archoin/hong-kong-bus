@@ -30,9 +30,13 @@ var next_offer_at := 0.0
 var dispatch_enabled := true
 var tips_enabled := true
 var local_clusters_enabled := true
+# Free roam: no clock, no rivals, no dispatch deadlines. Passengers still
+# board and pay; the tour clock only drives tips and queue rhythms.
+var free_roam := false
+var roam_clock := 0.0
 
 func elapsed() -> float:
-	return DURATION - remaining
+	return roam_clock if free_roam else DURATION - remaining
 
 func begin(capacity: int = 19, seed_value: int = 0):
 	if seed_value == 0: rng.randomize()
@@ -43,6 +47,7 @@ func begin(capacity: int = 19, seed_value: int = 0):
 	contracts.clear()
 	event_queues.clear()
 	remaining = DURATION
+	roam_clock = 0
 	spawn_clock = 0
 	settled = false
 	active = true
@@ -112,6 +117,15 @@ func spawn(stop: int):
 
 func tick(delta: float):
 	if not active: return
+	if free_roam:
+		roam_clock+=delta
+		spawn_clock+=delta
+		# Larger free-roam stop sets keep the same per-stop arrival rate.
+		var per_tick:=maxi(2,ceili(queues.size()/6.0))
+		while spawn_clock>=2.1:
+			spawn_clock-=2.1
+			for _k in per_tick: spawn(rng.randi_range(0,queues.size()-1))
+		return
 	remaining=maxf(0,remaining-delta)
 	spawn_clock+=delta
 	while spawn_clock>=2.1:

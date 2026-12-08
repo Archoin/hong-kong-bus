@@ -56,6 +56,13 @@ var map_page := 0
 var toast_priority := 0
 var dispatch_auto_pin := false
 var last_fares_announced := false
+# Free roam: tour the city with no rivals, no clock and no goal. Fares still
+# pay out and go straight into the garage wallet.
+var free_roam := false
+var roam_banked := 0
+var roam_save_timer := 0.0
+var render: RenderModes
+var render_pref := {"race":"classic","roam":"pbr"}
 
 func _ready():
 	if "--city-review" in OS.get_cmdline_user_args():
@@ -71,20 +78,28 @@ func _ready():
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	district.add_child(blocks)
 	var look_target := Node3D.new()
-	preload("res://scripts/city_look.gd").apply(look_target, district.find_children("*","WorldEnvironment",true,false)[0], district.find_children("*","DirectionalLight3D",true,false)[0], "a", false)
+	var world_env: WorldEnvironment = district.find_children("*","WorldEnvironment",true,false)[0]
+	var sun: DirectionalLight3D = district.find_children("*","DirectionalLight3D",true,false)[0]
+	preload("res://scripts/city_look.gd").apply(look_target, world_env, sun, "a", false)
 	look_target.free()
+	render = RenderModes.new()
+	render.name = "RenderModes"
+	add_child(render)
+	render.setup([self] as Array[Node], world_env, sun)
 	player = Minibus.new()
 	player.name = "PlayerMinibus"
 	add_child(player)
 	player.reset_at(D.SPAWN_POSITION,D.SPAWN_HEADING)
 	player.apply_livery(Color("348b72") if premium_equipped else Color("c43d38"),capacity())
 	player.bumped.connect(_on_bump)
+	render.player_anchor = player
 	trams = AmbientTrams.new()
 	trams.game=self
 	add_child(trams)
 	camera = Camera3D.new()
 	camera.fov = 66
-	camera.far = 1700
+	camera.near = 0.2
+	camera.far = 16000
 	add_child(camera)
 	camera.current = true
 	camera.position = player.position+Vector3(-11.5,7.0,-13.0)
@@ -128,6 +143,29 @@ func _ready():
 	var args := OS.get_cmdline_user_args()
 	for arg in args:
 		if arg.begins_with("--capture="): capture_mode = arg.trim_prefix("--capture=")
+	for arg in args:
+		if arg.begins_with("--hour="): render.hour = float(arg.trim_prefix("--hour="))
+	if "--free-roam" in args:
+		start_free_roam()
+		for arg in args:
+			if arg.begins_with("--spawn="):
+				var parts := arg.trim_prefix("--spawn=").split(",")
+				var p := D.nearest_road(Vector3(float(parts[0]),0,float(parts[1])))
+				player.reset_at(p,float(parts[2]) if parts.size()>2 else nearest_road_heading(p))
+	for arg in args:
+		if arg.begins_with("--render="): render.set_mode(arg.trim_prefix("--render="))
+		if arg.begins_with("--view="):
+			var v := arg.trim_prefix("--view=").split(",")
+			fixed_view = [Vector3(float(v[0]),float(v[1]),float(v[2])),Vector3(float(v[3]),float(v[4]),float(v[5]))]
+		if arg == "--no-hud": hud.visible = false
+		if arg.begins_with("--view-stop="):
+			# Street-level view along a stop's road: index,back,height,ahead
+			var v := arg.trim_prefix("--view-stop=").split(",")
+			var i := int(v[0])
+			var t: Vector3 = D.stop_tangent(i)*(1.0 if v.size()<5 else -1.0)
+			var at: Vector3 = D.STOP_POS[i]
+			fixed_view = [at-t*float(v[1])+Vector3(0,float(v[2]),0),at+t*float(v[3])+Vector3(0,float(v[2])*0.6,0)]
+			player.reset_at(at,atan2(-t.x,-t.z))
 	if "--showcase" in args:
 		start_race()
 		countdown = 0
@@ -140,7 +178,7 @@ func _ready():
 		notify("FULL-TIME DRIVER. PART-TIME LEGEND.")
 
 func configure_input():
-	var bindings := {"accelerate":[KEY_W,KEY_UP],"reverse":[KEY_S,KEY_DOWN],"left":[KEY_A,KEY_LEFT],"right":[KEY_D,KEY_RIGHT],"brake":[KEY_SPACE],"horn":[KEY_H],"reset_bus":[KEY_R],"map":[KEY_M,KEY_TAB],"camera":[KEY_C],"pause":[KEY_ESCAPE],"confirm":[KEY_ENTER],"mute":[KEY_F8],"express":[KEY_E],"dispatch_a":[KEY_F],"dispatch_b":[KEY_G],"next_stop":[KEY_PERIOD],"previous_stop":[KEY_COMMA]}
+	var bindings := {"accelerate":[KEY_W,KEY_UP],"reverse":[KEY_S,KEY_DOWN],"left":[KEY_A,KEY_LEFT],"right":[KEY_D,KEY_RIGHT],"brake":[KEY_SPACE],"horn":[KEY_H],"reset_bus":[KEY_R],"map":[KEY_M,KEY_TAB],"camera":[KEY_C],"pause":[KEY_ESCAPE],"confirm":[KEY_ENTER],"mute":[KEY_F8],"express":[KEY_E],"dispatch_a":[KEY_F],"dispatch_b":[KEY_G],"next_stop":[KEY_PERIOD],"previous_stop":[KEY_COMMA],"render_mode":[KEY_F2],"time_forward":[KEY_T],"time_auto":[KEY_Y]}
 	for action in bindings:
 		if not InputMap.has_action(action): InputMap.add_action(action)
 		for key in bindings[action]:
@@ -154,8 +192,15 @@ func _unhandled_input(event: InputEvent):
 	if event.is_action_pressed("mute"):
 		muted = not muted
 		AudioServer.set_bus_mute(0,muted)
+	if event.is_action_pressed("render_mode"): toggle_render_mode()
+	if event.is_action_pressed("time_forward"): change_hour(-1.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0)
+	if event.is_action_pressed("time_auto") and render.mode=="pbr":
+		render.auto_time = not render.auto_time
+		notify("CLOCK "+("RUNNING  •  1 hour per minute" if render.auto_time else "PAUSED at "+render.clock_text()),Color("8ce1cd"),2.5)
 	if event.is_action_pressed("confirm"):
-		if state == "title" or state == "garage" or state == "results": start_race()
+		if state == "title" or state == "garage" or state == "results":
+			if free_roam and state != "title": start_free_roam()
+			else: start_race()
 		elif state == "paused": resume_race()
 	if event.is_action_pressed("pause"):
 		if state == "race":
@@ -198,11 +243,12 @@ func _process(delta: float):
 			notify("STOP IN THE GOLD BAY • passengers board automatically",Color("ffce73"),5)
 	elif state == "race":
 		race.tick(delta)
+		if free_roam: bank_roam_fares(delta)
 		if not race.active:
 			end_race()
 		else:
 			for rival in rivals: rival.tick(delta)
-			if race.remaining<=30 and not last_fares_announced:
+			if not free_roam and race.remaining<=30 and not last_fares_announced:
 				last_fares_announced=true
 				notify("LAST FARES • Deliver your onboard riders before the buzzer!",Color("ffce73"),4,3)
 			service_player(delta)
@@ -231,7 +277,31 @@ func _process(delta: float):
 			capture_mode = ""
 			get_tree().quit()
 
-func start_race():
+func start_free_roam():
+	start_race(true)
+
+func toggle_render_mode():
+	render.toggle()
+	render_pref["roam" if free_roam else "race"] = render.mode
+	save_progress()
+	notify(("PHYSICALLY BASED  •  T / Shift+T change the hour, Y runs the clock" if render.mode=="pbr" else "CLASSIC LOOK")+"   [F2]",Color("8ce1cd"),3)
+
+func change_hour(delta_hours: float):
+	if render.mode!="pbr":
+		notify("Time of day needs the physically based look  •  F2",Color("ffb18a"),2.5)
+		return
+	render.shift_hour(delta_hours)
+	notify("TIME  "+render.clock_text(),Color("8ce1cd"),1.5)
+
+func clock_label() -> String:
+	return render.clock_text() if render.mode=="pbr" else "FREE ROAM"
+
+func start_race(roam := false):
+	free_roam = roam
+	race.free_roam = roam
+	render.set_mode(render_pref["roam" if roam else "race"])
+	race.dispatch_enabled = not roam
+	roam_banked = 0
 	for rival in rivals:
 		remove_child(rival)
 		rival.queue_free()
@@ -260,13 +330,19 @@ func start_race():
 	show_map = false
 	toast_time = 0
 	payout_committed = false
-	for i in range(1,4):
+	for i in (range(0) if roam else range(1,4)):
 		var rival := RivalDriver.new()
 		add_child(rival)
 		rival.setup(race,i,int(floor(float(i)*D.STOP_POS.size()/4.0)))
 		rivals.append(rival)
 	countdown = 3
 	state = "countdown"
+	if roam:
+		countdown = 0
+		state = "race"
+		race.active = true
+		player.enabled = true
+		notify("FREE ROAM • No clock, no rivals. Stop in a gold bay to pick up fares.",Color("ffce73"),6)
 	camera.position = player.position+player.global_transform.basis.z*16+Vector3(0,8,0)
 	route_guide.refresh(player.position,selected_stop,0,true)
 	update_stop_visuals()
@@ -388,6 +464,9 @@ func rescue_bus():
 	var p := D.nearest_road(player.position)
 	player.reset_at(p,nearest_road_heading(p))
 	reset_cooldown = 4
+	if free_roam:
+		notify("ROADSIDE RESCUE  •  Back on the road.",Color("ffb18a"),3)
+		return
 	# A time penalty is predictable and cannot take the score below zero.
 	race.remaining = maxf(0,race.remaining-3)
 	notify("ROADSIDE RESCUE  •  Back on the road. −3 seconds.",Color("ffb18a"),3)
@@ -399,7 +478,13 @@ func _on_bump(_impact: float):
 	play_sound("bump")
 	notify(QUIPS[randi()%QUIPS.size()],Color("ffb18a"),3)
 
+var fixed_view := []
 func update_camera(delta: float):
+	if not fixed_view.is_empty():
+		camera.position = fixed_view[0]
+		camera.look_at(fixed_view[1])
+		camera.fov = 60
+		return
 	var target := player.global_position+Vector3(0,2.0,0)
 	var desired: Vector3
 	if state in ["title","garage"]:
@@ -491,6 +576,7 @@ func load_progress():
 	for kind in upgrades: upgrades[kind] = clampi(int(cfg.get_value("garage",kind,0)),0,3)
 	premium_owned = bool(cfg.get_value("garage","premium_owned",false))
 	premium_equipped = premium_owned and bool(cfg.get_value("garage","premium_equipped",false))
+	for key in render_pref: render_pref[key] = str(cfg.get_value("settings","render_"+key,render_pref[key]))
 	best_cash = maxi(0,int(cfg.get_value("stats","best",0)))
 	races_played = maxi(0,int(cfg.get_value("stats","races",0)))
 
@@ -502,6 +588,7 @@ func save_progress():
 	cfg.set_value("garage","premium_equipped",premium_equipped)
 	cfg.set_value("stats","best",best_cash)
 	cfg.set_value("stats","races",races_played)
+	for key in render_pref: cfg.set_value("settings","render_"+key,render_pref[key])
 	var result := cfg.save(save_path)
 	if result != OK: push_warning("Could not save garage: "+str(result))
 
@@ -517,11 +604,33 @@ func play_sound(sound: String):
 	if sounds.has(sound): sounds[sound].play()
 
 func _exit_tree():
+	if free_roam and state in ["race","paused"]:
+		bank_roam_fares(0)
+		save_progress()
 	for audio in sounds.values(): audio.stop()
 	if is_instance_valid(music): music.stop()
 	if is_instance_valid(player) and is_instance_valid(player.engine): player.engine.stop()
 
+func bank_roam_fares(delta: float):
+	# Fares go into the garage wallet as they are earned, and are saved every
+	# few seconds, so quitting a tour never loses money.
+	var earned: int = race.drivers[0].cash
+	if earned>roam_banked:
+		wallet += earned-roam_banked
+		roam_banked = earned
+		roam_save_timer = minf(roam_save_timer,1.0)
+	roam_save_timer -= delta
+	if roam_save_timer<=0:
+		roam_save_timer = 10.0
+		save_progress()
+
 func return_to_title():
+	if free_roam:
+		bank_roam_fares(0)
+		save_progress()
+		free_roam = false
+		race.free_roam = false
+		render.set_mode(render_pref.race)
 	state = "title"
 	race.active = false
 	player.enabled = false
