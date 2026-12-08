@@ -39,6 +39,7 @@ var best_cash := 0
 var races_played := 0
 var save_path := "user://garage.cfg"
 var capture_mode := ""
+var capture_delay := 2.0
 var capture_at := 0.0
 var fps_log := false
 var fps_clock := 0.0
@@ -153,6 +154,7 @@ func _ready():
 	var args := OS.get_cmdline_user_args()
 	for arg in args:
 		if arg.begins_with("--capture="): capture_mode = arg.trim_prefix("--capture=")
+		if arg.begins_with("--capture-delay="): capture_delay = float(arg.trim_prefix("--capture-delay="))
 		if arg == "--fps-log": fps_log = true
 	for arg in args:
 		if arg.begins_with("--hour="): render.hour = float(arg.trim_prefix("--hour="))
@@ -287,7 +289,7 @@ func _process(delta: float):
 		if fps_clock > 3.0:
 			fps_clock = 0.0
 			print("FPS ",Engine.get_frames_per_second()," draw_calls ",RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)," prims ",RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
-	if not capture_mode.is_empty() and elapsed > 2:
+	if not capture_mode.is_empty() and elapsed > capture_delay:
 		capture_at += delta
 		if capture_at > .3:
 			var directory := "res://captures" if OS.has_feature("editor") else "user://captures"

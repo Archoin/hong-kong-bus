@@ -42,7 +42,9 @@ var _sun: DirectionalLight3D
 var _classic_env: Environment
 var _classic_sun := {}
 var _pbr_env: Environment
-var _sky: ProceduralSkyMaterial
+var _sky: ShaderMaterial
+var _camera_attributes: CameraAttributesPractical
+var _classic_attributes: CameraAttributes
 var _building: ShaderMaterial
 var _water: ShaderMaterial
 var _water_plane: MeshInstance3D
@@ -136,12 +138,11 @@ func _build_environment():
 	_pbr_env = Environment.new()
 	_pbr_env.background_mode = Environment.BG_SKY
 	var sky := Sky.new()
-	_sky = ProceduralSkyMaterial.new()
-	_sky.sun_angle_max = 8.0
-	_sky.sun_curve = 0.08
-	_sky.use_debanding = true
+	_sky = ShaderMaterial.new()
+	_sky.shader = preload("res://assets/shaders/pbr_sky.gdshader")
 	sky.sky_material = _sky
 	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL # drifting clouds keep the radiance current
 	_pbr_env.sky = sky
 	_pbr_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	_pbr_env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
@@ -160,12 +161,25 @@ func _build_environment():
 	_pbr_env.ssr_fade_in = 0.12
 	_pbr_env.ssr_fade_out = 2.5
 	_pbr_env.ssr_depth_tolerance = 0.6
+	# Bloom: the HDR buffer above ~1.0 (sun disk, glints, lamps, lit windows) bleeds light.
 	_pbr_env.glow_enabled = true
-	_pbr_env.glow_intensity = 0.55
-	_pbr_env.glow_strength = 0.9
-	_pbr_env.glow_bloom = 0.04
-	_pbr_env.glow_hdr_threshold = 1.6
-	_pbr_env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	_pbr_env.glow_normalized = true
+	for level in 7: _pbr_env.set_glow_level(level, [0.0, 0.3, 0.6, 1.0, 0.8, 0.5, 0.3][level])
+	_pbr_env.glow_intensity = 0.8
+	_pbr_env.glow_strength = 1.0
+	_pbr_env.glow_bloom = 0.03
+	_pbr_env.glow_hdr_threshold = 1.0
+	_pbr_env.glow_hdr_scale = 2.0
+	_pbr_env.glow_hdr_luminance_cap = 24.0
+	_pbr_env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
+	# Eye adaptation: exposure follows scene brightness, so a sunlit plaza, a
+	# shaded canyon street and the night city each settle to a readable level.
+	_camera_attributes = CameraAttributesPractical.new()
+	_camera_attributes.auto_exposure_enabled = true
+	_camera_attributes.auto_exposure_scale = 0.24
+	_camera_attributes.auto_exposure_speed = 0.6
+	_camera_attributes.auto_exposure_min_sensitivity = 60.0
+	_camera_attributes.auto_exposure_max_sensitivity = 420.0
 	_pbr_env.fog_enabled = true
 	_pbr_env.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 	_pbr_env.fog_density = 0.0005
@@ -182,6 +196,8 @@ func _apply_pbr():
 	for root in _roots:
 		if is_instance_valid(root): _convert_tree(root)
 	_env_node.environment = _pbr_env
+	_classic_attributes = _env_node.camera_attributes
+	_env_node.camera_attributes = _camera_attributes
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 	_sun.directional_shadow_max_distance = 420.0
@@ -229,6 +245,7 @@ func _apply_classic():
 	_hidden.clear()
 	_lamp_heads.clear()
 	_env_node.environment = _classic_env
+	_env_node.camera_attributes = _classic_attributes
 	for property in _classic_sun: _sun.set(property,_classic_sun[property])
 	RenderingServer.directional_soft_shadow_filter_set_quality(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))
 	if _water_plane: _water_plane.visible = false
@@ -354,20 +371,24 @@ func _update_time():
 	var dir := sun_vector(hour)
 	var e := rad_to_deg(asin(clampf(dir.y,-1,1)))
 	_night = 1.0-smoothstep(-5.0,6.0,e)
-	_sky.sky_top_color = _blend(e,Color(0.018,0.024,0.06),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.34,0.49,0.70))
-	_sky.sky_horizon_color = _blend(e,Color(0.13,0.11,0.16),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.78,0.80,0.80))
-	_sky.ground_horizon_color = _sky.sky_horizon_color
-	_sky.ground_bottom_color = _blend(e,Color(0.02,0.02,0.03),Color(0.10,0.10,0.12),Color(0.25,0.22,0.2),Color(0.32,0.33,0.34))
-	_sky.sun_angle_max = 10.0
-	_sky.sky_energy_multiplier = lerpf(1.0,0.6,_night)
+	_sky.set_shader_parameter("zenith_color", _blend(e,Color(0.012,0.016,0.04),Color(0.08,0.12,0.26),Color(0.22,0.34,0.60),Color(0.22,0.40,0.72)))
+	_sky.set_shader_parameter("horizon_color", _blend(e,Color(0.06,0.05,0.07),Color(0.70,0.40,0.30),Color(0.98,0.68,0.42),Color(0.74,0.80,0.86)))
+	_sky.set_shader_parameter("ground_color", _blend(e,Color(0.02,0.02,0.03),Color(0.10,0.10,0.12),Color(0.25,0.22,0.2),Color(0.32,0.33,0.34)))
+	_sky.set_shader_parameter("sun_tint", _blend(e,Color(0.5,0.6,0.9),Color(1.0,0.45,0.25),Color(1.0,0.72,0.48),Color(1.0,0.96,0.9)))
+	_sky.set_shader_parameter("sun_dir", dir)
+	_sky.set_shader_parameter("sun_disk_energy", lerpf(18.0,60.0,smoothstep(0.0,25.0,e)))
+	_sky.set_shader_parameter("night", _night)
+	_sky.set_shader_parameter("city_glow", Color(0.30,0.18,0.12))
+	_sky.set_shader_parameter("sky_energy", lerpf(1.0,0.7,_night))
 	var fog := _blend(e,Color(0.08,0.075,0.10),Color(0.30,0.30,0.38),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
 	_pbr_env.fog_light_color = fog
 	_pbr_env.fog_density = lerpf(0.00026,0.0007,_night)
 	_pbr_env.ambient_light_sky_contribution = lerpf(0.6,0.45,_night)
 	_pbr_env.ambient_light_color = Color(0.42,0.33,0.27).lerp(Color(0.62,0.58,0.52),1.0-_night)
 	_pbr_env.ambient_light_energy = lerpf(1.0,0.85,_night) # city glow off low cloud
-	_pbr_env.tonemap_exposure = lerpf(1.0,1.25,_night)
-	_pbr_env.glow_intensity = lerpf(0.3,0.55,_night)
+	_pbr_env.tonemap_exposure = 1.0
+	_pbr_env.glow_intensity = lerpf(0.55,0.9,_night)
+	_camera_attributes.auto_exposure_max_sensitivity = lerpf(420.0,640.0,_night) # let the eye open up at night
 	if e > -4.0:
 		_sun.look_at_from_position(Vector3.ZERO,-dir,Vector3.UP if absf(dir.y)<.99 else Vector3.FORWARD)
 		_sun.light_color = _blend(e,Color(0.5,0.6,0.9),Color(1.0,0.5,0.32),Color(1.0,0.74,0.5),Color(1.0,0.96,0.9))
