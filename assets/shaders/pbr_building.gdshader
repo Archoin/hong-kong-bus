@@ -135,8 +135,10 @@ void fragment() {
 			albedo = mix(albedo, sign_col, sign_band);
 			rough = mix(rough, 0.35, sign_band);
 			float open_now = shutter ? 0.0 : step(sr, 0.15 + 0.85 * shop_open);
-			vec3 warm = mix(vec3(1.0, 0.82, 0.58), vec3(0.85, 0.93, 1.0), step(0.5, h1(vec2(sid, 9.7))));
-			emit += warm * opening * open_now * (0.6 + 0.4 * sr) * 1.4;
+			vec3 warm = mix(vec3(1.0, 0.74, 0.45), vec3(0.8, 0.9, 1.0), step(0.6, h1(vec2(sid, 9.7))));
+			// Lit interiors: brighter near the ceiling, falling off toward the floor.
+			float glow = mix(0.35, 1.0, smoothstep(0.0, shop_h - 1.4, h));
+			emit += warm * opening * open_now * (0.45 + 0.35 * sr) * glow * 0.75;
 			emit += sign_col * sign_band * 0.35 * step(0.6, sr) * shop_open;
 			emit *= night;
 		} else {
@@ -184,9 +186,21 @@ void fragment() {
 			float lit = step(win_rand, frac) * step(h, bh - 1.0);
 			vec3 lamp = mix(vec3(0.82, 0.90, 1.0), vec3(1.0, 0.78, 0.52), step(0.62, h3(vec3(cell_id, seed * 3.0 + 1.0))));
 			float dim = 0.25 + 0.75 * pow(h1(cell_id + vec2(2.0, seed)), 1.5);
-			emit = lamp * lit * dim * mix(frac * coverage * 1.3, win, detail) * night;
-			// Crown lighting on tall towers.
-			if (bh > 120.0) emit += vec3(0.9, 0.95, 1.0) * step(bh - 2.0, h) * night * 1.5;
+			// Far away each window is sub-pixel: emit the facade's average glow
+			// (lit share x window area x mean dimming) instead of per-cell speckle.
+			// Keep floor-by-floor and building-by-building variety in the average.
+			float floor_rand = h1(vec2(cell_id.y, seed * 13.0));
+			float floor_lit = smoothstep(0.25, 1.1, floor_rand + (frac - 0.45)) * (0.55 + 0.45 * h1(vec2(cell_id.y, seed * 29.0)));
+			vec3 avg_lamp = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.8, 0.55), step(0.55, fract(seed * 5.3)));
+			float far = coverage * floor_lit * (0.45 + 0.7 * fract(seed * 17.0)) * 0.75;
+			emit = mix(avg_lamp * far, lamp * lit * dim * win, detail) * night;
+			// Crown and top-floor LED lighting on towers, as on the harbour skyline.
+			if (bh > 90.0) {
+				vec3 led = pick(fract(seed * 3.7), vec3(0.9, 0.95, 1.0), vec3(0.35, 0.6, 1.0), vec3(0.75, 0.4, 1.0), vec3(0.3, 0.95, 0.85), vec3(1.0, 0.75, 0.4));
+				float crown = smoothstep(bh - 7.0, bh - 5.0, h) * step(h, bh - 0.5);
+				float rib = step(0.8, fract(u / 6.0)) * step(bh * 0.55, h) * step(0.6, fract(seed * 11.0));
+				emit += led * (crown * 2.2 + rib * 0.6) * night;
+			}
 		}
 	}
 	// Wet streets and facades after rain.

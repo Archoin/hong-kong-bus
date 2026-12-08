@@ -13,7 +13,7 @@ const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
 const SIGN_SHADER := preload("res://assets/shaders/pbr_sign.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
-const LAMP_POOL := 40
+const LAMP_POOL := 48
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
@@ -387,13 +387,13 @@ func _update_time():
 	var dir := sun_vector(hour)
 	var e := rad_to_deg(asin(clampf(dir.y,-1,1)))
 	_night = 1.0-smoothstep(-5.0,6.0,e)
-	_sky.sky_top_color = _blend(e,Color(0.012,0.02,0.05),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.34,0.49,0.70))
-	_sky.sky_horizon_color = _blend(e,Color(0.24,0.16,0.13),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.78,0.80,0.80))
+	_sky.sky_top_color = _blend(e,Color(0.018,0.024,0.06),Color(0.08,0.12,0.26),Color(0.26,0.38,0.62),Color(0.34,0.49,0.70))
+	_sky.sky_horizon_color = _blend(e,Color(0.13,0.11,0.16),Color(0.62,0.38,0.32),Color(0.96,0.66,0.42),Color(0.78,0.80,0.80))
 	_sky.ground_horizon_color = _sky.sky_horizon_color
 	_sky.ground_bottom_color = _blend(e,Color(0.02,0.02,0.03),Color(0.10,0.10,0.12),Color(0.25,0.22,0.2),Color(0.32,0.33,0.34))
 	_sky.sun_angle_max = 10.0
 	_sky.sky_energy_multiplier = lerpf(1.0,0.6,_night)
-	var fog := _blend(e,Color(0.10,0.085,0.08),Color(0.34,0.30,0.34),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
+	var fog := _blend(e,Color(0.08,0.075,0.10),Color(0.30,0.30,0.38),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
 	_pbr_env.fog_light_color = fog
 	_pbr_env.fog_density = lerpf(0.00026,0.0007,_night)
 	_pbr_env.ambient_light_sky_contribution = lerpf(0.6,0.45,_night)
@@ -435,7 +435,7 @@ func _ensure_lamps():
 	for i in LAMP_POOL:
 		var light := OmniLight3D.new()
 		light.light_color = Color(1.0,0.80,0.58)
-		light.omni_range = 34.0
+		light.omni_range = 38.0
 		light.omni_attenuation = 1.4
 		light.light_energy = 0.0
 		light.shadow_enabled = false
@@ -459,5 +459,5 @@ func _update_lamps():
 		if k < order.size():
 			lamp.visible = true
 			lamp.global_position = _lamp_positions[int(order[k].y)]-Vector3(0,0.5,0)
-			lamp.light_energy = 11.0*_night
+			lamp.light_energy = 16.0*_night
 		else: lamp.visible = false
