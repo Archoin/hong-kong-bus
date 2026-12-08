@@ -138,5 +138,34 @@ func _initialize():
 	var late_quote := far_race.quote_contract(1,late_offer_id,D.STOP_POS[0])
 	check(late_quote.available and not late_quote.can_finish and not late_quote.reason.is_empty(),"late quote explains infeasibility before acceptance")
 	check(far_race.accept_contract(1,late_offer_id,D.STOP_POS[0]).is_empty(),"reject impossible end-of-shift acceptance")
+	free_roam_checks()
 	print("GAMEPLAY_SYSTEMS: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)
+
+func free_roam_checks():
+	# Free roam: the 40-stop tour set, no clock, riders keep arriving.
+	D.use_stop_set(true)
+	check(D.STOP_POS.size()==40 and D.STOP_NAMES.size()==40 and D.STOP_DISTRICTS.size()==40,"free roam loads the 40-stop tour set")
+	var districts := {}
+	for name in D.STOP_DISTRICTS: districts[name]=true
+	check(districts.has("Kennedy Town") and districts.has("Wan Chai"),"tour stops reach Kennedy Town and Wan Chai")
+	for i in D.STOP_POS.size():
+		var near: Dictionary = D._closest(D.STOP_POS[i])
+		var off := Vector2(near.point.x-D.STOP_POS[i].x,near.point.z-D.STOP_POS[i].z).length()
+		check(off<float(near.edge.width)*0.5+3.0,"tour stop %d sits on its street (%.1f m off, width %.1f)"%[i,off,float(near.edge.width)])
+	var roam := BusRace.new()
+	roam.free_roam = true
+	roam.begin(19,77)
+	check(roam.queues.size()==40,"tour queues follow the active stop set")
+	var waiting := 0
+	for q in roam.queues: waiting += q.size()
+	roam.tick(30.0)
+	var later := 0
+	for q in roam.queues: later += q.size()
+	check(later>waiting,"riders keep arriving in free roam")
+	check(is_equal_approx(roam.elapsed(),30.0),"free roam clock counts up")
+	for i in 600: roam.tick(1.0)
+	check(roam.active,"free roam never ends on a timer")
+	check(roam.fare_for(22,12)>roam.fare_for(0,1),"cross-town tour fares exceed short hops")
+	D.use_stop_set(false)
+	check(D.STOP_POS.size()==12,"race mode restores the 12 race stops")

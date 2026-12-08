@@ -31,7 +31,8 @@ def load():
     district = json.loads((ROOT / 'assets/map_data/district.json').read_text())
     region = Polygon(district['region']).buffer(0)
     grid = np.load(ROOT / 'tools/source/city/terrain_grid.npz')
-    dem = json.loads((SRC / 'dem.json').read_text())
+    import os
+    dem = json.loads(Path(os.environ.get('BACKDROP_DEM', SRC / 'dem.json')).read_text())
     return district, region, grid, dem
 
 
@@ -116,12 +117,13 @@ class Glb:
 def terrain_mesh(glb, region, survey, dem_at, extent):
     x0, z0, x1, z1 = extent
     xs = np.arange(math.ceil(x0 / CELL) * CELL, x1, CELL); zs = np.arange(math.ceil(z0 / CELL) * CELL, z1, CELL)
-    inner = prep(region.buffer(-CELL * 1.5))
+    inner = prep(region.buffer(-CELL * 1.5)); sheets = prep(region.buffer(2))
     H = np.zeros((len(zs), len(xs))); surveyed = np.zeros(H.shape, bool)
     for j, z in enumerate(zs):
         for i, x in enumerate(xs):
             s = survey(x, z)
             if s is not None and s > 1.4: H[j, i] = s - 1.2; surveyed[j, i] = True  # tuck under the survey ground
+            elif sheets.contains(Point(x, z)): H[j, i] = -2.0  # the survey says sea; the 90 m DEM blurs the coast
             else: H[j, i] = dem_at(x, z)
     pos, col, idx, index = [], [], [], {}
     def vid(i, j):

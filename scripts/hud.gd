@@ -432,7 +432,7 @@ func full_map():
 	button("BACK TO THE STREETS  [M]",Rect2(982,783,402,51),"map",true)
 	txt("Cream arrow: your bus   Coral: rivals   Gold: suggested route",Vector2(55,794),15,MUTED)
 	txt("Esc closes the map; press Esc again for a tea break." if game.free_roam else "The clock keeps running. Esc closes the map; press Esc again for a tea break.",Vector2(55,824),14,MUTED)
-	txt("Map © OpenStreetMap • ODbL 1.0   /   Bus stops: Transport Department via DATA.GOV.HK",Vector2(55,836),12,MUTED)
+	txt("Map and backdrop buildings © OpenStreetMap • ODbL 1.0   /   Bus stops: Transport Department via DATA.GOV.HK   /   Backdrop hills: Copernicus DEM via Open-Meteo",Vector2(55,836),12,MUTED)
 	txt("3D buildings, terrain and aerial imagery: © Lands Department, HKSAR Government, via DATA.GOV.HK",Vector2(55,854),12,MUTED)
 
 func garage_screen():

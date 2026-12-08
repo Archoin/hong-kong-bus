@@ -79,6 +79,13 @@ func _ready():
 	add_child(district)
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	district.add_child(blocks)
+	# Low-detail backdrop beyond the survey: Kowloon, Causeway Bay, the Peak.
+	if ResourceLoader.exists("res://assets/city/backdrop/backdrop.glb"):
+		var backdrop: Node3D = load("res://assets/city/backdrop/backdrop.glb").instantiate()
+		backdrop.name = "Backdrop"
+		for geometry in backdrop.find_children("*","GeometryInstance3D",true,false):
+			geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		blocks.add_child(backdrop)
 	var look_target := Node3D.new()
 	var world_env: WorldEnvironment = district.find_children("*","WorldEnvironment",true,false)[0]
 	var sun: DirectionalLight3D = district.find_children("*","DirectionalLight3D",true,false)[0]

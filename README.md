@@ -30,6 +30,18 @@ The expanded map stays live and shows the remaining time. **Esc closes the map; 
 
 On approach, click a destination group in the queue panel to run an express trip. Local service fills from mixed destinations; express takes only matching public riders. Alighting and your reserved dispatch party always take priority. Group bookings pay an extra bonus only when the whole group arrives before its deadline; ordinary fares survive a missed booking deadline. Commuter and comfort tips reward timely, clean trips. Neat docking adds a small per-delivered-rider tip. In the last seconds, focus on passengers already aboard.
 
+### Free roam: tour Hong Kong
+
+Choose **FREE ROAM • TOUR HONG KONG** on the title screen. There are no rivals, no clock and no goal: drive anywhere from **Kennedy Town to Wan Chai** (about 5.2 × 1.8 km, 108 km of streets, 5,738 surveyed buildings) with Kowloon, the harbour and the Peak as a backdrop. Forty tour stops sit on real Transport Department stops; pick up and drop off riders whenever you like, and the takings go into your garage wallet (saved every few seconds and when you leave).
+
+Free roam starts in the **physically based look**: survey terrain with orthophoto woodland, procedural facades with lit windows, neon and lightbox shop signs, harbour water, and a sun and moon that follow the real Hong Kong sky. Race mode keeps the classic toon look by default; each mode remembers your choice.
+
+| Control | Action |
+| --- | --- |
+| F2 (or the pause-menu LOOK button) | Toggle physically based / classic look |
+| T / Shift+T | Time of day forward / back one hour |
+| Y | Let time run (one game hour per real minute) |
+
 ## Included
 
 - One 1,400 × 824 m Sheung Wan–western Central district at real 1:1 scale with **12 stops**, using actual OpenStreetMap street topology and building footprints. Its bounding area is about **20×** the original map. Hills, waterfront, Western Market, Man Mo Temple, PMQ/Central destinations, shopfronts, signs, AC units, scaffolding and tram wires give routes distinct landmarks.
@@ -109,8 +121,8 @@ The macOS build is locally ad-hoc signed for review, not notarized for public di
 
 ## Geographic attribution
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Terrain: Copernicus DEM via [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api), adapted for gameplay. Original source data and the importer are retained under `tools/map_source/` and `tools/import_map.py`. Reference street photographs are linked in the atlas; they are not shipped as game textures.
+Map data and backdrop buildings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Driveable terrain and aerial imagery: Lands Department survey (below). Backdrop hills: Copernicus DEM via [Open-Meteo Elevation API](https://open-meteo.com/en/docs/elevation-api). Original source data and the importer are retained under `tools/map_source/` and `tools/import_map.py`. Reference street photographs are linked in the atlas; they are not shipped as game textures.
 
 Bus stop data: © Transport Department, HKSAR Government, via DATA.GOV.HK; source and terms in `tools/map_source/td_stops/SOURCE.md`.
 
-3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. The six non-textured sheets 11-SW-7B, 7D, 8A, 8B, 8C and 8D are retained in Git LFS; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.
+3D building data: © Lands Department, HKSAR Government, via DATA.GOV.HK. Fifteen sheets from 11-SW-6D (Kennedy Town) to 11-SW-14B (Wan Chai) are retained in Git LFS, including their terrain meshes and orthophotos; source and terms are recorded in `tools/map_source/landsd/SOURCE.md` and `docs/ASSET_LICENSES.md`.

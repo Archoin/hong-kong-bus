@@ -18,6 +18,7 @@ const LAMP_POOL := 48
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
 	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
+	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
 	"475659": {"albedo": Color(0.11, 0.105, 0.10), "rough": 0.9, "pattern": 1},
 	"4d6260": {"albedo": Color(0.09, 0.085, 0.085), "rough": 0.9, "pattern": 1},
 	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
