@@ -34,7 +34,7 @@ On approach, click a destination group in the queue panel to run an express trip
 
 Choose **FREE ROAM • TOUR HONG KONG** on the title screen. There are no rivals, no clock and no goal: drive anywhere from **Kennedy Town to Wan Chai** (about 5.2 × 1.8 km, 108 km of streets, 5,738 surveyed buildings) with Kowloon, the harbour and the Peak as a backdrop. Forty tour stops sit on real Transport Department stops; pick up and drop off riders whenever you like, and the takings go into your garage wallet (saved every few seconds and when you leave).
 
-Free roam starts in the **physically based look**: survey terrain with orthophoto woodland, procedural facades with lit windows, neon and lightbox shop signs, harbour water, and a sun and moon that follow the real Hong Kong sky. Race mode keeps the classic toon look by default; each mode remembers your choice.
+Free roam starts in the **physically based look**: survey terrain with orthophoto woodland, procedural facades with lit windows, harbour water, and a sun and moon that follow the real Hong Kong sky. Race mode keeps the classic toon look by default; each mode remembers your choice.
 
 | Control | Action |
 | --- | --- |

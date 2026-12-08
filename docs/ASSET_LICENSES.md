@@ -11,7 +11,6 @@ City atlases and detail geometry are original procedural artwork from `tools/cit
 
 ## Free roam / physically based look (2026-12-08)
 
-- `assets/city/materials/signs_atlas.png`: original shop signs from `tools/city/build_signs.py`. Shop names are invented combinations of common words; text is rasterized with the locally installed macOS STHeiti font (not redistributed).
 - `assets/city/ortho/*.jpg`: Lands Department orthophotos shipped inside the 3D Visualisation Map sheets, downscaled to 4096 px. © Lands Department, HKSAR Government, via DATA.GOV.HK (same terms as the building data).
 - Terrain heights (`assets/map_data/terrain_heights.bin`) come from the same sheets' `TERRAIN(TB)` meshes.
 - `assets/city/backdrop/backdrop.glb` (built by `tools/backdrop/build_backdrop.py`): building footprints and heights © OpenStreetMap contributors (ODbL 1.0), fetched from overpass-api.de 2026-12-08; hills from Copernicus DEM GLO-90 (© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA) via the Open-Meteo elevation API. Inside the surveyed sheets the backdrop terrain is snapped below the Lands Department survey so the two never cross.

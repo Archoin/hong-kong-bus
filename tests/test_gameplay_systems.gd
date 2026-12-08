@@ -139,8 +139,30 @@ func _initialize():
 	check(late_quote.available and not late_quote.can_finish and not late_quote.reason.is_empty(),"late quote explains infeasibility before acceptance")
 	check(far_race.accept_contract(1,late_offer_id,D.STOP_POS[0]).is_empty(),"reject impossible end-of-shift acceptance")
 	free_roam_checks()
+	road_grade_checks()
 	print("GAMEPLAY_SYSTEMS: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)
+
+func road_grade_checks():
+	# Graded roads (tools/city/grade_roads.py): steep where Hong Kong is steep, never washboard.
+	var samples := 0
+	var bumps := 0
+	var big := 0
+	for e in D.road_segments():
+		var a: Vector3 = e.a
+		var b: Vector3 = e.b
+		var n := int(Vector2(b.x-a.x,b.z-a.z).length()/2.0)
+		if n < 2: continue
+		var y: Array[float] = []
+		for k in n+1: y.append(D.road_height(a.lerp(b,float(k)/n)))
+		for k in range(1,n):
+			var curvature := absf(y[k-1]-2.0*y[k]+y[k+1])
+			samples += 1
+			if curvature > 0.1: bumps += 1
+			if curvature > 0.3: big += 1
+	check(samples > 20000,"road grade check samples the whole network (%d)"%samples)
+	check(float(bumps)/samples < 0.02,"under 2%% of road has a 10 cm bump per 2 m (%.2f%%)"%(100.0*bumps/samples))
+	check(float(big)/samples < 0.005,"under 0.5%% of road has a 30 cm bump per 2 m (%.2f%%)"%(100.0*big/samples))
 
 func free_roam_checks():
 	# Free roam: the 40-stop tour set, no clock, riders keep arriving.

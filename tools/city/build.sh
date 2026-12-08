@@ -9,6 +9,7 @@ blender_bin="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
 "$city_python" tools/city/check_projection.py
 "$city_python" tools/city/fit_roads.py --fillet-shape=void
 "$city_python" tools/import_map.py
+"$city_python" tools/city/grade_roads.py
 "$city_python" tools/city/export_blocks.py
 "$city_python" tools/city/headroom_cuts.py
 "$blender_bin" --background --python-exit-code 1 --python tools/city/build_blocks.py

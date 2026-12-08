@@ -288,11 +288,21 @@ func roads():
 		if not e.tram and (b-a).length()>6:
 			strip(a.lerp(b,.25),a.lerp(b,.6),.12,"dbd5b8",.085)
 		if count%6==0 and (b-a).length()>7:
-			var p:Vector3=a+left*(e.width*.5+1)
-			p.y=D.road_height(p)
-			box(p+Vector3(0,3.8,0),Vector3(.12,7.6,.12),"66746c")
-			beam(p+Vector3(0,7.6,0),p-left*2+Vector3(0,7.6,0),.15,"66746c")
-			box(p-left*2+Vector3(0,7.5,0),Vector3(.6,.17,1.1),"e8ddae")
+			# A lamp on one carriageway's verge can sit in the next carriageway or a
+			# junction: try both verges along the segment, else leave it out.
+			var p:=Vector3.INF
+			var out:=left
+			for along in [.5,.3,.7]:
+				for s in [1.0,-1.0]:
+					var q:Vector3=a.lerp(b,along)+left*s*(e.width*.5+1)
+					if p==Vector3.INF and not D.on_carriageway(q,.8):
+						p=q
+						out=left*s
+			if p!=Vector3.INF:
+				p.y=D.road_height(p)
+				box(p+Vector3(0,3.8,0),Vector3(.12,7.6,.12),"66746c")
+				beam(p+Vector3(0,7.6,0),p-out*2+Vector3(0,7.6,0),.15,"66746c")
+				box(p-out*2+Vector3(0,7.5,0),Vector3(.6,.17,1.1),"e8ddae")
 
 		count+=1
 	for junction in data.get("junctions",[]):
@@ -321,15 +331,8 @@ func roads():
 			var a=pos(way.points[i][0],way.points[i][1])
 			var b=pos(way.points[i+1][0],way.points[i+1][1])
 			strip(a,b,3.6,"b4ab95",.04)
-			if way.steps:
-				var count_steps:=int(a.distance_to(b)/1.4)
-				for j in count_steps:
-					var p:Vector3=a.lerp(b,float(j)/maxi(1,count_steps))
-					var side:=Vector3.UP.cross((b-a).normalized())*1.6
-					# Mapped stairs over a carriageway are footbridges; never paint them on the road.
-					var near:=D._closest(p)
-					if Vector2(p.x-near.point.x,p.z-near.point.z).length()<float(near.edge.width)*.5+.5:continue
-					strip(p-side,p+side,.10,"dbcfad",.09)
+			# Stairs are no longer painted as flat crossbars: on the draped ground they
+			# read as broken road markings.
 
 
 func flush():
@@ -454,6 +457,8 @@ func flyovers():
 				if Vector2(a.x-near.x,a.z-near.z).length()>16:box(a-Vector3(0,5,0),Vector3(1.7,10,1.7),"99a69c",true)
 
 func stop_furniture(p:Vector3,q:Vector3,t:Vector3,number:String,short:String,street:String):
+	p.y=D.road_height(p) # stored stop heights predate the road grading
+	q.y=D.road_height(q)
 	var side:=Vector3.UP.cross(t)
 	var rot:=atan2(t.x,t.z)
 	strip(p-t*7,p+t*7,2.8,"d8b768",.11)

@@ -10,7 +10,7 @@ import json, math, struct, hashlib, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import maximum_filter, minimum_filter
+from scipy.ndimage import distance_transform_edt, maximum_filter, minimum_filter
 from scipy.interpolate import RegularGridInterpolator
 from shapely.geometry import Polygon, Point
 from shapely import constrained_delaunay_triangles
@@ -114,7 +114,7 @@ class Glb:
         path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(out)
 
 
-def terrain_mesh(glb, region, survey, dem_at, extent, built=()):
+def terrain_mesh(glb, region, survey, dem_at, ground_at, extent, built=()):
     x0, z0, x1, z1 = extent
     xs = np.arange(math.ceil(x0 / CELL) * CELL, x1, CELL); zs = np.arange(math.ceil(z0 / CELL) * CELL, z1, CELL)
     # Low flat DEM with no OSM building near it is mostly blurred coast (typhoon shelters, piers): leave it to the sea.
@@ -131,6 +131,17 @@ def terrain_mesh(glb, region, survey, dem_at, extent, built=()):
             if s is not None and s > 1.4: H[j, i] = s - 1.2; surveyed[j, i] = True  # tuck under the survey ground
             elif sheets.contains(Point(x, z)): H[j, i] = -2.0  # the survey says sea; the 90 m DEM blurs the coast
             else: H[j, i] = dem_at(x, z)
+    # The DEM is a surface model: over unsurveyed town it reads rooftops (about 30 m
+    # in flat Wan Chai, real ground about 4 m). Built-up cells take the eroded ground
+    # estimate and ramp to it from the surveyed edge, so streets never end at a cliff.
+    if surveyed.any():
+        dist, (jj, ii) = distance_transform_edt(~surveyed, return_indices=True)
+        for j, z in enumerate(zs):
+            for i, x in enumerate(xs):
+                if surveyed[j, i] or not occupied[j, i] or H[j, i] <= -2.0: continue
+                t = min(1.0, dist[j, i] * CELL / 350.0); t = t * t * (3 - 2 * t)
+                edge = H[jj[j, i], ii[j, i]]
+                H[j, i] = edge + (min(H[j, i], ground_at(x, z)) - edge) * t
     pos, col, idx, index = [], [], [], {}
     def vid(i, j):
         if (i, j) not in index:
@@ -155,7 +166,8 @@ def terrain_mesh(glb, region, survey, dem_at, extent, built=()):
     nrm[nrm[:, 1] < 0] *= -1
     mat = glb.material('backdrop_terrain', [1, 1, 1, 1], 0.95)
     print('terrain', len(tri), 'triangles')
-    return glb.node('Surface_backdrop_terrain', glb.mesh(pos, nrm, idx, mat, col=col))
+    field = RegularGridInterpolator((zs, xs), H, bounds_error=False, fill_value=None)
+    return glb.node('Surface_backdrop_terrain', glb.mesh(pos, nrm, idx, mat, col=col)), lambda x, z: float(field([[z, x]])[0])
 
 
 def parse_height(tags):
@@ -199,11 +211,13 @@ def buildings(glb, region, survey, ground_at):
         seed = int(hashlib.md5(w.attrib['id'].encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
         height = parse_height(tags)
         if height is None: height = 18 + 34 * seed if poly.area > 150 else 9 + 8 * seed
-        s = survey(c.x, c.y)
-        ground = s if s is not None else max(2.5, ground_at(c.x, c.y))
-        if ground < 1.6: ground = 3.0
         key = (math.floor(c.x / 500), math.floor(c.y / 500))
-        tiles.setdefault(key, []).append((poly, ground, height, seed)); count += 1; built.append((c.x, c.y))
+        tiles.setdefault(key, []).append((poly, (c.x, c.y), height, seed)); count += 1; built.append((c.x, c.y))
+    print('buildings', count, 'in', len(tiles), 'tiles')
+    return tiles, built
+
+
+def building_meshes(glb, tiles, survey, ground_at):
     mat = glb.material('backdrop_building', [0.62, 0.6, 0.56, 1], 0.8)
     children = []
     for (tx, tz), rows in sorted(tiles.items()):
@@ -211,7 +225,10 @@ def buildings(glb, region, survey, ground_at):
         pos, nrm, uv0, uv1, idx = [], [], [], [], []
         def add(p, n, g, h, s):
             pos.append((p[0] - cx, p[1], p[2] - cz)); nrm.append(n); uv0.append((s, g)); uv1.append((h, 0.0)); return len(pos) - 1
-        for poly, g, h, s in rows:
+        for poly, (px, pz), h, s in rows:
+            g = survey(px, pz)
+            if g is None: g = ground_at(px, pz)  # the backdrop terrain surface, so nothing floats
+            if g < 1.6: g = 3.0
             top = g + h; ring = list(poly.exterior.coords)[:-1]
             if Polygon(ring).exterior.is_ccw: ring = ring[::-1]
             for (ax, az), (bx, bz) in zip(ring, ring[1:] + ring[:1]):
@@ -235,8 +252,7 @@ def buildings(glb, region, survey, ground_at):
         tri[flip] = tri[flip][:, [0, 2, 1]]
         m = glb.mesh(pos, nrm, tri.ravel(), mat, uv0, uv1)
         children.append(glb.node(f'block_bd_{tx}_{tz}', children=[glb.node(f'bd_{tx}_{tz}', mesh=m)], translation=[cx, 0.0, cz]))
-    print('buildings', count, 'in', len(tiles), 'tiles')
-    return children, built
+    return children
 
 
 def main():
@@ -244,8 +260,9 @@ def main():
     survey = survey_sampler(grid)
     dem_at, ground_at, extent = dem_sampler(dem)
     glb = Glb()
-    blds, built = buildings(glb, region, survey, ground_at) if list(SRC.glob('buildings_*.osm')) else ([], [])
-    kids = [terrain_mesh(glb, region, survey, dem_at, extent, built)] + blds
+    tiles, built = buildings(glb, region, survey, ground_at) if list(SRC.glob('buildings_*.osm')) else ({}, [])
+    land, surface = terrain_mesh(glb, region, survey, dem_at, ground_at, extent, built)
+    kids = [land] + building_meshes(glb, tiles, survey, surface)
     root = glb.node('Backdrop', children=kids)
     out = ROOT / 'assets/city/backdrop/backdrop.glb'
     glb.write(out, root); print(out, out.stat().st_size, 'bytes')

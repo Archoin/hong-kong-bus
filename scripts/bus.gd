@@ -268,6 +268,7 @@ func reset_at(p: Vector3, heading := 0.0):
 		hull.rotation=Vector3.ZERO
 		hull.position=Vector3(0,1.32,0)
 	if visual: visual.rotation=Vector3.ZERO
+	reset_physics_interpolation() # a teleport is not a glide
 
 func apply_livery(color: Color, seat_count: int):
 	body_color = color

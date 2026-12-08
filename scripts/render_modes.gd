@@ -10,7 +10,6 @@ const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
 const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
-const SIGN_SHADER := preload("res://assets/shaders/pbr_sign.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
 const LAMP_POOL := 48
@@ -204,8 +203,6 @@ func _apply_pbr():
 		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_water_plane)
 	_water_plane.visible = true
-	_ensure_signs()
-	for node in _signs: node.visible = true
 	_ensure_lamps()
 	_update_time()
 	_update_lamps()
@@ -228,7 +225,6 @@ func _apply_classic():
 	_env_node.environment = _classic_env
 	for property in _classic_sun: _sun.set(property,_classic_sun[property])
 	if _water_plane: _water_plane.visible = false
-	for node in _signs: node.visible = false
 	for lamp in _lamps: lamp.visible = false
 
 func _on_node_added(node: Node):
@@ -331,43 +327,6 @@ func _pbr_from(source: Material, roughness: float) -> Material:
 	_cache[source] = result
 	return result
 
-# --- shop signs -------------------------------------------------------------
-
-var _signs: Array[MultiMeshInstance3D] = []
-var _sign_material_list: Array = []
-func _ensure_signs():
-	if not _signs.is_empty() or not FileAccess.file_exists("res://assets/map_data/signs.json"): return
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/signs.json"))
-	var atlas: Texture2D = load(data.atlas)
-	# Vertical cantilevers (8 cells, top half) and horizontal fascias (4 x 8 cells, bottom half).
-	for kind in 2:
-		var rows: Array = data.signs.filter(func(r): return int(r.k) == kind)
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_custom_data = true
-		var quad := QuadMesh.new()
-		mm.mesh = quad
-		mm.instance_count = rows.size()
-		for i in rows.size():
-			var r: Dictionary = rows[i]
-			var basis := Basis(Vector3.UP, float(r.yaw)).scaled(Vector3(float(r.w), float(r.h), 1))
-			mm.set_instance_transform(i, Transform3D(basis, Vector3(r.p[0], r.p[1], r.p[2])))
-			var c := int(r.cell)
-			var origin := Vector2((c % 8) * 0.125, 0.0) if kind == 0 else Vector2((c % 4) * 0.25, 0.5 + (c / 4) * 0.0625)
-			mm.set_instance_custom_data(i, Color(origin.x, origin.y, 1.0 if r.lit else 0.0, fmod(i * 0.6180339, 1.0)))
-		var m := ShaderMaterial.new()
-		m.shader = SIGN_SHADER
-		m.set_shader_parameter("atlas", atlas)
-		m.set_shader_parameter("cell_size", Vector2(0.125, 0.5) if kind == 0 else Vector2(0.25, 0.0625))
-		var node := MultiMeshInstance3D.new()
-		node.name = "ShopSigns%d" % kind
-		node.multimesh = mm
-		node.material_override = m
-		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		add_child(node)
-		_signs.append(node)
-		_sign_material_list.append(m)
-
 # --- time of day ------------------------------------------------------------
 
 func sun_vector(at_hour: float) -> Vector3:
@@ -418,7 +377,6 @@ func _update_time():
 	_building.set_shader_parameter("wet",wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
-	for m in _sign_material_list: m.set_shader_parameter("night",_night*(1.0 if hour>=17.5 or hour<1.5 else 0.6))
 	_lamp_material.emission_energy_multiplier = 4.0*_night
 
 func _lit_fraction(h: float) -> float:

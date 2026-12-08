@@ -122,6 +122,22 @@ static func _best_distance(point: Vector3, edges: Array) -> float:
 		distance = minf(distance,Vector2(point.x-p.x,point.z-p.z).length_squared())
 	return distance
 
+# True when the point lies on any carriageway (within half its width plus margin).
+static func on_carriageway(point: Vector3, margin: float = 0.0) -> bool:
+	var grid := _edge_grid()
+	var cx := floori(point.x/GRID_CELL)
+	var cz := floori(point.z/GRID_CELL)
+	for gx in range(cx-1,cx+2):
+		for gz in range(cz-1,cz+2):
+			for edge in grid.get(Vector2i(gx,gz),[]):
+				var a: Vector3 = edge.a
+				var b: Vector3 = edge.b
+				var flat := Vector3(b.x-a.x,0,b.z-a.z)
+				var t := clampf(Vector3(point.x-a.x,0,point.z-a.z).dot(flat)/maxf(flat.length_squared(),0.001),0,1)
+				var p := a.lerp(b,t)
+				if Vector2(point.x-p.x,point.z-p.z).length() < float(edge.width)*.5+margin: return true
+	return false
+
 static func nearest_road(point: Vector3) -> Vector3:
 	return _closest(point).point
 

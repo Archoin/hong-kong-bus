@@ -23,6 +23,8 @@ var toast_time := 0.0
 var toast_color := Color("ffce73")
 var fare_flash := 0.0
 var impact_shake := 0.0
+var camera_ground := NAN
+var camera_choice := 0
 var reset_cooldown := 0.0
 var show_map := false
 var camera_high := false
@@ -95,8 +97,12 @@ func _ready():
 	render.name = "RenderModes"
 	add_child(render)
 	render.setup([self] as Array[Node], world_env, sun)
+	# Physics interpolation smooths only the player's bus (60 Hz physics against any
+	# frame rate); everything moved per frame, camera included, opts out.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	player = Minibus.new()
 	player.name = "PlayerMinibus"
+	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	add_child(player)
 	player.reset_at(D.SPAWN_POSITION,D.SPAWN_HEADING)
 	player.apply_livery(Color("348b72") if premium_equipped else Color("c43d38"),capacity())
@@ -301,6 +307,7 @@ func rebuild_stop_visuals():
 		stop.stop_id = i
 		add_child(stop)
 		stop.position = D.STOP_POS[i]
+		stop.position.y = D.road_height(stop.position)
 		stops.append(stop)
 
 func nearest_stop(at: Vector3) -> int:
@@ -521,31 +528,41 @@ func update_camera(delta: float):
 		camera.look_at(fixed_view[1])
 		camera.fov = 60
 		return
-	var target := player.global_position+Vector3(0,2.0,0)
+	# Follow the bus as rendered (interpolated between physics ticks), and its height
+	# through a gentle low-pass so road texture never shakes the view.
+	var bus := player.get_global_transform_interpolated()
+	if is_nan(camera_ground) or absf(bus.origin.y-camera_ground)>6.0: camera_ground = bus.origin.y
+	camera_ground = lerpf(camera_ground,bus.origin.y,1.0-exp(-delta*4.0))
+	var anchor := Vector3(bus.origin.x,camera_ground,bus.origin.z)
+	var target := anchor+Vector3(0,2.0,0)
 	var desired: Vector3
 	if state in ["title","garage"]:
-		desired = player.position-player.global_transform.basis.z*12.5+player.global_transform.basis.x*2.8+Vector3(0,5.5,0)
-		target += player.global_transform.basis.x*4.0
+		desired = anchor-bus.basis.z*12.5+bus.basis.x*2.8+Vector3(0,5.5,0)
+		target += bus.basis.x*4.0
 	else:
-		var behind := player.global_transform.basis.z
-		desired = player.position + behind*(21.0 if camera_high else 13.0) + Vector3(0,17.0 if camera_high else 7.5,0)
+		var behind := bus.basis.z
+		desired = anchor + behind*(21.0 if camera_high else 13.0) + Vector3(0,17.0 if camera_high else 7.5,0)
 		# Sweep a volume, not just a centre ray, to keep the camera's near plane
 		# outside walls. A high fallback keeps a clipped chase view out of the bus.
 		var best_score: float = -INF
 		var base_desired:=desired
 		var candidates: Array[Dictionary]=[]
 		for shoulder in [0.0,-3.5,3.5]:
-			candidates.append({"point":base_desired+player.global_transform.basis.x*shoulder,"penalty":absf(shoulder)*6.0})
-		candidates.append({"point":player.position+behind*4.5+Vector3(0,12.0,0),"penalty":65.0})
-		candidates.append({"point":player.position+behind*1.5+Vector3(0,15.0,0),"penalty":145.0})
-		for option in candidates:
-			var candidate:=clear_camera_position(target,option.point)
+			candidates.append({"point":base_desired+bus.basis.x*shoulder,"penalty":absf(shoulder)*6.0})
+		candidates.append({"point":anchor+behind*4.5+Vector3(0,12.0,0),"penalty":65.0})
+		candidates.append({"point":anchor+behind*1.5+Vector3(0,15.0,0),"penalty":145.0})
+		var best_choice := 0
+		for k in candidates.size():
+			var candidate:=clear_camera_position(target,candidates[k].point)
 			var clearance:=candidate.distance_to(target)
-			var score:float=clearance*clearance-option.penalty
+			var score:float=clearance*clearance-candidates[k].penalty
 			if clearance<6.5: score-=300.0
+			if k==camera_choice: score+=40.0 # hysteresis: no flicking between shoulders
 			if score>best_score:
 				best_score=score
 				desired=candidate
+				best_choice=k
+		camera_choice=best_choice
 	camera.position = camera.position.lerp(desired,1-exp(-delta*6))
 	if state not in ["title","garage"]:
 		camera.position=clear_camera_position(target,camera.position)

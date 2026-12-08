@@ -73,9 +73,14 @@ void fragment() {
 			vec3 soft = textureLod(ortho, UV, 5.0).rgb; // no road paint or cars at this mip
 			// HK canopy is olive: green well above blue, close to red (measured on the sheets).
 			float veg = smoothstep(1.08, 1.25, photo.g / max(photo.b, 0.002)) * smoothstep(0.85, 0.95, photo.g / max(photo.r, 0.002));
+			veg *= smoothstep(0.02, 0.05, dot(photo, vec3(0.3, 0.55, 0.15))); // building shadows are not canopy
 			float soft_veg = smoothstep(1.05, 1.2, soft.g / max(soft.b, 0.002)) * smoothstep(0.82, 0.92, soft.g / max(soft.r, 0.002));
-			float shade = clamp(dot(soft, vec3(0.3, 0.55, 0.15)) / 0.12, 0.7, 1.15);
+			// Only a faint tint from the photo: its shadows and parked cars read as stains.
+			float shade = clamp(dot(soft, vec3(0.3, 0.55, 0.15)) / 0.12, 0.93, 1.05) * (0.94 + 0.1 * fbm(p * 0.35));
 			float steep = smoothstep(0.5, 0.7, slope);
+			// Only coherent green (parks, hillside woodland) shows the photo; isolated
+			// green pixels on paving are street trees, cars and shadow noise.
+			veg *= smoothstep(0.35, 0.7, soft_veg);
 			vec3 cut = mix(chunam, green, soft_veg); // steep: shotcrete or scrub, by the photo
 			vec3 built = mix(paved * shade, cut, smoothstep(0.42, 0.58, slope));
 			col = mix(built, photo, veg * (1.0 - steep));
