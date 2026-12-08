@@ -9,6 +9,9 @@ signal mode_changed(mode: String)
 const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
 const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
+const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
+const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
+const GROUND_ROUGH := preload("res://assets/city/materials/ground_roughness.jpg")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
@@ -28,6 +31,9 @@ const SURFACES := {
 	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 4},
 	"a1aba4": {"albedo": Color(0.62, 0.62, 0.62), "rough": 0.3, "pattern": 0, "metal": 1.0},
 	"8b9993": {"albedo": Color(0.50, 0.50, 0.48), "rough": 0.9, "pattern": 5},
+	# Retaining walls (build_city.gd walls()): Mid-Levels rubble granite, Central cut-and-cover concrete.
+	"wall_rubble": {"albedo": Color(0.33, 0.32, 0.30), "rough": 0.9, "pattern": 6},
+	"wall_concrete": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
 }
 
 var mode := "classic"
@@ -99,6 +105,11 @@ func _process(delta: float):
 
 # --- materials --------------------------------------------------------------
 
+func _ground_maps(m: ShaderMaterial):
+	m.set_shader_parameter("mat_albedo", GROUND_ALBEDO)
+	m.set_shader_parameter("mat_normal", GROUND_NORMAL)
+	m.set_shader_parameter("mat_rough", GROUND_ROUGH)
+
 func _build_materials():
 	_building = ShaderMaterial.new()
 	_building.shader = BUILDING_SHADER
@@ -110,6 +121,7 @@ func _build_materials():
 		m.set_shader_parameter("roughness", spec.rough)
 		m.set_shader_parameter("metallic", spec.get("metal", 0.0))
 		m.set_shader_parameter("pattern", spec.pattern)
+		_ground_maps(m)
 		_surfaces[key] = m
 	_water = ShaderMaterial.new()
 	_water.shader = WATER_SHADER
@@ -176,7 +188,7 @@ func _build_environment():
 	# shaded canyon street and the night city each settle to a readable level.
 	_camera_attributes = CameraAttributesPractical.new()
 	_camera_attributes.auto_exposure_enabled = true
-	_camera_attributes.auto_exposure_scale = 0.24
+	_camera_attributes.auto_exposure_scale = 0.17
 	_camera_attributes.auto_exposure_speed = 0.6
 	_camera_attributes.auto_exposure_min_sensitivity = 60.0
 	_camera_attributes.auto_exposure_max_sensitivity = 420.0
@@ -320,6 +332,7 @@ func _ortho_material(path: String) -> Material:
 	m.set_shader_parameter("roughness", 0.95)
 	m.set_shader_parameter("use_ortho", true)
 	m.set_shader_parameter("ortho", load(path))
+	_ground_maps(m)
 	_orthos[path] = m
 	_surfaces["ortho:"+path] = m # receives wet updates with the other surfaces
 	return m
