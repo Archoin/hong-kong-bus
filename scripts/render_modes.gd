@@ -62,7 +62,7 @@ func setup(roots: Array[Node], environment: WorldEnvironment, sun: DirectionalLi
 	_env_node = environment
 	_sun = sun
 	_classic_env = environment.environment
-	for property in ["light_color","light_energy","rotation","shadow_enabled","directional_shadow_max_distance","directional_shadow_mode","shadow_blur","light_angular_distance"]:
+	for property in ["light_color","light_energy","rotation","shadow_enabled","directional_shadow_max_distance","directional_shadow_mode","shadow_blur","light_angular_distance","directional_shadow_blend_splits","shadow_bias","shadow_normal_bias"]:
 		_classic_sun[property] = sun.get(property)
 	_build_materials()
 	_build_environment()
@@ -188,8 +188,14 @@ func _apply_pbr():
 	_sun.directional_shadow_split_1 = 0.06
 	_sun.directional_shadow_split_2 = 0.18
 	_sun.directional_shadow_split_3 = 0.45
-	_sun.shadow_blur = 1.2
-	_sun.light_angular_distance = 0.5
+	# Plain filtered shadows: a sun angular size switches on PCSS, whose few
+	# rotated taps read as speckle on the road and a hard line at each cascade.
+	_sun.shadow_blur = 1.0
+	_sun.light_angular_distance = 0.0
+	_sun.directional_shadow_blend_splits = true
+	_sun.shadow_bias = 0.15
+	_sun.shadow_normal_bias = 2.5
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
 	if _water_plane == null:
 		_water_plane = MeshInstance3D.new()
 		_water_plane.name = "HarbourWater"
@@ -224,6 +230,7 @@ func _apply_classic():
 	_lamp_heads.clear()
 	_env_node.environment = _classic_env
 	for property in _classic_sun: _sun.set(property,_classic_sun[property])
+	RenderingServer.directional_soft_shadow_filter_set_quality(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))
 	if _water_plane: _water_plane.visible = false
 	for lamp in _lamps: lamp.visible = false
 
