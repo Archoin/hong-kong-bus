@@ -68,7 +68,7 @@ func refresh(from: Vector3, stop_id: int, delta: float, force := false):
 		while along<length and count<36 and traveled+along<180:
 			var p := previous+direction*along
 			if p.distance_to(from)>7:
-				p.y = D.road_height(p)+.14
+				p.y = D.drive_height(p)+.14
 				var basis := Basis.looking_at(direction,Vector3.UP)
 				arrows.multimesh.set_instance_transform(count,Transform3D(basis,p))
 				count += 1

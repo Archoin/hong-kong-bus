@@ -54,6 +54,11 @@ def main():
     if not RAW.exists():
         RAW.parent.mkdir(parents=True, exist_ok=True); RAW.write_bytes(OUT.read_bytes())
     raw = np.fromfile(RAW, dtype='<f4').reshape(nz, nx).astype(np.float64)
+    # The Pedder Street Underpass is built as its own structure (underpass.py):
+    # its surveyed trench is neither sampled for street heights nor kept.
+    import underpass
+    cut = underpass.plan_mask(t, pad=2.0)
+    raw_s = raw.copy(); raw_s[cut] = water
 
     def sample(x, z, r):
         # Robust local ground: median of survey posts within r (kerbs and walls are outliers).
@@ -61,7 +66,7 @@ def main():
         j0 = max(0, int((z - r - oz) / step)); j1 = min(nz - 1, int((z + r - oz) / step) + 1)
         gx = ox + np.arange(i0, i1 + 1) * step; gz = oz + np.arange(j0, j1 + 1) * step
         m = (gx[None, :] - x) ** 2 + (gz[:, None] - z) ** 2 <= r * r
-        v = raw[j0:j1 + 1, i0:i1 + 1][m]
+        v = raw_s[j0:j1 + 1, i0:i1 + 1][m]
         v = v[abs(v - water) > 1e-3]  # cells outside the survey are filled with exactly the sea level
         return float(np.median(v)) if v.size else None
 
@@ -69,6 +74,7 @@ def main():
     nodes = d['nodes']; xz = [(n[0], n[2]) for n in nodes]; hw_node = [0.0] * len(nodes)
     segs = []  # (u, v, halfwidth)
     for e in d['edges']:
+        if e.get('underpass'): continue
         a, b = e['i'], e['j']; hw = float(e['width']) * 0.5
         hw_node[a] = max(hw_node[a], hw); hw_node[b] = max(hw_node[b], hw)
         ax, az = xz[a]; bx, bz = xz[b]; L = math.hypot(bx - ax, bz - az)
@@ -84,7 +90,7 @@ def main():
     # --- smoothing: minimise sum c (h - r)^2 + lam * sum len (curvature)^2 -----
     U = np.array([s[0] for s in segs]); V = np.array([s[1] for s in segs])
     L = np.maximum(np.hypot(*(P[U] - P[V]).T), 0.3)
-    length = np.bincount(U, L / 2, N) + np.bincount(V, L / 2, N)
+    length = np.maximum(np.bincount(U, L / 2, N) + np.bincount(V, L / 2, N), 1e-3)  # unlinked nodes (underpass) stay put
     deg = np.bincount(U, minlength=N) + np.bincount(V, minlength=N)
     w = 1.0 / L
     wsum = np.bincount(U, w, N) + np.bincount(V, w, N)
@@ -155,6 +161,12 @@ def main():
             acc_s += np.where(ok, mid, 0); cnt += ok
         upd = road & (cnt > 0)
         graded[upd] = (0.5 * graded + 0.5 * acc_s / np.maximum(cnt, 1))[upd]
+    # The trench fills to street level: the deck over the covered box and the
+    # ground the open ramps are cut from. Street cells keep their graded height.
+    fill = cut & ~road
+    for _ in range(400):
+        avg = (np.roll(graded, 1, 0) + np.roll(graded, -1, 0) + np.roll(graded, 1, 1) + np.roll(graded, -1, 1)) / 4
+        graded[fill] = avg[fill]
     moved = abs(graded - raw)[core | fe]
     print('grid cells graded %d; move median %.2f p95 %.2f max %.2f m' % (moved.size, np.median(moved), np.percentile(moved, 95), moved.max()))
     before = graded.copy()
@@ -163,9 +175,9 @@ def main():
     # level change): those cells go back to their ramp and are left as ground.
     from shapely.geometry import LineString
     from shapely.strtree import STRtree
-    lines = [LineString([(e['a'][0], e['a'][2]), (e['b'][0], e['b'][2])]) for e in d['edges']]
+    lines = [LineString([(e['a'][0], e['a'][2]), (e['b'][0], e['b'][2])]) for e in d['edges'] if not e.get('underpass')]
     tree = STRtree(lines)
-    keep_out = footprints(t, nx, nz) | ~ground
+    keep_out = footprints(t, nx, nz) | ~ground | cut
     for _ in range(3):
         cells = walls(graded, core, road, keep_out, t, write=False)
         cut = []
@@ -185,6 +197,7 @@ def main():
         u = (x - ox) / step; v = (z - oz) / step; i = min(int(u), nx - 2); j = min(int(v), nz - 2); fu = u - i; fv = v - j
         return float((graded[j, i] * (1 - fu) + graded[j, i + 1] * fu) * (1 - fv) + (graded[j + 1, i] * (1 - fu) + graded[j + 1, i + 1] * fu) * fv)
     for n in nodes: n[1] = round(at(n[0], n[2]), 3)
+    underpass.finish(graded, d, t)
     for e in d['edges']:
         e['a'][1] = nodes[e['i']][1]; e['b'][1] = nodes[e['j']][1]
     DISTRICT.write_text(json.dumps(d, separators=(',', ':')))

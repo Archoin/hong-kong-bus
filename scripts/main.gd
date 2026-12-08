@@ -551,6 +551,10 @@ func update_camera(delta: float):
 		var candidates: Array[Dictionary]=[]
 		for shoulder in [0.0,-3.5,3.5]:
 			candidates.append({"point":base_desired+bus.basis.x*shoulder,"penalty":absf(shoulder)*6.0})
+		# Low chase under a ceiling (the Pedder Street Underpass), with shoulders
+		# for when the bore curves away behind the bus.
+		for shoulder in [0.0,-2.5,2.5]:
+			candidates.append({"point":anchor+behind*11.0+bus.basis.x*shoulder+Vector3(0,3.0,0),"penalty":40.0+absf(shoulder)*6.0})
 		candidates.append({"point":anchor+behind*4.5+Vector3(0,12.0,0),"penalty":65.0})
 		candidates.append({"point":anchor+behind*1.5+Vector3(0,15.0,0),"penalty":145.0})
 		var best_choice := 0

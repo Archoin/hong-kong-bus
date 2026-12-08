@@ -44,6 +44,8 @@ def cells(poly):
     return [[list(p) for p in t.exterior.coords[:-1]] for t in pieces.values()]
 
 def main():
+    import underpass
+    roof=underpass.roof()
     from check_projection import audit_seams
     data=json.loads((ROOT/'assets/map_data/district.json').read_text())
     import numpy as np
@@ -85,6 +87,7 @@ def main():
                 if poly.covers(Point(x,z)):samples.append((x,z))
         terrain_min=min(height(x,z) for x,z in samples)
         row.update(ground=base,anchor=[anchor.x,anchor.y],skirt_bottom=min(base-3.5,terrain_min-.5),terrain_min=terrain_min,nudge=[0,0])
+        if roof and poly.intersects(roof[0]):row['skirt_bottom']=max(row['skirt_bottom'],roof[1]) # on the underpass deck
         if row['trim_fraction']>.15:
             near=[data['edges'][j]['name'] for j in road_tree.query(poly.buffer(15)) if poly.distance(lines[j])<data['edges'][j]['width']/2+.3]
             losses.append({'id':row['id'],'fraction':row['trim_fraction'],'in_bounds':row['in_bounds'],'cause':'Survey footprint overlaps '+(', '.join(sorted(set(near))) or 'carriageway at map edge')})

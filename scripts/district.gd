@@ -99,6 +99,12 @@ static func _closest(point: Vector3) -> Dictionary:
 				var cell: Array = grid.get(Vector2i(gx,gz),[])
 				candidates.append_array(cell)
 		if not candidates.is_empty() and ring*GRID_CELL>sqrt(_best_distance(point,candidates))+GRID_CELL: break
+	# The Pedder Street Underpass runs under the streets: a point down in it
+	# belongs to it, a point on the street above never does.
+	var street: Dictionary = {}
+	var street_distance := INF
+	var under: Dictionary = {}
+	var under_distance := INF
 	for edge in candidates:
 		var a: Vector3 = edge.a
 		var b: Vector3 = edge.b
@@ -106,10 +112,15 @@ static func _closest(point: Vector3) -> Dictionary:
 		var t := clampf(Vector3(point.x-a.x,0,point.z-a.z).dot(flat)/maxf(flat.length_squared(),0.001),0,1)
 		var p := a.lerp(b,t)
 		var score := Vector2(point.x-p.x,point.z-p.z).length_squared()
-		if score < distance:
-			distance = score
-			best = {"edge":edge,"point":p}
-	return best
+		if edge.get("underpass",false):
+			if score < under_distance and absf(point.y-p.y) < 3.0:
+				under_distance = score
+				under = {"edge":edge,"point":p}
+		elif score < street_distance:
+			street_distance = score
+			street = {"edge":edge,"point":p}
+	if not under.is_empty() and under_distance < 144.0 and point.y < road_height(point)-1.5: return under
+	return street if not street.is_empty() else under
 
 static func _best_distance(point: Vector3, edges: Array) -> float:
 	var distance := INF
@@ -183,6 +194,15 @@ static func lane_route(from: Vector3, to: Vector3, offset: float = 2.6) -> Array
 		p.y=road_height(p)
 		result.append(p)
 	return result
+
+# Height of whatever is driven on at this point: the street, or the underpass
+# floor when the point (with a real height) is down in the underpass.
+static func drive_height(point: Vector3) -> float:
+	var street := road_height(point)
+	if point.y > street-1.5: return street
+	var near := _closest(point)
+	if near.is_empty() or not near.edge.get("underpass",false): return street
+	return near.point.y
 
 static func road_height(point: Vector3) -> float:
 	# Surveyed bare-earth terrain (2 m grid, metres above Principal Datum).

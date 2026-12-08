@@ -34,6 +34,7 @@ const SURFACES := {
 	# Retaining walls (build_city.gd walls()): Mid-Levels rubble granite, Central cut-and-cover concrete.
 	"6b675f": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.9, "pattern": 6},
 	"9a978f": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
+	"d6d2c4": {"albedo": Color(0.60, 0.58, 0.53), "rough": 0.3, "pattern": 0},  # underpass wall tiles
 }
 
 var mode := "classic"
@@ -59,6 +60,7 @@ var _converted := {}
 var _roots: Array[Node] = []
 var _hidden: Array[Node3D] = []
 var _lamp_heads: Array[GeometryInstance3D] = []
+var _tunnel_light: StandardMaterial3D
 var _lamp_material: StandardMaterial3D
 var _lamp_positions := PackedVector3Array()
 var _lamps: Array[OmniLight3D] = []
@@ -305,6 +307,15 @@ func _convert(node: GeometryInstance3D):
 				_hidden.append(node)
 			return
 		_converted[node.get_instance_id()] = {"override":node.material_override}
+		if colour == "fff1c8": # underpass ceiling lights, lit day and night
+			if _tunnel_light == null:
+				_tunnel_light = StandardMaterial3D.new()
+				_tunnel_light.albedo_color = Color(1.0, 0.97, 0.9)
+				_tunnel_light.emission_enabled = true
+				_tunnel_light.emission = Color(1.0, 0.92, 0.78)
+				_tunnel_light.emission_energy_multiplier = 6.0
+			node.material_override = _tunnel_light
+			return
 		if colour == "e8ddae":
 			node.material_override = _lamp_material
 			_lamp_heads.append(node)
