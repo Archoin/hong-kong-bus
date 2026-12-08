@@ -32,8 +32,8 @@ const SURFACES := {
 	"a1aba4": {"albedo": Color(0.62, 0.62, 0.62), "rough": 0.3, "pattern": 0, "metal": 1.0},
 	"8b9993": {"albedo": Color(0.50, 0.50, 0.48), "rough": 0.9, "pattern": 5},
 	# Retaining walls (build_city.gd walls()): Mid-Levels rubble granite, Central cut-and-cover concrete.
-	"wall_rubble": {"albedo": Color(0.33, 0.32, 0.30), "rough": 0.9, "pattern": 6},
-	"wall_concrete": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
+	"6b675f": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.9, "pattern": 6},
+	"9a978f": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
 }
 
 var mode := "classic"
@@ -235,11 +235,31 @@ func _apply_pbr():
 		_water_plane.material_override = _water
 		_water_plane.position = Vector3(-280, preload("res://scripts/district.gd").water_level()-0.25, -3000)
 		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_set_shore()
 		add_child(_water_plane)
 	_water_plane.visible = true
 	_ensure_lamps()
 	_update_time()
 	_update_lamps()
+
+func _set_shore():
+	var coast: Array = preload("res://scripts/district.gd").map_data().get("coast", [])
+	if coast.size() < 2: return
+	var x0: float = coast[0][0] - 400.0
+	var x1: float = coast[-1][0] + 400.0
+	var n := 2048
+	var img := Image.create(n, 1, false, Image.FORMAT_RF)
+	var k := 0
+	for i in n:
+		var x: float = lerpf(x0, x1, float(i) / (n - 1))
+		while k < coast.size() - 2 and x > coast[k + 1][0]: k += 1
+		var a: Array = coast[k]
+		var b: Array = coast[k + 1]
+		var z: float = a[1] if x <= a[0] else (b[1] if x >= b[0] else lerpf(a[1], b[1], (x - a[0]) / (b[0] - a[0])))
+		img.set_pixel(i, 0, Color(z, 0, 0))
+	_water.set_shader_parameter("shore_lut", ImageTexture.create_from_image(img))
+	_water.set_shader_parameter("shore_range", Vector2(x0, x1))
+	_water.set_shader_parameter("use_shore", true)
 
 func _apply_classic():
 	for id in _converted.keys():

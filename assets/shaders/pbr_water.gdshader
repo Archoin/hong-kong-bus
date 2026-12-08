@@ -8,6 +8,11 @@ uniform vec3 turbid_color : source_color = vec3(0.060, 0.120, 0.105);
 uniform sampler2D wave_a : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D wave_b : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float night : hint_range(0.0, 1.0) = 0.0;
+// Shoreline z as a function of x (district coast), so the harbour plane never
+// shows inland: roads in cuts below sea level (Connaught Road Central) stay dry.
+uniform sampler2D shore_lut : filter_linear, repeat_disable;
+uniform vec2 shore_range = vec2(-4000.0, 4000.0);
+uniform bool use_shore = false;
 
 varying vec3 wpos;
 
@@ -17,6 +22,10 @@ void vertex() {
 
 void fragment() {
 	vec2 p = wpos.xz;
+	if (use_shore) {
+		float shore = texture(shore_lut, vec2((p.x - shore_range.x) / (shore_range.y - shore_range.x), 0.5)).r;
+		if (p.y > shore + 4.0) discard;
+	}
 	float t = TIME;
 	vec3 na = texture(wave_a, p / 23.0 + vec2(t * 0.011, t * 0.007)).xyz;
 	vec3 nb = texture(wave_b, p / 9.0 + vec2(-t * 0.017, t * 0.013)).xyz;

@@ -17,3 +17,4 @@ tools/source/city/*.npz filter=lfs diff=lfs merge=lfs -text
 tools/map_source/osm_raw/*.osm filter=lfs diff=lfs merge=lfs -text
 tools/map_source/backdrop/*.osm filter=lfs diff=lfs merge=lfs -text
 tools/source/city/*.bin filter=lfs diff=lfs merge=lfs -text
+assets/map_data/walls.json filter=lfs diff=lfs merge=lfs -text

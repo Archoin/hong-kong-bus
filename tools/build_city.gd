@@ -18,6 +18,9 @@ var grid_nz := 0
 var grid_origin := Vector2.ZERO
 var region := PackedVector2Array()
 var terrain_nodes: Array = []
+var wall_cells := {} # grid cells replaced by retaining walls (tools/city/grade_roads.py)
+var wall_faces := PackedVector3Array()
+const WALL_COLOURS := {"rubble":"6b675f","concrete":"9a978f"}
 const PALETTE = ["b3b5a7","a9bcae","d2c4a9","b8aba2","95acac","c7b9aa","aeb3a9","c4baa7"]
 const SHOPS = ["永樂海味","好運茶餐廳","德記藥房","陳記燒臘","華昌辦館","生記粥品","同發五金","新記麵家","恆生找換","美香餅家","永安參茸","合興茶莊"]
 const ENGLISH = ["WING LOK SEAFOOD","GOOD LUCK CAFE","TAK KEE MEDICINE","CHAN'S ROAST MEAT","WAH CHEONG STORE","SANG KEE CONGEE","TUNG FAT HARDWARE","SUN KEE NOODLES","MONEY EXCHANGE","MEI HEUNG BAKERY","WING ON HERBS","HOP HING TEA"]
@@ -125,6 +128,7 @@ func drape(bucket:String,poly:PackedVector2Array,lift:float):
 		hi=Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
 	for i in range(int(floor((lo.x-x0)/2.0)),int(floor((hi.x-x0)/2.0))+1):
 		for j in range(int(floor((lo.y-z0)/2.0)),int(floor((hi.y-z0)/2.0))+1):
+			if wall_cells.has(Vector2i(i,j)):continue
 			var gx:=x0+i*2.0
 			var gz:=z0+j*2.0
 			var ha:=grid_height(i,j)
@@ -198,6 +202,7 @@ func terrain():
 			for i in range(i0,i1+1):
 				var centre:=grid_origin+Vector2(i*2+1,j*2+1)
 				if not Geometry2D.is_point_in_polygon(centre,tile):continue
+				if wall_cells.has(Vector2i(i,j)):continue
 				if not Geometry2D.is_point_in_polygon(centre,apron):continue
 				if maxf(maxf(grid_height(i,j),grid_height(i+1,j)),maxf(grid_height(i,j+1),grid_height(i+1,j+1)))<water+1.0:continue # survey sea surface sits a little above datum
 				var ids:=[]
@@ -394,10 +399,13 @@ func _initialize():
 	grid_nz=int(t.nz)
 	grid_origin=Vector2(t.origin[0],t.origin[1])
 	for q in data.region:region.append(Vector2(q[0],q[1]))
+	var wall_info:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/walls.json"))
+	for cell in wall_info.cells:wall_cells[Vector2i(int(cell.i),int(cell.j))]=true
 	terrain()
 	filter_furniture=true
 	roads()
 	filter_furniture=false
+	walls()
 	flyovers()
 	filter_furniture=true
 	street_furniture()
@@ -441,6 +449,75 @@ func lighting():
 
 func local_box(center:Vector3,offset:Vector3,size:Vector3,color:String,rot:float,collision:=false):
 	box(center+Basis(Vector3.UP,rot)*offset,size,color,collision,rot)
+
+func walls():
+	# Level changes in the road corridor are retaining walls, as on the real
+	# streets: dark rubble granite with railings up the hill (Bonham Road), cast
+	# concrete with a parapet in low Central (the Connaught Road Central cut).
+	# Each cell's stretched triangles were dropped; it is rebuilt as a flat cap at
+	# the upper level, a floor at the lower level and a vertical face between.
+	var info:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/walls.json"))
+	for cell in info.cells:
+		var upper:=_wall_points(cell.upper)
+		var lower:=_wall_points(cell.lower)
+		var cap:="475659" if cell.upper_road else ("bdb7a5" if cell.upper_walk else "terrain")
+		var floor_bucket:="475659" if cell.lower_road else "bdb7a5"
+		_wall_fan(cap,upper,.06 if cell.upper_road else (.02 if cell.upper_walk else -.18),true)
+		_wall_fan(floor_bucket,lower,.06 if cell.lower_road else .02,false)
+		var w:Array=cell.wall
+		var top_a:=Vector3(w[0][0],w[0][1],w[0][2])
+		var bottom_a:=Vector3(w[1][0],w[1][1]-.3,w[1][2])
+		var top_b:=Vector3(w[2][0],w[2][1],w[2][2])
+		var bottom_b:=Vector3(w[3][0],w[3][1]-.3,w[3][2])
+		var colour:String=WALL_COLOURS[cell.style]
+		# One face, toward the lower level (the side anyone sees it from).
+		var centre:=Vector3.ZERO
+		for q in lower:centre+=q
+		centre/=lower.size()
+		var face:Array=[top_a,top_b,bottom_b,bottom_a]
+		if (top_b-top_a).cross(bottom_a-top_a).dot(centre-(top_a+top_b)*.5)>0:face=[top_a,bottom_a,bottom_b,top_b]
+		add_tri(colour,face[0],face[1],face[2])
+		add_tri(colour,face[0],face[2],face[3])
+		wall_faces.append_array(PackedVector3Array([top_a,top_b,bottom_b,top_a,bottom_b,bottom_a]))
+		if not cell.upper_walk:continue
+		var run:=top_b-top_a
+		var flat:=Vector2(run.x,run.z).length()
+		if flat<.05:continue
+		var mid:=(top_a+top_b)*.5
+		var rot:=atan2(run.x,run.z)
+		if cell.style=="concrete":
+			box(mid+Vector3(0,.5,0),Vector3(.25,1.0,flat+.02),"9a978f",false,rot)
+		else:
+			box(top_a+Vector3(0,.55,0),Vector3(.07,1.1,.07),"566d69")
+			for h in [.55,1.05]:beam(top_a+Vector3(0,h,0),top_b+Vector3(0,h,0),.05,"566d69")
+		var up:=Vector3(0,1.1,0)
+		wall_faces.append_array(PackedVector3Array([top_a,top_b,top_b+up,top_a,top_b+up,top_a+up]))
+	if wall_faces.is_empty():return
+	var shape:=ConcavePolygonShape3D.new()
+	shape.backface_collision=true
+	shape.set_faces(wall_faces)
+	ResourceSaver.save(shape,"res://assets/city/roads/wall_collision.res",ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
+	shape.take_over_path("res://assets/city/roads/wall_collision.res")
+	var collider:=CollisionShape3D.new()
+	collider.name="RetainingWalls"
+	collider.shape=shape
+	solid.add_child(collider)
+	collider.owner=city
+	print("WALLS ",info.cells.size()," cells")
+
+func _wall_points(points:Array)->Array[Vector3]:
+	var out:Array[Vector3]=[]
+	for v in points:out.append(Vector3(v[0],v[1],v[2]))
+	return out
+
+func _wall_fan(bucket:String,points:Array[Vector3],lift:float,solid_top:bool):
+	for k in range(1,points.size()-1):
+		var p0:=points[0]+Vector3(0,lift,0)
+		var p1:=points[k]+Vector3(0,lift,0)
+		var p2:=points[k+1]+Vector3(0,lift,0)
+		if (p1-p0).cross(p2-p0).y>0:add_tri(bucket,p0,p2,p1)
+		else:add_tri(bucket,p0,p1,p2)
+		if solid_top:wall_faces.append_array(PackedVector3Array([points[0],points[k],points[k+1]]))
 
 func flyovers():
 	# High Connaught viaduct. Ground roads are separate and remain fully drivable.
