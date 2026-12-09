@@ -9,5 +9,13 @@
       "sheet": "11-SW-7D",
       "reason": "margin sheet, insufficient evidence; unvalidated"
     }
+  ],
+  "height_losses": [],
+  "large_blocks": [
+    {
+      "name": "block_8_6",
+      "bytes": 32829048,
+      "reason": "Survey retained without simplification; reported before commit"
+    }
   ]
 }
