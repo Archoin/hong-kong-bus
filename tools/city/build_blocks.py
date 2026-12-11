@@ -128,7 +128,9 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
 
         b_entries.append((bid, obj, is_skirt, bounds))
         actual = bounds[5] - bounds[4]
-        skirt_faces = sum(2 for f in is_skirt if f)
+        skirt_quads = sum(1 for f in is_skirt if f)
+        skirt_tris = skirt_quads * 2
+        non_skirt_tris = len(faces) - skirt_quads
         records.append(
             {k: row[k] for k in ['id', 'sheet', 'ground', 'skirt_bottom', 'terrain_min', 'collision_pieces', 'ground_geometry', 'clipped_geometry', 'in_bounds', 'trim_fraction', 'nudge']}
             | {
@@ -138,10 +140,10 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
                 'reoriented_faces': 0,
                 'signed_volume': 1.0,
                 'visual_cut': False,
-                'skirt_triangles': skirt_faces,
+                'skirt_triangles': skirt_tris,
                 'headroom_cut': row.get('headroom_cut'),
-                'output_triangles': len(faces),
-                'source_triangles': row.get('tris', len(faces)),
+                'output_triangles': non_skirt_tris + skirt_tris,
+                'source_triangles': row.get('tris', non_skirt_tris),
                 'output_faces': len(faces),
                 'polished': True,
             }

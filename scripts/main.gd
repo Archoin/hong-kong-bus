@@ -28,6 +28,7 @@ var camera_choice := 0
 var reset_cooldown := 0.0
 var show_map := false
 var camera_high := false
+var camera_mode := 0 # 0: chase, 1: high, 2: miniature diorama (telephoto tilt-shift)
 var muted := false
 var sounds := {}
 var music: AudioStreamPlayer
@@ -120,6 +121,7 @@ func _ready():
 	camera.current = true
 	camera.position = player.position+Vector3(-11.5,7.0,-13.0)
 	camera.look_at(player.position+Vector3(0,1.7,0))
+	render.attach_camera(camera)
 	rebuild_stop_visuals()
 	route_guide = RouteGuide.new()
 	add_child(route_guide)
@@ -167,6 +169,11 @@ func _ready():
 				player.reset_at(p,float(parts[2]) if parts.size()>2 else nearest_road_heading(p))
 	for arg in args:
 		if arg.begins_with("--render="): render.set_mode(arg.trim_prefix("--render="))
+		if arg == "--no-tilt-shift": render.set_tilt_shift(false)
+		if arg == "--tilt-shift": render.set_tilt_shift(true)
+		if arg == "--diorama-cam":
+			camera_mode = 2
+			camera_high = true
 		if arg.begins_with("--view="):
 			var v := arg.trim_prefix("--view=").split(",")
 			fixed_view = [Vector3(float(v[0]),float(v[1]),float(v[2])),Vector3(float(v[3]),float(v[4]),float(v[5]))]
@@ -195,7 +202,7 @@ func _ready():
 		notify("FULL-TIME DRIVER. PART-TIME LEGEND.")
 
 func configure_input():
-	var bindings := {"accelerate":[KEY_W,KEY_UP],"reverse":[KEY_S,KEY_DOWN],"left":[KEY_A,KEY_LEFT],"right":[KEY_D,KEY_RIGHT],"brake":[KEY_SPACE],"horn":[KEY_H],"reset_bus":[KEY_R],"map":[KEY_M,KEY_TAB],"camera":[KEY_C],"pause":[KEY_ESCAPE],"confirm":[KEY_ENTER],"mute":[KEY_F8],"express":[KEY_E],"dispatch_a":[KEY_F],"dispatch_b":[KEY_G],"next_stop":[KEY_PERIOD],"previous_stop":[KEY_COMMA],"render_mode":[KEY_F2],"time_forward":[KEY_T],"time_auto":[KEY_Y]}
+	var bindings := {"accelerate":[KEY_W,KEY_UP],"reverse":[KEY_S,KEY_DOWN],"left":[KEY_A,KEY_LEFT],"right":[KEY_D,KEY_RIGHT],"brake":[KEY_SPACE],"horn":[KEY_H],"reset_bus":[KEY_R],"map":[KEY_M,KEY_TAB],"camera":[KEY_C],"pause":[KEY_ESCAPE],"confirm":[KEY_ENTER],"mute":[KEY_F8],"express":[KEY_E],"dispatch_a":[KEY_F],"dispatch_b":[KEY_G],"next_stop":[KEY_PERIOD],"previous_stop":[KEY_COMMA],"render_mode":[KEY_F2],"tilt_shift":[KEY_F3],"time_forward":[KEY_T],"time_auto":[KEY_Y]}
 	for action in bindings:
 		if not InputMap.has_action(action): InputMap.add_action(action)
 		for key in bindings[action]:
@@ -210,6 +217,9 @@ func _unhandled_input(event: InputEvent):
 		muted = not muted
 		AudioServer.set_bus_mute(0,muted)
 	if event.is_action_pressed("render_mode"): toggle_render_mode()
+	if event.is_action_pressed("tilt_shift"):
+		render.set_tilt_shift(not render.tilt_shift_enabled)
+		notify("TILT-SHIFT "+("ON  •  Miniature depth optics" if render.tilt_shift_enabled else "OFF"),Color("8ce1cd"),2.5)
 	if event.is_action_pressed("time_forward"): change_hour(-1.0 if Input.is_key_pressed(KEY_SHIFT) else 1.0)
 	if event.is_action_pressed("time_auto") and render.mode=="pbr":
 		render.auto_time = not render.auto_time
@@ -231,7 +241,11 @@ func _unhandled_input(event: InputEvent):
 		notify(["BEEP BEEP. Small bus, big ambitions.","Auntie has right of way.","Next stop: financial independence."][randi()%3],Color("8ce1cd"),2)
 	if event.is_action_pressed("reset_bus"): rescue_bus()
 	if event.is_action_pressed("map"): show_map = not show_map
-	if event.is_action_pressed("camera"): camera_high = not camera_high
+	if event.is_action_pressed("camera"):
+		camera_mode = (camera_mode + 1) % 3
+		camera_high = camera_mode != 0
+		var cam_labels := ["CHASE CAM", "HIGH CAM", "DIORAMA TILT-SHIFT CAM"]
+		notify(cam_labels[camera_mode], Color("8ce1cd"), 2.0)
 	if event.is_action_pressed("express"): toggle_express()
 	if event.is_action_pressed("dispatch_a"): accept_offer_slot(0)
 	if event.is_action_pressed("dispatch_b"): accept_offer_slot(1)
@@ -528,7 +542,9 @@ func update_camera(delta: float):
 	if not fixed_view.is_empty():
 		camera.position = fixed_view[0]
 		camera.look_at(fixed_view[1])
-		camera.fov = 60
+		camera.fov = 30 if camera_mode == 2 else 60
+		if is_instance_valid(render):
+			render.update_tilt_shift(camera.position.distance_to(fixed_view[1]), camera_mode == 2)
 		return
 	# Follow the bus as rendered (interpolated between physics ticks), and its height
 	# through a gentle low-pass so road texture never shakes the view.
@@ -538,9 +554,14 @@ func update_camera(delta: float):
 	var anchor := Vector3(bus.origin.x,camera_ground,bus.origin.z)
 	var target := anchor+Vector3(0,2.0,0)
 	var desired: Vector3
+	var is_diorama := (state not in ["title","garage"] and camera_mode == 2)
 	if state in ["title","garage"]:
 		desired = anchor-bus.basis.z*12.5+bus.basis.x*2.8+Vector3(0,5.5,0)
 		target += bus.basis.x*4.0
+	elif is_diorama:
+		# Telephoto elevated 3/4 miniature diorama follow cam (pairs with Direction C Tilt-Shift!)
+		var behind := bus.basis.z
+		desired = anchor + behind * 48.0 + bus.basis.x * 18.0 + Vector3(0, 44.0, 0)
 	else:
 		var behind := bus.basis.z
 		desired = anchor + behind*(21.0 if camera_high else 13.0) + Vector3(0,17.0 if camera_high else 7.5,0)
@@ -570,12 +591,15 @@ func update_camera(delta: float):
 				best_choice=k
 		camera_choice=best_choice
 	camera.position = camera.position.lerp(desired,1-exp(-delta*6))
-	if state not in ["title","garage"]:
+	if state not in ["title","garage"] and not is_diorama:
 		camera.position=clear_camera_position(target,camera.position)
 		if camera.position.distance_to(target)<5.0 and desired.distance_to(target)>6.5:
 			camera.position=desired
 	if camera.position.distance_to(target) > .1: camera.look_at(target)
-	camera.fov = lerpf(camera.fov,66+absf(player.speed)*.22,delta*2)
+	var target_fov := 30.0 if is_diorama else (66.0 + absf(player.speed) * 0.22)
+	camera.fov = lerpf(camera.fov, target_fov, delta * 3.0)
+	if is_instance_valid(render):
+		render.update_tilt_shift(camera.position.distance_to(target), is_diorama)
 	if impact_shake>0: camera.h_offset = sin(elapsed*90)*impact_shake*.2
 	else: camera.h_offset = 0
 

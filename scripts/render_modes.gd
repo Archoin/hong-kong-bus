@@ -13,9 +13,30 @@ const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
 const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
 const GROUND_ROUGH := preload("res://assets/city/materials/ground_roughness.jpg")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
+const TILT_SHIFT_SHADER := preload("res://assets/shaders/tilt_shift.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
 const LAMP_POOL := 48
+
+# Prebaked VoxelGI + frozen street-corridor ReflectionProbe definitions per polished block.
+const BLOCK_VOXEL_GI_SPECS := [
+	{
+		"block": "block_-1_-2",
+		"pos": Vector3(-52.0, 46.0, -150.0),
+		"size": Vector3(168.0, 124.0, 152.0),
+		"day_res": "res://assets/city/gi/block_-1_-2_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-1_-2_voxelgi_night.res",
+	},
+]
+const BLOCK_PROBE_SPECS := [
+	["RP_DesVoeux_W",  Vector3(-76.0, 10.0, -124.0), Vector3(44.0, 34.0, 28.0)],
+	["RP_DesVoeux_E",  Vector3(-34.0, 10.0, -114.0), Vector3(48.0, 36.0, 28.0)],
+	["RP_Connaught_W", Vector3(-76.0, 12.0, -190.0), Vector3(46.0, 38.0, 32.0)],
+	["RP_Connaught_E", Vector3(-34.0, 12.0, -182.0), Vector3(48.0, 42.0, 34.0)],
+	["RP_Morrison",    Vector3(-99.0, 10.0, -156.0), Vector3(26.0, 34.0, 62.0)],
+	["RP_Cleverly",    Vector3(-3.0,  10.0, -146.0), Vector3(26.0, 34.0, 60.0)],
+	["RP_TowerMid",    Vector3(-52.0, 58.0, -196.0), Vector3(130.0, 96.0, 120.0)],
+]
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
@@ -42,6 +63,7 @@ var hour := 17.0
 var auto_time := false
 var hours_per_second := 1.0/60.0
 var wet := 0.0
+var tilt_shift_enabled := true
 var player_anchor: Node3D
 
 var _env_node: WorldEnvironment
@@ -67,6 +89,13 @@ var _lamps: Array[OmniLight3D] = []
 var _lamp_timer := 0.0
 var _night := 0.0
 var _polished_emissives := {} # instance_id -> {"mat": BaseMaterial3D, "day": float, "night": float}
+var _probes: Array[ReflectionProbe] = []
+var _voxel_gis: Array[Dictionary] = [] # [{"node": VoxelGI, "day_data": VoxelGIData, "night_data": VoxelGIData}]
+var _last_gi_band := -1 # 0=day, 1=twilight, 2=night
+var _probe_freeze_frames := 0
+var _tilt_shift_quad: MeshInstance3D
+var _tilt_shift_mat: ShaderMaterial
+var _tilt_shift_cam: Camera3D
 
 func setup(roots: Array[Node], environment: WorldEnvironment, sun: DirectionalLight3D):
 	_roots = roots
@@ -103,10 +132,59 @@ func _process(delta: float):
 	if mode != "pbr": return
 	if auto_time: hour = fposmod(hour + delta*hours_per_second, 24.0)
 	_update_time()
+	if _probe_freeze_frames > 0:
+		_probe_freeze_frames -= 1
+		if _probe_freeze_frames == 0:
+			for rp in _probes:
+				if is_instance_valid(rp): rp.update_mode = ReflectionProbe.UPDATE_ONCE
 	_lamp_timer -= delta
 	if _lamp_timer <= 0:
 		_lamp_timer = 0.5
 		_update_lamps()
+
+func attach_camera(cam: Camera3D):
+	_tilt_shift_cam = cam
+	if cam == null: return
+	cam.cull_mask = 3
+	if is_instance_valid(_tilt_shift_quad):
+		_tilt_shift_quad.queue_free()
+	var quad := MeshInstance3D.new()
+	quad.name = "TiltShiftQuad"
+	var qm := QuadMesh.new()
+	qm.size = Vector2(2.0, 2.0)
+	quad.mesh = qm
+	quad.extra_cull_margin = 16384.0
+	quad.layers = 2 # Post-process layer: visible to camera (mask 3), hidden from ReflectionProbes (mask 1)
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_tilt_shift_mat = ShaderMaterial.new()
+	_tilt_shift_mat.shader = TILT_SHIFT_SHADER
+	quad.material_override = _tilt_shift_mat
+	quad.visible = (mode == "pbr" and tilt_shift_enabled and DisplayServer.get_name() != "headless")
+	cam.add_child(quad)
+	_tilt_shift_quad = quad
+
+func set_tilt_shift(enabled: bool):
+	tilt_shift_enabled = enabled
+	if is_instance_valid(_tilt_shift_quad):
+		_tilt_shift_quad.visible = (mode == "pbr" and tilt_shift_enabled and DisplayServer.get_name() != "headless")
+	if mode == "pbr":
+		_update_time()
+
+func update_tilt_shift(focus_dist_m: float, diorama := false):
+	if _tilt_shift_mat == null or not is_instance_valid(_tilt_shift_quad) or not _tilt_shift_quad.visible:
+		return
+	var dist := clampf(focus_dist_m, 8.0, 320.0)
+	var band := dist * (0.24 if diorama else 0.42)
+	var blur_px := (12.0 if diorama else 6.8)
+	_tilt_shift_mat.set_shader_parameter("focus_distance", dist)
+	_tilt_shift_mat.set_shader_parameter("focus_band", maxf(band, 9.0))
+	_tilt_shift_mat.set_shader_parameter("focus_y", 0.52 if diorama else 0.54)
+	_tilt_shift_mat.set_shader_parameter("vertical_tilt", 0.72 if diorama else 0.52)
+	_tilt_shift_mat.set_shader_parameter("max_blur_px", blur_px)
+	_tilt_shift_mat.set_shader_parameter("bokeh_highlight_boost", lerpf(0.75, 1.85, _night))
+	_tilt_shift_mat.set_shader_parameter("saturation_boost", lerpf(1.24, 1.18, _night))
+	_tilt_shift_mat.set_shader_parameter("contrast_gamma", 1.07)
+	_tilt_shift_mat.set_shader_parameter("vignette_strength", 0.16 if diorama else 0.12)
 
 # --- materials --------------------------------------------------------------
 
@@ -244,6 +322,14 @@ func _apply_pbr():
 		add_child(_water_plane)
 	_water_plane.visible = true
 	_ensure_lamps()
+	_ensure_gi_and_probes()
+	for entry in _voxel_gis:
+		if is_instance_valid(entry.node): entry.node.visible = true
+	for rp in _probes:
+		if is_instance_valid(rp): rp.visible = true
+	if is_instance_valid(_tilt_shift_quad):
+		_tilt_shift_quad.visible = tilt_shift_enabled and DisplayServer.get_name() != "headless"
+	_last_gi_band = -1
 	_update_time()
 	_update_lamps()
 
@@ -287,6 +373,12 @@ func _apply_classic():
 	RenderingServer.directional_soft_shadow_filter_set_quality(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))
 	if _water_plane: _water_plane.visible = false
 	for lamp in _lamps: lamp.visible = false
+	for entry in _voxel_gis:
+		if is_instance_valid(entry.node): entry.node.visible = false
+	for rp in _probes:
+		if is_instance_valid(rp): rp.visible = false
+	if is_instance_valid(_tilt_shift_quad):
+		_tilt_shift_quad.visible = false
 	for entry in _polished_emissives.values():
 		if is_instance_valid(entry.mat):
 			entry.mat.emission_energy_multiplier = entry.day
@@ -341,6 +433,7 @@ func _convert(node: GeometryInstance3D):
 			node.material_override = _surfaces[key]
 		return
 	if node is MeshInstance3D and node.mesh and _is_survey_block(node):
+		node.gi_mode = GeometryInstance3D.GI_MODE_STATIC
 		if _is_polished_block_mesh(node):
 			_register_polished_materials(node)
 			_converted[node.get_instance_id()] = {}
@@ -476,7 +569,8 @@ func _update_time():
 	_sky.set_shader_parameter("sky_energy", lerpf(1.0,0.7,_night))
 	var fog := _blend(e,Color(0.08,0.075,0.10),Color(0.30,0.30,0.38),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
 	_pbr_env.fog_light_color = fog
-	_pbr_env.fog_density = lerpf(0.00026,0.0007,_night)
+	var base_fog := lerpf(0.00026,0.0007,_night)
+	_pbr_env.fog_density = base_fog * (0.35 if tilt_shift_enabled else 1.0)
 	_pbr_env.ambient_light_sky_contribution = lerpf(0.6,0.45,_night)
 	_pbr_env.ambient_light_color = Color(0.42,0.33,0.27).lerp(Color(0.62,0.58,0.52),1.0-_night)
 	_pbr_env.ambient_light_energy = lerpf(1.0,0.85,_night) # city glow off low cloud
@@ -503,6 +597,68 @@ func _update_time():
 	for entry in _polished_emissives.values():
 		if is_instance_valid(entry.mat):
 			entry.mat.emission_energy_multiplier = lerpf(entry.day, entry.night, _night)
+	_sync_gi_and_probes_for_time()
+
+# --- Prebaked VoxelGI + street-corridor ReflectionProbes --------------------
+
+func _ensure_gi_and_probes():
+	if DisplayServer.get_name() == "headless": return
+	if _probes.is_empty():
+		for sp in BLOCK_PROBE_SPECS:
+			var rp := ReflectionProbe.new()
+			rp.name = sp[0]
+			rp.position = sp[1]
+			rp.size = sp[2]
+			rp.box_projection = true
+			rp.interior = false
+			rp.enable_shadows = true
+			rp.cull_mask = 1 # Exclude post-process TiltShiftQuad on layer 2
+			rp.blend_distance = 12.0
+			rp.max_distance = 220.0
+			rp.ambient_mode = ReflectionProbe.AMBIENT_ENVIRONMENT
+			rp.update_mode = ReflectionProbe.UPDATE_ONCE
+			add_child(rp)
+			_probes.append(rp)
+	if _voxel_gis.is_empty():
+		for spec in BLOCK_VOXEL_GI_SPECS:
+			var vgi := VoxelGI.new()
+			vgi.name = "VoxelGI_" + spec.block
+			vgi.position = spec.pos
+			vgi.size = spec.size
+			vgi.subdiv = VoxelGI.SUBDIV_256
+			add_child(vgi)
+			var day_data: VoxelGIData = load(spec.day_res) if ResourceLoader.exists(spec.day_res) else null
+			var night_data: VoxelGIData = load(spec.night_res) if ResourceLoader.exists(spec.night_res) else null
+			if day_data == null and not _roots.is_empty() and is_instance_valid(_roots[0]):
+				vgi.bake(_roots[0], false)
+				day_data = vgi.data
+			for d in [day_data, night_data]:
+				if d != null:
+					d.use_two_bounces = true
+					d.propagation = 0.72
+					d.dynamic_range = 4.0
+					d.bias = 1.4
+					d.normal_bias = 0.8
+			vgi.data = day_data
+			_voxel_gis.append({"node": vgi, "day_data": day_data, "night_data": night_data})
+
+func _sync_gi_and_probes_for_time():
+	if _voxel_gis.is_empty() and _probes.is_empty(): return
+	var band := 2 if _night > 0.55 else (1 if _night > 0.15 else 0)
+	for entry in _voxel_gis:
+		var vgi: VoxelGI = entry.node
+		if not is_instance_valid(vgi): continue
+		var target_data: VoxelGIData = entry.night_data if (band == 2 and entry.night_data != null) else entry.day_data
+		if target_data != null and vgi.data != target_data:
+			vgi.data = target_data
+		if vgi.data != null:
+			vgi.data.energy = lerpf(1.25, 1.55, _night)
+	if band != _last_gi_band:
+		_last_gi_band = band
+		for rp in _probes:
+			if is_instance_valid(rp) and rp.visible:
+				rp.update_mode = ReflectionProbe.UPDATE_ALWAYS
+		_probe_freeze_frames = 3
 
 func _lit_fraction(h: float) -> float:
 	if h < 5.0: return lerpf(0.22,0.08,h/5.0)
