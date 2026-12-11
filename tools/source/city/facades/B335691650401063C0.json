@@ -1,0 +1,126 @@
+{
+  "id": "B335691650401063C0",
+  "name": "Kai Tak Commercial Building",
+  "block": "block_-1_-2",
+  "podium_h": 16.5,
+  "swatches": {
+    "blank": "#bdbab2",
+    "trim": "#ddd6c8",
+    "podium_trim": "#d2c8ba",
+    "duct": "#85898d",
+    "roof": "#98968e",
+    "soffit": "#78766e",
+    "skirt": "#555450"
+  },
+  "sides": {
+    "W": {
+      "base_wall": "#cabaa2",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 5.2, "style": "shopfront",
+          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
+          "fascia_colors": ["#34373c", "#86322e", "#3d444d", "#484440"],
+          "awning": "#dcd6cc", "bay_m": 4.8, "shutter_prob": 0.12
+        },
+        {
+          "z0": 5.2, "z1": 16.5, "style": "paired",
+          "wall": "#d6cfc2", "material_tex": "stone", "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
+          "glass": "#283842", "frame": "#e2ddd2",
+          "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.22, "win_y1": 0.78, "win_x_pad": 0.16,
+          "ledge": true, "ledge_color": "#e2dbd0",
+          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.42
+        },
+        {
+          "z0": 16.5, "z1": 71.5, "style": "ribbon",
+          "wall": "#cabaa2", "spandrel": "#cabaa2", "material_tex": "tile", "glass": "#304452", "frame": "#6d675c",
+          "floor_h_m": 3.05, "bay_m": 3.6, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
+          "ledge": true, "ledge_color": "#dcd1be",
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
+          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+        },
+        {
+          "z0": 71.5, "z1": 78.6, "style": "punched",
+          "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
+          "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
+          "lit_prob": 0.15
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#cabaa2",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 5.2, "style": "shopfront",
+          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
+          "fascia_colors": ["#3c4046", "#86322e", "#34424e"],
+          "awning": "#dcd6cc", "bay_m": 4.6, "shutter_prob": 0.14
+        },
+        {
+          "z0": 5.2, "z1": 16.5, "style": "paired",
+          "wall": "#d6cfc2", "material_tex": "stone", "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
+          "glass": "#283842", "frame": "#e2ddd2",
+          "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.22, "win_y1": 0.78, "win_x_pad": 0.16,
+          "ledge": true, "ledge_color": "#e2dbd0",
+          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.42
+        },
+        {
+          "z0": 16.5, "z1": 71.5, "style": "ribbon",
+          "wall": "#cabaa2", "spandrel": "#cabaa2", "material_tex": "tile", "glass": "#304452", "frame": "#6d675c",
+          "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
+          "ledge": true, "ledge_color": "#dcd1be",
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
+          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+        },
+        {
+          "z0": 71.5, "z1": 78.6, "style": "punched",
+          "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
+          "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
+          "lit_prob": 0.15
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#cabaa2",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 5.2, "style": "shopfront",
+          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
+          "fascia_colors": ["#44464a", "#82312c", "#374650"],
+          "awning": "#dcd6cc", "bay_m": 4.6, "u0_frac": 0.0, "u1_frac": 0.76
+        },
+        {
+          "z0": 5.2, "z1": 16.5, "style": "paired",
+          "wall": "#d4cbbd", "stripe_color": "#8f5850", "stripe_h_m": 0.42, "stripe_pitch_m": 0.90,
+          "glass": "#283842", "frame": "#dad5cc",
+          "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.24, "win_y1": 0.78, "win_x_pad": 0.16,
+          "u0_frac": 0.0, "u1_frac": 0.76, "top_cornice": "#e0d8ca", "top_cornice_m": 0.60, "lit_prob": 0.42
+        },
+        {
+          "z0": 16.5, "z1": 71.5, "style": "ribbon",
+          "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "frame": "#6d675c",
+          "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
+          "ledge": true, "ledge_color": "#dcd1be",
+          "pilaster_every": 1, "pilaster_w_m": 0.48, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
+          "u0_frac": 0.0, "u1_frac": 0.75, "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+        },
+        {
+          "z0": 16.5, "z1": 78.6, "style": "blank",
+          "wall": "#bdbab2", "seam_w_m": 3.5, "seam_h_m": 6.0, "seam_strength": 0.06,
+          "u0_frac": 0.75, "u1_frac": 1.0
+        },
+        {
+          "z0": 0.0, "z1": 16.5, "style": "blank",
+          "wall": "#b4afa4", "seam_w_m": 2.4, "seam_h_m": 3.0, "seam_strength": 0.07,
+          "u0_frac": 0.76, "u1_frac": 1.0, "top_cornice": "#d6d0c4", "top_cornice_m": 0.45
+        },
+        {
+          "z0": 71.5, "z1": 78.6, "style": "punched",
+          "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
+          "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
+          "u0_frac": 0.0, "u1_frac": 0.75, "lit_prob": 0.15
+        }
+      ]
+    },
+    "E": "blank"
+  }
+}

@@ -1,0 +1,794 @@
+#!/usr/bin/env python3
+"""Generate crisp, dirt-free parametric/vector per-block PBR facade atlases from building specs.
+
+Layer 1 capabilities:
+  - Albedo (sRGB), PBR packed (R=roughness, G=metallic, B=emit_mask),
+    Night Emit Color (sRGB), and baked Tangent-Space Normal Map (Linear RGB)
+  - Architectural glass depth: top/left recess reveal shadows, vertical sky-to-interior
+    gradient, subtle clean diagonal reflection sheen, varied interior blinds/shelves
+  - Clean architectural micro-materiality (never dirty): ceramic mosaic tile shimmer,
+    brushed anodized metal sheen, ashlar granite/limestone blockwork
+  - Crisp bilingual Traditional Chinese + English HK shopfront fascias & podium building titles
+    rasterized locally with macOS STHeiti (font is not redistributed)
+
+Reads:
+  tools/source/city/blocks/<block>.json
+  tools/source/city/facades/<BID>.json
+
+Writes:
+  assets/city/facades/<block>_albedo.png
+  assets/city/facades/<block>_pbr.png
+  assets/city/facades/<block>_emit_color.png
+  assets/city/facades/<block>_normal.png
+  assets/city/facades/<block>_atlas.json
+"""
+import argparse
+import hashlib
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[3]
+
+HK_SHOP_PRESETS = [
+    ("永盛找換", "WING SHING EXCHANGE", "#8f2c28", "#f3d88a"),
+    ("建盛匯款", "KIN SHING REMITTANCE", "#2b3844", "#f0d482"),
+    ("安順找換", "ON SHUN MONEY CHANGER", "#96302a", "#f7ecd2"),
+    ("德興茶餐廳", "TAK HING CAFE", "#1f4a3f", "#f6e7c4"),
+    ("聯昌海味", "LUEN CHEONG SEAFOOD", "#7a2a26", "#f4d67c"),
+    ("永安藥房", "WING ON DISPENSARY", "#24425c", "#f4f0e4"),
+    ("三興行找換", "SAM HING EXCHANGE", "#a32e28", "#fff0cc"),
+    ("大昌眼鏡", "TAI CHEONG OPTICAL", "#2e3540", "#e6ecf2"),
+    ("恒信地產", "HANG SHUN PROPERTY", "#1f3e58", "#f5da88"),
+    ("金龍餅店", "GOLDEN DRAGON BAKERY", "#9b4624", "#fff2d6"),
+]
+
+_FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
+
+
+def get_cjk_font(size: int, bold: bool = True):
+    size = max(8, int(round(size)))
+    key = ("bold" if bold else "light", size)
+    if key in _FONT_CACHE:
+        return _FONT_CACHE[key]
+    paths = (
+        ["/System/Library/Fonts/STHeiti Medium.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc"]
+        if bold
+        else ["/System/Library/Fonts/STHeiti Light.ttc", "/System/Library/Fonts/STHeiti Medium.ttc"]
+    )
+    for p in paths:
+        if Path(p).exists():
+            try:
+                f = ImageFont.truetype(p, size)
+                _FONT_CACHE[key] = f
+                return f
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def hex_rgb(s: str) -> tuple[int, int, int]:
+    s = s.strip().lstrip("#")
+    return (int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16))
+
+
+def clamp_rgb(c) -> tuple[int, int, int]:
+    return tuple(max(0, min(255, int(round(v)))) for v in c)
+
+
+def mul_rgb(c, f: float) -> tuple[int, int, int]:
+    return clamp_rgb((c[0] * f, c[1] * f, c[2] * f))
+
+
+def lerp_rgb(a, b, t: float) -> tuple[int, int, int]:
+    return clamp_rgb((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t))
+
+
+def f255(v: float) -> int:
+    return max(0, min(255, int(round(v * 255.0))))
+
+
+class SurfaceCanvas:
+    """Draws synchronized Albedo, PBR (R=rough, G=metal, B=emit_mask), Emit Color, and Heightmap."""
+
+    def __init__(self, w: int, h: int, bg_rgb, rough=0.86, metal=0.0, height_val=140):
+        self.w = max(4, int(w))
+        self.h = max(4, int(h))
+        self.albedo = Image.new("RGB", (self.w, self.h), bg_rgb)
+        self.pbr = Image.new("RGB", (self.w, self.h), (f255(rough), f255(metal), 0))
+        self.emit = Image.new("RGB", (self.w, self.h), (0, 0, 0))
+        self.height = Image.new("L", (self.w, self.h), int(height_val))
+        self.da = ImageDraw.Draw(self.albedo)
+        self.dp = ImageDraw.Draw(self.pbr)
+        self.de = ImageDraw.Draw(self.emit)
+        self.dh = ImageDraw.Draw(self.height)
+
+    def rect(self, x0, y0, x1, y1, rgb, rough=None, metal=None, emit_mask=None, emit_rgb=None, h_val=None):
+        ix0, iy0 = int(round(x0)), int(round(y0))
+        ix1, iy1 = int(round(x1)), int(round(y1))
+        if ix1 <= ix0 or iy1 <= iy0:
+            return
+        self.da.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=rgb)
+        if rough is not None or metal is not None or emit_mask is not None:
+            r = f255(0.85 if rough is None else rough)
+            m = f255(0.0 if metal is None else metal)
+            e = f255(0.0 if emit_mask is None else emit_mask)
+            self.dp.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=(r, m, e))
+        if emit_rgb is not None:
+            self.de.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=emit_rgb)
+        if h_val is not None:
+            self.dh.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=max(0, min(255, int(h_val))))
+
+    def line_h(self, y, x0, x1, rgb, thickness=1, rough=0.82, metal=0.0, h_val=None):
+        self.rect(x0, y, x1, y + thickness, rgb, rough=rough, metal=metal, emit_mask=0.0, emit_rgb=(0, 0, 0), h_val=h_val)
+
+    def line_v(self, x, y0, y1, rgb, thickness=1, rough=0.82, metal=0.0, h_val=None):
+        self.rect(x, y0, x + thickness, y1, rgb, rough=rough, metal=metal, emit_mask=0.0, emit_rgb=(0, 0, 0), h_val=h_val)
+
+    def glass_pane(self, x0, y0, x1, y1, glass_rgb, rough, metal, em, emit_rgb, rng: random.Random, is_shop: bool = False):
+        """Draw an architectural glass pane with top reveal shadow, clean sky gradient,
+        optional tidy blinds/interior shelf depth, and recessed height."""
+        ix0, iy0 = int(round(x0)), int(round(y0))
+        ix1, iy1 = int(round(x1)), int(round(y1))
+        pw, ph = ix1 - ix0, iy1 - iy0
+        if pw <= 1 or ph <= 1:
+            return
+        # Recessed glass height + PBR
+        self.dp.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=(f255(rough), f255(metal), f255(em)))
+        self.dh.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=55)
+
+        # Clean vertical sky-reflection gradient (brighter sky tint near top, deeper interior lower down)
+        sky_tint = (152, 186, 212) if not is_shop else (130, 148, 160)
+        top_col = lerp_rgb(glass_rgb, sky_tint, 0.28 if not is_shop else 0.14)
+        bot_col = mul_rgb(glass_rgb, 0.72 if not is_shop else 0.60)
+
+        bands = min(ph, 8)
+        for bi in range(bands):
+            by0 = iy0 + int(bi * ph / bands)
+            by1 = iy0 + int((bi + 1) * ph / bands)
+            if by1 <= by0:
+                continue
+            t = bi / max(1, bands - 1)
+            col = lerp_rgb(top_col, bot_col, t)
+            self.da.rectangle([ix0, by0, ix1 - 1, by1 - 1], fill=col)
+
+        # Crisp interior detail: tidy office blinds OR subtle shop interior warmth
+        if is_shop:
+            # Subtle warm lit ceiling bar & shelf/counter hint inside shopfront
+            ceil_h = max(2, int(ph * 0.16))
+            self.da.rectangle([ix0 + 1, iy0 + 2, ix1 - 2, iy0 + ceil_h], fill=lerp_rgb(top_col, (220, 200, 165), 0.35))
+            shelf_y = iy0 + int(ph * 0.62)
+            self.da.rectangle([ix0 + 1, shelf_y, ix1 - 2, iy1 - 1], fill=lerp_rgb(bot_col, (75, 66, 56), 0.45))
+        else:
+            r = rng.random()
+            if r < 0.28 and ph >= 8:
+                # Tidy pulled venetian blind in upper 30-45% of window
+                bh = max(2, int(ph * rng.uniform(0.24, 0.44)))
+                blind_col = lerp_rgb(top_col, (218, 215, 205), 0.38)
+                self.da.rectangle([ix0 + 1, iy0 + 1, ix1 - 2, iy0 + bh], fill=blind_col)
+                self.da.line([(ix0 + 1, iy0 + bh), (ix1 - 2, iy0 + bh)], fill=mul_rgb(blind_col, 0.75))
+            elif r < 0.48 and pw >= 6 and ph >= 6:
+                # Crisp subtle diagonal sky reflection glint
+                glint = lerp_rgb(top_col, (215, 232, 245), 0.26)
+                self.da.polygon(
+                    [(ix0 + 1, iy0 + 1), (ix0 + max(2, pw // 2), iy0 + 1), (ix0 + 1, iy0 + max(2, ph // 2))],
+                    fill=glint,
+                )
+
+        # Crisp top & left reveal shadow inside recessed opening
+        sh_top = max(1, min(3, int(round(ph * 0.12))))
+        sh_left = max(1, min(2, int(round(pw * 0.08))))
+        self.da.rectangle([ix0, iy0, ix1 - 1, iy0 + sh_top - 1], fill=mul_rgb(glass_rgb, 0.48))
+        self.da.rectangle([ix0, iy0, ix0 + sh_left - 1, iy1 - 1], fill=mul_rgb(glass_rgb, 0.62))
+
+        # Night emission (softly brighter near ceiling, fading gently toward floor)
+        if em > 0.01 and emit_rgb != (0, 0, 0):
+            ebands = min(ph, 5)
+            for bi in range(ebands):
+                by0 = iy0 + int(bi * ph / ebands)
+                by1 = iy0 + int((bi + 1) * ph / ebands)
+                if by1 <= by0:
+                    continue
+                grad = 1.0 - 0.35 * (bi / max(1, ebands - 1))
+                self.de.rectangle([ix0, by0, ix1 - 1, by1 - 1], fill=mul_rgb(emit_rgb, grad))
+        else:
+            self.de.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=(0, 0, 0))
+
+
+def pick_night_room(rng: random.Random, kind: str, lit_prob: float) -> tuple[float, tuple[int, int, int]]:
+    if rng.random() > lit_prob:
+        return (0.0, (0, 0, 0))
+    intensity = rng.uniform(0.35, 0.95)
+    if kind in ("curtain_wall", "ribbon", "office"):
+        pal = [(255, 240, 210), (225, 240, 255), (255, 224, 178), (240, 246, 255)]
+    elif kind == "shopfront":
+        pal = [(255, 214, 148), (255, 230, 185), (220, 236, 250)]
+        intensity *= 0.65
+    else:
+        pal = [(255, 214, 150), (255, 232, 185), (218, 236, 255), (255, 198, 128)]
+    base = rng.choice(pal)
+    return (intensity, mul_rgb(base, intensity))
+
+
+def draw_panel_seams(cv: SurfaceCanvas, x0, y0, x1, y1, base_rgb, dx_px, dy_px, rough=0.85, metal=0.0, strength=0.08):
+    seam = mul_rgb(base_rgb, 1.0 - strength)
+    hi = mul_rgb(base_rgb, 1.0 + strength * 0.45)
+    if dx_px >= 6:
+        x = x0 + dx_px
+        while x < x1 - 2:
+            cv.line_v(x, y0, y1, seam, thickness=1, rough=min(1.0, rough + 0.05), metal=metal * 0.7, h_val=116)
+            cv.line_v(x + 1, y0, y1, hi, thickness=1, rough=rough, metal=metal, h_val=146)
+            x += dx_px
+    if dy_px >= 6:
+        y = y0 + dy_px
+        while y < y1 - 2:
+            cv.line_h(y, x0, x1, seam, thickness=1, rough=min(1.0, rough + 0.05), metal=metal * 0.7, h_val=116)
+            cv.line_h(y + 1, x0, x1, hi, thickness=1, rough=rough, metal=metal, h_val=146)
+            y += dy_px
+
+
+def apply_clean_material_texture(cv: SurfaceCanvas, x0, y0, x1, y1, base_rgb, kind: str, ppm: float, rough: float, metal: float, rng: random.Random):
+    """Add crisp, clean architectural micro-materiality (never dirt/grime)."""
+    ix0, iy0 = max(0, int(round(x0))), max(0, int(round(y0)))
+    ix1, iy1 = min(cv.w, int(round(x1))), min(cv.h, int(round(y1)))
+    if ix1 - ix0 < 8 or iy1 - iy0 < 8:
+        return
+
+    if kind == "tile":
+        # Clean HK ceramic tile grid: subtle 2.5% per-tile brightness variation + faint grout
+        tw = max(4, int(round(0.45 * ppm)))
+        th = max(4, int(round(0.32 * ppm)))
+        y = iy0
+        while y < iy1:
+            x = ix0
+            while x < ix1:
+                v = rng.uniform(0.972, 1.028)
+                cv.da.rectangle([x, y, min(ix1, x + tw) - 1, min(iy1, y + th) - 1], fill=mul_rgb(base_rgb, v))
+                x += tw
+            cv.dh.line([(ix0, y), (ix1 - 1, y)], fill=130)
+            y += th
+    elif kind == "stone":
+        # Clean ashlar stone/granite courses with crisp staggered joints
+        sh = max(6, int(round(0.55 * ppm)))
+        sw = max(12, int(round(1.35 * ppm)))
+        row = 0
+        y = iy0
+        while y < iy1:
+            x = ix0 - (sw // 2 if row % 2 else 0)
+            while x < ix1:
+                v = rng.uniform(0.955, 1.04)
+                bx0, bx1 = max(ix0, x), min(ix1, x + sw)
+                by1 = min(iy1, y + sh)
+                if bx1 > bx0 and by1 > y:
+                    cv.da.rectangle([bx0, y, bx1 - 1, by1 - 1], fill=mul_rgb(base_rgb, v))
+                    cv.dh.line([(bx0, y), (bx1 - 1, y)], fill=120)
+                    cv.dh.line([(bx0, y), (bx0, by1 - 1)], fill=122)
+                x += sw
+            y += sh
+            row += 1
+    elif kind == "metal":
+        # Sleek brushed anodized aluminum panels with crisp subtle sheen gradient
+        pw = max(14, int(round(2.2 * ppm)))
+        ph = max(10, int(round(1.5 * ppm)))
+        y = iy0
+        while y < iy1:
+            x = ix0
+            while x < ix1:
+                bx1 = min(ix1, x + pw)
+                by1 = min(iy1, y + ph)
+                v = rng.uniform(0.975, 1.025)
+                col_top = mul_rgb(base_rgb, v * 1.04)
+                col_bot = mul_rgb(base_rgb, v * 0.96)
+                mid_y = (y + by1) // 2
+                cv.da.rectangle([x, y, bx1 - 1, max(y, mid_y - 1)], fill=col_top)
+                cv.da.rectangle([x, mid_y, bx1 - 1, by1 - 1], fill=col_bot)
+                cv.dh.rectangle([x, y, bx1 - 1, by1 - 1], outline=114)
+                cv.da.rectangle([x, y, bx1 - 1, by1 - 1], outline=mul_rgb(base_rgb, 0.86))
+                x += pw
+            y += ph
+
+
+def draw_signboard_text(cv: SurfaceCanvas, x0, y0, x1, y1, zh_text: str, en_text: str, text_rgb, bg_rgb=None, emit_glow: bool = False):
+    """Render clean, crisp bilingual Chinese + English architectural signage inside a rect."""
+    ix0, iy0, ix1, iy1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
+    w, h = ix1 - ix0, iy1 - iy0
+    if w < 18 or h < 10:
+        return
+    if bg_rgb is not None:
+        cv.rect(ix0, iy0, ix1, iy1, bg_rgb, rough=0.35, metal=0.18, h_val=162)
+
+    # Fit Chinese line on upper ~60% and English subtitle on lower ~35%
+    zh_sz = max(9, min(int(h * (0.52 if en_text else 0.68)), int(w / max(2, len(zh_text) * 1.15))))
+    f_zh = get_cjk_font(zh_sz, bold=True)
+    bb = cv.da.textbbox((0, 0), zh_text, font=f_zh)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    tx = ix0 + max(2, (w - tw) // 2)
+    ty = iy0 + max(1, int((h * (0.58 if en_text else 1.0) - th) * 0.5)) - bb[1]
+    # Subtle drop shadow for architectural embossed lettering
+    cv.da.text((tx + 1, ty + 1), zh_text, fill=mul_rgb(text_rgb, 0.35), font=f_zh)
+    cv.da.text((tx, ty), zh_text, fill=text_rgb, font=f_zh)
+    cv.dh.text((tx, ty), zh_text, fill=195, font=f_zh)
+    if emit_glow:
+        cv.de.text((tx, ty), zh_text, fill=mul_rgb(text_rgb, 0.85), font=f_zh)
+
+    if en_text and h >= 18:
+        en_sz = max(7, min(int(h * 0.24), int(w / max(6, len(en_text) * 0.62))))
+        f_en = get_cjk_font(en_sz, bold=False)
+        bb2 = cv.da.textbbox((0, 0), en_text, font=f_en)
+        tw2, th2 = bb2[2] - bb2[0], bb2[3] - bb2[1]
+        if tw2 <= w - 4:
+            tx2 = ix0 + (w - tw2) // 2
+            ty2 = iy0 + int(h * 0.62) + max(0, int((h * 0.34 - th2) * 0.5)) - bb2[1]
+            cv.da.text((tx2, ty2), en_text, fill=text_rgb, font=f_en)
+            if emit_glow:
+                cv.de.text((tx2, ty2), en_text, fill=mul_rgb(text_rgb, 0.75), font=f_en)
+
+
+def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, ppm: float, rng: random.Random):
+    z0 = max(0.0, float(zone.get("z0", 0.0)))
+    z1 = min(total_h_m, float(zone.get("z1", total_h_m)))
+    if z1 <= z0 + 0.05:
+        return
+
+    def z_to_y(z_m: float) -> float:
+        return (total_h_m - z_m) * ppm
+
+    W = cv.w
+    yt = z_to_y(z1)
+    yb = z_to_y(z0)
+    kind = zone.get("style", "blank")
+    wall_rgb = hex_rgb(zone.get("wall", "#c4bfb4"))
+    wall_rough = float(zone.get("wall_rough", 0.85))
+    wall_metal = float(zone.get("wall_metal", 0.0))
+    glass_rgb = hex_rgb(zone.get("glass", "#243642"))
+    glass_rough = float(zone.get("glass_rough", 0.07))
+    glass_metal = float(zone.get("glass_metal", 0.14))
+    frame_rgb = hex_rgb(zone.get("frame", "#50565c"))
+    frame_rough = float(zone.get("frame_rough", 0.40))
+    frame_metal = float(zone.get("frame_metal", 0.35))
+    trim_rgb = hex_rgb(zone.get("trim", zone.get("wall", "#d6d1c7")))
+    lit_prob = float(zone.get("lit_prob", 0.45))
+
+    u_start_frac = float(zone.get("u0_frac", 0.0))
+    u_end_frac = float(zone.get("u1_frac", 1.0))
+    zx0 = W * u_start_frac
+    zx1 = W * u_end_frac
+    zone_span_m = span_m * (u_end_frac - u_start_frac)
+
+    # Fill base wall
+    cv.rect(zx0, yt, zx1, yb, wall_rgb, rough=wall_rough, metal=wall_metal, emit_mask=0.0, emit_rgb=(0, 0, 0), h_val=140)
+
+    # Clean architectural micro-materiality (tile / stone / metal)
+    mat_tex = zone.get("material_tex")
+    if mat_tex:
+        apply_clean_material_texture(cv, zx0, yt, zx1, yb, wall_rgb, mat_tex, ppm, wall_rough, wall_metal, rng)
+
+    # Optional horizontal architectural cladding stripes
+    if zone.get("stripe_color") and float(zone.get("stripe_h_m", 0.0)) > 0:
+        scol = hex_rgb(zone["stripe_color"])
+        sh_px = max(2.0, float(zone["stripe_h_m"]) * ppm)
+        pitch_px = max(sh_px * 1.5, float(zone.get("stripe_pitch_m", float(zone["stripe_h_m"]) * 2.0)) * ppm)
+        sy = yt
+        while sy < yb - 1:
+            cv.rect(zx0, sy, zx1, min(yb, sy + sh_px), scol, rough=wall_rough, metal=wall_metal, h_val=146)
+            sy += pitch_px
+
+    # Optional architectural panel seams
+    seam_w = float(zone.get("seam_w_m", 0.0))
+    seam_h = float(zone.get("seam_h_m", 0.0))
+    if seam_w > 0 or seam_h > 0:
+        draw_panel_seams(
+            cv, zx0, yt, zx1, yb, wall_rgb,
+            seam_w * ppm if seam_w > 0 else 0,
+            seam_h * ppm if seam_h > 0 else 0,
+            rough=wall_rough, metal=wall_metal,
+            strength=float(zone.get("seam_strength", 0.08)),
+        )
+
+    if kind == "blank":
+        pass
+
+    elif kind == "shopfront":
+        bay_m = float(zone.get("bay_m", 4.6))
+        nbays = max(1, int(round(zone_span_m / bay_m)))
+        bw = (zx1 - zx0) / nbays
+        fascia_h = float(zone.get("fascia_h_m", 1.15)) * ppm
+        fascia_top_pad = float(zone.get("fascia_top_pad_m", 0.05)) * ppm
+        fascia_colors = [hex_rgb(c) for c in zone.get("fascia_colors", [zone.get("fascia", "#383c42")])]
+        custom_signs = zone.get("shop_signs", [])
+        use_signs = bool(zone.get("bilingual_signs", True))
+        plinth_h = float(zone.get("plinth_h_m", 0.35)) * ppm
+        col_w = max(2.0, float(zone.get("pier_w_m", 0.45)) * ppm)
+        awning_rgb = hex_rgb(zone.get("awning", "#d2cfc6"))
+
+        for i in range(nbays):
+            bx0 = zx0 + i * bw
+            bx1 = bx0 + bw
+            fy0 = yt + fascia_top_pad
+            fy1 = fy0 + fascia_h
+            if use_signs:
+                if i < len(custom_signs):
+                    zh, en, bg_h, fg_h = custom_signs[i]
+                    fcol, fg_rgb = hex_rgb(bg_h), hex_rgb(fg_h)
+                else:
+                    zh, en, bg_h, fg_h = HK_SHOP_PRESETS[(i + int(rng.random() * 100)) % len(HK_SHOP_PRESETS)]
+                    fcol = fascia_colors[i % len(fascia_colors)] if "fascia_colors" in zone else hex_rgb(bg_h)
+                    fg_rgb = hex_rgb(fg_h)
+                cv.rect(bx0 + 1, fy0, bx1 - 1, fy1, fcol, rough=0.35, metal=0.14, h_val=168)
+                draw_signboard_text(cv, bx0 + 3, fy0 + 1, bx1 - 3, fy1 - 1, zh, en, fg_rgb, emit_glow=True)
+            else:
+                fcol = fascia_colors[i % len(fascia_colors)]
+                cv.rect(bx0 + 1, fy0, bx1 - 1, fy1, fcol, rough=0.38, metal=0.15, h_val=164)
+
+            # Crisp awning/cornice line below fascia
+            aw_t = max(2, int(round(0.18 * ppm)))
+            cv.line_h(fy1, bx0, bx1, awning_rgb, thickness=aw_t, rough=0.55, metal=0.1, h_val=210)
+            cv.line_h(fy1 + aw_t, bx0, bx1, mul_rgb(wall_rgb, 0.55), thickness=max(1, int(round(0.14 * ppm))), rough=0.88, h_val=120)
+
+            ox0 = bx0 + col_w * 0.5
+            ox1 = bx1 - col_w * 0.5
+            oy0 = fy1 + aw_t + max(1.0, 0.08 * ppm)
+            oy1 = yb - plinth_h
+            if ox1 > ox0 + 4 and oy1 > oy0 + 4:
+                is_shutter = rng.random() < float(zone.get("shutter_prob", 0.16))
+                if is_shutter:
+                    sh_col = hex_rgb(zone.get("shutter", "#7c8085"))
+                    cv.rect(ox0, oy0, ox1, oy1, sh_col, rough=0.45, metal=0.55, h_val=110)
+                    ry = oy0 + 3
+                    while ry < oy1 - 1:
+                        cv.line_h(ry, ox0, ox1, mul_rgb(sh_col, 0.85), thickness=1, rough=0.48, metal=0.55, h_val=92)
+                        ry += max(3, int(round(0.20 * ppm)))
+                else:
+                    cv.rect(ox0, oy0, ox1, oy1, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=115)
+                    ins = max(2.0, 0.12 * ppm)
+                    em, ec = pick_night_room(rng, "shopfront", min(0.92, lit_prob + 0.35))
+                    shop_glass = lerp_rgb(glass_rgb, (92, 82, 68), 0.20)
+                    cv.glass_pane(ox0 + ins, oy0 + ins, ox1 - ins, oy1 - ins, shop_glass, 0.06, 0.12, em, ec, rng, is_shop=True)
+                    npanes = max(2, int(round((ox1 - ox0) / (1.45 * ppm))))
+                    for p in range(1, npanes):
+                        mx = ox0 + p * (ox1 - ox0) / npanes
+                        cv.line_v(mx, oy0, oy1, frame_rgb, thickness=max(1, int(round(0.08 * ppm))), rough=frame_rough, metal=frame_metal, h_val=115)
+                    cv.line_h(oy0 + (oy1 - oy0) * 0.24, ox0, ox1, frame_rgb, thickness=max(1, int(round(0.08 * ppm))), rough=frame_rough, metal=frame_metal, h_val=115)
+            # Clean stone/granite plinth at base
+            cv.rect(bx0, yb - plinth_h, bx1, yb, mul_rgb(wall_rgb, 0.65), rough=0.65, metal=0.05, h_val=152)
+
+    elif kind in ("curtain_wall", "ribbon", "punched", "paired", "slot", "louver"):
+        floor_h = float(zone.get("floor_h_m", 3.2))
+        nfloors = max(1, int(round((z1 - z0) / floor_h)))
+        actual_fh = (z1 - z0) / nfloors
+        fh_px = actual_fh * ppm
+        bay_m = float(zone.get("bay_m", 2.4))
+        margin_m = float(zone.get("side_margin_m", 0.35))
+        inner_x0 = zx0 + margin_m * ppm
+        inner_x1 = zx1 - margin_m * ppm
+        inner_w_m = max(1.0, zone_span_m - 2 * margin_m)
+        nbays = max(1, int(round(inner_w_m / bay_m)))
+        bw_px = (inner_x1 - inner_x0) / nbays
+
+        wy0_f = float(zone.get("win_y0", 0.22 if kind != "curtain_wall" else 0.06))
+        wy1_f = float(zone.get("win_y1", 0.78 if kind != "curtain_wall" else 0.86))
+        wx_pad = float(zone.get("win_x_pad", 0.14 if kind in ("punched", "paired") else (0.04 if kind == "curtain_wall" else 0.03)))
+        sub_mullions = int(zone.get("sub_mullions", 1 if kind in ("ribbon", "curtain_wall") else 0))
+        spandrel_rgb = hex_rgb(zone.get("spandrel", zone.get("wall", "#7a8086")))
+        spandrel_rough = float(zone.get("spandrel_rough", wall_rough))
+        spandrel_metal = float(zone.get("spandrel_metal", wall_metal))
+        ledge = bool(zone.get("ledge", False))
+        ledge_rgb = hex_rgb(zone.get("ledge_color", zone.get("trim", "#ddd7c8")))
+        pilaster_every = int(zone.get("pilaster_every", 0))
+        pilaster_w = float(zone.get("pilaster_w_m", 0.7)) * ppm
+        pilaster_rgb = hex_rgb(zone.get("pilaster_color", zone.get("trim", "#9c885c")))
+        pilaster_rough = float(zone.get("pilaster_rough", 0.42))
+        pilaster_metal = float(zone.get("pilaster_metal", 0.25))
+
+        for fl in range(nfloors):
+            fy_bot = z_to_y(z0 + fl * actual_fh)
+            fy_top = z_to_y(z0 + (fl + 1) * actual_fh)
+            win_yt = fy_bot - wy1_f * fh_px
+            win_yb = fy_bot - wy0_f * fh_px
+
+            if kind in ("curtain_wall", "ribbon"):
+                cv.rect(zx0, win_yb, zx1, fy_bot, spandrel_rgb, rough=spandrel_rough, metal=spandrel_metal, h_val=150)
+                cv.rect(zx0, fy_top, zx1, win_yt, spandrel_rgb, rough=spandrel_rough, metal=spandrel_metal, h_val=150)
+                # Subtle horizontal floor-band highlight along sill
+                cv.line_h(win_yb, inner_x0, inner_x1, mul_rgb(spandrel_rgb, 1.12), thickness=max(1, int(round(0.08 * ppm))), rough=spandrel_rough, metal=spandrel_metal, h_val=166)
+
+            if kind == "ribbon":
+                cv.rect(inner_x0, win_yt, inner_x1, win_yb, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=108)
+                ins = max(1.0, 0.08 * ppm)
+                for b in range(nbays):
+                    bx0 = inner_x0 + b * bw_px
+                    bx1 = bx0 + bw_px
+                    em, ec = pick_night_room(rng, "ribbon", lit_prob)
+                    gcol = mul_rgb(glass_rgb, rng.uniform(0.90, 1.10))
+                    m_gap = max(1.0, 0.07 * ppm)
+                    cv.glass_pane(bx0 + m_gap, win_yt + ins, bx1 - m_gap, win_yb - ins, gcol, glass_rough, glass_metal, em, ec, rng)
+                    for sm in range(1, sub_mullions + 1):
+                        mx = bx0 + sm * bw_px / (sub_mullions + 1)
+                        cv.line_v(mx, win_yt, win_yb, frame_rgb, thickness=max(1, int(round(0.06 * ppm))), rough=frame_rough, metal=frame_metal, h_val=112)
+            else:
+                for b in range(nbays):
+                    bx0 = inner_x0 + b * bw_px
+                    bx1 = bx0 + bw_px
+                    pad = bw_px * wx_pad
+                    wx0 = bx0 + pad
+                    wx1 = bx1 - pad
+                    if wx1 <= wx0 + 2:
+                        continue
+                    em, ec = pick_night_room(rng, kind, lit_prob)
+                    gcol = mul_rgb(glass_rgb, rng.uniform(0.88, 1.12))
+
+                    if kind == "louver":
+                        cv.rect(wx0, win_yt, wx1, win_yb, mul_rgb(frame_rgb, 0.78), rough=0.55, metal=0.25, h_val=95)
+                        ly = win_yt + 2
+                        while ly < win_yb - 1:
+                            cv.line_h(ly, wx0 + 1, wx1 - 1, mul_rgb(frame_rgb, 1.22), thickness=1, rough=0.48, metal=0.28, h_val=145)
+                            ly += max(3, int(round(0.20 * ppm)))
+                    elif kind == "paired":
+                        gap = max(2.0, bw_px * 0.09)
+                        mid = (wx0 + wx1) * 0.5
+                        for sx0, sx1 in ((wx0, mid - gap * 0.5), (mid + gap * 0.5, wx1)):
+                            cv.rect(sx0, win_yt, sx1, win_yb, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=108)
+                            ins = max(1.0, 0.08 * ppm)
+                            cv.glass_pane(sx0 + ins, win_yt + ins, sx1 - ins, win_yb - ins, gcol, glass_rough, glass_metal, em, ec, rng)
+                    else:
+                        cv.rect(wx0, win_yt, wx1, win_yb, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=108)
+                        ins = max(1.0, 0.08 * ppm)
+                        cv.glass_pane(wx0 + ins, win_yt + ins, wx1 - ins, win_yb - ins, gcol, glass_rough, glass_metal, em, ec, rng)
+                        if sub_mullions > 0:
+                            for sm in range(1, sub_mullions + 1):
+                                mx = wx0 + sm * (wx1 - wx0) / (sub_mullions + 1)
+                                cv.line_v(mx, win_yt, win_yb, frame_rgb, thickness=max(1, int(round(0.06 * ppm))), rough=frame_rough, metal=frame_metal, h_val=112)
+                        if bool(zone.get("transom", kind == "curtain_wall")):
+                            ty = win_yt + (win_yb - win_yt) * 0.36
+                            cv.line_h(ty, wx0, wx1, frame_rgb, thickness=max(1, int(round(0.06 * ppm))), rough=frame_rough, metal=frame_metal, h_val=112)
+
+                    if kind in ("punched", "paired"):
+                        # Crisp projecting sill + subtle under-sill shadow
+                        sill_t = max(2, int(round(0.12 * ppm)))
+                        cv.line_h(win_yb, wx0 - 1, wx1 + 1, mul_rgb(wall_rgb, 1.14), thickness=sill_t, rough=0.74, h_val=190)
+                        cv.line_h(win_yb + sill_t, wx0, wx1, mul_rgb(wall_rgb, 0.80), thickness=1, rough=0.88, h_val=130)
+
+            if ledge:
+                lt = max(2, int(round(0.24 * ppm)))
+                cv.line_h(fy_top, zx0, zx1, ledge_rgb, thickness=lt, rough=0.76, h_val=225)
+                cv.line_h(fy_top + lt, zx0, zx1, mul_rgb(wall_rgb, 0.72), thickness=max(1, int(round(0.16 * ppm))), rough=0.88, h_val=115)
+
+        if pilaster_every > 0:
+            for b in range(0, nbays + 1, pilaster_every):
+                px = inner_x0 + b * bw_px
+                cv.rect(px - pilaster_w * 0.5, yt, px + pilaster_w * 0.5, yb, pilaster_rgb, rough=pilaster_rough, metal=pilaster_metal, h_val=205)
+                cv.line_v(px - pilaster_w * 0.5, yt, yb, mul_rgb(pilaster_rgb, 1.12), thickness=1, rough=pilaster_rough, metal=pilaster_metal, h_val=215)
+                cv.line_v(px + pilaster_w * 0.5, yt, yb, mul_rgb(pilaster_rgb, 0.82), thickness=1, rough=pilaster_rough, metal=pilaster_metal, h_val=135)
+
+    # Optional architectural building signboard / nameplate on podium
+    if zone.get("signboard"):
+        sb = zone["signboard"]
+        su0 = zx0 + (zx1 - zx0) * float(sb.get("u0", 0.08))
+        su1 = zx0 + (zx1 - zx0) * float(sb.get("u1", 0.92))
+        sy0 = z_to_y(float(sb.get("z1", z1 - 0.5)))
+        sy1 = z_to_y(float(sb.get("z0", z0 + 0.5)))
+        bg = hex_rgb(sb["bg"]) if sb.get("bg") else None
+        draw_signboard_text(cv, su0, sy0, su1, sy1, sb.get("zh", ""), sb.get("en", ""), hex_rgb(sb.get("color", "#383c42")), bg_rgb=bg, emit_glow=bool(sb.get("glow", False)))
+
+    if zone.get("top_cornice"):
+        ct = max(2, int(round(float(zone.get("top_cornice_m", 0.45)) * ppm)))
+        ccol = hex_rgb(zone["top_cornice"]) if isinstance(zone["top_cornice"], str) else trim_rgb
+        cv.line_h(yt, zx0, zx1, ccol, thickness=ct, rough=0.72, metal=0.05, h_val=232)
+        cv.line_h(yt + ct, zx0, zx1, mul_rgb(wall_rgb, 0.72), thickness=max(1, int(round(0.16 * ppm))), rough=0.88, h_val=115)
+
+
+def render_elevation(bid: str, side_key: str, side_spec: dict, span_m: float, height_m: float, ppm: float) -> SurfaceCanvas:
+    seed = int(hashlib.sha256(f"{bid}:{side_key}".encode()).hexdigest()[:8], 16)
+    rng = random.Random(seed)
+    w_px = max(24, int(round(span_m * ppm)))
+    h_px = max(24, int(round(height_m * ppm)))
+    bg = hex_rgb(side_spec.get("base_wall", "#c4bfb4"))
+    cv = SurfaceCanvas(w_px, h_px, bg, rough=float(side_spec.get("wall_rough", 0.85)), metal=float(side_spec.get("wall_metal", 0.0)))
+    for zone in side_spec.get("zones", []):
+        render_zone(cv, zone, span_m, height_m, ppm, rng)
+    return cv
+
+
+def render_swatch(rgb_hex: str, rough=0.88, metal=0.0, seams=False, size=64) -> SurfaceCanvas:
+    rgb = hex_rgb(rgb_hex)
+    cv = SurfaceCanvas(size, size, rgb, rough=rough, metal=metal)
+    if seams:
+        draw_panel_seams(cv, 0, 0, size, size, rgb, size // 4, size // 4, rough=rough, metal=metal, strength=0.07)
+    return cv
+
+
+def pack_rects(items: list[tuple[str, SurfaceCanvas]], pad: int = 8) -> tuple[int, int, dict[str, tuple[int, int, int, int]]]:
+    ordered = sorted(items, key=lambda kv: (-kv[1].h, -kv[1].w))
+    for atlas_w in (2048, 4096, 8192):
+        x = pad
+        y = pad
+        row_h = 0
+        placed = {}
+        ok = True
+        for key, cv in ordered:
+            if cv.w + 2 * pad > atlas_w:
+                ok = False
+                break
+            if x + cv.w + pad > atlas_w:
+                x = pad
+                y += row_h + pad
+                row_h = 0
+            placed[key] = (x, y, cv.w, cv.h)
+            x += cv.w + pad
+            row_h = max(row_h, cv.h)
+        total_h = y + row_h + pad
+        if ok and total_h <= atlas_w:
+            atlas_h = 512
+            while atlas_h < total_h:
+                atlas_h *= 2
+            return atlas_w, atlas_h, placed
+    raise RuntimeError("Atlas overflowed 8192x8192; lower ppm")
+
+
+def paste_with_gutter(dst: Image.Image, src: Image.Image, x: int, y: int, gutter: int = 3):
+    dst.paste(src, (x, y))
+    w, h = src.size
+    top = src.crop((0, 0, w, 1))
+    bot = src.crop((0, h - 1, w, h))
+    left = src.crop((0, 0, 1, h))
+    right = src.crop((w - 1, 0, w, h))
+    for g in range(1, gutter + 1):
+        dst.paste(top, (x, y - g))
+        dst.paste(bot, (x, y + h - 1 + g))
+        dst.paste(left, (x - g, y))
+        dst.paste(right, (x + w - 1 + g, y))
+
+
+def height_to_normal_map(height_img: Image.Image, strength: float = 2.6) -> Image.Image:
+    """Convert scalar heightmap (L) into a crisp OpenGL tangent-space Normal Map (RGB)."""
+    h = np.asarray(height_img, dtype=np.float32) / 255.0
+    # Sobel derivatives with edge padding
+    hp = np.pad(h, 1, mode="edge")
+    gx = (
+        (hp[:-2, 2:] + 2.0 * hp[1:-1, 2:] + hp[2:, 2:])
+        - (hp[:-2, :-2] + 2.0 * hp[1:-1, :-2] + hp[2:, :-2])
+    ) * (strength * 0.25)
+    gy = (
+        (hp[2:, :-2] + 2.0 * hp[2:, 1:-1] + hp[2:, 2:])
+        - (hp[:-2, :-2] + 2.0 * hp[:-2, 1:-1] + hp[:-2, 2:])
+    ) * (strength * 0.25)
+    # OpenGL normal map convention (+Y up, image row increases downward -> invert gy sign)
+    nx = -gx
+    ny = gy
+    nz = np.ones_like(nx)
+    inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
+    rgb = np.stack([(nx * inv * 0.5 + 0.5), (ny * inv * 0.5 + 0.5), (nz * inv * 0.5 + 0.5)], axis=-1)
+    return Image.fromarray(np.clip(rgb * 255.0, 0, 255).astype(np.uint8), mode="RGB")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("block", help="Block name, e.g. block_-1_-2")
+    parser.add_argument("--ppm", type=float, default=16.0, help="Pixels per meter (default 16)")
+    args = parser.parse_args()
+
+    manifest = json.loads((ROOT / "tools/source/city/blocks" / f"{args.block}.json").read_text())
+    spec_dir = ROOT / "tools/source/city/facades"
+    out_dir = ROOT / "assets/city/facades"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    canvases: list[tuple[str, SurfaceCanvas]] = []
+    building_map = {}
+
+    for row in manifest["buildings"]:
+        bid = row["id"]
+        spec_path = spec_dir / f"{bid}.json"
+        if not spec_path.exists():
+            sys.exit(f"Missing facade spec: {spec_path}")
+        spec = json.loads(spec_path.read_text())
+        g0 = json.loads((ROOT / row["file"]).read_text())
+        pmin, pmax = g0["accessors"][0]["min"], g0["accessors"][0]["max"]
+        span_x = float(pmax[0] - pmin[0])
+        span_y = float(pmax[1] - pmin[1])
+        height_z = float(pmax[2] - pmin[2])
+
+        b_entry = {
+            "span_x": round(span_x, 3),
+            "span_y": round(span_y, 3),
+            "height_z": round(height_z, 3),
+            "sides": {},
+            "swatches": {},
+            "podium_h": float(spec.get("podium_h", 16.0)),
+        }
+
+        side_specs = spec.get("sides", {})
+        for d in ("N", "S", "E", "W"):
+            sspec = side_specs.get(d, spec.get("default_side", {"base_wall": "#c4bfb4", "zones": []}))
+            if isinstance(sspec, str):
+                if sspec in ("N", "S", "E", "W"):
+                    sspec = side_specs[sspec]
+                elif sspec == "blank":
+                    sspec = {"blank_swatch": True}
+            if sspec.get("blank_swatch"):
+                b_entry["sides"][d] = f"{bid}:swatch:blank"
+                continue
+            span_m = span_x if d in ("N", "S") else span_y
+            if sspec.get("share_with") in b_entry["sides"]:
+                b_entry["sides"][d] = b_entry["sides"][sspec["share_with"]]
+                continue
+            key = f"{bid}:side:{d}"
+            cv = render_elevation(bid, d, sspec, span_m, height_z, args.ppm)
+            canvases.append((key, cv))
+            b_entry["sides"][d] = key
+
+        sw = spec.get("swatches", {})
+        swatch_defs = {
+            "blank": (sw.get("blank", "#9b9d97"), float(sw.get("blank_rough", 0.88)), float(sw.get("blank_metal", 0.0)), True),
+            "trim": (sw.get("trim", "#c8c4ba"), float(sw.get("trim_rough", 0.72)), float(sw.get("trim_metal", 0.08)), False),
+            "podium_trim": (sw.get("podium_trim", sw.get("trim", "#8e8a84")), float(sw.get("podium_trim_rough", 0.78)), float(sw.get("podium_trim_metal", 0.06)), False),
+            "duct": (sw.get("duct", "#8b9094"), 0.50, 0.35, False),
+            "roof": (sw.get("roof", "#8a8d89"), float(sw.get("roof_rough", 0.92)), 0.0, True),
+            "soffit": (sw.get("soffit", "#6e706d"), 0.90, 0.0, False),
+            "skirt": (sw.get("skirt", "#555754"), 0.92, 0.0, False),
+        }
+        for sname, (col, rgh, met, seams) in swatch_defs.items():
+            key = f"{bid}:swatch:{sname}"
+            canvases.append((key, render_swatch(col, rough=rgh, metal=met, seams=seams, size=64)))
+            b_entry["swatches"][sname] = key
+
+        building_map[bid] = b_entry
+
+    atlas_w, atlas_h, placed = pack_rects(canvases, pad=8)
+    atlas_albedo = Image.new("RGB", (atlas_w, atlas_h), (128, 128, 128))
+    atlas_pbr = Image.new("RGB", (atlas_w, atlas_h), (220, 0, 0))
+    atlas_emit = Image.new("RGB", (atlas_w, atlas_h), (0, 0, 0))
+    atlas_height = Image.new("L", (atlas_w, atlas_h), 140)
+
+    canvas_by_key = dict(canvases)
+    uv_rects = {}
+    for key, (x, y, w, h) in placed.items():
+        cv = canvas_by_key[key]
+        paste_with_gutter(atlas_albedo, cv.albedo, x, y, gutter=3)
+        paste_with_gutter(atlas_pbr, cv.pbr, x, y, gutter=3)
+        paste_with_gutter(atlas_emit, cv.emit, x, y, gutter=3)
+        paste_with_gutter(atlas_height, cv.height, x, y, gutter=3)
+        u0 = (x + 0.5) / atlas_w
+        u1 = (x + w - 0.5) / atlas_w
+        v_top = 1.0 - (y + 0.5) / atlas_h
+        v_bot = 1.0 - (y + h - 0.5) / atlas_h
+        uv_rects[key] = [round(u0, 6), round(v_bot, 6), round(u1, 6), round(v_top, 6)]
+
+    atlas_normal = height_to_normal_map(atlas_height, strength=2.6)
+
+    albedo_path = out_dir / f"{args.block}_albedo.png"
+    pbr_path = out_dir / f"{args.block}_pbr.png"
+    emit_path = out_dir / f"{args.block}_emit_color.png"
+    normal_path = out_dir / f"{args.block}_normal.png"
+    layout_path = out_dir / f"{args.block}_atlas.json"
+
+    atlas_albedo.save(albedo_path, optimize=True)
+    atlas_pbr.save(pbr_path, optimize=True)
+    atlas_emit.save(emit_path, optimize=True)
+    atlas_normal.save(normal_path, optimize=True)
+    layout_path.write_text(json.dumps({
+        "block": args.block,
+        "width": atlas_w,
+        "height": atlas_h,
+        "ppm": args.ppm,
+        "albedo": str(albedo_path.relative_to(ROOT)),
+        "pbr": str(pbr_path.relative_to(ROOT)),
+        "emit_color": str(emit_path.relative_to(ROOT)),
+        "normal": str(normal_path.relative_to(ROOT)),
+        "buildings": building_map,
+        "rects": uv_rects,
+    }, indent=2) + "\n")
+
+    print(
+        f"ATLAS_BUILT {args.block}: {atlas_w}x{atlas_h} ({len(canvases)} rects), "
+        f"albedo={albedo_path.stat().st_size // 1024}KB, pbr={pbr_path.stat().st_size // 1024}KB, "
+        f"normal={normal_path.stat().st_size // 1024}KB"
+    )
+
+
+if __name__ == "__main__":
+    main()

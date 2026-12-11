@@ -1,0 +1,586 @@
+"""Apply crisp per-block facade atlas & semantic metric UVs to a block in Blender,
+save an inspectable preview .blend, and render Day + Night views from the exact
+reference cameras for side-by-side QA.
+
+Usage:
+  /Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
+    --python tools/city/facades/apply_block_facades.py -- block_-1_-2
+"""
+import argparse
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import bpy
+import bmesh
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools/city"))
+sys.path.insert(0, str(ROOT / "tools/city/facades"))
+from landsd_to_blender import read_mesh
+from build_facade_relief import add_facade_relief_for_block
+from build_construction_site import add_construction_sites_for_block
+
+
+def clear_scene():
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    for col in (bpy.data.meshes, bpy.data.materials, bpy.data.images, bpy.data.cameras, bpy.data.lights):
+        for item in list(col):
+            if item.users == 0:
+                col.remove(item)
+
+
+def polygon_parts(geom):
+    if geom["type"] == "Polygon":
+        return [geom["coordinates"]] if geom["coordinates"] else []
+    if geom["type"] == "MultiPolygon":
+        return [c for c in geom["coordinates"] if c]
+    if geom["type"] == "GeometryCollection":
+        return [p for g in geom["geometries"] for p in polygon_parts(g)]
+    return []
+
+
+def build_building_geometry(row, cx, cy, cz):
+    """Return (coords, faces, face_is_skirt, local_bounds, base_z) in block-local Blender coords."""
+    raw, indices = read_mesh(row)
+    g0 = json.loads((ROOT / row["file"]).read_text())
+    m13 = float(g0["nodes"][0]["matrix"][13])
+    ground = float(row["ground"])
+    # Preserve surveyed podium-mounted tower elevation when LandsD m[13] sits well above ground
+    base = m13 if (m13 - ground) > 1.5 else ground
+    low = min(p[2] for p in raw)
+    bx, bz = float(row["x"]), float(row["z"])
+
+    coords = [(bx + x - cx, -bz + y + cz, base + z - low - cy) for x, y, z in raw]
+
+    # Signed volume check (same as build_blocks.py)
+    volume = 0.0
+    for i in range(0, len(indices), 3):
+        a, b, c = (raw[j] for j in indices[i:i + 3])
+        volume += (a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6.0
+
+    source_faces = [tuple(indices[i:i + 3]) for i in range(0, len(indices), 3)]
+    if volume < 0:
+        source_faces = [tuple(reversed(f)) for f in source_faces]
+
+    cut_faces = []
+    if "headroom_cut" in row and (ROOT / row["headroom_cut"]["file"]).exists():
+        cut = np.load(ROOT / row["headroom_cut"]["file"])
+        removed = set(int(k) for k in cut["removed"])
+        source_faces = [f for k, f in enumerate(source_faces) if k not in removed]
+        for tri in cut["added"]:
+            tcoords = [(bx + x - cx, -bz + y + cz, base + z - low - cy) for x, y, z in tri]
+            order = tuple(reversed(range(3))) if volume < 0 else (0, 1, 2)
+            cut_faces.append((tcoords, order))
+
+    verts = list(coords)
+    faces = list(source_faces)
+    is_skirt = [False] * len(faces)
+
+    for tri, order in cut_faces:
+        off = len(verts)
+        verts.extend(tri)
+        faces.append(tuple(off + i for i in order))
+        is_skirt.append(False)
+
+    # Local bounds of the building proper (excluding foundation skirt)
+    xs = [p[0] for p in coords]
+    ys = [p[1] for p in coords]
+    zs = [p[2] for p in coords]
+    bounds = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
+
+    # Foundation skirt (only for ground-anchored buildings, not podium-mounted towers)
+    if (m13 - ground) <= 1.5:
+        for part in polygon_parts(row["clipped_geometry"]):
+            for ring in part:
+                ccw = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:])) > 0
+                for a, b in zip(ring, ring[1:]):
+                    off = len(verts)
+                    verts.extend([
+                        (x - cx, -z + cz, y - cy)
+                        for x, z, y in [
+                            (a[0], a[1], row["skirt_bottom"]),
+                            (b[0], b[1], row["skirt_bottom"]),
+                            (b[0], b[1], ground),
+                            (a[0], a[1], ground),
+                        ]
+                    ])
+                    f = (off, off + 3, off + 2, off + 1) if ccw else (off, off + 1, off + 2, off + 3)
+                    faces.append(f)
+                    is_skirt.append(True)
+
+    return verts, faces, is_skirt, bounds, base - cy
+
+
+def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
+    """Classify faces using true connected coplanar islands to keep windows strictly on
+    real exterior wall panels (never on 3D pipes/ducts, AC boxes, awnings, canopies, or party walls)."""
+    min_x, max_x, min_y, max_y, min_z, max_z = bounds
+    span_x = max(0.1, max_x - min_x)
+    span_y = max(0.1, max_y - min_y)
+    span_z = max(0.1, max_z - min_z)
+    podium_h = float(b_atlas.get("podium_h", 16.0))
+
+    mesh = obj.data
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+
+    # Pass 1: Pre-classify non-vertical / skirt faces and build vertex-bucket adjacency
+    # (LandsD meshes have unwelded vertices, so 5cm spatial quantization reconnects shared edges!)
+    face_meta = {}
+    vert_to_faces = defaultdict(list)
+    vertical_faces = []
+    for fi, poly in enumerate(mesh.polygons):
+        n = poly.normal
+        c = poly.center
+        if fi < len(is_skirt) and is_skirt[fi]:
+            face_meta[fi] = "skirt"
+        elif n.z > 0.55:
+            face_meta[fi] = "roof"
+        elif n.z < -0.55:
+            face_meta[fi] = "soffit"
+        elif c.z < min_z - 0.15:
+            face_meta[fi] = "skirt"
+        else:
+            face_meta[fi] = "vertical"
+            vertical_faces.append(fi)
+            for vi in poly.vertices:
+                co = mesh.vertices[vi].co
+                # 5cm grid quantization reconnects unwelded adjacent triangles cleanly
+                vkey = (int(round(co.x * 20.0)), int(round(co.y * 20.0)), int(round(co.z * 20.0)))
+                vert_to_faces[vkey].append(fi)
+
+    # Pass 2: Connected coplanar vertical islands (shared quantized vertex + dot(n1, n2) > 0.94)
+    visited = set()
+    face_class = {}
+    stats = defaultdict(int)
+    facade_panels = []
+
+    for start_fi in vertical_faces:
+        if start_fi in visited:
+            continue
+        stack = [start_fi]
+        visited.add(start_fi)
+        island = []
+        while stack:
+            cur = stack.pop()
+            island.append(cur)
+            cn = mesh.polygons[cur].normal
+            for vi in mesh.polygons[cur].vertices:
+                co = mesh.vertices[vi].co
+                vkey = (int(round(co.x * 20.0)), int(round(co.y * 20.0)), int(round(co.z * 20.0)))
+                for nb in vert_to_faces[vkey]:
+                    if nb in visited:
+                        continue
+                    if cn.dot(mesh.polygons[nb].normal) > 0.94:
+                        visited.add(nb)
+                        stack.append(nb)
+
+        # Measure true geometric shape of this connected island
+        area_sum = 0.0
+        avg_n = Vector((0.0, 0.0, 0.0))
+        centers = []
+        for fi in island:
+            poly = mesh.polygons[fi]
+            area_sum += poly.area
+            avg_n += poly.normal * poly.area
+            centers.append((poly.area, poly.center))
+        if area_sum < 1e-5 or avg_n.length < 1e-6:
+            for fi in island:
+                face_class[fi] = "trim"
+            continue
+        avg_n.normalize()
+
+        nh = Vector((avg_n.x, avg_n.y, 0.0))
+        if nh.length < 1e-5:
+            for fi in island:
+                face_class[fi] = "trim"
+            continue
+        nh.normalize()
+        # Horizontal tangent along this island's plane
+        tx, ty = -nh.y, nh.x
+
+        pz_min, pz_max = 1e9, -1e9
+        pu_min, pu_max = 1e9, -1e9
+        plane_d_sum = 0.0
+        for fi in island:
+            poly = mesh.polygons[fi]
+            plane_d_sum += (poly.center.x * nh.x + poly.center.y * nh.y) * poly.area
+            for vi in poly.vertices:
+                co = mesh.vertices[vi].co
+                pz_min = min(pz_min, co.z); pz_max = max(pz_max, co.z)
+                u_val = co.x * tx + co.y * ty
+                pu_min = min(pu_min, u_val); pu_max = max(pu_max, u_val)
+
+        z_span = pz_max - pz_min
+        u_span = pu_max - pu_min
+        bbox_area = max(u_span * z_span, 1e-5)
+        fill_ratio = area_sum / bbox_area
+        eff_thick = area_sum / max(u_span, z_span, 1e-5)
+        avg_z_local = (pz_min + pz_max) * 0.5 - min_z
+        is_ground_shop = (pz_min - min_z) < 0.6 and z_span >= 2.1 and u_span >= 1.8 and area_sum >= 5.0
+
+        # Cardinal side
+        if abs(nh.x) >= abs(nh.y):
+            side = "E" if nh.x >= 0 else "W"
+        else:
+            side = "N" if nh.y >= 0 else "S"
+
+        # 1) Pipes, exhaust ducts, narrow L-shaped chases: sparse bounding box & thin effective width
+        if fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
+            cls = "duct"
+        # 2) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
+        elif (not is_ground_shop) and (z_span < 2.2 or u_span < 1.7 or area_sum < 6.5 or eff_thick < 1.35):
+            cls = "podium_trim" if avg_z_local < podium_h else "trim"
+        # 3) Explicit blank side in building spec
+        elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
+            cls = "blank"
+        else:
+            # 4) Automatic party-wall occlusion check against neighboring buildings in block
+            centers.sort(key=lambda item: -item[0])
+            sample_pts = [pt for _, pt in centers[:5]]
+            hits = 0
+            for pt in sample_pts:
+                origin = pt + avg_n * 0.15
+                hit_any = False
+                for obvh in other_bvhs:
+                    loc, _, _, dist = obvh.ray_cast(origin, avg_n, 2.0)
+                    if loc is not None and dist <= 2.0:
+                        hit_any = True
+                        break
+                if hit_any:
+                    hits += 1
+            if sample_pts and (hits / len(sample_pts)) >= 0.6:
+                cls = "blank"
+            else:
+                cls = f"side:{side}"
+                d_plane = plane_d_sum / area_sum
+                u_mid = (pu_min + pu_max) * 0.5
+                c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
+                facade_panels.append({
+                    "side": side,
+                    "normal": nh.copy(),
+                    "center_xy": c_xy,
+                    "u_span": u_span,
+                    "z_span": z_span,
+                    "z_min": pz_min,
+                    "z_max": pz_max,
+                    "area": area_sum,
+                })
+
+        for fi in island:
+            face_class[fi] = cls
+
+    # Find highest large flat roof center for Layer 2 rooftop silhouettes
+    roof_pts = []
+    for fi, poly in enumerate(mesh.polygons):
+        if face_meta[fi] == "roof" and poly.area > 6.0 and poly.center.z > max_z - 8.0:
+            roof_pts.append((poly.area, poly.center))
+    roof_center = max(roof_pts, key=lambda x: x[0])[1].copy() if roof_pts else None
+
+    # Pass 3: Assign final UVs per polygon loop
+    for fi, poly in enumerate(mesh.polygons):
+        kind = face_meta[fi]
+        cls = face_class[fi] if kind == "vertical" else kind
+        stats[cls] += 1
+
+        if cls.startswith("side:"):
+            s = cls.split(":")[1]
+            rkey = b_atlas["sides"][s]
+            u0, v0, u1, v1 = rects[rkey]
+            for li in poly.loop_indices:
+                co = mesh.vertices[mesh.loops[li].vertex_index].co
+                if s == "S":
+                    un = (co.x - min_x) / span_x
+                elif s == "N":
+                    un = (max_x - co.x) / span_x
+                elif s == "E":
+                    un = (co.y - min_y) / span_y
+                else:  # W
+                    un = (max_y - co.y) / span_y
+                vn = (co.z - min_z) / span_z
+                un = max(0.0, min(1.0, un))
+                vn = max(0.0, min(1.0, vn))
+                uv_layer.data[li].uv = (u0 + un * (u1 - u0), v0 + vn * (v1 - v0))
+        else:
+            sw_name = cls if cls in b_atlas["swatches"] else "blank"
+            rkey = b_atlas["swatches"][sw_name]
+            u0, v0, u1, v1 = rects[rkey]
+            for li in poly.loop_indices:
+                co = mesh.vertices[mesh.loops[li].vertex_index].co
+                if sw_name == "roof":
+                    un = max(0.0, min(1.0, (co.x - min_x) / span_x))
+                    vn = max(0.0, min(1.0, (co.y - min_y) / span_y))
+                else:
+                    un = 0.5
+                    vn = 0.5
+                uv_layer.data[li].uv = (u0 + un * (u1 - u0), v0 + vn * (v1 - v0))
+
+    return dict(stats), facade_panels, roof_center
+
+
+def build_pbr_material(block_name: str, layout: dict):
+    mat = bpy.data.materials.new(f"Facade_{block_name}")
+    mat.use_nodes = True
+    mat.use_backface_culling = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.location = (200, 0)
+    out.location = (500, 0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    # Albedo (sRGB)
+    tex_alb = nt.nodes.new("ShaderNodeTexImage")
+    tex_alb.location = (-400, 260)
+    img_alb = bpy.data.images.load(str(ROOT / layout["albedo"]))
+    img_alb.colorspace_settings.name = "sRGB"
+    img_alb.pack()
+    tex_alb.image = img_alb
+    nt.links.new(tex_alb.outputs["Color"], bsdf.inputs["Base Color"])
+
+    # PBR packed map (Non-Color: R=Roughness, G=Metallic, B=EmitMask)
+    tex_pbr = nt.nodes.new("ShaderNodeTexImage")
+    tex_pbr.location = (-400, -40)
+    img_pbr = bpy.data.images.load(str(ROOT / layout["pbr"]))
+    img_pbr.colorspace_settings.name = "Non-Color"
+    img_pbr.pack()
+    tex_pbr.image = img_pbr
+
+    sep = nt.nodes.new("ShaderNodeSeparateColor")
+    sep.location = (-100, -40)
+    nt.links.new(tex_pbr.outputs["Color"], sep.inputs["Color"])
+    nt.links.new(sep.outputs["Red"], bsdf.inputs["Roughness"])
+    nt.links.new(sep.outputs["Green"], bsdf.inputs["Metallic"])
+
+    # Night emission color map (sRGB)
+    tex_emit = nt.nodes.new("ShaderNodeTexImage")
+    tex_emit.location = (-400, -340)
+    img_emit = bpy.data.images.load(str(ROOT / layout["emit_color"]))
+    img_emit.colorspace_settings.name = "sRGB"
+    img_emit.pack()
+    tex_emit.image = img_emit
+    nt.links.new(tex_emit.outputs["Color"], bsdf.inputs["Emission Color"])
+    bsdf.inputs["Emission Strength"].default_value = 0.0
+
+    # Tangent-space Normal Map (Non-Color) for crisp architectural recess/ledge/seam lighting
+    if layout.get("normal") and (ROOT / layout["normal"]).exists():
+        tex_nrm = nt.nodes.new("ShaderNodeTexImage")
+        tex_nrm.location = (-400, -640)
+        img_nrm = bpy.data.images.load(str(ROOT / layout["normal"]))
+        img_nrm.colorspace_settings.name = "Non-Color"
+        img_nrm.pack()
+        tex_nrm.image = img_nrm
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.location = (-100, -640)
+        nmap.inputs["Strength"].default_value = 0.65
+        nt.links.new(tex_nrm.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+    return mat, bsdf
+
+
+def add_sun(name, energy, rot_deg, color=(1.0, 0.96, 0.90)):
+    ldata = bpy.data.lights.new(name, type="SUN")
+    ldata.energy = energy
+    ldata.color = color
+    lobj = bpy.data.objects.new(name, ldata)
+    bpy.context.collection.objects.link(lobj)
+    lobj.rotation_euler = tuple(math.radians(a) for a in rot_deg)
+    return lobj
+
+
+def aim_camera(cam_obj, pos, target):
+    cam_obj.location = Vector(pos)
+    direction = Vector(target) - Vector(pos)
+    cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+
+
+def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, bg_node, sun_main, sun_fill, bsdf, blade_bsdf=None):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # DAY
+    bg_node.inputs["Color"].default_value = (0.64, 0.76, 0.90, 1.0)
+    bg_node.inputs["Strength"].default_value = 0.85
+    sun_main.data.energy = 3.2
+    sun_main.data.color = (1.0, 0.95, 0.88)
+    sun_fill.data.energy = 0.55
+    bsdf.inputs["Emission Strength"].default_value = 0.0
+    if blade_bsdf is not None:
+        blade_bsdf.inputs["Emission Strength"].default_value = 0.0
+    for cname, spec in cameras.items():
+        cam_data.lens = spec["lens"]
+        aim_camera(cam_obj, spec["pos"], spec["target"])
+        scene.render.filepath = str(out_dir / f"clean_day_{cname}.png")
+        bpy.ops.render.render(write_still=True)
+
+    # NIGHT
+    bg_node.inputs["Color"].default_value = (0.04, 0.06, 0.12, 1.0)
+    bg_node.inputs["Strength"].default_value = 0.45
+    sun_main.data.energy = 0.18
+    sun_main.data.color = (0.55, 0.68, 0.95)
+    sun_fill.data.energy = 0.12
+    bsdf.inputs["Emission Strength"].default_value = 2.6
+    if blade_bsdf is not None:
+        blade_bsdf.inputs["Emission Strength"].default_value = 2.4
+    for cname, spec in cameras.items():
+        cam_data.lens = spec["lens"]
+        aim_camera(cam_obj, spec["pos"], spec["target"])
+        scene.render.filepath = str(out_dir / f"clean_night_{cname}.png")
+        bpy.ops.render.render(write_still=True)
+
+
+def set_objs_visible(objs, visible: bool):
+    for o in objs:
+        o.hide_render = not visible
+        o.hide_viewport = not visible
+
+
+def main():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    parser = argparse.ArgumentParser()
+    parser.add_argument("block")
+    parser.add_argument("--all-stages", action="store_true", help="Render layer1, layer12, and layer123 into stages/")
+    args = parser.parse_args(argv)
+
+    manifest = json.loads((ROOT / "tools/source/city/blocks" / f"{args.block}.json").read_text())
+    layout = json.loads((ROOT / "assets/city/facades" / f"{args.block}_atlas.json").read_text())
+    specs = {
+        b["id"]: json.loads((ROOT / "tools/source/city/facades" / f"{b['id']}.json").read_text())
+        for b in manifest["buildings"]
+    }
+    review_dir = ROOT / "captures/facade_review" / args.block
+    cameras = json.loads((review_dir / "cameras.json").read_text())
+
+    clear_scene()
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE"
+    scene.render.resolution_x = 1280
+    scene.render.resolution_y = 720
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    if hasattr(scene.eevee, "taa_render_samples"):
+        scene.eevee.taa_render_samples = 24
+    try:
+        scene.view_settings.view_transform = "Standard"
+    except Exception:
+        pass
+
+    cx, cy, cz = manifest["center"]
+    mat, bsdf = build_pbr_material(args.block, layout)
+
+    # First pass: create all building meshes & BVHTrees for party-wall raycasting
+    b_entries = []
+    bvhs = {}
+    all_mins = Vector((1e9, 1e9, 1e9))
+    all_maxs = Vector((-1e9, -1e9, -1e9))
+
+    for row in manifest["buildings"]:
+        bid = row["id"]
+        verts, faces, is_skirt, bounds, base_z = build_building_geometry(row, cx, cy, cz)
+        mesh = bpy.data.meshes.new(bid)
+        mesh.from_pydata(verts, [], faces)
+        mesh.update()
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(bid, mesh)
+        bpy.context.collection.objects.link(obj)
+
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bm.faces.ensure_lookup_table()
+        bvhs[bid] = BVHTree.FromBMesh(bm)
+        bm.free()
+
+        b_entries.append((bid, obj, is_skirt, bounds))
+        all_mins.x = min(all_mins.x, bounds[0]); all_mins.y = min(all_mins.y, bounds[2]); all_mins.z = min(all_mins.z, bounds[4])
+        all_maxs.x = max(all_maxs.x, bounds[1]); all_maxs.y = max(all_maxs.y, bounds[3]); all_maxs.z = max(all_maxs.z, bounds[5])
+
+    # Second pass: semantic face classification & UV projection (Layer 1)
+    building_panels = {}
+    for bid, obj, is_skirt, bounds in b_entries:
+        other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        stats, facade_panels, roof_center = classify_and_uv_building(
+            obj, is_skirt, bounds, layout["buildings"][bid], layout["rects"], other_bvhs
+        )
+        building_panels[bid] = {"bounds": bounds, "facade_panels": facade_panels, "roof_center": roof_center}
+        print(f"UV_APPLIED {bid}: {stats}", flush=True)
+
+    # Layer 2: Lightweight 3D facade relief (blade signs, window hoods, AC units, roof tanks)
+    relief_objs, blade_bsdf = add_facade_relief_for_block(
+        args.block, building_panels, specs, bvhs, ROOT / "assets/city/facades"
+    )
+
+    # Layer 3: Missing / Under-Construction HK bamboo-scaffolding buildings
+    const_objs = add_construction_sites_for_block(
+        args.block, manifest, ROOT / "assets/city/facades"
+    )
+
+    # Clean street ground plane
+    bpy.ops.mesh.primitive_plane_add(size=500, location=((all_mins.x + all_maxs.x) * 0.5, (all_mins.y + all_maxs.y) * 0.5, -0.05))
+    ground_obj = bpy.context.active_object
+    ground_obj.name = "GroundPlane"
+    gmat = bpy.data.materials.new("GroundPlane")
+    gmat.use_nodes = True
+    gbsdf = gmat.node_tree.nodes.get("Principled BSDF")
+    gbsdf.inputs["Base Color"].default_value = (0.16, 0.17, 0.18, 1.0)
+    gbsdf.inputs["Roughness"].default_value = 0.92
+    ground_obj.data.materials.append(gmat)
+
+    world = bpy.data.worlds.new("DayWorld")
+    scene.world = world
+    world.use_nodes = True
+    bg_node = world.node_tree.nodes.get("Background")
+
+    sun_main = add_sun("SunMain", 3.2, (52, 0, -130), color=(1.0, 0.95, 0.88))
+    sun_fill = add_sun("SunFill", 0.55, (60, 0, 50), color=(0.82, 0.90, 1.0))
+
+    cam_data = bpy.data.cameras.new("PreviewCam")
+    cam_data.clip_start = 0.2
+    cam_data.clip_end = 2000.0
+    cam_obj = bpy.data.objects.new("PreviewCam", cam_data)
+    bpy.context.collection.objects.link(cam_obj)
+    scene.camera = cam_obj
+
+    if args.all_stages:
+        # Stage 1: Layer 1 only (Richer 2D atlas + normal map + bilingual shopfronts)
+        set_objs_visible(relief_objs, False)
+        set_objs_visible(const_objs, False)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer1", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        print("STAGE_DONE layer1", flush=True)
+
+        # Stage 2: Layer 1 + 2 (+ 3D facade relief)
+        set_objs_visible(relief_objs, True)
+        set_objs_visible(const_objs, False)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer12", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        print("STAGE_DONE layer12", flush=True)
+
+        # Stage 3: Layer 1 + 2 + 3 (+ HK under-construction bamboo-scaffolding site)
+        set_objs_visible(relief_objs, True)
+        set_objs_visible(const_objs, True)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer123", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        print("STAGE_DONE layer123", flush=True)
+    else:
+        set_objs_visible(relief_objs, True)
+        set_objs_visible(const_objs, True)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir, bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+
+    # Save full interactive preview .blend (with all layers visible in daytime state)
+    set_objs_visible(relief_objs, True)
+    set_objs_visible(const_objs, True)
+    bsdf.inputs["Emission Strength"].default_value = 0.0
+    if blade_bsdf is not None:
+        blade_bsdf.inputs["Emission Strength"].default_value = 0.0
+    blend_path = review_dir / f"{args.block}_preview.blend"
+    bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
+    print("SAVED_BLEND", blend_path.relative_to(ROOT), flush=True)
+    print("PREVIEW_COMPLETE", args.block, flush=True)
+
+
+if __name__ == "__main__":
+    main()

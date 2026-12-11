@@ -1,0 +1,66 @@
+{
+  "id": "B335911649901063C0",
+  "name": "Hong Kong & Macau Building",
+  "block": "block_-1_-2",
+  "podium_h": 6.5,
+  "swatches": {
+    "blank": "#a6a29a",
+    "trim": "#c6bcb0",
+    "podium_trim": "#564944",
+    "duct": "#84888b",
+    "roof": "#8e8c86",
+    "soffit": "#6c6a66",
+    "skirt": "#4e4d4a"
+  },
+  "sides": {
+    "N": {
+      "base_wall": "#b8ab9b",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 6.2, "style": "shopfront",
+          "wall": "#383434", "glass": "#1c242c", "frame": "#4d4848",
+          "fascia_colors": ["#463b38", "#343b42"], "awning": "#bdb5aa",
+          "bay_m": 4.2, "u0_frac": 0.0, "u1_frac": 0.78, "shutter_prob": 0.0,
+          "top_cornice": "#c2b6a7", "top_cornice_m": 0.45
+        },
+        {
+          "z0": 6.2, "z1": 56.5, "style": "ribbon",
+          "wall": "#b8ab9b", "spandrel": "#b8ab9b", "material_tex": "stone", "glass": "#252e35", "frame": "#4d4a46",
+          "floor_h_m": 3.14, "bay_m": 2.2, "side_margin_m": 0.45,
+          "win_y0": 0.24, "win_y1": 0.76, "sub_mullions": 1,
+          "u0_frac": 0.0, "u1_frac": 0.78,
+          "top_cornice": "#c8bdb0", "top_cornice_m": 0.6, "lit_prob": 0.48
+        },
+        {
+          "z0": 0.0, "z1": 56.5, "style": "blank",
+          "wall": "#ada396", "seam_w_m": 3.0, "seam_h_m": 3.14, "seam_strength": 0.05,
+          "u0_frac": 0.78, "u1_frac": 1.0
+        },
+        {
+          "z0": 56.5, "z1": 61.2, "style": "louver",
+          "wall": "#b0a69a", "frame": "#6d6862",
+          "floor_h_m": 4.6, "bay_m": 3.5, "win_y0": 0.15, "win_y1": 0.80, "win_x_pad": 0.12
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#a6a29a",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 61.2, "style": "blank",
+          "wall": "#a6a29a", "seam_w_m": 4.2, "seam_h_m": 6.0, "seam_strength": 0.06
+        }
+      ]
+    },
+    "E": {
+      "base_wall": "#a6a29a",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 61.2, "style": "blank",
+          "wall": "#a6a29a", "seam_w_m": 4.5, "seam_h_m": 6.0, "seam_strength": 0.06
+        }
+      ]
+    },
+    "W": "blank"
+  }
+}

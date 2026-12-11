@@ -1,0 +1,107 @@
+{
+  "id": "B336231644301063C0",
+  "name": "Champion Building",
+  "block": "block_-1_-2",
+  "podium_h": 15.8,
+  "relief": {
+    "skip_ac_hoods": true,
+    "blade_signs": true
+  },
+  "swatches": {
+    "blank": "#aca9a0",
+    "trim": "#c6c2b6",
+    "podium_trim": "#6c3645",
+    "duct": "#85898d",
+    "roof": "#9a9890",
+    "soffit": "#737069",
+    "skirt": "#4e4c49"
+  },
+  "sides": {
+    "E": {
+      "base_wall": "#bab7ae",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 4.8, "style": "shopfront",
+          "wall": "#4e343c", "glass": "#1e2830", "frame": "#5a464c",
+          "fascia_colors": ["#8e2f2b", "#c29b48", "#3a393e", "#94322e"],
+          "awning": "#753c4c", "bay_m": 4.6, "shutter_prob": 0.15
+        },
+        {
+          "z0": 4.8, "z1": 15.8, "style": "punched",
+          "wall": "#6e3645", "material_tex": "tile", "glass": "#28363c", "frame": "#502834",
+          "floor_h_m": 3.65, "bay_m": 4.4, "side_margin_m": 0.5,
+          "win_y0": 0.28, "win_y1": 0.72, "win_x_pad": 0.14, "sub_mullions": 1,
+          "ledge": true, "ledge_color": "#824556",
+          "top_cornice": "#c8c4b8", "top_cornice_m": 0.55, "lit_prob": 0.45
+        },
+        {
+          "z0": 15.8, "z1": 68.5, "style": "ribbon",
+          "wall": "#bab7ae", "spandrel": "#bab7ae", "glass": "#385464", "frame": "#7a7e7e",
+          "floor_h_m": 2.92, "bay_m": 2.8, "side_margin_m": 0.45,
+          "win_y0": 0.24, "win_y1": 0.78, "sub_mullions": 2,
+          "ledge": true, "ledge_color": "#d0cdc3",
+          "pilaster_every": 2, "pilaster_w_m": 0.65, "pilaster_color": "#c0bdb3", "pilaster_rough": 0.82, "pilaster_metal": 0.0,
+          "top_cornice": "#d0cdc3", "top_cornice_m": 0.65, "lit_prob": 0.48
+        },
+        {
+          "z0": 68.5, "z1": 72.9, "style": "blank",
+          "wall": "#c4c1b7", "seam_w_m": 3.0, "seam_h_m": 2.2, "seam_strength": 0.06
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#bab7ae",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 4.8, "style": "shopfront",
+          "wall": "#52323c", "glass": "#1e2830", "frame": "#5d444c",
+          "fascia_colors": ["#98302b", "#94302b", "#c29a48", "#3d3c42"],
+          "awning": "#753c4c", "bay_m": 4.4, "shutter_prob": 0.08
+        },
+        {
+          "z0": 4.8, "z1": 15.8, "style": "punched",
+          "wall": "#6e3645", "material_tex": "tile", "glass": "#28363c", "frame": "#502834",
+          "floor_h_m": 3.65, "bay_m": 4.2, "side_margin_m": 0.5,
+          "win_y0": 0.28, "win_y1": 0.72, "win_x_pad": 0.14, "sub_mullions": 1,
+          "ledge": true, "ledge_color": "#824556",
+          "top_cornice": "#c8c4b8", "top_cornice_m": 0.55, "lit_prob": 0.45
+        },
+        {
+          "z0": 15.8, "z1": 68.5, "style": "ribbon",
+          "wall": "#bab7ae", "spandrel": "#bab7ae", "glass": "#385464", "frame": "#7a7e7e",
+          "floor_h_m": 2.92, "bay_m": 2.6, "side_margin_m": 0.45,
+          "win_y0": 0.24, "win_y1": 0.78, "sub_mullions": 2,
+          "ledge": true, "ledge_color": "#d0cdc3",
+          "pilaster_every": 2, "pilaster_w_m": 0.60, "pilaster_color": "#c0bdb3", "pilaster_rough": 0.82, "pilaster_metal": 0.0,
+          "top_cornice": "#d0cdc3", "top_cornice_m": 0.65, "lit_prob": 0.48
+        },
+        {
+          "z0": 68.5, "z1": 72.9, "style": "blank",
+          "wall": "#c4c1b7"
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#b8b5ac",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 68.5, "style": "punched",
+          "wall": "#b8b5ac", "glass": "#324d5c", "frame": "#6d7170",
+          "floor_h_m": 2.92, "bay_m": 2.8, "win_y0": 0.26, "win_y1": 0.76, "win_x_pad": 0.16,
+          "u0_frac": 0.0, "u1_frac": 0.55, "lit_prob": 0.35
+        },
+        {
+          "z0": 0.0, "z1": 68.5, "style": "paired",
+          "wall": "#c2bfb6", "glass": "#2c3c45", "frame": "#6d7170",
+          "floor_h_m": 2.92, "bay_m": 3.4, "win_y0": 0.34, "win_y1": 0.72, "win_x_pad": 0.32,
+          "u0_frac": 0.55, "u1_frac": 1.0, "lit_prob": 0.22
+        },
+        {
+          "z0": 68.5, "z1": 72.9, "style": "blank",
+          "wall": "#cbc8be"
+        }
+      ]
+    },
+    "W": "blank"
+  }
+}

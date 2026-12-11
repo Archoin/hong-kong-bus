@@ -1,0 +1,104 @@
+{
+  "id": "B336161646802063C0",
+  "name": "Guangdong Investment Tower (Podium)",
+  "block": "block_-1_-2",
+  "podium_h": 14.0,
+  "relief": {
+    "skip_ac_hoods": true,
+    "blade_signs": false
+  },
+  "swatches": {
+    "blank": "#a6a8a7",
+    "trim": "#c6cbd0",
+    "trim_rough": 0.36,
+    "trim_metal": 0.30,
+    "podium_trim": "#bec2c6",
+    "podium_trim_rough": 0.36,
+    "podium_trim_metal": 0.30,
+    "duct": "#858a8e",
+    "roof": "#94989a",
+    "soffit": "#6c7072",
+    "skirt": "#4f5255"
+  },
+  "sides": {
+    "S": {
+      "base_wall": "#b6babd",
+      "wall_rough": 0.38,
+      "wall_metal": 0.25,
+      "zones": [
+        {
+          "z0": 0.0, "z1": 4.8, "style": "shopfront", "bilingual_signs": false,
+          "wall": "#aeb2b5", "wall_rough": 0.38, "wall_metal": 0.25, "material_tex": "metal",
+          "glass": "#223438", "frame": "#5d6266", "frame_metal": 0.35,
+          "fascia_colors": ["#c6c9cc", "#b6babd"], "awning": "#d4d7da",
+          "bay_m": 5.2, "pier_w_m": 0.9, "shutter_prob": 0.0, "lit_prob": 0.60
+        },
+        {
+          "z0": 4.8, "z1": 7.8, "style": "ribbon",
+          "wall": "#b6babd", "spandrel": "#b6babd", "wall_rough": 0.38, "wall_metal": 0.25,
+          "spandrel_rough": 0.38, "spandrel_metal": 0.25,
+          "glass": "#2d4b52", "frame": "#7a8085",
+          "floor_h_m": 3.0, "bay_m": 1.5, "side_margin_m": 1.6,
+          "win_y0": 0.22, "win_y1": 0.76, "sub_mullions": 1,
+          "seam_w_m": 2.2, "seam_h_m": 1.5, "seam_strength": 0.08, "lit_prob": 0.45
+        },
+        {
+          "z0": 7.8, "z1": 13.8, "style": "blank",
+          "wall": "#c4c8cc", "wall_rough": 0.34, "wall_metal": 0.30, "material_tex": "metal",
+          "u0_frac": 0.0, "u1_frac": 0.40,
+          "signboard": {"zh": "粵海投資大廈", "en": "GUANGDONG INVESTMENT TOWER", "color": "#444a50", "u0": 0.08, "u1": 0.94, "z0": 9.3, "z1": 12.6},
+          "top_cornice": "#d8dbde", "top_cornice_m": 0.45
+        },
+        {
+          "z0": 7.8, "z1": 13.8, "style": "curtain_wall",
+          "wall": "#b4b8bb", "spandrel": "#928c7e", "spandrel_rough": 0.40, "spandrel_metal": 0.22,
+          "glass": "#38382e", "glass_rough": 0.08, "glass_metal": 0.16,
+          "frame": "#8a8a82", "floor_h_m": 6.0, "bay_m": 3.4,
+          "win_y0": 0.22, "win_y1": 0.92, "sub_mullions": 1, "transom": false,
+          "u0_frac": 0.40, "u1_frac": 0.65, "lit_prob": 0.55
+        },
+        {
+          "z0": 7.8, "z1": 13.8, "style": "blank",
+          "wall": "#c0c4c8", "wall_rough": 0.36, "wall_metal": 0.28, "material_tex": "metal",
+          "u0_frac": 0.65, "u1_frac": 1.0,
+          "top_cornice": "#d6d9dc", "top_cornice_m": 0.45
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#c2c6ca",
+      "wall_rough": 0.36,
+      "wall_metal": 0.28,
+      "zones": [
+        {
+          "z0": 0.0, "z1": 5.8, "style": "shopfront", "bilingual_signs": false,
+          "wall": "#c0c4c8", "wall_rough": 0.34, "wall_metal": 0.32, "material_tex": "metal",
+          "glass": "#203338", "frame": "#5d6266", "frame_metal": 0.40,
+          "fascia_colors": ["#cccfd3", "#bec2c6"], "awning": "#d8dbde",
+          "bay_m": 5.5, "pier_w_m": 1.1, "shutter_prob": 0.0,
+          "seam_w_m": 2.0, "seam_h_m": 1.4, "seam_strength": 0.08, "lit_prob": 0.60
+        },
+        {
+          "z0": 5.8, "z1": 10.6, "style": "louver",
+          "wall": "#c4c8cc", "frame": "#6d706c",
+          "floor_h_m": 4.8, "bay_m": 4.2, "side_margin_m": 1.4,
+          "win_y0": 0.14, "win_y1": 0.88, "win_x_pad": 0.08
+        },
+        {
+          "z0": 5.8, "z1": 10.6, "style": "curtain_wall",
+          "wall": "#c4c8cc", "spandrel": "#b6c2bc", "glass": "#5c887e", "glass_rough": 0.08, "glass_metal": 0.18,
+          "frame": "#8a9290", "floor_h_m": 4.8, "bay_m": 2.4,
+          "win_y0": 0.14, "win_y1": 0.88, "u0_frac": 0.36, "u1_frac": 0.64, "lit_prob": 0.45
+        },
+        {
+          "z0": 10.6, "z1": 13.8, "style": "blank",
+          "wall": "#cfd3d7", "wall_rough": 0.34, "wall_metal": 0.30, "material_tex": "metal",
+          "signboard": {"zh": "粵海投資大廈", "en": "GUANGDONG INVESTMENT TOWER", "color": "#454c54", "u0": 0.22, "u1": 0.78, "z0": 10.6, "z1": 12.6},
+          "top_cornice": "#e0e3e6", "top_cornice_m": 0.45
+        }
+      ]
+    },
+    "E": "blank",
+    "W": "blank"
+  }
+}
