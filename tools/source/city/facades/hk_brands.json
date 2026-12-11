@@ -1,0 +1,37 @@
+{
+  "_comment": "100% original fictional Hong Kong shop & building names for copyright/trademark safety. Street names remain real public geographic identifiers.",
+  "shops": [
+    {"zh": "金通找換行", "en": "KAM TUNG EXCHANGE", "bg": "#c81e24", "fg": "#ffe57a", "accent": "#ff4242", "font": "heiti", "pillar": "找換匯款", "kind": "exchange"},
+    {"zh": "萬順外幣找換", "en": "MAN SHUN MONEY CHANGER", "bg": "#151c28", "fg": "#ffd84d", "accent": "#ffb81c", "font": "songti", "pillar": "特快匯款", "kind": "exchange"},
+    {"zh": "海皇參茸海味", "en": "HOI WONG DRIED SEAFOOD", "bg": "#b81d24", "fg": "#fff0b8", "accent": "#ff3838", "font": "songti", "pillar": "燕窩鮑參", "kind": "seafood"},
+    {"zh": "百草堂國藥行", "en": "PAK CHO TONG HERBS", "bg": "#0b6e4f", "fg": "#fff3c4", "accent": "#00e699", "font": "songti", "pillar": "地道藥材", "kind": "herbs"},
+    {"zh": "旺記冰室", "en": "WONG KEE CAFE", "bg": "#e8b318", "fg": "#a81818", "accent": "#ff3030", "font": "maru", "pillar": "奶茶菠蘿油", "kind": "cafe"},
+    {"zh": "金鳳燒臘茶餐廳", "en": "GOLDEN PHOENIX ROAST", "bg": "#cf2420", "fg": "#fff4cc", "accent": "#ffbf24", "font": "songti", "pillar": "明爐燒味", "kind": "cafe"},
+    {"zh": "寶信金行珠寶", "en": "PO SHUN JEWELLERY", "bg": "#7d141c", "fg": "#ffd966", "accent": "#ffd042", "font": "songti", "pillar": "足金鑽飾", "kind": "retail"},
+    {"zh": "明珠眼鏡中心", "en": "MING CHU OPTICAL", "bg": "#144ca6", "fg": "#ffffff", "accent": "#2ad4ff", "font": "heiti", "pillar": "專業驗眼", "kind": "retail"},
+    {"zh": "美香老餅家", "en": "MEI HEUNG BAKERY", "bg": "#d6481c", "fg": "#fff5d6", "accent": "#ffae2b", "font": "songti", "pillar": "新鮮出爐", "kind": "cafe"},
+    {"zh": "永發洋服公司", "en": "WING FAT TAILOR", "bg": "#1c2d4a", "fg": "#f5dca0", "accent": "#4ac8ff", "font": "songti", "pillar": "度身訂造", "kind": "retail"},
+    {"zh": "德康中西藥房", "en": "TAK HONG DISPENSARY", "bg": "#0e5e46", "fg": "#ffffff", "accent": "#28f0a8", "font": "heiti", "pillar": "註冊藥房", "kind": "herbs"},
+    {"zh": "福源燕窩莊", "en": "FUK YUEN BIRD'S NEST", "bg": "#9e1c22", "fg": "#ffe082", "accent": "#ff9e2c", "font": "songti", "pillar": "官燕海味", "kind": "seafood"}
+  ],
+  "vertical_neon_signs": [
+    {"zh": "福昌大押", "en": "PAWN", "style": "pawn", "bg": "#1c1218", "neon": "#ff2a38", "neon2": "#ffd038", "font": "songti"},
+    {"zh": "金通找換", "en": "EXCHANGE", "style": "neon_frame", "bg": "#121822", "neon": "#ff3842", "neon2": "#ffcb2b", "font": "maru"},
+    {"zh": "海皇海味", "en": "SEAFOOD", "style": "lightbox", "bg": "#cc1e22", "fg": "#ffe680", "border": "#fff0b3", "font": "songti"},
+    {"zh": "百草國藥", "en": "HERBS", "style": "neon_frame", "bg": "#0d1f1a", "neon": "#00ee9b", "neon2": "#ffeb78", "font": "songti"},
+    {"zh": "旺記冰室", "en": "CAFE", "style": "lightbox", "bg": "#f2be1a", "fg": "#b81818", "border": "#b81818", "font": "maru"},
+    {"zh": "翠軒酒樓", "en": "SEAFOOD", "style": "neon_frame", "bg": "#1a121c", "neon": "#ff3088", "neon2": "#20e5ff", "font": "songti"},
+    {"zh": "寶信金行", "en": "GOLD", "style": "lightbox", "bg": "#a61620", "fg": "#ffd954", "border": "#ffe58a", "font": "songti"},
+    {"zh": "明珠眼鏡", "en": "OPTICAL", "style": "neon_frame", "bg": "#101a2a", "neon": "#1cd8ff", "neon2": "#ffffff", "font": "maru"},
+    {"zh": "鴻運賓館", "en": "HOTEL", "style": "neon_frame", "bg": "#161428", "neon": "#ff4252", "neon2": "#38e8ff", "font": "heiti"},
+    {"zh": "德康藥房", "en": "PHARMACY", "style": "lightbox", "bg": "#0e7552", "fg": "#ffffff", "border": "#a6ffd8", "font": "heiti"}
+  ],
+  "horizontal_neon_signs": [
+    {"zh": "海皇參茸海味", "en": "HOI WONG DRIED SEAFOOD • 1/F", "style": "neon_frame", "bg": "#1a1216", "neon": "#ff2e38", "neon2": "#ffcf33", "font": "songti"},
+    {"zh": "金鳳燒臘茶餐廳", "en": "GOLDEN PHOENIX CAFE • G/F", "style": "lightbox", "bg": "#d62020", "fg": "#fff0a8", "border": "#ffd84d", "font": "maru"},
+    {"zh": "百草堂中醫藥房", "en": "PAK CHO TONG DISPENSARY", "style": "neon_frame", "bg": "#0d1c18", "neon": "#00e898", "neon2": "#fff090", "font": "songti"},
+    {"zh": "翠軒海鮮大酒樓", "en": "JADE PAVILION RESTAURANT • 2/F", "style": "neon_frame", "bg": "#18111e", "neon": "#ff2e94", "neon2": "#28e4ff", "font": "songti"},
+    {"zh": "金通外幣找換行", "en": "KAM TUNG MONEY EXCHANGE", "style": "lightbox", "bg": "#f2bf1a", "fg": "#a61618", "border": "#8c1012", "font": "heiti"},
+    {"zh": "寶信珠寶金行", "en": "PO SHUN JEWELLERY & GOLD", "style": "neon_frame", "bg": "#18131a", "neon": "#ffd238", "neon2": "#ff3848", "font": "songti"}
+  ]
+}

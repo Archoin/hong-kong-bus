@@ -1,12 +1,18 @@
 {
   "id": "B336351647402063C0",
-  "name": "Dawning House (Podium)",
+  "name": "Tai Ning House (Podium)",
   "block": "block_-1_-2",
   "podium_h": 19.0,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true
+  },
   "swatches": {
     "blank": "#9c9f9c",
     "trim": "#cfd2ce",
     "podium_trim": "#633341",
+    "podium_trim_rough": 0.48,
     "duct": "#858a8e",
     "roof": "#868889",
     "soffit": "#5c3942",
@@ -18,49 +24,49 @@
       "zones": [
         {
           "z0": 0.0, "z1": 4.9, "style": "shopfront",
-          "wall": "#48343a", "glass": "#1e262e", "frame": "#554a4e",
-          "fascia_top_pad_m": 1.15, "fascia_h_m": 1.05,
+          "material": "polished_granite", "wall": "#382a30", "glass": "#1e262e", "frame": "#554a4e",
+          "fascia_top_pad_m": 1.05, "fascia_h_m": 1.15,
           "shop_signs": [
-            ["三興行找換", "SAM HING EXCHANGE", "#9a2e28", "#fff0cc"],
-            ["建盛業匯款", "KIN SHING REMITTANCE", "#2b323b", "#f3d888"],
-            ["牛記找換", "NGAU KEE MONEY CHANGER", "#242830", "#f0d482"],
-            ["安順找換", "ON SHUN EXCHANGE", "#8e2c28", "#f7ecd2"],
-            ["大昌行海味", "TAI CHEONG SEAFOOD", "#24423b", "#f6e7c4"]
+            {"zh": "金通找換行", "en": "KAM TUNG EXCHANGE", "bg": "#c81e24", "fg": "#ffe57a", "accent": "#ff4242", "font": "heiti", "pillar": "找換匯款", "kind": "exchange"},
+            {"zh": "萬順外幣找換", "en": "MAN SHUN MONEY CHANGER", "bg": "#151c28", "fg": "#ffd84d", "accent": "#ffb81c", "font": "songti", "pillar": "特快匯款", "kind": "exchange"},
+            {"zh": "海皇參茸海味", "en": "HOI WONG DRIED SEAFOOD", "bg": "#b81d24", "fg": "#fff0b8", "accent": "#ff3838", "font": "songti", "pillar": "燕窩鮑參", "kind": "seafood"},
+            {"zh": "百草堂國藥行", "en": "PAK CHO TONG HERBS", "bg": "#0b6e4f", "fg": "#fff3c4", "accent": "#00e699", "font": "songti", "pillar": "地道藥材", "kind": "herbs"},
+            {"zh": "旺記冰室", "en": "WONG KEE CAFE", "bg": "#e8b318", "fg": "#a81818", "accent": "#ff3030", "font": "maru", "pillar": "奶茶菠蘿油", "kind": "cafe"}
           ],
-          "awning": "#d8d6d0", "bay_m": 4.5, "shutter_prob": 0.18
+          "awning": "#d8d6d0", "bay_m": 4.5, "shutter_prob": 0.14
         },
         {
           "z0": 4.9, "z1": 15.8, "style": "punched",
-          "wall": "#663442", "material_tex": "tile", "glass": "#28363b", "frame": "#4c2632",
+          "material": "ceramic_tile", "wall": "#663442", "glass": "#28363b", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#4c2632",
           "floor_h_m": 3.6, "bay_m": 5.4, "side_margin_m": 0.8,
           "win_y0": 0.28, "win_y1": 0.68, "win_x_pad": 0.16, "sub_mullions": 1,
           "ledge": true, "ledge_color": "#7c4252",
-          "lit_prob": 0.42
+          "lit_prob": 0.45
         },
         {
           "z0": 15.8, "z1": 18.8, "style": "blank",
-          "wall": "#603340", "seam_w_m": 3.0, "seam_h_m": 1.5, "seam_strength": 0.08
+          "material": "ceramic_tile", "wall": "#603340", "seam_w_m": 3.0, "seam_h_m": 1.5, "seam_strength": 0.08
         }
       ]
     },
     "N": {
-      "base_wall": "#6d6c6a",
+      "base_wall": "#646260",
       "zones": [
         {
           "z0": 0.0, "z1": 5.0, "style": "shopfront",
-          "wall": "#6d6c6a", "material_tex": "stone", "glass": "#1e262c", "frame": "#4f4e4c",
+          "material": "polished_granite", "wall": "#484644", "glass": "#1e262c", "frame": "#4f4e4c",
           "shop_signs": [
-            ["三興行外幣找換", "SAM HING EXCHANGE", "#b0322a", "#fff2d2"],
-            ["多寧大廈", "DAWNING HOUSE", "#cdc6b8", "#3a3632"],
-            ["聯和貿易", "LUEN WO TRADING", "#383e46", "#f2dca0"]
+            {"zh": "金通找換行", "en": "KAM TUNG EXCHANGE", "bg": "#c81e24", "fg": "#ffe57a", "accent": "#ff4242", "font": "heiti", "pillar": "找換匯款", "kind": "exchange"},
+            {"zh": "泰寧大廈", "en": "TAI NING HOUSE", "bg": "#1e2026", "fg": "#f0c858", "style": "granite_gold", "font": "songti", "pillar": "大廈入口", "kind": "retail"},
+            {"zh": "百草堂國藥行", "en": "PAK CHO TONG HERBS", "bg": "#0b6e4f", "fg": "#fff3c4", "accent": "#00e699", "font": "songti", "pillar": "地道藥材", "kind": "herbs"}
           ],
-          "awning": "#e0ded8", "bay_m": 4.6, "shutter_prob": 0.20
+          "awning": "#e0ded8", "bay_m": 4.6, "shutter_prob": 0.12
         },
         {
           "z0": 5.0, "z1": 8.4, "style": "ribbon",
-          "wall": "#6d6c6a", "spandrel": "#6d6c6a", "glass": "#202b30", "frame": "#484a4c",
+          "material": "polished_granite", "wall": "#666562", "spandrel": "#666562", "glass": "#202b30", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#484a4c",
           "floor_h_m": 3.4, "bay_m": 2.6, "win_y0": 0.18, "win_y1": 0.78, "sub_mullions": 1,
-          "top_cornice": "#d8d6d0", "top_cornice_m": 0.45, "lit_prob": 0.42
+          "top_cornice": "#d8d6d0", "top_cornice_m": 0.45, "lit_prob": 0.45
         },
         {
           "z0": 8.4, "z1": 18.8, "style": "blank",
@@ -73,13 +79,12 @@
       "zones": [
         {
           "z0": 0.0, "z1": 4.9, "style": "shopfront",
-          "wall": "#48343a", "glass": "#1e262e", "frame": "#554a4e",
-          "fascia_colors": ["#92302b", "#b89042", "#3a3e44"],
-          "awning": "#d4d0c8", "bay_m": 4.4, "shutter_prob": 0.15
+          "material": "polished_granite", "wall": "#382a30", "glass": "#1e262e", "frame": "#554a4e",
+          "awning": "#d4d0c8", "bay_m": 4.4, "shutter_prob": 0.12
         },
         {
           "z0": 4.9, "z1": 18.8, "style": "blank",
-          "wall": "#663442", "seam_w_m": 3.0, "seam_h_m": 2.0, "seam_strength": 0.07
+          "material": "ceramic_tile", "wall": "#663442", "seam_w_m": 3.0, "seam_h_m": 2.0, "seam_strength": 0.07
         }
       ]
     },

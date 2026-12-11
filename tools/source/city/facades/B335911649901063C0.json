@@ -1,12 +1,18 @@
 {
   "id": "B335911649901063C0",
-  "name": "Hong Kong & Macau Building",
+  "name": "Harbour Macau Centre",
   "block": "block_-1_-2",
   "podium_h": 6.5,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true
+  },
   "swatches": {
     "blank": "#a6a29a",
     "trim": "#c6bcb0",
-    "podium_trim": "#564944",
+    "podium_trim": "#4a3f3c",
+    "podium_trim_rough": 0.28,
     "duct": "#84888b",
     "roof": "#8e8c86",
     "soffit": "#6c6a66",
@@ -18,18 +24,24 @@
       "zones": [
         {
           "z0": 0.0, "z1": 6.2, "style": "shopfront",
-          "wall": "#383434", "glass": "#1c242c", "frame": "#4d4848",
-          "fascia_colors": ["#463b38", "#343b42"], "awning": "#bdb5aa",
+          "material": "polished_granite", "wall": "#2c282a", "glass": "#1c242c", "glass_rough": 0.05, "glass_metal": 0.22, "frame": "#4d4848",
+          "shop_signs": [
+            {"zh": "萬順外幣找換", "en": "MAN SHUN MONEY CHANGER", "bg": "#151c28", "fg": "#ffd84d", "accent": "#ffb81c", "font": "songti", "pillar": "特快匯款", "kind": "exchange"},
+            {"zh": "港澳商業中心", "en": "HARBOUR MACAU CENTRE", "bg": "#1c1e24", "fg": "#f0c858", "style": "granite_gold", "font": "songti", "pillar": "大廈入口", "kind": "retail"},
+            {"zh": "美香老餅家", "en": "MEI HEUNG BAKERY", "bg": "#d6481c", "fg": "#fff5d6", "accent": "#ffae2b", "font": "songti", "pillar": "新鮮出爐", "kind": "cafe"}
+          ],
+          "awning": "#bdb5aa",
           "bay_m": 4.2, "u0_frac": 0.0, "u1_frac": 0.78, "shutter_prob": 0.0,
           "top_cornice": "#c2b6a7", "top_cornice_m": 0.45
         },
         {
           "z0": 6.2, "z1": 56.5, "style": "ribbon",
-          "wall": "#b8ab9b", "spandrel": "#b8ab9b", "material_tex": "stone", "glass": "#252e35", "frame": "#4d4a46",
+          "material": "polished_granite", "wall": "#b8ab9b", "wall_rough": 0.48, "spandrel": "#b8ab9b", "spandrel_rough": 0.48,
+          "glass": "#252e35", "glass_rough": 0.05, "glass_metal": 0.22, "frame": "#4d4a46", "frame_rough": 0.30, "frame_metal": 0.65,
           "floor_h_m": 3.14, "bay_m": 2.2, "side_margin_m": 0.45,
           "win_y0": 0.24, "win_y1": 0.76, "sub_mullions": 1,
           "u0_frac": 0.0, "u1_frac": 0.78,
-          "top_cornice": "#c8bdb0", "top_cornice_m": 0.6, "lit_prob": 0.48
+          "top_cornice": "#c8bdb0", "top_cornice_m": 0.6, "lit_prob": 0.50
         },
         {
           "z0": 0.0, "z1": 56.5, "style": "blank",

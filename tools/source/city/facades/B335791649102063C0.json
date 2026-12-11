@@ -3,10 +3,16 @@
   "name": "Hoi Kiu Commercial Building (Podium)",
   "block": "block_-1_-2",
   "podium_h": 15.5,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": false,
+    "shop_awnings": true
+  },
   "swatches": {
     "blank": "#b2aba0",
     "trim": "#ded8cc",
     "podium_trim": "#ddd6ca",
+    "podium_trim_rough": 0.38,
     "duct": "#85898d",
     "roof": "#96938c",
     "soffit": "#72706b",
@@ -18,17 +24,21 @@
       "zones": [
         {
           "z0": 0.0, "z1": 5.3, "style": "shopfront",
-          "wall": "#e0dad0", "glass": "#243538", "frame": "#554f48",
-          "fascia_colors": ["#e4ded4", "#dad3c8"], "awning": "#ede8df",
+          "material": "polished_granite", "wall": "#d6cfc4", "glass": "#243538", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#554f48",
+          "shop_signs": [
+            {"zh": "海僑商業大廈", "en": "HOI KIU COMMERCIAL BLDG", "bg": "#1e2126", "fg": "#f0c858", "style": "granite_gold", "font": "songti", "pillar": "大廈入口", "kind": "retail"},
+            {"zh": "永發洋服公司", "en": "WING FAT TAILOR", "bg": "#1c2d4a", "fg": "#f5dca0", "accent": "#4ac8ff", "font": "songti", "pillar": "度身訂造", "kind": "retail"}
+          ],
+          "awning": "#ede8df",
           "bay_m": 4.4, "pier_w_m": 0.75, "shutter_prob": 0.0,
           "seam_w_m": 1.2, "seam_h_m": 0.8, "seam_strength": 0.06,
           "top_cornice": "#ebe6dd", "top_cornice_m": 0.45
         },
         {
           "z0": 5.3, "z1": 15.3, "style": "paired",
-          "wall": "#c6b7a6", "glass": "#3e6b6e", "frame": "#7a736a",
+          "material": "ceramic_tile", "wall": "#c6b7a6", "glass": "#3e6b6e", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#7a736a",
           "floor_h_m": 3.25, "bay_m": 3.2, "win_y0": 0.24, "win_y1": 0.76, "win_x_pad": 0.14,
-          "lit_prob": 0.42
+          "lit_prob": 0.46
         }
       ]
     },

@@ -18,10 +18,10 @@
       "zones": [
         {
           "z0": 0.0, "z1": 52.0, "style": "paired",
-          "wall": "#c6b7a6", "material_tex": "tile", "glass": "#427074", "frame": "#7d766c",
+          "material": "ceramic_tile", "wall": "#c6b7a6", "glass": "#427074", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#7d766c",
           "floor_h_m": 3.05, "bay_m": 2.9, "side_margin_m": 0.50,
           "win_y0": 0.22, "win_y1": 0.76, "win_x_pad": 0.12,
-          "top_cornice": "#d4c7b7", "top_cornice_m": 0.45, "lit_prob": 0.45
+          "top_cornice": "#d4c7b7", "top_cornice_m": 0.45, "lit_prob": 0.48
         },
         {
           "z0": 52.0, "z1": 54.4, "style": "blank",
@@ -34,10 +34,10 @@
       "zones": [
         {
           "z0": 0.0, "z1": 52.0, "style": "paired",
-          "wall": "#c6b7a6", "material_tex": "tile", "glass": "#427074", "frame": "#7d766c",
+          "material": "ceramic_tile", "wall": "#c6b7a6", "glass": "#427074", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#7d766c",
           "floor_h_m": 3.05, "bay_m": 2.9, "side_margin_m": 0.50,
           "win_y0": 0.22, "win_y1": 0.76, "win_x_pad": 0.12,
-          "u0_frac": 0.0, "u1_frac": 0.72, "lit_prob": 0.45
+          "u0_frac": 0.0, "u1_frac": 0.72, "lit_prob": 0.48
         },
         {
           "z0": 0.0, "z1": 54.4, "style": "blank",

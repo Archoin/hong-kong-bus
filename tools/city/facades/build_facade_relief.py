@@ -1,9 +1,12 @@
-"""Layer 2: Lightweight Non-Colliding 3D Architectural Facade Relief Generator (Blender).
+"""Layer 2: Lightweight Non-Colliding 3D Architectural Facade Relief & HK Neon Generator (Blender).
 
 Adds iconic Hong Kong 3D facade relief strictly onto verified exterior facade wall
 islands (never onto party walls, canopies, ducts, or into neighboring buildings):
-  - Projecting bilingual HK blade signs / lightboxes (above 5.5m vehicle clearance)
-  - Projecting concrete window hoods on specified towers (e.g. Dawning House)
+  - Vivid projecting vertical HK neon & lightbox blade signs (10 designs, above 6.0m clearance)
+  - Iconic wide horizontal cantilever HK neon signs with dark steel truss brackets
+  - Official-style wall-mounted 3D HK bilingual corner street-name plates
+  - Crisp 3D sloped shopfront awnings (self-raycast checked so they never clip existing canopies)
+  - Projecting concrete window hoods on specified towers (e.g. Tai Ning House)
   - Tidy clustered split-unit AC boxes on flat residential/commercial walls
   - Clean rooftop silhouettes (water tanks, parapet frames, antennas)
 """
@@ -16,7 +19,10 @@ import bpy
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[3]
-NUM_BLADE_SIGNS = 8
+NUM_BLADE_SIGNS = 10
+NUM_HORIZ_SIGNS = 6
+NUM_STREET_PLATES = 4
+SIDE_TO_PLATE_IDX = {"S": 0, "N": 1, "E": 2, "W": 3}
 
 
 def _make_mat(name: str, rgba, rough=0.8, metal=0.0):
@@ -31,101 +37,191 @@ def _make_mat(name: str, rgba, rough=0.8, metal=0.0):
     return mat
 
 
-def _make_blade_sign_mat(out_dir: Path):
-    name = "HK_BladeSigns"
+def _make_emissive_sign_mat(name: str, alb_p: Path, emit_p: Path | None, rough=0.22, metal=0.12):
     if name in bpy.data.materials:
         mat = bpy.data.materials[name]
         bsdf = mat.node_tree.nodes.get("Principled BSDF")
         return mat, bsdf
-    alb_p = out_dir / "hk_blade_signs_albedo.png"
-    emit_p = out_dir / "hk_blade_signs_emit.png"
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     nt = mat.node_tree
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
-    bsdf.inputs["Roughness"].default_value = 0.30
-    bsdf.inputs["Metallic"].default_value = 0.08
+    bsdf.inputs["Roughness"].default_value = rough
+    bsdf.inputs["Metallic"].default_value = metal
     bsdf.inputs["Emission Strength"].default_value = 0.0
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     t_a = nt.nodes.new("ShaderNodeTexImage")
-    ia = bpy.data.images.load(str(alb_p)); ia.colorspace_settings.name = "sRGB"; ia.pack()
+    ia = bpy.data.images.load(str(alb_p))
+    ia.colorspace_settings.name = "sRGB"
+    ia.pack()
     t_a.image = ia
     nt.links.new(t_a.outputs["Color"], bsdf.inputs["Base Color"])
 
-    t_e = nt.nodes.new("ShaderNodeTexImage")
-    ie = bpy.data.images.load(str(emit_p)); ie.colorspace_settings.name = "sRGB"; ie.pack()
-    t_e.image = ie
-    nt.links.new(t_e.outputs["Color"], bsdf.inputs["Emission Color"])
+    if emit_p is not None and emit_p.exists():
+        t_e = nt.nodes.new("ShaderNodeTexImage")
+        ie = bpy.data.images.load(str(emit_p))
+        ie.colorspace_settings.name = "sRGB"
+        ie.pack()
+        t_e.image = ie
+        nt.links.new(t_e.outputs["Color"], bsdf.inputs["Emission Color"])
     return mat, bsdf
 
 
 def _append_box(verts, faces, center: Vector, u_dir: Vector, n_dir: Vector, w_u: float, depth_n: float, h_z: float):
-    """Append an oriented 3D box (aligned with wall tangent u_dir, outward normal n_dir, world +Z)."""
+    """Append an oriented 3D box with outward normals (aligned with u_dir, n_dir, +Z)."""
     hu, hn, hz = w_u * 0.5, depth_n * 0.5, h_z * 0.5
     z_dir = Vector((0.0, 0.0, 1.0))
     off = len(verts)
     corners = [
-        center - u_dir * hu - n_dir * hn - z_dir * hz,
-        center + u_dir * hu - n_dir * hn - z_dir * hz,
-        center + u_dir * hu + n_dir * hn - z_dir * hz,
-        center - u_dir * hu + n_dir * hn - z_dir * hz,
-        center - u_dir * hu - n_dir * hn + z_dir * hz,
-        center + u_dir * hu - n_dir * hn + z_dir * hz,
-        center + u_dir * hu + n_dir * hn + z_dir * hz,
-        center - u_dir * hu + n_dir * hn + z_dir * hz,
+        center - u_dir * hu - n_dir * hn - z_dir * hz,  # 0: -u -n -z
+        center + u_dir * hu - n_dir * hn - z_dir * hz,  # 1: +u -n -z
+        center + u_dir * hu + n_dir * hn - z_dir * hz,  # 2: +u +n -z
+        center - u_dir * hu + n_dir * hn - z_dir * hz,  # 3: -u +n -z
+        center - u_dir * hu - n_dir * hn + z_dir * hz,  # 4: -u -n +z
+        center + u_dir * hu - n_dir * hn + z_dir * hz,  # 5: +u -n +z
+        center + u_dir * hu + n_dir * hn + z_dir * hz,  # 6: +u +n +z
+        center - u_dir * hu + n_dir * hn + z_dir * hz,  # 7: -u +n +z
     ]
     verts.extend((c.x, c.y, c.z) for c in corners)
     faces.extend([
-        (off + 0, off + 3, off + 2, off + 1),  # bottom
-        (off + 4, off + 5, off + 6, off + 7),  # top
-        (off + 0, off + 1, off + 5, off + 4),  # back (-n)
-        (off + 2, off + 3, off + 7, off + 6),  # front (+n)
-        (off + 1, off + 2, off + 6, off + 5),  # right (+u)
-        (off + 3, off + 0, off + 4, off + 7),  # left (-u)
+        (off + 0, off + 1, off + 2, off + 3),  # bottom (-z)
+        (off + 4, off + 7, off + 6, off + 5),  # top (+z)
+        (off + 1, off + 0, off + 4, off + 5),  # back (-n)
+        (off + 3, off + 2, off + 6, off + 7),  # front (+n)
+        (off + 2, off + 1, off + 5, off + 6),  # right (+u)
+        (off + 0, off + 3, off + 7, off + 4),  # left (-u)
     ])
 
 
-def _append_blade_sign(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir: Vector, sign_idx: int, proj_len: float, h_z: float, thick: float = 0.24):
-    """Append a double-sided projecting vertical HK blade sign with UV-mapped side faces."""
+def _append_strut(verts, faces, p0: Vector, p1: Vector, radius: float = 0.045):
+    """Append a slim 4-sided diagonal steel tie-rod strut connecting p0 to p1."""
+    axis = p1 - p0
+    if axis.length < 0.05:
+        return
+    d = axis.normalized()
+    ref = Vector((0.0, 0.0, 1.0)) if abs(d.z) < 0.9 else Vector((1.0, 0.0, 0.0))
+    a = d.cross(ref).normalized() * radius
+    b = d.cross(a).normalized() * radius
+    off = len(verts)
+    pts = [
+        p0 - a - b, p0 + a - b, p0 + a + b, p0 - a + b,
+        p1 - a - b, p1 + a - b, p1 + a + b, p1 - a + b,
+    ]
+    verts.extend((c.x, c.y, c.z) for c in pts)
+    faces.extend([
+        (off + 0, off + 1, off + 5, off + 4),
+        (off + 1, off + 2, off + 6, off + 5),
+        (off + 2, off + 3, off + 7, off + 6),
+        (off + 3, off + 0, off + 4, off + 7),
+    ])
+
+
+def _append_projecting_sign(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir: Vector,
+                            sign_idx: int, ncols: int, proj_len: float, h_z: float, thick: float = 0.24):
+    """Append a double-sided projecting HK sign (vertical blade or wide horizontal cantilever).
+    Both +u and -u faces have true outward normals and unmirrored left-to-right text UVs."""
     hu, hn, hz = thick * 0.5, proj_len * 0.5, h_z * 0.5
     z_dir = Vector((0.0, 0.0, 1.0))
     off = len(verts)
     corners = [
-        center - u_dir * hu - n_dir * hn - z_dir * hz,
-        center + u_dir * hu - n_dir * hn - z_dir * hz,
-        center + u_dir * hu + n_dir * hn - z_dir * hz,
-        center - u_dir * hu + n_dir * hn - z_dir * hz,
-        center - u_dir * hu - n_dir * hn + z_dir * hz,
-        center + u_dir * hu - n_dir * hn + z_dir * hz,
-        center + u_dir * hu + n_dir * hn + z_dir * hz,
-        center - u_dir * hu + n_dir * hn + z_dir * hz,
+        center - u_dir * hu - n_dir * hn - z_dir * hz,  # 0
+        center + u_dir * hu - n_dir * hn - z_dir * hz,  # 1
+        center + u_dir * hu + n_dir * hn - z_dir * hz,  # 2
+        center - u_dir * hu + n_dir * hn - z_dir * hz,  # 3
+        center - u_dir * hu - n_dir * hn + z_dir * hz,  # 4
+        center + u_dir * hu - n_dir * hn + z_dir * hz,  # 5
+        center + u_dir * hu + n_dir * hn + z_dir * hz,  # 6
+        center - u_dir * hu + n_dir * hn + z_dir * hz,  # 7
     ]
     verts.extend((c.x, c.y, c.z) for c in corners)
-    ncols = NUM_BLADE_SIGNS
-    u0 = (sign_idx + 0.02) / ncols
-    u1 = (sign_idx + 0.98) / ncols
-    edge_uv = [(u0, 0.02), (u0 + 0.01, 0.02), (u0 + 0.01, 0.03), (u0, 0.03)]
-    sign_uv_r = [(u0, 0.02), (u1, 0.02), (u1, 0.98), (u0, 0.98)]
-    sign_uv_l = [(u1, 0.02), (u0, 0.02), (u0, 0.98), (u1, 0.98)]
+    u0 = (sign_idx + 0.015) / ncols
+    u1 = (sign_idx + 0.985) / ncols
+    edge_uv = [(u0, 0.015), (u0 + 0.008, 0.015), (u0 + 0.008, 0.025), (u0, 0.025)]
+    # Verified left-to-right on BOTH sides:
+    # +u face (2,1,5,6): 2(+n,-z)=left-bot, 1(-n,-z)=right-bot, 5(-n,+z)=right-top, 6(+n,+z)=left-top
+    # -u face (0,3,7,4): 0(-n,-z)=left-bot, 3(+n,-z)=right-bot, 7(+n,+z)=right-top, 4(-n,+z)=left-top
+    face_uv = [(u0, 0.015), (u1, 0.015), (u1, 0.985), (u0, 0.985)]
 
     new_faces = [
-        ((off + 0, off + 3, off + 2, off + 1), edge_uv),
-        ((off + 4, off + 5, off + 6, off + 7), edge_uv),
-        ((off + 0, off + 1, off + 5, off + 4), edge_uv),
-        ((off + 2, off + 3, off + 7, off + 6), edge_uv),
-        ((off + 1, off + 2, off + 6, off + 5), sign_uv_r),  # right visible face
-        ((off + 3, off + 0, off + 4, off + 7), sign_uv_l),  # left visible face (unmirrored!)
+        ((off + 0, off + 1, off + 2, off + 3), edge_uv),
+        ((off + 4, off + 7, off + 6, off + 5), edge_uv),
+        ((off + 1, off + 0, off + 4, off + 5), edge_uv),
+        ((off + 3, off + 2, off + 6, off + 7), edge_uv),
+        ((off + 2, off + 1, off + 5, off + 6), face_uv),  # +u side (outward, unmirrored)
+        ((off + 0, off + 3, off + 7, off + 4), face_uv),  # -u side (outward, unmirrored)
     ]
     for f, fuv in new_faces:
         faces.append(f)
         uvs.append(fuv)
 
 
-def _clear_ray(origin: Vector, direction: Vector, max_dist: float, other_bvhs) -> bool:
-    for bvh in other_bvhs:
+def _append_street_plate(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir: Vector,
+                         plate_idx: int, w_u: float = 1.24, h_z: float = 0.46, thick: float = 0.06):
+    """Append a wall-mounted official-style HK bilingual corner street-name plate (+n front face)."""
+    hu, hn, hz = w_u * 0.5, thick * 0.5, h_z * 0.5
+    z_dir = Vector((0.0, 0.0, 1.0))
+    off = len(verts)
+    corners = [
+        center - u_dir * hu - n_dir * hn - z_dir * hz,  # 0
+        center + u_dir * hu - n_dir * hn - z_dir * hz,  # 1
+        center + u_dir * hu + n_dir * hn - z_dir * hz,  # 2
+        center - u_dir * hu + n_dir * hn - z_dir * hz,  # 3
+        center - u_dir * hu - n_dir * hn + z_dir * hz,  # 4
+        center + u_dir * hu - n_dir * hn + z_dir * hz,  # 5
+        center + u_dir * hu + n_dir * hn + z_dir * hz,  # 6
+        center - u_dir * hu + n_dir * hn + z_dir * hz,  # 7
+    ]
+    verts.extend((c.x, c.y, c.z) for c in corners)
+    u0 = (plate_idx + 0.01) / NUM_STREET_PLATES
+    u1 = (plate_idx + 0.99) / NUM_STREET_PLATES
+    edge_uv = [(u0, 0.02), (u0 + 0.01, 0.02), (u0 + 0.01, 0.03), (u0, 0.03)]
+    # Front face (+n outward): (3,2,6,7) -> 3(-u,-z)=left-bot, 2(+u,-z)=right-bot, 6(+u,+z)=right-top, 7(-u,+z)=left-top
+    front_uv = [(u0, 0.015), (u1, 0.015), (u1, 0.985), (u0, 0.985)]
+
+    new_faces = [
+        ((off + 0, off + 1, off + 2, off + 3), edge_uv),
+        ((off + 4, off + 7, off + 6, off + 5), edge_uv),
+        ((off + 1, off + 0, off + 4, off + 5), edge_uv),
+        ((off + 3, off + 2, off + 6, off + 7), front_uv),  # street-facing plate front
+        ((off + 2, off + 1, off + 5, off + 6), edge_uv),
+        ((off + 0, off + 3, off + 7, off + 4), edge_uv),
+    ]
+    for f, fuv in new_faces:
+        faces.append(f)
+        uvs.append(fuv)
+
+
+def _append_sloped_awning(verts, faces, wall_center: Vector, u_dir: Vector, n_dir: Vector,
+                          w_u: float, depth_n: float = 0.85, drop_z: float = 0.34, valance_h: float = 0.16):
+    """Append a crisp 3D sloped shopfront awning with a vertical front valance lip."""
+    hu = w_u * 0.5
+    z_dir = Vector((0.0, 0.0, 1.0))
+    off = len(verts)
+    p_bl = wall_center - u_dir * hu
+    p_br = wall_center + u_dir * hu
+    p_fl = p_bl + n_dir * depth_n - z_dir * drop_z
+    p_fr = p_br + n_dir * depth_n - z_dir * drop_z
+    p_vl = p_fl - z_dir * valance_h
+    p_vr = p_fr - z_dir * valance_h
+    p_ul = p_bl - z_dir * (drop_z + valance_h * 0.3)
+    p_ur = p_br - z_dir * (drop_z + valance_h * 0.3)
+
+    pts = [p_bl, p_br, p_fr, p_fl, p_vl, p_vr, p_ul, p_ur]
+    verts.extend((c.x, c.y, c.z) for c in pts)
+    faces.extend([
+        (off + 0, off + 3, off + 2, off + 1),  # sloped top surface
+        (off + 3, off + 4, off + 5, off + 2),  # front valance
+        (off + 6, off + 7, off + 5, off + 4),  # underside
+        (off + 0, off + 6, off + 4, off + 3),  # left cheek
+        (off + 1, off + 2, off + 5, off + 7),  # right cheek
+    ])
+
+
+def _clear_ray(origin: Vector, direction: Vector, max_dist: float, bvhs_list) -> bool:
+    for bvh in bvhs_list:
         loc, _, _, dist = bvh.ray_cast(origin, direction, max_dist)
         if loc is not None and dist <= max_dist:
             return False
@@ -133,66 +229,171 @@ def _clear_ray(origin: Vector, direction: Vector, max_dist: float, other_bvhs) -
 
 
 def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
-    """Build lightweight 3D facade relief meshes (AC units, window hoods, blade signs, roof tanks)
-    for all buildings in the block. Returns (created_objects, blade_sign_bsdf)."""
+    """Build lightweight 3D HK facade relief (vertical & horizontal neon signs, corner street plates,
+    shopfront awnings, window hoods, AC units, roof silhouettes).
+    Returns (created_objects, emissive_sign_bsdfs)."""
     mat_ac = _make_mat("Relief_ACUnit", (0.80, 0.81, 0.80, 1.0), rough=0.58, metal=0.18)
     mat_hood = _make_mat("Relief_ConcreteHood", (0.68, 0.65, 0.60, 1.0), rough=0.84, metal=0.0)
-    mat_steel = _make_mat("Relief_SteelBracket", (0.32, 0.34, 0.37, 1.0), rough=0.45, metal=0.65)
+    mat_steel = _make_mat("Relief_SteelBracket", (0.18, 0.20, 0.23, 1.0), rough=0.38, metal=0.78)
     mat_roof_tank = _make_mat("Relief_RoofTank", (0.72, 0.74, 0.75, 1.0), rough=0.55, metal=0.25)
-    mat_blade, blade_bsdf = _make_blade_sign_mat(out_tex_dir)
+    mat_awning_a = _make_mat("Relief_AwningBurgundy", (0.42, 0.10, 0.14, 1.0), rough=0.62, metal=0.04)
+    mat_awning_b = _make_mat("Relief_AwningEmerald", (0.06, 0.28, 0.20, 1.0), rough=0.62, metal=0.04)
+    mat_awning_c = _make_mat("Relief_AwningNavy", (0.10, 0.18, 0.34, 1.0), rough=0.62, metal=0.04)
+
+    mat_blade, blade_bsdf = _make_emissive_sign_mat(
+        "HK_BladeSigns", out_tex_dir / "hk_blade_signs_albedo.png", out_tex_dir / "hk_blade_signs_emit.png",
+        rough=0.20, metal=0.12,
+    )
+    mat_horiz, horiz_bsdf = _make_emissive_sign_mat(
+        "HK_HorizSigns", out_tex_dir / "hk_horiz_signs_albedo.png", out_tex_dir / "hk_horiz_signs_emit.png",
+        rough=0.20, metal=0.12,
+    )
+    mat_plate, _ = _make_emissive_sign_mat(
+        "HK_StreetPlates", out_tex_dir / "hk_street_plates_albedo.png", None,
+        rough=0.26, metal=0.18,
+    )
 
     ac_v, ac_f = [], []
     hood_v, hood_f = [], []
     steel_v, steel_f = [], []
     roof_v, roof_f = [], []
-    sign_v, sign_f, sign_uv = [], [], []
+    awn_buckets = [([], []), ([], []), ([], [])]
+    blade_v, blade_f, blade_uv = [], [], []
+    horiz_v, horiz_f, horiz_uv = [], [], []
+    plate_v, plate_f, plate_uv = [], [], []
+
+    # Track best perimeter wall panels per cardinal street for corner HK street-name plates
+    street_plate_candidates: dict[str, list[tuple[float, dict, float, list]]] = {s: [] for s in ("N", "S", "E", "W")}
+    placed_blade_sides: set[tuple[str, str]] = set()
+    placed_horiz_sides: set[tuple[str, str]] = set()
+    horiz_counter = 0
+    blade_counter = 0
 
     for bid, info in building_panels.items():
         spec = specs[bid]
         relief_cfg = spec.get("relief", {})
         other_bvhs = [b for obid, b in bvhs.items() if obid != bid]
+        self_bvh = bvhs[bid]
         seed = int(hashlib.sha256(bid.encode()).hexdigest()[:8], 16)
         rng = random.Random(seed)
         min_z, max_z = info["bounds"][4], info["bounds"][5]
         h_total = max_z - min_z
 
-        # Per-wall exterior facade panels
         for p in info["facade_panels"]:
             side = p["side"]
             n_dir = p["normal"]
             u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
             u_span = p["u_span"]
-            z_span = p["z_span"]
             p_min_z = p["z_min"]
             p_max_z = p["z_max"]
-            center_xy = p["center_xy"]  # point on the wall plane at mid-u
+            center_xy = p["center_xy"]
 
             side_spec = spec.get("sides", {}).get(side, {})
             if not isinstance(side_spec, dict):
                 continue
 
-            # 1) Projecting HK Blade Signs above 5.8m clearance on street-facing shopfront walls
             has_shop = any(z.get("style") == "shopfront" for z in side_spec.get("zones", []))
-            if has_shop and relief_cfg.get("blade_signs", True) and u_span >= 8.0 and (p_min_z - min_z) < 6.0:
-                n_signs = max(1, min(3, int(u_span // 11.0)))
-                for si in range(n_signs):
-                    u_off = (si + 0.5) / n_signs * (u_span * 0.72) - u_span * 0.36
-                    z_sign = min_z + rng.uniform(7.2, min(11.5, h_total - 2.5))
-                    if z_sign > p_max_z - 1.5 or z_sign < min_z + 6.2:
+            is_ground_wall = (p_min_z - min_z) < 2.2
+
+            # Collect candidate panels for corner street-name plates (ground-touching street-facing walls)
+            if is_ground_wall and u_span >= 5.0 and (p_max_z - min_z) >= 4.2:
+                # Prefer outermost walls along the street normal
+                ext_score = center_xy.dot(n_dir)
+                street_plate_candidates[side].append((ext_score, p, min_z, other_bvhs))
+
+            # 1) Iconic HK Neon Signage above 6.0m bus-headroom clearance on street-facing podium walls
+            # Note: LandsD podiums often have horizontal concrete ledges splitting the wall into 2-3 bands,
+            # so allow signs on any street-facing panel whose elevation overlaps the 6.2m..13.0m sign zone!
+            used_u_slots: list[float] = []
+            in_sign_band = (p_max_z >= min_z + 6.8) and (p_min_z <= min_z + 11.8)
+            if has_shop and in_sign_band and u_span >= 7.0:
+                side_key = (bid, side)
+                # 1A) Wide Horizontal Cantilever HK Neon Sign (perpendicular to street!)
+                if relief_cfg.get("horiz_signs", False) and (side_key not in placed_horiz_sides) and u_span >= 10.0 and (p_max_z - p_min_z) >= 2.2:
+                    n_horiz = 2 if u_span >= 24.0 else 1
+                    placed_h = 0
+                    for hi in range(n_horiz):
+                        u_off = ((hi + 0.5) / n_horiz - 0.5) * (u_span * 0.56)
+                        z_lo = max(min_z + 6.8, p_min_z + 0.8)
+                        z_hi = min(min_z + 10.6, p_max_z - 0.8)
+                        if z_hi < z_lo:
+                            continue
+                        z_sign = rng.uniform(z_lo, z_hi)
+                        wall_pt = Vector((center_xy.x, center_xy.y, z_sign)) + u_dir * u_off
+                        if not _clear_ray(wall_pt + n_dir * 0.15, n_dir, 5.2, other_bvhs + [self_bvh]):
+                            continue
+                        proj_l = rng.uniform(3.2, 4.0)
+                        sh = rng.uniform(1.38, 1.58)
+                        h_idx = horiz_counter % NUM_HORIZ_SIGNS
+                        horiz_counter += 1
+                        sign_center = wall_pt + n_dir * (proj_l * 0.5 + 0.35)
+                        _append_projecting_sign(
+                            horiz_v, horiz_f, horiz_uv, sign_center, u_dir, n_dir,
+                            h_idx, NUM_HORIZ_SIGNS, proj_l, sh, thick=0.24,
+                        )
+                        for bz in (-sh * 0.44, sh * 0.44):
+                            _append_box(steel_v, steel_f, wall_pt + n_dir * (proj_l * 0.45 + 0.18) + Vector((0, 0, bz)), u_dir, n_dir, 0.10, proj_l * 0.90 + 0.35, 0.10)
+                        outer_top = wall_pt + n_dir * (proj_l * 0.85 + 0.32) + Vector((0, 0, sh * 0.48))
+                        wall_anchor = wall_pt + n_dir * 0.05 + Vector((0, 0, sh * 0.48 + 1.55))
+                        if wall_anchor.z < min_z + h_total - 1.0:
+                            _append_strut(steel_v, steel_f, outer_top + u_dir * 0.12, wall_anchor + u_dir * 0.12, 0.04)
+                            _append_strut(steel_v, steel_f, outer_top - u_dir * 0.12, wall_anchor - u_dir * 0.12, 0.04)
+                        used_u_slots.append(u_off)
+                        placed_h += 1
+                    if placed_h > 0:
+                        placed_horiz_sides.add(side_key)
+
+                # 1B) Projecting Vertical HK Neon & Lightbox Blade Signs
+                if relief_cfg.get("blade_signs", True) and (side_key not in placed_blade_sides):
+                    n_signs = max(1, min(3, int(u_span // 9.5)))
+                    placed_here = 0
+                    for si in range(n_signs):
+                        u_off = (si + 0.5) / n_signs * (u_span * 0.78) - u_span * 0.39
+                        if any(abs(u_off - uu) < 3.0 for uu in used_u_slots):
+                            u_off += 3.2 if u_off <= 0 else -3.2
+                        if abs(u_off) > u_span * 0.45:
+                            continue
+                        z_lo = max(min_z + 7.6, p_min_z + 0.5)
+                        z_hi = min(min_z + 12.2, p_max_z + 1.2, min_z + h_total - 2.6)
+                        if z_hi < z_lo:
+                            continue
+                        z_sign = rng.uniform(z_lo, z_hi)
+                        wall_pt = Vector((center_xy.x, center_xy.y, z_sign)) + u_dir * u_off
+                        if not _clear_ray(wall_pt + n_dir * 0.15, n_dir, 4.5, other_bvhs + [self_bvh]):
+                            continue
+                        proj_l = rng.uniform(1.38, 1.82)
+                        sh = rng.uniform(3.7, 4.9)
+                        b_idx = blade_counter % NUM_BLADE_SIGNS
+                        blade_counter += 1
+                        _append_projecting_sign(
+                            blade_v, blade_f, blade_uv, wall_pt + n_dir * (proj_l * 0.5 + 0.35),
+                            u_dir, n_dir, b_idx, NUM_BLADE_SIGNS, proj_l, sh, thick=0.24,
+                        )
+                        for bz in (-sh * 0.34, 0.0, sh * 0.34):
+                            _append_box(steel_v, steel_f, wall_pt + n_dir * 0.24 + Vector((0, 0, bz)), u_dir, n_dir, 0.10, 0.52, 0.10)
+                        used_u_slots.append(u_off)
+                        placed_here += 1
+                    if placed_here > 0:
+                        placed_blade_sides.add(side_key)
+
+            # 1C) Crisp 3D Sloped Shopfront Awnings (self-raycast guarded against existing LandsD canopies!)
+            if has_shop and relief_cfg.get("shop_awnings", False) and is_ground_wall and u_span >= 6.0 and (p_max_z - min_z) >= 4.2:
+                bay_m = 4.6
+                nb = max(1, int(round((u_span - 0.8) / bay_m)))
+                bw = (u_span - 0.8) / nb
+                z_awn = min_z + 3.42
+                for bi in range(nb):
+                    u_off = -u_span * 0.5 + 0.4 + (bi + 0.5) * bw
+                    wpt = Vector((center_xy.x, center_xy.y, z_awn)) + u_dir * u_off
+                    # Ensure outward ray is clear of neighbors AND self canopies above/ahead
+                    if not _clear_ray(wpt + n_dir * 0.15, n_dir, 1.8, other_bvhs + [self_bvh]):
                         continue
-                    wall_pt = Vector((center_xy.x, center_xy.y, z_sign)) + u_dir * u_off
-                    if not _clear_ray(wall_pt + n_dir * 0.15, n_dir, 4.5, other_bvhs):
+                    if not _clear_ray(wpt + n_dir * 0.55 + Vector((0, 0, 0.15)), Vector((0, 0, 1)), 1.2, [self_bvh]):
                         continue
-                    proj_l = rng.uniform(1.3, 1.9)
-                    sh = rng.uniform(3.4, 4.8)
-                    sign_idx = (seed + si * 3) % NUM_BLADE_SIGNS
-                    _append_blade_sign(sign_v, sign_f, sign_uv, wall_pt + n_dir * (proj_l * 0.5 + 0.35), u_dir, n_dir, sign_idx, proj_l, sh)
-                    # Steel support brackets
-                    for bz in (-sh * 0.32, sh * 0.32):
-                        _append_box(steel_v, steel_f, wall_pt + n_dir * 0.25 + Vector((0, 0, bz)), u_dir, n_dir, 0.12, 0.55, 0.12)
+                    bucket = awn_buckets[(seed + bi) % len(awn_buckets)]
+                    _append_sloped_awning(bucket[0], bucket[1], wpt + n_dir * 0.04, u_dir, n_dir, bw * 0.90)
 
             # 2) Projecting 3D concrete window hoods / AC units on flat residential/commercial tower walls
-            # Skip glass curtain walls and Champion Building (which already has LandsD-surveyed 3D AC boxes!)
             if relief_cfg.get("skip_ac_hoods", False):
                 continue
             for zone in side_spec.get("zones", []):
@@ -222,22 +423,42 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                         pt = Vector((center_xy.x, center_xy.y, z_cur)) + u_dir * u_cur
                         if _clear_ray(pt + n_dir * 0.15, n_dir, 2.2, other_bvhs):
                             if want_hoods:
-                                # Projecting concrete sun/AC hood (e.g. Dawning House tower!)
                                 _append_box(hood_v, hood_f, pt + n_dir * 0.34 + Vector((0, 0, fh * 0.24)), u_dir, n_dir, bay_m * 0.72, 0.68, 0.24)
                                 if rng.random() < 0.55:
                                     _append_box(ac_v, ac_f, pt + n_dir * 0.26 + Vector((0, 0, -fh * 0.18)), u_dir, n_dir, 0.85, 0.48, 0.55)
                             elif rng.random() < ac_density:
-                                # Tidy split-unit AC box below sill
                                 _append_box(ac_v, ac_f, pt + n_dir * 0.24 + Vector((0, 0, -fh * 0.22)), u_dir, n_dir, 0.88, 0.45, 0.56)
                         u_cur += bay_m
                     z_cur += fh
 
-        # 3) Clean rooftop silhouette detail (water tank + parapet frame on tall flat roofs)
+        # 3) Clean rooftop silhouette detail
         if h_total >= 30.0 and info["roof_center"] is not None:
             rc = info["roof_center"]
             rx, ry, rz = rc.x, rc.y, rc.z
             _append_box(roof_v, roof_f, Vector((rx - 1.8, ry + 1.2, rz + 1.2)), Vector((1, 0, 0)), Vector((0, 1, 0)), 2.8, 2.2, 2.4)
             _append_box(steel_v, steel_f, Vector((rx + 2.0, ry - 1.0, rz + 2.6)), Vector((1, 0, 0)), Vector((0, 1, 0)), 0.16, 0.16, 5.2)
+
+    # 4) Official-style HK Bilingual Corner Street-Name Plates (1–2 per perimeter street)
+    for side, cands in street_plate_candidates.items():
+        if not cands:
+            continue
+        # Sort by outermost street alignment first, then widest panel
+        cands.sort(key=lambda item: (-item[0], -item[1]["u_span"]))
+        p_idx = SIDE_TO_PLATE_IDX[side]
+        placed = 0
+        for _, p, min_z, other_bvhs in cands:
+            if placed >= 2:
+                break
+            n_dir = p["normal"]
+            u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+            u_span = p["u_span"]
+            center_xy = p["center_xy"]
+            # Mount near the corner edge of the building at classic HK 3.7m street-plate height
+            u_corner = (u_span * 0.5 - 1.15) * (1.0 if placed == 0 else -1.0)
+            pt = Vector((center_xy.x, center_xy.y, min_z + 3.75)) + u_dir * u_corner
+            if _clear_ray(pt + n_dir * 0.10, n_dir, 2.0, other_bvhs):
+                _append_street_plate(plate_v, plate_f, plate_uv, pt + n_dir * 0.08, u_dir, n_dir, p_idx)
+                placed += 1
 
     created = []
     for name, v, f, mat in [
@@ -245,6 +466,9 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         (f"Relief_Hoods_{block_name}", hood_v, hood_f, mat_hood),
         (f"Relief_Steel_{block_name}", steel_v, steel_f, mat_steel),
         (f"Relief_Roof_{block_name}", roof_v, roof_f, mat_roof_tank),
+        (f"Relief_AwnA_{block_name}", awn_buckets[0][0], awn_buckets[0][1], mat_awning_a),
+        (f"Relief_AwnB_{block_name}", awn_buckets[1][0], awn_buckets[1][1], mat_awning_b),
+        (f"Relief_AwnC_{block_name}", awn_buckets[2][0], awn_buckets[2][1], mat_awning_c),
     ]:
         if f:
             mesh = bpy.data.meshes.new(name)
@@ -255,22 +479,28 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             bpy.context.collection.objects.link(obj)
             created.append(obj)
 
-    if sign_f:
-        mesh = bpy.data.meshes.new(f"Relief_BladeSigns_{block_name}")
-        mesh.from_pydata(sign_v, [], sign_f)
-        mesh.update()
-        mesh.materials.append(mat_blade)
-        uv_layer = mesh.uv_layers.new(name="UVMap")
-        for poly, fuv in zip(mesh.polygons, sign_uv):
-            for li, uv in zip(poly.loop_indices, fuv):
-                uv_layer.data[li].uv = uv
-        obj = bpy.data.objects.new(f"Relief_BladeSigns_{block_name}", mesh)
-        bpy.context.collection.objects.link(obj)
-        created.append(obj)
+    for name, v, f, uvs, mat in [
+        (f"Relief_BladeSigns_{block_name}", blade_v, blade_f, blade_uv, mat_blade),
+        (f"Relief_HorizSigns_{block_name}", horiz_v, horiz_f, horiz_uv, mat_horiz),
+        (f"Relief_StreetPlates_{block_name}", plate_v, plate_f, plate_uv, mat_plate),
+    ]:
+        if f:
+            mesh = bpy.data.meshes.new(name)
+            mesh.from_pydata(v, [], f)
+            mesh.update()
+            mesh.materials.append(mat)
+            uv_layer = mesh.uv_layers.new(name="UVMap")
+            for poly, fuv in zip(mesh.polygons, uvs):
+                for li, uv in zip(poly.loop_indices, fuv):
+                    uv_layer.data[li].uv = uv
+            obj = bpy.data.objects.new(name, mesh)
+            bpy.context.collection.objects.link(obj)
+            created.append(obj)
 
     print(
-        f"RELIEF_BUILT {block_name}: ac_faces={len(ac_f)}, hood_faces={len(hood_f)}, "
-        f"blade_sign_faces={len(sign_f)}, roof_faces={len(roof_f)}",
+        f"RELIEF_BUILT {block_name}: ac={len(ac_f)}, hoods={len(hood_f)}, "
+        f"blades={len(blade_f)//6}, horiz={len(horiz_f)//6}, plates={len(plate_f)//6}, "
+        f"awnings={sum(len(b[1]) for b in awn_buckets)//5}, roof={len(roof_f)}",
         flush=True,
     )
-    return created, blade_bsdf
+    return created, [blade_bsdf, horiz_bsdf]

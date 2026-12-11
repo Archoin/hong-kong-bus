@@ -1,8 +1,13 @@
 {
   "id": "B335691650401063C0",
-  "name": "Kai Tak Commercial Building",
+  "name": "Kai Ming Commercial Building",
   "block": "block_-1_-2",
   "podium_h": 16.5,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true
+  },
   "swatches": {
     "blank": "#bdbab2",
     "trim": "#ddd6c8",
@@ -18,31 +23,36 @@
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
-          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
-          "fascia_colors": ["#34373c", "#86322e", "#3d444d", "#484440"],
-          "awning": "#dcd6cc", "bay_m": 4.8, "shutter_prob": 0.12
+          "material": "polished_granite", "wall": "#2c2a2c", "glass": "#1e272e", "frame": "#34373c",
+          "shop_signs": [
+            {"zh": "德康中西藥房", "en": "TAK HONG DISPENSARY", "bg": "#0e5e46", "fg": "#ffffff", "accent": "#28f0a8", "font": "heiti", "pillar": "註冊藥房", "kind": "herbs"},
+            {"zh": "啟明商業大廈", "en": "KAI MING COMMERCIAL BLDG", "bg": "#1d2026", "fg": "#f0c858", "style": "granite_gold", "font": "songti", "pillar": "大廈入口", "kind": "retail"},
+            {"zh": "金鳳燒臘茶餐廳", "en": "GOLDEN PHOENIX ROAST", "bg": "#cf2420", "fg": "#fff4cc", "accent": "#ffbf24", "font": "songti", "pillar": "明爐燒味", "kind": "cafe"},
+            {"zh": "福源燕窩莊", "en": "FUK YUEN BIRD'S NEST", "bg": "#9e1c22", "fg": "#ffe082", "accent": "#ff9e2c", "font": "songti", "pillar": "官燕海味", "kind": "seafood"}
+          ],
+          "awning": "#dcd6cc", "bay_m": 4.8, "shutter_prob": 0.08
         },
         {
           "z0": 5.2, "z1": 16.5, "style": "paired",
-          "wall": "#d6cfc2", "material_tex": "stone", "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
-          "glass": "#283842", "frame": "#e2ddd2",
+          "material": "polished_granite", "wall": "#d6cfc2", "wall_rough": 0.42, "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
+          "glass": "#283842", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#e2ddd2",
           "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.22, "win_y1": 0.78, "win_x_pad": 0.16,
           "ledge": true, "ledge_color": "#e2dbd0",
-          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.42
+          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.46
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "wall": "#cabaa2", "spandrel": "#cabaa2", "material_tex": "tile", "glass": "#304452", "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.6, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
-          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {
           "z0": 71.5, "z1": 78.6, "style": "punched",
           "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
           "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
-          "lit_prob": 0.15
+          "lit_prob": 0.18
         }
       ]
     },
@@ -51,31 +61,35 @@
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
-          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
-          "fascia_colors": ["#3c4046", "#86322e", "#34424e"],
-          "awning": "#dcd6cc", "bay_m": 4.6, "shutter_prob": 0.14
+          "material": "polished_granite", "wall": "#2c2a2c", "glass": "#1e272e", "frame": "#34373c",
+          "shop_signs": [
+            {"zh": "寶信金行珠寶", "en": "PO SHUN JEWELLERY", "bg": "#7d141c", "fg": "#ffd966", "accent": "#ffd042", "font": "songti", "pillar": "足金鑽飾", "kind": "retail"},
+            {"zh": "啟明商業大廈", "en": "KAI MING COMMERCIAL BLDG", "bg": "#1d2026", "fg": "#f0c858", "style": "granite_gold", "font": "songti", "pillar": "大廈入口", "kind": "retail"},
+            {"zh": "明珠眼鏡中心", "en": "MING CHU OPTICAL", "bg": "#144ca6", "fg": "#ffffff", "accent": "#2ad4ff", "font": "heiti", "pillar": "專業驗眼", "kind": "retail"}
+          ],
+          "awning": "#dcd6cc", "bay_m": 4.6, "shutter_prob": 0.10
         },
         {
           "z0": 5.2, "z1": 16.5, "style": "paired",
-          "wall": "#d6cfc2", "material_tex": "stone", "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
-          "glass": "#283842", "frame": "#e2ddd2",
+          "material": "polished_granite", "wall": "#d6cfc2", "wall_rough": 0.42, "stripe_color": "#a26f66", "stripe_h_m": 0.36, "stripe_pitch_m": 0.92,
+          "glass": "#283842", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#e2ddd2",
           "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.22, "win_y1": 0.78, "win_x_pad": 0.16,
           "ledge": true, "ledge_color": "#e2dbd0",
-          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.42
+          "top_cornice": "#e4ddd0", "top_cornice_m": 0.65, "lit_prob": 0.46
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "wall": "#cabaa2", "spandrel": "#cabaa2", "material_tex": "tile", "glass": "#304452", "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
-          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {
           "z0": 71.5, "z1": 78.6, "style": "punched",
           "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
           "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
-          "lit_prob": 0.15
+          "lit_prob": 0.18
         }
       ]
     },
@@ -84,24 +98,23 @@
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
-          "wall": "#3c3938", "glass": "#1e272e", "frame": "#34373c",
-          "fascia_colors": ["#44464a", "#82312c", "#374650"],
+          "material": "polished_granite", "wall": "#2c2a2c", "glass": "#1e272e", "frame": "#34373c",
           "awning": "#dcd6cc", "bay_m": 4.6, "u0_frac": 0.0, "u1_frac": 0.76
         },
         {
           "z0": 5.2, "z1": 16.5, "style": "paired",
-          "wall": "#d4cbbd", "stripe_color": "#8f5850", "stripe_h_m": 0.42, "stripe_pitch_m": 0.90,
-          "glass": "#283842", "frame": "#dad5cc",
+          "wall": "#d4cbbd", "wall_rough": 0.45, "stripe_color": "#8f5850", "stripe_h_m": 0.42, "stripe_pitch_m": 0.90,
+          "glass": "#283842", "glass_rough": 0.05, "glass_metal": 0.20, "frame": "#dad5cc",
           "floor_h_m": 3.75, "bay_m": 3.8, "win_y0": 0.24, "win_y1": 0.78, "win_x_pad": 0.16,
-          "u0_frac": 0.0, "u1_frac": 0.76, "top_cornice": "#e0d8ca", "top_cornice_m": 0.60, "lit_prob": 0.42
+          "u0_frac": 0.0, "u1_frac": 0.76, "top_cornice": "#e0d8ca", "top_cornice_m": 0.60, "lit_prob": 0.46
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.48, "pilaster_color": "#cabaa2", "pilaster_rough": 0.84, "pilaster_metal": 0.0,
-          "u0_frac": 0.0, "u1_frac": 0.75, "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.46
+          "pilaster_every": 1, "pilaster_w_m": 0.48, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "u0_frac": 0.0, "u1_frac": 0.75, "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {
           "z0": 16.5, "z1": 78.6, "style": "blank",
@@ -117,7 +130,7 @@
           "z0": 71.5, "z1": 78.6, "style": "punched",
           "wall": "#d2c8b8", "glass": "#2e3942", "frame": "#6d695f",
           "floor_h_m": 3.5, "bay_m": 3.8, "win_y0": 0.35, "win_y1": 0.75, "win_x_pad": 0.28,
-          "u0_frac": 0.0, "u1_frac": 0.75, "lit_prob": 0.15
+          "u0_frac": 0.0, "u1_frac": 0.75, "lit_prob": 0.18
         }
       ]
     },

@@ -35,40 +35,65 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
 
-HK_SHOP_PRESETS = [
-    ("永盛找換", "WING SHING EXCHANGE", "#8f2c28", "#f3d88a"),
-    ("建盛匯款", "KIN SHING REMITTANCE", "#2b3844", "#f0d482"),
-    ("安順找換", "ON SHUN MONEY CHANGER", "#96302a", "#f7ecd2"),
-    ("德興茶餐廳", "TAK HING CAFE", "#1f4a3f", "#f6e7c4"),
-    ("聯昌海味", "LUEN CHEONG SEAFOOD", "#7a2a26", "#f4d67c"),
-    ("永安藥房", "WING ON DISPENSARY", "#24425c", "#f4f0e4"),
-    ("三興行找換", "SAM HING EXCHANGE", "#a32e28", "#fff0cc"),
-    ("大昌眼鏡", "TAI CHEONG OPTICAL", "#2e3540", "#e6ecf2"),
-    ("恒信地產", "HANG SHUN PROPERTY", "#1f3e58", "#f5da88"),
-    ("金龍餅店", "GOLDEN DRAGON BAKERY", "#9b4624", "#fff2d6"),
-]
+MATERIAL_PRESETS = {
+    "brushed_aluminum": {"wall_rough": 0.25, "wall_metal": 0.86, "material_tex": "metal"},
+    "anodized_bronze": {"wall_rough": 0.28, "wall_metal": 0.82, "material_tex": "metal"},
+    "polished_granite": {"wall_rough": 0.22, "wall_metal": 0.06, "material_tex": "stone"},
+    "ceramic_tile": {"wall_rough": 0.50, "wall_metal": 0.0, "material_tex": "tile"},
+    "matte_concrete": {"wall_rough": 0.88, "wall_metal": 0.0},
+    "plaster": {"wall_rough": 0.86, "wall_metal": 0.0},
+}
+
+_BRANDS_CACHE = None
+
+
+def get_hk_shops() -> list[dict]:
+    global _BRANDS_CACHE
+    if _BRANDS_CACHE is None:
+        _BRANDS_CACHE = json.loads((ROOT / "tools/source/city/facades/hk_brands.json").read_text())
+    return _BRANDS_CACHE["shops"]
+
 
 _FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
 
 
-def get_cjk_font(size: int, bold: bool = True):
+def get_cjk_font(size: int, style: str = "heiti"):
     size = max(8, int(round(size)))
-    key = ("bold" if bold else "light", size)
+    key = (style, size)
     if key in _FONT_CACHE:
         return _FONT_CACHE[key]
-    paths = (
-        ["/System/Library/Fonts/STHeiti Medium.ttc", "/System/Library/Fonts/Hiragino Sans GB.ttc"]
-        if bold
-        else ["/System/Library/Fonts/STHeiti Light.ttc", "/System/Library/Fonts/STHeiti Medium.ttc"]
-    )
-    for p in paths:
+    pools = {
+        "songti": [
+            ("/System/Library/Fonts/Supplemental/Songti.ttc", 2),
+            ("/System/Library/Fonts/ヒラギノ明朝 ProN.ttc", 2),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+        ],
+        "maru": [
+            ("/System/Library/Fonts/ヒラギノ丸ゴ ProN W4.ttc", 1),
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+        ],
+        "heiti": [
+            ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+        ],
+        "en": [
+            ("/System/Library/Fonts/Avenir Next Condensed.ttc", 2),
+            ("/System/Library/Fonts/HelveticaNeue.ttc", 1),
+            ("/System/Library/Fonts/Helvetica.ttc", 0),
+        ],
+    }
+    for p, idx in pools.get(style, pools["heiti"]):
         if Path(p).exists():
             try:
-                f = ImageFont.truetype(p, size)
+                f = ImageFont.truetype(p, size, index=idx)
                 _FONT_CACHE[key] = f
                 return f
             except Exception:
-                pass
+                try:
+                    f = ImageFont.truetype(p, size)
+                    _FONT_CACHE[key] = f
+                    return f
+                except Exception:
+                    pass
     return ImageFont.load_default()
 
 
@@ -130,22 +155,20 @@ class SurfaceCanvas:
     def line_v(self, x, y0, y1, rgb, thickness=1, rough=0.82, metal=0.0, h_val=None):
         self.rect(x, y0, x + thickness, y1, rgb, rough=rough, metal=metal, emit_mask=0.0, emit_rgb=(0, 0, 0), h_val=h_val)
 
-    def glass_pane(self, x0, y0, x1, y1, glass_rgb, rough, metal, em, emit_rgb, rng: random.Random, is_shop: bool = False):
+    def glass_pane(self, x0, y0, x1, y1, glass_rgb, rough, metal, em, emit_rgb, rng: random.Random, is_shop: bool = False, shop_kind: str = "retail"):
         """Draw an architectural glass pane with top reveal shadow, clean sky gradient,
-        optional tidy blinds/interior shelf depth, and recessed height."""
+        optional tidy blinds/vivid HK retail interior depth, and recessed height."""
         ix0, iy0 = int(round(x0)), int(round(y0))
         ix1, iy1 = int(round(x1)), int(round(y1))
         pw, ph = ix1 - ix0, iy1 - iy0
         if pw <= 1 or ph <= 1:
             return
-        # Recessed glass height + PBR
         self.dp.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=(f255(rough), f255(metal), f255(em)))
         self.dh.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=55)
 
-        # Clean vertical sky-reflection gradient (brighter sky tint near top, deeper interior lower down)
-        sky_tint = (152, 186, 212) if not is_shop else (130, 148, 160)
-        top_col = lerp_rgb(glass_rgb, sky_tint, 0.28 if not is_shop else 0.14)
-        bot_col = mul_rgb(glass_rgb, 0.72 if not is_shop else 0.60)
+        sky_tint = (156, 192, 218) if not is_shop else (138, 152, 162)
+        top_col = lerp_rgb(glass_rgb, sky_tint, 0.30 if not is_shop else 0.14)
+        bot_col = mul_rgb(glass_rgb, 0.72 if not is_shop else 0.58)
 
         bands = min(ph, 8)
         for bi in range(bands):
@@ -157,36 +180,52 @@ class SurfaceCanvas:
             col = lerp_rgb(top_col, bot_col, t)
             self.da.rectangle([ix0, by0, ix1 - 1, by1 - 1], fill=col)
 
-        # Crisp interior detail: tidy office blinds OR subtle shop interior warmth
         if is_shop:
-            # Subtle warm lit ceiling bar & shelf/counter hint inside shopfront
-            ceil_h = max(2, int(ph * 0.16))
-            self.da.rectangle([ix0 + 1, iy0 + 2, ix1 - 2, iy0 + ceil_h], fill=lerp_rgb(top_col, (220, 200, 165), 0.35))
-            shelf_y = iy0 + int(ph * 0.62)
-            self.da.rectangle([ix0 + 1, shelf_y, ix1 - 2, iy1 - 1], fill=lerp_rgb(bot_col, (75, 66, 56), 0.45))
+            # Bright warm HK interior lighting + vivid trade-specific window detail (clean, not dirty)
+            ceil_h = max(2, int(ph * 0.18))
+            self.da.rectangle([ix0 + 1, iy0 + 2, ix1 - 2, iy0 + ceil_h], fill=lerp_rgb(top_col, (255, 232, 185), 0.55))
+            shelf_y = iy0 + int(ph * 0.60)
+            self.da.rectangle([ix0 + 1, shelf_y, ix1 - 2, iy1 - 1], fill=lerp_rgb(bot_col, (118, 92, 68), 0.52))
+            if shop_kind == "exchange" and pw >= 12 and ph >= 14:
+                # Iconic HK money-changer glowing red/yellow LED rate board inside window!
+                bx0 = ix0 + max(2, pw // 6)
+                bx1 = ix1 - max(2, pw // 6)
+                by0 = iy0 + int(ph * 0.24)
+                by1 = iy0 + int(ph * 0.56)
+                self.da.rectangle([bx0, by0, bx1, by1], fill=(32, 24, 24), outline=(230, 180, 50))
+                for ry in range(by0 + 2, by1 - 1, 3):
+                    self.da.line([(bx0 + 2, ry), (bx1 - 2, ry)], fill=(255, 196, 48))
+                if em > 0.05:
+                    self.de.rectangle([bx0, by0, bx1, by1], fill=(255, 185, 65))
+            elif shop_kind in ("seafood", "herbs") and pw >= 10 and ph >= 14:
+                # Clean rows of glass display jars / warm red/gold packaging
+                jar_y0 = iy0 + int(ph * 0.34)
+                jar_y1 = iy0 + int(ph * 0.56)
+                for jx in range(ix0 + 3, ix1 - 4, max(4, pw // 5)):
+                    self.da.rectangle([jx, jar_y0, jx + 2, jar_y1], fill=(212, 178, 118))
+            elif shop_kind == "cafe" and pw >= 12 and ph >= 14:
+                # Warm golden HK cha chaan teng interior glow + hanging lamps
+                for lx in (ix0 + pw // 3, ix0 + (2 * pw) // 3):
+                    self.da.ellipse([lx - 2, iy0 + int(ph * 0.20), lx + 2, iy0 + int(ph * 0.30)], fill=(255, 224, 140))
         else:
             r = rng.random()
             if r < 0.28 and ph >= 8:
-                # Tidy pulled venetian blind in upper 30-45% of window
                 bh = max(2, int(ph * rng.uniform(0.24, 0.44)))
-                blind_col = lerp_rgb(top_col, (218, 215, 205), 0.38)
+                blind_col = lerp_rgb(top_col, (224, 220, 210), 0.40)
                 self.da.rectangle([ix0 + 1, iy0 + 1, ix1 - 2, iy0 + bh], fill=blind_col)
                 self.da.line([(ix0 + 1, iy0 + bh), (ix1 - 2, iy0 + bh)], fill=mul_rgb(blind_col, 0.75))
-            elif r < 0.48 and pw >= 6 and ph >= 6:
-                # Crisp subtle diagonal sky reflection glint
-                glint = lerp_rgb(top_col, (215, 232, 245), 0.26)
+            elif r < 0.52 and pw >= 6 and ph >= 6:
+                glint = lerp_rgb(top_col, (224, 238, 250), 0.30)
                 self.da.polygon(
                     [(ix0 + 1, iy0 + 1), (ix0 + max(2, pw // 2), iy0 + 1), (ix0 + 1, iy0 + max(2, ph // 2))],
                     fill=glint,
                 )
 
-        # Crisp top & left reveal shadow inside recessed opening
         sh_top = max(1, min(3, int(round(ph * 0.12))))
         sh_left = max(1, min(2, int(round(pw * 0.08))))
         self.da.rectangle([ix0, iy0, ix1 - 1, iy0 + sh_top - 1], fill=mul_rgb(glass_rgb, 0.48))
         self.da.rectangle([ix0, iy0, ix0 + sh_left - 1, iy1 - 1], fill=mul_rgb(glass_rgb, 0.62))
 
-        # Night emission (softly brighter near ceiling, fading gently toward floor)
         if em > 0.01 and emit_rgb != (0, 0, 0):
             ebands = min(ph, 5)
             for bi in range(ebands):
@@ -194,7 +233,7 @@ class SurfaceCanvas:
                 by1 = iy0 + int((bi + 1) * ph / ebands)
                 if by1 <= by0:
                     continue
-                grad = 1.0 - 0.35 * (bi / max(1, ebands - 1))
+                grad = 1.0 - 0.32 * (bi / max(1, ebands - 1))
                 self.de.rectangle([ix0, by0, ix1 - 1, by1 - 1], fill=mul_rgb(emit_rgb, grad))
         else:
             self.de.rectangle([ix0, iy0, ix1 - 1, iy1 - 1], fill=(0, 0, 0))
@@ -272,7 +311,7 @@ def apply_clean_material_texture(cv: SurfaceCanvas, x0, y0, x1, y1, base_rgb, ki
             y += sh
             row += 1
     elif kind == "metal":
-        # Sleek brushed anodized aluminum panels with crisp subtle sheen gradient
+        # Sleek brushed anodized aluminum panels with unmistakable architectural metallic sheen & recessed joints
         pw = max(14, int(round(2.2 * ppm)))
         ph = max(10, int(round(1.5 * ppm)))
         y = iy0
@@ -281,52 +320,88 @@ def apply_clean_material_texture(cv: SurfaceCanvas, x0, y0, x1, y1, base_rgb, ki
             while x < ix1:
                 bx1 = min(ix1, x + pw)
                 by1 = min(iy1, y + ph)
-                v = rng.uniform(0.975, 1.025)
-                col_top = mul_rgb(base_rgb, v * 1.04)
-                col_bot = mul_rgb(base_rgb, v * 0.96)
+                v = rng.uniform(0.955, 1.045)
+                col_top = mul_rgb(base_rgb, v * 1.07)
+                col_bot = mul_rgb(base_rgb, v * 0.92)
                 mid_y = (y + by1) // 2
                 cv.da.rectangle([x, y, bx1 - 1, max(y, mid_y - 1)], fill=col_top)
                 cv.da.rectangle([x, mid_y, bx1 - 1, by1 - 1], fill=col_bot)
-                cv.dh.rectangle([x, y, bx1 - 1, by1 - 1], outline=114)
-                cv.da.rectangle([x, y, bx1 - 1, by1 - 1], outline=mul_rgb(base_rgb, 0.86))
+                # Subtle brushed roughness variation per cladding cassette (0.20..0.30) catches directional reflections
+                r_panel = max(0.16, min(0.38, rough * rng.uniform(0.82, 1.18)))
+                cv.dp.rectangle([x, y, bx1 - 1, by1 - 1], fill=(f255(r_panel), f255(metal), 0))
+                cv.dh.rectangle([x, y, bx1 - 1, by1 - 1], outline=98)
+                cv.da.rectangle([x, y, bx1 - 1, by1 - 1], outline=mul_rgb(base_rgb, 0.72))
                 x += pw
             y += ph
 
 
-def draw_signboard_text(cv: SurfaceCanvas, x0, y0, x1, y1, zh_text: str, en_text: str, text_rgb, bg_rgb=None, emit_glow: bool = False):
-    """Render clean, crisp bilingual Chinese + English architectural signage inside a rect."""
+def draw_signboard_text(
+    cv: SurfaceCanvas, x0, y0, x1, y1, zh_text: str, en_text: str, text_rgb,
+    bg_rgb=None, emit_glow: bool = False, font_style: str = "songti",
+    border_rgb=None, style: str = "fascia", accent_rgb=None,
+):
+    """Render vivid Hong Kong architectural signage (shop fascia, metallic 3D building title, or granite gold plaque)."""
     ix0, iy0, ix1, iy1 = int(round(x0)), int(round(y0)), int(round(x1)), int(round(y1))
     w, h = ix1 - ix0, iy1 - iy0
     if w < 18 or h < 10:
         return
-    if bg_rgb is not None:
-        cv.rect(ix0, iy0, ix1, iy1, bg_rgb, rough=0.35, metal=0.18, h_val=162)
+
+    if style == "granite_gold":
+        bg = bg_rgb or (34, 30, 32)
+        cv.rect(ix0, iy0, ix1, iy1, bg, rough=0.20, metal=0.06, h_val=166)
+        cv.da.rectangle([ix0 + 2, iy0 + 2, ix1 - 3, iy1 - 3], outline=text_rgb, width=1)
+        text_metal, text_rough, text_h = 0.90, 0.22, 232
+    elif style == "metallic_3d":
+        if bg_rgb is not None:
+            cv.rect(ix0, iy0, ix1, iy1, bg_rgb, rough=0.24, metal=0.86, h_val=152)
+        text_metal, text_rough, text_h = 0.94, 0.18, 240
+    else:
+        if bg_rgb is not None:
+            cv.rect(ix0, iy0, ix1, iy1, bg_rgb, rough=0.30, metal=0.14, h_val=168)
+        if border_rgb is not None:
+            cv.da.rectangle([ix0 + 2, iy0 + 2, ix1 - 3, iy1 - 3], outline=border_rgb, width=1)
+        if accent_rgb is not None and emit_glow:
+            # Subtle glowing neon trim bar along top & bottom edge of vivid HK fascia
+            cv.da.line([(ix0 + 2, iy0 + 1), (ix1 - 3, iy0 + 1)], fill=accent_rgb, width=2)
+            cv.de.line([(ix0 + 2, iy0 + 1), (ix1 - 3, iy0 + 1)], fill=accent_rgb, width=2)
+            cv.de.line([(ix0 + 2, iy1 - 2), (ix1 - 3, iy1 - 2)], fill=accent_rgb, width=1)
+        text_metal, text_rough, text_h = 0.20, 0.28, 200
 
     # Fit Chinese line on upper ~60% and English subtitle on lower ~35%
-    zh_sz = max(9, min(int(h * (0.52 if en_text else 0.68)), int(w / max(2, len(zh_text) * 1.15))))
-    f_zh = get_cjk_font(zh_sz, bold=True)
+    zh_sz = max(9, min(int(h * (0.56 if en_text else 0.72)), int(w / max(2, len(zh_text) * 1.12))))
+    f_zh = get_cjk_font(zh_sz, style=font_style)
     bb = cv.da.textbbox((0, 0), zh_text, font=f_zh)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
-    tx = ix0 + max(2, (w - tw) // 2)
+    tx = ix0 + max(2, (w - tw) // 2) - bb[0]
     ty = iy0 + max(1, int((h * (0.58 if en_text else 1.0) - th) * 0.5)) - bb[1]
-    # Subtle drop shadow for architectural embossed lettering
-    cv.da.text((tx + 1, ty + 1), zh_text, fill=mul_rgb(text_rgb, 0.35), font=f_zh)
+    # Crisp cast shadow for embossed 3D lettering
+    cv.da.text((tx + 1, ty + 1), zh_text, fill=mul_rgb(text_rgb, 0.28), font=f_zh)
     cv.da.text((tx, ty), zh_text, fill=text_rgb, font=f_zh)
-    cv.dh.text((tx, ty), zh_text, fill=195, font=f_zh)
+    cv.dh.text((tx, ty), zh_text, fill=text_h, font=f_zh)
+    # Write metallic/roughness onto the embossed lettering pixels
+    cv.dp.text((tx, ty), zh_text, fill=(f255(text_rough), f255(text_metal), f255(0.85 if emit_glow else 0.0)), font=f_zh)
     if emit_glow:
-        cv.de.text((tx, ty), zh_text, fill=mul_rgb(text_rgb, 0.85), font=f_zh)
+        if style == "metallic_3d":
+            halo_col = (255, 235, 190)
+            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                cv.de.text((tx + ox, ty + oy), zh_text, fill=halo_col, font=f_zh)
+            cv.de.text((tx, ty), zh_text, fill=(210, 195, 165), font=f_zh)
+        else:
+            cv.de.text((tx, ty), zh_text, fill=lerp_rgb(text_rgb, (255, 255, 255), 0.22), font=f_zh)
 
     if en_text and h >= 18:
-        en_sz = max(7, min(int(h * 0.24), int(w / max(6, len(en_text) * 0.62))))
-        f_en = get_cjk_font(en_sz, bold=False)
+        en_sz = max(7, min(int(h * 0.24), int(w / max(6, len(en_text) * 0.58))))
+        f_en = get_cjk_font(en_sz, style="en")
         bb2 = cv.da.textbbox((0, 0), en_text, font=f_en)
         tw2, th2 = bb2[2] - bb2[0], bb2[3] - bb2[1]
         if tw2 <= w - 4:
-            tx2 = ix0 + (w - tw2) // 2
-            ty2 = iy0 + int(h * 0.62) + max(0, int((h * 0.34 - th2) * 0.5)) - bb2[1]
+            tx2 = ix0 + (w - tw2) // 2 - bb2[0]
+            ty2 = iy0 + int(h * 0.64) + max(0, int((h * 0.32 - th2) * 0.5)) - bb2[1]
             cv.da.text((tx2, ty2), en_text, fill=text_rgb, font=f_en)
+            cv.dh.text((tx2, ty2), en_text, fill=text_h - 10, font=f_en)
             if emit_glow:
-                cv.de.text((tx2, ty2), en_text, fill=mul_rgb(text_rgb, 0.75), font=f_en)
+                em_en = (235, 215, 175) if style == "metallic_3d" else mul_rgb(text_rgb, 0.88)
+                cv.de.text((tx2, ty2), en_text, fill=em_en, font=f_en)
 
 
 def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, ppm: float, rng: random.Random):
@@ -342,15 +417,16 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
     yt = z_to_y(z1)
     yb = z_to_y(z0)
     kind = zone.get("style", "blank")
+    preset = MATERIAL_PRESETS.get(zone.get("material", ""), {})
     wall_rgb = hex_rgb(zone.get("wall", "#c4bfb4"))
-    wall_rough = float(zone.get("wall_rough", 0.85))
-    wall_metal = float(zone.get("wall_metal", 0.0))
+    wall_rough = float(zone.get("wall_rough", preset.get("wall_rough", 0.85)))
+    wall_metal = float(zone.get("wall_metal", preset.get("wall_metal", 0.0)))
     glass_rgb = hex_rgb(zone.get("glass", "#243642"))
-    glass_rough = float(zone.get("glass_rough", 0.07))
-    glass_metal = float(zone.get("glass_metal", 0.14))
+    glass_rough = float(zone.get("glass_rough", 0.06))
+    glass_metal = float(zone.get("glass_metal", 0.16))
     frame_rgb = hex_rgb(zone.get("frame", "#50565c"))
-    frame_rough = float(zone.get("frame_rough", 0.40))
-    frame_metal = float(zone.get("frame_metal", 0.35))
+    frame_rough = float(zone.get("frame_rough", 0.38))
+    frame_metal = float(zone.get("frame_metal", 0.42))
     trim_rgb = hex_rgb(zone.get("trim", zone.get("wall", "#d6d1c7")))
     lit_prob = float(zone.get("lit_prob", 0.45))
 
@@ -364,7 +440,7 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
     cv.rect(zx0, yt, zx1, yb, wall_rgb, rough=wall_rough, metal=wall_metal, emit_mask=0.0, emit_rgb=(0, 0, 0), h_val=140)
 
     # Clean architectural micro-materiality (tile / stone / metal)
-    mat_tex = zone.get("material_tex")
+    mat_tex = zone.get("material_tex", preset.get("material_tex"))
     if mat_tex:
         apply_clean_material_texture(cv, zx0, yt, zx1, yb, wall_rgb, mat_tex, ppm, wall_rough, wall_metal, rng)
 
@@ -397,65 +473,106 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
         bay_m = float(zone.get("bay_m", 4.6))
         nbays = max(1, int(round(zone_span_m / bay_m)))
         bw = (zx1 - zx0) / nbays
-        fascia_h = float(zone.get("fascia_h_m", 1.15)) * ppm
+        fascia_h = float(zone.get("fascia_h_m", 1.35)) * ppm
         fascia_top_pad = float(zone.get("fascia_top_pad_m", 0.05)) * ppm
         fascia_colors = [hex_rgb(c) for c in zone.get("fascia_colors", [zone.get("fascia", "#383c42")])]
         custom_signs = zone.get("shop_signs", [])
         use_signs = bool(zone.get("bilingual_signs", True))
-        plinth_h = float(zone.get("plinth_h_m", 0.35)) * ppm
-        col_w = max(2.0, float(zone.get("pier_w_m", 0.45)) * ppm)
+        plinth_h = float(zone.get("plinth_h_m", 0.32)) * ppm
+        col_w = max(3.0, float(zone.get("pier_w_m", 0.52)) * ppm)
         awning_rgb = hex_rgb(zone.get("awning", "#d2cfc6"))
+        hk_pool = list(get_hk_shops())
+        rng.shuffle(hk_pool)
+        used_zh = {cs["zh"] for cs in custom_signs if isinstance(cs, dict) and "zh" in cs}
+        hk_pool = [sh for sh in hk_pool if sh["zh"] not in used_zh] + [sh for sh in hk_pool if sh["zh"] in used_zh]
+        fallback_idx = 0
 
         for i in range(nbays):
             bx0 = zx0 + i * bw
             bx1 = bx0 + bw
             fy0 = yt + fascia_top_pad
             fy1 = fy0 + fascia_h
+            shop_kind = "retail"
+            pillar_txt = ""
+            fcol = fascia_colors[i % len(fascia_colors)]
+            fg_rgb = (255, 240, 185)
+            accent_rgb = None
+            font_st = "songti"
+            sign_style = "fascia"
+
             if use_signs:
                 if i < len(custom_signs):
-                    zh, en, bg_h, fg_h = custom_signs[i]
-                    fcol, fg_rgb = hex_rgb(bg_h), hex_rgb(fg_h)
+                    cs = custom_signs[i]
+                    if isinstance(cs, dict):
+                        zh, en = cs["zh"], cs.get("en", "")
+                        fcol, fg_rgb = hex_rgb(cs["bg"]), hex_rgb(cs["fg"])
+                        accent_rgb = hex_rgb(cs["accent"]) if cs.get("accent") else None
+                        font_st = cs.get("font", "songti")
+                        shop_kind = cs.get("kind", "retail")
+                        pillar_txt = cs.get("pillar", "")
+                        sign_style = cs.get("style", "fascia")
+                    else:
+                        zh, en, bg_h, fg_h = cs
+                        fcol, fg_rgb = hex_rgb(bg_h), hex_rgb(fg_h)
                 else:
-                    zh, en, bg_h, fg_h = HK_SHOP_PRESETS[(i + int(rng.random() * 100)) % len(HK_SHOP_PRESETS)]
-                    fcol = fascia_colors[i % len(fascia_colors)] if "fascia_colors" in zone else hex_rgb(bg_h)
-                    fg_rgb = hex_rgb(fg_h)
-                cv.rect(bx0 + 1, fy0, bx1 - 1, fy1, fcol, rough=0.35, metal=0.14, h_val=168)
-                draw_signboard_text(cv, bx0 + 3, fy0 + 1, bx1 - 3, fy1 - 1, zh, en, fg_rgb, emit_glow=True)
+                    sh = hk_pool[fallback_idx % len(hk_pool)]
+                    fallback_idx += 1
+                    zh, en = sh["zh"], sh["en"]
+                    fcol, fg_rgb = hex_rgb(sh["bg"]), hex_rgb(sh["fg"])
+                    accent_rgb = hex_rgb(sh["accent"]) if sh.get("accent") else None
+                    font_st = sh.get("font", "songti")
+                    shop_kind = sh.get("kind", "retail")
+                    pillar_txt = sh.get("pillar", "")
+
+                draw_signboard_text(
+                    cv, bx0 + 1, fy0, bx1 - 1, fy1, zh, en, fg_rgb,
+                    bg_rgb=fcol, emit_glow=True, font_style=font_st,
+                    border_rgb=fg_rgb, style=sign_style, accent_rgb=accent_rgb,
+                )
             else:
-                fcol = fascia_colors[i % len(fascia_colors)]
-                cv.rect(bx0 + 1, fy0, bx1 - 1, fy1, fcol, rough=0.38, metal=0.15, h_val=164)
+                cv.rect(bx0 + 1, fy0, bx1 - 1, fy1, fcol, rough=wall_rough, metal=wall_metal, h_val=164)
 
             # Crisp awning/cornice line below fascia
             aw_t = max(2, int(round(0.18 * ppm)))
-            cv.line_h(fy1, bx0, bx1, awning_rgb, thickness=aw_t, rough=0.55, metal=0.1, h_val=210)
+            cv.line_h(fy1, bx0, bx1, awning_rgb, thickness=aw_t, rough=0.52, metal=0.12, h_val=212)
             cv.line_h(fy1 + aw_t, bx0, bx1, mul_rgb(wall_rgb, 0.55), thickness=max(1, int(round(0.14 * ppm))), rough=0.88, h_val=120)
 
             ox0 = bx0 + col_w * 0.5
             ox1 = bx1 - col_w * 0.5
             oy0 = fy1 + aw_t + max(1.0, 0.08 * ppm)
             oy1 = yb - plinth_h
+
+            # Classic HK vertical pillar plaque (柱牌) on left concrete column!
+            if use_signs and pillar_txt and col_w >= 6 and (oy1 - oy0) >= 18:
+                px0, px1 = bx0 + 1, ox0 - 1
+                py0, py1 = oy0 + 3, min(oy1 - 4, oy0 + int((oy1 - oy0) * 0.72))
+                if px1 - px0 >= 3 and py1 - py0 >= 12:
+                    cv.rect(px0, py0, px1, py1, fcol, rough=0.32, metal=0.12, h_val=172)
+                    cv.de.rectangle([int(px0), int(py0), int(px1) - 1, int(py1) - 1], fill=mul_rgb(fcol, 0.45))
+                    cv.da.line([(int((px0 + px1) * 0.5), int(py0 + 2)), (int((px0 + px1) * 0.5), int(py1 - 2))], fill=fg_rgb, width=1)
+
             if ox1 > ox0 + 4 and oy1 > oy0 + 4:
-                is_shutter = rng.random() < float(zone.get("shutter_prob", 0.16))
+                is_shutter = rng.random() < float(zone.get("shutter_prob", 0.14))
                 if is_shutter:
                     sh_col = hex_rgb(zone.get("shutter", "#7c8085"))
-                    cv.rect(ox0, oy0, ox1, oy1, sh_col, rough=0.45, metal=0.55, h_val=110)
+                    cv.rect(ox0, oy0, ox1, oy1, sh_col, rough=0.42, metal=0.62, h_val=110)
                     ry = oy0 + 3
                     while ry < oy1 - 1:
-                        cv.line_h(ry, ox0, ox1, mul_rgb(sh_col, 0.85), thickness=1, rough=0.48, metal=0.55, h_val=92)
+                        cv.line_h(ry, ox0, ox1, mul_rgb(sh_col, 0.84), thickness=1, rough=0.45, metal=0.62, h_val=92)
                         ry += max(3, int(round(0.20 * ppm)))
                 else:
                     cv.rect(ox0, oy0, ox1, oy1, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=115)
                     ins = max(2.0, 0.12 * ppm)
-                    em, ec = pick_night_room(rng, "shopfront", min(0.92, lit_prob + 0.35))
-                    shop_glass = lerp_rgb(glass_rgb, (92, 82, 68), 0.20)
-                    cv.glass_pane(ox0 + ins, oy0 + ins, ox1 - ins, oy1 - ins, shop_glass, 0.06, 0.12, em, ec, rng, is_shop=True)
+                    em, ec = pick_night_room(rng, "shopfront", min(0.95, lit_prob + 0.42))
+                    shop_glass = lerp_rgb(glass_rgb, (108, 94, 76), 0.24)
+                    cv.glass_pane(ox0 + ins, oy0 + ins, ox1 - ins, oy1 - ins, shop_glass, 0.05, 0.14, em, ec, rng, is_shop=True, shop_kind=shop_kind)
                     npanes = max(2, int(round((ox1 - ox0) / (1.45 * ppm))))
                     for p in range(1, npanes):
                         mx = ox0 + p * (ox1 - ox0) / npanes
                         cv.line_v(mx, oy0, oy1, frame_rgb, thickness=max(1, int(round(0.08 * ppm))), rough=frame_rough, metal=frame_metal, h_val=115)
                     cv.line_h(oy0 + (oy1 - oy0) * 0.24, ox0, ox1, frame_rgb, thickness=max(1, int(round(0.08 * ppm))), rough=frame_rough, metal=frame_metal, h_val=115)
             # Clean stone/granite plinth at base
-            cv.rect(bx0, yb - plinth_h, bx1, yb, mul_rgb(wall_rgb, 0.65), rough=0.65, metal=0.05, h_val=152)
+            cv.rect(bx0, yb - plinth_h, bx1, yb, mul_rgb(wall_rgb, 0.65), rough=0.55, metal=0.05, h_val=152)
 
     elif kind in ("curtain_wall", "ribbon", "punched", "paired", "slot", "louver"):
         floor_h = float(zone.get("floor_h_m", 3.2))
@@ -573,7 +690,13 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
         sy0 = z_to_y(float(sb.get("z1", z1 - 0.5)))
         sy1 = z_to_y(float(sb.get("z0", z0 + 0.5)))
         bg = hex_rgb(sb["bg"]) if sb.get("bg") else None
-        draw_signboard_text(cv, su0, sy0, su1, sy1, sb.get("zh", ""), sb.get("en", ""), hex_rgb(sb.get("color", "#383c42")), bg_rgb=bg, emit_glow=bool(sb.get("glow", False)))
+        draw_signboard_text(
+            cv, su0, sy0, su1, sy1, sb.get("zh", ""), sb.get("en", ""),
+            hex_rgb(sb.get("color", "#383c42")), bg_rgb=bg,
+            emit_glow=bool(sb.get("glow", False)),
+            font_style=sb.get("font", "songti"),
+            style=sb.get("style", "metallic_3d"),
+        )
 
     if zone.get("top_cornice"):
         ct = max(2, int(round(float(zone.get("top_cornice_m", 0.45)) * ppm)))

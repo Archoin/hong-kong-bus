@@ -403,17 +403,119 @@ def aim_camera(cam_obj, pos, target):
     cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
 
 
-def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, bg_node, sun_main, sun_fill, bsdf, blade_bsdf=None):
+def build_day_world():
+    """Balanced 0..1 daylight sky + bright horizon + contrasting urban street reflection so
+    brushed aluminum (metallic=0.88) and reflective glass show a crisp metallic sheen without clipping white."""
+    world = bpy.data.worlds.new("DayWorld")
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = 0.92
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+
+    # High-contrast urban reflection horizon (dark street -> urban shadow band -> crisp bright horizon -> blue HK sky)
+    # Metallic brushed aluminum reflects this gradient directly, making silver metal read unmistakably!
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = -0.60
+    mr.inputs["From Max"].default_value = 0.75
+    mr.clamp = True
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "LINEAR"
+    cr.elements[0].position = 0.0
+    cr.elements[0].color = (0.12, 0.13, 0.15, 1.0)    # dark asphalt bounce below
+    cr.elements[1].position = 1.0
+    cr.elements[1].color = (0.20, 0.44, 0.80, 1.0)    # rich blue HK zenith
+    e_urb = cr.elements.new(0.36)
+    e_urb.color = (0.26, 0.28, 0.33, 1.0)             # opposite urban skyline reflection
+    e_hor = cr.elements.new(0.46)
+    e_hor.color = (0.92, 0.94, 0.96, 1.0)             # sharp bright horizon band (metallic highlight!)
+    e_sky = cr.elements.new(0.58)
+    e_sky.color = (0.46, 0.68, 0.92, 1.0)             # clean daylight sky blue
+    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    return world
+
+
+def build_night_world():
+    """Deep Hong Kong night sky with warm amber/magenta urban horizon glow so metals & glass catch city light."""
+    world = bpy.data.worlds.new("NightWorld")
+    world.use_nodes = True
+    nt = world.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    bg = nt.nodes.new("ShaderNodeBackground")
+    bg.inputs["Strength"].default_value = 0.55
+    nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = -0.45
+    mr.inputs["From Max"].default_value = 0.75
+    mr.clamp = True
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    cr = ramp.color_ramp
+    cr.interpolation = "B_SPLINE"
+    cr.elements[0].position = 0.0
+    cr.elements[0].color = (0.09, 0.07, 0.09, 1.0)    # dark wet-street bounce
+    cr.elements[1].position = 1.0
+    cr.elements[1].color = (0.015, 0.025, 0.065, 1.0) # deep night zenith
+    e_hor = cr.elements.new(0.40)
+    e_hor.color = (0.24, 0.16, 0.20, 1.0)             # warm HK neon city-glow horizon!
+    e_mid = cr.elements.new(0.60)
+    e_mid.color = (0.04, 0.06, 0.14, 1.0)
+    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bg.inputs["Color"])
+    return world
+
+
+def setup_night_bloom_compositor(scene):
+    """Configure a Blender 5.2 Bloom glare node for authentic soft HK neon night aura (toggled via scene.use_nodes)."""
+    try:
+        ng = bpy.data.node_groups.new("HK_NightBloom", "CompositorNodeTree")
+        scene.compositing_node_group = ng
+        ng.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        rl = ng.nodes.new("CompositorNodeRLayers")
+        glare = ng.nodes.new("CompositorNodeGlare")
+        glare.inputs["Type"].default_value = "Bloom"
+        glare.inputs["Threshold"].default_value = 0.95
+        glare.inputs["Strength"].default_value = 0.50
+        glare.inputs["Size"].default_value = 0.55
+        out = ng.nodes.new("NodeGroupOutput")
+        ng.links.new(rl.outputs["Image"], glare.inputs["Image"])
+        ng.links.new(glare.outputs["Image"], out.inputs["Image"])
+        return glare
+    except Exception as ex:
+        print("WARN compositor bloom skipped:", ex, flush=True)
+        return None
+
+
+def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs=None, glare_node=None):
     out_dir.mkdir(parents=True, exist_ok=True)
+    sign_bsdfs = sign_bsdfs or []
     # DAY
-    bg_node.inputs["Color"].default_value = (0.64, 0.76, 0.90, 1.0)
-    bg_node.inputs["Strength"].default_value = 0.85
-    sun_main.data.energy = 3.2
-    sun_main.data.color = (1.0, 0.95, 0.88)
+    scene.world = day_world
+    if glare_node is not None:
+        glare_node.inputs["Strength"].default_value = 0.0
+    sun_main.data.energy = 2.8
+    sun_main.data.color = (1.0, 0.96, 0.90)
     sun_fill.data.energy = 0.55
-    bsdf.inputs["Emission Strength"].default_value = 0.0
-    if blade_bsdf is not None:
-        blade_bsdf.inputs["Emission Strength"].default_value = 0.0
+    bsdf.inputs["Emission Strength"].default_value = 0.03
+    for sb in sign_bsdfs:
+        if sb is not None:
+            sb.inputs["Emission Strength"].default_value = 0.35
     for cname, spec in cameras.items():
         cam_data.lens = spec["lens"]
         aim_camera(cam_obj, spec["pos"], spec["target"])
@@ -421,14 +523,17 @@ def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, bg_node
         bpy.ops.render.render(write_still=True)
 
     # NIGHT
-    bg_node.inputs["Color"].default_value = (0.04, 0.06, 0.12, 1.0)
-    bg_node.inputs["Strength"].default_value = 0.45
-    sun_main.data.energy = 0.18
-    sun_main.data.color = (0.55, 0.68, 0.95)
-    sun_fill.data.energy = 0.12
-    bsdf.inputs["Emission Strength"].default_value = 2.6
-    if blade_bsdf is not None:
-        blade_bsdf.inputs["Emission Strength"].default_value = 2.4
+    scene.world = night_world
+    if glare_node is not None:
+        glare_node.inputs["Strength"].default_value = 0.52
+    sun_main.data.energy = 0.16
+    sun_main.data.color = (0.52, 0.66, 0.98)
+    sun_fill.data.energy = 0.14
+    bsdf.inputs["Emission Strength"].default_value = 2.2
+    for sb in sign_bsdfs:
+        if sb is not None:
+            # Preserves vivid saturated crimson/emerald/cyan/magenta neon tube hues + triggers Bloom aura!
+            sb.inputs["Emission Strength"].default_value = 2.4
     for cname, spec in cameras.items():
         cam_data.lens = spec["lens"]
         aim_camera(cam_obj, spec["pos"], spec["target"])
@@ -467,6 +572,8 @@ def main():
     scene.render.image_settings.file_format = "PNG"
     if hasattr(scene.eevee, "taa_render_samples"):
         scene.eevee.taa_render_samples = 24
+    if hasattr(scene.eevee, "use_raytracing"):
+        scene.eevee.use_raytracing = True
     try:
         scene.view_settings.view_transform = "Standard"
     except Exception:
@@ -511,8 +618,8 @@ def main():
         building_panels[bid] = {"bounds": bounds, "facade_panels": facade_panels, "roof_center": roof_center}
         print(f"UV_APPLIED {bid}: {stats}", flush=True)
 
-    # Layer 2: Lightweight 3D facade relief (blade signs, window hoods, AC units, roof tanks)
-    relief_objs, blade_bsdf = add_facade_relief_for_block(
+    # Layer 2: Lightweight 3D facade relief (HK neon signs, street plates, awnings, window hoods, AC units, roof tanks)
+    relief_objs, sign_bsdfs = add_facade_relief_for_block(
         args.block, building_panels, specs, bvhs, ROOT / "assets/city/facades"
     )
 
@@ -532,12 +639,12 @@ def main():
     gbsdf.inputs["Roughness"].default_value = 0.92
     ground_obj.data.materials.append(gmat)
 
-    world = bpy.data.worlds.new("DayWorld")
-    scene.world = world
-    world.use_nodes = True
-    bg_node = world.node_tree.nodes.get("Background")
+    day_world = build_day_world()
+    night_world = build_night_world()
+    scene.world = day_world
+    glare_node = setup_night_bloom_compositor(scene)
 
-    sun_main = add_sun("SunMain", 3.2, (52, 0, -130), color=(1.0, 0.95, 0.88))
+    sun_main = add_sun("SunMain", 2.8, (52, 0, -130), color=(1.0, 0.96, 0.90))
     sun_fill = add_sun("SunFill", 0.55, (60, 0, 50), color=(0.82, 0.90, 1.0))
 
     cam_data = bpy.data.cameras.new("PreviewCam")
@@ -548,34 +655,38 @@ def main():
     scene.camera = cam_obj
 
     if args.all_stages:
-        # Stage 1: Layer 1 only (Richer 2D atlas + normal map + bilingual shopfronts)
+        # Stage 1: Layer 1 only (Vivid HK shopfronts + PBR materials + normal map)
         set_objs_visible(relief_objs, False)
         set_objs_visible(const_objs, False)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer1", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer1", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
         print("STAGE_DONE layer1", flush=True)
 
-        # Stage 2: Layer 1 + 2 (+ 3D facade relief)
+        # Stage 2: Layer 1 + 2 (+ HK 3D neon signs, street plates, awnings, facade relief)
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, False)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer12", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer12", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
         print("STAGE_DONE layer12", flush=True)
 
         # Stage 3: Layer 1 + 2 + 3 (+ HK under-construction bamboo-scaffolding site)
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, True)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer123", bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer123", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
         print("STAGE_DONE layer123", flush=True)
     else:
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, True)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir, bg_node, sun_main, sun_fill, bsdf, blade_bsdf)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
 
     # Save full interactive preview .blend (with all layers visible in daytime state)
     set_objs_visible(relief_objs, True)
     set_objs_visible(const_objs, True)
-    bsdf.inputs["Emission Strength"].default_value = 0.0
-    if blade_bsdf is not None:
-        blade_bsdf.inputs["Emission Strength"].default_value = 0.0
+    scene.world = day_world
+    if glare_node is not None:
+        glare_node.inputs["Strength"].default_value = 0.0
+    bsdf.inputs["Emission Strength"].default_value = 0.03
+    for sb in sign_bsdfs:
+        if sb is not None:
+            sb.inputs["Emission Strength"].default_value = 0.35
     blend_path = review_dir / f"{args.block}_preview.blend"
     bpy.ops.wm.save_as_mainfile(filepath=str(blend_path))
     print("SAVED_BLEND", blend_path.relative_to(ROOT), flush=True)

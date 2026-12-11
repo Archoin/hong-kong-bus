@@ -1,21 +1,26 @@
 {
   "id": "B336221648701063C0",
-  "name": "Guangdong Investment Tower (Tower)",
+  "name": "Victoria Harbour Tower (Tower)",
   "block": "block_-1_-2",
   "podium_h": 0.0,
   "relief": {
     "skip_ac_hoods": true,
-    "blade_signs": false
+    "blade_signs": false,
+    "shop_awnings": false
   },
   "swatches": {
-    "blank": "#a6aba9",
-    "trim": "#d2d7dc",
-    "trim_rough": 0.34,
-    "trim_metal": 0.35,
-    "podium_trim": "#cfd4d9",
-    "duct": "#858a8e",
-    "roof": "#969a9c",
-    "soffit": "#6e7275",
+    "blank": "#aeb4b6",
+    "blank_rough": 0.55,
+    "blank_metal": 0.25,
+    "trim": "#dce1e6",
+    "trim_rough": 0.26,
+    "trim_metal": 0.85,
+    "podium_trim": "#d6dce2",
+    "podium_trim_rough": 0.26,
+    "podium_trim_metal": 0.85,
+    "duct": "#8b9096",
+    "roof": "#989ca0",
+    "soffit": "#707478",
     "skirt": "#505458"
   },
   "sides": {
@@ -24,22 +29,22 @@
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
-          "wall": "#cfd5da", "spandrel": "#bcc4ca", "spandrel_rough": 0.32, "spandrel_metal": 0.32,
-          "glass": "#3c7282", "glass_rough": 0.06, "glass_metal": 0.22,
-          "frame": "#9aa4ac", "frame_rough": 0.34, "frame_metal": 0.36,
+          "wall": "#d6dce2", "spandrel": "#c4ccd2", "spandrel_rough": 0.26, "spandrel_metal": 0.82,
+          "glass": "#387082", "glass_rough": 0.04, "glass_metal": 0.26,
+          "frame": "#a4aeb6", "frame_rough": 0.26, "frame_metal": 0.84,
           "floor_h_m": 3.45, "bay_m": 2.35, "side_margin_m": 0.35,
           "win_y0": 0.16, "win_y1": 0.88, "win_x_pad": 0.03, "sub_mullions": 1, "transom": true,
-          "pilaster_every": 3, "pilaster_w_m": 1.15, "pilaster_color": "#d4d9de", "pilaster_rough": 0.32, "pilaster_metal": 0.34,
-          "u0_frac": 0.0, "u1_frac": 0.84, "lit_prob": 0.52
+          "pilaster_every": 3, "pilaster_w_m": 1.15, "pilaster_color": "#dce1e6", "pilaster_rough": 0.25, "pilaster_metal": 0.86,
+          "u0_frac": 0.0, "u1_frac": 0.84, "lit_prob": 0.54
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#aeb3b2", "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
+          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
           "u0_frac": 0.84, "u1_frac": 1.0
         },
         {
           "z0": 96.6, "z1": 111.2, "style": "blank",
-          "wall": "#d6dce0", "wall_rough": 0.32, "wall_metal": 0.48
+          "material": "brushed_aluminum", "wall": "#dee3e8"
         }
       ]
     },
@@ -48,60 +53,64 @@
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
-          "wall": "#cfd5da", "spandrel": "#bcc4ca", "spandrel_rough": 0.32, "spandrel_metal": 0.32,
-          "glass": "#386b7a", "glass_rough": 0.06, "glass_metal": 0.22,
-          "frame": "#96a0a8", "frame_rough": 0.34, "frame_metal": 0.36,
+          "wall": "#d6dce2", "spandrel": "#c4ccd2", "spandrel_rough": 0.26, "spandrel_metal": 0.82,
+          "glass": "#346a7c", "glass_rough": 0.04, "glass_metal": 0.26,
+          "frame": "#a0aab2", "frame_rough": 0.26, "frame_metal": 0.84,
           "floor_h_m": 3.45, "bay_m": 2.35, "side_margin_m": 0.35,
           "win_y0": 0.16, "win_y1": 0.88, "win_x_pad": 0.03, "sub_mullions": 1, "transom": true,
-          "pilaster_every": 3, "pilaster_w_m": 1.05, "pilaster_color": "#d4d9de", "pilaster_rough": 0.32, "pilaster_metal": 0.34,
-          "u0_frac": 0.0, "u1_frac": 0.84, "lit_prob": 0.52
+          "pilaster_every": 3, "pilaster_w_m": 1.05, "pilaster_color": "#dce1e6", "pilaster_rough": 0.25, "pilaster_metal": 0.86,
+          "u0_frac": 0.0, "u1_frac": 0.84, "lit_prob": 0.54
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#aeb3b2", "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
+          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
           "u0_frac": 0.84, "u1_frac": 1.0
         },
         {
           "z0": 96.6, "z1": 111.2, "style": "blank",
-          "wall": "#d6dce0", "wall_rough": 0.32, "wall_metal": 0.48
+          "material": "brushed_aluminum", "wall": "#dee3e8"
         }
       ]
     },
     "W": {
-      "base_wall": "#a6aba9",
+      "base_wall": "#aeb4b3",
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#a6aba9", "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
+          "wall": "#aeb4b3", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
-          "wall": "#bcc4ca", "spandrel": "#bcc4ca", "glass": "#3c7282", "glass_rough": 0.06, "glass_metal": 0.22,
-          "frame": "#9aa4ac", "floor_h_m": 3.45, "bay_m": 2.2, "win_y0": 0.16, "win_y1": 0.88,
-          "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.48
+          "wall": "#c4ccd2", "spandrel": "#c4ccd2", "spandrel_rough": 0.26, "spandrel_metal": 0.82,
+          "glass": "#387082", "glass_rough": 0.04, "glass_metal": 0.26,
+          "frame": "#a4aeb6", "frame_rough": 0.26, "frame_metal": 0.84,
+          "floor_h_m": 3.45, "bay_m": 2.2, "win_y0": 0.16, "win_y1": 0.88,
+          "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.50
         },
         {
           "z0": 96.6, "z1": 111.2, "style": "blank",
-          "wall": "#d6dce0", "wall_rough": 0.32, "wall_metal": 0.48
+          "material": "brushed_aluminum", "wall": "#dee3e8"
         }
       ]
     },
     "E": {
-      "base_wall": "#a6aba9",
+      "base_wall": "#aeb4b3",
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#a6aba9", "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
+          "wall": "#aeb4b3", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
-          "wall": "#bcc4ca", "spandrel": "#bcc4ca", "glass": "#3c7282", "glass_rough": 0.06, "glass_metal": 0.22,
-          "frame": "#9aa4ac", "floor_h_m": 3.45, "bay_m": 2.2, "win_y0": 0.16, "win_y1": 0.88,
-          "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.48
+          "wall": "#c4ccd2", "spandrel": "#c4ccd2", "spandrel_rough": 0.26, "spandrel_metal": 0.82,
+          "glass": "#387082", "glass_rough": 0.04, "glass_metal": 0.26,
+          "frame": "#a4aeb6", "frame_rough": 0.26, "frame_metal": 0.84,
+          "floor_h_m": 3.45, "bay_m": 2.2, "win_y0": 0.16, "win_y1": 0.88,
+          "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.50
         },
         {
           "z0": 96.6, "z1": 111.2, "style": "blank",
-          "wall": "#d6dce0", "wall_rough": 0.32, "wall_metal": 0.48
+          "material": "brushed_aluminum", "wall": "#dee3e8"
         }
       ]
     }
