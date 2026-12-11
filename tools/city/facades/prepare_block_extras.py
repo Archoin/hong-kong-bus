@@ -363,6 +363,19 @@ def build_scaffolding_textures(out_dir: Path):
 
     im.save(out_dir / "hk_bamboo_net_albedo.png", optimize=True)
 
+    # Subtle warm interior work-light strips on 2 work floors (horizontal tube glow, not polka dots)
+    em = Image.new("RGB", (W, H), (0, 0, 0))
+    de = ImageDraw.Draw(em)
+    de.rectangle([48, 22, 240, 40], fill=(165, 130, 75))
+    de.rectangle([280, 278, 460, 296], fill=(140, 112, 68))
+    em = em.filter(ImageFilter.GaussianBlur(radius=18))
+    em_arr = np.asarray(em, dtype=np.float32)
+    hm_arr = np.asarray(hm, dtype=np.float32)
+    pole_mask = np.where(hm_arr > 180, 0.20, 1.0)[:, :, None]
+    Image.fromarray(np.clip(em_arr * pole_mask, 0, 255).astype(np.uint8), mode="RGB").save(
+        out_dir / "hk_bamboo_net_emit.png", optimize=True
+    )
+
     h = np.asarray(hm, dtype=np.float32) / 255.0
     hp = np.pad(h, 1, mode="wrap")
     gx = ((hp[:-2, 2:] + 2 * hp[1:-1, 2:] + hp[2:, 2:]) - (hp[:-2, :-2] + 2 * hp[1:-1, :-2] + hp[2:, :-2])) * 0.75
@@ -371,6 +384,36 @@ def build_scaffolding_textures(out_dir: Path):
     inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
     rgb = np.stack([nx * inv * 0.5 + 0.5, ny * inv * 0.5 + 0.5, nz * inv * 0.5 + 0.5], axis=-1)
     Image.fromarray(np.clip(rgb * 255, 0, 255).astype(np.uint8), mode="RGB").save(out_dir / "hk_bamboo_net_normal.png", optimize=True)
+
+    # Authentic Hong Kong covered street hoarding texture (terracotta panels + hazard stripes + safety notice)
+    HW, HH = 1024, 256
+    hoard = Image.new("RGB", (HW, HH), (154, 64, 52))
+    dh2 = ImageDraw.Draw(hoard)
+    # Corrugated metal panel seams
+    for x in range(0, HW, 64):
+        dh2.line([(x, 26), (x, HH - 34)], fill=(122, 48, 38), width=2)
+        dh2.line([(x + 2, 26), (x + 2, HH - 34)], fill=(176, 80, 66), width=1)
+    # Crisp yellow & dark-charcoal diagonal HK hazard stripe along bottom kerb band
+    dh2.rectangle([0, HH - 34, HW, HH], fill=(232, 184, 24))
+    for x in range(-HH, HW + HH, 48):
+        dh2.polygon([(x, HH), (x + 24, HH), (x + 52, HH - 34), (x + 28, HH - 34)], fill=(30, 32, 36))
+    # Clean cream upper fascia trim
+    dh2.rectangle([0, 0, HW, 24], fill=(228, 224, 214))
+    dh2.line([(0, 24), (HW, 24)], fill=(96, 40, 34), width=3)
+    # Two clean bilingual HK site safety notice boards per 12m tile
+    f_hz = get_hk_font("heiti", 34)
+    f_hz_sm = get_hk_font("heiti", 20)
+    f_he = get_hk_font("en", 20)
+    for bx in (110, 620):
+        dh2.rounded_rectangle([bx, 50, bx + 320, 190], radius=8, fill=(244, 242, 236), outline=(28, 32, 38), width=4)
+        dh2.rectangle([bx + 8, 58, bx + 312, 92], fill=(200, 36, 32))
+        bb = dh2.textbbox((0, 0), "地盤工程 請勿內進", font=f_hz)
+        dh2.text((bx + (320 - (bb[2] - bb[0])) // 2, 102), "地盤工程 請勿內進", fill=(26, 30, 36), font=f_hz)
+        bb2 = dh2.textbbox((0, 0), "CONSTRUCTION IN PROGRESS", font=f_he)
+        dh2.text((bx + (320 - (bb2[2] - bb2[0])) // 2, 150), "CONSTRUCTION IN PROGRESS", fill=(60, 64, 72), font=f_he)
+        bb3 = dh2.textbbox((0, 0), "安全第一  SAFETY FIRST", font=f_hz_sm)
+        dh2.text((bx + (320 - (bb3[2] - bb3[0])) // 2, 65), "安全第一  SAFETY FIRST", fill=(255, 246, 220), font=f_hz_sm)
+    hoard.save(out_dir / "hk_hoarding_albedo.png", optimize=True)
 
 
 def extract_missing_sites(block_name: str, out_dir: Path):

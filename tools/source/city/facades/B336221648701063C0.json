@@ -39,12 +39,23 @@
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
+          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.08,
           "u0_frac": 0.84, "u1_frac": 1.0
         },
         {
-          "z0": 96.6, "z1": 111.2, "style": "blank",
-          "material": "brushed_aluminum", "wall": "#dee3e8"
+          "z0": 96.6, "z1": 103.2, "style": "louver",
+          "material": "brushed_aluminum", "wall": "#cfd6dc", "frame": "#606a72",
+          "floor_h_m": 6.6, "bay_m": 3.2, "side_margin_m": 0.8, "win_y0": 0.15, "win_y1": 0.85, "win_x_pad": 0.06
+        },
+        {
+          "z0": 103.2, "z1": 111.2, "style": "blank",
+          "material": "brushed_aluminum", "wall": "#c4ccd4",
+          "signboard": {
+            "zh": "維港投資", "en": "VICTORIA HARBOUR",
+            "color": "#202832", "style": "metallic_3d", "font": "songti", "glow": true,
+            "u0": 0.14, "u1": 0.86, "z0": 104.2, "z1": 109.8
+          },
+          "top_cornice": "#dce2e8", "top_cornice_m": 0.65
         }
       ]
     },
@@ -63,21 +74,33 @@
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.06,
+          "wall": "#b4bab9", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 2.5, "seam_h_m": 3.45, "seam_strength": 0.08,
           "u0_frac": 0.84, "u1_frac": 1.0
         },
         {
-          "z0": 96.6, "z1": 111.2, "style": "blank",
-          "material": "brushed_aluminum", "wall": "#dee3e8"
+          "z0": 96.6, "z1": 103.2, "style": "louver",
+          "material": "brushed_aluminum", "wall": "#cfd6dc", "frame": "#606a72",
+          "floor_h_m": 6.6, "bay_m": 3.2, "side_margin_m": 0.8, "win_y0": 0.15, "win_y1": 0.85, "win_x_pad": 0.06
+        },
+        {
+          "z0": 103.2, "z1": 111.2, "style": "blank",
+          "material": "brushed_aluminum", "wall": "#c4ccd4",
+          "signboard": {
+            "zh": "維港投資", "en": "VICTORIA HARBOUR",
+            "color": "#202832", "style": "metallic_3d", "font": "songti", "glow": true,
+            "u0": 0.14, "u1": 0.86, "z0": 104.2, "z1": 109.8
+          },
+          "top_cornice": "#dce2e8", "top_cornice_m": 0.65
         }
       ]
     },
     "W": {
-      "base_wall": "#aeb4b3",
+      "base_wall": "#a8b0b2",
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#aeb4b3", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
+          "material": "brushed_aluminum", "wall": "#a8b0b6", "wall_rough": 0.44, "wall_metal": 0.42,
+          "seam_w_m": 3.4, "seam_h_m": 3.45, "seam_strength": 0.10
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
@@ -88,17 +111,23 @@
           "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.50
         },
         {
-          "z0": 96.6, "z1": 111.2, "style": "blank",
-          "material": "brushed_aluminum", "wall": "#dee3e8"
+          "z0": 96.6, "z1": 103.2, "style": "louver",
+          "material": "brushed_aluminum", "wall": "#c4ccd2", "frame": "#606a72",
+          "floor_h_m": 6.6, "bay_m": 3.4, "side_margin_m": 1.2, "win_y0": 0.15, "win_y1": 0.85, "win_x_pad": 0.08
+        },
+        {
+          "z0": 103.2, "z1": 111.2, "style": "blank",
+          "material": "brushed_aluminum", "wall": "#cfd6dc", "top_cornice": "#dce2e8", "top_cornice_m": 0.65
         }
       ]
     },
     "E": {
-      "base_wall": "#aeb4b3",
+      "base_wall": "#a8b0b2",
       "zones": [
         {
           "z0": 0.0, "z1": 96.6, "style": "blank",
-          "wall": "#aeb4b3", "wall_rough": 0.55, "wall_metal": 0.20, "seam_w_m": 4.2, "seam_h_m": 3.45, "seam_strength": 0.06
+          "material": "brushed_aluminum", "wall": "#a8b0b6", "wall_rough": 0.44, "wall_metal": 0.42,
+          "seam_w_m": 3.4, "seam_h_m": 3.45, "seam_strength": 0.10
         },
         {
           "z0": 0.0, "z1": 96.6, "style": "curtain_wall",
@@ -109,8 +138,13 @@
           "u0_frac": 0.88, "u1_frac": 1.0, "lit_prob": 0.50
         },
         {
-          "z0": 96.6, "z1": 111.2, "style": "blank",
-          "material": "brushed_aluminum", "wall": "#dee3e8"
+          "z0": 96.6, "z1": 103.2, "style": "louver",
+          "material": "brushed_aluminum", "wall": "#c4ccd2", "frame": "#606a72",
+          "floor_h_m": 6.6, "bay_m": 3.4, "side_margin_m": 1.2, "win_y0": 0.15, "win_y1": 0.85, "win_x_pad": 0.08
+        },
+        {
+          "z0": 103.2, "z1": 111.2, "style": "blank",
+          "material": "brushed_aluminum", "wall": "#cfd6dc", "top_cornice": "#dce2e8", "top_cornice_m": 0.65
         }
       ]
     }

@@ -502,7 +502,7 @@ def setup_night_bloom_compositor(scene):
         return None
 
 
-def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs=None, glare_node=None):
+def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs=None, glare_node=None, scaff_bsdf=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     sign_bsdfs = sign_bsdfs or []
     # DAY
@@ -513,6 +513,8 @@ def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, day_wor
     sun_main.data.color = (1.0, 0.96, 0.90)
     sun_fill.data.energy = 0.55
     bsdf.inputs["Emission Strength"].default_value = 0.03
+    if scaff_bsdf is not None:
+        scaff_bsdf.inputs["Emission Strength"].default_value = 0.0
     for sb in sign_bsdfs:
         if sb is not None:
             sb.inputs["Emission Strength"].default_value = 0.35
@@ -530,6 +532,8 @@ def render_stage_views(scene, cam_obj, cam_data, cameras, out_dir: Path, day_wor
     sun_main.data.color = (0.52, 0.66, 0.98)
     sun_fill.data.energy = 0.14
     bsdf.inputs["Emission Strength"].default_value = 2.2
+    if scaff_bsdf is not None:
+        scaff_bsdf.inputs["Emission Strength"].default_value = 1.4
     for sb in sign_bsdfs:
         if sb is not None:
             # Preserves vivid saturated crimson/emerald/cyan/magenta neon tube hues + triggers Bloom aura!
@@ -624,7 +628,7 @@ def main():
     )
 
     # Layer 3: Missing / Under-Construction HK bamboo-scaffolding buildings
-    const_objs = add_construction_sites_for_block(
+    const_objs, scaff_bsdf = add_construction_sites_for_block(
         args.block, manifest, ROOT / "assets/city/facades"
     )
 
@@ -658,24 +662,24 @@ def main():
         # Stage 1: Layer 1 only (Vivid HK shopfronts + PBR materials + normal map)
         set_objs_visible(relief_objs, False)
         set_objs_visible(const_objs, False)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer1", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer1", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node, scaff_bsdf)
         print("STAGE_DONE layer1", flush=True)
 
         # Stage 2: Layer 1 + 2 (+ HK 3D neon signs, street plates, awnings, facade relief)
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, False)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer12", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer12", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node, scaff_bsdf)
         print("STAGE_DONE layer12", flush=True)
 
         # Stage 3: Layer 1 + 2 + 3 (+ HK under-construction bamboo-scaffolding site)
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, True)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer123", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir / "stages/layer123", day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node, scaff_bsdf)
         print("STAGE_DONE layer123", flush=True)
     else:
         set_objs_visible(relief_objs, True)
         set_objs_visible(const_objs, True)
-        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node)
+        render_stage_views(scene, cam_obj, cam_data, cameras, review_dir, day_world, night_world, sun_main, sun_fill, bsdf, sign_bsdfs, glare_node, scaff_bsdf)
 
     # Save full interactive preview .blend (with all layers visible in daytime state)
     set_objs_visible(relief_objs, True)
@@ -683,6 +687,8 @@ def main():
     scene.world = day_world
     if glare_node is not None:
         glare_node.inputs["Strength"].default_value = 0.0
+    if scaff_bsdf is not None:
+        scaff_bsdf.inputs["Emission Strength"].default_value = 0.0
     bsdf.inputs["Emission Strength"].default_value = 0.03
     for sb in sign_bsdfs:
         if sb is not None:

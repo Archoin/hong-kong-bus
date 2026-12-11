@@ -30,9 +30,11 @@ def _make_simple_mat(name: str, rgba, rough=0.8, metal=0.0, emit_rgb=None, emit_
 def _make_scaffolding_mat(tex_dir: Path):
     name = "HK_BambooScaffolding"
     if name in bpy.data.materials:
-        return bpy.data.materials[name]
+        mat = bpy.data.materials[name]
+        return mat, mat.node_tree.nodes.get("Principled BSDF")
     alb_p = tex_dir / "hk_bamboo_net_albedo.png"
     nrm_p = tex_dir / "hk_bamboo_net_normal.png"
+    emt_p = tex_dir / "hk_bamboo_net_emit.png"
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     mat.use_backface_culling = False
@@ -42,6 +44,7 @@ def _make_scaffolding_mat(tex_dir: Path):
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Roughness"].default_value = 0.86
     bsdf.inputs["Metallic"].default_value = 0.0
+    bsdf.inputs["Emission Strength"].default_value = 0.0
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     t_alb = nt.nodes.new("ShaderNodeTexImage")
@@ -50,6 +53,14 @@ def _make_scaffolding_mat(tex_dir: Path):
     img_a.pack()
     t_alb.image = img_a
     nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
+
+    if emt_p.exists():
+        t_em = nt.nodes.new("ShaderNodeTexImage")
+        img_e = bpy.data.images.load(str(emt_p))
+        img_e.colorspace_settings.name = "sRGB"
+        img_e.pack()
+        t_em.image = img_e
+        nt.links.new(t_em.outputs["Color"], bsdf.inputs["Emission Color"])
 
     t_nrm = nt.nodes.new("ShaderNodeTexImage")
     img_n = bpy.data.images.load(str(nrm_p))
@@ -60,10 +71,35 @@ def _make_scaffolding_mat(tex_dir: Path):
     nmap.inputs["Strength"].default_value = 0.75
     nt.links.new(t_nrm.outputs["Color"], nmap.inputs["Color"])
     nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+    return mat, bsdf
+
+
+def _make_hoarding_mat(tex_dir: Path):
+    name = "HK_HoardingBoard"
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    alb_p = tex_dir / "hk_hoarding_albedo.png"
+    if not alb_p.exists():
+        return _make_simple_mat(name, (0.58, 0.22, 0.18, 1.0), rough=0.72, metal=0.08)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.64
+    bsdf.inputs["Metallic"].default_value = 0.12
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    t_alb = nt.nodes.new("ShaderNodeTexImage")
+    img_a = bpy.data.images.load(str(alb_p))
+    img_a.colorspace_settings.name = "sRGB"
+    img_a.pack()
+    t_alb.image = img_a
+    nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
     return mat
 
 
-def _extrude_ring_walls(ring_xy, z0: float, z1: float, uv_tile_m: float = 6.0):
+def _extrude_ring_walls(ring_xy, z0: float, z1: float, uv_tile_m: float = 6.0, fit_v: bool = False):
     verts, faces, uvs = [], [], []
     area2 = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring_xy, ring_xy[1:]))
     pts = list(ring_xy) if area2 > 0 else list(reversed(ring_xy))
@@ -76,7 +112,7 @@ def _extrude_ring_walls(ring_xy, z0: float, z1: float, uv_tile_m: float = 6.0):
         verts.extend([(x0, y0, z0), (x1, y1, z0), (x1, y1, z1), (x0, y0, z1)])
         faces.append((off, off + 1, off + 2, off + 3))
         u0, u1 = u_acc / uv_tile_m, (u_acc + seg) / uv_tile_m
-        v0, v1 = z0 / uv_tile_m, z1 / uv_tile_m
+        v0, v1 = (0.0, 1.0) if fit_v else (z0 / uv_tile_m, z1 / uv_tile_m)
         uvs.append([(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
         u_acc += seg
     return verts, faces, uvs
@@ -135,17 +171,17 @@ def _build_tower_crane(name_prefix: str, cx: float, cy: float, top_z: float, jib
     return objs
 
 
-def add_construction_sites_for_block(block_name: str, manifest: dict, tex_dir: Path) -> list:
+def add_construction_sites_for_block(block_name: str, manifest: dict, tex_dir: Path):
     site_json = tex_dir / f"{block_name}_construction.json"
     if not site_json.exists():
-        return []
+        return [], None
     payload = json.loads(site_json.read_text())
     sites = payload.get("sites", [])
     if not sites:
-        return []
+        return [], None
 
-    mat_scaff = _make_scaffolding_mat(tex_dir)
-    mat_hoard = _make_simple_mat("HK_HoardingRed", (0.58, 0.22, 0.18, 1.0), rough=0.72, metal=0.08)
+    mat_scaff, scaff_bsdf = _make_scaffolding_mat(tex_dir)
+    mat_hoard = _make_hoarding_mat(tex_dir)
     mat_hoard_stripe = _make_simple_mat("HK_HoardingCream", (0.86, 0.84, 0.78, 1.0), rough=0.76, metal=0.0)
     mat_catchfan = _make_simple_mat("HK_CatchFanGreen", (0.14, 0.44, 0.36, 1.0), rough=0.80, metal=0.05)
     mat_concrete = _make_simple_mat("HK_RawConcrete", (0.64, 0.65, 0.63, 1.0), rough=0.90, metal=0.0)
@@ -160,8 +196,8 @@ def add_construction_sites_for_block(block_name: str, manifest: dict, tex_dir: P
         canopy_xy = [tuple(p) for p in s["canopy_ring"]]
         tower_xy = [tuple(p) for p in s["tower_ring"]]
 
-        # 1) Street-level covered hoarding
-        v, f, uvs = _extrude_ring_walls(hoard_xy, base_z - 0.5, base_z + hoard_h, uv_tile_m=4.0)
+        # 1) Street-level covered hoarding with HK safety banners & hazard stripes
+        v, f, uvs = _extrude_ring_walls(hoard_xy, base_z - 0.2, base_z + hoard_h, uv_tile_m=14.0, fit_v=True)
         created.append(_add_mesh_obj(f"ConstHoarding_{oid}", v, f, mat_hoard, uvs))
 
         cv_v, cv_f, cv_uv = _extrude_ring_walls(canopy_xy, base_z + hoard_h - 0.45, base_z + hoard_h + 0.15, uv_tile_m=4.0)
@@ -209,4 +245,4 @@ def add_construction_sites_for_block(block_name: str, manifest: dict, tex_dir: P
 
         print(f"CONSTRUCTION_SITE_BUILT {oid} ('{s['name']}'): area={s['area_m2']}m2, h={height_m}m", flush=True)
 
-    return created
+    return created, scaff_bsdf

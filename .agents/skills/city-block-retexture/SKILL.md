@@ -2,23 +2,25 @@
 name: city-block-retexture
 description: >-
   Re-texture Hong Kong city blocks cleanly in Blender using Lands Department
-  individualised GLTF models as visual reference, generating crisp dirt-free
-  parametric/vector facade atlases and metric UVs before porting to Godot.
+  individualised GLTF models and Google Street View as visual reference,
+  generating crisp dirt-free parametric/vector PBR facade atlases, lightweight
+  3D HK neon/relief, and bamboo-scaffolding fill for missing sites before porting to Godot.
   Use when polishing a city block's buildings, creating facade specs, or
   verifying block visual fidelity against real Hong Kong architecture.
 ---
 
-# City Block Re-Texturing Workflow (v1 — Pure UV & Material Authoring)
+# City Block Re-Texturing Workflow (v2 — PBR Facades + 3D HK Relief + Construction Fill)
 
 This skill governs block-by-block visual polishing of Hong Kong surveyed buildings (`block_X_Z`).
 
 ## Core Principles
 
 1. **Block-first packaging, ID-keyed specs:** Author and review one `block_X_Z` at a time, matching `tools/source/city/blocks/block_X_Z.json`. Store facade specs keyed by **LandsD Building ID** (`tools/source/city/facades/<building_id>.json`) so specs survive block re-bucketing and never duplicate work across streets.
-2. **Reference only — never ship raw LandsD photo textures:** Use Lands Department Individualised `GLTF` sheets (stored locally in git-ignored `tools/map_source/landsd/ref_textured/`) solely as visual reference to match real wall colors, podium/tower splits, and window shapes/positions/rhythm. Never copy or redistribute raw photogrammetry textures.
-3. **Clean stylized realism (not "realistically dirty"):** Render crisp architectural surfaces—clean plaster/tile/stone/curtain-wall colors, sharp window mullions, sills, spandrel bands, and shopfront fascias—without grime streaks, stains, baked shadows, or visual noise.
-4. **Geometry & collision invariance (v1):** Keep surveyed `GLTF0` building meshes, `headroom_cut` edits, foundation skirts, and collision hulls 100% untouched. All improvements in v1 come from **semantic face classification, metric UV projection, and crisp per-block PBR atlases**.
-5. **Blender-first visual QA:** Always iterate and approve a block in Blender (side-by-side against the LandsD textured reference, day + night) before porting to Godot.
+2. **Reference only — never ship raw LandsD photo textures or Street View:** Use Lands Department Individualised `GLTF` sheets (`tools/map_source/landsd/ref_textured/`, git-ignored) and temporary Street View captures (`captures/facade_review/`, git-ignored) solely as visual reference to match real daylight colors, materials, podium/tower splits, and window rhythm.
+3. **Copyright & trademark safety:** Keep real public geographic street names on official-style HK corner street-name plates, but **always fictionalize private/corporate building titles and commercial shop names** using original Cantonese look-alikes from `tools/source/city/facades/hk_brands.json`.
+4. **Clean stylized architectural realism (never "realistically dirty"):** Render crisp architectural surfaces with physical PBR material contrast (`brushed_aluminum`, `anodized_bronze`, `polished_granite`, `ceramic_tile`, `matte_concrete`, reflective glass) and baked tangent-space normal maps—no grime streaks, stains, or baked photo shadows.
+5. **Collision & survey geometry invariance:** Keep surveyed `GLTF0` building meshes, `headroom_cut` edits, foundation skirts, and collision hulls untouched. Preserve LandsD podium-mounted tower elevation (`matrix[13]`) whenever `matrix[13] - ground > 1.5 m`. Any Layer 2/3 relief or construction meshes are strictly non-colliding and raycast/footprint-clipped clear of roads and neighbors.
+6. **Blender-first visual QA before Godot:** Always render progressive stages (`layer1`, `layer12`, `layer123`, Day + Night) and review `captures/facade_review/<block>/layer_comparison.html` before porting to Godot.
 
 ---
 
@@ -26,89 +28,66 @@ This skill governs block-by-block visual polishing of Hong Kong surveyed buildin
 
 | Path | Tracked in Git? | Purpose |
 |---|---|---|
-| `tools/map_source/landsd/ref_textured/raw/<SHEET>_GLTF.zip` | No (git-ignored) | Local LandsD Individualised textured ZIP cache |
-| `tools/map_source/landsd/ref_textured/extracted/<SHEET>/<BID>/` | No (git-ignored) | Selectively extracted reference buildings for active blocks |
-| `tools/source/city/facades/<BID>.json` | Yes | Clean parametric/vector facade spec for one LandsD building |
+| `tools/map_source/landsd/ref_textured/` | No (git-ignored) | Selective HTTP-Range textured LandsD `...A0` reference cache |
+| `tools/source/city/facades/hk_brands.json` | Yes | Shared copyright-safe HK shop & neon sign brand bible |
+| `tools/source/city/facades/<BID>.json` | Yes | Clean parametric/vector facade & material spec for one LandsD building |
 | `tools/source/city/facades/progress.json` | Yes | Tracks polished blocks/buildings and review status |
-| `assets/city/facades/<block>_albedo.png` | Yes | Crisp sRGB base color atlas for the block |
-| `assets/city/facades/<block>_pbr.png` | Yes | Linear PBR map: `R = roughness`, `G = metallic`, `B = window_emit_mask` |
-| `captures/facade_review/<block>/` | No (git-ignored) | Reference elevation sheets, Blender day/night renders, side-by-side boards |
+| `assets/city/facades/<block>_{albedo,pbr,emit_color,normal}.png` | Yes | Crisp per-block PBR textures (`pbr`: `R=rough, G=metal, B=emit_mask`) |
+| `assets/city/facades/<block>_atlas.json` | Yes | UV rect layout + building side/swatch metadata |
+| `assets/city/facades/hk_{blade_signs,horiz_signs,street_plates,bamboo_net,hoarding}_*.png` | Yes | Shared vivid HK neon signage, corner street plates, bamboo netting & hoarding textures |
+| `assets/city/facades/<block>_construction.json` | Yes | Pre-clipped missing OSM lot polygons for Layer 3 construction scaffolding |
+| `captures/facade_review/<block>/` | No (git-ignored) | Reference sheets, Street View refs, Blender stages, `layer_comparison.html` |
+
+---
+
+## Three-Layer Architecture
+
+- **Layer 1 (2D PBR Facade Atlas + Normal Map):** `build_facade_atlas.py` generates synchronized Albedo, PBR (`R=roughness, G=metallic, B=emit_mask`), Night Emission Color, and Sobel-baked Normal Map at `16 px/m`. Supports `MATERIAL_PRESETS` (`brushed_aluminum`, `anodized_bronze`, `polished_granite`, `ceramic_tile`, `matte_concrete`, `plaster`), glass depth/blinds/retail interiors, metallic 3D building titles, gold-on-granite entrance plaques, and vivid Cantonese shopfront fascias with vertical pillar plaques (`柱牌`).
+- **Layer 2 (Lightweight Non-Colliding 3D Relief & HK Neon):** `build_facade_relief.py` places double-sided unmirrored vertical & horizontal cantilever neon signs (above `6.0 m` bus clearance, with dark steel truss frames & tension struts), canopy-lip illuminated shopfront signs, official-style 3D corner street-name plates, self-raycast-guarded 3D sloped awnings, concrete window hoods, split-unit AC boxes, and rooftop silhouettes—strictly on verified exterior facade islands.
+- **Layer 3 (Missing Lot HK Construction Fill):** `prepare_block_extras.py` detects OSM buildings (>150 m²) missing from LandsD (<15% overlap), clips them cleanly against neighbors and road carriageways, and `build_construction_site.py` generates iconic Hong Kong bamboo scaffolding with emerald safety netting, warm night work-lights, bilingual safety-banner hoarding, catch-fans, and a rooftop yellow tower crane.
 
 ---
 
 ## Step-by-Step Procedure
 
-### Step 1 — Selectively Fetch Textured Reference (HTTP Range)
-`extract_block_refs.py` reads the remote LandsD `GLTF` ZIP Central Directory via HTTP `206 Partial Content` (caching it once per sheet in `tools/map_source/landsd/ref_textured/index/<SHEET>_cd.json`) and downloads **only** the exact textured building folders (`...A0`) matching the block's non-textured `GLTF0` IDs (`...C0`) — ~20–30 MB per block instead of 1.5 GB per sheet:
-
+### Step 1 — Selectively Fetch Textured LandsD Reference (HTTP Range)
 ```sh
 .venv-city/bin/python tools/city/facades/extract_block_refs.py <block_name>
 ```
 
-### Step 2 — Gather Dual Visual References (LandsD GLTF + Google Street View)
-1. **LandsD 4-side orthographic elevations & street views** (gives 360° geometry, 5 m height rulers, upper floors, and blank party walls):
-
+### Step 2 — Gather Visual References (LandsD Elevations + Street View)
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
   --python tools/city/facades/render_ref_sheets.py -- <block_name>
 .venv-city/bin/python tools/city/facades/compose_ref_sheets.py <block_name>
 ```
+Cross-reference lower storeys and true daylight cladding colors via Street View (using the `browser` subagent to capture 1 shot per perimeter street into `captures/facade_review/<block>/gsv_ref/`).
 
-2. **Google Street View cross-reference (recommended for true daylight colors & lower-storey details):** LandsD's oblique aerial textures frequently have strong sunset/shadow color casts (e.g., making silver aluminum look bronze) or blurred lower shopfronts/podiums.
-   - **Fastest path (API):** If `GOOGLE_MAPS_API_KEY` (with Street View Static API enabled) is set, pull clean, UI-free outdoor stills for all 4 perimeter streets in ~2 seconds:
-     ```sh
-     .venv-city/bin/python tools/city/facades/fetch_streetview.py <block_name>
-     ```
-   - **Fallback (no API key):** Convert `cameras.json` positions from game projection (`assets/map_data/district.json`) to WGS84 lat/lon + heading and use the `browser` subagent to capture 1 Street View shot per perimeter street.
-   - Use Street View **strictly as temporary local visual reference** (git-ignored under `captures/facade_review/`) for daylight wall colors, podium cladding, and shopfronts—never commit, cache long-term, train models on, or ship Street View imagery.
-
-Inspect both `captures/facade_review/<block>/ref_sheet_*.png` and the Street View cross-reference shots before authoring specs. Note for each building:
-- Overall architectural type (`curtain_wall`, `ribbon`, `punched`, `paired`, `slot`, `louver`, `shopfront`, `blank`)
-- Exact clean wall/cladding color(s) (main wall, spandrel, trim/mullion, podium cladding, roof)
-- Floor rhythm (ground shopfront height, podium height, typical floor height, bay width)
-- Window geometry (horizontal ribbon vs. punched/paired vs. curtain-wall pilasters, horizontal sun-shading ledges, glass tint)
-- Per-side differences (street-facing front vs. blank concrete party/core walls; horizontal sub-ranges `u0_frac..u1_frac` for side service cores)
-- Podium/tower pairs (LandsD splits podium `...02...` and tower `...01...` into two IDs; check `landsd_m13` vs `manifest_ground` so podium-mounted towers keep their true surveyed elevation above the podium)
-
-### Step 3 — Author Per-Building Specs & Generate Block Atlas + Blender Scene
-1. Create or refine `tools/source/city/facades/<BID>.json` for every building in the block.
-2. Generate the crisp per-block textures (`albedo`, `pbr`, `emit_color`, and `atlas.json` at 16 px/m):
-
+### Step 3 — Author Per-Building Specs & Build Block Textures
+1. Author `tools/source/city/facades/<BID>.json` for every building in the block (using `MATERIAL_PRESETS`, copyright-safe fictional building/shop names, and `relief` flags).
+2. Generate shared HK neon/hoarding textures, pre-clipped construction sites, and the block PBR atlas:
 ```sh
+.venv-city/bin/python tools/city/facades/prepare_block_extras.py <block_name>
 .venv-city/bin/python tools/city/facades/build_facade_atlas.py <block_name> --ppm 16
 ```
+Note on macOS CJK fonts: Always use `Songti.ttc` **index 2** (`Songti TC Bold`, never index 0 which is Simplified Chinese), `ヒラギノ丸ゴ ProN W4.ttc` index 1, and `STHeiti Medium.ttc` index 0 so zero Traditional HK glyphs drop out.
 
-3. Apply semantic face classification + metric UV projection in Blender, save an inspectable `.blend`, render Day + Night views from the exact `cameras.json` poses, and build side-by-side comparison boards:
-
+### Step 4 — Render Progressive Blender Stages & Review HTML Report
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
-  --python tools/city/facades/apply_block_facades.py -- <block_name>
-.venv-city/bin/python tools/city/facades/compose_comparison.py <block_name>
+  --python tools/city/facades/apply_block_facades.py -- <block_name> --all-stages
+.venv-city/bin/python tools/city/facades/build_html_report.py <block_name>
 ```
+Inspect `captures/facade_review/<block>/layer_comparison.html` (Day + Night) against the QA checklist:
+- [ ] Connected coplanar island classification keeps windows off 3D ducts/pipes, AC boxes, canopy edges, roofs, soffits, and party walls.
+- [ ] Physical PBR material contrast is clear (brushed aluminum reflects sky/horizon, granite/glass are glossy, concrete/plaster are matte).
+- [ ] Neon signs are vivid by day, richly saturated & glowing at night, unmirrored on both faces, and clear of neighboring buildings and `>6.0 m` bus headroom.
+- [ ] Zero real corporate/shop trademarks appear on buildings or shops (only public street names on street-name plates).
+- [ ] Podium-mounted towers sit at their true LandsD `matrix[13]` elevation.
 
-#### Semantic Face Classification Rules (Mandatory)
-Because LandsD meshes are unwelded triangle soups containing 3D-modeled pipes, exhaust ducts, AC boxes, awnings, and canopies, faces **must** be segmented into **connected coplanar vertical islands** (5 cm vertex proximity + normal dot > 0.94) before classification—never bucket disconnected faces by plane offset alone:
-- **`roof`** (`normal.z > 0.55`): Clean flat roof tile/membrane color, no windows.
-- **`soffit`** (`normal.z < -0.55`): Shaded wall/ceiling tint, no windows.
-- **`skirt`** (below surveyed `ground` elevation): Clean dark concrete plinth, no windows.
-- **`duct`** (connected island with sparse bounding box `fill_ratio < 0.44` and `effective_thickness = area / max(u_span, z_span) < 1.85 m`, e.g., L-shaped exterior exhaust pipes and chases): Clean metallic/neutral duct swatch, **never stamped with windows**.
-- **`podium_trim` / `trim`** (connected island with `z_span < 2.2 m`, `u_span < 1.7 m`, `area < 6.5 m²`, or `effective_thickness < 1.35 m`, excluding ground shopfronts—catches 3D AC boxes, projecting awning/canopy strips, balcony rails, and narrow piers): Clean podium-matched or tower-matched trim swatch, **never stamped with windows**.
-- **`party_wall`** (`blank`): Island marked `"blank"` in spec OR whose outward BVH raycast hits another building in the block within `2.0 m` (≥60% hit rate): Clean solid wall color, **never stamped with windows**.
-- **`facade`** (`side:N/S/E/W`): Remaining exterior vertical wall islands mapped with exact metric UVs matching the elevation sheet left-to-right orientation (`S`: `+X`, `N`: `-X`, `E`: `+Y`, `W`: `-Y`).
-
-### Step 4 — Blender Side-by-Side Visual QA (Iterate Until Approved)
-Inspect every board in `captures/facade_review/<block>/compare_*.png` (and optionally open `captures/facade_review/<block>/<block>_preview.blend` in Blender) against this checklist:
-- [ ] Wall colors match the real building's clean dominant hue (no washed-out grey drift, no muddy grime).
-- [ ] Window shapes (ribbon vs. punched vs. curtain wall), proportions, and vertical floor count match the reference.
-- [ ] Podiums, ground-floor shopfronts, and paired podium/tower IDs align cleanly with the road surface.
-- [ ] Zero fake windows on canopy edges, parapets, pillars, soffits, roofs, or occluded party walls.
-- [ ] Clear PBR material contrast: matte walls (`roughness ~0.82–0.90`) vs. glossy sky-reflecting glass (`roughness ~0.06–0.12`).
-- [ ] Night render shows plausible, warm/cool varied interior window glow with dark structural mullions/walls.
-
-Iterate Steps 3–4 until the user approves the Blender renders.
-
-### Step 5 — Port Approved Block to Godot & Verify (After Blender Sign-Off)
-1. Rebuild the block GLB via `tools/city/build_blocks.py` (polished blocks export with their real UVs and clean facade material; unpolished blocks retain procedural fallback).
-2. Re-import and assemble (`assemble_city.gd`) and ensure `scripts/render_modes.gd` binds the polished-facade shader (preserving the block atlas while driving `night`, `lit_fraction`, `shop_open`, and `wet` uniforms).
-3. Capture Godot street views (day + night) to verify AgX color parity and zero geometry/collision regressions.
-4. Mark `<block_name>` complete in `tools/source/city/facades/progress.json`.
+### Step 5 — Port Approved Block to Godot & Verify In-Engine
+1. Export the polished block GLB via `tools/city/build_blocks.py --block <block_name>` (blocks with `assets/city/facades/<block>_atlas.json` automatically export with metric UVs, `Facade_<block>` PBR/normal/emit material, and non-colliding Layer 2/3 meshes while preserving LandsD `matrix[13]` elevation and existing collision hulls; unpolished blocks keep the procedural clay/shader fallback).
+2. Re-assemble city blocks in Godot (`tools/city/assemble_city.gd`).
+3. `scripts/render_modes.gd` automatically detects polished block meshes (preserving their authored PBR/normal/neon materials while driving night emission intensity across `hour`, `wet`, and AgX tonemapping).
+4. Capture Godot Day + Night street views around the block to verify AgX parity, reflections, bloom, and zero collision/headroom regressions.
+5. Update `tools/source/city/facades/progress.json` and commit.

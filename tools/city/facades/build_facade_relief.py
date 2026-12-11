@@ -159,7 +159,7 @@ def _append_projecting_sign(verts, faces, uvs, center: Vector, u_dir: Vector, n_
 
 
 def _append_street_plate(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir: Vector,
-                         plate_idx: int, w_u: float = 1.24, h_z: float = 0.46, thick: float = 0.06):
+                         plate_idx: int, w_u: float = 1.56, h_z: float = 0.58, thick: float = 0.07):
     """Append a wall-mounted official-style HK bilingual corner street-name plate (+n front face)."""
     hu, hn, hz = w_u * 0.5, thick * 0.5, h_z * 0.5
     z_dir = Vector((0.0, 0.0, 1.0))
@@ -178,18 +178,50 @@ def _append_street_plate(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir
     u0 = (plate_idx + 0.01) / NUM_STREET_PLATES
     u1 = (plate_idx + 0.99) / NUM_STREET_PLATES
     edge_uv = [(u0, 0.02), (u0 + 0.01, 0.02), (u0 + 0.01, 0.03), (u0, 0.03)]
-    # Front face (+n outward): (3,2,6,7) -> 3(-u,-z)=left-bot, 2(+u,-z)=right-bot, 6(+u,+z)=right-top, 7(-u,+z)=left-top
     front_uv = [(u0, 0.015), (u1, 0.015), (u1, 0.985), (u0, 0.985)]
 
     new_faces = [
         ((off + 0, off + 1, off + 2, off + 3), edge_uv),
         ((off + 4, off + 7, off + 6, off + 5), edge_uv),
         ((off + 1, off + 0, off + 4, off + 5), edge_uv),
-        ((off + 3, off + 2, off + 6, off + 7), front_uv),  # street-facing plate front
+        ((off + 3, off + 2, off + 6, off + 7), front_uv),
         ((off + 2, off + 1, off + 5, off + 6), edge_uv),
         ((off + 0, off + 3, off + 7, off + 4), edge_uv),
     ]
     for f, fuv in new_faces:
+        faces.append(f)
+        uvs.append(fuv)
+
+
+def _append_canopy_fascia_sign(verts, faces, uvs, center: Vector, u_dir: Vector, n_dir: Vector,
+                               sign_idx: int, w_u: float = 3.6, h_z: float = 0.96, thick: float = 0.14):
+    """Append a flat illuminated HK shopfront signboard mounted directly on the front lip of a concrete canopy."""
+    hu, hn, hz = w_u * 0.5, thick * 0.5, h_z * 0.5
+    z_dir = Vector((0.0, 0.0, 1.0))
+    off = len(verts)
+    corners = [
+        center - u_dir * hu - n_dir * hn - z_dir * hz,
+        center + u_dir * hu - n_dir * hn - z_dir * hz,
+        center + u_dir * hu + n_dir * hn - z_dir * hz,
+        center - u_dir * hu + n_dir * hn - z_dir * hz,
+        center - u_dir * hu - n_dir * hn + z_dir * hz,
+        center + u_dir * hu - n_dir * hn + z_dir * hz,
+        center + u_dir * hu + n_dir * hn + z_dir * hz,
+        center - u_dir * hu + n_dir * hn + z_dir * hz,
+    ]
+    verts.extend((c.x, c.y, c.z) for c in corners)
+    u0 = (sign_idx + 0.015) / NUM_HORIZ_SIGNS
+    u1 = (sign_idx + 0.985) / NUM_HORIZ_SIGNS
+    edge_uv = [(u0, 0.015), (u0 + 0.008, 0.015), (u0 + 0.008, 0.025), (u0, 0.025)]
+    front_uv = [(u0, 0.015), (u1, 0.015), (u1, 0.985), (u0, 0.985)]
+    for f, fuv in [
+        ((off + 0, off + 1, off + 2, off + 3), edge_uv),
+        ((off + 4, off + 7, off + 6, off + 5), edge_uv),
+        ((off + 1, off + 0, off + 4, off + 5), edge_uv),
+        ((off + 3, off + 2, off + 6, off + 7), front_uv),
+        ((off + 2, off + 1, off + 5, off + 6), edge_uv),
+        ((off + 0, off + 3, off + 7, off + 4), edge_uv),
+    ]:
         faces.append(f)
         uvs.append(fuv)
 
@@ -376,7 +408,7 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                     if placed_here > 0:
                         placed_blade_sides.add(side_key)
 
-            # 1C) Crisp 3D Sloped Shopfront Awnings (self-raycast guarded against existing LandsD canopies!)
+            # 1C) Crisp 3D Sloped Shopfront Awnings OR Canopy-Front Illuminated Fascia Signboards!
             if has_shop and relief_cfg.get("shop_awnings", False) and is_ground_wall and u_span >= 6.0 and (p_max_z - min_z) >= 4.2:
                 bay_m = 4.6
                 nb = max(1, int(round((u_span - 0.8) / bay_m)))
@@ -385,7 +417,21 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                 for bi in range(nb):
                     u_off = -u_span * 0.5 + 0.4 + (bi + 0.5) * bw
                     wpt = Vector((center_xy.x, center_xy.y, z_awn)) + u_dir * u_off
-                    # Ensure outward ray is clear of neighbors AND self canopies above/ahead
+                    # Check if a LandsD concrete canopy protrudes right in front of the upper shopfront (z ~ 4.1m)
+                    canopy_probe = Vector((center_xy.x, center_xy.y, min_z + 4.15)) + u_dir * u_off + n_dir * 0.25
+                    # Raycast inward from 3.5m out toward wall to find the exact outer lip of any protruding canopy
+                    outer_start = canopy_probe + n_dir * 3.2
+                    hit_loc, hit_n, _, hit_d = self_bvh.ray_cast(outer_start, -n_dir, 3.0)
+                    if hit_loc is not None and hit_d < 2.65 and hit_n.dot(n_dir) > 0.75:
+                        # Protruding concrete canopy detected! Mount an authentic HK illuminated canopy-lip signboard!
+                        if _clear_ray(hit_loc + n_dir * 0.08, n_dir, 1.5, other_bvhs):
+                            c_idx = (horiz_counter + bi) % NUM_HORIZ_SIGNS
+                            _append_canopy_fascia_sign(
+                                horiz_v, horiz_f, horiz_uv, hit_loc + n_dir * 0.09,
+                                u_dir, n_dir, c_idx, w_u=min(bw * 0.86, 3.8), h_z=1.02, thick=0.12,
+                            )
+                        continue
+                    # Otherwise add a clean 3D sloped shopfront awning
                     if not _clear_ray(wpt + n_dir * 0.15, n_dir, 1.8, other_bvhs + [self_bvh]):
                         continue
                     if not _clear_ray(wpt + n_dir * 0.55 + Vector((0, 0, 0.15)), Vector((0, 0, 1)), 1.2, [self_bvh]):
@@ -453,10 +499,12 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
             u_span = p["u_span"]
             center_xy = p["center_xy"]
-            # Mount near the corner edge of the building at classic HK 3.7m street-plate height
-            u_corner = (u_span * 0.5 - 1.15) * (1.0 if placed == 0 else -1.0)
-            pt = Vector((center_xy.x, center_xy.y, min_z + 3.75)) + u_dir * u_corner
+            # Mount near the corner edge of the building at clear bus-eye street-plate height (~3.25m)
+            u_corner = (u_span * 0.5 - 1.25) * (1.0 if placed == 0 else -1.0)
+            pt = Vector((center_xy.x, center_xy.y, min_z + 3.25)) + u_dir * u_corner
             if _clear_ray(pt + n_dir * 0.10, n_dir, 2.0, other_bvhs):
+                # Crisp dark steel bezel behind the enamel street plate
+                _append_box(steel_v, steel_f, pt + n_dir * 0.04, u_dir, n_dir, 1.66, 0.06, 0.66)
                 _append_street_plate(plate_v, plate_f, plate_uv, pt + n_dir * 0.08, u_dir, n_dir, p_idx)
                 placed += 1
 

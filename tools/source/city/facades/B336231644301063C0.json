@@ -115,6 +115,29 @@
         }
       ]
     },
-    "W": "blank"
+    "W": {
+      "base_wall": "#b4b1a8",
+      "zones": [
+        {
+          "z0": 0.0, "z1": 15.8, "style": "blank",
+          "material": "ceramic_tile", "wall": "#6c3645", "seam_w_m": 3.2, "seam_h_m": 3.6, "seam_strength": 0.08
+        },
+        {
+          "z0": 15.8, "z1": 68.5, "style": "blank",
+          "wall": "#b4b1a8", "seam_w_m": 3.5, "seam_h_m": 2.92, "seam_strength": 0.08,
+          "top_cornice": "#d0cdc3", "top_cornice_m": 0.65
+        },
+        {
+          "z0": 15.8, "z1": 68.5, "style": "slot",
+          "wall": "#b4b1a8", "glass": "#2c3c45", "frame": "#6d7170",
+          "floor_h_m": 2.92, "bay_m": 2.6, "win_y0": 0.30, "win_y1": 0.72, "win_x_pad": 0.34,
+          "u0_frac": 0.38, "u1_frac": 0.62, "lit_prob": 0.22
+        },
+        {
+          "z0": 68.5, "z1": 72.9, "style": "blank",
+          "wall": "#c4c1b7", "top_cornice": "#d4d1c7", "top_cornice_m": 0.45
+        }
+      ]
+    }
   }
 }

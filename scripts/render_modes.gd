@@ -66,6 +66,7 @@ var _lamp_positions := PackedVector3Array()
 var _lamps: Array[OmniLight3D] = []
 var _lamp_timer := 0.0
 var _night := 0.0
+var _polished_emissives := {} # instance_id -> {"mat": BaseMaterial3D, "day": float, "night": float}
 
 func setup(roots: Array[Node], environment: WorldEnvironment, sun: DirectionalLight3D):
 	_roots = roots
@@ -76,6 +77,8 @@ func setup(roots: Array[Node], environment: WorldEnvironment, sun: DirectionalLi
 		_classic_sun[property] = sun.get(property)
 	_build_materials()
 	_build_environment()
+	for root in _roots:
+		if is_instance_valid(root): _init_polished_day_emission(root)
 	get_tree().node_added.connect(_on_node_added)
 
 func toggle():
@@ -284,6 +287,9 @@ func _apply_classic():
 	RenderingServer.directional_soft_shadow_filter_set_quality(ProjectSettings.get_setting("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality"))
 	if _water_plane: _water_plane.visible = false
 	for lamp in _lamps: lamp.visible = false
+	for entry in _polished_emissives.values():
+		if is_instance_valid(entry.mat):
+			entry.mat.emission_energy_multiplier = entry.day
 
 func _on_node_added(node: Node):
 	if mode != "pbr" or not node is GeometryInstance3D: return
@@ -335,6 +341,10 @@ func _convert(node: GeometryInstance3D):
 			node.material_override = _surfaces[key]
 		return
 	if node is MeshInstance3D and node.mesh and _is_survey_block(node):
+		if _is_polished_block_mesh(node):
+			_register_polished_materials(node)
+			_converted[node.get_instance_id()] = {}
+			return
 		_converted[node.get_instance_id()] = {"override":node.material_override}
 		node.material_override = _building
 		return
@@ -375,6 +385,46 @@ func _is_survey_block(node: Node) -> bool:
 		if String(parent.name) == "DistrictBlocks": return false
 		parent = parent.get_parent()
 	return false
+
+func _is_polished_block_mesh(node: MeshInstance3D) -> bool:
+	if node.mesh == null or node.mesh.get_surface_count() == 0: return false
+	var mat := node.mesh.surface_get_material(0)
+	if mat == null: return false
+	var mname := String(mat.resource_name)
+	return mname != "" and mname != "SurveyClay"
+
+func _init_polished_day_emission(root: Node):
+	for child in root.find_children("*", "MeshInstance3D", true, false):
+		if _is_survey_block(child) and _is_polished_block_mesh(child):
+			_register_polished_materials(child)
+	for entry in _polished_emissives.values():
+		if is_instance_valid(entry.mat):
+			entry.mat.emission_energy_multiplier = entry.day
+
+func _register_polished_materials(node: MeshInstance3D):
+	for i in node.mesh.get_surface_count():
+		var mat := node.mesh.surface_get_material(i)
+		if not mat is BaseMaterial3D: continue
+		var bm := mat as BaseMaterial3D
+		if not bm.emission_enabled: continue
+		var mid := bm.get_instance_id()
+		if _polished_emissives.has(mid): continue
+		var mname := String(bm.resource_name)
+		var day_e := 0.0
+		var night_e := 2.2
+		if mname.begins_with("HK_BladeSigns") or mname.begins_with("HK_HorizSigns"):
+			day_e = 0.25
+			night_e = 2.6
+		elif mname.begins_with("HK_BambooScaffolding"):
+			day_e = 0.0
+			night_e = 0.9
+		elif mname.begins_with("CraneBeacon"):
+			day_e = 4.0
+			night_e = 6.0
+		elif mname.begins_with("Facade_"):
+			day_e = 0.0
+			night_e = 2.4
+		_polished_emissives[mid] = {"mat": bm, "day": day_e, "night": night_e}
 
 var _cache := {}
 func _pbr_from(source: Material, roughness: float) -> Material:
@@ -450,6 +500,9 @@ func _update_time():
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night
+	for entry in _polished_emissives.values():
+		if is_instance_valid(entry.mat):
+			entry.mat.emission_energy_multiplier = lerpf(entry.day, entry.night, _night)
 
 func _lit_fraction(h: float) -> float:
 	if h < 5.0: return lerpf(0.22,0.08,h/5.0)
