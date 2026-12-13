@@ -21,6 +21,7 @@ This skill governs block-by-block visual polishing of Hong Kong surveyed buildin
 4. **Clean stylized architectural realism (never "realistically dirty"):** Render crisp architectural surfaces with physical PBR material contrast (`brushed_aluminum`, `anodized_bronze`, `polished_granite`, `ceramic_tile`, `matte_concrete`, reflective glass) and baked tangent-space normal maps—no grime streaks, stains, or baked photo shadows.
 5. **Collision & survey geometry invariance:** Keep surveyed `GLTF0` building meshes, `headroom_cut` edits, foundation skirts, and collision hulls untouched. Preserve LandsD podium-mounted tower elevation (`matrix[13]`) whenever `matrix[13] - ground > 1.5 m`. Any Layer 2/3 relief or construction meshes are strictly non-colliding and raycast/footprint-clipped clear of roads and neighbors.
 6. **Blender-first visual QA before Godot:** Always render progressive stages (`layer1`, `layer12`, `layer123`, Day + Night) and review `captures/facade_review/<block>/layer_comparison.html` before porting to Godot.
+7. **Follow general city rebuild priorities:** Align effort and budget with `docs/CITY_REBUILD_PRIORITIES.md` — prioritize P1 landmark fidelity (95%+), regular building fidelity (75%+), streetview storefronts, signs, and neon lights before P3 urban facade clutter (window AC units, bamboo scaffolding, market stalls).
 
 ---
 

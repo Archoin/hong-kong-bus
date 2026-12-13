@@ -60,7 +60,7 @@ Street alignment and footprint shapes come from geographic data, but roads are w
 
 ## City build review
 
-The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with a geometry-only road-fitting review candidate. Building integrity has been restored; the driving and road-overlap acceptance gates remain unresolved. See [geometry rebuild instructions](docs/CITY_GEOMETRY.md) and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
+The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with a geometry-only road-fitting review candidate. Building integrity has been restored; the driving and road-overlap acceptance gates remain unresolved. See [city rebuild priorities](docs/CITY_REBUILD_PRIORITIES.md), [geometry rebuild instructions](docs/CITY_GEOMETRY.md), and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
 
 ## Saves
 
@@ -81,6 +81,7 @@ Only completed races are banked. Abandoning a shift does not pay out. Tied earni
 - `scripts/hud.gd`: responsive drawn UI and input hit regions.
 - `scripts/route_guide.gd`, `scripts/ambient_trams.gd`: road guidance and moving tram scenery.
 - `assets/map_data/district.json`: source-derived street/footprint/elevation dataset.
+- `docs/CITY_REBUILD_PRIORITIES.md` (`docs/city_rebuild_priorities.csv`): general P1/P2/P3 city rebuild priority guideline.
 - `docs/GAMEPLAY.md`: design hypotheses, experiments, rejected ideas and iteration reviews.
 - `docs/MAP_DESIGN.md`, `docs/map/reference_atlas.html`: region selection, references and reconstruction limits.
 - `scenes/district.tscn`: baked, editable city scene; static geometry is batched into MultiMeshes.
