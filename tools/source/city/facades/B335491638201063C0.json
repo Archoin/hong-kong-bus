@@ -1,0 +1,72 @@
+{
+  "id": "B335491638201063C0",
+  "block": "block_-1_-1",
+  "name": "Sheung Wan tower 1",
+  "podium_h": 0,
+  "swatches": {
+    "blank": "#cabc9e",
+    "trim": "#876747",
+    "podium_trim": "#876747",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#665d54"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "ac_density": 0.18
+  },
+  "default_side": {
+    "base_wall": "#cabc9e",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 78.44000000000001,
+        "style": "ribbon",
+        "material": "ceramic_tile",
+        "wall": "#cabc9e",
+        "glass": "#3e4f51",
+        "frame": "#876747",
+        "glass_metal": 0.14,
+        "glass_rough": 0.11,
+        "floor_h_m": 3.0,
+        "bay_m": 2.9,
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.23,
+        "win_y1": 0.8,
+        "spandrel": "#cabc9e",
+        "ledge": true,
+        "ledge_color": "#876747",
+        "pilaster_every": 2,
+        "pilaster_w_m": 0.27,
+        "pilaster_color": "#876747",
+        "lit_prob": 0.52,
+        "top_cornice": "#876747",
+        "top_cornice_m": 0.36
+      },
+      {
+        "z0": 78.44000000000001,
+        "z1": 81.04,
+        "style": "louver",
+        "wall": "#cabc9e",
+        "frame": "#876747",
+        "bay_m": 2.2,
+        "lit_prob": 0.04,
+        "top_cornice": "#876747",
+        "top_cornice_m": 0.24
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

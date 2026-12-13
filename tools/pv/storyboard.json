@@ -1,5 +1,5 @@
 {
-  "title": "Neon Bus: Hong Kong (香港小巴飞车) — A Day Across Hong Kong",
+  "title": "Neon Bus: Hong Kong (香港小巴飛車) — A Day Across Hong Kong",
   "default_xfade": 0.65,
   "shots": [
     {
@@ -9,6 +9,7 @@
       "hour": 7.8,
       "wet": 0.0,
       "seed": 101,
+      "traffic": [["Taxi","pier_in",145,12.5,-1.65], ["Deck","pier_in",202,10.2,1.65], ["Van","pier_out",13,10.5,0]],
       "engine_gain": 0.16,
       "route_display": "中環碼頭 · 維港",
       "transition_out": {"type": "fade", "duration": 0.7},
@@ -33,7 +34,7 @@
           "look": [0.0, 2.0, -14.0],
           "fov": 46.0,
           "hour": 7.8,
-          "optics": {"focus_distance": 11.5, "focus_band": 7.0, "vertical_tilt": 0.65, "max_blur_px": 13.0, "blur_scale": 1.0, "fog_density_scale": 1.15}
+          "optics": {"focus_distance": 11.5, "focus_band": 7.0, "vertical_tilt": 0.65, "max_blur_px": 7.0, "blur_scale": 0.75, "fog_density_scale": 1.15}
         },
         {
           "t": 4.6,
@@ -43,7 +44,7 @@
           "look": [0.0, 2.0, -16.0],
           "fov": 48.0,
           "hour": 7.84,
-          "optics": {"focus_distance": 13.0, "focus_band": 8.0, "vertical_tilt": 0.62, "max_blur_px": 12.5, "blur_scale": 1.0, "fog_density_scale": 1.10}
+          "optics": {"focus_distance": 13.0, "focus_band": 8.0, "vertical_tilt": 0.62, "max_blur_px": 6.5, "blur_scale": 0.75, "fog_density_scale": 1.10}
         },
         {
           "t": 9.4,
@@ -76,20 +77,21 @@
       "hour": 10.5,
       "wet": 0.0,
       "seed": 202,
+      "traffic": [["Taxi","pier_out",47,10.5,0], ["Deck","pier_out",8,9,0]],
       "engine_gain": 0.11,
-      "show_stop_halos": true,
+      "show_stop_halos": false,
       "route_display": "中環碼頭 · 3號碼頭",
-      "stop_queues": {"Central Ferry Pier No.3": 7},
+      "stop_queues": {"Central Ferry Pier No.3": 5},
       "transition_out": {"type": "fade", "duration": 0.6},
       "route": {
         "waypoints": [
-          {"street": "Man Kwong Street", "near": [495.0, -222.0]},
+          {"stop": "Central Ferry Pier No.3", "along_m": -36.0},
           {"stop": "Central Ferry Pier No.3"},
-          {"street": "Man Kwong Street", "near": [650.0, -168.0]}
+          {"stop": "Central Ferry Pier No.3", "along_m": 35.0}
         ],
-        "lane_offset": 1.2,
+        "direct_spline": true,
         "cruise_speed": 10.5,
-        "start_s": 28.0,
+        "start_s": 17.0,
         "start_speed": 9.5,
         "decel": 4.0,
         "accel": 4.0,
@@ -102,7 +104,7 @@
           "t": 0.0,
           "pos_anchor": "stop_local",
           "stop": "Central Ferry Pier No.3",
-          "pos": [9.8, 3.8, -11.0],
+          "pos": [2.25, 2.2, 8.0],
           "look_anchor": "bus_local",
           "look": [-0.5, 1.7, 0.0],
           "fov": 44.0,
@@ -113,9 +115,9 @@
           "t": 3.4,
           "pos_anchor": "stop_local",
           "stop": "Central Ferry Pier No.3",
-          "pos": [9.4, 3.6, -4.5],
+          "pos": [4.6, 2.25, 8.0],
           "look_anchor": "stop_local",
-          "look": [1.5, 1.5, -0.5],
+          "look": [1.1, 1.6, 0.7],
           "fov": 42.0,
           "hour": 10.52,
           "ease": "ease_in_out_cubic",
@@ -125,9 +127,9 @@
           "t": 7.4,
           "pos_anchor": "stop_local",
           "stop": "Central Ferry Pier No.3",
-          "pos": [9.4, 3.6, 5.2],
+          "pos": [4.9, 2.65, 6.8],
           "look_anchor": "stop_local",
-          "look": [1.5, 1.5, 0.5],
+          "look": [1.2, 1.45, 1.3],
           "fov": 42.0,
           "hour": 10.55,
           "ease": "smoothstep",
@@ -137,7 +139,7 @@
           "t": 10.0,
           "pos_anchor": "stop_local",
           "stop": "Central Ferry Pier No.3",
-          "pos": [10.5, 4.4, 12.0],
+          "pos": [4.2, 2.65, 14.5],
           "look_anchor": "bus_local",
           "look": [0.0, 1.8, -2.0],
           "fov": 48.0,
@@ -156,7 +158,7 @@
       "seed": 303,
       "engine_gain": 0.14,
       "route_display": "中環 · 德輔道中",
-      "tram_fractions": [0.504, 0.491, 0.514, 0.482],
+      "tram_fractions": [0.505, 0.483, 0.526, 0.460],
       "sfx_cues": [{"t": 2.0, "kind": "bell", "gain": 0.30}],
       "transition_out": {"type": "fade", "duration": 0.6},
       "route": {
@@ -167,15 +169,16 @@
         ],
         "lane_offset": 3.0,
         "cruise_speed": 10.5,
+        "start_s": 5.0,
         "start_speed": 10.0
       },
       "camera_keyframes": [
         {
           "t": 0.0,
           "pos_anchor": "bus_local",
-          "pos": [-0.8, 3.6, 9.5],
+          "pos": [-0.8, 4.7, 9.5],
           "look_anchor": "bus_local",
-          "look": [1.8, 2.2, -12.0],
+          "look": [1.8, 1.8, -10.0],
           "fov": 48.0,
           "hour": 13.0,
           "optics": {"focus_distance": 13.5, "focus_band": 13.0, "vertical_tilt": 0.42, "max_blur_px": 5.5, "blur_scale": 0.85, "fog_density_scale": 0.68}
@@ -183,9 +186,9 @@
         {
           "t": 5.5,
           "pos_anchor": "bus_local",
-          "pos": [-0.6, 4.2, 10.2],
+          "pos": [-0.6, 5.6, 10.2],
           "look_anchor": "bus_local",
-          "look": [1.6, 2.4, -14.0],
+          "look": [1.6, 1.8, -10.0],
           "fov": 50.0,
           "hour": 13.05,
           "ease": "smoothstep",
@@ -202,7 +205,7 @@
       "seed": 304,
       "engine_gain": 0.06,
       "route_display": "上環 · 西港城",
-      "tram_fractions": [0.495, 0.498, 0.504, 0.490],
+      "tram_fractions": [0.502, 0.493, 0.481, 0.477],
       "transition_out": {"type": "fade", "duration": 0.65},
       "route": {
         "waypoints": [
@@ -219,23 +222,23 @@
         {
           "t": 0.0,
           "pos_anchor": "world_road",
-          "pos": [-195.0, 126.0, -335.0],
+          "pos": [-135.0, 155.0, -116.0],
           "look_anchor": "world_road",
-          "look": [-120.0, 16.0, -155.0],
-          "fov": 28.0,
+          "look": [-114.0, 6.0, -122.0],
+          "fov": 35.0,
           "hour": 13.15,
-          "optics": {"focus_distance": 215.0, "focus_band": 42.0, "vertical_tilt": 0.72, "max_blur_px": 11.5, "blur_scale": 1.0, "fog_density_scale": 0.42}
+          "optics": {"focus_distance": 153.0, "focus_band": 42.0, "vertical_tilt": 0.72, "max_blur_px": 11.5, "blur_scale": 1.0, "fog_density_scale": 0.42}
         },
         {
           "t": 5.5,
           "pos_anchor": "world_road",
-          "pos": [-115.0, 118.0, -345.0],
+          "pos": [-88.0, 166.0, -181.0],
           "look_anchor": "world_road",
-          "look": [-110.0, 16.0, -155.0],
-          "fov": 28.0,
+          "look": [-67.0, 6.0, -187.0],
+          "fov": 35.0,
           "hour": 13.2,
           "ease": "smoothstep",
-          "optics": {"focus_distance": 215.0, "focus_band": 42.0, "vertical_tilt": 0.74, "max_blur_px": 12.0, "blur_scale": 1.0, "fog_density_scale": 0.42}
+          "optics": {"focus_distance": 153.0, "focus_band": 42.0, "vertical_tilt": 0.74, "max_blur_px": 12.0, "blur_scale": 1.0, "fog_density_scale": 0.42}
         }
       ]
     },
@@ -296,27 +299,76 @@
       ]
     },
     {
+      "id": "04b_central_waterfront",
+      "label": "Late afternoon — Central above the ferry piers",
+      "duration": 6.0,
+      "hour": 17.2,
+      "wet": 0.0,
+      "seed": 415,
+      "sightline_target": [801.2, 220.0, -2.0],
+      "engine_gain": 0.0,
+      "route_display": "中環碼頭 · 維港",
+      "transition_out": {"type": "fade", "duration": 0.6},
+      "route": {
+        "waypoints": [
+          {"street": "Man Kwong Street", "near": [355.0, -165.0]},
+          {"street": "Man Kwong Street", "near": [475.0, -218.0]},
+          {"stop": "Central Ferry Pier No.3"},
+          {"stop": "Central (Hong Kong Observation Wheel)"}
+        ],
+        "lane_offset": 1.6,
+        "cruise_speed": 11.0,
+        "start_s": 10.0,
+        "start_speed": 11.0
+      },
+      "camera_keyframes": [
+        {
+          "t": 0.0,
+          "pos_anchor": "world",
+          "pos": [145.0, 183.0, -715.0],
+          "look_anchor": "world",
+          "look": [697.0, 173.0, 116.0],
+          "fov": 36.0,
+          "hour": 17.2,
+          "optics": {"focus_distance": 950, "focus_band": 760, "vertical_tilt": 0.25, "max_blur_px": 2.0, "blur_scale": 0.25, "fog_density_scale": 0.27}
+        },
+        {
+          "t": 6.0,
+          "pos_anchor": "world",
+          "pos": [309.0, 219.0, -744.0],
+          "look_anchor": "world",
+          "look": [677.0, 191.0, 115.0],
+          "fov": 34.0,
+          "hour": 17.55,
+          "optics": {"focus_distance": 850, "focus_band": 740, "vertical_tilt": 0.25, "max_blur_px": 2.0, "blur_scale": 0.25, "fog_density_scale": 0.27}
+        }
+      ]
+    },
+    {
       "id": "05_golden_central_dusk",
       "label": "Golden Hour -> Dusk — Central Skyline (Jardine House & Bank of China Corridor)",
       "duration": 9.0,
       "hour": 17.65,
       "wet": 0.0,
       "seed": 505,
+      "traffic": [["Taxi","central_in",63,12.8,-3.5], ["Van","central_in",109,9.1,3.5], ["Deck","central_out",55,10.3,0], ["Taxi","central_out",104,11.3,0]],
       "engine_gain": 0.15,
       "route_display": "中環 · 干諾道中",
       "transition_out": {"type": "fadeblack", "duration": 0.7},
       "route": {
         "waypoints": [
-          {"street": "Connaught Road Central", "near": [560.0, 175.0]},
-          {"street": "Connaught Road Central", "near": [680.0, 295.0]},
-          {"street": "Connaught Road Central", "near": [820.0, 390.0]},
-          {"street": "Connaught Road Central", "near": [950.0, 440.0]}
+          {"street": "Connaught Road Central", "near": [544, 134]},
+          {"street": "Connaught Road Central", "near": [578, 179]},
+          {"street": "Connaught Road Central", "near": [596, 200]},
+          {"street": "Connaught Road Central", "near": [623, 231]},
+          {"street": "Connaught Road Central", "near": [653, 264]},
+          {"street": "Connaught Road Central", "near": [690, 288]}
         ],
-        "allow_underpass": false,
+        "direct_spline": true,
         "lane_offset": 0.0,
-        "cruise_speed": 14.5,
-        "start_s": 30.0,
-        "start_speed": 13.5
+        "cruise_speed": 12.0,
+        "start_s": 6.0,
+        "start_speed": 11.5
       },
       "camera_keyframes": [
         {
@@ -364,7 +416,7 @@
       "wet": 0.45,
       "seed": 606,
       "engine_gain": 0.12,
-      "route_display": "旺角 · 上環夜景",
+      "route_display": "上環 · 西港城",
       "sfx_cues": [{"t": 3.8, "kind": "horn", "gain": 0.18}],
       "transition_out": {"type": "fade", "duration": 0.8},
       "route": {
@@ -388,7 +440,7 @@
           "fov": 50.0,
           "hour": 21.5,
           "wet": 0.45,
-          "optics": {"focus_distance": 11.5, "focus_band": 9.5, "vertical_tilt": 0.46, "max_blur_px": 7.8, "blur_scale": 0.9, "bokeh_highlight_boost": 2.0, "fog_density_scale": 0.85}
+          "optics": {"focus_distance": 11.5, "focus_band": 9.5, "vertical_tilt": 0.46, "max_blur_px": 4.1, "blur_scale": 0.76, "bokeh_highlight_boost": 2.0, "fog_density_scale": 0.85}
         },
         {
           "t": 4.5,
@@ -400,7 +452,7 @@
           "hour": 21.55,
           "wet": 0.45,
           "ease": "ease_in_out_cubic",
-          "optics": {"focus_distance": 12.0, "focus_band": 10.5, "vertical_tilt": 0.44, "max_blur_px": 7.4, "blur_scale": 0.88, "bokeh_highlight_boost": 2.1, "fog_density_scale": 0.85}
+          "optics": {"focus_distance": 12.0, "focus_band": 10.5, "vertical_tilt": 0.44, "max_blur_px": 3.8, "blur_scale": 0.72, "bokeh_highlight_boost": 2.1, "fog_density_scale": 0.85}
         },
         {
           "t": 9.0,
@@ -412,7 +464,7 @@
           "hour": 21.6,
           "wet": 0.45,
           "ease": "smoothstep",
-          "optics": {"focus_distance": 13.5, "focus_band": 12.5, "vertical_tilt": 0.42, "max_blur_px": 7.0, "blur_scale": 0.85, "bokeh_highlight_boost": 2.0, "fog_density_scale": 0.85}
+          "optics": {"focus_distance": 13.5, "focus_band": 12.5, "vertical_tilt": 0.42, "max_blur_px": 3.6, "blur_scale": 0.75, "bokeh_highlight_boost": 2.0, "fog_density_scale": 0.85}
         }
       ]
     },
@@ -423,6 +475,7 @@
       "hour": 22.0,
       "wet": 0.35,
       "seed": 707,
+      "traffic": [["Taxi","pier_out",19,11.0,0], ["Van","pier_in",327,10,1.4]],
       "engine_gain": 0.05,
       "route_display": "中環碼頭 · 維港",
       "route": {

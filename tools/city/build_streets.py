@@ -1,0 +1,339 @@
+"""Blender, after prepare_streets.py. Non-colliding PBR street furniture and paint."""
+import json
+import math
+import random
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = ROOT / 'captures/street_build'
+layout = json.loads((SOURCE/'layout.json').read_text())
+terrain = json.loads((ROOT/'assets/map_data/district.json').read_text())['terrain']
+grid = np.fromfile(ROOT/terrain['file'].removeprefix('res://'), dtype='<f4').reshape(terrain['nz'], terrain['nx'])
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def height(x, z):
+    u, v = [(q-o)/terrain['step'] for q,o in zip((x,z),terrain['origin'])]
+    i, j = math.floor(u), math.floor(v)
+    u, v = u-i, v-j
+    a,b = grid[j,i:i+2]
+    d,c = grid[j+1,i:i+2]
+    return float(a+(b-a)*u+(c-b)*v if u>=v else a+(d-a)*v+(c-d)*u)
+
+
+def material(name, colour, rough, metal=0, glow=False, texture=False):
+    m = bpy.data.materials.new('Transit_'+name)
+    m.use_nodes = True
+    m.use_backface_culling = True
+    nt = m.node_tree
+    bs = nt.nodes.get('Principled BSDF')
+    rgb = tuple((int(colour[i:i+2],16)/255)**2.2 for i in (0,2,4)) + (1,)
+    bs.inputs['Base Color'].default_value = rgb
+    bs.inputs['Roughness'].default_value = rough
+    bs.inputs['Metallic'].default_value = metal
+    if glow:
+        bs.inputs['Emission Color'].default_value = rgb
+        bs.inputs['Emission Strength'].default_value = 1
+    if texture:
+        tex = nt.nodes.new('ShaderNodeTexImage')
+        tex.image = bpy.data.images.load(str(SOURCE/'signs.png'))
+        tex.image.name = 'TransitWayfinding'
+        tex.image.pack()
+        for channel in ('Base Color','Emission Color'):
+            nt.links.new(tex.outputs['Color'],bs.inputs[channel])
+    return m
+
+
+steel = material('Steel','adbdc0',.31,.65)
+graphite = material('Frame','243b49',.38,.38)
+red = material('Bus','bd3039',.29,.23)
+jade = material('Minibus','06846a',.29,.23)
+wood = material('Seat','b87546',.62)
+strip = material('Lighting','ffe4b3',.38,glow=True)
+signs = material('Wayfinding','ffffff',.36,glow=True,texture=True)
+yellow = material('Yellow','ffce38',.62)
+white = material('White','fcf8e4',.64)
+up = Vector((0,0,1))
+
+
+class Batch:
+    def __init__(self, name, origin):
+        self.name, self.origin = name, origin
+        self.vertices, self.faces, self.uv, self.indices, self.mats = [], [], [], [], []
+
+    def quad(self, mat, verts, rect=(0,0,1,1)):
+        n = len(self.vertices)
+        self.vertices.extend(v-self.origin for v in verts)
+        self.faces.append((n,n+1,n+2,n+3))
+        if mat not in self.mats:
+            self.mats.append(mat)
+        self.indices.append(self.mats.index(mat))
+        x,y,X,Y = rect
+        self.uv.extend([(x,y),(X,y),(X,Y),(x,Y)])
+
+    def finish(self):
+        mesh = bpy.data.meshes.new(self.name)
+        mesh.from_pydata(self.vertices,[],self.faces)
+        for m in self.mats:
+            mesh.materials.append(m)
+        mesh.polygons.foreach_set('material_index',np.array(self.indices,dtype=np.int32))
+        uv = mesh.uv_layers.new()
+        uv.data.foreach_set('uv',np.array(self.uv,dtype=np.float32).ravel())
+        mesh.update()
+        obj = bpy.data.objects.new(self.name,mesh)
+        obj.location = self.origin
+        bpy.context.collection.objects.link(obj)
+
+
+def shelter(stop):
+    x,z,w,d = stop['site']
+    a,b = stop['tangent']
+    t, out = Vector((a,-b,0)), Vector((b,a,0))
+    origin = Vector((x,-z,height(x,z)))
+    batch = Batch('Bay_%02d'%stop['id'],origin)
+    accent = jade if stop['mini'] else red
+
+    def point(u,v,h):
+        return origin+t*u+out*v+up*h
+
+    def beam(mat,u,v,h,width,depth,thick):
+        p = [point(u+i*width/2,v+j*depth/2,h+k*thick/2) for k in (-1,1)
+             for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
+            batch.quad(mat,[p[i] for i in face])
+
+    def upright(u,v,top):
+        base = point(u,v,0)
+        h = height(base.x,-base.y)-origin.z-.12
+        beam(steel,u,v,(top+h)/2,.095,.095,top-h)
+        beam(graphite,u,v,h+.24,.14,.14,.48)
+
+    def board(u,v,h,width,thick,region,back=False):
+        x0, y0 = stop['id']%2*1024, stop['id']//2*192
+        l,r,top,bot = region
+        uv = ((x0+l)/2048,1-(y0+bot)/4096,(x0+r)/2048,1-(y0+top)/4096)
+        side = -1 if back else 1
+        batch.quad(signs,[point(u+i*width*side/2,v,h+j*thick/2)
+                          for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))],uv)
+
+    if d>=1:
+        # Cantilevered folded metal roof, fascia, light diffusers, rear guard and slatted seat.
+        beam(graphite,0,0,2.91,w,d,.12)
+        beam(steel,0,0,2.99,w-.05,d-.07,.06)
+        for u in (-w*.41,w*.41):
+            upright(u,d*.36,2.88)
+            beam(steel,u,0,2.79,.095,d-.07,.13)
+        for s in (-1,1):
+            beam(accent,0,s*(d/2-.07),2.79,w,.14,.37)
+            beam(strip,0,s*d*.26,2.837,w*.76,.06,.028)
+            board(0,s*(d/2+.007),2.79,min(w*.84,3.55),.32,(4,1019,4,105),s>0)
+        beam(steel,0,d*.36,.92,w*.82,.07,.07)
+        if w>=4:
+            for j in range(3):
+                beam(wood,0,d*.34-j*.13,.62,w*.64,.115,.075)
+            for u in (-w*.25,w*.25):
+                upright(u,d*.34-.13,.59)
+                beam(graphite,u,d*.34-.13,.54,.09,.44,.09)
+    # Separate public street plate, route enamel and timetable case.
+    u = w*.45 if d>=1 else 0
+    v = -.19*d if d>=1 else 0
+    upright(u,v,2.55)
+    for j,region in enumerate(((11,505,113,183),(523,1013,113,183))):
+        width = min(w,1.38)
+        c = u-width*.46 if d>=1 else 0
+        h = 2.36-j*.28
+        beam(graphite,c,v,h,width,.119,.266)
+        for s in (-1,1):
+            board(c,v+s*.063,h,width-.026,.229,region,s>0)
+    beam(steel,u,v,1.46,.33,.10,.79)
+    beam(accent,u,v-.056,1.77,.30,.03,.12)
+    for j in range(6):
+        beam(graphite,u,v-.053,1.62-.08*j,.245,.016,.017)
+    batch.finish()
+
+
+for stop in layout['stops']:
+    if stop['site']:
+        shelter(stop)
+
+# Split each stroke at the terrain grid boundaries and its NW-SE diagonals.
+# Small tile-local meshes keep half-precision position compression off the paint.
+tiles = {}
+for key,width,mat,lift in [('markings',.145,yellow,.091),('arrows',.21,white,.094)]:
+    for line in layout[key]:
+        for (x,z),(X,Z) in zip(line,line[1:]):
+            dx,dz = X-x,Z-z
+            length = math.hypot(dx,dz)
+            if length<.001:
+                continue
+            tx,tz = -dz/length*width*.5,dx/length*width*.5
+            splits = {0.,1.}
+            for q,r in ((x,X),(z,Z),(x-z,X-Z)):
+                for i in range(math.floor(min(q,r)/2)+1,math.ceil(max(q,r)/2)):
+                    splits.add((2*i-q)/(r-q))
+            tile = math.floor(x/160), math.floor(z/160)
+            if tile not in tiles:
+                tiles[tile] = Batch('Paint_%s_%s'%tile, Vector((tile[0]*160,-tile[1]*160,0)))
+            cuts = sorted(splits)
+            for a,b in zip(cuts,cuts[1:]):
+                if (b-a)*length<.002:
+                    continue
+                pts = []
+                for f,s in [(a,1),(b,1),(b,-1),(a,-1)]:
+                    px,pz = x+dx*f+tx*s,z+dz*f+tz*s
+                    pts.append(Vector((px,-pz,height(px,pz)+lift)))
+                tiles[tile].quad(mat,pts)
+for batch in tiles.values():
+    batch.finish()
+# Continuous beams use local tangent and up axes so sloping runs meet at
+# exactly the same datum. Site the deck above the highest road grade.
+def bar(batch, mat, p, q, width, depth=None):
+    d = (q-p).normalized()
+    side = up.cross(d)
+    if side.length_squared < .00001:
+        side = Vector((1,0,0))
+    side.normalize()
+    normal = d.cross(side)
+    v = [r+side*i*width/2+normal*j*(depth or width)/2 for r in [p,q]
+         for i,j in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
+        batch.quad(mat,[v[i] for i in face])
+
+
+def base(p):
+    return Vector((p[0],-p[1],height(*p)))
+
+
+def group(p):
+    key = math.floor(p.x/140), math.floor(p.y/140)
+    if key not in tiles:
+        tiles[key] = Batch('Quay_%s_%s'%key,Vector((key[0]*140,key[1]*140,0)))
+    return tiles[key]
+
+
+tiles = {}
+teal = material('Canopy','498485',.32,.39)
+porcelain = material('Porcelain','e2e1d4',.49)
+for site in layout['gantries']:
+    origin = base(site['foot'])
+    batch = group(origin)
+    a,b = site['t']
+    forward = Vector((a,-b,0))
+    right = forward.cross(up)
+    top = max(base((origin.x+right.x*i,-origin.y-right.y*i)).z for i in range(10)) + 7.15
+    joint = Vector((origin.x,origin.y,top))
+    bar(batch,graphite,origin-up*.35,origin+up*.55,.66)
+    bar(batch,steel,origin,joint+up*.55,.36)
+    for z in (-.48,.48):
+        bar(batch,steel,joint+up*z,joint+up*z+right*8.78,.14)
+    for i in range(9):
+        x = joint + right*(i*.97)
+        bar(batch,steel,x-up*.48,x+up*.48,.095)
+        bar(batch,steel,x-up*.48,x+up*.48+right*.97,.09)
+    for i,idx in enumerate(site['boards']):
+        c = joint + right*(2.85+i*3.94) - forward*.21
+        bar(batch,graphite,c-right*1.96,c+right*1.96,.22,1.99)
+        corners = [c+right*u*1.93+up*v*.97-forward*.12
+                   for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+        batch.quad(signs,corners,((idx*512+2)/2048,.0005,((idx+1)*512-2)/2048,.062))
+        bar(batch,steel,c+up*1.04,c+up*1.04-forward*.66,.07)
+        bar(batch,strip,c+up-forward*.64-right*.51,c+up-forward*.64+right*.51,.1)
+
+for span in layout['walks']:
+    a,b = base(span['a']),base(span['b'])
+    batch = group(a)
+    w = span['w']
+    top = {32511520:12.7,907227670:11.6,913004386:11.6,1047369147:10.35,174870805:8.72}[span['way']]
+    t = Vector((b.x-a.x,b.y-a.y,0)).normalized()
+    side = up.cross(t)
+    p = Vector((a.x,a.y,top))
+    q = Vector((b.x,b.y,top))
+    if span['bridge']:
+        bar(batch,porcelain,p-t*.06,q+t*.06,w,.51)
+        bar(batch,graphite,p-up*.42,q-up*.42,w*.62,.5)
+        if span['support']:
+            bar(batch,porcelain,a-up*.25,p-up*.46,.87)
+        for s in (-1,1):
+            u,v = [r+side*(w*.5-.09)*s for r in (p,q)]
+            for j in (0.53,.9,1.35):
+                bar(batch,steel,u+up*j,v+up*j,.065)
+            for j in range(4):
+                r = u.lerp(v,j/4)
+                bar(batch,steel,r,r+up*1.38,.068)
+        continue
+    # Twin roof slopes, deep fascia, exposed rafters and warm fluorescent strips.
+    for s in (-1,1):
+        u,v = [r+side*w*.48*s for r in (p,q)]
+        bar(batch,porcelain,u-t*.05,v+t*.05,.16,.32)
+        bar(batch,teal,u+up*.12,v+up*.12,.18,.10)
+        roof = [p+up*.47-t*.05,q+up*.47+t*.05,v+t*.05+up*.14,u-t*.05+up*.14]
+        if s<0:
+            roof.reverse()
+        batch.quad(teal,roof)
+        batch.quad(porcelain,[v-up*.06 for v in reversed(roof)])
+        bar(batch,steel,p+up*.3,u,.12)
+        bar(batch,strip,u.lerp(p,.18)+t*.9,v.lerp(q,.18)-t*.9,.068)
+        if w > 4:
+            leg = u.lerp(p,.1)
+            bar(batch,porcelain,base((leg.x,-leg.y))-up*.28,leg,.26)
+    if w<4:
+        bar(batch,steel,a-up*.18,p+up*.28,.17)
+        for s in (-1,1):
+            bar(batch,steel,p-up*.85,p+side*s*w*.43,.092)
+    bar(batch,porcelain,p+up*.48,q+up*.48,.16,.1)
+
+for span in layout['rails']:
+    a,b = map(base,span)
+    if min(a.z,b.z)<2.7 or abs(a.z-b.z)>.45:
+        continue
+    batch = group(a)
+    for p in (a,b):
+        bar(batch,graphite,p-up*.11,p+up*1.16,.08)
+    for j in (.24,.53,.82,1.15):
+        bar(batch,steel if j==1.15 else graphite,a+up*j,b+up*j,.06 if j==1.15 else .036)
+    bar(batch,porcelain,a,b,.23,.26)
+
+# Clustered, irregular tree crowns with a lower shaded skirt and sunlit new growth.
+rng = random.Random(701)
+bark = material('Bark','726044',.88)
+leaves = [material('Leaves'+str(i),c,.83) for i,c in enumerate(('315d45','4f7951','63934e','799e53'))]
+def crown(batch,centre,radius,phase):
+    rings = []
+    for z,r in [(-.94,.26),(-.42,.9),(.28,1),(.82,.59),(1,.035)]:
+        ring = []
+        for i in range(8):
+            t = phase+i*math.tau/8+z*.35
+            l = radius*r*rng.uniform(.84,1.12)
+            ring.append(centre+Vector((l*math.cos(t),l*math.sin(t),radius*z*.76)))
+        rings.append(ring)
+    for j,(a,b) in enumerate(zip(rings,rings[1:])):
+        for i in range(8):
+            batch.quad(leaves[min(3,max(0,j+rng.choice([-1,0,0])))],[a[i-1],a[i],b[i],b[i-1]])
+    for i in (1,3,5):
+        for a in (list(reversed(rings[0])),rings[-1]):
+            batch.quad(leaves[1],[a[0],a[i],a[i+1],a[i+2]])
+
+count = 0
+for pt in layout['trees']:
+    p = base(pt)
+    if p.z<2.7:
+        continue
+    batch = group(p)
+    h = rng.uniform(4.1,6.3)
+    bar(batch,bark,p-up*.32,p+up*h,.32)
+    for j in range(4):
+        t = j*2.1+rng.random()*.45
+        loc = p+up*(h+j*.29)+Vector((math.cos(t),math.sin(t),0))*(1.35 if j<3 else .15)
+        bar(batch,bark,p+up*(h-1.65),loc,.16)
+        crown(batch,loc,rng.uniform(1.42,2.06),t)
+    count += 1
+print('TREES',count)
+for batch in tiles.values():
+    batch.finish()
+
+bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE/'street_review.blend'))
+bpy.ops.export_scene.gltf(filepath=str(ROOT/'assets/city/roads/roam_streets.glb'), export_format='GLB')

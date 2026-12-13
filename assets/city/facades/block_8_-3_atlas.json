@@ -1,0 +1,102 @@
+{
+  "block": "block_8_-3",
+  "width": 3120,
+  "height": 592,
+  "ppm": 18.0,
+  "albedo": "assets/city/facades/block_8_-3_albedo.png",
+  "pbr": "assets/city/facades/block_8_-3_pbr.png",
+  "emit_color": "assets/city/facades/block_8_-3_emit_color.png",
+  "normal": "assets/city/facades/block_8_-3_normal.png",
+  "buildings": {
+    "B344641652501063C0": {
+      "span_x": 54.793,
+      "span_y": 85.729,
+      "height_z": 15.725,
+      "sides": {
+        "N": "B344641652501063C0:side:N",
+        "S": "B344641652501063C0:side:S",
+        "E": "B344641652501063C0:side:E",
+        "W": "B344641652501063C0:side:W"
+      },
+      "swatches": {
+        "blank": "B344641652501063C0:swatch:blank",
+        "trim": "B344641652501063C0:swatch:trim",
+        "podium_trim": "B344641652501063C0:swatch:podium_trim",
+        "duct": "B344641652501063C0:swatch:duct",
+        "roof": "B344641652501063C0:swatch:roof",
+        "soffit": "B344641652501063C0:swatch:soffit",
+        "skirt": "B344641652501063C0:swatch:skirt"
+      },
+      "podium_h": 16.0,
+      "uv_mode": "projected_heritage"
+    }
+  },
+  "rects": {
+    "B344641652501063C0:side:E": [
+      0.002724,
+      0.509291,
+      0.496955,
+      0.985642
+    ],
+    "B344641652501063C0:side:W": [
+      0.49984,
+      0.509291,
+      0.994071,
+      0.985642
+    ],
+    "B344641652501063C0:side:N": [
+      0.002724,
+      0.017736,
+      0.318429,
+      0.494088
+    ],
+    "B344641652501063C0:side:S": [
+      0.321314,
+      0.017736,
+      0.637019,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:blank": [
+      0.639904,
+      0.387669,
+      0.660096,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:trim": [
+      0.662981,
+      0.387669,
+      0.683173,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:podium_trim": [
+      0.686058,
+      0.387669,
+      0.70625,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:duct": [
+      0.709135,
+      0.387669,
+      0.729327,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:roof": [
+      0.732212,
+      0.387669,
+      0.752404,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:soffit": [
+      0.755288,
+      0.387669,
+      0.775481,
+      0.494088
+    ],
+    "B344641652501063C0:swatch:skirt": [
+      0.778365,
+      0.387669,
+      0.798558,
+      0.494088
+    ]
+  }
+}

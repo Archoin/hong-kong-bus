@@ -1,0 +1,76 @@
+{
+  "id": "B335971632702063C0",
+  "block": "block_-1_-1",
+  "name": "Sheung Wan street frontage 25",
+  "podium_h": 4.6,
+  "swatches": {
+    "blank": "#cba795",
+    "trim": "#963e31",
+    "podium_trim": "#963e31",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#665d54"
+  },
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": false,
+    "window_hoods": true,
+    "ac_density": 0.18
+  },
+  "default_side": {
+    "base_wall": "#cba795",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 4.6,
+        "style": "shopfront",
+        "wall": "#43484b",
+        "glass": "#203747",
+        "frame": "#963e31",
+        "material": "polished_granite",
+        "bay_m": 4.2,
+        "shutter_prob": 0.09,
+        "fascia_h_m": 1.27
+      },
+      {
+        "z0": 4.6,
+        "z1": 10.37,
+        "style": "ribbon",
+        "material": "ceramic_tile",
+        "wall": "#cba795",
+        "glass": "#483f39",
+        "frame": "#963e31",
+        "glass_metal": 0.14,
+        "glass_rough": 0.11,
+        "floor_h_m": 3.19,
+        "bay_m": 2.9,
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.23,
+        "win_y1": 0.8,
+        "spandrel": "#cba795",
+        "ledge": true,
+        "ledge_color": "#963e31",
+        "pilaster_every": 2,
+        "pilaster_w_m": 0.27,
+        "pilaster_color": "#963e31",
+        "lit_prob": 0.52,
+        "top_cornice": "#963e31",
+        "top_cornice_m": 0.36
+      },
+      {
+        "z0": 10.37,
+        "z1": 11.02,
+        "style": "blank",
+        "wall": "#cba795",
+        "frame": "#963e31",
+        "bay_m": 2.2,
+        "lit_prob": 0.04,
+        "top_cornice": "#963e31",
+        "top_cornice_m": 0.24
+      }
+    ]
+  }
+}

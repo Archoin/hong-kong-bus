@@ -1,0 +1,154 @@
+{
+  "id": "B341821660601063C0",
+  "block": "block_5_-3",
+  "name": "Central Pier 2",
+  "uv_mode": "projected_heritage",
+  "relief": {
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "roof": "#c8cfce",
+    "trim": "#e6e8e4",
+    "podium_trim": "#e6e8e4",
+    "blank": "#e6e8e4",
+    "soffit": "#79818a",
+    "skirt": "#404751"
+  },
+  "default_side": {
+    "base_wall": "#323e46",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 2.92,
+        "style": "blank",
+        "wall": "#323e46",
+        "seam_w_m": 2.8,
+        "seam_h_m": 1.45,
+        "top_cornice": "#c2c5b7",
+        "top_cornice_m": 0.32
+      },
+      {
+        "z0": 2.92,
+        "z1": 11.8,
+        "style": "ribbon",
+        "wall": "#e6e8e4",
+        "material": "brushed_aluminum",
+        "spandrel": "#4b7881",
+        "glass": "#254658",
+        "glass_metal": 0.35,
+        "glass_rough": 0.11,
+        "frame": "#e6e8e4",
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.21,
+        "win_y1": 0.84,
+        "bay_m": 3.1,
+        "floor_h_m": 4.45,
+        "lit_prob": 0.74,
+        "ledge": true,
+        "ledge_color": "#e6e8e4",
+        "pilaster_every": 1,
+        "pilaster_w_m": 0.18,
+        "pilaster_color": "#e6e8e4"
+      },
+      {
+        "z0": 11.8,
+        "z1": 12.9,
+        "style": "blank",
+        "wall": "#e6e8e4",
+        "material": "brushed_aluminum",
+        "stripe_color": "#4b7881",
+        "stripe_h_m": 0.14,
+        "stripe_pitch_m": 0.78
+      },
+      {
+        "z0": 12.9,
+        "z1": 19.27,
+        "style": "louver",
+        "wall": "#a2afb7",
+        "bay_m": 2.35,
+        "floor_h_m": 4,
+        "glass": "#3f5961",
+        "frame": "#dce3e6",
+        "lit_prob": 0.15
+      }
+    ]
+  },
+  "marine": true,
+  "bay": 3.1,
+  "glazing_top": 11.8,
+  "sides": {
+    "S": {
+      "base_wall": "#323e46",
+      "zones": [
+        {
+          "z0": 0,
+          "z1": 2.92,
+          "style": "blank",
+          "wall": "#323e46",
+          "seam_w_m": 2.8,
+          "seam_h_m": 1.45,
+          "top_cornice": "#c2c5b7",
+          "top_cornice_m": 0.32
+        },
+        {
+          "z0": 2.92,
+          "z1": 11.8,
+          "style": "ribbon",
+          "wall": "#e6e8e4",
+          "material": "brushed_aluminum",
+          "spandrel": "#4b7881",
+          "glass": "#254658",
+          "glass_metal": 0.35,
+          "glass_rough": 0.11,
+          "frame": "#e6e8e4",
+          "sub_mullions": 2,
+          "transom": true,
+          "win_y0": 0.21,
+          "win_y1": 0.84,
+          "bay_m": 3.1,
+          "floor_h_m": 4.45,
+          "lit_prob": 0.74,
+          "ledge": true,
+          "ledge_color": "#e6e8e4",
+          "pilaster_every": 1,
+          "pilaster_w_m": 0.18,
+          "pilaster_color": "#e6e8e4",
+          "signboard": {
+            "zh": "中環二號碼頭",
+            "en": "CENTRAL PIER 2",
+            "bg": "#0d3d51",
+            "color": "#fff6cd",
+            "font": "heiti",
+            "glow": true,
+            "u0": 0.32,
+            "u1": 0.67,
+            "z0": 6.4,
+            "z1": 8.7
+          }
+        },
+        {
+          "z0": 11.8,
+          "z1": 12.9,
+          "style": "blank",
+          "wall": "#e6e8e4",
+          "material": "brushed_aluminum",
+          "stripe_color": "#4b7881",
+          "stripe_h_m": 0.14,
+          "stripe_pitch_m": 0.78
+        },
+        {
+          "z0": 12.9,
+          "z1": 19.27,
+          "style": "louver",
+          "wall": "#a2afb7",
+          "bay_m": 2.35,
+          "floor_h_m": 4,
+          "glass": "#3f5961",
+          "frame": "#dce3e6",
+          "lit_prob": 0.15
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "B343671655701063C0",
+  "block": "block_7_-3",
+  "name": "Central Pier 4",
+  "uv_mode": "projected_heritage",
+  "relief": {
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "roof": "#c8cfce",
+    "trim": "#e9dcbb",
+    "podium_trim": "#e9dcbb",
+    "blank": "#e9dcbb",
+    "soffit": "#79818a",
+    "skirt": "#404751"
+  },
+  "default_side": {
+    "base_wall": "#323e46",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 2.92,
+        "style": "blank",
+        "wall": "#323e46",
+        "seam_w_m": 2.8,
+        "seam_h_m": 1.45,
+        "top_cornice": "#c2c5b7",
+        "top_cornice_m": 0.32
+      },
+      {
+        "z0": 2.92,
+        "z1": 12.7,
+        "style": "ribbon",
+        "wall": "#e9dcbb",
+        "material": "brushed_aluminum",
+        "spandrel": "#345561",
+        "glass": "#254658",
+        "glass_metal": 0.35,
+        "glass_rough": 0.11,
+        "frame": "#e9dcbb",
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.21,
+        "win_y1": 0.84,
+        "bay_m": 3.3,
+        "floor_h_m": 4.45,
+        "lit_prob": 0.74,
+        "ledge": true,
+        "ledge_color": "#e9dcbb",
+        "pilaster_every": 1,
+        "pilaster_w_m": 0.18,
+        "pilaster_color": "#e9dcbb"
+      },
+      {
+        "z0": 12.7,
+        "z1": 13.799999999999999,
+        "style": "blank",
+        "wall": "#e9dcbb",
+        "material": "brushed_aluminum",
+        "stripe_color": "#345561",
+        "stripe_h_m": 0.14,
+        "stripe_pitch_m": 0.78
+      },
+      {
+        "z0": 13.799999999999999,
+        "z1": 16.01,
+        "style": "louver",
+        "wall": "#a2afb7",
+        "bay_m": 2.35,
+        "floor_h_m": 4,
+        "glass": "#3f5961",
+        "frame": "#dce3e6",
+        "lit_prob": 0.15
+      }
+    ]
+  },
+  "marine": true,
+  "bay": 3.3,
+  "glazing_top": 12.7,
+  "sides": {
+    "S": {
+      "base_wall": "#323e46",
+      "zones": [
+        {
+          "z0": 0,
+          "z1": 2.92,
+          "style": "blank",
+          "wall": "#323e46",
+          "seam_w_m": 2.8,
+          "seam_h_m": 1.45,
+          "top_cornice": "#c2c5b7",
+          "top_cornice_m": 0.32
+        },
+        {
+          "z0": 2.92,
+          "z1": 12.7,
+          "style": "ribbon",
+          "wall": "#e9dcbb",
+          "material": "brushed_aluminum",
+          "spandrel": "#345561",
+          "glass": "#254658",
+          "glass_metal": 0.35,
+          "glass_rough": 0.11,
+          "frame": "#e9dcbb",
+          "sub_mullions": 2,
+          "transom": true,
+          "win_y0": 0.21,
+          "win_y1": 0.84,
+          "bay_m": 3.3,
+          "floor_h_m": 4.45,
+          "lit_prob": 0.74,
+          "ledge": true,
+          "ledge_color": "#e9dcbb",
+          "pilaster_every": 1,
+          "pilaster_w_m": 0.18,
+          "pilaster_color": "#e9dcbb",
+          "signboard": {
+            "zh": "中環四號碼頭",
+            "en": "CENTRAL PIER 4",
+            "bg": "#0d3d51",
+            "color": "#fff6cd",
+            "font": "heiti",
+            "glow": true,
+            "u0": 0.32,
+            "u1": 0.67,
+            "z0": 6.4,
+            "z1": 8.7
+          }
+        },
+        {
+          "z0": 12.7,
+          "z1": 13.799999999999999,
+          "style": "blank",
+          "wall": "#e9dcbb",
+          "material": "brushed_aluminum",
+          "stripe_color": "#345561",
+          "stripe_h_m": 0.14,
+          "stripe_pitch_m": 0.78
+        },
+        {
+          "z0": 13.799999999999999,
+          "z1": 16.01,
+          "style": "louver",
+          "wall": "#a2afb7",
+          "bay_m": 2.35,
+          "floor_h_m": 4,
+          "glass": "#3f5961",
+          "frame": "#dce3e6",
+          "lit_prob": 0.15
+        }
+      ]
+    }
+  }
+}

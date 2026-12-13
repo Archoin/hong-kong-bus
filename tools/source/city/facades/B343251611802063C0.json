@@ -1,0 +1,120 @@
+{
+  "id": "B343251611802063C0",
+  "block": "block_6_2",
+  "name": "Pedestrian concourse",
+  "uv_mode": "projected_heritage",
+  "podium_h": 5.7,
+  "swatches": {
+    "blank": "#c8bca8",
+    "trim": "#dacad4",
+    "podium_trim": "#dacad4",
+    "roof": "#aab1b6",
+    "duct": "#75828b",
+    "soffit": "#747d85",
+    "skirt": "#686d71"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "ac_density": 0,
+    "roof_equipment": false
+  },
+  "default_side": {
+    "base_wall": "#c8bca8",
+    "zones": [
+      {
+        "z0": 0.0,
+        "z1": 5.7,
+        "style": "curtain_wall",
+        "material": "brushed_aluminum",
+        "wall": "#c8bca8",
+        "glass": "#284052",
+        "frame": "#dacad4",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 5.7,
+        "bay_m": 2.5,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0.49,
+        "side_margin_m": 0.0,
+        "pilaster_every": 2,
+        "pilaster_w_m": 0.48,
+        "pilaster_color": "#abb0ac"
+      },
+      {
+        "z0": 5.7,
+        "z1": 7.25,
+        "style": "blank",
+        "material": "brushed_aluminum",
+        "wall": "#b8b4a7",
+        "glass": "#284052",
+        "frame": "#dacad4",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 2,
+        "bay_m": 2,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0,
+        "side_margin_m": 0.0
+      },
+      {
+        "z0": 7.25,
+        "z1": 19.7,
+        "style": "curtain_wall",
+        "material": "brushed_aluminum",
+        "wall": "#c8bca8",
+        "glass": "#284052",
+        "frame": "#99a3a9",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 4.1,
+        "bay_m": 2,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.72,
+        "win_x_pad": 0.032,
+        "lit_prob": 0.55,
+        "side_margin_m": 0.0
+      },
+      {
+        "z0": 19.7,
+        "z1": 22.15,
+        "style": "louver",
+        "material": "brushed_aluminum",
+        "wall": "#647887",
+        "glass": "#284052",
+        "frame": "#b7c5cb",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 2.1,
+        "bay_m": 2.7,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0.03,
+        "side_margin_m": 0.0
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

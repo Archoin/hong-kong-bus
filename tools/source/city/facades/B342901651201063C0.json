@@ -1,0 +1,52 @@
+{
+  "id": "B342901651201063C0",
+  "block": "block_6_-2",
+  "name": "Promenade pavilion",
+  "uv_mode": "projected_heritage",
+  "relief": {
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "roof": "#9cafaa",
+    "trim": "#cad9d5",
+    "podium_trim": "#cad9d5",
+    "blank": "#cad9d5",
+    "soffit": "#79818a",
+    "skirt": "#404751"
+  },
+  "default_side": {
+    "base_wall": "#656963",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 0.36,
+        "style": "blank",
+        "wall": "#656963"
+      },
+      {
+        "z0": 0.36,
+        "z1": 4.35,
+        "style": "curtain_wall",
+        "wall": "#acbac1",
+        "glass": "#265466",
+        "frame": "#586675",
+        "material": "brushed_aluminum",
+        "bay_m": 2.2,
+        "lit_prob": 0.72,
+        "win_y0": 0.05,
+        "win_y1": 0.93
+      },
+      {
+        "z0": 4.35,
+        "z1": 5.42,
+        "style": "blank",
+        "wall": "#dde1df",
+        "seam_w_m": 1.2,
+        "material": "brushed_aluminum",
+        "stripe_color": "#437b81",
+        "stripe_h_m": 0.15,
+        "stripe_pitch_m": 1
+      }
+    ]
+  }
+}

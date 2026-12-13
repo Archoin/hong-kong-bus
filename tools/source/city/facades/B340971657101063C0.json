@@ -1,0 +1,47 @@
+{
+  "id": "B340971657101063C0",
+  "block": "block_4_-3",
+  "name": "Man Fai Street public conveniences",
+  "uv_mode": "projected_heritage",
+  "relief": {
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "roof": "#ccbaa9",
+    "trim": "#dac5aa",
+    "podium_trim": "#dac5aa",
+    "blank": "#dac5aa",
+    "soffit": "#79818a",
+    "skirt": "#404751"
+  },
+  "default_side": {
+    "base_wall": "#b28a78",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 2.9,
+        "style": "blank",
+        "wall": "#b28a78",
+        "material": "ceramic_tile",
+        "seam_w_m": 1.3
+      },
+      {
+        "z0": 2.9,
+        "z1": 4.2,
+        "style": "slot",
+        "wall": "#e5d4b9",
+        "bay_m": 1.2,
+        "glass": "#2c383d",
+        "lit_prob": 0.65
+      },
+      {
+        "z0": 4.2,
+        "z1": 7.76,
+        "style": "blank",
+        "wall": "#efe7d5",
+        "material": "ceramic_tile",
+        "top_cornice": "#b27c6a"
+      }
+    ]
+  }
+}

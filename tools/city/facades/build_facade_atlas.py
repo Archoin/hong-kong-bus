@@ -622,6 +622,31 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
             for mp in (0.33, 0.67):
                 cv.line_v(ox0 + open_w * mp, arch_cy, yb - plinth_h * 0.45, frame_rgb, thickness=max(1, int(round(0.09 * ppm))), rough=0.38, metal=0.35, h_val=122)
 
+    elif kind == "porthole":
+        # Pressed aluminium panels, raised gasket, recessed circular pane.
+        cols = int(zone["columns"])
+        rows = int(zone["floors"])
+        dx, dy = (zx1 - zx0) / cols, (yb - yt) / rows
+        radius = min(dx * .44, dy * .42, zone["diameter_m"] * ppm * .5)
+        for row in range(rows):
+            y = yt + (row + .5) * dy
+            for col in range(cols):
+                x = zx0 + (col + .5) * dx
+                intensity, tint = pick_night_room(rng, "office", lit_prob)
+                for scale, color, rough, metal, height in (
+                    (1.0, frame_rgb, .32, .6, 195),
+                    (.91, (26, 34, 41), .53, .14, 118),
+                    (.83, mul_rgb(glass_rgb, rng.uniform(.77, 1.18)), glass_rough, glass_metal, 52),
+                ):
+                    r = radius * scale
+                    bounds = (x-r, y-r, x+r, y+r)
+                    pane = scale == .83
+                    cv.da.ellipse(bounds, fill=color)
+                    cv.dp.ellipse(bounds, fill=(f255(rough), f255(metal), f255(intensity) if pane else 0))
+                    cv.dh.ellipse(bounds, fill=height)
+                    if pane:
+                        cv.de.ellipse(bounds, fill=tint)
+                        cv.da.arc(bounds, 204, 321, fill=lerp_rgb(color, frame_rgb, .25), width=1)
     elif kind == "arched":
         # Edwardian arched multi-pane heritage windows with cream stone architraves & keystones
         floor_h = float(zone.get("floor_h_m", 4.2))
@@ -954,7 +979,10 @@ def render_swatch(rgb_hex: str, rough=0.88, metal=0.0, seams=False, size=64) -> 
 
 def pack_rects(items: list[tuple[str, SurfaceCanvas]], pad: int = 8) -> tuple[int, int, dict[str, tuple[int, int, int, int]]]:
     ordered = sorted(items, key=lambda kv: (-kv[1].h, -kv[1].w))
-    for atlas_w in (2048, 4096, 8192):
+    # A single tall tower used to reserve a whole 4096-square texture on
+    # every channel. Scan shelf widths and trim both axes to GPU block boundaries.
+    candidates = []
+    for atlas_w in range(128, 8193, 64):
         x = pad
         y = pad
         row_h = 0
@@ -972,11 +1000,12 @@ def pack_rects(items: list[tuple[str, SurfaceCanvas]], pad: int = 8) -> tuple[in
             x += cv.w + pad
             row_h = max(row_h, cv.h)
         total_h = y + row_h + pad
-        if ok and total_h <= atlas_w:
-            atlas_h = 512
-            while atlas_h < total_h:
-                atlas_h *= 2
-            return atlas_w, atlas_h, placed
+        if ok and total_h <= 8192:
+            width = max(u + w + pad for u, v, w, h in placed.values())
+            w, h = ((length + 15) // 16 * 16 for length in (width, total_h))
+            candidates.append((w, h, placed))
+    if candidates:
+        return min(candidates, key=lambda v: (max(v[:2]) > 4096, v[0]*v[1], max(v[:2])))
     raise RuntimeError("Atlas overflowed 8192x8192; lower ppm")
 
 
@@ -1052,6 +1081,11 @@ def main():
             "uv_mode": spec.get("uv_mode", "standard"),
         }
 
+        if "elevation_axes" in spec:
+            axes = spec["elevation_axes"]
+            b_entry["angle_deg"] = axes["angle_deg"]
+            span_x, span_y = axes["dimensions_m"]
+            b_entry["shaft_only"] = axes.get("shaft_only", False)
         side_specs = spec.get("sides", {})
         for d in ("N", "S", "E", "W"):
             sspec = side_specs.get(d, spec.get("default_side", {"base_wall": "#c4bfb4", "zones": []}))

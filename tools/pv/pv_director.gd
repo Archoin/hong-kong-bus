@@ -1,13 +1,13 @@
 extends SceneTree
 
-# Deterministic GPU PV Director for Neon Bus: Hong Kong (香港小巴飞车).
+# Deterministic GPU PV Director for Neon Bus: Hong Kong (香港小巴飛車).
 # Executes modular Free Roam PBR + Tilt-Shift shots from storyboard.json,
 # writes numbered frames at fixed timestep, exports SFX event timings,
 # and supports --validate (clearance sweep + visible block ranking).
 #
 # Usage:
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/pv/pv_director.gd -- \
-#     --storyboard=tools/pv/storyboard.json --shot=01_botw_reveal --fps=30 --width=1280 --height=720
+#     --storyboard=tools/pv/storyboard.json --shot=01_botw_harbour_reveal --fps=30 --width=1280 --height=720
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/pv/pv_director.gd -- --validate
 
 const D = preload("res://scripts/district.gd")
@@ -17,13 +17,13 @@ const CameraRigScript = preload("res://tools/pv/pv_camera_rig.gd")
 
 class GameShim:
 	extends Node3D
-	var state := "race"
+	var state := "roam"
 	var player: Minibus
 
 var storyboard_path := "res://tools/pv/storyboard.json"
 var only_shot := ""
 var out_dir := "res://captures/pv"
-var fps := 30
+var fps := 60
 var width := 1280
 var height := 720
 var validate_only := false
@@ -36,6 +36,7 @@ var blocks_root: Node3D
 var render: RenderModes
 var bus: Minibus
 var trams: AmbientTrams
+var traffic := preload("res://tools/pv/pv_traffic.gd").new()
 var cam: Camera3D
 var game_shim: GameShim
 var stops: Array[BusStopVisual] = []
@@ -122,6 +123,14 @@ func _setup_world():
 	bus.controlled = false
 	bus.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	world.add_child(bus)
+	bus.set_physics_process(false) # The fixed-step driver owns door, wheels and suspension.
+	# Include lettering in the opaque pass sampled by the tilt-shift shader.
+	for label in bus.find_children("*", "Label3D", true, false):
+		label.alpha_cut = Label3D.ALPHA_CUT_DISCARD
+		label.alpha_scissor_threshold = .4
+	bus.route_display.position.z = -2.355
+	bus.route_display.pixel_size = .0052
+	bus.rear_label.pixel_size = .00435
 	bus.reset_at(D.SPAWN_POSITION, D.SPAWN_HEADING)
 	bus.apply_livery(Color("c43d38"), 19)
 	render.player_anchor = bus
@@ -132,8 +141,10 @@ func _setup_world():
 
 	trams = AmbientTrams.new()
 	trams.game = game_shim
-	trams.set_physics_process(false) # Stepped manually at fixed dt for determinism
+	trams.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	world.add_child(trams)
+	trams.set_physics_process(false) # Stepped manually at fixed dt for determinism
+	world.add_child(traffic)
 
 	for i in D.STOP_POS.size():
 		var stop := BusStopVisual.new()
@@ -148,6 +159,7 @@ func _setup_world():
 		stops.append(stop)
 
 	cam = Camera3D.new()
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	cam.near = 0.2
 	cam.far = 16000.0
 	cam.fov = 56.0
@@ -179,17 +191,33 @@ func _reset_trams(shot_cfg: Dictionary):
 	for i in trams.fleet.size():
 		var entry: Dictionary = trams.fleet[i]
 		var frac := float(tram_offsets[i % tram_offsets.size()])
-		entry.travel = fposmod(entry.length * frac, entry.length)
+		entry.pv_start = fposmod(entry.length * frac, entry.length)
+		entry.travel = entry.pv_start
 		entry.speed = 7.2
 		entry.dwell = 0.0
-		trams.place(entry)
+		_place_tram(entry)
 
-func _step_trams(dt: float):
+func _tram_point(entry: Dictionary, station: float) -> Vector3:
+	var distances: Array = entry.distances
+	var i := clampi(distances.bsearch(station), 1, distances.size()-1)
+	var u := clampf((station-distances[i-1]) / maxf(.001, distances[i]-distances[i-1]), 0, 1)
+	return entry.points[i-1].lerp(entry.points[i], u)
+
+func _place_tram(entry: Dictionary):
+	# The raw polyline has very short segments at turnouts. Orient along
+	# the chord between both axles to keep a rigid car through each bend.
+	var a := _tram_point(entry, entry.travel - 1.9)
+	var b := _tram_point(entry, entry.travel + 1.9)
+	entry.body.position = (a+b)*.5
+	if a.distance_squared_to(b) > .01:
+		entry.body.look_at(b, Vector3.UP)
+
+func _step_trams(t: float):
 	if trams == null:
 		return
 	for entry in trams.fleet:
-		entry.travel = fposmod(entry.travel + 7.2 * dt, entry.length)
-		trams.place(entry)
+		entry.travel = fposmod(entry.pv_start + 7.2 * t, entry.length)
+		_place_tram(entry)
 
 func _clear_walkers():
 	for w in active_walkers:
@@ -202,8 +230,17 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 		return
 	var kinds := ["commuter", "sightseer", "regular", "party", "commuter", "regular"]
 	var kind: String = kinds[rider_index % kinds.size()]
-	var p := BusStopVisual.person(rider_index % 6, kind)
-	world.add_child(p)
+	# Move the actual front rider out of the queue so the remaining riders
+	# keep their positions, outfits and accessories during the shot.
+	var p: Node3D
+	if boarding and stop_idx < stops.size() and stops[stop_idx].people.get_child_count() > 0:
+		p = stops[stop_idx].people.get_child(-1)
+		p.reparent(world, true)
+		stops[stop_idx].last_count -= 1
+	else:
+		p = BusStopVisual.person(rider_index % 6, kind)
+		world.add_child(p)
+		p.global_position = D.stop_curb_position(stop_idx)
 	var curb: Vector3 = D.stop_curb_position(stop_idx)
 	curb.y = D.road_height(curb) + 0.14
 	var tangent: Vector3 = D.stop_tangent(stop_idx).normalized()
@@ -215,13 +252,13 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 	var mid_pos: Vector3
 	var end_pos: Vector3
 	if boarding:
-		start_pos = curb + tangent * (float(rider_index % 4) * 0.65 - 1.0) + outward * 0.45
+		start_pos = p.global_position
 		start_pos.y = D.road_height(start_pos) + 0.14
 		mid_pos = curb.lerp(door, 0.55)
 		end_pos = door
 	else:
 		start_pos = door
-		mid_pos = curb + tangent * (float(rider_index % 3) * 0.45 - 0.3)
+		mid_pos = curb + tangent * (float(rider_index % 3) * 0.4 + 1.0)
 		mid_pos.y = D.road_height(mid_pos) + 0.14
 		end_pos = mid_pos + tangent * (2.6 + float(rider_index) * 0.5) + outward * 0.55
 		end_pos.y = D.road_height(end_pos) + 0.14
@@ -237,16 +274,6 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 		"duration": 0.85 if boarding else 1.85,
 		"phase": float(rider_index) * 1.3,
 	})
-
-	# Visually trim queue count when boarding
-	if boarding and stop_idx < stops.size():
-		var cur_count := maxi(0, stops[stop_idx].last_count - 1)
-		var q := []
-		for k in cur_count:
-			q.append({"id": stop_idx * 100 + k + rider_index + 1, "kind": kinds[(k + 1) % kinds.size()], "reserved_for": -1})
-		stops[stop_idx].update_display(cur_count, 0, false, q)
-		stops[stop_idx].sign_label.visible = false
-		stops[stop_idx].booking_marker.visible = false
 
 func _step_walkers(dt: float):
 	var keep: Array[Dictionary] = []
@@ -306,14 +333,13 @@ func _settle_shot(hour_val: float, wet_val: float, optics: Dictionary):
 	for _w in 24:
 		await process_frame
 
-func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_pos: Vector3, look_pos: Vector3) -> Dictionary:
+func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_pos: Vector3, anchor: Vector3) -> Dictionary:
 	# 1. Sweep camera sightline from target/bus to camera position
 	var q := PhysicsShapeQueryParameters3D.new()
 	var sphere := SphereShape3D.new()
 	sphere.radius = 0.55
 	q.shape = sphere
 	q.collision_mask = 1
-	var anchor := bus_pos + Vector3(0.0, 2.2, 0.0)
 	q.transform = Transform3D(Basis.IDENTITY, anchor)
 	q.motion = cam_pos - anchor
 	var fracs := space.cast_motion(q)
@@ -327,14 +353,18 @@ func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_po
 	q_pt.collision_mask = 1
 	q_pt.transform = Transform3D(Basis.IDENTITY, cam_pos)
 	var cam_inside := not space.intersect_shape(q_pt, 1).is_empty()
+	for tram in trams.fleet:
+		var local: Vector3 = tram.body.to_local(cam_pos)
+		if absf(local.x) < 1.4 and absf(local.z) < 4.15 and local.y < 4.95:
+			cam_inside = true
 
-	# 3. Check inset bus hull overlap against walls/buildings (layer 1)
+	# 3. Full gameplay hull footprint, with a small gap to the driving surface.
 	var q_bus := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(2.0, 1.8, 4.8)
+	box.size = Vector3(2.5, 2.37, 5.9)
 	q_bus.shape = box
 	q_bus.collision_mask = 1
-	q_bus.transform = Transform3D(bus.global_transform.basis, bus_pos + Vector3(0.0, 1.85, 0.0))
+	q_bus.transform = Transform3D(bus.global_transform.basis, bus_pos + Vector3(0.0, 1.54, 0.0))
 	var bus_hits := space.intersect_shape(q_bus, 2)
 	var bus_wall_hit := false
 	for h in bus_hits:
@@ -347,14 +377,34 @@ func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_po
 		"cam_clearance_frac": fracs[0],
 		"cam_inside": cam_inside,
 		"bus_wall_hit": bus_wall_hit,
+		"tram_hit": _tram_overlap(bus_pos),
+
 	}
 
-func _visible_blocks(cam_pos: Vector3, cam_fwd: Vector3) -> Array[Dictionary]:
+# The trams are manually animated, so a physics query between ticks would
+# see their old transforms. Test both oriented rectangles on their four axes.
+func _tram_overlap(pos: Vector3) -> bool:
+	for tram in trams.fleet:
+		var body: Node3D = tram.body
+		var delta := body.position - pos
+		if absf(delta.y) > 3.5 or delta.length_squared() > 64: continue
+		var a := bus.basis
+		var b := body.basis
+		var separated := false
+		for axis: Vector3 in [a.x, a.z, b.x, b.z]:
+			var radius := 1.25*absf(a.x.dot(axis)) + 3.05*absf(a.z.dot(axis)) + 1.12*absf(b.x.dot(axis)) + 3.88*absf(b.z.dot(axis))
+			if absf(delta.dot(axis)) > radius:
+				separated = true
+				break
+		if not separated: return true
+	return false
+
+func _visible_blocks(cam_pos: Vector3, cam_fwd: Vector3, reach: float) -> Array[Dictionary]:
 	var hits: Array[Dictionary] = []
 	for b in block_nodes:
 		var delta: Vector3 = b.center - cam_pos
 		var dist := delta.length()
-		if dist < 320.0:
+		if dist < reach:
 			var facing := delta.normalized().dot(cam_fwd)
 			if dist < 90.0 or facing > 0.25:
 				hits.append({"name": b.name, "dist": dist})
@@ -392,7 +442,8 @@ func run_director():
 		var driver := BusDriverScript.new()
 		if not driver.setup(shot_cfg.get("route", {}), duration):
 			push_error("PvDirector: failed to build route for shot " + shot_id)
-			continue
+			quit(1)
+			return
 
 		var rig := CameraRigScript.new()
 		rig.setup(shot_cfg)
@@ -404,6 +455,7 @@ func run_director():
 			bool(shot_cfg.get("show_stop_halos", false))
 		)
 		_reset_trams(shot_cfg)
+		traffic.reset(shot_cfg.get("traffic", []))
 
 		if shot_cfg.has("route_display"):
 			bus.set_route_display(str(shot_cfg["route_display"]))
@@ -411,31 +463,49 @@ func run_director():
 			bus.set_route_display("中環 · 西營盤")
 
 		if validate_only:
-			var dt := 0.2
+			var dt := 1.0 / fps
 			var steps := int(ceilf(duration / dt))
 			var cam_inside_count := 0
 			var cam_blocked_count := 0
 			var bus_hit_count := 0
+			var tram_hit_count := 0
+			var traffic_hits := 0
 			var issues := []
 			var space := world.get_world_3d().direct_space_state
 			for s_i in steps + 1:
 				var t := minf(float(s_i) * dt, duration)
 				var bst := driver.apply_to_bus(bus, t, dt)
+				traffic.seek(t)
 				var cst := rig.evaluate(t, dt, bst)
 				cam.position = cst.pos
 				if cam.position.distance_to(cst.look) > 0.1:
 					cam.look_at(cst.look, Vector3.UP)
-				var clr := _check_clearance(space, bst.pos, cst.pos, cst.look)
+				_step_trams(t)
+				# The skyline insert is framed on the tower, with the bus
+				# behind the piers. Driving shots must keep the bus visible.
+				var target: Vector3 = bst.pos + Vector3.UP * 2.2
+				if shot_cfg.has("sightline_target"):
+					var marker: Array = shot_cfg.sightline_target
+					target = Vector3(marker[0], marker[1], marker[2])
+				var clr := _check_clearance(space, bst.pos, cst.pos, target)
+				var conflict := traffic.check(bus, cst.pos, space)
+				if conflict != "":
+					traffic_hits += 1
+					issues.append({"t": snapped(t,.01), "issue": conflict})
 				if clr.cam_inside:
 					cam_inside_count += 1
 					issues.append({"t": snapped(t, 0.01), "issue": "cam_inside_collider", "cam": [snapped(cst.pos.x, 0.1), snapped(cst.pos.y, 0.1), snapped(cst.pos.z, 0.1)]})
 				if clr.cam_blocked:
 					cam_blocked_count += 1
+					issues.append({"t": snapped(t,.01), "issue": "cam_occluded", "cam": str(cst.pos), "target": str(target)})
+				if clr.tram_hit:
+					tram_hit_count += 1
+					issues.append({"t": snapped(t,.01), "issue": "tram_overlap", "bus": str(bst.pos)})
 				if clr.bus_wall_hit:
 					bus_hit_count += 1
 					issues.append({"t": snapped(t, 0.01), "issue": "bus_wall_overlap", "bus": [snapped(bst.pos.x, 0.1), snapped(bst.pos.y, 0.1), snapped(bst.pos.z, 0.1)]})
 				var cam_fwd: Vector3 = (Vector3(cst.look) - Vector3(cst.pos)).normalized()
-				for hb in _visible_blocks(cst.pos, cam_fwd):
+				for hb in _visible_blocks(cst.pos, cam_fwd, 1450.0 if shot_cfg.has("sightline_target") else 320.0):
 					if not block_scores.has(hb.name):
 						block_scores[hb.name] = {"frames": 0, "min_dist": 9999.0, "shots": []}
 					block_scores[hb.name].frames += 1
@@ -446,12 +516,15 @@ func run_director():
 				"duration": duration,
 				"route_length_m": snapped(driver.total_length, 0.1),
 				"samples": steps + 1,
+				"sightline_target": shot_cfg.get("sightline_target", "bus"),
 				"cam_inside_samples": cam_inside_count,
 				"cam_occluded_samples": cam_blocked_count,
 				"bus_wall_samples": bus_hit_count,
+				"tram_samples": tram_hit_count,
+				"traffic_samples": traffic_hits,
 				"issues": issues.slice(0, 12),
 			}
-			print("VALIDATE shot=", shot_id, " route_m=", snapped(driver.total_length, 0.1), " cam_inside=", cam_inside_count, " cam_occluded=", cam_blocked_count, " bus_hits=", bus_hit_count)
+			print("VALIDATE shot=", shot_id, " route_m=", snapped(driver.total_length, 0.1), " cam_inside=", cam_inside_count, " cam_occluded=", cam_blocked_count, " bus_hits=", bus_hit_count, " tram_hits=", tram_hit_count, " traffic_hits=", traffic_hits)
 			continue
 
 		# --- GPU Render Pass ---
@@ -483,6 +556,7 @@ func run_director():
 
 		for f in total_frames:
 			var t := float(f) * dt
+			traffic.seek(t)
 			var bst := driver.apply_to_bus(bus, t, dt)
 			var cst := rig.evaluate(t, dt, bst)
 
@@ -496,7 +570,7 @@ func run_director():
 					_spawn_walker(false, int(ev.stop_idx), int(ev.index))
 
 			_step_walkers(dt)
-			_step_trams(dt)
+			_step_trams(t)
 
 			render.hour = cst.hour
 			render.wet = cst.wet
@@ -519,15 +593,28 @@ func run_director():
 			var img := root.get_texture().get_image()
 			if img.get_width() != width or img.get_height() != height:
 				img.resize(width, height, Image.INTERPOLATE_LANCZOS)
+			var save_error: Error
 			if preview_stills:
-				img.save_png("%s/still_%04d.png" % [shot_dir, f])
+				save_error = img.save_png("%s/still_%04d.png" % [shot_dir, f])
 			elif save_jpg:
-				img.save_jpg("%s/frame_%05d.jpg" % [shot_dir, f], jpg_quality)
+				save_error = img.save_jpg("%s/frame_%05d.jpg" % [shot_dir, f], jpg_quality)
 			else:
-				img.save_png("%s/frame_%05d.png" % [shot_dir, f])
+				save_error = img.save_png("%s/frame_%05d.png" % [shot_dir, f])
+
+			if save_error != OK:
+				push_error("Could not write frame %s/%d (%s)" % [shot_id, f, error_string(save_error)])
+				quit(1)
+				return
 
 		# Save shot metadata & audio SFX timestamps
+		if preview_stills:
+			print("STILLS_DONE ", shot_id)
+			continue
 		var meta_file := FileAccess.open("%s/meta.json" % shot_dir, FileAccess.WRITE)
+		if meta_file == null:
+			push_error("Could not write metadata for " + shot_id)
+			quit(1)
+			return
 		meta_file.store_string(JSON.stringify({
 			"id": shot_id,
 			"fps": fps,
@@ -557,6 +644,10 @@ func run_director():
 		ranked.sort_custom(func(a, b): return a.score > b.score)
 
 		var rep := FileAccess.open("%s/validation_report.json" % abs_out, FileAccess.WRITE)
+		if rep == null:
+			push_error("Could not save clearance report in " + abs_out)
+			quit(1)
+			return
 		rep.store_string(JSON.stringify({
 			"storyboard": storyboard_path,
 			"shots": validation_results,
@@ -565,4 +656,9 @@ func run_director():
 		rep.close()
 		print("VALIDATION_SAVED ", "%s/validation_report.json" % abs_out, " blocks=", ranked.size())
 
+
+	# Release probes and cached render targets before shutting down Metal.
+	world.queue_free()
+	await process_frame
+	await process_frame
 	quit(0)

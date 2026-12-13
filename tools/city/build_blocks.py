@@ -43,8 +43,10 @@ def _build_gltf_pbr_material(block_name: str, layout: dict):
 
     # Convert our atlas PBR (R=Rough, G=Metal, B=Emit) -> glTF-standard ORM (R=1.0, G=Rough, B=Metal)
     src_pbr = bpy.data.images.load(str(ROOT / layout["pbr"]))
+    src_pbr.colorspace_settings.name = "Non-Color"
     w, h = src_pbr.size
-    pix = np.array(src_pbr.pixels[:], dtype=np.float32).reshape((h, w, 4))
+    pix = np.empty((h, w, 4), dtype=np.float32)
+    src_pbr.pixels.foreach_get(pix.ravel())
     orm = np.ones((h, w, 4), dtype=np.float32)
     orm[:, :, 0] = 1.0            # R = Occlusion
     orm[:, :, 1] = pix[:, :, 0]   # G = Roughness (from source R)
@@ -53,8 +55,8 @@ def _build_gltf_pbr_material(block_name: str, layout: dict):
     bpy.data.images.remove(src_pbr)
 
     img_orm = bpy.data.images.new(f"{block_name}_orm", width=w, height=h, alpha=False)
-    img_orm.pixels.foreach_set(orm.ravel())
     img_orm.colorspace_settings.name = "Non-Color"
+    img_orm.pixels.foreach_set(orm.ravel())
     img_orm.pack()
 
     tex_orm = nt.nodes.new("ShaderNodeTexImage")
@@ -111,7 +113,10 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
 
     for row in manifest["buildings"]:
         bid = row["id"]
-        verts, faces, is_skirt, bounds, base_z = build_building_geometry(row, cx, cy, cz)
+        audit = {}
+        verts, faces, is_skirt, bounds, base_z = build_building_geometry(
+            row, cx, cy, cz, specs[bid].get("marine", False), audit
+        )
         mesh = bpy.data.meshes.new(bid)
         mesh.from_pydata(verts, [], faces)
         mesh.update()
@@ -123,6 +128,7 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bm.faces.ensure_lookup_table()
+        audit["open_boundary_edges"] = sum(e.is_boundary for e in bm.edges)
         bvhs[bid] = BVHTree.FromBMesh(bm)
         bm.free()
 
@@ -136,9 +142,7 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
             | {
                 'surveyed_height': row['height'],
                 'built_height': actual,
-                'open_boundary_edges': 0,
-                'reoriented_faces': 0,
-                'signed_volume': 1.0,
+                **audit,
                 'visual_cut': False,
                 'skirt_triangles': skirt_tris,
                 'headroom_cut': row.get('headroom_cut'),
@@ -218,6 +222,8 @@ for manifest_path in manifest_paths:
     hasher=hashlib.sha256(code_hash+manifest_path.read_bytes())
     if is_polished:
         hasher.update(atlas_layout_path.read_bytes())
+        for b in manifest['buildings']:
+            hasher.update((ROOT/'tools/source/city/facades'/(b['id']+'.json')).read_bytes())
         for extra_p in (
             ROOT/'assets/city/facades'/(name + '_albedo.png'),
             ROOT/'assets/city/facades'/(name + '_pbr.png'),

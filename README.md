@@ -4,6 +4,8 @@
 
 > **Mode Status:** **Free Roam (PBR + Tilt-Shift)** is the active primary experience. The legacy three-minute **Race Mode** (and Classic Toon default) is **deprecated** and retained temporarily for regression checks only.
 
+See the [Central and Sheung Wan Blender review and PV guide](docs/FREE_ROAM_PV.md) for the new facades, street kit, camera checks and render commands.
+
 ## Play
 
 Open **`builds/Hong Kong Bus.app`** for the standalone macOS review build. Or import `project.godot` in Godot 4.6.1 and press **F5** to run the main scene. No Blender installation or network connection is needed to play.
@@ -60,7 +62,7 @@ Street alignment and footprint shapes come from geographic data, but roads are w
 
 ## City build review
 
-The city uses six sheets of surveyed Lands Department building geometry in 117 blocks, with a geometry-only road-fitting review candidate. Building integrity has been restored; the driving and road-overlap acceptance gates remain unresolved. See [city rebuild priorities](docs/CITY_REBUILD_PRIORITIES.md), [geometry rebuild instructions](docs/CITY_GEOMETRY.md), and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
+The city uses fifteen Lands Department survey sheets, with 5,738 buildings in 513 blocks. Twenty blocks have individual facade specifications. Building integrity has been restored; the driving and road-overlap acceptance gates remain unresolved. See [city rebuild priorities](docs/CITY_REBUILD_PRIORITIES.md), [geometry rebuild instructions](docs/CITY_GEOMETRY.md), and the [acceptance scorecard](docs/VALIDATION.md). Geometry review is separate from facade and lighting work; outstanding acceptance failures are recorded explicitly.
 
 ## Saves
 

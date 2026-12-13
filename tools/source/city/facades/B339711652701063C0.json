@@ -1,0 +1,35 @@
+{
+  "id": "B339711652701063C0",
+  "block": "block_3_-3",
+  "name": "Waterfront services",
+  "uv_mode": "projected_heritage",
+  "relief": {
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "roof": "#a1aca5",
+    "trim": "#abb7af",
+    "podium_trim": "#abb7af",
+    "blank": "#abb7af",
+    "soffit": "#79818a",
+    "skirt": "#404751"
+  },
+  "default_side": {
+    "base_wall": "#abb7af",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 1.08,
+        "style": "blank",
+        "wall": "#abb7af",
+        "material": "ceramic_tile",
+        "shape": "rect",
+        "pad_x": 0.17,
+        "pad_y": 0.2,
+        "bezel_color": "#85938f",
+        "top_cornice": "#d5d8ce",
+        "top_cornice_m": 0.15
+      }
+    ]
+  }
+}

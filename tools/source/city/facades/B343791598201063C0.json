@@ -1,0 +1,57 @@
+{
+  "id": "B343791598201063C0",
+  "block": "block_7_3",
+  "name": "Pedestrian entry",
+  "uv_mode": "projected_heritage",
+  "podium_h": 2.13,
+  "swatches": {
+    "blank": "#aea49e",
+    "trim": "#868a93",
+    "podium_trim": "#868a93",
+    "roof": "#aab1b6",
+    "duct": "#75828b",
+    "soffit": "#747d85",
+    "skirt": "#686d71"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "ac_density": 0,
+    "roof_equipment": false
+  },
+  "default_side": {
+    "base_wall": "#aea49e",
+    "zones": [
+      {
+        "z0": 0.0,
+        "z1": 2.13,
+        "style": "blank",
+        "material": "brushed_aluminum",
+        "wall": "#aea49e",
+        "glass": "#223447",
+        "frame": "#868a93",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 1,
+        "bay_m": 1,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0,
+        "side_margin_m": 0.0
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

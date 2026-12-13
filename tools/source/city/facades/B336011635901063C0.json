@@ -1,0 +1,72 @@
+{
+  "id": "B336011635901063C0",
+  "block": "block_-1_-1",
+  "name": "Sheung Wan tower 27",
+  "podium_h": 0,
+  "swatches": {
+    "blank": "#909d9f",
+    "trim": "#ced2d3",
+    "podium_trim": "#ced2d3",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#665d54"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "ac_density": 0.04
+  },
+  "default_side": {
+    "base_wall": "#909d9f",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 103.24000000000001,
+        "style": "curtain_wall",
+        "material": "brushed_aluminum",
+        "wall": "#909d9f",
+        "glass": "#223647",
+        "frame": "#ced2d3",
+        "glass_metal": 0.36,
+        "glass_rough": 0.11,
+        "floor_h_m": 3.45,
+        "bay_m": 2.1100000000000003,
+        "sub_mullions": 1,
+        "transom": true,
+        "win_y0": 0.1,
+        "win_y1": 0.87,
+        "spandrel": "#909d9f",
+        "ledge": false,
+        "ledge_color": "#ced2d3",
+        "pilaster_every": 3,
+        "pilaster_w_m": 0.18,
+        "pilaster_color": "#ced2d3",
+        "lit_prob": 0.36,
+        "top_cornice": "#ced2d3",
+        "top_cornice_m": 0.36
+      },
+      {
+        "z0": 103.24000000000001,
+        "z1": 105.84,
+        "style": "louver",
+        "wall": "#909d9f",
+        "frame": "#ced2d3",
+        "bay_m": 2.2,
+        "lit_prob": 0.04,
+        "top_cornice": "#ced2d3",
+        "top_cornice_m": 0.24
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

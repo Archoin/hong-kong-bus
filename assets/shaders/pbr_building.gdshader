@@ -6,6 +6,8 @@ shader_type spatial;
 //   UV  = (seed 0..1, world ground height)   UV2 = (surveyed height, unused)
 render_mode cull_back, depth_draw_opaque;
 
+uniform sampler2D signs : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D sign_glow : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float lit_fraction : hint_range(0.0, 1.0) = 0.5;
 uniform float shop_open : hint_range(0.0, 1.0) = 1.0;
@@ -15,7 +17,7 @@ uniform float detail_fade_distance = 900.0;
 
 varying vec3 wpos;
 varying vec3 wnrm;
-varying vec4 meta;
+varying flat vec4 meta;
 
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float h3(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
@@ -98,7 +100,7 @@ void fragment() {
 		albedo = wall * 0.55;
 		rough = 0.9;
 	} else {
-		vec2 t2 = normalize(vec2(-n.z, n.x) + vec2(1e-5));
+		vec2 t2 = normalize(vec2(n.z, -n.x) + vec2(1e-5));
 		float u = dot(wpos.xz, t2) + seed * 37.0;
 		float floor_h = style == 0 ? 4.0 : (style == 1 ? 2.9 : (style == 2 ? 3.4 : 3.7));
 		float bay = style == 0 ? 1.5 : (style == 1 ? 2.3 + r3 * 0.6 : (style == 2 ? 3.1 : 2.7));
@@ -111,7 +113,12 @@ void fragment() {
 		vec2 aa = fw * 1.2;
 		float win_rand = h3(vec3(cell_id, seed * 91.0));
 
-		if (h < shop_h && style != 0) {
+		if (bh < 4.2) {
+			// Keep low utility boxes, vents and retaining structures free of shop names.
+			float slats = smoothstep(0.45,0.65,fract(h*6.0)) * (1.0-smoothstep(15.0,50.0,dist));
+			albedo = wall * (0.52 + 0.14 * slats);
+			rough = 0.68;
+		} else if (h < shop_h && style != 0) {
 			// Street level: shopfronts with sign bands and roller shutters.
 			float sbay = 4.2 + r2 * 2.0;
 			float sid = floor(u / sbay);
@@ -129,6 +136,11 @@ void fragment() {
 				float rib = 0.5 + 0.5 * sin(h * 70.0);
 				interior = vec3(0.40, 0.41, 0.42) * (0.85 + 0.15 * rib);
 			}
+			// Recessed display cases, aligned vertical frames and an overhead light rail.
+			float jamb = boxmask(vec2(sx,h),vec2(.105,.20),vec2(.895,shop_h-1.51),vec2(aa.x,.035));
+			float split = smoothstep(.009,.009+aa.x,abs(sx-.5));
+			float display = jamb * split * (shutter ? 0.0 : 1.0);
+			interior = mix(interior, vec3(.046,.085,.115) * (.6+.7*sr),display);
 			albedo = mix(wall * 0.55, interior, opening);
 			rough = mix(0.8, shutter ? 0.45 : 0.12, opening);
 			metal = shutter ? opening * 0.6 : 0.0;
@@ -140,7 +152,19 @@ void fragment() {
 			float glow = mix(0.35, 1.0, smoothstep(0.0, shop_h - 1.4, h));
 			emit += warm * opening * open_now * (0.45 + 0.35 * sr) * glow * 0.75;
 			emit += sign_col * sign_band * 0.35 * step(0.6, sr) * shop_open;
-			emit *= night;
+			emit *= night * (1.0 - opening + display);
+			float lamp_row = boxmask(vec2(sx,h),vec2(.12,shop_h-1.75),vec2(.88,shop_h-1.58),vec2(aa.x,.045));
+			emit += lamp_row * display * warm * (night+.14) * open_now;
+			// Six original bilingual lightboxes from hk_brands.json. Explicit gradients
+			// keep the mip footprint continuous at shop boundaries.
+			float board = boxmask(vec2(sx,h),vec2(.055,shop_h-1.22),vec2(.945,shop_h-.18),vec2(aa.x,.035));
+			board *= step(.24,sr) * (1.0-smoothstep(55.,120.,dist));
+			vec2 st = vec2(u/(sbay*.94*6.),-h/1.11);
+			vec2 tile = vec2((floor(6.*sr)+clamp((sx-.03)/.94,.012,.988))/6.,clamp((shop_h-.15-h)/1.11,.015,.985));
+			vec3 ink = textureGrad(signs,tile,dFdx(st),dFdy(st)).rgb;
+			vec3 tubes = textureGrad(sign_glow,tile,dFdx(st),dFdy(st)).rgb;
+			albedo = mix(albedo,ink,board);
+			emit = mix(emit, tubes*(.22+1.65*night*shop_open),board);
 		} else {
 			float wx0, wx1, wy0, wy1;
 			if (style == 0) { wx0 = 0.04; wx1 = 0.96; wy0 = 0.03; wy1 = 0.80; }
@@ -159,8 +183,11 @@ void fragment() {
 			vec3 surface = wall * (0.86 + 0.22 * streak);
 			if (style == 1) surface *= 0.96 + 0.06 * step(0.5, fract(u * 3.3)) * step(0.5, fract(h * 3.3));
 			if (style == 2) surface *= 0.78 + 0.30 * fbm(vec2(u * 0.6, h * 0.25 + seed * 4.0));
-			float frame = 0.0;
-			if (style == 0) frame = 1.0 - win;
+			// Window frames and transoms. Fade narrow members before they alias.
+			float bars = 1.0 - smoothstep(.009,.014+aa.x,abs(cell.x-.50));
+			float transom = 1.0 - smoothstep(.012,.017+aa.y,abs(cell.y-.65));
+			float frame = max(bars,transom) * (1.0-smoothstep(.01,.065,max(fw.x,fw.y))) * win;
+			glass *= mix(.7,1.16,smoothstep(wy0,wy1,cell.y));
 			vec3 frame_col = vec3(0.55, 0.57, 0.58);
 			// Split-unit air conditioners under some residential windows.
 			float ac = 0.0;
@@ -170,6 +197,7 @@ void fragment() {
 			}
 			vec3 near_col = mix(surface, glass, win);
 			if (style == 0) near_col = mix(frame_col, glass, win);
+			near_col = mix(near_col,frame_col*.55,frame);
 			near_col = mix(near_col, vec3(0.80, 0.80, 0.78), ac);
 			float near_rough = mix(0.82, glass_rough, win);
 			near_rough = mix(near_rough, 0.55, ac);
@@ -193,7 +221,7 @@ void fragment() {
 			float floor_lit = smoothstep(0.25, 1.1, floor_rand + (frac - 0.45)) * (0.55 + 0.45 * h1(vec2(cell_id.y, seed * 29.0)));
 			vec3 avg_lamp = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.8, 0.55), step(0.55, fract(seed * 5.3)));
 			float far = coverage * floor_lit * (0.45 + 0.7 * fract(seed * 17.0)) * 0.75;
-			emit = mix(avg_lamp * far, lamp * lit * dim * win, detail) * night;
+			emit = mix(avg_lamp * far, lamp * lit * dim * win * (1.0-frame), detail) * night * .62;
 			// Crown and top-floor LED lighting on towers, as on the harbour skyline.
 			if (bh > 90.0) {
 				vec3 led = pick(fract(seed * 3.7), vec3(0.9, 0.95, 1.0), vec3(0.35, 0.6, 1.0), vec3(0.75, 0.4, 1.0), vec3(0.3, 0.95, 0.85), vec3(1.0, 0.75, 0.4));

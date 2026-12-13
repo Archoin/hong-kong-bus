@@ -1,0 +1,193 @@
+{
+  "id": "B346831557701063C0",
+  "block": "block_10_7",
+  "name": "VHBK Tower",
+  "uv_mode": "projected_heritage",
+  "podium_h": 13,
+  "swatches": {
+    "blank": "#30485b",
+    "trim": "#d9e2e4",
+    "podium_trim": "#d9e2e4",
+    "roof": "#aab1b6",
+    "duct": "#75828b",
+    "soffit": "#747d85",
+    "skirt": "#686d71"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "ac_density": 0,
+    "roof_equipment": false,
+    "tower_frame": {
+      "corners": [
+        [
+          -45.75,
+          4.85
+        ],
+        [
+          4.2,
+          -9.35
+        ],
+        [
+          18.5,
+          40.7
+        ],
+        [
+          -31.6,
+          55
+        ],
+        [
+          -13.65,
+          22.75
+        ]
+      ],
+      "levels": [
+        22.1,
+        72.7,
+        124.5,
+        176.5,
+        228.5,
+        280.5
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          0,
+          5
+        ],
+        [
+          1,
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          4,
+          1,
+          3
+        ],
+        [
+          4,
+          0,
+          2,
+          5
+        ],
+        [
+          1,
+          4,
+          3,
+          5
+        ]
+      ]
+    }
+  },
+  "default_side": {
+    "base_wall": "#30485b",
+    "zones": [
+      {
+        "z0": 0.0,
+        "z1": 13,
+        "style": "punched",
+        "material": "brushed_aluminum",
+        "wall": "#abaeae",
+        "glass": "#243f50",
+        "frame": "#d9e2e4",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 4,
+        "bay_m": 3.55,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.3,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0.35,
+        "side_margin_m": 0.0
+      },
+      {
+        "z0": 13,
+        "z1": 29,
+        "style": "curtain_wall",
+        "material": "brushed_aluminum",
+        "wall": "#afbbc3",
+        "glass": "#243f50",
+        "frame": "#d9e2e4",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 7,
+        "bay_m": 4.6,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.18,
+        "lit_prob": 0.48,
+        "side_margin_m": 0.0
+      },
+      {
+        "z0": 29,
+        "z1": 305,
+        "style": "curtain_wall",
+        "material": "brushed_aluminum",
+        "wall": "#30485b",
+        "glass": "#243f50",
+        "frame": "#587484",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 4.08,
+        "bay_m": 1.56,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.9,
+        "win_x_pad": 0.019,
+        "lit_prob": 0.18,
+        "side_margin_m": 0.0
+      },
+      {
+        "z0": 305,
+        "z1": 365.84,
+        "style": "blank",
+        "material": "brushed_aluminum",
+        "wall": "#cbd5d8",
+        "glass": "#243f50",
+        "frame": "#d9e2e4",
+        "glass_metal": 0.46,
+        "glass_rough": 0.12,
+        "floor_h_m": 2,
+        "bay_m": 2,
+        "sub_mullions": 0,
+        "transom": false,
+        "win_y0": 0.09,
+        "win_y1": 0.83,
+        "win_x_pad": 0.032,
+        "lit_prob": 0,
+        "side_margin_m": 0.0
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

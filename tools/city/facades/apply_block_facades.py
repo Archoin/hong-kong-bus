@@ -46,14 +46,15 @@ def polygon_parts(geom):
     return []
 
 
-def build_building_geometry(row, cx, cy, cz):
+def build_building_geometry(row, cx, cy, cz, marine=False, audit=None):
     """Return (coords, faces, face_is_skirt, local_bounds, base_z) in block-local Blender coords."""
     raw, indices = read_mesh(row)
     g0 = json.loads((ROOT / row["file"]).read_text())
     m13 = float(g0["nodes"][0]["matrix"][13])
     ground = float(row["ground"])
     # Preserve surveyed podium-mounted tower elevation when LandsD m[13] sits well above ground
-    base = m13 if (m13 - ground) > 1.5 else ground
+    # A pier starts at the water datum. Snapping its piles to land lifts the passenger deck.
+    base = m13 if marine or (m13 - ground) > 1.5 else ground
     low = min(p[2] for p in raw)
     bx, bz = float(row["x"]), float(row["z"])
 
@@ -68,6 +69,9 @@ def build_building_geometry(row, cx, cy, cz):
     source_faces = [tuple(indices[i:i + 3]) for i in range(0, len(indices), 3)]
     if volume < 0:
         source_faces = [tuple(reversed(f)) for f in source_faces]
+
+    if audit is not None:
+        audit.update(signed_volume=volume, reoriented_faces=len(source_faces) if volume < 0 else 0, visual_base=base)
 
     cut_faces = []
     if "headroom_cut" in row and (ROOT / row["headroom_cut"]["file"]).exists():
@@ -107,8 +111,8 @@ def build_building_geometry(row, cx, cy, cz):
                         for x, z, y in [
                             (a[0], a[1], row["skirt_bottom"]),
                             (b[0], b[1], row["skirt_bottom"]),
-                            (b[0], b[1], ground),
-                            (a[0], a[1], ground),
+                            (b[0], b[1], base),
+                            (a[0], a[1], base),
                         ]
                     ])
                     f = (off, off + 3, off + 2, off + 1) if ccw else (off, off + 1, off + 2, off + 3)
@@ -129,6 +133,29 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
 
     mesh = obj.data
     uv_layer = mesh.uv_layers.new(name="UVMap")
+
+    # Project into the surveyed tower's own coordinate system. Keep the mesh
+    # and the normals returned to the relief builder in world-aligned axes.
+    angle = math.radians(b_atlas.get("angle_deg", 0))
+    ax = Vector((math.cos(angle), math.sin(angle), 0))
+    ay = Vector((-ax.y, ax.x, 0))
+    if angle:
+        coords = [v.co for v in mesh.vertices]
+        if b_atlas.get("shaft_only"):
+            # Podium and entrance awnings extend beyond the actual office shaft.
+            # Measure its cross section halfway up, including long unsplit walls.
+            z = (min_z + max_z) * .5
+            section = []
+            for edge in mesh.edges:
+                a, b = (coords[i] for i in edge.vertices)
+                if min(a.z, b.z) <= z < max(a.z, b.z):
+                    section.append(a.lerp(b, (z-a.z) / (b.z-a.z)))
+            if section:
+                coords = section
+        xs = [co.dot(ax) for co in coords]
+        ys = [co.dot(ay) for co in coords]
+        min_x, max_x, min_y, max_y = min(xs), max(xs), min(ys), max(ys)
+        span_x, span_y = max_x - min_x, max_y - min_y
 
     # Pass 1: Pre-classify non-vertical / skirt faces and build vertex-bucket adjacency
     # (LandsD meshes have unwelded vertices, so 5cm spatial quantization reconnects shared edges!)
@@ -226,19 +253,22 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
         is_ground_shop = (pz_min - min_z) < 0.6 and z_span >= 2.1 and u_span >= 1.8 and area_sum >= 5.0
 
         # Cardinal side
-        if abs(nh.x) >= abs(nh.y):
-            side = "E" if nh.x >= 0 else "W"
+        fx, fy = nh.dot(ax), nh.dot(ay)
+        if abs(fx) >= abs(fy):
+            side = "E" if fx >= 0 else "W"
         else:
-            side = "N" if nh.y >= 0 else "S"
+            side = "N" if fy >= 0 else "S"
 
         uv_mode = b_atlas.get("uv_mode", "standard")
-        if uv_mode == "projected_heritage":
+        if uv_mode in ("projected_heritage", "curved_glass"):
             # High-detail sculpted heritage/infrastructure landmarks (e.g. Western Market arches,
             # MTR vent shaft): project all cardinal exterior facade islands 1:1 onto the crisp
             # elevation atlas, sending only narrow moldings/non-cardinal curved ribs to trim.
-            card_align = max(abs(nh.x), abs(nh.y))
+            card_align = max(abs(fx), abs(fy))
             is_pipe_strip = (u_span < 0.55 and z_span > 1.8) or (z_span < 0.45 and u_span < 0.45)
-            if card_align < 0.72 or area_sum < 0.65 or is_pipe_strip:
+            if uv_mode == "curved_glass" and z_span > span_z * .45:
+                cls = f"side:{side}"
+            elif card_align < 0.72 or area_sum < 0.65 or is_pipe_strip:
                 cls = "podium_trim" if avg_z_local < podium_h else "trim"
             elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
                 cls = "blank"
@@ -323,13 +353,13 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
             for li in poly.loop_indices:
                 co = mesh.vertices[mesh.loops[li].vertex_index].co
                 if s == "S":
-                    un = (co.x - min_x) / span_x
+                    un = (co.dot(ax) - min_x) / span_x
                 elif s == "N":
-                    un = (max_x - co.x) / span_x
+                    un = (max_x - co.dot(ax)) / span_x
                 elif s == "E":
-                    un = (co.y - min_y) / span_y
+                    un = (co.dot(ay) - min_y) / span_y
                 else:  # W
-                    un = (max_y - co.y) / span_y
+                    un = (max_y - co.dot(ay)) / span_y
                 vn = (co.z - min_z) / span_z
                 un = max(0.0, min(1.0, un))
                 vn = max(0.0, min(1.0, vn))
@@ -341,8 +371,8 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
             for li in poly.loop_indices:
                 co = mesh.vertices[mesh.loops[li].vertex_index].co
                 if sw_name == "roof":
-                    un = max(0.0, min(1.0, (co.x - min_x) / span_x))
-                    vn = max(0.0, min(1.0, (co.y - min_y) / span_y))
+                    un = max(0.0, min(1.0, (co.dot(ax) - min_x) / span_x))
+                    vn = max(0.0, min(1.0, (co.dot(ay) - min_y) / span_y))
                 else:
                     un = 0.5
                     vn = 0.5
@@ -592,7 +622,8 @@ def main():
         for b in manifest["buildings"]
     }
     review_dir = ROOT / "captures/facade_review" / args.block
-    cameras = json.loads((review_dir / "cameras.json").read_text())
+    review_dir.mkdir(exist_ok=True, parents=True)
+    camera_path = review_dir / "cameras.json"
 
     clear_scene()
     scene = bpy.context.scene
@@ -621,7 +652,7 @@ def main():
 
     for row in manifest["buildings"]:
         bid = row["id"]
-        verts, faces, is_skirt, bounds, base_z = build_building_geometry(row, cx, cy, cz)
+        verts, faces, is_skirt, bounds, base_z = build_building_geometry(row, cx, cy, cz, specs[bid].get("marine", False))
         mesh = bpy.data.meshes.new(bid)
         mesh.from_pydata(verts, [], faces)
         mesh.update()
@@ -678,6 +709,21 @@ def main():
     sun_main = add_sun("SunMain", 2.8, (52, 0, -130), color=(1.0, 0.96, 0.90))
     sun_fill = add_sun("SunFill", 0.55, (60, 0, 50), color=(0.82, 0.90, 1.0))
 
+    if camera_path.exists():
+        cameras = json.loads(camera_path.read_text())
+    else:
+        # Survey-only previews work offline without reference photography.
+        mid = (all_mins + all_maxs) * .5
+        span = max(all_maxs - all_mins)
+        cameras = {
+            name: {"pos": list(mid + Vector(offset)*span), "target": list(mid), "lens": 32.0}
+            for name, offset in [("oblique_sw", (-1,-1,.54)), ("oblique_ne", (1,1,.54))]
+        }
+    if all_maxs.z - all_mins.z > 150:
+        mid = (all_mins + all_maxs) * .5
+        span = all_maxs.z - all_mins.z
+        for name, offset in [("skyline_sw", (-1.2,-1.6,.14)), ("skyline_ne", (1.2,1.6,.14))]:
+            cameras[name] = {"pos": list(mid + Vector(offset)*span), "target": list(mid), "lens": 34.0}
     cam_data = bpy.data.cameras.new("PreviewCam")
     cam_data.clip_start = 0.2
     cam_data.clip_end = 2000.0

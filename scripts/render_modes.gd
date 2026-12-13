@@ -17,6 +17,10 @@ const TILT_SHIFT_SHADER := preload("res://assets/shaders/tilt_shift.gdshader")
 const LATITUDE := 22.28
 const DECLINATION := 12.0 # late April / mid August sun path
 const LAMP_POOL := 48
+const STREET_KIT := preload("res://assets/city/roads/roam_streets.glb")
+# These seven batches are exclusive to build_city.gd's stop_furniture().
+const CLASSIC_STOPS := ["44776b", "c5c4aa", "9c6c51", "bbbfa8", "ac483c", "65776a", "397166"]
+var _streets: Node3D
 
 # Prebaked VoxelGI + frozen street-corridor ReflectionProbe definitions per polished block.
 const BLOCK_VOXEL_GI_SPECS := [
@@ -34,8 +38,24 @@ const BLOCK_VOXEL_GI_SPECS := [
 		"day_res": "res://assets/city/gi/block_-2_-2_voxelgi_day.res",
 		"night_res": "res://assets/city/gi/block_-2_-2_voxelgi_night.res",
 	},
+	{
+		"block": "block_-1_-1",
+		"pos": Vector3(-50, 43, -48),
+		"size": Vector3(142, 114, 142),
+		"day_res": "res://assets/city/gi/block_-1_-1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-1_-1_voxelgi_night.res",
+	},
+	{
+		"block": "block_-2_-1",
+		"pos": Vector3(-150, 43, -48),
+		"size": Vector3(142, 114, 142),
+		"day_res": "res://assets/city/gi/block_-2_-1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-2_-1_voxelgi_night.res",
+	},
 ]
 const BLOCK_PROBE_SPECS := [
+	["RP_ManKwong", Vector3(560, 11, -199), Vector3(100, 32, 70)],
+	["RP_PierChannel", Vector3(572, 10, -275), Vector3(148, 44, 134)],
 	# block_-1_-2 street corridors + open-air tower mid
 	["RP_DesVoeux_W",   Vector3(-76.0, 10.0, -124.0), Vector3(44.0, 34.0, 28.0)],
 	["RP_DesVoeux_E",   Vector3(-34.0, 10.0, -114.0), Vector3(48.0, 36.0, 28.0)],
@@ -57,8 +77,8 @@ const BLOCK_PROBE_SPECS := [
 const SURFACES := {
 	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
 	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"475659": {"albedo": Color(0.11, 0.105, 0.10), "rough": 0.9, "pattern": 1},
-	"4d6260": {"albedo": Color(0.09, 0.085, 0.085), "rough": 0.9, "pattern": 1},
+	"475659": {"albedo": Color(0.235, 0.245, 0.26), "rough": 0.9, "pattern": 1},
+	"4d6260": {"albedo": Color(0.20, 0.215, 0.225), "rough": 0.9, "pattern": 1},
 	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
 	"b4ab95": {"albedo": Color(0.52, 0.47, 0.42), "rough": 0.88, "pattern": 2},
 	"c1c0aa": {"albedo": Color(0.56, 0.55, 0.52), "rough": 0.85, "pattern": 2},
@@ -241,6 +261,8 @@ func _ground_maps(m: ShaderMaterial):
 func _build_materials():
 	_building = ShaderMaterial.new()
 	_building.shader = BUILDING_SHADER
+	_building.set_shader_parameter("signs", preload("res://assets/city/facades/hk_horiz_signs_albedo.png"))
+	_building.set_shader_parameter("sign_glow", preload("res://assets/city/facades/hk_horiz_signs_emit.png"))
 	for key in SURFACES:
 		var spec: Dictionary = SURFACES[key]
 		var m := ShaderMaterial.new()
@@ -333,6 +355,20 @@ func _build_environment():
 # --- mode switching ---------------------------------------------------------
 
 func _apply_pbr():
+	if _streets == null:
+		_streets = STREET_KIT.instantiate()
+		add_child(_streets)
+		for mesh in _streets.find_children("*", "MeshInstance3D", true, false):
+			mesh.visibility_range_end = 325.0 if mesh.name.begins_with("Bay_") else 475.0
+			if mesh.name.begins_with("Paint_"):
+				mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			_register_polished_materials(mesh)
+	_streets.visible = true
+	# Only the static street labels are replaced. Dynamic HUD and stop prompts stay intact.
+	for child in _env_node.get_parent().get_children():
+		if child is Label3D and child.visible and is_equal_approx(child.pixel_size, .018):
+			child.visible = false
+			_hidden.append(child)
 	for root in _roots:
 		if is_instance_valid(root): _convert_tree(root)
 	_env_node.environment = _pbr_env
@@ -398,6 +434,7 @@ func _set_shore():
 	_water.set_shader_parameter("use_shore", true)
 
 func _apply_classic():
+	if _streets: _streets.visible = false
 	for id in _converted.keys():
 		var node: Object = instance_from_id(id)
 		if not is_instance_valid(node):
@@ -444,7 +481,7 @@ func _convert(node: GeometryInstance3D):
 	var name := String(node.name)
 	if node is MultiMeshInstance3D and name.begins_with("Detail_"):
 		var colour := name.trim_prefix("Detail_")
-		if colour in ["438f9b","83bdba"]: # stylised sea box and wave dashes
+		if colour in CLASSIC_STOPS or colour in ["438f9b","83bdba","807a55","75966b","8da877"]: # sea and trees
 			if node.visible:
 				node.visible = false
 				_hidden.append(node)
@@ -529,7 +566,9 @@ func _is_polished_block_mesh(node: MeshInstance3D) -> bool:
 	var mat := node.mesh.surface_get_material(0)
 	if mat == null: return false
 	var mname := String(mat.resource_name)
-	return mname != "" and mname != "SurveyClay"
+	# Backdrop tiles also carry seed / height UVs. Their grey placeholder
+	# material must receive the skyline shader just like the survey shells.
+	return mname not in ["", "SurveyClay", "backdrop_building"]
 
 func _init_polished_day_emission(root: Node):
 	for child in root.find_children("*", "MeshInstance3D", true, false):
@@ -559,6 +598,11 @@ func _register_polished_materials(node: MeshInstance3D):
 		elif mname.begins_with("CraneBeacon"):
 			day_e = 4.0
 			night_e = 6.0
+		elif mname == "Transit_Wayfinding":
+			day_e = 0.32
+			night_e = 1.65
+		elif mname == "Transit_Lighting":
+			night_e = 3.1
 		elif mname.begins_with("Facade_"):
 			day_e = 0.0
 			night_e = 2.4

@@ -74,6 +74,39 @@ def _make_emissive_sign_mat(name: str, alb_p: Path, emit_p: Path | None, rough=0
     return mat, bsdf
 
 
+def _tower_frame(verts, faces, frame):
+    """Build the stepping steel diagonals from surveyed block-local corner stations."""
+    xy = frame["corners"]
+    levels = frame["levels"]
+    up = Vector((0, 0, 1))
+
+    def beam(a, b, normal, width):
+        offset = len(verts)
+        side = (b - a).normalized().cross(normal) * (width / 2)
+        # Inset rear edge into glass. Front edge clears the wall's survey tolerance.
+        for p in (a, b):
+            for u, v in ((-1, -.28), (1, -.28), (1, .46), (-1, .46)):
+                verts.append(tuple(p + side * u + normal * v))
+        for face in ((0,1,2,3), (7,6,5,4), (1,0,4,5), (2,1,5,6), (3,2,6,7), (0,3,7,4)):
+            faces.append(tuple(offset + i for i in face))
+
+    for i, j, first, last in frame["faces"]:
+        a, b = (Vector((*xy[k], 0)) for k in (i, j))
+        normal = (b-a).cross(up).normalized()
+        for p in (a, b):
+            beam(p + up*levels[first], p + up*levels[last], normal, 1.35)
+        for k in range(first, last):
+            low, high = levels[k:k+2]
+            if 4 in (i, j):
+                # At a setback two half-spans meet at the central column.
+                outer, core = (a,b) if j == 4 else (b,a)
+                for z in (low, high):
+                    beam(outer + up*z, core + up*((low+high)/2), normal, 1.02)
+            else:
+                beam(a + up*low, b + up*high, normal, 1.02)
+                beam(b + up*low, a + up*high, normal, 1.02)
+
+
 def _append_box(verts, faces, center: Vector, u_dir: Vector, n_dir: Vector, w_u: float, depth_n: float, h_z: float):
     """Append an oriented 3D box with outward normals (aligned with u_dir, n_dir, +Z)."""
     hu, hn, hz = w_u * 0.5, depth_n * 0.5, h_z * 0.5
@@ -315,9 +348,13 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
     blade_counter = 0
     block_ground_z = min((info["bounds"][4] for info in building_panels.values()), default=0.0)
 
+    truss_v, truss_f = [], []
+    fins_v, fins_f, piles_v, piles_f = [], [], [], []
     for bid, info in building_panels.items():
         spec = specs[bid]
         relief_cfg = spec.get("relief", {})
+        if "tower_frame" in relief_cfg:
+            _tower_frame(truss_v, truss_f, relief_cfg["tower_frame"])
         other_bvhs = [b for obid, b in bvhs.items() if obid != bid]
         self_bvh = bvhs[bid]
         seed = int(hashlib.sha256(bid.encode()).hexdigest()[:8], 16)
@@ -334,7 +371,32 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             p_max_z = p["z_max"]
             center_xy = p["center_xy"]
 
-            side_spec = spec.get("sides", {}).get(side, {})
+            if spec.get("marine"):
+                # Repeat fins at the surveyed terminal bays. Verify both ends on the
+                # same plane, since many panels abut angled ramps and cut-outs.
+                low = max(p_min_z + .12, min_z + 3.1)
+                high = min(p_max_z - .12, min_z + spec["glazing_top"])
+                pile = p_max_z <= min_z + 3.12
+                if pile:
+                    low, high = p_min_z + .05, p_max_z - .05
+                if u_span >= 6 and high-low > 1.2:
+                    count = max(2, round(u_span / (3.3 if pile else spec["bay"])))
+                    for j in range(count):
+                        axis = center_xy + u_dir * (u_span * ((j+.5)/count-.5))
+                        ends = [axis + Vector((0,0,z)) for z in (low, (low+high)/2, high)]
+                        hits = [_snap_to_wall(pt,n_dir,self_bvh) for pt in ends]
+                        if any(h is None or (h-pt).length > .06 for h,pt in zip(hits,ends)):
+                            continue
+                        if not all(_clear_ray(pt+n_dir*.05,n_dir,.48,other_bvhs+[self_bvh]) for pt in ends):
+                            continue
+                        if pile:
+                            _append_box(piles_v,piles_f,ends[1]+n_dir*.16,u_dir,n_dir,.42,.36,high-low)
+                        else:
+                            _append_box(fins_v,fins_f,ends[1]+n_dir*.12,u_dir,n_dir,.13,.28,high-low)
+                continue
+            side_spec = spec.get("sides", {}).get(side, spec.get("default_side", {}))
+            if isinstance(side_spec, dict) and "share_with" in side_spec:
+                side_spec = spec.get("sides", {}).get(side_spec["share_with"], spec.get("default_side", {}))
             if not isinstance(side_spec, dict):
                 continue
 
@@ -413,6 +475,8 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                             continue
                         proj_l = rng.uniform(1.38, 1.82)
                         sh = rng.uniform(3.7, 4.9)
+                        if z_sign - sh * .5 < min_z + 6.05:
+                            continue
                         b_idx = blade_counter % NUM_BLADE_SIGNS
                         blade_counter += 1
                         _append_projecting_sign(
@@ -503,16 +567,17 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                     z_cur += fh
 
         # 3) Clean rooftop silhouette detail
-        if h_total >= 30.0 and info["roof_center"] is not None:
+        if h_total >= 30.0 and info["roof_center"] is not None and relief_cfg.get("roof_equipment", True):
             rc = info["roof_center"]
             rx, ry, rz = rc.x, rc.y, rc.z
             _append_box(roof_v, roof_f, Vector((rx - 1.8, ry + 1.2, rz + 1.2)), Vector((1, 0, 0)), Vector((0, 1, 0)), 2.8, 2.2, 2.4)
             _append_box(steel_v, steel_f, Vector((rx + 2.0, ry - 1.0, rz + 2.6)), Vector((1, 0, 0)), Vector((0, 1, 0)), 0.16, 0.16, 5.2)
 
     # 4) Official-style HK Bilingual Corner Street-Name Plates (1–2 per perimeter street)
-    plate_map = BLOCK_STREET_PLATES.get(block_name, SIDE_TO_PLATE_IDX)
+    # Unmapped blocks must never receive another neighbourhood’s street names.
+    plate_map = BLOCK_STREET_PLATES.get(block_name, {})
     for side, cands in street_plate_candidates.items():
-        if not cands:
+        if not cands or side not in plate_map:
             continue
         # Sort by outermost street alignment first, then widest panel
         cands.sort(key=lambda item: (-item[0], -item[1]["u_span"]))
@@ -537,7 +602,15 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                 placed_pts.append(pt)
 
     created = []
+    silver = _make_mat("Tower_Silver", (.85,.9,.95,1), .22, .34)
+    if truss_f:
+        shader = silver.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Emission Color"].default_value = (.42, .62, .78, 1)
+        shader.inputs["Emission Strength"].default_value = 1
     for name, v, f, mat in [
+        (f"Tower_Frame_{block_name}", truss_v, truss_f, silver),
+        (f"Pier_Fins_{block_name}", fins_v, fins_f, _make_mat("Pier_Aluminium", (.69,.75,.78,1), .27, .58)),
+        (f"Pier_Fenders_{block_name}", piles_v, piles_f, _make_mat("Pier_Rubber", (.024,.031,.038,1), .83)),
         (f"Relief_AC_{block_name}", ac_v, ac_f, mat_ac),
         (f"Relief_Hoods_{block_name}", hood_v, hood_f, mat_hood),
         (f"Relief_Steel_{block_name}", steel_v, steel_f, mat_steel),
