@@ -1,0 +1,144 @@
+{
+  "building_id": "B334791647302063C0",
+  "name": "New Market Arcade Podium",
+  "podium_h": 10.1,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true,
+    "ac_density": 0.1
+  },
+  "swatches": {
+    "blank": "#4c565e",
+    "blank_rough": 0.48,
+    "blank_metal": 0.12,
+    "trim": "#9c8868",
+    "trim_rough": 0.5,
+    "podium_trim": "#5c646c",
+    "podium_trim_rough": 0.42,
+    "podium_trim_metal": 0.25,
+    "duct": "#5e646a",
+    "roof": "#787a76",
+    "soffit": "#505458",
+    "skirt": "#3e4248"
+  },
+  "sides": {
+    "E": {
+      "base_wall": "#988262",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "wall": "#52463a",
+          "bay_m": 5.0,
+          "fascia_h_m": 1.4,
+          "bilingual_signs": true,
+          "shop_signs": [
+            {
+              "zh": "北港海鮮酒家",
+              "en": "NORTH HARBOUR RESTAURANT",
+              "bg": "#9e6b28",
+              "fg": "#fff4cc",
+              "accent": "#ffd84d",
+              "font": "songti",
+              "kind": "cafe",
+              "pillar": "粵菜點心"
+            },
+            {
+              "zh": "海皇酒樓大廳",
+              "en": "ROYAL SEAFOOD BANQUET",
+              "bg": "#8c181e",
+              "fg": "#ffe580",
+              "accent": "#ff4242",
+              "font": "songti",
+              "kind": "cafe",
+              "pillar": "喜慶宴會"
+            }
+          ]
+        },
+        {
+          "z0": 4.8,
+          "z1": 10.1,
+          "u0_frac": 0.0,
+          "u1_frac": 0.48,
+          "style": "blank",
+          "wall": "#a87c3e",
+          "material": "polished_granite",
+          "signboard": {
+            "zh": "北港酒家",
+            "en": "NORTH HARBOUR RESTAURANT",
+            "u0": 0.05,
+            "u1": 0.95,
+            "z0": 5.6,
+            "z1": 9.4,
+            "color": "#fff2c2",
+            "bg": "#9e6e2e",
+            "glow": true,
+            "font": "songti",
+            "style": "granite_gold"
+          }
+        },
+        {
+          "z0": 4.8,
+          "z1": 10.1,
+          "u0_frac": 0.48,
+          "u1_frac": 1.0,
+          "style": "ribbon",
+          "wall": "#545c62",
+          "material": "polished_granite",
+          "spandrel": "#545c62",
+          "glass": "#28343c",
+          "frame": "#3c444a",
+          "floor_h_m": 2.65,
+          "bay_m": 3.4,
+          "lit_prob": 0.56
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#4e565e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "shopfront",
+          "wall": "#464a4e",
+          "bay_m": 5.2,
+          "fascia_h_m": 1.35,
+          "bilingual_signs": true
+        },
+        {
+          "z0": 4.6,
+          "z1": 10.1,
+          "style": "ribbon",
+          "wall": "#4a545c",
+          "material": "polished_granite",
+          "spandrel": "#4a545c",
+          "glass": "#28343e",
+          "frame": "#3c444c",
+          "floor_h_m": 2.75,
+          "bay_m": 3.6,
+          "lit_prob": 0.48,
+          "top_cornice": "#707880"
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#4a545c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 10.1,
+          "style": "blank",
+          "wall": "#48525a",
+          "material": "polished_granite",
+          "seam_w_m": 2.4,
+          "seam_h_m": 1.6,
+          "top_cornice": "#667078"
+        }
+      ]
+    },
+    "W": "S"
+  }
+}

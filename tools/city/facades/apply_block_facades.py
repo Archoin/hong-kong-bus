@@ -231,8 +231,35 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
         else:
             side = "N" if nh.y >= 0 else "S"
 
+        uv_mode = b_atlas.get("uv_mode", "standard")
+        if uv_mode == "projected_heritage":
+            # High-detail sculpted heritage/infrastructure landmarks (e.g. Western Market arches,
+            # MTR vent shaft): project all cardinal exterior facade islands 1:1 onto the crisp
+            # elevation atlas, sending only narrow moldings/non-cardinal curved ribs to trim.
+            card_align = max(abs(nh.x), abs(nh.y))
+            is_pipe_strip = (u_span < 0.55 and z_span > 1.8) or (z_span < 0.45 and u_span < 0.45)
+            if card_align < 0.72 or area_sum < 0.65 or is_pipe_strip:
+                cls = "podium_trim" if avg_z_local < podium_h else "trim"
+            elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
+                cls = "blank"
+            else:
+                cls = f"side:{side}"
+                if area_sum >= 8.0 and u_span >= 4.0 and z_span >= 3.0:
+                    d_plane = plane_d_sum / area_sum
+                    u_mid = (pu_min + pu_max) * 0.5
+                    c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
+                    facade_panels.append({
+                        "side": side,
+                        "normal": nh.copy(),
+                        "center_xy": c_xy,
+                        "u_span": u_span,
+                        "z_span": z_span,
+                        "z_min": pz_min,
+                        "z_max": pz_max,
+                        "area": area_sum,
+                    })
         # 1) Pipes, exhaust ducts, narrow L-shaped chases: sparse bounding box & thin effective width
-        if fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
+        elif fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
             cls = "duct"
         # 2) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
         elif (not is_ground_shop) and (z_span < 2.2 or u_span < 1.7 or area_sum < 6.5 or eff_thick < 1.35):

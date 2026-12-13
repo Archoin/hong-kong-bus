@@ -27,15 +27,30 @@ const BLOCK_VOXEL_GI_SPECS := [
 		"day_res": "res://assets/city/gi/block_-1_-2_voxelgi_day.res",
 		"night_res": "res://assets/city/gi/block_-1_-2_voxelgi_night.res",
 	},
+	{
+		"block": "block_-2_-2",
+		"pos": Vector3(-154.0, 56.0, -152.0),
+		"size": Vector3(156.0, 140.0, 156.0),
+		"day_res": "res://assets/city/gi/block_-2_-2_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-2_-2_voxelgi_night.res",
+	},
 ]
 const BLOCK_PROBE_SPECS := [
-	["RP_DesVoeux_W",  Vector3(-76.0, 10.0, -124.0), Vector3(44.0, 34.0, 28.0)],
-	["RP_DesVoeux_E",  Vector3(-34.0, 10.0, -114.0), Vector3(48.0, 36.0, 28.0)],
-	["RP_Connaught_W", Vector3(-76.0, 12.0, -190.0), Vector3(46.0, 38.0, 32.0)],
-	["RP_Connaught_E", Vector3(-34.0, 12.0, -182.0), Vector3(48.0, 42.0, 34.0)],
-	["RP_Morrison",    Vector3(-99.0, 10.0, -156.0), Vector3(26.0, 34.0, 62.0)],
-	["RP_Cleverly",    Vector3(-3.0,  10.0, -146.0), Vector3(26.0, 34.0, 60.0)],
-	["RP_TowerMid",    Vector3(-52.0, 58.0, -196.0), Vector3(130.0, 96.0, 120.0)],
+	# block_-1_-2 street corridors + open-air tower mid
+	["RP_DesVoeux_W",   Vector3(-76.0, 10.0, -124.0), Vector3(44.0, 34.0, 28.0)],
+	["RP_DesVoeux_E",   Vector3(-34.0, 10.0, -114.0), Vector3(48.0, 36.0, 28.0)],
+	["RP_Connaught_W",  Vector3(-76.0, 12.0, -190.0), Vector3(46.0, 38.0, 32.0)],
+	["RP_Connaught_E",  Vector3(-34.0, 12.0, -182.0), Vector3(48.0, 42.0, 34.0)],
+	["RP_Morrison",     Vector3(-99.0, 10.0, -156.0), Vector3(26.0, 34.0, 62.0)],
+	["RP_Cleverly",     Vector3(-3.0,  10.0, -146.0), Vector3(26.0, 34.0, 60.0)],
+	["RP_TowerMid",     Vector3(-52.0, 58.0, -196.0), Vector3(130.0, 96.0, 120.0)],
+	# block_-2_-2 street corridors + open-air tower mid (Wing Lok / Morrison / Connaught W)
+	["RP_WingLok_W",    Vector3(-176.0, 10.0, -88.0),  Vector3(48.0, 34.0, 30.0)],
+	["RP_WingLok_E",    Vector3(-134.0, 10.0, -78.0),  Vector3(48.0, 36.0, 30.0)],
+	["RP_ConnaughtW_E", Vector3(-132.0, 12.0, -210.0), Vector3(52.0, 40.0, 34.0)],
+	["RP_ConnaughtW_W", Vector3(-178.0, 12.0, -220.0), Vector3(52.0, 40.0, 34.0)],
+	["RP_Morrison_S",   Vector3(-106.0, 10.0, -118.0), Vector3(28.0, 36.0, 54.0)],
+	["RP_B2_TowerMid",  Vector3(-154.0, 60.0, -218.0), Vector3(136.0, 108.0, 128.0)],
 ]
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.

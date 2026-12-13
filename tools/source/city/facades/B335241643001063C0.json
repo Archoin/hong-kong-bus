@@ -1,0 +1,107 @@
+{
+  "building_id": "B335241643001063C0",
+  "name": "Wing Lee Commercial Centre Tower",
+  "podium_h": 4.0,
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "blank": "#62768c",
+    "blank_rough": 0.25,
+    "blank_metal": 0.85,
+    "trim": "#7a90a8",
+    "trim_rough": 0.24,
+    "trim_metal": 0.86,
+    "podium_trim": "#6c8096",
+    "podium_trim_rough": 0.25,
+    "podium_trim_metal": 0.84,
+    "duct": "#526272",
+    "roof": "#5c6876",
+    "soffit": "#465260",
+    "skirt": "#3e4854"
+  },
+  "sides": {
+    "E": {
+      "base_wall": "#6d849c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 91.0,
+          "style": "curtain_wall",
+          "wall": "#6d849c",
+          "material": "brushed_aluminum",
+          "spandrel": "#4c6278",
+          "spandrel_rough": 0.24,
+          "spandrel_metal": 0.82,
+          "glass": "#1f3750",
+          "glass_rough": 0.04,
+          "glass_metal": 0.3,
+          "frame": "#6a7e94",
+          "frame_rough": 0.24,
+          "frame_metal": 0.84,
+          "floor_h_m": 3.5,
+          "bay_m": 2.2,
+          "pilaster_every": 4,
+          "pilaster_w_m": 1.6,
+          "pilaster_color": "#7b92ac",
+          "pilaster_rough": 0.23,
+          "pilaster_metal": 0.86,
+          "lit_prob": 0.54
+        }
+      ]
+    },
+    "N": "E",
+    "S": {
+      "base_wall": "#6d849c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 91.0,
+          "u0_frac": 0.0,
+          "u1_frac": 0.52,
+          "style": "blank",
+          "wall": "#768da6",
+          "material": "brushed_aluminum",
+          "seam_w_m": 2.4,
+          "seam_h_m": 3.5
+        },
+        {
+          "z0": 0.0,
+          "z1": 91.0,
+          "u0_frac": 0.52,
+          "u1_frac": 1.0,
+          "style": "curtain_wall",
+          "wall": "#6d849c",
+          "material": "brushed_aluminum",
+          "spandrel": "#4c6278",
+          "spandrel_rough": 0.24,
+          "spandrel_metal": 0.82,
+          "glass": "#1f3750",
+          "glass_rough": 0.04,
+          "glass_metal": 0.3,
+          "frame": "#6a7e94",
+          "floor_h_m": 3.5,
+          "bay_m": 2.4,
+          "lit_prob": 0.52
+        }
+      ]
+    },
+    "W": {
+      "base_wall": "#6d849c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 91.0,
+          "style": "blank",
+          "wall": "#7086a0",
+          "material": "brushed_aluminum",
+          "seam_w_m": 2.6,
+          "seam_h_m": 3.5
+        }
+      ]
+    }
+  }
+}

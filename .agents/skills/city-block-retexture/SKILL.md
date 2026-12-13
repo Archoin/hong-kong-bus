@@ -85,9 +85,29 @@ Inspect `captures/facade_review/<block>/layer_comparison.html` (Day + Night) aga
 - [ ] Zero real corporate/shop trademarks appear on buildings or shops (only public street names on street-name plates).
 - [ ] Podium-mounted towers sit at their true LandsD `matrix[13]` elevation.
 
-### Step 5 — Port Approved Block to Godot & Verify In-Engine
-1. Export the polished block GLB via `tools/city/build_blocks.py --block <block_name>` (blocks with `assets/city/facades/<block>_atlas.json` automatically export with metric UVs, `Facade_<block>` PBR/normal/emit material, and non-colliding Layer 2/3 meshes while preserving LandsD `matrix[13]` elevation and existing collision hulls; unpolished blocks keep the procedural clay/shader fallback).
-2. Re-assemble city blocks in Godot (`tools/city/assemble_city.gd`).
-3. `scripts/render_modes.gd` automatically detects polished block meshes (preserving their authored PBR/normal/neon materials while driving night emission intensity across `hour`, `wet`, and AgX tonemapping).
-4. Capture Godot Day + Night street views around the block to verify AgX parity, reflections, bloom, and zero collision/headroom regressions.
-5. Update `tools/source/city/facades/progress.json` and commit.
+### Step 5 — Port Approved Block to Godot, Bake VoxelGI & Verify
+1. Export the polished block GLB via `tools/city/build_blocks.py --block <block_name>` (blocks with `assets/city/facades/<block>_atlas.json` automatically export with metric UVs, glTF-2.0 ORM-packed `Facade_<block>` PBR/normal/emit material, and non-colliding Layer 2/3 meshes while preserving LandsD `matrix[13]` elevation and existing collision hulls; unpolished blocks keep the procedural clay/shader fallback):
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
+  --python tools/city/build_blocks.py -- --block <block_name>
+/Applications/Godot.app/Contents/MacOS/Godot --headless --import --path .
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/assemble_city.gd
+```
+2. Register the block's `BLOCK_VOXEL_GI_SPECS` volume and open-air street-corridor `BLOCK_PROBE_SPECS` in `scripts/render_modes.gd` (ensure all `ReflectionProbe` origins sit in clear street/open air, never inside solid towers), then bake compact Day + Night Prebaked `VoxelGI` `.res` files (`assets/city/gi/<block>_voxelgi_{day,night}.res`):
+```sh
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/bake_block_gi.gd -- <block_name>
+```
+3. Run `./tests/run_checks.sh` to verify zero collision, headroom, street-fit, or manifest triangle-count regressions.
+
+### Step 6 — Record Per-Block 360° Godot Orbit Review Video & Commit
+1. Add the block's verified clear street-corridor spline waypoints (`>= 4.0 m` clearance from all surrounding block footprints) to `BLOCK_ORBIT_PRESETS` in `tools/city/facades/record_block_orbit.gd`.
+2. Record a 25 s 1280×720 30 fps live Godot Forward+ showcase (9 s Day street-canyon sweep + 9 s Night street-canyon sweep with neon & VoxelGI bounce + 7 s elevated telephoto Direction C Tilt-Shift miniature diorama sweep) and encode to MP4:
+```sh
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_block_orbit.gd -- <block_name>
+/opt/homebrew/bin/ffmpeg -y -framerate 30 \
+  -i captures/render_experiment/<block_name>/orbit_frames/frame_%04d.jpg \
+  -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart \
+  captures/render_experiment/<block_name>/<block_name>_orbit_review.mp4
+```
+3. Visually inspect keyframe stills from all 3 segments (Day street, Night street, Diorama) to confirm zero camera clipping, crisp neon & AgX parity, clean VoxelGI bounce, and sharp material reflections, then present the MP4 + stills to the user.
+4. Update `tools/source/city/facades/progress.json` and commit.

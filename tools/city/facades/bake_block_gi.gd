@@ -36,7 +36,14 @@ func run_bake():
 	render.set_tilt_shift(false)
 	render.set_mode("pbr")
 
+	var filter_block := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("block_"):
+			filter_block = arg
+
 	for spec in RenderModesScript.BLOCK_VOXEL_GI_SPECS:
+		if filter_block != "" and spec.block != filter_block:
+			continue
 		var vgi := VoxelGI.new()
 		vgi.position = spec.pos
 		vgi.size = spec.size

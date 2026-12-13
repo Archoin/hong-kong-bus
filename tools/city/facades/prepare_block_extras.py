@@ -311,6 +311,10 @@ def build_sign_atlases(out_dir: Path):
         ("干諾道中", "CONNAUGHT ROAD CENTRAL", "144 – 161"),
         ("急庇利街", "CLEVERLY STREET", "1 – 19"),
         ("摩利臣街", "MORRISON STREET", "2 – 12"),
+        ("永樂街", "WING LOK STREET", "148 – 218"),
+        ("干諾道西", "CONNAUGHT ROAD WEST", "1 – 38"),
+        ("新街市街", "NEW MARKET STREET", "1 – 25"),
+        ("德輔道西", "DES VOEUX ROAD WEST", "1 – 28"),
     ]
     pcw, pch = 512, 192
     palb = Image.new("RGB", (len(plates) * pcw, pch), (242, 242, 238))

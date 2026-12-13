@@ -1,14 +1,69 @@
 extends SceneTree
-# Records a smooth 30 fps 1280x720 360-degree showcase video around block_-1_-2
+# Records a smooth 30 fps 1280x720 360-degree / perimeter showcase video around any polished city block
 # in live Godot 4.6 Forward+ (Prebaked VoxelGI + ReflectionProbes + Direction C Tilt-Shift):
-#   - 0:00–0:09 (270f): Daytime 360° street-canyon perimeter orbit (all 4 streets)
-#   - 0:09–0:18 (270f): Nighttime 360° street-canyon perimeter orbit (neon + VoxelGI bounce)
+#   - 0:00–0:09 (270f): Daytime street-canyon perimeter sweep (gliding along verified open streets)
+#   - 0:09–0:18 (270f): Nighttime street-canyon perimeter sweep (neon + VoxelGI bounce)
 #   - 0:18–0:25 (210f): Elevated 28° telephoto Tilt-Shift miniature diorama sweep (Day -> Night)
 #
 # Usage:
-#   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_block_orbit.gd -- block_-1_-2
+#   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_block_orbit.gd -- block_-2_-2
+#   /opt/homebrew/bin/ffmpeg -y -framerate 30 -i captures/render_experiment/block_-2_-2/orbit_frames/frame_%04d.jpg \
+#     -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart \
+#     captures/render_experiment/block_-2_-2/block_-2_-2_orbit_review.mp4
 
 const RenderModesScript = preload("res://scripts/render_modes.gd")
+
+const BLOCK_ORBIT_PRESETS := {
+	"block_-1_-2": {
+		"center": Vector3(-54.0, 17.0, -152.0),
+		"dio_center": Vector3(-56.0, 18.0, -148.0),
+		"dio_r": 146.0,
+		"dio_h_start": 100.0,
+		"dio_h_end": 84.0,
+		"closed": true,
+		"street_pts": [
+			Vector3(-103.5, 7.8, -130.0), # SW corner (Morrison / Des Voeux)
+			Vector3(-74.0,  7.8, -121.0), # Des Voeux Rd Central W
+			Vector3(-44.0,  7.8, -112.0), # Des Voeux Rd Central E
+			Vector3(-14.5,  7.8, -106.0), # SE corner (Des Voeux / Cleverly)
+			Vector3(-12.0,  7.8, -126.0), # Cleverly St S
+			Vector3(-8.0,   7.8, -142.0), # Cleverly St Mid
+			Vector3(-3.5,   7.8, -158.0), # Cleverly St N
+			Vector3(1.5,    7.8, -178.0), # NE corner approach
+			Vector3(-16.0,  7.8, -193.0), # Connaught Rd Central E
+			Vector3(-54.0,  7.8, -197.0), # Connaught Rd Central Mid
+			Vector3(-93.0,  7.8, -193.0), # NW corner (Connaught / Morrison)
+			Vector3(-97.5,  7.8, -172.0), # Morrison St N
+			Vector3(-102.0, 7.8, -152.0), # Morrison St Mid
+		],
+	},
+	"block_-2_-2": {
+		"center": Vector3(-152.0, 17.5, -148.0),
+		"dio_center": Vector3(-152.0, 26.0, -152.0),
+		"dio_r": 205.0,
+		"dio_h_start": 124.0,
+		"dio_h_end": 106.0,
+		"closed": false,
+		# Verified >= 4.1m clearance along Wing Lok St -> Morrison St (Western Market!) -> Connaught Rd West
+		"street_pts": [
+			Vector3(-193.2, 7.8, -94.0),  # SW Wing Lok St (tong lau + construction site)
+			Vector3(-175.5, 7.8, -88.9),  # Wing Lok St W
+			Vector3(-152.9, 7.8, -78.5),  # Wing Lok St Mid
+			Vector3(-128.0, 7.8, -73.0),  # Wing Lok St E
+			Vector3(-114.0, 7.8, -86.0),  # SE corner (Wing Lok / Morrison)
+			Vector3(-109.5, 7.8, -109.0), # Morrison St S (metallic tower podium)
+			Vector3(-105.0, 7.8, -126.0), # Morrison St / Des Voeux junction
+			Vector3(-104.5, 7.8, -144.5), # Morrison St (MTR vent & Western Market SE)
+			Vector3(-100.5, 7.8, -162.0), # Morrison St (Western Market 5 radial arches!)
+			Vector3(-95.5,  7.8, -181.0), # Morrison St N (Western Market NE)
+			Vector3(-91.0,  7.8, -195.0), # NE corner (Morrison / Connaught W)
+			Vector3(-106.0, 7.8, -203.0), # Connaught Rd W (Western Market grand N portal!)
+			Vector3(-134.0, 7.8, -210.0), # Connaught Rd W (ochre commercial tower + neon)
+			Vector3(-164.0, 7.8, -217.5), # Connaught Rd W (boutique hotel + mansion)
+			Vector3(-196.0, 7.8, -225.0), # NW Connaught Rd West
+		],
+	},
+}
 
 func _initialize():
 	call_deferred("run_record")
@@ -23,26 +78,50 @@ func _catmull_rom(p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3, t: float) 
 		+ (-p0 + 3.0 * p1 - 3.0 * p2 + p3) * t3
 	)
 
-func _sample_closed_loop(pts: Array[Vector3], u: float) -> Vector3:
+func _sample_path(pts: Array, u: float, closed: bool) -> Vector3:
 	var n := pts.size()
-	var s := fposmod(u, 1.0) * float(n)
-	var i1 := int(floorf(s)) % n
-	var t := s - floorf(s)
-	var i0 := (i1 - 1 + n) % n
-	var i2 := (i1 + 1) % n
-	var i3 := (i1 + 2) % n
-	return _catmull_rom(pts[i0], pts[i1], pts[i2], pts[i3], t)
+	if closed:
+		var s := fposmod(u, 1.0) * float(n)
+		var i1 := int(floorf(s)) % n
+		var t := s - floorf(s)
+		return _catmull_rom(pts[(i1 - 1 + n) % n], pts[i1], pts[(i1 + 1) % n], pts[(i1 + 2) % n], t)
+	var s := clampf(u, 0.0, 1.0) * float(n - 1)
+	var i1 := mini(n - 2, int(floorf(s)))
+	var t := s - float(i1)
+	return _catmull_rom(pts[maxi(0, i1 - 1)], pts[i1], pts[mini(n - 1, i1 + 1)], pts[mini(n - 1, i1 + 2)], t)
 
-func _smooth_target(cam_pos: Vector3) -> Vector3:
-	# Aim slightly inside the nearest outer facade of block_-1_-2 so the whole facade stays framed
-	var center := Vector3(-54.0, 17.0, -152.0)
+func _smooth_target(cam_pos: Vector3, center: Vector3) -> Vector3:
 	var toward := (center - cam_pos)
 	toward.y = 0.0
 	var d := toward.length()
 	var dir := toward.normalized() if d > 0.1 else Vector3.FORWARD
-	var look_pt := cam_pos + dir * minf(d, 34.0)
-	look_pt.y = 17.5
+	var look_pt := cam_pos + dir * minf(d, 38.0)
+	look_pt.y = center.y
 	return look_pt
+
+func _load_fallback_preset(block_name: String) -> Dictionary:
+	var p := ProjectSettings.globalize_path("res://tools/source/city/blocks/%s.json" % block_name)
+	var cx := -54.0
+	var cz := -150.0
+	if FileAccess.file_exists(p):
+		var data = JSON.parse_string(FileAccess.get_file_as_string(p))
+		if data is Dictionary and data.has("center"):
+			cx = float(data["center"][0])
+			cz = float(data["center"][2])
+	var r := 68.0
+	var pts := []
+	for k in 12:
+		var a := float(k) / 12.0 * TAU
+		pts.append(Vector3(cx + cos(a) * r, 14.0, cz + sin(a) * r))
+	return {
+		"center": Vector3(cx, 18.0, cz),
+		"dio_center": Vector3(cx, 18.0, cz),
+		"dio_r": 156.0,
+		"dio_h_start": 100.0,
+		"dio_h_end": 86.0,
+		"closed": true,
+		"street_pts": pts,
+	}
 
 func run_record():
 	if DisplayServer.get_name() == "headless":
@@ -54,6 +133,15 @@ func run_record():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("block_"):
 			block_name = arg
+
+	var preset: Dictionary = BLOCK_ORBIT_PRESETS.get(block_name, _load_fallback_preset(block_name))
+	var center: Vector3 = preset["center"]
+	var dio_center: Vector3 = preset["dio_center"]
+	var dio_r: float = float(preset["dio_r"])
+	var dio_h_start: float = float(preset["dio_h_start"])
+	var dio_h_end: float = float(preset["dio_h_end"])
+	var closed: bool = bool(preset["closed"])
+	var street_pts: Array = preset["street_pts"]
 
 	var root_win := root
 	root_win.size = Vector2i(1280, 720)
@@ -77,7 +165,7 @@ func run_record():
 	render.set_mode("pbr")
 
 	var anchor := Node3D.new()
-	anchor.position = Vector3(-52, 4, -150)
+	anchor.position = Vector3(center.x, 4.0, center.z)
 	world.add_child(anchor)
 	render.player_anchor = anchor
 
@@ -89,28 +177,9 @@ func run_record():
 	cam.current = true
 	render.attach_camera(cam)
 
-	# Verified clear street-corridor loop around all 4 perimeter streets of block_-1_-2
-	# (y = 7.8m glides cleanly at double-decker bus top deck height under the Connaught Rd flyover)
-	var street_loop: Array[Vector3] = [
-		Vector3(-103.5, 7.8, -130.0), # SW corner (Morrison / Des Voeux)
-		Vector3(-74.0,  7.8, -121.0), # Des Voeux Rd Central W
-		Vector3(-44.0,  7.8, -112.0), # Des Voeux Rd Central E (Victoria Harbour Tower)
-		Vector3(-14.5,  7.8, -106.0), # SE corner (Des Voeux / Cleverly)
-		Vector3(-12.0,  7.8, -126.0), # Cleverly St S
-		Vector3(-8.0,   7.8, -142.0), # Cleverly St Mid
-		Vector3(-3.5,   7.8, -158.0), # Cleverly St N
-		Vector3(1.5,    7.8, -178.0), # NE corner approach
-		Vector3(-16.0,  7.8, -193.0), # Connaught Rd Central E
-		Vector3(-54.0,  7.8, -197.0), # Connaught Rd Central Mid
-		Vector3(-93.0,  7.8, -193.0), # NW corner (Connaught / Morrison)
-		Vector3(-97.5,  7.8, -172.0), # Morrison St N
-		Vector3(-102.0, 7.8, -152.0), # Morrison St Mid
-	]
-
 	var frame_idx := 0
 	var t_start := Time.get_ticks_msec()
 
-	# Helper to settle lighting & probes when jumping between Day and Night
 	var settle_time := func(h: float):
 		render.hour = h
 		render._update_time()
@@ -118,45 +187,42 @@ func run_record():
 		for _w in 24:
 			await process_frame
 
-	# --- Segment 1: Daytime 360° Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
+	# --- Segment 1: Daytime Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
 	cam.fov = 58.0
 	await settle_time.call(14.5)
 	var n_street := 270
 	for i in n_street:
-		var u := float(i) / float(n_street)
-		var pos := _sample_closed_loop(street_loop, u)
-		var tgt := _smooth_target(pos)
+		var u := float(i) / float(n_street if closed else (n_street - 1))
+		var pos := _sample_path(street_pts, u, closed)
+		var tgt := _smooth_target(pos, center)
 		cam.position = pos
 		cam.look_at(tgt, Vector3.UP)
-		render.update_tilt_shift(pos.distance_to(tgt), false)
+		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
 		await process_frame
 		RenderingServer.force_draw(false)
 		var img := root_win.get_texture().get_image()
 		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
 		frame_idx += 1
-	print("SEG1_DONE day_street frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
+	print("SEG1_DONE day_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
-	# --- Segment 2: Nighttime 360° Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
+	# --- Segment 2: Nighttime Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
 	await settle_time.call(21.5)
 	for i in n_street:
-		var u := float(i) / float(n_street)
-		var pos := _sample_closed_loop(street_loop, u)
-		var tgt := _smooth_target(pos)
+		var u := float(i) / float(n_street if closed else (n_street - 1))
+		var pos := _sample_path(street_pts, u, closed)
+		var tgt := _smooth_target(pos, center)
 		cam.position = pos
 		cam.look_at(tgt, Vector3.UP)
-		render.update_tilt_shift(pos.distance_to(tgt), false)
+		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
 		await process_frame
 		RenderingServer.force_draw(false)
 		var img := root_win.get_texture().get_image()
 		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
 		frame_idx += 1
-	print("SEG2_DONE night_street frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
+	print("SEG2_DONE night_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 3: Elevated Telephoto Miniature Diorama Sweep (210 frames = 7.0 s @ 30fps) ---
-	# Sweeps smoothly 140° across the open northern waterfront arc (NE -> N -> NW), Day then Night
 	cam.fov = 28.0
-	var dio_center := Vector3(-56.0, 18.0, -148.0)
-	var dio_r := 146.0
 	var n_dio := 105
 
 	# 3A: Daytime Diorama Sweep (NE -> NW)
@@ -164,7 +230,7 @@ func run_record():
 	for i in n_dio:
 		var frac := float(i) / float(n_dio - 1)
 		var ang := deg_to_rad(lerpf(-42.0, -138.0, frac))
-		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(100.0, 84.0, frac), dio_center.z + sin(ang) * dio_r)
+		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(dio_h_start, dio_h_end, frac), dio_center.z + sin(ang) * dio_r)
 		cam.position = pos
 		cam.look_at(dio_center, Vector3.UP)
 		render.update_tilt_shift(pos.distance_to(dio_center), true)
@@ -179,7 +245,7 @@ func run_record():
 	for i in n_dio:
 		var frac := float(i) / float(n_dio - 1)
 		var ang := deg_to_rad(lerpf(-138.0, -42.0, frac))
-		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(84.0, 100.0, frac), dio_center.z + sin(ang) * dio_r)
+		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(dio_h_end, dio_h_start, frac), dio_center.z + sin(ang) * dio_r)
 		cam.position = pos
 		cam.look_at(dio_center, Vector3.UP)
 		render.update_tilt_shift(pos.distance_to(dio_center), true)
@@ -189,5 +255,5 @@ func run_record():
 		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
 		frame_idx += 1
 
-	print("ORBIT_RECORD_COMPLETE frames=", frame_idx, " total_ms=", Time.get_ticks_msec() - t_start)
+	print("ORBIT_RECORD_COMPLETE block=", block_name, " frames=", frame_idx, " total_ms=", Time.get_ticks_msec() - t_start)
 	quit()

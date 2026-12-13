@@ -40,6 +40,7 @@ MATERIAL_PRESETS = {
     "anodized_bronze": {"wall_rough": 0.28, "wall_metal": 0.82, "material_tex": "metal"},
     "polished_granite": {"wall_rough": 0.22, "wall_metal": 0.06, "material_tex": "stone"},
     "ceramic_tile": {"wall_rough": 0.50, "wall_metal": 0.0, "material_tex": "tile"},
+    "red_brick": {"wall_rough": 0.78, "wall_metal": 0.0, "material_tex": "brick"},
     "matte_concrete": {"wall_rough": 0.88, "wall_metal": 0.0},
     "plaster": {"wall_rough": 0.86, "wall_metal": 0.0},
 }
@@ -248,6 +249,9 @@ def pick_night_room(rng: random.Random, kind: str, lit_prob: float) -> tuple[flo
     elif kind == "shopfront":
         pal = [(255, 214, 148), (255, 230, 185), (220, 236, 250)]
         intensity *= 0.65
+    elif kind in ("heritage_arcade", "arched"):
+        pal = [(255, 206, 126), (255, 222, 152), (255, 192, 108)]
+        intensity *= 0.72
     else:
         pal = [(255, 214, 150), (255, 232, 185), (218, 236, 255), (255, 198, 128)]
     base = rng.choice(pal)
@@ -309,6 +313,29 @@ def apply_clean_material_texture(cv: SurfaceCanvas, x0, y0, x1, y1, base_rgb, ki
                     cv.dh.line([(bx0, y), (bx0, by1 - 1)], fill=122)
                 x += sw
             y += sh
+            row += 1
+    elif kind == "brick":
+        # Clean stylized Edwardian Flemish-bond brickwork (crisp, zero dirt)
+        bh = max(3, int(round(0.16 * ppm)))
+        bw = max(6, int(round(0.38 * ppm)))
+        mortar = lerp_rgb(base_rgb, (214, 206, 194), 0.36)
+        row = 0
+        y = iy0
+        while y < iy1:
+            x = ix0 - (bw // 2 if row % 2 else 0)
+            by1 = min(iy1, y + bh)
+            while x < ix1:
+                bx0 = max(ix0, x)
+                bx1 = min(ix1, x + bw)
+                if bx1 > bx0 and by1 > y:
+                    v = rng.uniform(0.945, 1.055)
+                    cv.da.rectangle([bx0, y, bx1 - 1, by1 - 1], fill=mul_rgb(base_rgb, v))
+                    cv.da.line([(bx0, y), (bx0, by1 - 1)], fill=mortar)
+                    cv.dh.line([(bx0, y), (bx0, by1 - 1)], fill=124)
+                x += bw
+            cv.da.line([(ix0, y), (ix1 - 1, y)], fill=mortar)
+            cv.dh.line([(ix0, y), (ix1 - 1, y)], fill=120)
+            y += bh
             row += 1
     elif kind == "metal":
         # Sleek brushed anodized aluminum panels with unmistakable architectural metallic sheen & recessed joints
@@ -466,8 +493,208 @@ def render_zone(cv: SurfaceCanvas, zone: dict, span_m: float, total_h_m: float, 
             strength=float(zone.get("seam_strength", 0.08)),
         )
 
+    # Optional alternating horizontal cream-granite & brick corner quoins (Edwardian heritage)
+    if zone.get("quoins"):
+        qcol = hex_rgb(zone.get("quoin_color", "#e4ded0"))
+        qh_px = max(3.0, float(zone.get("quoin_band_h_m", 0.55)) * ppm)
+        qy = yt
+        qi = 0
+        while qy < yb - 1:
+            if qi % 2 == 0:
+                cv.rect(zx0, qy, zx1, min(yb, qy + qh_px), qcol, rough=0.58, metal=0.04, h_val=192)
+            qy += qh_px
+            qi += 1
+
     if kind == "blank":
         pass
+
+    elif kind == "vent_grille":
+        # Sculpted infrastructure ventilation grille (circular or rectangular dark louvers in stone bezel)
+        shape_k = zone.get("shape", "circle")
+        bezel_rgb = hex_rgb(zone.get("bezel_color", "#d8cfb8"))
+        slat_rgb = hex_rgb(zone.get("slat_color", "#262b30"))
+        pad_x = (zx1 - zx0) * float(zone.get("pad_x", 0.08))
+        pad_y = (yb - yt) * float(zone.get("pad_y", 0.08))
+        gx0, gy0, gx1, gy1 = int(round(zx0 + pad_x)), int(round(yt + pad_y)), int(round(zx1 - pad_x)), int(round(yb - pad_y))
+        if gx1 > gx0 + 6 and gy1 > gy0 + 6:
+            if shape_k == "circle":
+                cx_p = (gx0 + gx1) * 0.5
+                cy_p = (gy0 + gy1) * 0.5
+                rad = min(gx1 - gx0, gy1 - gy0) * 0.5
+                bt = max(2.0, rad * 0.14)
+                cv.da.ellipse([cx_p - rad, cy_p - rad, cx_p + rad, cy_p + rad], fill=bezel_rgb)
+                cv.dp.ellipse([cx_p - rad, cy_p - rad, cx_p + rad, cy_p + rad], fill=(f255(0.62), f255(0.05), 0))
+                cv.dh.ellipse([cx_p - rad, cy_p - rad, cx_p + rad, cy_p + rad], fill=215)
+                ir = max(2.0, rad - bt)
+                cv.da.ellipse([cx_p - ir, cy_p - ir, cx_p + ir, cy_p + ir], fill=slat_rgb)
+                cv.dp.ellipse([cx_p - ir, cy_p - ir, cx_p + ir, cy_p + ir], fill=(f255(0.42), f255(0.45), 0))
+                cv.dh.ellipse([cx_p - ir, cy_p - ir, cx_p + ir, cy_p + ir], fill=72)
+                step = max(3, int(round(0.18 * ppm)))
+                ly = int(cy_p - ir) + 2
+                while ly < int(cy_p + ir) - 1:
+                    dy = ly - cy_p
+                    dx = math.sqrt(max(0.0, ir * ir - dy * dy))
+                    if dx > 2:
+                        cv.da.line([(cx_p - dx + 1, ly), (cx_p + dx - 1, ly)], fill=mul_rgb(slat_rgb, 1.75), width=1)
+                        cv.dh.line([(cx_p - dx + 1, ly), (cx_p + dx - 1, ly)], fill=145, width=1)
+                    ly += step
+            else:
+                cv.rect(gx0, gy0, gx1, gy1, bezel_rgb, rough=0.62, metal=0.05, h_val=190)
+                bt = max(2, int(round(0.16 * ppm)))
+                cv.rect(gx0 + bt, gy0 + bt, gx1 - bt, gy1 - bt, slat_rgb, rough=0.45, metal=0.42, h_val=78)
+                step = max(3, int(round(0.18 * ppm)))
+                for ly in range(gy0 + bt + 2, gy1 - bt - 1, step):
+                    cv.line_h(ly, gx0 + bt + 1, gx1 - bt - 1, mul_rgb(slat_rgb, 1.65), thickness=1, rough=0.45, metal=0.42, h_val=145)
+
+    elif kind == "heritage_arcade":
+        # Edwardian red-brick & cream-granite radial voussoir arched arcade (e.g. Western Market)
+        bay_m = float(zone.get("bay_m", 4.8))
+        nbays = max(1, int(round(zone_span_m / bay_m)))
+        bw = (zx1 - zx0) / nbays
+        stone_rgb = hex_rgb(zone.get("stone_color", "#e5dfd0"))
+        brick_rgb = hex_rgb(zone.get("brick_color", zone.get("wall", "#7f3632")))
+        plinth_h = float(zone.get("plinth_h_m", 0.9)) * ppm
+        pier_w = max(4.0, float(zone.get("pier_w_m", 0.65)) * ppm)
+        arch_top_pad = float(zone.get("arch_top_pad_m", 0.45)) * ppm
+        radial_stripes = bool(zone.get("radial_stripes", True))
+
+        # Horizontal cream stone base plinth
+        cv.rect(zx0, yb - plinth_h, zx1, yb, stone_rgb, rough=0.56, metal=0.04, h_val=175)
+
+        for i in range(nbays):
+            bx0 = zx0 + i * bw
+            bx1 = bx0 + bw
+            cx_a = (bx0 + bx1) * 0.5
+            open_w = max(6.0, bw - pier_w)
+            rad = open_w * 0.5
+            ox0 = cx_a - rad
+            ox1 = cx_a + rad
+            arch_cy = min(yb - plinth_h - 4.0, yt + arch_top_pad + rad * 0.85)
+            arch_ry = max(4.0, arch_cy - (yt + arch_top_pad))
+
+            # Optional iconic Edwardian alternating radial red-brick / cream-granite voussoirs
+            if radial_stripes:
+                outer_rx = bw * 0.52
+                outer_ry = max(arch_ry * 1.45, (arch_cy - yt) * 1.05)
+                n_wedges = 11
+                for wi in range(n_wedges):
+                    a0 = math.pi + (wi / n_wedges) * math.pi
+                    a1 = math.pi + ((wi + 1) / n_wedges) * math.pi
+                    wcol = stone_rgb if wi % 2 == 0 else brick_rgb
+                    poly = [
+                        (cx_a + math.cos(a0) * rad * 0.92, arch_cy + math.sin(a0) * arch_ry * 0.92),
+                        (cx_a + math.cos(a0) * outer_rx, max(yt, arch_cy + math.sin(a0) * outer_ry)),
+                        (cx_a + math.cos(a1) * outer_rx, max(yt, arch_cy + math.sin(a1) * outer_ry)),
+                        (cx_a + math.cos(a1) * rad * 0.92, arch_cy + math.sin(a1) * arch_ry * 0.92),
+                    ]
+                    cv.da.polygon(poly, fill=wcol)
+                    cv.dh.polygon(poly, fill=198 if wi % 2 == 0 else 168)
+                # Horizontal banded cream/brick piers below springing line
+                py = arch_cy
+                pi = 0
+                sh_p = max(4.0, 0.48 * ppm)
+                while py < yb - plinth_h:
+                    pcol = stone_rgb if pi % 2 == 0 else brick_rgb
+                    cv.rect(bx0, py, ox0, min(yb - plinth_h, py + sh_p), pcol, rough=0.62, h_val=182)
+                    cv.rect(ox1, py, bx1, min(yb - plinth_h, py + sh_p), pcol, rough=0.62, h_val=182)
+                    py += sh_p
+                    pi += 1
+
+            # Arched shopfront recess (dark bronze/wood surround + warm lit heritage window)
+            em, ec = pick_night_room(rng, "heritage_arcade", min(0.95, lit_prob + 0.30))
+            shop_glass = lerp_rgb(glass_rgb, (124, 96, 66), 0.30)
+            # Rectangular lower opening + semicircular upper arch opening
+            cv.rect(ox0, arch_cy, ox1, yb - plinth_h * 0.35, frame_rgb, rough=0.38, metal=0.35, h_val=95)
+            ins = max(2.0, 0.14 * ppm)
+            cv.glass_pane(ox0 + ins, arch_cy + ins, ox1 - ins, yb - plinth_h * 0.45, shop_glass, 0.06, 0.14, em, ec, rng, is_shop=True, shop_kind="cafe")
+            # Arched fanlight glass
+            cv.da.pieslice([ox0, arch_cy - arch_ry, ox1, arch_cy + arch_ry], 180, 360, fill=frame_rgb)
+            cv.da.pieslice([ox0 + ins, arch_cy - arch_ry + ins, ox1 - ins, arch_cy + arch_ry - ins], 180, 360, fill=lerp_rgb(shop_glass, (220, 178, 118), 0.35))
+            cv.dp.pieslice([ox0 + ins, arch_cy - arch_ry + ins, ox1 - ins, arch_cy + arch_ry - ins], 180, 360, fill=(f255(0.08), f255(0.14), f255(em)))
+            cv.dh.pieslice([ox0 + ins, arch_cy - arch_ry + ins, ox1 - ins, arch_cy + arch_ry - ins], 180, 360, fill=60)
+            if em > 0.05:
+                cv.de.pieslice([ox0 + ins, arch_cy - arch_ry + ins, ox1 - ins, arch_cy + arch_ry - ins], 180, 360, fill=mul_rgb(ec, 0.85))
+            # Crisp fanlight radial spokes & mullions
+            for deg in (210, 240, 270, 300, 330):
+                ang = math.radians(deg)
+                cv.da.line([(cx_a, arch_cy), (cx_a + math.cos(ang) * rad, arch_cy + math.sin(ang) * arch_ry)], fill=frame_rgb, width=max(1, int(round(0.08 * ppm))))
+            cv.line_h(arch_cy, ox0, ox1, frame_rgb, thickness=max(2, int(round(0.14 * ppm))), rough=0.38, metal=0.35, h_val=130)
+            for mp in (0.33, 0.67):
+                cv.line_v(ox0 + open_w * mp, arch_cy, yb - plinth_h * 0.45, frame_rgb, thickness=max(1, int(round(0.09 * ppm))), rough=0.38, metal=0.35, h_val=122)
+
+    elif kind == "arched":
+        # Edwardian arched multi-pane heritage windows with cream stone architraves & keystones
+        floor_h = float(zone.get("floor_h_m", 4.2))
+        nfloors = max(1, int(round((z1 - z0) / floor_h)))
+        actual_fh = (z1 - z0) / nfloors
+        fh_px = actual_fh * ppm
+        bay_m = float(zone.get("bay_m", 4.6))
+        margin_m = float(zone.get("side_margin_m", 0.35))
+        inner_x0 = zx0 + margin_m * ppm
+        inner_x1 = zx1 - margin_m * ppm
+        inner_w_m = max(1.0, zone_span_m - 2 * margin_m)
+        nbays = max(1, int(round(inner_w_m / bay_m)))
+        bw_px = (inner_x1 - inner_x0) / nbays
+        stone_rgb = hex_rgb(zone.get("stone_color", "#e4ded0"))
+        wx_pad = float(zone.get("win_x_pad", 0.16))
+        wy0_f = float(zone.get("win_y0", 0.14))
+        wy1_f = float(zone.get("win_y1", 0.84))
+        sub_mullions = int(zone.get("sub_mullions", 2))
+
+        for fl in range(nfloors):
+            fy_bot = z_to_y(z0 + fl * actual_fh)
+            fy_top = z_to_y(z0 + (fl + 1) * actual_fh)
+            win_yt = fy_bot - wy1_f * fh_px
+            win_yb = fy_bot - wy0_f * fh_px
+            win_h = max(6.0, win_yb - win_yt)
+
+            for b in range(nbays):
+                bx0 = inner_x0 + b * bw_px
+                bx1 = bx0 + bw_px
+                wx0 = bx0 + bw_px * wx_pad
+                wx1 = bx1 - bw_px * wx_pad
+                ww = wx1 - wx0
+                if ww <= 4:
+                    continue
+                cx_w = (wx0 + wx1) * 0.5
+                arch_ry = min(ww * 0.42, win_h * 0.42)
+                spring_y = win_yt + arch_ry
+
+                # Cream granite arch surround + keystone
+                rim = max(2.0, 0.22 * ppm)
+                cv.da.pieslice([wx0 - rim, win_yt - rim, wx1 + rim, spring_y + arch_ry + rim], 180, 360, fill=stone_rgb)
+                cv.dh.pieslice([wx0 - rim, win_yt - rim, wx1 + rim, spring_y + arch_ry + rim], 180, 360, fill=208)
+                kw = max(2.0, 0.24 * ppm)
+                cv.rect(cx_w - kw, win_yt - rim * 1.4, cx_w + kw, win_yt + rim * 0.8, mul_rgb(stone_rgb, 1.05), rough=0.55, h_val=232)
+
+                # Dark frame + recessed glass
+                em, ec = pick_night_room(rng, "arched", lit_prob)
+                gcol = mul_rgb(glass_rgb, rng.uniform(0.90, 1.10))
+                ins = max(1.0, 0.10 * ppm)
+                cv.rect(wx0, spring_y, wx1, win_yb, frame_rgb, rough=frame_rough, metal=frame_metal, h_val=105)
+                cv.glass_pane(wx0 + ins, spring_y, wx1 - ins, win_yb - ins, gcol, glass_rough, glass_metal, em, ec, rng)
+                cv.da.pieslice([wx0, win_yt, wx1, spring_y + arch_ry], 180, 360, fill=frame_rgb)
+                cv.da.pieslice([wx0 + ins, win_yt + ins, wx1 - ins, spring_y + arch_ry - ins], 180, 360, fill=lerp_rgb(gcol, (148, 178, 204), 0.24))
+                cv.dp.pieslice([wx0 + ins, win_yt + ins, wx1 - ins, spring_y + arch_ry - ins], 180, 360, fill=(f255(glass_rough), f255(glass_metal), f255(em)))
+                cv.dh.pieslice([wx0 + ins, win_yt + ins, wx1 - ins, spring_y + arch_ry - ins], 180, 360, fill=58)
+                if em > 0.05:
+                    cv.de.pieslice([wx0 + ins, win_yt + ins, wx1 - ins, spring_y + arch_ry - ins], 180, 360, fill=mul_rgb(ec, 0.85))
+
+                # Crisp Edwardian dark mullions & transom
+                cv.line_h(spring_y, wx0, wx1, frame_rgb, thickness=max(1, int(round(0.10 * ppm))), rough=frame_rough, metal=frame_metal, h_val=124)
+                for sm in range(1, sub_mullions + 1):
+                    mx = wx0 + sm * ww / (sub_mullions + 1)
+                    cv.line_v(mx, win_yt + arch_ry * 0.25, win_yb, frame_rgb, thickness=max(1, int(round(0.08 * ppm))), rough=frame_rough, metal=frame_metal, h_val=122)
+
+                # Projecting cream granite sill
+                sill_t = max(2, int(round(0.18 * ppm)))
+                cv.line_h(win_yb, wx0 - rim, wx1 + rim, stone_rgb, thickness=sill_t, rough=0.60, h_val=210)
+                cv.line_h(win_yb + sill_t, wx0 - rim, wx1 + rim, mul_rgb(wall_rgb, 0.65), thickness=1, rough=0.88, h_val=118)
+
+            # Optional horizontal cream stone belt course at floor top
+            if zone.get("ledge", False):
+                lt = max(2, int(round(0.28 * ppm)))
+                cv.line_h(fy_top, zx0, zx1, stone_rgb, thickness=lt, rough=0.60, h_val=222)
 
     elif kind == "shopfront":
         bay_m = float(zone.get("bay_m", 4.6))
@@ -822,6 +1049,7 @@ def main():
             "sides": {},
             "swatches": {},
             "podium_h": float(spec.get("podium_h", 16.0)),
+            "uv_mode": spec.get("uv_mode", "standard"),
         }
 
         side_specs = spec.get("sides", {})

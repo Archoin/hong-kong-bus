@@ -1,0 +1,299 @@
+{
+  "building_id": "B335111652001063C0",
+  "name": "Harbourview Commercial Building",
+  "podium_h": 18.5,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true,
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "blank": "#8f928e",
+    "blank_rough": 0.85,
+    "trim": "#c69952",
+    "trim_rough": 0.55,
+    "podium_trim": "#d6dce2",
+    "podium_trim_rough": 0.28,
+    "podium_trim_metal": 0.78,
+    "duct": "#5e656c",
+    "roof": "#6c7074",
+    "soffit": "#5a6066",
+    "skirt": "#464a50"
+  },
+  "sides": {
+    "N": {
+      "base_wall": "#505a60",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "u0_frac": 0.0,
+          "u1_frac": 0.62,
+          "style": "shopfront",
+          "wall": "#3c4248",
+          "bay_m": 4.5,
+          "fascia_h_m": 1.45,
+          "bilingual_signs": true,
+          "shop_signs": [
+            {
+              "zh": "海港銀行中心",
+              "en": "HARBOUR BANK",
+              "bg": "#183868",
+              "fg": "#ffffff",
+              "accent": "#38c6ff",
+              "font": "heiti",
+              "kind": "retail",
+              "pillar": "理財服務"
+            },
+            {
+              "zh": "金海茶樓酒家",
+              "en": "GOLDEN SEA RESTAURANT",
+              "bg": "#b61c22",
+              "fg": "#ffe580",
+              "accent": "#ff4242",
+              "font": "songti",
+              "kind": "cafe",
+              "pillar": "點心海鮮"
+            },
+            {
+              "zh": "盛昌參茸海味",
+              "en": "SHING CHEONG SEAFOOD",
+              "bg": "#145e46",
+              "fg": "#fff0b8",
+              "accent": "#18e69a",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "地道海味"
+            },
+            {
+              "zh": "港西地產代理",
+              "en": "WEST HARBOUR PROPERTY",
+              "bg": "#1a2844",
+              "fg": "#ffd84d",
+              "accent": "#4ac8ff",
+              "font": "heiti",
+              "kind": "retail",
+              "pillar": "租售物業"
+            }
+          ]
+        },
+        {
+          "z0": 0.0,
+          "z1": 4.0,
+          "u0_frac": 0.62,
+          "u1_frac": 0.96,
+          "style": "shopfront",
+          "wall": "#2c3238",
+          "bay_m": 5.5,
+          "bilingual_signs": false,
+          "fascia": "#2c3238",
+          "shutter_prob": 0.0,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.0,
+          "z1": 6.4,
+          "u0_frac": 0.56,
+          "u1_frac": 0.86,
+          "style": "blank",
+          "wall": "#cfd8e0",
+          "material": "brushed_aluminum",
+          "signboard": {
+            "zh": "海景商業大廈",
+            "en": "HARBOURVIEW COMMERCIAL BLDG",
+            "u0": 0.04,
+            "u1": 0.94,
+            "z0": 4.4,
+            "z1": 6.3,
+            "color": "#263648",
+            "bg": "#d4dde6",
+            "glow": true,
+            "font": "songti",
+            "style": "metallic_3d"
+          }
+        },
+        {
+          "z0": 6.4,
+          "z1": 18.5,
+          "style": "ribbon",
+          "wall": "#4e565c",
+          "material": "polished_granite",
+          "spandrel": "#4a5258",
+          "glass": "#283238",
+          "frame": "#384046",
+          "floor_h_m": 3.0,
+          "bay_m": 3.2,
+          "win_y0": 0.34,
+          "win_y1": 0.68,
+          "lit_prob": 0.38,
+          "top_cornice": "#c2944c"
+        },
+        {
+          "z0": 18.5,
+          "z1": 87.5,
+          "style": "ribbon",
+          "wall": "#c49448",
+          "material": "ceramic_tile",
+          "spandrel": "#c49448",
+          "glass": "#23323c",
+          "frame": "#3e464c",
+          "floor_h_m": 3.3,
+          "bay_m": 2.9,
+          "win_y0": 0.24,
+          "win_y1": 0.72,
+          "sub_mullions": 1,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 87.5,
+          "z1": 93.7,
+          "style": "louver",
+          "wall": "#485056",
+          "material": "brushed_aluminum",
+          "frame": "#667078",
+          "floor_h_m": 3.1,
+          "bay_m": 3.6,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.0
+        }
+      ]
+    },
+    "E": {
+      "base_wall": "#dcd5c2",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 22.0,
+          "style": "blank",
+          "wall": "#dfd8c6",
+          "material": "polished_granite",
+          "seam_w_m": 2.6,
+          "seam_h_m": 1.6,
+          "top_cornice": "#eae4d4"
+        },
+        {
+          "z0": 22.0,
+          "z1": 87.5,
+          "style": "ribbon",
+          "wall": "#c49448",
+          "material": "ceramic_tile",
+          "spandrel": "#c49448",
+          "glass": "#23323c",
+          "frame": "#3e464c",
+          "floor_h_m": 3.3,
+          "bay_m": 2.9,
+          "win_y0": 0.24,
+          "win_y1": 0.72,
+          "sub_mullions": 1,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 87.5,
+          "z1": 93.7,
+          "style": "louver",
+          "wall": "#485056",
+          "material": "brushed_aluminum",
+          "frame": "#667078",
+          "floor_h_m": 3.1,
+          "bay_m": 3.6,
+          "lit_prob": 0.0
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#505a60",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "wall": "#484c50",
+          "bay_m": 4.8,
+          "fascia_h_m": 1.35,
+          "bilingual_signs": true
+        },
+        {
+          "z0": 5.0,
+          "z1": 18.5,
+          "style": "ribbon",
+          "wall": "#5a5e5c",
+          "material": "polished_granite",
+          "spandrel": "#5a5e5c",
+          "glass": "#283238",
+          "frame": "#3e444a",
+          "floor_h_m": 3.35,
+          "bay_m": 3.2,
+          "win_y0": 0.3,
+          "win_y1": 0.68,
+          "lit_prob": 0.36
+        },
+        {
+          "z0": 18.5,
+          "z1": 87.5,
+          "style": "ribbon",
+          "wall": "#c49448",
+          "material": "ceramic_tile",
+          "spandrel": "#c49448",
+          "glass": "#23323c",
+          "frame": "#3e464c",
+          "floor_h_m": 3.3,
+          "bay_m": 2.9,
+          "win_y0": 0.24,
+          "win_y1": 0.72,
+          "sub_mullions": 1,
+          "lit_prob": 0.48
+        },
+        {
+          "z0": 87.5,
+          "z1": 93.7,
+          "style": "louver",
+          "wall": "#485056",
+          "material": "brushed_aluminum",
+          "frame": "#667078",
+          "floor_h_m": 3.1,
+          "bay_m": 3.6,
+          "lit_prob": 0.0
+        }
+      ]
+    },
+    "W": {
+      "base_wall": "#666c72",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 68.0,
+          "style": "blank",
+          "wall": "#8e9296",
+          "material": "matte_concrete",
+          "seam_h_m": 3.3
+        },
+        {
+          "z0": 68.0,
+          "z1": 87.5,
+          "style": "ribbon",
+          "wall": "#c49448",
+          "material": "ceramic_tile",
+          "spandrel": "#c49448",
+          "glass": "#23323c",
+          "frame": "#3e464c",
+          "floor_h_m": 3.3,
+          "bay_m": 2.9,
+          "lit_prob": 0.44
+        },
+        {
+          "z0": 87.5,
+          "z1": 93.7,
+          "style": "louver",
+          "wall": "#485056",
+          "material": "brushed_aluminum",
+          "frame": "#667078",
+          "floor_h_m": 3.1,
+          "bay_m": 3.6,
+          "lit_prob": 0.0
+        }
+      ]
+    }
+  }
+}

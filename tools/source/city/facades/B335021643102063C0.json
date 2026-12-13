@@ -1,0 +1,96 @@
+{
+  "building_id": "B335021643102063C0",
+  "name": "Wing Lok Sun-Hood Podium",
+  "podium_h": 15.8,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": false,
+    "shop_awnings": true,
+    "window_hoods": true
+  },
+  "swatches": {
+    "blank": "#d6cebc",
+    "blank_rough": 0.82,
+    "trim": "#e4dcc8",
+    "trim_rough": 0.76,
+    "podium_trim": "#ddd4c0",
+    "duct": "#7c8082",
+    "roof": "#86847c",
+    "soffit": "#6c6a64",
+    "skirt": "#54524e"
+  },
+  "sides": {
+    "S": {
+      "base_wall": "#ded6c2",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.2,
+          "style": "shopfront",
+          "wall": "#4e443a",
+          "bay_m": 5.2,
+          "fascia_h_m": 1.35,
+          "bilingual_signs": true
+        },
+        {
+          "z0": 5.2,
+          "z1": 15.8,
+          "style": "paired",
+          "wall": "#ded6c2",
+          "material": "ceramic_tile",
+          "glass": "#2c363c",
+          "frame": "#686258",
+          "floor_h_m": 3.5,
+          "bay_m": 3.4,
+          "ledge": true,
+          "ledge_color": "#ebe3cf",
+          "lit_prob": 0.56
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#cfc8b6",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.2,
+          "style": "blank",
+          "wall": "#2c685a",
+          "material": "plaster"
+        },
+        {
+          "z0": 5.2,
+          "z1": 15.8,
+          "style": "paired",
+          "wall": "#cfc8b6",
+          "material": "ceramic_tile",
+          "glass": "#2c363c",
+          "frame": "#605c54",
+          "floor_h_m": 3.5,
+          "bay_m": 3.4,
+          "ledge": true,
+          "lit_prob": 0.45
+        }
+      ]
+    },
+    "E": {
+      "base_wall": "#cfc8b6",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 15.8,
+          "style": "punched",
+          "wall": "#d6cebc",
+          "material": "ceramic_tile",
+          "glass": "#2c363c",
+          "frame": "#605c54",
+          "floor_h_m": 3.5,
+          "bay_m": 4.2,
+          "win_x_pad": 0.24,
+          "lit_prob": 0.4
+        }
+      ]
+    },
+    "W": "blank"
+  }
+}

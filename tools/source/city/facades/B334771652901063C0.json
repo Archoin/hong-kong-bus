@@ -1,0 +1,206 @@
+{
+  "building_id": "B334771652901063C0",
+  "name": "Connaught West Mansion",
+  "podium_h": 16.5,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true,
+    "ac_density": 0.34
+  },
+  "swatches": {
+    "blank": "#b8a88e",
+    "blank_rough": 0.82,
+    "trim": "#d6ccb8",
+    "trim_rough": 0.72,
+    "podium_trim": "#c6bfb2",
+    "podium_trim_rough": 0.76,
+    "duct": "#767a7e",
+    "roof": "#86847c",
+    "soffit": "#6c6a64",
+    "skirt": "#52524e"
+  },
+  "sides": {
+    "N": {
+      "base_wall": "#bfa986",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "wall": "#3c3e42",
+          "bay_m": 4.8,
+          "fascia_h_m": 1.45,
+          "bilingual_signs": true,
+          "shop_signs": [
+            {
+              "zh": "萬豐菜種行",
+              "en": "MAN FUNG SEED CO.",
+              "bg": "#1a2844",
+              "fg": "#ffffff",
+              "accent": "#38c6ff",
+              "font": "songti",
+              "kind": "retail",
+              "pillar": "各國菜種"
+            },
+            {
+              "zh": "隆昌參茸行",
+              "en": "LUNG CHEONG GINSENG",
+              "bg": "#151c28",
+              "fg": "#ffd84d",
+              "accent": "#ffb81c",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "參茸海味"
+            },
+            {
+              "zh": "新源南北行",
+              "en": "SUN YUEN TRADING",
+              "bg": "#b61e24",
+              "fg": "#fff2c2",
+              "accent": "#ff4444",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "南北雜貨"
+            },
+            {
+              "zh": "協和茶行",
+              "en": "HIP WO TEA HOUSE",
+              "bg": "#0e6448",
+              "fg": "#ffe896",
+              "accent": "#22e69a",
+              "font": "songti",
+              "kind": "herbs",
+              "pillar": "名茶批發"
+            }
+          ]
+        },
+        {
+          "z0": 5.0,
+          "z1": 16.5,
+          "style": "ribbon",
+          "wall": "#c4beb0",
+          "material": "ceramic_tile",
+          "spandrel": "#c4beb0",
+          "glass": "#28363c",
+          "frame": "#565a5e",
+          "floor_h_m": 3.8,
+          "bay_m": 3.4,
+          "ledge": true,
+          "ledge_color": "#dad4c6",
+          "lit_prob": 0.48,
+          "top_cornice": "#e0dacd"
+        },
+        {
+          "z0": 16.5,
+          "z1": 69.5,
+          "style": "paired",
+          "wall": "#c2ac88",
+          "material": "ceramic_tile",
+          "glass": "#26343c",
+          "frame": "#5c5448",
+          "floor_h_m": 2.95,
+          "bay_m": 3.2,
+          "ledge": true,
+          "ledge_color": "#d6c4a4",
+          "pilaster_every": 3,
+          "pilaster_color": "#ceb996",
+          "pilaster_w_m": 0.55,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 69.5,
+          "z1": 74.8,
+          "style": "blank",
+          "wall": "#c6b290",
+          "material": "plaster",
+          "top_cornice": "#dfd2ba"
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#bfa986",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "wall": "#404244",
+          "bay_m": 4.8,
+          "fascia_h_m": 1.35,
+          "bilingual_signs": true
+        },
+        {
+          "z0": 5.0,
+          "z1": 16.5,
+          "style": "ribbon",
+          "wall": "#989690",
+          "material": "matte_concrete",
+          "spandrel": "#989690",
+          "glass": "#2a363c",
+          "frame": "#52565a",
+          "floor_h_m": 3.8,
+          "bay_m": 3.4,
+          "lit_prob": 0.4,
+          "top_cornice": "#c8c2b6"
+        },
+        {
+          "z0": 16.5,
+          "z1": 69.5,
+          "style": "paired",
+          "wall": "#c2ac88",
+          "material": "ceramic_tile",
+          "glass": "#26343c",
+          "frame": "#5c5448",
+          "floor_h_m": 2.95,
+          "bay_m": 3.2,
+          "ledge": true,
+          "ledge_color": "#d6c4a4",
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 69.5,
+          "z1": 74.8,
+          "style": "blank",
+          "wall": "#c6b290",
+          "material": "plaster"
+        }
+      ]
+    },
+    "E": {
+      "base_wall": "#bfa986",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 16.5,
+          "style": "blank",
+          "wall": "#b6b2a8",
+          "material": "matte_concrete",
+          "seam_w_m": 3.2,
+          "seam_h_m": 3.8
+        },
+        {
+          "z0": 16.5,
+          "z1": 69.5,
+          "style": "punched",
+          "wall": "#c2ac88",
+          "material": "ceramic_tile",
+          "glass": "#26343c",
+          "frame": "#5c5448",
+          "floor_h_m": 2.95,
+          "bay_m": 3.8,
+          "win_x_pad": 0.24,
+          "lit_prob": 0.45
+        },
+        {
+          "z0": 69.5,
+          "z1": 74.8,
+          "style": "blank",
+          "wall": "#c6b290",
+          "material": "plaster"
+        }
+      ]
+    },
+    "W": "E"
+  }
+}

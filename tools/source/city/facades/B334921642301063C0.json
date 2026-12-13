@@ -1,0 +1,113 @@
+{
+  "building_id": "B334921642301063C0",
+  "name": "Shing Tai Court Tower",
+  "podium_h": 3.0,
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "ac_density": 0.24
+  },
+  "swatches": {
+    "blank": "#ab9d90",
+    "blank_rough": 0.8,
+    "trim": "#c6a898",
+    "trim_rough": 0.72,
+    "podium_trim": "#b89c8e",
+    "duct": "#76706c",
+    "roof": "#847c74",
+    "soffit": "#6c645e",
+    "skirt": "#58524c"
+  },
+  "sides": {
+    "S": {
+      "base_wall": "#bc9888",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 65.0,
+          "style": "ribbon",
+          "wall": "#bc9888",
+          "material": "ceramic_tile",
+          "spandrel": "#bc9888",
+          "glass": "#283238",
+          "frame": "#66564e",
+          "floor_h_m": 2.95,
+          "bay_m": 3.0,
+          "ledge": true,
+          "ledge_color": "#d2b4a4",
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 65.0,
+          "z1": 69.1,
+          "style": "blank",
+          "wall": "#b49080",
+          "material": "ceramic_tile",
+          "top_cornice": "#d4b8a8"
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#a89a8c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 69.1,
+          "style": "punched",
+          "wall": "#a89a8c",
+          "material": "ceramic_tile",
+          "glass": "#283238",
+          "frame": "#5c544c",
+          "floor_h_m": 2.95,
+          "bay_m": 3.0,
+          "win_x_pad": 0.22,
+          "lit_prob": 0.44
+        }
+      ]
+    },
+    "E": {
+      "base_wall": "#aba092",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 69.1,
+          "style": "blank",
+          "wall": "#aba092",
+          "material": "plaster",
+          "seam_h_m": 2.95
+        }
+      ]
+    },
+    "W": {
+      "base_wall": "#aba092",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 69.1,
+          "u0_frac": 0.0,
+          "u1_frac": 0.24,
+          "style": "punched",
+          "wall": "#a4988a",
+          "material": "plaster",
+          "glass": "#2a343a",
+          "frame": "#58544e",
+          "floor_h_m": 2.95,
+          "bay_m": 2.8,
+          "win_x_pad": 0.26,
+          "lit_prob": 0.35
+        },
+        {
+          "z0": 0.0,
+          "z1": 69.1,
+          "u0_frac": 0.24,
+          "u1_frac": 1.0,
+          "style": "blank",
+          "wall": "#aba092",
+          "material": "plaster",
+          "seam_h_m": 2.95
+        }
+      ]
+    }
+  }
+}

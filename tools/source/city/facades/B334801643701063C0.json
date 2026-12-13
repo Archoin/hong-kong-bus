@@ -1,0 +1,85 @@
+{
+  "building_id": "B334801643701063C0",
+  "name": "Wing Lok Tenement East",
+  "podium_h": 5.0,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": false,
+    "shop_awnings": true,
+    "ac_density": 0.36
+  },
+  "swatches": {
+    "blank": "#bab4a8",
+    "blank_rough": 0.85,
+    "trim": "#dad4c6",
+    "trim_rough": 0.78,
+    "podium_trim": "#cfc8b8",
+    "duct": "#767a7c",
+    "roof": "#84827a",
+    "soffit": "#6a6862",
+    "skirt": "#54524e"
+  },
+  "sides": {
+    "S": {
+      "base_wall": "#d2cbb8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "wall": "#50463c",
+          "bay_m": 4.8,
+          "fascia_h_m": 1.38,
+          "bilingual_signs": true,
+          "shop_signs": [
+            {
+              "zh": "永利成海味行",
+              "en": "WING LEE SHING SEAFOOD",
+              "bg": "#e4b218",
+              "fg": "#a61818",
+              "accent": "#ff3838",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "地道海味"
+            }
+          ]
+        },
+        {
+          "z0": 4.8,
+          "z1": 23.0,
+          "style": "ribbon",
+          "wall": "#d2cbb8",
+          "material": "plaster",
+          "spandrel": "#d2cbb8",
+          "glass": "#28343c",
+          "frame": "#625c54",
+          "floor_h_m": 3.0,
+          "bay_m": 2.6,
+          "ledge": true,
+          "ledge_color": "#e4ded0",
+          "lit_prob": 0.58,
+          "top_cornice": "#e4ded0"
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#bbb5a8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 23.0,
+          "style": "paired",
+          "wall": "#bbb5a8",
+          "material": "plaster",
+          "glass": "#28343c",
+          "frame": "#5c5850",
+          "floor_h_m": 3.0,
+          "bay_m": 2.8,
+          "lit_prob": 0.44
+        }
+      ]
+    },
+    "E": "blank",
+    "W": "blank"
+  }
+}

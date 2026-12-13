@@ -1,0 +1,95 @@
+{
+  "building_id": "B334551643501063C0",
+  "name": "Cheung Shing Tenement",
+  "podium_h": 5.0,
+  "relief": {
+    "blade_signs": true,
+    "horiz_signs": true,
+    "shop_awnings": true,
+    "ac_density": 0.32
+  },
+  "swatches": {
+    "blank": "#a6aeb4",
+    "blank_rough": 0.82,
+    "trim": "#ccd4da",
+    "trim_rough": 0.72,
+    "podium_trim": "#b8c0c6",
+    "duct": "#6e767c",
+    "roof": "#7e8488",
+    "soffit": "#60666c",
+    "skirt": "#4c5256"
+  },
+  "sides": {
+    "S": {
+      "base_wall": "#a4b0b8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "wall": "#48342e",
+          "bay_m": 5.0,
+          "fascia_h_m": 1.42,
+          "bilingual_signs": true,
+          "shop_signs": [
+            {
+              "zh": "長盛燕窩莊",
+              "en": "CHEUNG SHING BIRD'S NEST",
+              "bg": "#b61c22",
+              "fg": "#ffe57a",
+              "accent": "#ff4242",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "正官燕窩"
+            },
+            {
+              "zh": "啟發海味雜貨",
+              "en": "KAI FAT DRIED SEAFOOD",
+              "bg": "#1a2844",
+              "fg": "#ffd84d",
+              "accent": "#38c6ff",
+              "font": "songti",
+              "kind": "seafood",
+              "pillar": "花膠鮑參"
+            }
+          ]
+        },
+        {
+          "z0": 4.8,
+          "z1": 23.7,
+          "style": "ribbon",
+          "wall": "#a4b0b8",
+          "material": "ceramic_tile",
+          "spandrel": "#a4b0b8",
+          "glass": "#263642",
+          "frame": "#525e68",
+          "floor_h_m": 3.1,
+          "bay_m": 2.8,
+          "ledge": true,
+          "ledge_color": "#cad4dc",
+          "lit_prob": 0.56,
+          "top_cornice": "#d0dae0"
+        }
+      ]
+    },
+    "N": {
+      "base_wall": "#a2aab0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 23.7,
+          "style": "punched",
+          "wall": "#a2aab0",
+          "material": "plaster",
+          "glass": "#263642",
+          "frame": "#525c64",
+          "floor_h_m": 3.1,
+          "bay_m": 3.0,
+          "lit_prob": 0.42
+        }
+      ]
+    },
+    "E": "blank",
+    "W": "blank"
+  }
+}

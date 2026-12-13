@@ -1,0 +1,172 @@
+{
+  "building_id": "B334931651401063C0",
+  "name": "Harbour Grace Hotel",
+  "podium_h": 6.8,
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "skip_ac_hoods": true
+  },
+  "swatches": {
+    "blank": "#6c7b88",
+    "blank_rough": 0.42,
+    "blank_metal": 0.45,
+    "trim": "#9eb0be",
+    "trim_rough": 0.28,
+    "trim_metal": 0.78,
+    "podium_trim": "#cbd4dc",
+    "podium_trim_rough": 0.28,
+    "podium_trim_metal": 0.72,
+    "duct": "#5e6872",
+    "roof": "#78828a",
+    "soffit": "#58626c",
+    "skirt": "#4c545c"
+  },
+  "sides": {
+    "N": {
+      "base_wall": "#97a9b8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "wall": "#cfd6dc",
+          "material": "polished_granite",
+          "bay_m": 6.5,
+          "bilingual_signs": false,
+          "fascia": "#9aa8b4",
+          "frame": "#404a54",
+          "shutter_prob": 0.0,
+          "lit_prob": 0.92
+        },
+        {
+          "z0": 5.0,
+          "z1": 6.8,
+          "style": "blank",
+          "wall": "#bcc8d2",
+          "material": "brushed_aluminum",
+          "signboard": {
+            "zh": "海韻酒店",
+            "en": "HARBOUR GRACE HOTEL",
+            "u0": 0.06,
+            "u1": 0.94,
+            "z0": 5.15,
+            "z1": 6.65,
+            "color": "#2c3846",
+            "bg": "#cfd8e0",
+            "glow": true,
+            "font": "songti",
+            "style": "metallic_3d"
+          }
+        },
+        {
+          "z0": 6.8,
+          "z1": 63.6,
+          "style": "punched",
+          "wall": "#98aab8",
+          "material": "brushed_aluminum",
+          "glass": "#203344",
+          "frame": "#42505c",
+          "floor_h_m": 3.15,
+          "bay_m": 8.0,
+          "win_x_pad": 0.2,
+          "win_y0": 0.22,
+          "win_y1": 0.76,
+          "sub_mullions": 2,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 63.6,
+          "z1": 70.2,
+          "style": "blank",
+          "wall": "#8a9dad",
+          "material": "brushed_aluminum",
+          "signboard": {
+            "zh": "海韻",
+            "en": "HG HOTEL",
+            "u0": 0.04,
+            "u1": 0.60,
+            "z0": 64.4,
+            "z1": 69.2,
+            "color": "#f0c652",
+            "bg": "#7b90a2",
+            "glow": true,
+            "font": "songti",
+            "style": "granite_gold"
+          }
+        }
+      ]
+    },
+    "S": {
+      "base_wall": "#98aab8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 37.0,
+          "style": "ribbon",
+          "wall": "#d6ccb8",
+          "material": "ceramic_tile",
+          "spandrel": "#d6ccb8",
+          "glass": "#2c3840",
+          "frame": "#5a564e",
+          "floor_h_m": 3.1,
+          "bay_m": 3.2,
+          "ledge": true,
+          "ledge_color": "#e4dccb",
+          "lit_prob": 0.48
+        },
+        {
+          "z0": 37.0,
+          "z1": 70.2,
+          "style": "punched",
+          "wall": "#98aab8",
+          "material": "brushed_aluminum",
+          "glass": "#203344",
+          "frame": "#42505c",
+          "floor_h_m": 3.15,
+          "bay_m": 6.0,
+          "win_x_pad": 0.18,
+          "lit_prob": 0.48
+        }
+      ]
+    },
+    "W": {
+      "base_wall": "#6b7c8a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 70.2,
+          "style": "blank",
+          "wall": "#6d7e8c",
+          "material": "brushed_aluminum",
+          "seam_w_m": 3.0,
+          "seam_h_m": 3.15
+        },
+        {
+          "z0": 56.0,
+          "z1": 68.5,
+          "u0_frac": 0.06,
+          "u1_frac": 0.34,
+          "style": "blank",
+          "wall": "#6d7e8c",
+          "material": "brushed_aluminum",
+          "signboard": {
+            "zh": "海韻酒店",
+            "en": "HG HOTEL",
+            "u0": 0.04,
+            "u1": 0.96,
+            "z0": 58.0,
+            "z1": 66.5,
+            "color": "#ecc24e",
+            "bg": "#5d6e7c",
+            "glow": true,
+            "font": "songti",
+            "style": "granite_gold"
+          }
+        }
+      ]
+    },
+    "E": "blank"
+  }
+}
