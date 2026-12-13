@@ -82,6 +82,7 @@ Only completed races are banked. Abandoning a shift does not pay out. Tied earni
 - `scripts/route_guide.gd`, `scripts/ambient_trams.gd`: road guidance and moving tram scenery.
 - `assets/map_data/district.json`: source-derived street/footprint/elevation dataset.
 - `docs/CITY_REBUILD_PRIORITIES.md` (`docs/city_rebuild_priorities.csv`): general P1/P2/P3 city rebuild priority guideline.
+- `docs/BRAND_ALTERNATIVES.md` (`docs/brand_alternatives.csv`): vetted trademark-to-fictional brand translation guideline for Hong Kong transit, shops, banks, dining, and malls.
 - `docs/GAMEPLAY.md`: design hypotheses, experiments, rejected ideas and iteration reviews.
 - `docs/MAP_DESIGN.md`, `docs/map/reference_atlas.html`: region selection, references and reconstruction limits.
 - `scenes/district.tscn`: baked, editable city scene; static geometry is batched into MultiMeshes.

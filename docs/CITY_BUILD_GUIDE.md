@@ -8,6 +8,8 @@
 
 **General rebuild priorities (P1/P2/P3):** See [CITY_REBUILD_PRIORITIES.md](CITY_REBUILD_PRIORITIES.md) ([CSV](city_rebuild_priorities.csv)) for overall scope and sequencing priorities across landmarks, regular buildings, roads, signage, infrastructure, and ambient clutter.
 
+**Trademark & brand alternatives:** See [BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md) ([CSV](brand_alternatives.csv)) for vetted fictional replacements of real Hong Kong transit, retail, banking, dining, and commercial-landmark trademarks.
+
 > **Goal:** the city reads as *Sheung Wan, Hong Kong* from the bus driver's seat: dense, vertical, layered, cluttered, colourful. Building geometry comes from the **Lands Department 3D data**; detail, props and street blocks are authored in **Blender**, exported as **GLB**, and assembled in **Godot** around the existing, tested road network.
 
 ---
