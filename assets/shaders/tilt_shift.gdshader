@@ -7,11 +7,12 @@ render_mode unshaded, depth_draw_never, depth_test_disabled, cull_disabled, fog_
 uniform sampler2D screen_tex : hint_screen_texture, filter_linear, repeat_disable;
 uniform sampler2D depth_tex : hint_depth_texture, filter_nearest, repeat_disable;
 
-uniform float focus_distance : hint_range(5.0, 600.0) = 55.0;
-uniform float focus_band : hint_range(2.0, 200.0) = 24.0;
+uniform float focus_distance : hint_range(5.0, 2000.0) = 55.0;
+uniform float focus_band : hint_range(2.0, 1200.0) = 24.0;
 uniform float focus_y : hint_range(0.15, 0.85) = 0.52;
 uniform float vertical_tilt : hint_range(0.0, 2.0) = 0.72;
 uniform float max_blur_px : hint_range(0.0, 24.0) = 12.0;
+uniform float blur_scale : hint_range(0.0, 1.5) = 1.0;
 uniform float bokeh_highlight_boost : hint_range(0.0, 3.0) = 1.25;
 uniform float saturation_boost : hint_range(0.8, 1.6) = 1.24;
 uniform float contrast_gamma : hint_range(0.8, 1.35) = 1.07;
@@ -54,7 +55,7 @@ void fragment() {
 
 	vec3 center_col = textureLod(screen_tex, uv, 0.0).rgb;
 	float center_depth = linear_depth_at(uv, INV_PROJECTION_MATRIX);
-	float coc = compute_coc(uv, center_depth);
+	float coc = compute_coc(uv, center_depth) * blur_scale;
 	float radius = coc * max_blur_px;
 
 	// 32-tap Golden-Angle Bokeh Disc with HDR highlight weighting (butter-smooth even on 1px night stars & neon)

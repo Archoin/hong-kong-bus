@@ -8,6 +8,7 @@ var last_count := -1
 var last_queue_key := ""
 var halo: MeshInstance3D
 var booking_marker: Label3D
+var cinematic_clean := false
 static var person_meshes: Dictionary = {}
 const D = preload("res://scripts/district.gd")
 
@@ -54,6 +55,9 @@ func update_display(count: int, drop: int, selected: bool, queue: Array = []):
 	for rider in queue:
 		if rider.get("reserved_for",-1)==0: reserved+=1
 	booking_marker.text="★ YOUR BOOKING ×%d"%reserved if reserved>0 else ""
+	if cinematic_clean:
+		sign_label.visible = false
+		booking_marker.visible = false
 	halo.scale = Vector3.ONE*(1.15 if selected else 1.0)
 	var queue_key := str(count)
 	for rider in queue.slice(0,24): queue_key += ":%s:%s"%[rider.id,rider.get("reserved_for",-1)]

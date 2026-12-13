@@ -1,6 +1,8 @@
-# Hong Kong Bus
+# Neon Bus: Hong Kong (香港小巴飞车)
 
-**Small bus. Big hustle.** A playable Godot 4.6.1 Forward+ vertical slice: a three-minute earnings race through a stylized Sheung Wan–Central district.
+**Small bus. Big hustle.** A playable Godot 4.6.1 Forward+ Hong Kong minibus simulator set across a surveyed 5.2 × 1.8 km stretch from Kennedy Town to Wan Chai, featuring a physically based PBR + Direction C Tilt-Shift look and real-time Hong Kong day/night cycle.
+
+> **Mode Status:** **Free Roam (PBR + Tilt-Shift)** is the active primary experience. The legacy three-minute **Race Mode** (and Classic Toon default) is **deprecated** and retained temporarily for regression checks only.
 
 ## Play
 

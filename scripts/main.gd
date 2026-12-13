@@ -62,8 +62,8 @@ var map_page := 0
 var toast_priority := 0
 var dispatch_auto_pin := false
 var last_fares_announced := false
-# Free roam: tour the city with no rivals, no clock and no goal. Fares still
-# pay out and go straight into the garage wallet.
+# Free roam (primary active mode): tour Hong Kong in PBR + Tilt-Shift with no
+# rivals and no clock. Legacy Race Mode (free_roam = false) is DEPRECATED.
 var free_roam := false
 var roam_banked := 0
 var roam_save_timer := 0.0
@@ -488,10 +488,28 @@ func animate_passenger(boarding: bool, kind := "regular"):
 	var p := BusStopVisual.person(randi()%6,kind)
 	add_child(p)
 	var curb: Vector3 = D.stop_curb_position(current_stop)
-	var door := player.position - player.global_transform.basis.x*1.6 - player.global_transform.basis.z*1.55
-	p.position = curb if boarding else door
+	curb.y = D.road_height(curb) + 0.14
+	var tangent: Vector3 = D.stop_tangent(current_stop).normalized()
+	var outward := Vector3.UP.cross(tangent).normalized()
+	var door := player.position - player.global_transform.basis.x*1.55 - player.global_transform.basis.z*1.5
+	var start_pos := curb if boarding else door
+	var end_pos := door if boarding else (curb + tangent * 2.2 + outward * 0.5)
+	end_pos.y = D.road_height(end_pos) + 0.14 if not boarding else door.y
+	p.position = start_pos
+	var move_dir := end_pos - start_pos
+	move_dir.y = 0.0
+	if move_dir.length_squared() > 0.001:
+		p.rotation.y = atan2(-move_dir.x, -move_dir.z)
+	var dur := 0.65 if boarding else 1.25
+	var phase := randf() * TAU
 	var tw := create_tween()
-	tw.tween_property(p,"position",door if boarding else curb,.5)
+	tw.tween_method(func(u: float):
+		if not is_instance_valid(p): return
+		var base_p := start_pos.lerp(end_pos, smoothstep(0.0, 1.0, u))
+		var bob := absf(sin(u * dur * 11.0 + phase)) * 0.08
+		p.position = base_p + Vector3(0.0, bob, 0.0)
+		p.rotation.z = sin(u * dur * 11.0 + phase) * 0.05
+	, 0.0, 1.0, dur)
 	tw.tween_callback(p.queue_free)
 
 func end_race():
@@ -600,6 +618,8 @@ func update_camera(delta: float):
 	camera.fov = lerpf(camera.fov, target_fov, delta * 3.0)
 	if is_instance_valid(render):
 		render.update_tilt_shift(camera.position.distance_to(target), is_diorama)
+		if is_instance_valid(player) and player.has_method("set_night_factor"):
+			player.set_night_factor(render.night_factor() if render.mode == "pbr" else 0.0)
 	if impact_shake>0: camera.h_offset = sin(elapsed*90)*impact_shake*.2
 	else: camera.h_offset = 0
 

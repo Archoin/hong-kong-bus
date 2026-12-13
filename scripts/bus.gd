@@ -18,6 +18,9 @@ var door_open := false
 var door_slide := 0.0
 var sliding_door: Node3D
 var brake_material: StandardMaterial3D
+var headlight_material: StandardMaterial3D
+var headlight_spot: SpotLight3D
+var route_plaque_mat: StandardMaterial3D
 var hull: CollisionShape3D
 var rear_label: Label3D
 var route_display: Label3D
@@ -75,6 +78,7 @@ func _ready():
 	route_label.pixel_size = .0065
 	route_label.modulate = Color("fff0ba")
 	route_label.outline_size = 0
+	route_label.shaded = false
 	route_label.position = Vector3(0,3.12,-2.33)
 	route_label.rotation.y = PI
 	visual.add_child(route_label)
@@ -314,6 +318,44 @@ func build_door_and_brakelights():
 	for x in [-.88,.88]:
 		var lamp := little_box(visual,Vector3(x,1.39,3.13),Vector3(.36,.23,.04),Color("ff674b"))
 		lamp.material_override = brake_material
+	# Warm night-emissive headlights + illuminated front destination plaque box
+	headlight_material = StandardMaterial3D.new()
+	headlight_material.albedo_color = Color("fff4d6")
+	headlight_material.emission_enabled = true
+	headlight_material.emission = Color("ffe6ad")
+	headlight_material.emission_energy_multiplier = 0.0
+	for x in [-.84,.84]:
+		var hl := little_box(visual,Vector3(x,1.02,-3.04),Vector3(.38,.22,.05),Color("fff4d6"))
+		hl.material_override = headlight_material
+	route_plaque_mat = StandardMaterial3D.new()
+	route_plaque_mat.albedo_color = Color("22343a")
+	route_plaque_mat.emission_enabled = true
+	route_plaque_mat.emission = Color("ffd98a")
+	route_plaque_mat.emission_energy_multiplier = 0.0
+	var plaque_bg := little_box(visual,Vector3(0,3.12,-2.31),Vector3(1.18,.28,.04),Color("22343a"))
+	plaque_bg.material_override = route_plaque_mat
+	headlight_spot = SpotLight3D.new()
+	headlight_spot.position = Vector3(0,1.15,-3.12)
+	headlight_spot.light_color = Color("ffe8b8")
+	headlight_spot.light_energy = 0.0
+	headlight_spot.spot_range = 36.0
+	headlight_spot.spot_angle = 38.0
+	headlight_spot.spot_attenuation = 1.2
+	headlight_spot.shadow_enabled = false
+	headlight_spot.visible = false
+	visual.add_child(headlight_spot)
+
+func set_night_factor(night: float):
+	var n := clampf(night, 0.0, 1.0)
+	if headlight_material:
+		headlight_material.emission_energy_multiplier = n * 5.5
+	if route_plaque_mat:
+		route_plaque_mat.emission_energy_multiplier = n * 0.9
+	if route_display:
+		route_display.modulate = Color("fff0ba").lerp(Color(1.4, 1.28, 0.92), n)
+	if headlight_spot:
+		headlight_spot.visible = n > 0.15
+		headlight_spot.light_energy = n * 14.0
 
 func build_wheel_rig():
 	var tire_meshes: Array[Node3D] = wheels.duplicate()

@@ -1,5 +1,7 @@
 class_name BusRace
 extends RefCounted
+# NOTE: Timed Race Mode (rivals/medals/3-minute clock) is DEPRECATED in favor of
+# Free Roam mode (free_roam = true). Retained temporarily for legacy tests.
 
 const D = preload("res://scripts/district.gd")
 const DURATION := 180.0

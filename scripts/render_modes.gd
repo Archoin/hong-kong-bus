@@ -80,6 +80,8 @@ var hours_per_second := 1.0/60.0
 var wet := 0.0
 var tilt_shift_enabled := true
 var player_anchor: Node3D
+var optics_override: Dictionary = {}
+var fog_density_scale := 1.0
 
 var _env_node: WorldEnvironment
 var _sun: DirectionalLight3D
@@ -185,8 +187,34 @@ func set_tilt_shift(enabled: bool):
 	if mode == "pbr":
 		_update_time()
 
+func set_optics_override(params: Dictionary):
+	optics_override = params.duplicate()
+	if optics_override.has("fog_density_scale"):
+		fog_density_scale = float(optics_override["fog_density_scale"])
+
+func clear_optics_override():
+	optics_override.clear()
+	fog_density_scale = 1.0
+
+func night_factor() -> float:
+	return _night
+
 func update_tilt_shift(focus_dist_m: float, diorama := false):
 	if _tilt_shift_mat == null or not is_instance_valid(_tilt_shift_quad) or not _tilt_shift_quad.visible:
+		return
+	if not optics_override.is_empty():
+		var o := optics_override
+		_tilt_shift_mat.set_shader_parameter("focus_distance", float(o.get("focus_distance", clampf(focus_dist_m, 8.0, 2000.0))))
+		_tilt_shift_mat.set_shader_parameter("focus_band", float(o.get("focus_band", 24.0)))
+		_tilt_shift_mat.set_shader_parameter("focus_y", float(o.get("focus_y", 0.52)))
+		_tilt_shift_mat.set_shader_parameter("vertical_tilt", float(o.get("vertical_tilt", 0.55)))
+		_tilt_shift_mat.set_shader_parameter("max_blur_px", float(o.get("max_blur_px", 8.0)))
+		_tilt_shift_mat.set_shader_parameter("blur_scale", float(o.get("blur_scale", 1.0)))
+		_tilt_shift_mat.set_shader_parameter("bokeh_highlight_boost", float(o.get("bokeh_highlight_boost", lerpf(0.75, 1.85, _night))))
+		_tilt_shift_mat.set_shader_parameter("saturation_boost", float(o.get("saturation_boost", lerpf(1.22, 1.18, _night))))
+		_tilt_shift_mat.set_shader_parameter("contrast_gamma", float(o.get("contrast_gamma", 1.06)))
+		_tilt_shift_mat.set_shader_parameter("vignette_strength", float(o.get("vignette_strength", 0.14)))
+		_tilt_shift_mat.set_shader_parameter("chroma_shift", float(o.get("chroma_shift", 0.55)))
 		return
 	var dist := clampf(focus_dist_m, 8.0, 320.0)
 	var band := dist * (0.24 if diorama else 0.42)
@@ -196,10 +224,12 @@ func update_tilt_shift(focus_dist_m: float, diorama := false):
 	_tilt_shift_mat.set_shader_parameter("focus_y", 0.52 if diorama else 0.54)
 	_tilt_shift_mat.set_shader_parameter("vertical_tilt", 0.72 if diorama else 0.52)
 	_tilt_shift_mat.set_shader_parameter("max_blur_px", blur_px)
+	_tilt_shift_mat.set_shader_parameter("blur_scale", 1.0)
 	_tilt_shift_mat.set_shader_parameter("bokeh_highlight_boost", lerpf(0.75, 1.85, _night))
 	_tilt_shift_mat.set_shader_parameter("saturation_boost", lerpf(1.24, 1.18, _night))
 	_tilt_shift_mat.set_shader_parameter("contrast_gamma", 1.07)
 	_tilt_shift_mat.set_shader_parameter("vignette_strength", 0.16 if diorama else 0.12)
+	_tilt_shift_mat.set_shader_parameter("chroma_shift", 0.65)
 
 # --- materials --------------------------------------------------------------
 
@@ -585,7 +615,7 @@ func _update_time():
 	var fog := _blend(e,Color(0.08,0.075,0.10),Color(0.30,0.30,0.38),Color(0.86,0.70,0.56),Color(0.80,0.79,0.76))
 	_pbr_env.fog_light_color = fog
 	var base_fog := lerpf(0.00026,0.0007,_night)
-	_pbr_env.fog_density = base_fog * (0.35 if tilt_shift_enabled else 1.0)
+	_pbr_env.fog_density = base_fog * (0.35 if tilt_shift_enabled else 1.0) * fog_density_scale
 	_pbr_env.ambient_light_sky_contribution = lerpf(0.6,0.45,_night)
 	_pbr_env.ambient_light_color = Color(0.42,0.33,0.27).lerp(Color(0.62,0.58,0.52),1.0-_night)
 	_pbr_env.ambient_light_energy = lerpf(1.0,0.85,_night) # city glow off low cloud
