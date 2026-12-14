@@ -65,6 +65,11 @@ func make(data, offset):
                     if c.begins_with("cut_"):
                         m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
                         m.alpha_scissor_threshold = .34
+                    elif c.begins_with("neon"):
+                        m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+                        m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+                        if c.begins_with("neon2_"):
+                            m.cull_mode = BaseMaterial3D.CULL_DISABLED
                     im.generate_mipmaps()
                     m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
                     m.albedo_texture = ImageTexture.create_from_image(im)

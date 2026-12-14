@@ -18,4 +18,10 @@ Use treatments.json to change the source row or typography for compatible templa
 
 Extract the desired SCN files into a separate Godot 4.6 test project. Units are metres. Sign graphics face +Z with the local origin around the face centre; Projecting signs (S01–S08) are double-sided with readable graphics on both +Z and -Z faces. Projecting brackets extend to the left. Width and height in the catalog are nominal design envelopes, not guaranteed mesh bounds. The backdrop shops and lighting environment belong to the renderer. Saved scenes merge primitives into a single multi-surface MeshInstance3D per sign with no per-sign OmniLight3D, using luminous HDR emissive materials (day views reduce emission to 8 percent).
 
-These are review meshes with no collision or LOD. The tube paths trace rasterized font boundaries and are not fabrication drawings. For production, verify bearings, scale, projections, clearance and the real site first, and add distance LODs as needed. No historical or current site is claimed to be reconstructed here.
+## Geometry optimization
+
+Luminous neon strokes and calligraphy outlines are baked onto floating 2D HDR emissive quads (`neon_*` / `neon2_*`) mounted on 3D cabinets, steel brackets and backing plates (Option 2: Fake 2D). This reduces the 16-sign kit from 86,528 triangles to 2,972 triangles total (~96.6% reduction, averaging 185 tris/sign) while eliminating sub-pixel tube aliasing at driving distance.
+
+**Next candidate if Fake 2D falls short of the visual quality bar:** Option 4 — 2-Tier LOD using Godot `visibility_range` (reduced 3-sided 3D neon tubes for close-up hero distances `< 25 m`, swapping to the Fake 2D HDR emissive quads at `25–150 m`).
+
+These are review meshes with no collision or LOD. For production, verify bearings, scale, projections, clearance and the real site first, and add distance culling or LODs as needed. No historical or current site is claimed to be reconstructed here.

@@ -27,8 +27,8 @@ func add_line(node,row):
             var a = axis.cross(Vector3.BACK if abs(axis.z)<.95 else Vector3.UP).normalized()
             var b = axis.cross(a)
             var count = buf[0].size()
-            for j in 6:
-                var t = TAU*j/6
+            for j in 3:
+                var t = TAU*j/3
                 var dir = cos(t)*a+sin(t)*b
                 var offset = row[3]*dir
                 buf[0].append(prev+offset-axis*row[3]*.31)
@@ -36,7 +36,7 @@ func add_line(node,row):
                 buf[1].append(dir)
                 buf[1].append(dir)
                 var u = count+j*2
-                var v = count+((j+1)%6)*2
+                var v = count+((j+1)%3)*2
                 buf[2].append_array(PackedInt32Array([u,v,u+1,v,v+1,u+1]))
         prev = pos
 

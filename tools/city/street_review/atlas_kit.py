@@ -250,9 +250,57 @@ def signs():
         case['recipe']=recipes[case['id']]
         assert identity(int(case['id'][1:])) in case['title']
 
+def bake_neon(sid,rows):
+    kept=[]
+    planes={'f':[],'b':[],'c':[]}
+    for row in rows:
+        if row[0]=='line' and row[4]>0:
+            z=row[1][0][2]
+            planes['f' if z>.001 else ('b' if z<-.001 else 'c')].append(row)
+        else:
+            kept.append(row)
+    for tag,lines in planes.items():
+        if not lines:continue
+        lines.sort(key=lambda r:r[4])
+        max_p=max(r[4] for r in lines)
+        max_r=max(r[3] for r in lines)
+        xs=[p[0] for r in lines for p in r[1]]
+        ys=[p[1] for r in lines for p in r[1]]
+        pad=max_r+.04
+        x0,x1=min(xs)-pad,max(xs)+pad
+        y0,y1=min(ys)-pad,max(ys)+pad
+        bw,bh=x1-x0,y1-y0
+        ppm=min(280.0,1024.0/max(bw,bh))
+        w_px,h_px=max(16,int(round(bw*ppm))),max(16,int(round(bh*ppm)))
+        ss=2
+        im=Image.new('RGBA',(w_px*ss,h_px*ss),(0,0,0,0))
+        dr=ImageDraw.Draw(im)
+        for _,pts,hex_c,rad,power in lines:
+            scale=power/max_p
+            rgb=tuple(min(255,int(round(int(hex_c[i:i+2],16)*scale))) for i in (0,2,4))
+            core=tuple(min(255,int(round(ch+(255-ch)*.32))) for ch in rgb)
+            px_pts=[(((x1-p[0]) if tag=='b' else (p[0]-x0))*ppm*ss,(y1-p[1])*ppm*ss) for p in pts]
+            w_out=max(2,int(round(2*rad*ppm*ss)))
+            r_out=w_out/2
+            if len(px_pts)>=2:
+                dr.line(px_pts,fill=rgb+(255,),width=w_out,joint='curve')
+                for x,y in px_pts:
+                    dr.ellipse((x-r_out,y-r_out,x+r_out,y+r_out),fill=rgb+(255,))
+                if power>=1.5:
+                    w_in=max(1,int(round(.72*rad*ppm*ss)))
+                    dr.line(px_pts,fill=core+(255,),width=w_in,joint='curve')
+        im=im.resize((w_px,h_px),Image.LANCZOS)
+        prefix='neon2_' if tag=='c' else 'neon_'
+        name=f'{prefix}{sid}_{tag}'
+        im.save(out/f'textures/{name}.png')
+        z_out=.145 if tag=='f' else (-.145 if tag=='b' else 0.0)
+        rot=180 if tag=='b' else 0
+        kept.append(['face',(x0+x1)/2,(y0+y1)/2,z_out,bw,bh,.001,name,max_p,rot])
+    return kept
+
 def export():
     signs()
-    assets=b.layers.copy()
+    assets={sid:bake_neon(sid,rows) for sid,rows in b.layers.items()}
     b.layers.clear()
     b.block()
     assets['street']=b.layers['fixed']
