@@ -1,0 +1,92 @@
+{
+  "id": "B334621617501063C0",
+  "block": "block_-2_1",
+  "name": "Hollywood Road terrace 9",
+  "podium_h": 4.5,
+  "swatches": {
+    "blank": "#c0b8a5",
+    "trim": "#877766",
+    "podium_trim": "#877766",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#615a50"
+  },
+  "elevation_axes": {
+    "angle_deg": -42.768,
+    "dimensions_m": [
+      4.989,
+      7.351
+    ]
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "shop_frames": false,
+    "street_level": true,
+    "window_hoods": false,
+    "ac_density": 0.23
+  },
+  "default_side": {
+    "base_wall": "#c0b8a5",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 4.5,
+        "style": "shopfront",
+        "wall": "#414743",
+        "glass": "#263b43",
+        "frame": "#877766",
+        "material": "polished_granite",
+        "bay_m": 5.2,
+        "shutter_prob": 0.06,
+        "fascia_h_m": 1.19
+      },
+      {
+        "z0": 4.5,
+        "z1": 23.02,
+        "style": "ribbon",
+        "material": "ceramic_tile",
+        "wall": "#c0b8a5",
+        "glass": "#3a4649",
+        "frame": "#877766",
+        "glass_metal": 0.18,
+        "glass_rough": 0.14,
+        "floor_h_m": 3.17,
+        "bay_m": 3.2,
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.2,
+        "win_y1": 0.82,
+        "spandrel": "#c0b8a5",
+        "ledge": true,
+        "ledge_color": "#877766",
+        "pilaster_every": 2,
+        "pilaster_w_m": 0.22,
+        "pilaster_color": "#877766",
+        "lit_prob": 0.48,
+        "top_cornice": "#877766",
+        "top_cornice_m": 0.3
+      },
+      {
+        "z0": 23.02,
+        "z1": 23.72,
+        "style": "blank",
+        "wall": "#c0b8a5",
+        "frame": "#877766",
+        "bay_m": 2.2,
+        "top_cornice": "#877766",
+        "top_cornice_m": 0.23
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

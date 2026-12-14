@@ -14,6 +14,21 @@ extends SceneTree
 const RenderModesScript = preload("res://scripts/render_modes.gd")
 
 const BLOCK_ORBIT_PRESETS := {
+	"block_-2_1": {
+		"center": Vector3(-161, 28, 169),
+		"end_target": Vector3(-132, 28, 201),
+		"optics": {"focus_band": 30.0, "max_blur_px": 3.2, "vertical_tilt": 0.27},
+		"dio_center": Vector3(-157, 38, 170),
+		"dio_r": 72.0,
+		"dio_h_start": 231.0,
+		"dio_h_end": 202.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-142, 27.5, 180), Vector3(-132, 27.8, 185.5),
+			Vector3(-123, 28.2, 191), Vector3(-114, 28.7, 195),
+			Vector3(-105, 29.3, 199.4),
+		],
+	},
 	"block_-1_-2": {
 		"center": Vector3(-54.0, 17.0, -152.0),
 		"dio_center": Vector3(-56.0, 18.0, -148.0),
@@ -142,8 +157,11 @@ func run_record():
 	var dio_h_end: float = float(preset["dio_h_end"])
 	var closed: bool = bool(preset["closed"])
 	var street_pts: Array = preset["street_pts"]
+	var end_target: Vector3 = preset.get("end_target", center)
 
 	var root_win := root
+	# Match the recording aspect instead of inheriting the 16:10 game viewport.
+	root_win.content_scale_size = Vector2i(1280, 720)
 	root_win.size = Vector2i(1280, 720)
 
 	var frames_dir := ProjectSettings.globalize_path("res://captures/render_experiment/%s/orbit_frames" % block_name)
@@ -190,11 +208,12 @@ func run_record():
 	# --- Segment 1: Daytime Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
 	cam.fov = 58.0
 	await settle_time.call(14.5)
+	render.set_optics_override(preset.get("optics", {}))
 	var n_street := 270
 	for i in n_street:
 		var u := float(i) / float(n_street if closed else (n_street - 1))
 		var pos := _sample_path(street_pts, u, closed)
-		var tgt := _smooth_target(pos, center)
+		var tgt := _smooth_target(pos, center.lerp(end_target, smoothstep(0.05, 0.85, u)))
 		cam.position = pos
 		cam.look_at(tgt, Vector3.UP)
 		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
@@ -210,7 +229,7 @@ func run_record():
 	for i in n_street:
 		var u := float(i) / float(n_street if closed else (n_street - 1))
 		var pos := _sample_path(street_pts, u, closed)
-		var tgt := _smooth_target(pos, center)
+		var tgt := _smooth_target(pos, center.lerp(end_target, smoothstep(0.05, 0.85, u)))
 		cam.position = pos
 		cam.look_at(tgt, Vector3.UP)
 		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
@@ -222,6 +241,7 @@ func run_record():
 	print("SEG2_DONE night_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 3: Elevated Telephoto Miniature Diorama Sweep (210 frames = 7.0 s @ 30fps) ---
+	render.clear_optics_override()
 	cam.fov = 28.0
 	var n_dio := 105
 

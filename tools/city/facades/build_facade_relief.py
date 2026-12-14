@@ -444,7 +444,9 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                 continue
 
             has_shop = any(z.get("style") == "shopfront" for z in side_spec.get("zones", []))
-            is_ground_wall = (abs(min_z - block_ground_z) < 2.5) and ((p_min_z - min_z) < 2.2)
+            # Hillside shop entrances can be several floors above the lowest lot.
+            at_grade = relief_cfg.get("street_level", abs(min_z - block_ground_z) < 2.5)
+            is_ground_wall = at_grade and (p_min_z - min_z) < 2.2
 
             if is_ground_wall and relief_cfg.get("shop_frames"):
                 for zone in side_spec.get("zones", []):

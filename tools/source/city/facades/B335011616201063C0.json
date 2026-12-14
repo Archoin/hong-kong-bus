@@ -1,0 +1,80 @@
+{
+  "id": "B335011616201063C0",
+  "block": "block_-2_1",
+  "name": "Hollywood Road residential tower 24",
+  "podium_h": 0,
+  "swatches": {
+    "blank": "#e7ddcb",
+    "trim": "#9a8770",
+    "podium_trim": "#9a8770",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#615a50"
+  },
+  "elevation_axes": {
+    "angle_deg": -37.627,
+    "dimensions_m": [
+      13.315,
+      12.622
+    ]
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "shop_frames": false,
+    "street_level": false,
+    "window_hoods": false,
+    "ac_density": 0.1
+  },
+  "default_side": {
+    "base_wall": "#e7ddcb",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 46.83,
+        "style": "paired",
+        "material": "ceramic_tile",
+        "wall": "#e7ddcb",
+        "glass": "#49657a",
+        "frame": "#9a8770",
+        "glass_metal": 0.18,
+        "glass_rough": 0.14,
+        "floor_h_m": 2.95,
+        "bay_m": 3.6500000000000004,
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.2,
+        "win_y1": 0.82,
+        "spandrel": "#e7ddcb",
+        "ledge": true,
+        "ledge_color": "#9a8770",
+        "pilaster_every": 3,
+        "pilaster_w_m": 0.22,
+        "pilaster_color": "#9a8770",
+        "lit_prob": 0.48,
+        "top_cornice": "#9a8770",
+        "top_cornice_m": 0.3
+      },
+      {
+        "z0": 46.83,
+        "z1": 48.43,
+        "style": "louver",
+        "wall": "#e7ddcb",
+        "frame": "#9a8770",
+        "bay_m": 2.2,
+        "top_cornice": "#9a8770",
+        "top_cornice_m": 0.23
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

@@ -1,6 +1,7 @@
 """Prepare the free-roam Blender street kit. Run with .venv-city/bin/python."""
 from collections import defaultdict
 import market_streets
+import corridor_streets
 from pathlib import Path
 import json
 import math
@@ -294,6 +295,36 @@ for x in range(-443,-385,11):
         if vacant(Point(x,z).buffer(3)):
             trees.append((x,z))
 print('Concourse bays:',len(walks),'Railing spans:',len(rails),'Tree candidates:',len(trees))
-(OUT/'layout.json').write_text(json.dumps(dict(market=market_streets.layout(data,osm,nodes,roads,vacant),
+market = market_streets.layout(data, osm, nodes, roads, vacant)
+temple = corridor_streets.temple(nodes, osm, vacant)
+hills = json.loads((ROOT/'tools/source/city/blocks/block_-2_1.json').read_text())['buildings']
+bases = corridor_streets.hillside_bases(hills, roads)
+terraces = STRtree([Polygon(site['ring']) for site in bases])
+
+
+def open_verge(area):
+    return vacant(area) and not len(terraces.query(area, predicate='intersects'))
+
+
+construction = json.loads((ROOT/'assets/city/facades/block_-1_-2_construction.json').read_text())
+site = next(s for s in construction['sites'] if s['osm_id']=='1414170823')
+centre = json.loads((ROOT/'tools/source/city/blocks/block_-1_-2.json').read_text())['center']
+covers = corridor_streets.covered_walk(site, centre, vacant, market)
+print('Des Voeux covered walk spans:', len(covers))
+corridors = corridor_streets.plan(roads, open_verge, market, walks, rails, trees, gantries, data, temple, covers)
+atlas = Image.new('RGB', (1024, 1024), '#133c39')
+draw = ImageDraw.Draw(atlas)
+for i, (zh, en) in enumerate([('文武廟', ''), ('荷李活道', 'Hollywood Road'),
+                              ('德輔道中', 'Des Voeux Road Central'), ('中環碼頭', 'Central Piers')]):
+    y = i*256
+    ink = '#ffe29b' if not i else white
+    draw.rounded_rectangle((6,y+6,1017,y+249), 22, '#72231c' if not i else '#104747', ink, 7)
+    caption(512, y+(128 if not i else 73), 960, 178 if not i else 100, zh, ink, True)
+    if en:
+        caption(512, y+186, 960, 78, en, ink)
+atlas.save(OUT/'district_plates.png')
+brands = json.loads((ROOT/'tools/source/city/facades/hk_brands.json').read_text())
+corridor_streets.shop_atlas(OUT/'hill_shops.png', brands['hollywood_displays'])
+(OUT/'layout.json').write_text(json.dumps(dict(market=market, corridors=corridors, temple=temple, bases=bases, covers=covers,
                                              stops=stops, markings=markings, arrows=arrows,
                                              walks=walks,rails=rails,trees=trees,gantries=gantries)))

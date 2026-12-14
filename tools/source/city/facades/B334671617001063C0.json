@@ -1,0 +1,92 @@
+{
+  "id": "B334671617001063C0",
+  "block": "block_-2_1",
+  "name": "Hollywood Road terrace 11",
+  "podium_h": 4.5,
+  "swatches": {
+    "blank": "#bfc89c",
+    "trim": "#677952",
+    "podium_trim": "#677952",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#615a50"
+  },
+  "elevation_axes": {
+    "angle_deg": -41.784,
+    "dimensions_m": [
+      0.0,
+      7.952
+    ]
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "shop_frames": false,
+    "street_level": true,
+    "window_hoods": true,
+    "ac_density": 0.23
+  },
+  "default_side": {
+    "base_wall": "#bfc89c",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 4.5,
+        "style": "shopfront",
+        "wall": "#414743",
+        "glass": "#263b43",
+        "frame": "#677952",
+        "material": "polished_granite",
+        "bay_m": 4.6,
+        "shutter_prob": 0.06,
+        "fascia_h_m": 1.19
+      },
+      {
+        "z0": 4.5,
+        "z1": 26.970000000000002,
+        "style": "paired",
+        "material": "ceramic_tile",
+        "wall": "#bfc89c",
+        "glass": "#334f4c",
+        "frame": "#677952",
+        "glass_metal": 0.18,
+        "glass_rough": 0.14,
+        "floor_h_m": 3.17,
+        "bay_m": 3.5,
+        "sub_mullions": 2,
+        "transom": true,
+        "win_y0": 0.2,
+        "win_y1": 0.82,
+        "spandrel": "#bfc89c",
+        "ledge": true,
+        "ledge_color": "#677952",
+        "pilaster_every": 2,
+        "pilaster_w_m": 0.22,
+        "pilaster_color": "#677952",
+        "lit_prob": 0.48,
+        "top_cornice": "#677952",
+        "top_cornice_m": 0.3
+      },
+      {
+        "z0": 26.970000000000002,
+        "z1": 27.67,
+        "style": "blank",
+        "wall": "#bfc89c",
+        "frame": "#677952",
+        "bay_m": 2.2,
+        "top_cornice": "#677952",
+        "top_cornice_m": 0.23
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}

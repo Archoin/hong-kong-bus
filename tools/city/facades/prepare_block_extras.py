@@ -429,6 +429,16 @@ def extract_missing_sites(block_name: str, out_dir: Path):
     block_union = unary_union(existing_polys)
     minx, miny, maxx, maxy = block_union.bounds
     search_box = box(minx + 4, miny + 4, maxx - 4, maxy - 4)
+    # The search rectangle can cover whole rows of the next block on a
+    # diagonal street. Include their survey footprints in the vacancy test.
+    neighbours = []
+    for path in (ROOT / "tools/source/city/blocks").glob("block_*.json"):
+        if path.stem == block_name:
+            continue
+        for row in json.loads(path.read_text())["buildings"]:
+            if row.get("footprint_geometry") and abs(row["x"]-cx) < 250 and abs(row["z"]-cz) < 250:
+                neighbours.append(shape(row["footprint_geometry"]).buffer(0))
+    block_union = unary_union([block_union, *neighbours])
     roads = shape(district["carriageway"]).buffer(0.45) if "carriageway" in district else None
     avg_ground = sum(float(b["ground"]) for b in manifest["buildings"]) / max(1, len(manifest["buildings"]))
     base_z = avg_ground - cy

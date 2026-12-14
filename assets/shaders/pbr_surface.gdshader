@@ -120,6 +120,13 @@ void fragment() {
 	} else if (pattern == 2) {
 		Mat m = ground(PAVING, p, 2.4);
 		col = albedo * m.col / mean_of(PAVING) * (0.92 + 0.16 * fbm(p * 0.4));
+		// Clay pavers along the historic streets, with a neutral paving
+		// border. Retain the scan's mortar, roughness and normal detail.
+		vec2 hill = abs(p - vec2(-154.0, 163.0)) / vec2(61.0, 52.0);
+		vec2 tram = abs(p - vec2(-75.0, -120.0)) / vec2(78.0, 36.0);
+		float extent = min(max(hill.x, hill.y), max(tram.x, tram.y));
+		float brick = (1.0 - smoothstep(0.86, 1.0, extent)) * smoothstep(0.14, 0.32, m.r);
+		col *= mix(vec3(1.0), vec3(1.48, 0.67, 0.54), brick);
 		r = mix(roughness, m.r, 0.7);
 		dn = m.dn; bump = 0.8;
 	} else if (pattern == 3) {

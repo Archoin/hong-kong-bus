@@ -279,8 +279,15 @@ for span in layout['walks']:
         bar(batch,steel,p+up*.3,u,.12)
         bar(batch,strip,u.lerp(p,.18)+t*.9,v.lerp(q,.18)-t*.9,.068)
         if w > 4:
+            # Paired Y supports and a louvred fascia on the pier concourse.
+            for j in range(3):
+                edge = up*(.06+j*.145)
+                bar(batch,teal,u+edge,v+edge,.11,.086)
             leg = u.lerp(p,.1)
             bar(batch,porcelain,base((leg.x,-leg.y))-up*.28,leg,.26)
+            bar(batch,porcelain,leg-up*1.3,leg-side*s*1.52,.16)
+            bar(batch,teal,leg-up*1.35,leg-up*1.08,.31)
+            bar(batch,strip,u-up*.22+t*.28,v-up*.22-t*.28,.071)
     if w<4:
         bar(batch,steel,a-up*.18,p+up*.28,.17)
         for s in (-1,1):
@@ -431,6 +438,263 @@ def market_streets(plan):
 
 
 market_streets(layout['market'])
+
+plates = material('District','ffffff',.35,glow=True,texture='district_plates.png')
+stone = material('Granite','aea79c',.79)
+bronze = material('Bronze','a7804e',.34,.55)
+
+
+def plaque(batch, centre, front, width, h, row):
+    along = up.cross(front)
+    bar(batch,graphite,centre-along*width*.51,centre+along*width*.51,.084,h+.05)
+    verts = [centre+front*.046+along*u*width/2+up*v*h/2
+             for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    batch.quad(plates,verts,(.002,1-(row+1)*.25+.002,.998,1-row*.25-.002))
+
+
+def streets(name, plan, row):
+    # Individual kerbstones follow the grade. Recessed inlets sit inside
+    # the carriageway alongside the original yellow lines.
+    batch = Batch(name+'_Verge', base(plan['curb'][0][0]))
+    for p,q in plan['curb']:
+        a,b = base(p),base(q)
+        pad = (b-a).normalized()*.009
+        bar(batch,stone,a+pad+up*.056,b-pad+up*.056,.19,.17)
+    for p,q in plan['drains']:
+        a,b = base(p),base(q)
+        t = (b-a).normalized()
+        c = (a+b)*.5+up*.087
+        bar(batch,graphite,c-t*.33,c+t*.33,.34,.023)
+        for j in range(-4,5):
+            v = c+t*(j*.071)+up*.014
+            n = t.cross(up).normalized()
+            bar(batch,steel,v-n*.15,v+n*.15,.025,.013)
+
+    for i,(a,b) in enumerate(plan['sites']):
+        p,q = base(a),base(b)
+        if min(p.z,q.z)<2.7 or abs(p.z-q.z)>.28:
+            continue
+        c = (p+q)*.5
+        t = Vector((q.x-p.x,q.y-p.y,0)).normalized()
+        n = up.cross(t)  # towards the road
+        if i%8 == 0:
+            bar(batch,graphite,c-up*.2,c+up*3.34,.12)
+            bar(batch,bronze,c+up*.19,c+up*.44,.16)
+            for side in (-1,1):
+                plaque(batch,c+up*3+n*.11*side,n*side,2.06,.52,row)
+        elif i%3 == 1:
+            # Low granite planter with a stepped lip and clipped shrubs.
+            for h,w,d,mat in ((.19,.71,.63,graphite),(.43,.78,.27,stone),(.58,.86,.08,porcelain)):
+                bar(batch,mat,c-t*.97+up*h,c+t*.97+up*h,w,d)
+            for j in (-1,0,1):
+                crown(batch,c+t*(j*.57)+up*.81,.42,j)
+        elif i%3 == 2:
+            for j in (-1,1):
+                v = c+t*j*.58
+                bar(batch,graphite,v-up*.18,v+up*.49,.13,.48)
+                bar(batch,graphite,v-n*.23,v-n*.32+up*.99,.065)
+            for j in range(7):
+                v = c+(n*(.24-.118*j)+up*.52 if j<5 else up*(.72+.15*(j-5))-n*.26)
+                bar(batch,wood,v-t*.92,v+t*.92,.107 if j<5 else .055,.058 if j<5 else .13)
+        else:
+            for v in (p,q):
+                bar(batch,graphite,v-up*.18,v+up*.89,.13)
+                bar(batch,yellow,v+up*.69,v+up*.79,.135)
+                bar(batch,steel,v+up*.89,v+up*.94,.14)
+    batch.finish()
+
+
+def man_mo(site):
+    """Main hall and forecourt. Local +v runs from the street up the hill."""
+    x,z = site['axis']
+    along = Vector((x,-z,0))
+    back = along.cross(up)
+    w = site['width']
+    origin = base(site['origin'])+along*w*.5
+    batch = Batch('ManMo_Hall',origin)
+    lacquer = material('Vermilion','ab3328',.37)
+    tiles = material('Glaze','236052',.24)
+    ridges = material('Jade','41806b',.28)
+    shutter = material('Timber','542e2c',.53)
+
+    def point(u,v,h):
+        return origin+along*u+back*v+up*h
+
+    def lintel(mat,u,v,h,length,depth,thickness):
+        bar(batch,mat,point(u-length/2,v,h),point(u+length/2,v,h),depth,thickness)
+
+    def roof(v,h,span,run,rise,count):
+        # Folded slopes with upturned corners, glazed cover tiles and ridge caps.
+        def tile(i,j):
+            a = 2*i/count-1
+            return point(a*span/2,v+j*run,h+rise*(1-abs(j))**1.7+.48*abs(a)**6)
+        for i in range(count):
+            for j in range(-3,3):
+                a,b = j/3,(j+1)/3
+                panel = [tile(i,a),tile(i,b),tile(i+1,b),tile(i+1,a)]
+                batch.quad(tiles,panel)
+                batch.quad(shutter,[p-up*.07 for p in reversed(panel)])
+                bar(batch,ridges,panel[0],panel[1],.072)
+            for j in (-1,0,1):
+                bar(batch,bronze if j==0 else tiles,tile(i,j),tile(i+1,j),.17,.23)
+        for s in (-1,1):
+            end = tile(count if s>0 else 0,0)
+            bar(batch,tiles,end,end+up*.49+along*s*.32,.21)
+            for j in range(-3,3):
+                bar(batch,ridges,tile(count,j/3),tile(count,(j+1)/3),.09)
+
+    # Twin pitched roofs separated by a narrow courtyard.
+    lintel(stone,0,10,.03,w,26.7,1.06)
+    for v in (4.6,18.15):
+        lintel(porcelain,0,v,2.84,w-.22,8.6,4.68)
+        lintel(stone,0,v,.78,w,8.72,.54)
+        lintel(lacquer,0,v,5.12,w+.32,8.94,.34)
+        roof(v,5.38,w+1.24,5.07,2.22,52)
+        for i in range(-2,3):
+            u = i*2.42
+            lintel(shutter,u,v-4.35,2.61,2.16,.15,3.96)
+            for j in range(-4,5):
+                lintel(lacquer,u+j*.22,v-4.46,3.19,.065,.08,2.21)
+            for j in (2.1,3.62,4.27):
+                lintel(bronze,u,v-4.46,j,2.13,.09,.058)
+        for i in range(6):
+            u = (i-2.5)*2.42
+            lintel(lacquer,u,v-4.63,2.88,.31,.36,4.68)
+            lintel(stone,u,v-4.63,.86,.49,.53,.65)
+            lintel(bronze,u,v-4.63,4.82,.48,.55,.22)
+    plaque(batch,point(0,-.36,4.73),-back,3.12,.79,0)
+    for s in (-1,1):
+        bar(batch,porcelain,point(s*5.9,8.9,2.1),point(s*5.9,13.9,2.1),.4,3.4)
+        lintel(porcelain,s*4.48,-3,1.29,5.1,.42,3.55)
+        lintel(stone,s*4.48,-3,.42,5.17,.49,1.22)
+        lintel(porcelain,s*2.02,-3,1.9,.62,.65,4.66)
+        lintel(lacquer,s*2.02,-3.34,2.34,.31,.04,2.83)
+        lintel(tiles,s*2.02,-3,4.19,.83,.85,.23)
+        for i in range(14):
+            lintel(ridges,s*(2.5+i*.31),-3,3.28,.094,.88,.096)
+        for i in range(3):
+            u = s*(3.12+i*1.28)
+            lintel(tiles,u,-3.222,2.21,.92,.05,.74)
+            for j in (-1,0,1):
+                lintel(porcelain,u+.22*j,-3.26,2.21,.06,.055,.74)
+                lintel(porcelain,u,-3.26,2.21+.18*j,.92,.055,.046)
+        lintel(tiles,s*4.52,-3,3.16,5.02,.81,.24)
+        lintel(ridges,s*4.52,-3,3.35,5.1,.21,.2)
+        for j in range(4):
+            u = s*(2.34+j*1.12)
+            lintel(bronze,u,-.43,4.62,.04,.04,.81)
+            for h,r,mat in ((4.24,.28,bronze),(4.01,.46,strip),(3.8,.29,bronze),(3.62,.065,lacquer)):
+                lintel(mat,u,-.43,h,r,r,.38 if mat==strip else .12)
+    for u in (-5.6,5.6):
+        trunk = point(u,11.3,.42)
+        bar(batch,bark,trunk,trunk+up*7.8,.36)
+        for i in range(5):
+            angle = i*math.tau/5
+            c = trunk+up*(7.7+.34*i)+Vector((1.55*math.cos(angle),1.55*math.sin(angle),0))
+            bar(batch,bark,trunk+up*5.6,c,.14)
+            crown(batch,c,2.25,angle)
+    for i in range(4):
+        lintel(stone,0,-3.62+i*.32,.04+i*.126,3.4,.33,.36)
+    batch.finish()
+
+
+for row,name in enumerate(('Hollywood','DesVoeux','Piers'),1):
+    streets(name,layout['corridors'][name],row)
+man_mo(layout['temple'])
+
+def hillside_bases(sites):
+    batch = Batch('Hollywood_Shops',Vector((-170,-165,25)))
+    granite = material('Facing','656966',.5)
+    display = material('Display','ffffff',.42,.09,glow=True,texture='hill_shops.png')
+    light = material('Transom','eab368',.4,glow=True)
+
+    def panel(p,q,lower,upper,i):
+        x,y = (i%4)*.25, .75-(i//4)*.25
+        batch.quad(display,[p+up*lower,q+up*lower,q+up*upper,p+up*upper],
+                   (x+.002,y+.002,x+.248,y+.248))
+
+    storefront = 0
+    for index,site in enumerate(sites):
+        for a,b in zip(site['ring'],site['ring'][1:]):
+            p,q = base(a),base(b)
+            top = site['top']+.15
+            low = min(p.z,q.z,top)-.55
+            p.z = q.z = top
+            t = (q-p).normalized()
+            n = t.cross(up)
+            width = (q-p).length
+            batch.quad(granite,[p-up*(top-low),q-up*(top-low),q,p])
+            # Back the cut-away openings up to the underside of the intact
+            # upper storey. The recess leaves the surveyed fascia visible.
+            inset = n*.043
+            units = max(1,round(width/4.3))
+            for i in range(units):
+                panel(p.lerp(q,i/units)-inset,p.lerp(q,(i+1)/units)-inset,
+                      -.03,3.3,12+index%4)
+            if width < 1.65:
+                continue
+            bar(batch,stone,p+n*.035,q+n*.035,.12,.26)
+            bar(batch,bronze,p+n*.04-up*.22,q+n*.04-up*.22,.10,.06)
+            count = max(1,round(width/4.4))
+            for i in range(count):
+                c = p.lerp(q,(i+.5)/count)
+                drop = top-height(c.x,-c.y)
+                if drop<1.55:
+                    continue
+                w = width/count-.41
+                def beam(mat,depth,at,h):
+                    mid = c+n*depth-up*at
+                    bar(batch,mat,mid-t*w/2,mid+t*w/2,.035,h)
+                mid = c+n*.041
+                panel(mid-t*w/2,mid+t*w/2,-drop+.16,-.24,storefront%12)
+                storefront += 1
+                beam(light,.065,.23,.038)
+                beam(stone,.062,drop-.26,.19)
+                for j in (-1,1):
+                    v = c+n*.065+t*j*w*.5
+                    bar(batch,bronze,v-up*.39,v-up*(drop-.25),.06)
+    batch.finish()
+
+
+hillside_bases(layout['bases'])
+
+
+def covered_walk(spans):
+    batch = Batch('DesVoeux_Canopy',Vector((-70,132,4)))
+    for wall,outer in spans:
+        a,b = map(base,outer)
+        x,y = map(base,wall)
+        top = max(a.z,b.z,x.z,y.z)+3.22
+        for p in (a,b,x,y):
+            p.z = top
+        t = (b-a).normalized()
+        n = (a-x).normalized()
+        count = round((b-a).length/2.4)
+        batch.quad(steel,[a,b,y,x])
+        batch.quad(porcelain,[v-up*.1 for v in (x,y,b,a)])
+        bar(batch,teal,a,b,.19,.43)
+        bar(batch,yellow,a+up*.18,b+up*.18,.20,.065)
+        bar(batch,graphite,a-up*.22,b-up*.22,.20,.07)
+        for i in range(count+1):
+            p = a.lerp(b,i/count)
+            q = x.lerp(y,i/count)
+            foot = base((p.x,-p.y))
+            bar(batch,steel,foot-up*.18,p,.103)
+            bar(batch,graphite,p,q,.09,.28)
+            bar(batch,steel,p-up*.77,p-n*.69,.072)
+            for j in range(6):
+                v = foot+up*(j*.165)
+                bar(batch,yellow if j%2 else graphite,v,v+up*.165,.135)
+            if i<count:
+                start = p.lerp(q,.45)-up*.17
+                bar(batch,strip,start+t*.26,start+(b-a)/count-t*.26,.092,.065)
+                c = p+(b-a)/count*.5+n*.11
+                bar(batch,strip,c-t*.26,c+t*.26,.047,.086)
+    if spans:
+        batch.finish()
+
+
+covered_walk(layout['covers'])
 
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE/'street_review.blend'))
 bpy.ops.export_scene.gltf(filepath=str(ROOT/'assets/city/roads/roam_streets.glb'), export_format='GLB')

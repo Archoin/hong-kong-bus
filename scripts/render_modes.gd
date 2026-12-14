@@ -25,6 +25,13 @@ var _streets: Node3D
 # Prebaked VoxelGI + frozen street-corridor ReflectionProbe definitions per polished block.
 const BLOCK_VOXEL_GI_SPECS := [
 	{
+		"block": "block_-2_1",
+		"pos": Vector3(-157, 48, 162),
+		"size": Vector3(150, 105, 152),
+		"day_res": "res://assets/city/gi/block_-2_1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-2_1_voxelgi_night.res",
+	},
+	{
 		"block": "block_-1_-2",
 		"pos": Vector3(-52.0, 46.0, -150.0),
 		"size": Vector3(168.0, 124.0, 152.0),
@@ -54,6 +61,8 @@ const BLOCK_VOXEL_GI_SPECS := [
 	},
 ]
 const BLOCK_PROBE_SPECS := [
+	["RP_Hollywood", Vector3(-173, 26.5, 154), Vector3(50, 32, 46)],
+	["RP_ManMo", Vector3(-132, 28, 185.5), Vector3(54, 34, 46)],
 	["RP_ManKwong", Vector3(560, 11, -199), Vector3(100, 32, 70)],
 	["RP_PierChannel", Vector3(572, 10, -275), Vector3(148, 44, 134)],
 	# block_-1_-2 street corridors + open-air tower mid
@@ -626,9 +635,12 @@ func _register_polished_materials(node: MeshInstance3D):
 		elif mname.begins_with("CraneBeacon"):
 			day_e = 4.0
 			night_e = 6.0
-		elif mname == "Transit_Wayfinding":
+		elif mname in ["Transit_Wayfinding", "Transit_District"]:
 			day_e = 0.32
 			night_e = 1.65
+		elif mname == "Transit_Display":
+			day_e = 0.29
+			night_e = 0.86
 		elif mname == "Transit_Pedestrian":
 			day_e = 1.4
 			night_e = 1.8

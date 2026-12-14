@@ -1,0 +1,51 @@
+{
+  "id": "B335441613501063C0",
+  "block": "block_-2_1",
+  "name": "Hollywood Road utility enclosure",
+  "podium_h": 0,
+  "swatches": {
+    "blank": "#697677",
+    "trim": "#ac966d",
+    "podium_trim": "#ac966d",
+    "roof": "#aaa89f",
+    "duct": "#778088",
+    "soffit": "#807973",
+    "skirt": "#615a50"
+  },
+  "elevation_axes": {
+    "angle_deg": -20.739,
+    "dimensions_m": [
+      3.767,
+      3.139
+    ]
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "shop_frames": false,
+    "street_level": false,
+    "window_hoods": false,
+    "ac_density": 0.23
+  },
+  "default_side": {
+    "base_wall": "#697677",
+    "zones": [
+      {
+        "z0": 0,
+        "z1": 3.05,
+        "style": "vent_grille",
+        "wall": "#4b5856",
+        "frame": "#a19784"
+      }
+    ]
+  },
+  "sides": {
+    "S": {
+      "share_with": "N"
+    },
+    "W": {
+      "share_with": "E"
+    }
+  }
+}
