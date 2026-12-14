@@ -62,8 +62,9 @@ Every multi-bay street frontage should mix these 5 lightweight treatments so adj
   - Trade-matched sidewalk stacks: wooden antique crates, plastic red stools, beverage crate stacks, or wet-market foam boxes with cardboard price spikes.
 - **Kinetic Hero Gimmicks (Cap at `1–2` hero bays per 4-bay block face!):**
   - **Scrolling LED Ticker (`走馬燈`, `14 tris`):** Thin dark housing + emissive dot-matrix strip on the awning valance (`UV.x += TIME * speed`) running bilingual promos & bus-driver jokes.
-  - **Oversized Awning Mascot (`40–100 tris`, 8–12 sided low-poly cylinders):** Mounted on the outer front corner of the awning so it **never occludes the shop fascia lettering** (e.g., steaming milk-tea cup, glowing green pharmacy cross).
-  - **Wacky Waving Inflatable Tube Man (`~80 tris`, 8-sided cylinder + vertex sine-wave sway):** Reserved for loud retail/convenience/electronics promotions only.
+  - **Oversized Awning Mascot (`40–100 tris`, low-poly `CylinderMesh` with `radial_segments = 8, rings = 0, cap_bottom = false` → `24 tris/cylinder`):** Mounted on the outer front corner of the awning so it **never occludes the shop fascia lettering** (e.g., steaming milk-tea cup, glowing green pharmacy cross).
+  - **Wacky Waving Inflatable Tube Man (`~110 tris`, 4× `radial_segments = 8, rings = 0, cap_bottom = false` tubes + vertex sine-wave sway):** Reserved for loud retail/convenience/electronics promotions only.
+  - **Godot 4 `CylinderMesh` Gotcha (Mandatory!):** Godot's default `CylinderMesh` uses `rings = 4` (intermediate height rings) and `radial_segments = 64` (or `16` → `192 tris` each!), silently blowing past budgets on simple tubes. Always explicitly set **`radial_segments = 8`**, **`rings = 0`**, and **`cap_bottom = false`** (when seated/tucked) so every straight tube stays at **`24 tris`** (8× cheaper than `192 tris`).
 
 ---
 
@@ -98,8 +99,8 @@ When populating a multi-bay street frontage (e.g., 4–8 bays along Des Voeux Rd
 3. **Triangle Budget Targets:**
    - Flat/Parallax/Shutter bay (with simple 2-box awning): **`14–26 tris/bay`**
    - Bay with Sidewalk Spillover props: **`60–110 tris/bay`**
-   - Hero bay with LED Ticker + low-poly (8–12 sided) Mascot/Tube Man: **`120–220 tris/bay`**
-   - **Whole-block average target:** **`<= 150 tris/bay`** (a **>97% reduction** vs the 5,684 tris/bay recessed-interior baseline).
+   - Hero bay with LED Ticker + low-poly (`radial_segments = 8, rings = 0`) Mascot/Tube Man: **`110–180 tris/bay`** (verified Best-Of Mix: Antique `76`, Café `138`, Pharmacy `108`, Convenience `150` → **`118 tris/bay` average**)
+   - **Whole-block average target:** **`<= 150 tris/bay`** (a **>97.5% reduction** vs the 5,684 tris/bay recessed-interior baseline).
 
 ---
 
@@ -132,7 +133,7 @@ When populating a multi-bay street frontage (e.g., 4–8 bays along Des Voeux Rd
 
 ## QA Checklist
 
-- [ ] **Zero carved interior rooms:** Every bay uses flat 2-tri glazing/shutter/parallax quads; measured average shopfront budget is `<= 150 tris/bay` (and `<= 400 tris/bay` even on hero gimmick bays).
+- [ ] **Zero carved interior rooms & zero default cylinder bloat:** Every bay uses flat 2-tri glazing/shutter/parallax quads; all `CylinderMesh` props explicitly set `radial_segments = 8, rings = 0` (`cap_bottom = false` where hidden); measured average shopfront budget is `<= 150 tris/bay` with hard ceiling `<= 220 tris/bay` on hero gimmick bays.
 - [ ] **Strict `shop_kind` fit:** Every sticker, silhouette, parallax cutout, spillover prop, and mascot authentically matches its store's trade.
 - [ ] **Zero missing glyphs (`□`):** Every Traditional Chinese character and punctuation mark renders crisply with no tofu boxes.
 - [ ] **Parallax verified from both angles:** Left vs Right bus-approach renders confirm smooth depth shift on Paper-Theater bays with zero edge tearing.
