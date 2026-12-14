@@ -443,11 +443,13 @@ def assemble_pv(sb: dict, out_dir: Path, fps: int, width: int, height: int, crf:
         encode_shot_clip(sdir, cmp4, fps, crf)
         clip_paths.append(cmp4)
 
-    # Generate bilingual title card PNG for the Victoria Harbour reveal
-    reveal_title_png = out_dir / f"title_reveal_{width}x{height}.png"
-    render_title_card_png(reveal_title_png, width, height)
-    closing_png = out_dir / f"title_close_{width}x{height}.png"
-    render_title_card_png(closing_png, width, height, closing=True)
+    cards = []
+    if sb.get("title_cards", True):
+        reveal_title_png = out_dir / f"title_reveal_{width}x{height}.png"
+        render_title_card_png(reveal_title_png, width, height)
+        closing_png = out_dir / f"title_close_{width}x{height}.png"
+        render_title_card_png(closing_png, width, height, closing=True)
+        cards = [reveal_title_png, closing_png]
 
     # Build mixed audio track
     audio_wav = out_dir / f"pv_audio_{tag}.wav"
@@ -460,9 +462,9 @@ def assemble_pv(sb: dict, out_dir: Path, fps: int, width: int, height: int, crf:
     for cp in clip_paths:
         inputs += ["-i", str(cp)]
     title_input_idx = len(clip_paths)
-    for card in (reveal_title_png, closing_png):
+    for card in cards:
         inputs += ["-loop", "1", "-framerate", str(fps), "-t", f"{total_s:.3f}", "-i", str(card)]
-    audio_input_idx = title_input_idx + 2
+    audio_input_idx = title_input_idx + len(cards)
     inputs += ["-i", str(audio_wav)]
 
     filters = []
@@ -481,22 +483,24 @@ def assemble_pv(sb: dict, out_dir: Path, fps: int, width: int, height: int, crf:
         )
         last_v = nxt
 
-    # Overlay bilingual title card during the BotW Victoria Harbour reveal (Shot 1 clear panorama hold)
-    shot1_dur = float(shots[0]["duration"])
-    shot1_xfade = float(shots[0].get("transition_out", {}).get("duration", xfade_default))
-    title_start = max(1.0, shot1_dur - 4.9)
-    title_fade_in = 1.2
-    title_fade_out_start = max(title_start + 1.8, shot1_dur - shot1_xfade - 1.0)
+    if cards:
+        # Overlay bilingual title card during the BotW Victoria Harbour reveal (Shot 1 clear panorama hold)
+        shot1_dur = float(shots[0]["duration"])
+        shot1_xfade = float(shots[0].get("transition_out", {}).get("duration", xfade_default))
+        title_start = max(1.0, shot1_dur - 4.9)
+        title_fade_in = 1.2
+        title_fade_out_start = max(title_start + 1.8, shot1_dur - shot1_xfade - 1.0)
+        filters.append(
+            f"[{title_input_idx}:v]format=rgba,"
+            f"fade=t=in:st={title_start:.3f}:d={title_fade_in:.3f}:alpha=1,"
+            f"fade=t=out:st={title_fade_out_start:.3f}:d=1.0:alpha=1[title_ov]"
+        )
+        filters.append(f"[{last_v}][title_ov]overlay=0:0:shortest=1[opening]")
+        filters.append(f"[{title_input_idx+1}:v]format=rgba,fade=t=in:st={max(0.0, total_s-5.4):.3f}:d=0.9:alpha=1[end_card]")
+        filters.append("[opening][end_card]overlay=0:0:shortest=1[v_titled]")
+        last_v = "v_titled"
     filters.append(
-        f"[{title_input_idx}:v]format=rgba,"
-        f"fade=t=in:st={title_start:.3f}:d={title_fade_in:.3f}:alpha=1,"
-        f"fade=t=out:st={title_fade_out_start:.3f}:d=1.0:alpha=1[title_ov]"
-    )
-    filters.append(f"[{last_v}][title_ov]overlay=0:0:shortest=1[opening]")
-    filters.append(f"[{title_input_idx+1}:v]format=rgba,fade=t=in:st={max(0.0, total_s-5.4):.3f}:d=0.9:alpha=1[end_card]")
-    filters.append("[opening][end_card]overlay=0:0:shortest=1[v_titled]")
-    filters.append(
-        f"[v_titled]fade=t=in:st=0:d=0.8,fade=t=out:st={max(0.1, cur_dur - 1.1):.3f}:d=1.1,format=yuv420p[vout]"
+        f"[{last_v}]fade=t=in:st=0:d=0.8,fade=t=out:st={max(0.1, cur_dur - 1.1):.3f}:d=1.1,format=yuv420p[vout]"
     )
 
     out_mp4 = out_dir / f"neon_bus_hk_pv_{tag}.mp4"

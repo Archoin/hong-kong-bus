@@ -12,10 +12,13 @@
     "soffit": "#807973",
     "skirt": "#665d54"
   },
+  "ppm": 24,
+  "elevation_axes": {"angle_deg": -13, "dimensions_m": [9.088, 17.239]},
   "relief": {
+    "shop_frames": true,
     "blade_signs": true,
     "horiz_signs": true,
-    "shop_awnings": false,
+    "shop_awnings": true,
     "window_hoods": false,
     "ac_density": 0.04
   },

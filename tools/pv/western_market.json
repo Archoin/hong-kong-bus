@@ -1,0 +1,541 @@
+{
+  "title": "West Harbour Market",
+  "default_xfade": 0.6,
+  "shots": [
+    {
+      "id": "01_Des_Voeux",
+      "label": "01 Des Voeux",
+      "duration": 5.5,
+      "hour": 9.6,
+      "wet": 0,
+      "seed": 303,
+      "engine_gain": 0.14,
+      "route_display": "上環 · 西港市集",
+      "tram_fractions": [
+        0.505,
+        0.483,
+        0.526,
+        0.46
+      ],
+      "transition_out": {
+        "type": "fade",
+        "duration": 0.48
+      },
+      "route": {
+        "waypoints": [
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -120.0,
+              -130.0
+            ]
+          },
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -20.0,
+              -106.0
+            ]
+          },
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              110.0,
+              -68.0
+            ]
+          }
+        ],
+        "lane_offset": 3.0,
+        "cruise_speed": 10.5,
+        "start_s": 5.0,
+        "start_speed": 10.0
+      },
+      "camera_keyframes": [
+        {
+          "t": 0,
+          "pos_anchor": "world",
+          "pos": [
+            -91,
+            8.2,
+            -121
+          ],
+          "look_anchor": "world",
+          "look": [
+            -119,
+            11,
+            -144
+          ],
+          "fov": 47,
+          "hour": 9.6,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        },
+        {
+          "t": 5.5,
+          "pos_anchor": "world",
+          "pos": [
+            -105,
+            6.7,
+            -120
+          ],
+          "look_anchor": "world",
+          "look": [
+            -122,
+            11,
+            -145
+          ],
+          "fov": 55,
+          "hour": 9.6,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        }
+      ],
+      "sightline_target": [
+        -120,
+        12,
+        -143
+      ]
+    },
+    {
+      "id": "02_Morrison",
+      "label": "02 Morrison",
+      "duration": 5.5,
+      "hour": 10.5,
+      "wet": 0,
+      "seed": 304,
+      "engine_gain": 0.06,
+      "route_display": "上環 · 西港市集",
+      "tram_fractions": [
+        0.502,
+        0.493,
+        0.481,
+        0.477
+      ],
+      "transition_out": {
+        "type": "fade",
+        "duration": 0.48
+      },
+      "route": {
+        "waypoints": [
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -120.0,
+              -130.0
+            ]
+          },
+          {
+            "street": "Morrison Street",
+            "near": [
+              -101.0,
+              -162.0
+            ]
+          },
+          {
+            "street": "Connaught Road West",
+            "near": [
+              -180.0,
+              -216.0
+            ]
+          }
+        ],
+        "lane_offset": 1.6,
+        "cruise_speed": 11.0,
+        "start_s": 10.0,
+        "start_speed": 10.5
+      },
+      "camera_keyframes": [
+        {
+          "t": 0,
+          "pos_anchor": "world",
+          "pos": [
+            -101,
+            6.5,
+            -143
+          ],
+          "look_anchor": "world",
+          "look": [
+            -108,
+            8,
+            -156
+          ],
+          "fov": 61,
+          "hour": 10.5,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        },
+        {
+          "t": 5.5,
+          "pos_anchor": "world",
+          "pos": [
+            -96,
+            6,
+            -161
+          ],
+          "look_anchor": "world",
+          "look": [
+            -103,
+            9,
+            -171
+          ],
+          "fov": 58,
+          "hour": 10.5,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        }
+      ],
+      "sightline_target": [
+        -104.5,
+        8.8,
+        -164
+      ]
+    },
+    {
+      "id": "03_Junction",
+      "label": "Midday — Miniature Tilt-Shift Diorama Sweep over Western Market & Sheung Wan",
+      "duration": 5.5,
+      "hour": 16.7,
+      "wet": 0.0,
+      "seed": 304,
+      "engine_gain": 0.06,
+      "route_display": "上環 · 西港市集",
+      "tram_fractions": [
+        0.502,
+        0.493,
+        0.481,
+        0.477
+      ],
+      "transition_out": {
+        "type": "fade",
+        "duration": 0.65
+      },
+      "route": {
+        "waypoints": [
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -120.0,
+              -130.0
+            ]
+          },
+          {
+            "street": "Morrison Street",
+            "near": [
+              -101.0,
+              -162.0
+            ]
+          },
+          {
+            "street": "Connaught Road West",
+            "near": [
+              -180.0,
+              -216.0
+            ]
+          }
+        ],
+        "lane_offset": 1.6,
+        "cruise_speed": 11.0,
+        "start_s": 10.0,
+        "start_speed": 10.5
+      },
+      "camera_keyframes": [
+        {
+          "t": 0.0,
+          "pos_anchor": "world_road",
+          "pos": [
+            -120,
+            116,
+            -116
+          ],
+          "look_anchor": "world_road",
+          "look": [
+            -112,
+            7,
+            -139
+          ],
+          "fov": 39,
+          "hour": 16.7,
+          "optics": {
+            "focus_distance": 104,
+            "focus_band": 55,
+            "vertical_tilt": 0.25,
+            "max_blur_px": 5,
+            "blur_scale": 0.48,
+            "fog_density_scale": 0.42
+          }
+        },
+        {
+          "t": 5.5,
+          "pos_anchor": "world_road",
+          "pos": [
+            -98,
+            116,
+            -178
+          ],
+          "look_anchor": "world_road",
+          "look": [
+            -116,
+            9,
+            -165
+          ],
+          "fov": 39,
+          "hour": 16.7,
+          "ease": "smoothstep",
+          "optics": {
+            "focus_distance": 104,
+            "focus_band": 55,
+            "vertical_tilt": 0.25,
+            "max_blur_px": 5,
+            "blur_scale": 0.48,
+            "fog_density_scale": 0.42
+          }
+        }
+      ]
+    },
+    {
+      "id": "04_After_rain",
+      "label": "03 Tramway",
+      "duration": 5.5,
+      "hour": 18.75,
+      "wet": 0.75,
+      "seed": 303,
+      "engine_gain": 0.14,
+      "route_display": "上環 · 西港市集",
+      "tram_fractions": [
+        0.505,
+        0.483,
+        0.526,
+        0.46
+      ],
+      "transition_out": {
+        "type": "fade",
+        "duration": 0.48
+      },
+      "route": {
+        "waypoints": [
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -120.0,
+              -130.0
+            ]
+          },
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -20.0,
+              -106.0
+            ]
+          },
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              110.0,
+              -68.0
+            ]
+          }
+        ],
+        "lane_offset": 3.0,
+        "cruise_speed": 10.5,
+        "start_s": 5.0,
+        "start_speed": 10.0
+      },
+      "camera_keyframes": [
+        {
+          "t": 0,
+          "pos_anchor": "world",
+          "pos": [
+            -133,
+            6.8,
+            -131
+          ],
+          "look_anchor": "world",
+          "look": [
+            -106,
+            7,
+            -125
+          ],
+          "fov": 45,
+          "hour": 18.75,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        },
+        {
+          "t": 5.5,
+          "pos_anchor": "world",
+          "pos": [
+            -116,
+            6.6,
+            -126
+          ],
+          "look_anchor": "world",
+          "look": [
+            -90,
+            7,
+            -121
+          ],
+          "fov": 45,
+          "hour": 18.75,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        }
+      ],
+      "sightline_target": [
+        -102,
+        7,
+        -124
+      ]
+    },
+    {
+      "id": "05_Night",
+      "label": "04 Market at night",
+      "duration": 5.5,
+      "hour": 21,
+      "wet": 0,
+      "seed": 304,
+      "engine_gain": 0.06,
+      "route_display": "上環 · 西港市集",
+      "tram_fractions": [
+        0.502,
+        0.493,
+        0.481,
+        0.477
+      ],
+      "transition_out": {
+        "type": "fade",
+        "duration": 0.48
+      },
+      "route": {
+        "waypoints": [
+          {
+            "street": "Des Voeux Road Central",
+            "near": [
+              -120.0,
+              -130.0
+            ]
+          },
+          {
+            "street": "Morrison Street",
+            "near": [
+              -101.0,
+              -162.0
+            ]
+          },
+          {
+            "street": "Connaught Road West",
+            "near": [
+              -180.0,
+              -216.0
+            ]
+          }
+        ],
+        "lane_offset": 1.6,
+        "cruise_speed": 11.0,
+        "start_s": 10.0,
+        "start_speed": 10.5
+      },
+      "camera_keyframes": [
+        {
+          "t": 0,
+          "pos_anchor": "world",
+          "pos": [
+            -108,
+            6.9,
+            -120
+          ],
+          "look_anchor": "world",
+          "look": [
+            -122,
+            12,
+            -144
+          ],
+          "fov": 55,
+          "hour": 21,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        },
+        {
+          "t": 5.5,
+          "pos_anchor": "world",
+          "pos": [
+            -91,
+            8.25,
+            -121
+          ],
+          "look_anchor": "world",
+          "look": [
+            -119,
+            11,
+            -144
+          ],
+          "fov": 46,
+          "hour": 21,
+          "optics": {
+            "focus_distance": 22,
+            "focus_band": 36,
+            "max_blur_px": 2.5,
+            "vertical_tilt": 0.12,
+            "blur_scale": 0.32,
+            "chroma_shift": 0.12,
+            "fog_density_scale": 0.72
+          }
+        }
+      ],
+      "sightline_target": [
+        -120,
+        12,
+        -143
+      ]
+    }
+  ],
+  "title_cards": false
+}

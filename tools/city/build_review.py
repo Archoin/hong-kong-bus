@@ -5,6 +5,7 @@ Nothing in this scene is re-exported to the game. Edit facade JSON and rebuild
 individual blocks to keep the survey manifests and collision audits in sync.
 """
 import json
+import sys
 from pathlib import Path
 
 import bpy
@@ -12,7 +13,8 @@ import numpy as np
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / 'captures/pv_island'
+market = '--western-market' in sys.argv
+OUT = ROOT / ('captures/western_market' if market else 'captures/pv_island')
 OUT.mkdir(exist_ok=True, parents=True)
 surfaces = ROOT / 'captures/street_build/surfaces'
 if not (surfaces / 'Surface_475659.bin').is_file():
@@ -92,6 +94,8 @@ for block in index['blocks']:
     x,h,z = block['center']
     if not (-350 <= x <= 1250 and -450 <= z <= 850):
         continue
+    if market and not (-350 <= x <= 150 and -350 <= z <= 150):
+        continue
     polished = block.get('polished',False)
     target = collection(block['name'],hero) if polished else context
     objects = imported(ROOT/block['path'].removeprefix('res://'),target,(x,-z,h))
@@ -105,7 +109,9 @@ for block in index['blocks']:
 for obj in imported(ROOT/'assets/city/roads/roam_streets.glb',street,(0,0,0)):
     if obj.type == 'MESH':
         x0,y0,_ = obj.location
-        if not (-560 < x0 < 1500 and -1100 < y0 < 660):
+        if market and not (-500 < x0 < 250 and -320 < y0 < 490):
+            bpy.data.objects.remove(obj,do_unlink=True)
+        elif not (-560 < x0 < 1500 and -1100 < y0 < 660):
             bpy.data.objects.remove(obj,do_unlink=True)
 
 # Keep the road mesh at its exact exported grade. Godot faces wind clockwise.
@@ -122,7 +128,10 @@ for path in sorted(surfaces.glob('Surface_*.bin')):
     for start in range(0,len(data),250000):
         pts = data[start:start+250000]
         x,z = pts[:,0,0],pts[:,0,2]
-        pts = pts[(x>=-420)&(x<1320)&(z>=-480)&(z<920)]
+        if market:
+            pts = pts[(x>=-410)&(x<210)&(z>=-410)&(z<210)]
+        else:
+            pts = pts[(x>=-420)&(x<1320)&(z>=-480)&(z<920)]
         if not len(pts):
             continue
         verts = np.ascontiguousarray(pts[:,::-1,[0,2,1]].reshape(-1,3))
@@ -167,11 +176,17 @@ def lookout(name,at,focus,lens):
     return camera
 
 
-scene.camera = lookout('Central  |  harbour', (120,795,236),(710,-117,132),32)
-lookout('Sheung Wan  |  Des Voeux',(-130,169,119),(-74,110,27),34)
-lookout('Central  |  concourse',(405,78,67),(608,232,6),45)
-lookout('Central  |  steel frame',(803,-844,172),(1036,-726,188),14)
-lookout('Central  |  portholes',(700,-357,92),(788,-308,115),26)
+if market:
+    scene.camera = lookout('Market  |  Des Voeux Road',(-94,120,9),(-120,145,12),20)
+    lookout('Market  |  Morrison Street',(-99,150,6),(-105,166,9),17)
+    lookout('Market  |  Tram turn',(-86,111,64),(-116,150,5),29)
+    sun.rotation_euler = Vector((-.31,.32,-1)).to_track_quat('-Z','Y').to_euler()
+else:
+    scene.camera = lookout('Central  |  harbour', (120,795,236),(710,-117,132),32)
+    lookout('Sheung Wan  |  Des Voeux',(-130,169,119),(-74,110,27),34)
+    lookout('Central  |  concourse',(405,78,67),(608,232,6),45)
+    lookout('Central  |  steel frame',(803,-844,172),(1036,-726,188),14)
+    lookout('Central  |  portholes',(700,-357,92),(788,-308,115),26)
 bpy.ops.object.select_all(action='DESELECT')
 for screen in bpy.data.screens:
     for area in screen.areas:
@@ -181,10 +196,10 @@ for screen in bpy.data.screens:
             view.clip_end = 10000
             view.shading.color_type = 'MATERIAL'
             view.overlay.show_overlays = False
-            view.region_3d.view_distance = 680
-            view.region_3d.view_location = (580,-100,70)
+            view.region_3d.view_distance = 58 if market else 680
+            view.region_3d.view_location = (-118,168,11) if market else (580,-100,70)
             view.region_3d.view_perspective = 'CAMERA'
 scene['credits'] = 'Lands Department, HKSAR Government via DATA.GOV.HK / OpenStreetMap contributors / Transport Department'
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Central_Sheung_Wan.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(OUT/('Western_Market.blend' if market else 'Central_Sheung_Wan.blend')),compress=True)
 print('REVIEW_READY',len(review_blocks),'blocks',sum(b['building_count'] for b in review_blocks),'buildings')

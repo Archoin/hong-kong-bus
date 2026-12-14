@@ -3,7 +3,10 @@
   "name": "Hoi Kiu Commercial Building (Podium)",
   "block": "block_-1_-2",
   "podium_h": 15.5,
+  "ppm": 26,
+  "elevation_axes": {"angle_deg": -15, "dimensions_m": [6.217, 26.508]},
   "relief": {
+    "shop_frames": true,
     "blade_signs": true,
     "horiz_signs": false,
     "shop_awnings": true

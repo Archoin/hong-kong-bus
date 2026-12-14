@@ -306,6 +306,48 @@ def _snap_to_wall(pt: Vector, n_dir: Vector, self_bvh, back_dist: float = 0.75) 
     return None
 
 
+
+def _shop_frames(p, zone, ground, self_bvh, others, steel, stone, light):
+    """Follow the UV bays across split wall panels. Drop incomplete bays."""
+    axis, lo, width = p['shop_axis']
+    u = p['normal']
+    across = Vector((-u.y,u.x,0)).normalized()
+    cosine = axis.dot(across)
+    if cosine < .85:
+        return
+    centre = p['center_xy']
+    a,b = zone.get('u0_frac',0),zone.get('u1_frac',1)
+    count = max(1,round(width*(b-a)/zone.get('bay_m',4.6)))
+    pitch = width*(b-a)/count
+    sill = ground+zone.get('plinth_h_m',.32)
+    lintel = ground+zone['z1']-zone.get('fascia_h_m',1.35)-zone.get('fascia_top_pad_m',.05)-.18
+    if sill<p['z_min']-.1 or lintel>p['z_max'] or lintel-sill<1.9:
+        return
+    opening = (pitch-zone.get('pier_w_m',.52))/cosine
+    for i in range(count):
+        distance = (lo+width*a+pitch*(i+.5)-centre.dot(axis))/cosine
+        if abs(distance)+opening*.5 > p['u_span']*.5:
+            continue
+        mid = centre+across*distance
+        checks = [mid+across*x+Vector((0,0,z)) for x in (-opening*.48,0,opening*.48)
+                  for z in (sill+.13,lintel-.12)]
+        if any(not _clear_ray(q+u*.025,u,.38,others+[self_bvh]) for q in checks):
+            continue
+        hits = [_snap_to_wall(q,u,self_bvh) for q in checks]
+        if any(hit is None or (hit-q).length>.08 for hit,q in zip(hits,checks)):
+            continue
+        def place(bucket, x, z, w, h, d, offset):
+            _append_box(*bucket,mid+across*x+u*offset+Vector((0,0,z)),across,u,w,d,h)
+        place(stone,0,sill-.06,opening,.12,.27,.074)
+        place(steel,0,lintel+.06,opening+.24,.12,.46,.19)
+        place(light,0,lintel-.016,opening*.74,.038,.052,.29)
+        for s in (-1,1):
+            place(steel,s*(opening*.5-.05),(sill+lintel)/2,.095,lintel-sill,.14,.055)
+        # Shopfronts may have closed shutters. Keep the centre clear.
+        for s in (-1,1):
+            place(steel,s*(opening*.5-.20),lintel-.14,.05,.28,.32,.10)
+
+
 def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
     """Build lightweight 3D HK facade relief (vertical & horizontal neon signs, corner street plates,
     shopfront awnings, window hoods, AC units, roof silhouettes).
@@ -331,6 +373,7 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         rough=0.26, metal=0.18,
     )
 
+    shop_lights = ([], [])
     ac_v, ac_f = [], []
     hood_v, hood_f = [], []
     steel_v, steel_f = [], []
@@ -402,6 +445,12 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
 
             has_shop = any(z.get("style") == "shopfront" for z in side_spec.get("zones", []))
             is_ground_wall = (abs(min_z - block_ground_z) < 2.5) and ((p_min_z - min_z) < 2.2)
+
+            if is_ground_wall and relief_cfg.get("shop_frames"):
+                for zone in side_spec.get("zones", []):
+                    if zone["style"] == "shopfront":
+                        _shop_frames(p, zone, min_z, self_bvh, other_bvhs,
+                                     (steel_v, steel_f), (hood_v, hood_f), shop_lights)
 
             # Collect candidate panels for corner street-name plates (ground-touching street-facing walls)
             if is_ground_wall and u_span >= 5.0 and (p_max_z - min_z) >= 4.2:
@@ -602,12 +651,21 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
                 placed_pts.append(pt)
 
     created = []
+    if block_name == "block_-2_-2":
+        import market_relief
+        created.extend(market_relief.build(building_panels, specs, _make_mat, _append_box, _append_strut))
+    glow = _make_mat("Market_Lantern", (.92,.67,.35,1), .29,.05)
+    if shop_lights[1]:
+        shader = glow.node_tree.nodes.get("Principled BSDF")
+        shader.inputs["Emission Color"].default_value = (1,.52,.19,1)
+        shader.inputs["Emission Strength"].default_value = 1
     silver = _make_mat("Tower_Silver", (.85,.9,.95,1), .22, .34)
     if truss_f:
         shader = silver.node_tree.nodes.get("Principled BSDF")
         shader.inputs["Emission Color"].default_value = (.42, .62, .78, 1)
         shader.inputs["Emission Strength"].default_value = 1
     for name, v, f, mat in [
+        (f"Shop_Lights_{block_name}", *shop_lights, glow),
         (f"Tower_Frame_{block_name}", truss_v, truss_f, silver),
         (f"Pier_Fins_{block_name}", fins_v, fins_f, _make_mat("Pier_Aluminium", (.69,.75,.78,1), .27, .58)),
         (f"Pier_Fenders_{block_name}", piles_v, piles_f, _make_mat("Pier_Rubber", (.024,.031,.038,1), .83)),

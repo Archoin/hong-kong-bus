@@ -40,10 +40,10 @@ def material(name, colour, rough, metal=0, glow=False, texture=False):
         bs.inputs['Emission Strength'].default_value = 1
     if texture:
         tex = nt.nodes.new('ShaderNodeTexImage')
-        tex.image = bpy.data.images.load(str(SOURCE/'signs.png'))
-        tex.image.name = 'TransitWayfinding'
+        tex.image = bpy.data.images.load(str(SOURCE/('signs.png' if texture is True else texture)))
+        tex.image.name = 'Transit'+name
         tex.image.pack()
-        for channel in ('Base Color','Emission Color'):
+        for channel in (('Base Color','Emission Color') if glow else ('Base Color',)):
             nt.links.new(tex.outputs['Color'],bs.inputs[channel])
     return m
 
@@ -163,8 +163,9 @@ for stop in layout['stops']:
 # Split each stroke at the terrain grid boundaries and its NW-SE diagonals.
 # Small tile-local meshes keep half-precision position compression off the paint.
 tiles = {}
-for key,width,mat,lift in [('markings',.145,yellow,.091),('arrows',.21,white,.094)]:
-    for line in layout[key]:
+for lines,width,mat,lift in [(layout['markings'],.145,yellow,.091),(layout['arrows'],.21,white,.094),
+                             (layout['market']['crossings'],.26,yellow,.099)]:
+    for line in lines:
         for (x,z),(X,Z) in zip(line,line[1:]):
             dx,dz = X-x,Z-z
             length = math.hypot(dx,dz)
@@ -334,6 +335,102 @@ for pt in layout['trees']:
 print('TREES',count)
 for batch in tiles.values():
     batch.finish()
+
+
+def market_streets(plan):
+    """Use local origins so small plate lettering and tactile studs survive glTF."""
+    batch = Batch('Market_Streets', Vector((-110,140,0)))
+    enamel = material('Enamel','ffffff',.28,.09,texture='market_plates.png')
+    paving = material('Tactile','e3ab45',.84)
+    black = material('Signal','172329',.44,.31)
+    amber = material('Button','ffb631',.5)
+    stop = material('Pedestrian','fa3124',.35,glow=True)
+
+    def direction(t):
+        return Vector((t[0],-t[1],0)).normalized()
+
+    def pole(p,h,r):
+        for i in range(10):
+            a,b = [p+Vector((math.cos(k*math.tau/10),math.sin(k*math.tau/10),0))*r for k in (i,i+1)]
+            batch.quad(steel,[a-up*.18,b-up*.18,b+up*h,a+up*h])
+            batch.quad(graphite,[a+up*h,b+up*h,p+up*(h+.02),p+up*h])
+        bar(batch,graphite,p-up*.1,p+up*.36,r*2.6)
+
+    for coords,t in plan['tactile']:
+        along = direction(t)
+        n = along.cross(up)
+        p = base(coords)+up*.107
+        for i in range(-2,3):
+            a = p+along*(i*.33)
+            bar(batch,paving,a-along*.16,a+along*.16,.52,.054)
+            for j in range(-2,3):
+                for k in (-1,0,1):
+                    stud = a+n*(j*.1)+along*(k*.1)+up*.028
+                    bar(batch,yellow,stud,stud+up*.019,.045)
+    for p,q in plan['rails']:
+        a,b = base(p),base(q)
+        for loc in (a,b):
+            bar(batch,steel,loc-up*.15,loc+up*1.12,.057)
+        for h in (.28,1.07):
+            bar(batch,steel,a+up*h,b+up*h,.065)
+        for i in range(1,12):
+            loc = a.lerp(b,i/12)
+            bar(batch,steel,loc+up*.28,loc+up*1.07,.027)
+    for coords,t,i in plan['plates']:
+        p = base(coords)
+        pole(p,3.17,.058)
+        for j in (-1,1):
+            x = direction(t)*j
+            n = x.cross(up)
+            c = p+up*2.84+n*.104
+            bar(batch,graphite,c-x*1.06,c+x*1.06,.084,.55)
+            corners = [c+x*u*1.04+up*v*.26+n*.045 for u,v in ((-1,-1),(1,-1),(1,1),(-1,1))]
+            batch.quad(enamel,corners,(.002,1-(i+1)*.25+.002,.998,1-i*.25-.002))
+    for coords,t in plan['posts']:
+        p,n = base(coords),direction(t)
+        x = up.cross(n)
+        pole(p,3.02,.063)
+        c = p+up*2.56+n*.17
+        bar(batch,black,c-x*.18,c+x*.18,.20,.74)
+        for z in (-.01,.36):
+            a = c+up*z+n*.15
+            bar(batch,black,a-x*.18,a+x*.18,.20,.035)
+        for z in (.17,-.17):
+            a = c+up*z+n*.104
+            bar(batch,graphite,a-x*.124,a+x*.124,.02,.25)
+        a = c+up*.18+n*.12
+        bar(batch,stop,a-up*.048,a+up*.045,.06)
+        bar(batch,stop,a+up*.069,a+up*.106,.045)
+        for s in (-1,1):
+            bar(batch,stop,a+x*.021*s-up*.03,a+x*.021*s-up*.105,.025)
+            bar(batch,stop,a+up*.031,a+x*.068*s-up*.033,.024)
+        bar(batch,amber,p+up*.95,p+up*1.2,.20)
+        bar(batch,black,p+up*1.07+n*.09,p+up*1.07+n*.14,.083)
+    wires = [[Vector((x,-z,h)) for x,h,z in line] for line in plan['wires']]
+    for line in wires:
+        for a,b in zip(line,line[1:]):
+            # Small overlap at the bevel prevents sub-pixel gaps at sharp bends.
+            pad = (b-a).normalized()*.014
+            bar(batch,black,a-pad,b+pad,.034)
+    for coords,(x,z,h),t in plan['spans']:
+        p = base(coords)
+        n = direction(t)
+        joint = Vector((p.x,p.y,h+6.5))
+        pole(p,joint.z-p.z+.46,.092)
+        target = Vector((x,-z,h+6.2))+n*2.075
+        wire = min((q for path in wires for q in path),key=lambda q:(q-target).length)
+        if (wire-target).length > 1:
+            raise ValueError("Tram wire support lost its contact line")
+        wire = wire + up*.30
+        bar(batch,graphite,joint,wire,.044)
+        bar(batch,graphite,joint+up*.39,joint-n*1.25,.043)
+        bar(batch,black,wire,wire-up*.31,.055)
+        for y in (.09,.15,.21):
+            bar(batch,porcelain,wire-up*y,wire-up*(y+.035),.112)
+    batch.finish()
+
+
+market_streets(layout['market'])
 
 bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE/'street_review.blend'))
 bpy.ops.export_scene.gltf(filepath=str(ROOT/'assets/city/roads/roam_streets.glb'), export_format='GLB')

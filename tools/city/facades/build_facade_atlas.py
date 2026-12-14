@@ -964,6 +964,9 @@ def render_elevation(bid: str, side_key: str, side_spec: dict, span_m: float, he
     h_px = max(24, int(round(height_m * ppm)))
     bg = hex_rgb(side_spec.get("base_wall", "#c4bfb4"))
     cv = SurfaceCanvas(w_px, h_px, bg, rough=float(side_spec.get("wall_rough", 0.85)), metal=float(side_spec.get("wall_metal", 0.0)))
+    if "market_label" in side_spec:
+        from paint_market import paint
+        paint(cv, side_key, ppm, rng, side_spec["market_label"], draw_signboard_text, get_hk_shops())
     for zone in side_spec.get("zones", []):
         render_zone(cv, zone, span_m, height_m, ppm, rng)
     return cv
@@ -1102,7 +1105,7 @@ def main():
                 b_entry["sides"][d] = b_entry["sides"][sspec["share_with"]]
                 continue
             key = f"{bid}:side:{d}"
-            cv = render_elevation(bid, d, sspec, span_m, height_z, args.ppm)
+            cv = render_elevation(bid, d, sspec, span_m, height_z, spec.get("ppm", args.ppm))
             canvases.append((key, cv))
             b_entry["sides"][d] = key
 

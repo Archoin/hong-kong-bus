@@ -1,5 +1,6 @@
 """Prepare the free-roam Blender street kit. Run with .venv-city/bin/python."""
 from collections import defaultdict
+import market_streets
 from pathlib import Path
 import json
 import math
@@ -192,6 +193,14 @@ for i,(zh,en) in enumerate([('中環碼頭','Central Piers'),('中環','Central'
     draw.line([(x+256,4017),(x+256,4070)],white,14)
     draw.line([(x+222,4039),(x+256,4070),(x+290,4039)],white,12)
 atlas.save(OUT/'signs.png')
+atlas = Image.new('RGB',(1024,1024),'#f0ede0')
+draw = ImageDraw.Draw(atlas)
+for i,(zh,en) in enumerate(market_streets.PLATES):
+    y = i*256
+    draw.rounded_rectangle((6,y+6,1017,y+249),30,outline='#19242a',width=10)
+    caption(512,y+76,960,90,en,'#18252c')
+    caption(512,y+187,940,93,zh,'#18252c',True)
+atlas.save(OUT/'market_plates.png')
 print('Clear sites:',sum(bool(s['site']) for s in stops),'Boxes:',len(centres),'Arrows:',len(arrows))
 
 # Central ferry concourse and Rumsey Street. Read the cached OSM way vertices
@@ -285,5 +294,6 @@ for x in range(-443,-385,11):
         if vacant(Point(x,z).buffer(3)):
             trees.append((x,z))
 print('Concourse bays:',len(walks),'Railing spans:',len(rails),'Tree candidates:',len(trees))
-(OUT/'layout.json').write_text(json.dumps(dict(stops=stops, markings=markings, arrows=arrows,
+(OUT/'layout.json').write_text(json.dumps(dict(market=market_streets.layout(data,osm,nodes,roads,vacant),
+                                             stops=stops, markings=markings, arrows=arrows,
                                              walks=walks,rails=rails,trees=trees,gantries=gantries)))

@@ -222,6 +222,9 @@ for manifest_path in manifest_paths:
     hasher=hashlib.sha256(code_hash+manifest_path.read_bytes())
     if is_polished:
         hasher.update(atlas_layout_path.read_bytes())
+        if name == "block_-2_-2":
+            for module in ("market_bays.py", "market_relief.py"):
+                hasher.update((ROOT/"tools/city/facades"/module).read_bytes())
         for b in manifest['buildings']:
             hasher.update((ROOT/'tools/source/city/facades'/(b['id']+'.json')).read_bytes())
         for extra_p in (

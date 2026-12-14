@@ -3,7 +3,11 @@
   "name": "Kai Ming Commercial Building",
   "block": "block_-1_-2",
   "podium_h": 16.5,
+  "ppm": 23,
+  "elevation_axes": {"angle_deg": -15, "dimensions_m": [16.766, 51.436]},
   "relief": {
+    "shop_frames": true,
+    "ac_density": 0.42,
     "blade_signs": true,
     "horiz_signs": true,
     "shop_awnings": true
@@ -19,7 +23,7 @@
   },
   "sides": {
     "W": {
-      "base_wall": "#cabaa2",
+      "base_wall": "#c6aa78",
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
@@ -42,10 +46,10 @@
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#c6aa78", "spandrel": "#c6aa78", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.6, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#c6aa78", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
           "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {
@@ -57,7 +61,7 @@
       ]
     },
     "N": {
-      "base_wall": "#cabaa2",
+      "base_wall": "#c6aa78",
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
@@ -79,10 +83,10 @@
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#c6aa78", "spandrel": "#c6aa78", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "pilaster_every": 1, "pilaster_w_m": 0.50, "pilaster_color": "#c6aa78", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
           "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {
@@ -94,7 +98,7 @@
       ]
     },
     "S": {
-      "base_wall": "#cabaa2",
+      "base_wall": "#c6aa78",
       "zones": [
         {
           "z0": 0.0, "z1": 5.2, "style": "shopfront",
@@ -110,10 +114,10 @@
         },
         {
           "z0": 16.5, "z1": 71.5, "style": "ribbon",
-          "material": "ceramic_tile", "wall": "#cabaa2", "spandrel": "#cabaa2", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
+          "material": "ceramic_tile", "wall": "#c6aa78", "spandrel": "#c6aa78", "glass": "#304452", "glass_rough": 0.06, "glass_metal": 0.18, "frame": "#6d675c",
           "floor_h_m": 3.05, "bay_m": 3.4, "win_y0": 0.24, "win_y1": 0.72, "sub_mullions": 2,
           "ledge": true, "ledge_color": "#dcd1be",
-          "pilaster_every": 1, "pilaster_w_m": 0.48, "pilaster_color": "#cabaa2", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
+          "pilaster_every": 1, "pilaster_w_m": 0.48, "pilaster_color": "#c6aa78", "pilaster_rough": 0.54, "pilaster_metal": 0.0,
           "u0_frac": 0.0, "u1_frac": 0.75, "top_cornice": "#e2dacb", "top_cornice_m": 0.7, "lit_prob": 0.48
         },
         {

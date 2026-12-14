@@ -2,7 +2,10 @@
   "building_id": "B335201642902063C0",
   "name": "Wing Lee Commercial Centre Podium",
   "podium_h": 18.0,
+  "ppm": 26,
+  "elevation_axes": {"angle_deg": -12, "dimensions_m": [25.208, 30.785]},
   "relief": {
+    "shop_frames": true,
     "blade_signs": false,
     "horiz_signs": false,
     "shop_awnings": false,

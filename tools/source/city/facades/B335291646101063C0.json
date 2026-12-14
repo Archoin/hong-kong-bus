@@ -7,7 +7,8 @@
     "blade_signs": false,
     "horiz_signs": false,
     "shop_awnings": false,
-    "skip_ac_hoods": true
+    "skip_ac_hoods": true,
+    "ventilation": true
   },
   "swatches": {
     "blank": "#863932",
@@ -23,213 +24,30 @@
     "soffit": "#5c5854",
     "skirt": "#8a857e"
   },
-  "sides": {
-    "S": {
-      "base_wall": "#863932",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 9.04,
-          "style": "blank",
-          "wall": "#863932",
-          "material": "red_brick",
-          "seam_w_m": 1.15
-        },
-        {
-          "z0": 0.0,
-          "z1": 1.25,
-          "style": "blank",
-          "wall": "#b4afa8",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 1.25,
-          "z1": 2.05,
-          "style": "blank",
-          "wall": "#dedad2",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 2.05,
-          "z1": 2.7,
-          "style": "blank",
-          "wall": "#a82e24",
-          "material": "ceramic_tile"
-        },
-        {
-          "z0": 0.0,
-          "z1": 3.5,
-          "u0_frac": 0.34,
-          "u1_frac": 0.56,
-          "style": "blank",
-          "wall": "#5a3c28",
-          "material": "anodized_bronze",
-          "seam_w_m": 1.2
-        },
-        {
-          "z0": 3.7,
-          "z1": 8.0,
-          "u0_frac": 0.36,
-          "u1_frac": 0.8,
-          "style": "vent_grille",
-          "shape": "circle",
-          "wall": "#863932",
-          "bezel_color": "#dfd5bc",
-          "slat_color": "#20252a",
-          "pad_x": 0.05,
-          "pad_y": 0.05
-        }
-      ]
-    },
-    "N": {
-      "base_wall": "#863932",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 9.04,
-          "style": "blank",
-          "wall": "#863932",
-          "material": "red_brick",
-          "seam_w_m": 1.15
-        },
-        {
-          "z0": 0.0,
-          "z1": 1.25,
-          "style": "blank",
-          "wall": "#b4afa8",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 1.25,
-          "z1": 2.05,
-          "style": "blank",
-          "wall": "#dedad2",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 2.05,
-          "z1": 2.7,
-          "style": "blank",
-          "wall": "#a82e24",
-          "material": "ceramic_tile"
-        },
-        {
-          "z0": 3.7,
-          "z1": 8.0,
-          "u0_frac": 0.16,
-          "u1_frac": 0.62,
-          "style": "vent_grille",
-          "shape": "circle",
-          "wall": "#863932",
-          "bezel_color": "#dfd5bc",
-          "slat_color": "#20252a",
-          "pad_x": 0.05,
-          "pad_y": 0.05
-        }
-      ]
-    },
-    "E": {
-      "base_wall": "#863932",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 9.04,
-          "style": "blank",
-          "wall": "#863932",
-          "material": "red_brick",
-          "seam_w_m": 1.15
-        },
-        {
-          "z0": 0.0,
-          "z1": 1.25,
-          "style": "blank",
-          "wall": "#b4afa8",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 1.25,
-          "z1": 2.05,
-          "style": "blank",
-          "wall": "#dedad2",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 2.05,
-          "z1": 2.7,
-          "style": "blank",
-          "wall": "#a82e24",
-          "material": "ceramic_tile"
-        },
-        {
-          "z0": 4.0,
-          "z1": 8.0,
-          "u0_frac": 0.5,
-          "u1_frac": 0.88,
-          "style": "vent_grille",
-          "shape": "circle",
-          "wall": "#863932",
-          "bezel_color": "#dfd5bc",
-          "slat_color": "#20252a",
-          "pad_x": 0.06,
-          "pad_y": 0.06
-        }
-      ]
-    },
-    "W": {
-      "base_wall": "#863932",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 9.04,
-          "style": "blank",
-          "wall": "#863932",
-          "material": "red_brick",
-          "seam_w_m": 1.15
-        },
-        {
-          "z0": 0.0,
-          "z1": 1.25,
-          "style": "blank",
-          "wall": "#b4afa8",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 1.25,
-          "z1": 2.05,
-          "style": "blank",
-          "wall": "#dedad2",
-          "material": "matte_concrete"
-        },
-        {
-          "z0": 2.05,
-          "z1": 2.7,
-          "style": "blank",
-          "wall": "#a82e24",
-          "material": "ceramic_tile"
-        },
-        {
-          "z0": 4.6,
-          "z1": 8.6,
-          "u0_frac": 0.14,
-          "u1_frac": 0.42,
-          "style": "vent_grille",
-          "shape": "rect",
-          "wall": "#863932",
-          "bezel_color": "#cfc6b6",
-          "slat_color": "#20252a"
-        },
-        {
-          "z0": 4.6,
-          "z1": 8.6,
-          "u0_frac": 0.52,
-          "u1_frac": 0.8,
-          "style": "vent_grille",
-          "shape": "rect",
-          "wall": "#863932",
-          "bezel_color": "#cfc6b6",
-          "slat_color": "#20252a"
-        }
-      ]
-    }
+  "default_side": {
+    "base_wall": "#863932",
+    "zones": [
+      {
+        "z0": 0.0,
+        "z1": 1.25,
+        "style": "blank",
+        "wall": "#b4afa8",
+        "material": "matte_concrete"
+      },
+      {
+        "z0": 1.25,
+        "z1": 2.05,
+        "style": "blank",
+        "wall": "#dedad2",
+        "material": "matte_concrete"
+      },
+      {
+        "z0": 2.05,
+        "z1": 2.7,
+        "style": "blank",
+        "wall": "#782e26",
+        "material": "ceramic_tile"
+      }
+    ]
   }
 }

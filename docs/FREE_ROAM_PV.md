@@ -10,6 +10,14 @@ The master is `captures/pv_island/neon_bus_hk_pv_master_1080p60.mp4`. Look for t
 
 The review movie, shot metadata, clearance report, reference sheets and Blender work files live in ignored `captures/` directories. The rebuild inputs, imported game assets, lighting bakes and generation scripts live in the project.
 
+## Western Market close-up
+
+Open `captures/western_market/Western_Market.blend` for the smaller review scene. Collection 05 has cameras on Des Voeux Road Central, Morrison Street and above the tram turn. The scene includes the market, station ventilation pavilion and surrounding blocks. The three updated building exports are `block_-2_-2`, `block_-1_-2` and `block_-1_-1`. Neighbouring clay buildings provide scale. The separate 25.4-second film is in `captures/western_market/final/neon_bus_hk_pv_master_1080p60.mp4`. The longer island trailer above predates these changes.
+
+The market uses LandsD building `B335321647401063C0`. The street-facing name is the existing fictional 西港市集 / West Harbour Market. Both the 48-pixel-per-metre atlas and the Blender trim use the same 72 openings from `tools/city/facades/market_bays.py`. Positions and reveals were estimated from the local survey mesh and reference elevations in its rotated axes. Edit the bay schedule before changing window placement. The storefront lettering comes from the project's fictional shop list. No reference photographs ship with the facade.
+
+The road layout and gameplay colliders stay unchanged. The five marked footways follow OpenStreetMap ways 1309053353, 1309053359, 1454136476, 1454136480 and 749599972. The street layout script fits the crossing paint to the road union and tests furniture against surveyed walls, road edges and stop footprints. Paint dimensions, railings, plate sites, lanterns, window displays and tram supports are art direction. The pedestrian signals are static scenery. PBR substitutes continuous contact lines on the two tight bends, keeping Classic's original wire mesh. If the tram route changes, check the joins and update the region in both `market_streets.py` and `render_modes.gd`.
+
 ## Geometry and coverage
 
 This pass adds 98 building specifications in 18 blocks. Along with the two earlier polished blocks this gives 20 detailed blocks within a 513-block district. The 5.2 × 1.8 km district is one section of Hong Kong Island. The scale is one metre per world unit. Source X points east and source Z points south in Godot. Blender uses north-positive Y and up-positive Z.
@@ -69,3 +77,28 @@ PATH="$PWD/.venv-city/bin:$PATH" bash tests/run_checks.sh
 Run block exports sequentially because each updates the same city index. The combined review is a snapshot, so regenerate it after changes. Use a separate output directory for 720p drafts. To recapture one master shot, append `--shot 03a_midday_trams_street` to the master command. Once all master frame sets exist, use `--master --assemble-only` to refresh audio, credits and transitions. A changed camera or asset requires recapturing the affected shots.
 
 The nine shots use 4,650 captured frames, with transitions reducing the final running time to 72.2 seconds at 60 fps. Validation samples at 60 Hz including both endpoints. The eight driving shots use a bus sightline. The establishing shot checks a point on the harbour side of the tower. The traffic tuples specify a vehicle model, OSM corridor, start distance in metres, speed in metres per second and lateral offset in metres. Traffic is local to each shot.
+
+### Regenerate the Western Market scene and film
+
+Use the same environment variables as above. Keep the three atlas defaults below. The selected facades override those defaults with higher detail.
+
+```sh
+for block in block_-2_-2 block_-1_-2 block_-1_-1; do
+  ppm=16
+  if [ "$block" = block_-1_-1 ]; then ppm=13; fi
+  "$PY" tools/city/facades/build_facade_atlas.py "$block" --ppm "$ppm"
+  "$BLENDER" --background --factory-startup --python-exit-code 1 --python tools/city/build_blocks.py -- --block "$block"
+done
+"$PY" tools/city/prepare_streets.py
+"$BLENDER" --background --factory-startup --python-exit-code 1 --python tools/city/build_streets.py
+"$GODOT" --headless --path . --import
+"$GODOT" --path . --script tools/city/facades/bake_block_gi.gd
+"$GODOT" --headless --path . --script tools/city/export_review_surfaces.gd
+"$BLENDER" --background --factory-startup --python-exit-code 1 --python tools/city/build_review.py -- --western-market
+"$PY" tests/test_western_market.py
+"$GODOT" --path . --script tests/test_pbr_streets.gd
+"$PY" tools/pv/render_pv.py --storyboard tools/pv/western_market.json --out-dir captures/western_market/final --validate
+"$PY" tools/pv/render_pv.py --storyboard tools/pv/western_market.json --out-dir captures/western_market/final --master
+```
+
+The GPU street test verifies the actual wire transforms. Headless Godot discards those transforms, so its test covers the selection bounds and mode switch. The district storyboard sets `title_cards` to false to leave the architecture visible. The full trailer retains its opening and closing titles.

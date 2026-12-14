@@ -260,7 +260,11 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
             side = "N" if fy >= 0 else "S"
 
         uv_mode = b_atlas.get("uv_mode", "standard")
-        if uv_mode in ("projected_heritage", "curved_glass"):
+        if uv_mode == "market":
+            # Keep the survey's recessed glazing on the same elevation as the
+            # masonry. Never project windows twice onto the jamb returns.
+            cls = f"side:{side}" if max(abs(fx),abs(fy)) > .97 and u_span > .48 else "trim"
+        elif uv_mode in ("projected_heritage", "curved_glass"):
             # High-detail sculpted heritage/infrastructure landmarks (e.g. Western Market arches,
             # MTR vent shaft): project all cardinal exterior facade islands 1:1 onto the crisp
             # elevation atlas, sending only narrow moldings/non-cardinal curved ribs to trim.
@@ -332,6 +336,13 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
 
         for fi in island:
             face_class[fi] = cls
+
+    # Pass through the identical projection used for the texture. Adjacent
+    # coplanar islands must share a shopfront grid, even on a rotated street.
+    axes = {"N": (-ax,-max_x,span_x), "S": (ax,min_x,span_x),
+            "W": (-ay,-max_y,span_y), "E": (ay,min_y,span_y)}
+    for panel in facade_panels:
+        panel["shop_axis"] = axes[panel["side"]]
 
     # Find highest large flat roof center for Layer 2 rooftop silhouettes
     roof_pts = []

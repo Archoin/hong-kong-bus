@@ -443,6 +443,7 @@ func _apply_classic():
 		var saved: Dictionary = _converted[id]
 		if node is MeshInstance3D and saved.has("surfaces"):
 			for i in saved.surfaces.size(): node.set_surface_override_material(i,saved.surfaces[i])
+		if saved.has("multimesh"): node.multimesh = saved.multimesh
 		if saved.has("override"): node.material_override = saved.override
 	_converted.clear()
 	for node in _hidden:
@@ -476,6 +477,30 @@ func _convert_tree(root: Node):
 	if root is GeometryInstance3D: _convert(root)
 	for child in root.find_children("*","GeometryInstance3D",true,false): _convert(child)
 
+# The Blender street kit supplies continuous contact wires and supports through
+# the two market bends. Keep the original wire mesh intact for Classic mode.
+static func _is_market_wire(p: Vector3) -> bool:
+	# Same interval as contact_lines() in tools/city/market_streets.py.
+	return p.x > -125 and p.x < 30 and p.z > -215 and p.z < -80
+
+func _outside_market_wires(source: MultiMesh) -> MultiMesh:
+	# The dummy rendering backend discards instance transforms.
+	if DisplayServer.get_name() == "headless":
+		return source
+	var kept: Array[Transform3D] = []
+	for i in source.instance_count:
+		var beam := source.get_instance_transform(i)
+		if _is_market_wire(beam.origin):
+			continue
+		kept.append(beam)
+	var result := MultiMesh.new()
+	result.transform_format = MultiMesh.TRANSFORM_3D
+	result.mesh = source.mesh
+	result.instance_count = kept.size()
+	for i in kept.size():
+		result.set_instance_transform(i, kept[i])
+	return result
+
 func _convert(node: GeometryInstance3D):
 	if _converted.has(node.get_instance_id()) or node == _water_plane: return
 	var name := String(node.name)
@@ -487,6 +512,9 @@ func _convert(node: GeometryInstance3D):
 				_hidden.append(node)
 			return
 		_converted[node.get_instance_id()] = {"override":node.material_override}
+		if colour == "48575a" and node.multimesh:
+			_converted[node.get_instance_id()]["multimesh"] = node.multimesh
+			node.multimesh = _outside_market_wires(node.multimesh)
 		if colour == "fff1c8": # underpass ceiling lights, lit day and night
 			if _tunnel_light == null:
 				_tunnel_light = StandardMaterial3D.new()
@@ -601,8 +629,18 @@ func _register_polished_materials(node: MeshInstance3D):
 		elif mname == "Transit_Wayfinding":
 			day_e = 0.32
 			night_e = 1.65
+		elif mname == "Transit_Pedestrian":
+			day_e = 1.4
+			night_e = 1.8
+		elif mname == "Market_Lantern":
+			day_e = 0.42
+			night_e = 3.0
 		elif mname == "Transit_Lighting":
 			night_e = 3.1
+		elif mname.begins_with("Facade_block_-2_-2"):
+			# Keep the arcade displays readable in the deep shadow of the towers.
+			day_e = 0.24
+			night_e = 1.95
 		elif mname.begins_with("Facade_"):
 			day_e = 0.0
 			night_e = 2.4
