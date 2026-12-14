@@ -503,7 +503,9 @@ def assemble_pv(sb: dict, out_dir: Path, fps: int, width: int, height: int, crf:
         f"[{last_v}]fade=t=in:st=0:d=0.8,fade=t=out:st={max(0.1, cur_dur - 1.1):.3f}:d=1.1,format=yuv420p[vout]"
     )
 
-    out_mp4 = out_dir / f"neon_bus_hk_pv_{tag}.mp4"
+    # A lighting or architecture review must never replace the full trailer.
+    stem = "district_review" if sb.get("review_only") else "neon_bus_hk_pv"
+    out_mp4 = out_dir / f"{stem}_{tag}.mp4"
     # Keep the last complete review available if the encoder is interrupted.
     temporary = out_mp4.with_suffix(".partial.mp4")
     run_cmd([
@@ -523,7 +525,8 @@ def assemble_pv(sb: dict, out_dir: Path, fps: int, width: int, height: int, crf:
         str(temporary),
     ])
     temporary.replace(out_mp4)
-    print(f"\n=== PV READY: {out_mp4} ({cur_dur:.1f}s @ {width}x{height} {fps}fps) ===")
+    label = "DISTRICT REVIEW" if sb.get("review_only") else "PV"
+    print(f"\n=== {label} READY: {out_mp4} ({cur_dur:.1f}s @ {width}x{height} {fps}fps) ===")
 
 
 def main():

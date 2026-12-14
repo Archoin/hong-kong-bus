@@ -133,7 +133,9 @@ func _setup_world():
 	bus.rear_label.pixel_size = .00435
 	bus.reset_at(D.SPAWN_POSITION, D.SPAWN_HEADING)
 	bus.apply_livery(Color("c43d38"), 19)
-	render.player_anchor = bus
+	# Keep the finite streetlamp pool stationary for the entire take.
+	render.player_anchor = Node3D.new()
+	world.add_child(render.player_anchor)
 
 	game_shim = GameShim.new()
 	game_shim.player = bus
@@ -536,6 +538,14 @@ func run_director():
 		var t_start := Time.get_ticks_msec()
 
 		# Position bus & camera at t=0 and settle lighting/exposure/probes
+		render.player_anchor.global_position = driver.sample_state(duration * 0.5).pos
+		# Screen-edge disocclusion can produce single-frame reflections on
+		# moving wet roads. Use the corridor probes throughout a wet take.
+		var wet_take := float(shot_cfg.get("wet", 0.0)) > 0.0
+		for key in shot_cfg.camera_keyframes:
+			if float(key.get("wet", 0.0)) > 0.0:
+				wet_take = true
+		render._pbr_env.ssr_enabled = not wet_take
 		var bst0 := driver.apply_to_bus(bus, 0.0, dt)
 		var cst0 := rig.evaluate(0.0, dt, bst0)
 		cam.position = cst0.pos

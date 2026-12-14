@@ -6,13 +6,13 @@ Open `captures/pv_island/Central_Sheung_Wan.blend` in Blender. The camera faces 
 
 For the in-game look open the project in Godot, choose Free Roam and enable PBR. The new artwork lives in the shared survey GLBs, so their geometry also loads in other modes. Only PBR activates the additional streetscape, night lighting and generic facade treatment. The supporting road traffic is choreographed for the PV only. The standalone app in `builds/` has not been repackaged.
 
-The master is `captures/pv_island/neon_bus_hk_pv_master_1080p60.mp4`. Look for the pier stop at 00:14, the tram corridor at 00:23, the Central skyline at 00:40 and the neon street at 00:54.
+The full nine-shot master is `captures/pv_restored/neon_bus_hk_pv_master_1080p60.mp4`. Use `tools/pv/storyboard.json` for the PV. The director holds the lamp pool at the route midpoint for each shot and uses reflection probes in wet takes to avoid unstable screen-space reflections. Look for the pier stop at 00:14, the tram corridor at 00:23, the Central skyline at 00:40 and the neon street at 00:54.
 
 The review movie, shot metadata, clearance report, reference sheets and Blender work files live in ignored `captures/` directories. The rebuild inputs, imported game assets, lighting bakes and generation scripts live in the project.
 
 ## Western Market close-up
 
-Open `captures/western_market/Western_Market.blend` for the smaller review scene. Collection 05 has cameras on Des Voeux Road Central, Morrison Street and above the tram turn. The scene includes the market, station ventilation pavilion and surrounding blocks. The three updated building exports are `block_-2_-2`, `block_-1_-2` and `block_-1_-1`. Neighbouring clay buildings provide scale. The separate 25.4-second film is in `captures/western_market/final/neon_bus_hk_pv_master_1080p60.mp4`. The longer island trailer above predates these changes.
+Open `captures/western_market/Western_Market.blend` for the smaller review scene. Collection 05 has cameras on Des Voeux Road Central, Morrison Street and above the tram turn. The scene includes the market, station ventilation pavilion and surrounding blocks. The three updated building exports are `block_-2_-2`, `block_-1_-2` and `block_-1_-1`. Neighbouring clay buildings provide scale. The short Western Market study uses inspection cameras. Its `review_only` flag exports `district_review_master_1080p60.mp4` separately from the full trailer.
 
 The market uses LandsD building `B335321647401063C0`. The street-facing name is the existing fictional 西港市集 / West Harbour Market. Both the 48-pixel-per-metre atlas and the Blender trim use the same 72 openings from `tools/city/facades/market_bays.py`. Positions and reveals were estimated from the local survey mesh and reference elevations in its rotated axes. Edit the bay schedule before changing window placement. The storefront lettering comes from the project's fictional shop list. No reference photographs ship with the facade.
 
@@ -69,9 +69,9 @@ done
 "$PY" tests/test_pbr_city.py
 "$GODOT" --headless --path . --script tests/test_pbr_streets.gd
 PATH="$PWD/.venv-city/bin:$PATH" bash tests/run_checks.sh
-"$PY" tools/pv/render_pv.py --out-dir captures/pv_island --validate
-"$PY" tools/pv/render_pv.py --out-dir captures/pv_island --stills
-"$PY" tools/pv/render_pv.py --out-dir captures/pv_island --master
+"$PY" tools/pv/render_pv.py --out-dir captures/pv_restored --validate
+"$PY" tools/pv/render_pv.py --out-dir captures/pv_restored --stills
+"$PY" tools/pv/render_pv.py --out-dir captures/pv_restored --master
 ```
 
 Run block exports sequentially because each updates the same city index. The combined review is a snapshot, so regenerate it after changes. Use a separate output directory for 720p drafts. To recapture one master shot, append `--shot 03a_midday_trams_street` to the master command. Once all master frame sets exist, use `--master --assemble-only` to refresh audio, credits and transitions. A changed camera or asset requires recapturing the affected shots.

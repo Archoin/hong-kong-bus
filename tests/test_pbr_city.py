@@ -47,6 +47,23 @@ class CityTests(unittest.TestCase):
 
 
 class TrailerTests(unittest.TestCase):
+    def test_full_cut_keeps_planned_sequences_and_optics(self):
+        sb = json.loads((ROOT/'tools/pv/storyboard.json').read_text())
+        self.assertFalse(sb.get('review_only',False))
+        self.assertTrue(sb.get('title_cards',True))
+        shots = sb['shots']
+        self.assertEqual([s['id'].split('_')[0] for s in shots],
+                         ['01','02','03a','03b','04','04b','05','06','07'])
+        self.assertTrue(shots[1]['route']['stops'])
+        self.assertTrue(shots[2]['tram_fractions'])
+        for i in [3,7]:
+            for key in shots[i]['camera_keyframes']:
+                optics = key['optics']
+                self.assertGreater(optics['vertical_tilt'],.5)
+                self.assertGreater(optics['blur_scale']*optics['max_blur_px'],5)
+        review = json.loads((ROOT/'tools/pv/western_market.json').read_text())
+        self.assertTrue(review['review_only'])
+
     def test_audio_and_video_share_transition_offsets(self):
         shots = [{'id': k, 'duration': 3, 'transition_out': {'type': k, 'duration': .7}}
                  for k in ('fadeblack','wipe','fade','end')]
