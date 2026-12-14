@@ -15,32 +15,47 @@ red,mint,yellow,blue,pink,cream='ff3022','0be5a6','ffb617','22bcff','ff398e','ff
 dark,metal,bronze='181724','39474e','735038'
 pi=math.pi
 cases=[]
+double_sided=False
 def begin(id,title,form,ref,detail,w,h):
+    global double_sided
+    double_sided=(form=='Projecting')
     group(id)
     cases.append(dict(id=id,title=title,form=form,ref=ref,detail=detail,w=w,h=h))
-def path(pts,c,r=.016,z=.14,power=3.1):
+def path(pts,c,r=.016,z=.14,power=3.1,mirror=True):
     b.batch.append(['line',[[x,y,z] for x,y in pts],c,r,power])
+    if double_sided and mirror and z!=0:
+        b.batch.append(['line',[[x,y,-z] for x,y in pts],c,r,power])
+def plate(pts,cx,cy,c=dark,t=.08):
+    b.batch.append(['plate',[[x,y] for x,y in pts],cx,cy,c,t])
 def oval(x,y,w,h,n=56):
     return [(x+w/2*math.cos(2*pi*j/n),y+h/2*math.sin(2*pi*j/n)) for j in range(n+1)]
 def border(x,y,w,h,c,r=.016,z=.14):
     path([(x+u*w/2,y+v*h/2) for u,v in [(-1,-1),(1,-1),(1,1),(-1,1),(-1,-1)]],c,r,z)
 def board(x,y,w,h,c=dark):
-    box(x,y,-.015,w+.05,h+.05,.21,metal)
-    box(x,y,.086,w,h,.04,c)
+    if double_sided:
+        box(x,y,0,w+.05,h+.05,.21,metal)
+        box(x,y,.095,w,h,.03,c)
+        box(x,y,-.095,w,h,.03,c)
+    else:
+        box(x,y,-.015,w+.05,h+.05,.21,metal)
+        box(x,y,.086,w,h,.04,c)
 def frame(w,h,blade=True):
     if blade:
+        left=-w/2-.53
+        right=w/2-.03
+        arm_w=right-left
+        arm_x=(left+right)/2
         for v in [-.32,.32]:
-            box(-.18,v*h,-.16,w+.75,.064,.075,metal)
-            box(-w/2-.53,v*h,-.16,.06,.23,.25,metal)
+            box(arm_x,v*h,0,arm_w,.064,.075,metal)
+            box(left,v*h,0,.06,.23,.25,metal)
             for dz in [-.08,.08]:
-                box(-w/2-.49,v*h,-.16+dz,.04,.045,.045,'919698')
+                box(left+.04,v*h,dz,.04,.045,.045,'919698')
         for u in [-.35,.35]:
-            box(u*w,0,-.16,.054,h*.7,.08,metal)
-        path([(-w/2-.5,h*.32),(-w*.25,-h*.32)],metal,.024,-.16,0)
+            box(u*w,0,0,.054,h*.7,.08,metal)
+        path([(-w/2-.5,h*.32),(-w*.25,-h*.32)],metal,.024,0,0,mirror=False)
     else:
         for dx in [-.38,.38]:
             box(dx*w,0,-.16,.09,.8*h,.17,metal)
-    lamp(0,0,.72,'ff9261',1.8)
 def mask(txt,style):
     file,index={'serif':('Supplemental/Songti.ttc',2),'sans':('STHeiti Medium.ttc',0),'en':('Helvetica.ttc',1)}[style]
     font=ImageFont.truetype('/System/Library/Fonts/'+file,156,index=index)
@@ -67,11 +82,15 @@ def outlines(im):
             if pt==loop[0]:break
         if len(loop)>9:
             yield LineString(loop).simplify(1.45).coords
-def letters(txt,x,y,w,h,c,style='sans',z=.15,glow=3.1):
+def letters(txt,x,y,w,h,c,style='sans',z=.15,glow=3.1,back_x=None):
     im=mask(txt,style)
     scale=min(w/im.width,h/im.height)
+    r=max(.004,scale*2.7)
+    bx=x if back_x is None else back_x
     for loop in outlines(im):
-        path([(x+(u-im.width/2)*scale,y-(v-im.height/2)*scale) for u,v in loop],c,max(.004,scale*2.7),z,glow)
+        path([(x+(u-im.width/2)*scale,y-(v-im.height/2)*scale) for u,v in loop],c,r,z,glow,mirror=False)
+        if double_sided:
+            path([(bx-(u-im.width/2)*scale,y-(v-im.height/2)*scale) for u,v in loop],c,r,-z,glow,mirror=False)
 def printface(txt,x,y,w,h,c,style='en',z=.125,glow=.75):
     im=mask(txt,style)
     scale=min(w/im.width,h/im.height)
@@ -80,13 +99,18 @@ def printface(txt,x,y,w,h,c,style='en',z=.125,glow=.75):
     img.putalpha(im)
     img.save(out/f'textures/{name}.png')
     face(x,y,z,im.width*scale,im.height*scale,name,glow)
+    if double_sided:
+        face(x,y,-z,im.width*scale,im.height*scale,name,glow,180)
 def logo(name,x,y,w):
     im=Image.open(HERE/(name+'.png'))
     im.save(out/f'textures/{name}.png')
     face(x,y,.124,w,w*im.height/im.width,name,.82)
+    if double_sided:
+        face(x,y,-.124,w,w*im.height/im.width,name,.82,180)
 def sign(num,title,form,ref,detail,w,h):
     begin('S%02d'%num,title,form,ref,detail,w,h)
-    frame(w,h,form=='Projecting')
+    if form!='Window':
+        frame(w,h,form=='Projecting')
 def vertical(txt,x,y,h,w,c,style='sans'):
     for i,ch in enumerate(txt):
         letters(ch,x,y+h*(.5-(i+.5)/len(txt)),w,h/len(txt)*.82,c,style)
@@ -103,12 +127,14 @@ def signs():
     H={0:identity(9),3:identity(7),5:identity(14)}
     sign(1,V[0],'Projecting','05 · Wan Chai','Bat crest and coin. Broken jade borders echo the segments in the night photograph.',2.04,3.04)
     crest=[(-.99,1.09),(-.91,.52),(-.71,.25),(-.32,.04),(0,-.04),(.32,.04),(.71,.25),(.91,.52),(.99,1.09),(.58,.91),(.32,1.04),(0,1.41),(-.32,1.04),(-.58,.91),(-.99,1.09)]
+    plate([(x*.94,(y-.65)*.94+.65) for x,y in crest[:-1]],0,.59)
+    plate(oval(0,-.72,1.32,1.32)[:-1],0,-.72)
     for scale in [1,.94]:
         path([(x*scale,(y-.65)*scale+.65) for x,y in crest],mint,.014)
     for i in range(16):
         path(oval(0,-.72,1.43,1.43,128)[i*8:i*8+8],mint,.023)
     path(oval(0,-.72,1.32,1.32),mint)
-    path(oval(0,1.48,.14,.14),yellow)
+    path(oval(0,1.48,.14,.14),yellow,.016,0,mirror=False)
     letters(recipe(1)['crest'],0,.59,1.38,.62,red,'serif')
     letters(recipe(1)['coin'],0,-.72,.85,.87,red,'serif')
     sign(2,V[3],'Projecting','01 · Herbal tea blade','Stacked outlined characters, twin edge rails and a stepped gold cap.',1.03,3.68)
@@ -123,9 +149,9 @@ def signs():
     border(0,.02,.93,2.44,mint)
     board(0,-1.52,1.32,.52,'15412e')
     logo('cup',0,-1.52,1.17)
-    path([(-.26,1.62),(-.26,1.34),(.24,1.34),(.24,1.62),(-.26,1.62)],cream,.027)
-    path([(.25,1.57),(.36,1.57),(.36,1.42),(.25,1.42)],cream)
-    for x in [-.14,0,.14]:path([(x,1.67),(x,1.81)],yellow,.021)
+    path([(-.26,1.62),(-.26,1.34),(.24,1.34),(.24,1.62),(-.26,1.62)],cream,.027,0,mirror=False)
+    path([(.25,1.57),(.36,1.57),(.36,1.42),(.25,1.42)],cream,.016,0,mirror=False)
+    for x in [-.14,0,.14]:path([(x,1.67),(x,1.81)],yellow,.021,0,mirror=False)
     sign(4,b.names['Wexsons'],'Projecting','03 · Pharmacy banner','A wide Chinese panel with a separate dropped tab for the supplied bilingual mark.',3.25,1.55)
     board(0,.28,3.2,.97,'063745')
     border(0,.28,3.09,.86,blue)
@@ -134,17 +160,18 @@ def signs():
     logo('cross',0,-.5,1.21)
     sign(5,V[7],'Projecting','06 · Trade silhouette','An open spectacle frame. The dark gap between lenses remains visible from below.',3.54,1.48)
     for x,ch in [(-.81,V[7][0]),(.81,V[7][1])]:
+        plate(oval(x,.15,1.29,1.29*.79)[:-1],x,.15)
         for width in [1.4,1.29]:path(oval(x,.15,width,width*.79),blue,.018)
-        letters(ch,x,.16,.73,.67,pink,'serif')
-    path([(-.17,.28),(0,.4),(.17,.28)],blue,.034)
-    for s in (-1,1):path([(1.46*s,.32),(1.72*s,.51)],blue,.036)
+        letters(ch,x,.16,.73,.67,pink,'serif',back_x=-x)
+    path([(-.17,.28),(0,.4),(.17,.28)],blue,.034,0,mirror=False)
+    for s in (-1,1):path([(1.46*s,.32),(1.72*s,.51)],blue,.036,0,mirror=False)
     board(0,-.61,1.65,.38)
     printface('眼 鏡',0,-.61,1.42,.29,cream,'sans',glow=2)
     sign(6,V[8],'Projecting','07 · Directional blade','An asymmetric arrow points toward the entrance. Verify its direction for each site.',1.22,3.2)
     board(-.24,.26,.8,2.55,'381125')
     vertical(V[8],-.24,.26,2.43,.58,recipe(6)['ink'],recipe(6)['font'])
-    path([(-.71,1.58),(-.71,-1.35),(.12,-1.35),(.12,-1.6),(.62,-1.17),(.12,-.76),(.12,-1.07),(-.53,-1.07)],mint,.028)
-    for y in [.95,.55,.15,-.25]:path([(.28,y),(.41,y-.15),(.54,y)],yellow)
+    path([(-.71,1.58),(-.71,-1.35),(.12,-1.35),(.12,-1.6),(.62,-1.17),(.12,-.76),(.12,-1.07),(-.53,-1.07)],mint,.028,0,mirror=False)
+    for y in [.95,.55,.15,-.25]:path([(.28,y),(.41,y-.15),(.54,y)],yellow,.016,0,mirror=False)
     sign(7,H[3],'Projecting','04 · Picture over banner','A fish outline identifies the trade above a striped restaurant panel.',4.33,2.06)
     board(0,-.31,4.3,1.33,'231729')
     for n in range(31):
@@ -153,13 +180,14 @@ def signs():
     border(0,-.31,4.18,1.22,blue)
     letters(H[3],0,-.19,3.97,.55,pink)
     printface(recipe(7)['english'],0,-.69,3.5,.145,cream,glow=1.8)
-    path([(-.94,.68),(-.53,.96),(-.16,1.04),(.23,.96),(.59,.78),(.92,1.02),(.88,.67),(.92,.41),(.59,.58),(.25,.42),(-.17,.38),(-.64,.48),(-.94,.68)],yellow,.024)
-    path(oval(-.6,.72,.083,.083),red,.026)
-    path([(-.34,.96),(-.23,.68),(-.34,.41)],yellow)
+    path([(-.94,.68),(-.53,.96),(-.16,1.04),(.23,.96),(.59,.78),(.92,1.02),(.88,.67),(.92,.41),(.59,.58),(.25,.42),(-.17,.38),(-.64,.48),(-.94,.68)],yellow,.024,0,mirror=False)
+    path(oval(-.6,.72,.083,.083),red,.026,0,mirror=False)
+    path([(-.34,.96),(-.23,.68),(-.34,.41)],yellow,.016,0,mirror=False)
     sign(8,V[1],'Projecting','01 · Vertical blade','A compact two-colour exchange marker with an outlined currency medallion.',.9,2.98)
     board(0,-.35,.84,2.2,'291b22')
     vertical(V[1],0,-.35,2.09,.58,recipe(8)['ink'],recipe(8)['font'])
     border(0,-.35,.74,2.12,yellow)
+    plate(oval(0,1.12,.74,.74)[:-1],0,1.12,'291b22')
     path(oval(0,1.12,.74,.74),yellow)
     letters('$',0,1.12,.45,.48,yellow,'en')
     sign(9,H[0],'Frontage','14 · Des Voeux Road West','Raised gold lettering, non-luminous stone face and a separate threshold strip.',4.8,.99)

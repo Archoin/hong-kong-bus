@@ -19,7 +19,7 @@ page="""<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=de
 <section id=hero><div><small>Street studies &nbsp; / &nbsp; 02</small><h1>Hong Kong<br><span>signs.</span></h1><p>16 signs in Godot. Inspect the tube work from the side, compare the daytime silhouettes and shortlist the pieces you want to keep.</p><button id=street>Inspect the test street ↗</button><p class=hint>Illustrative placements with crafted miniature shops. Select a card image for full resolution.</p></div><img id=streetPic alt="Four shopfronts on the demonstration street"></section>
 <nav><div id=tabs></div><div><button id=time></button><button id=angle></button></div></nav><p id=intro></p><main id=grid></main>
 <footer><span id=pick></span><a href="#hero">Back to top ↑</a></footer>
-<p class=hint>These are design studies. Scene geometry, lettering and dimensions are illustrative. Signs have a single reading face. The panels and lights remain unoptimized.</p>
+<p class=hint>These are design studies. Scene geometry, lettering and dimensions are illustrative. Projecting signs are double-sided; each sign is merged into one multi-surface mesh with no per-sign OmniLight3D.</p>
 <dialog><div class=row><strong id=title></strong><div><button id=prev>←</button><button id=next>→</button><button id=close>Close ×</button></div></div><img id=large alt="Expanded render"><div class=row><div><button id=dt></button><button id=da></button></div><button id=add></button></div><p class=hint id=detail></p></dialog>
 <script>
 const items=ITEMS,frames=FRAMES,$=id=>document.getElementById(id),modal=document.querySelector('dialog'),tabs=['Signs','Shortlist'];

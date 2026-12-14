@@ -17,7 +17,7 @@ func add_line(node,row):
             mat.emission_enabled = true
             mat.emission = Color(color)
             mat.emission_energy_multiplier = power
-        pipes[key] = [PackedVector3Array(),PackedInt32Array(),mat,node]
+        pipes[key] = [PackedVector3Array(),PackedVector3Array(),PackedInt32Array(),mat,node]
     var buf = pipes[key]
     var prev
     for point in row[1]:
@@ -29,12 +29,15 @@ func add_line(node,row):
             var count = buf[0].size()
             for j in 6:
                 var t = TAU*j/6
-                var offset = row[3]*(cos(t)*a+sin(t)*b)
+                var dir = cos(t)*a+sin(t)*b
+                var offset = row[3]*dir
                 buf[0].append(prev+offset-axis*row[3]*.31)
                 buf[0].append(pos+offset+axis*row[3]*.31)
+                buf[1].append(dir)
+                buf[1].append(dir)
                 var u = count+j*2
                 var v = count+((j+1)%6)*2
-                buf[1].append_array(PackedInt32Array([u,v,u+1,v,v+1,u+1]))
+                buf[2].append_array(PackedInt32Array([u,v,u+1,v,v+1,u+1]))
         prev = pos
 
 func spawn(id,pos,yaw=0):
@@ -44,22 +47,32 @@ func spawn(id,pos,yaw=0):
     top.reparent(scene_root,false)
     top.position = pos
     top.rotation_degrees.y = yaw
-    for buf in pipes.values():
-        var m = ArrayMesh.new()
-        var ar = []
-        ar.resize(Mesh.ARRAY_MAX)
-        ar[Mesh.ARRAY_VERTEX] = buf[0]
-        ar[Mesh.ARRAY_INDEX] = buf[1]
-        m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
-        var obj = MeshInstance3D.new()
-        obj.mesh = m
-        obj.material_override = buf[2]
-        top.add_child(obj)
+    if not pipes.is_empty():
+        var obj = top.get_node_or_null("Mesh")
+        var combined: ArrayMesh
+        if obj == null:
+            combined = ArrayMesh.new()
+            obj = MeshInstance3D.new()
+            obj.name = "Mesh"
+            obj.mesh = combined
+            top.add_child(obj)
+        else:
+            combined = obj.mesh
+        for buf in pipes.values():
+            var ar = []
+            ar.resize(Mesh.ARRAY_MAX)
+            ar[Mesh.ARRAY_VERTEX] = buf[0]
+            ar[Mesh.ARRAY_NORMAL] = buf[1]
+            ar[Mesh.ARRAY_INDEX] = buf[2]
+            var s_idx = combined.get_surface_count()
+            combined.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,ar)
+            combined.surface_set_material(s_idx,buf[3])
     for obj in top.get_children():
-        if obj is MeshInstance3D:
-            var mat = obj.material_override
-            if mat.emission_enabled and not base_power.has(mat):
-                base_power[mat] = mat.emission_energy_multiplier
+        if obj is MeshInstance3D and obj.mesh != null:
+            for s in obj.mesh.get_surface_count():
+                var mat = obj.mesh.surface_get_material(s)
+                if mat and mat.emission_enabled and not base_power.has(mat):
+                    base_power[mat] = mat.emission_energy_multiplier
     return top
 
 func street():
@@ -101,9 +114,12 @@ func run():
         else:
             var generated = spawn(id,Vector3.ZERO)
             generated.name = id
+            var mesh_count = 0
             for child in generated.get_children():
                 child.owner = generated
-                if child is OmniLight3D: child.light_energy = .11
+                assert(not (child is OmniLight3D))
+                if child is MeshInstance3D: mesh_count += 1
+            assert(mesh_count == 1)
             var packed = PackedScene.new()
             assert(packed.pack(generated)==OK)
             var path = "res://pieces/"+id+".scn"
@@ -129,7 +145,8 @@ func run():
                     cam.look_at(Vector3(-1.7,3.55,0) if angle==0 else Vector3(0,3,0))
                     cam.fov = 48
                 else:
-                    cam.position = (Vector3(.065,.025,1) if angle==0 else Vector3(.57,-.29,.88))*dist
+                    var second = Vector3(-.57,-.24,-.88) if item.form=="Projecting" else Vector3(.57,-.29,.88)
+                    cam.position = (Vector3(.065,.025,1) if angle==0 else second)*dist
                     cam.look_at(Vector3.ZERO)
                 await process_frame
                 await RenderingServer.frame_post_draw
