@@ -14,6 +14,22 @@ extends SceneTree
 const RenderModesScript = preload("res://scripts/render_modes.gd")
 
 const BLOCK_ORBIT_PRESETS := {
+	"block_-1_-1": {
+		"center": Vector3(-96, 7, -69),
+		"end_target": Vector3(-31, 6.5, -54),
+		"optics": {"focus_band": 30.0, "max_blur_px": 2.1, "vertical_tilt": 0.24},
+		"dio_center": Vector3(-75, 53, -52),
+		"dio_r": 45.0,
+		"dio_h_start": 288.0,
+		"dio_h_end": 252.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-110, 5.67, -78.57), Vector3(-100, 5.67, -75.93),
+			Vector3(-90, 5.68, -73.92), Vector3(-80, 5.68, -71.81),
+			Vector3(-70, 5.59, -69.50), Vector3(-60, 5.43, -67.30),
+			Vector3(-50, 5.23, -65.21), Vector3(-40, 5.07, -62.64),
+		],
+	},
 	"block_-2_1": {
 		"center": Vector3(-161, 28, 169),
 		"end_target": Vector3(-132, 28, 201),

@@ -69,6 +69,7 @@
 | 麦当劳 (McDonald's) | 笑叔汉堡 | GrinBurger | 移除Bonald's，彻底去除-onald's押韵后缀 |
 | 肯德基 (KFC) | 金脆鸡 | Crunchy Roost | 移除肯德鸭/KFD，彻底避开“肯德”及K-F-X强维权组合 |
 | 星巴克 (Starbucks) | 月光杯咖啡 | Moonmug | 复核安全 |
+| 太平洋咖啡 (Pacific Coffee) | 海風咖啡 | Harbour Brew | 永樂街試作，暫用文字招牌，待美術確認 |
 | 谭仔三哥 | 谈仔四弟 | TaanJai SeiDai | 复核安全 |
 
 ## 知名商场与商业大厦 (Malls & Commercial Landmarks)

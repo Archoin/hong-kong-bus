@@ -13,11 +13,12 @@
     "skirt": "#665d54"
   },
   "relief": {
-    "blade_signs": true,
-    "horiz_signs": true,
+    "blade_signs": false,
+    "horiz_signs": false,
     "shop_awnings": false,
     "window_hoods": false,
-    "ac_density": 0.18
+    "ac_density": 0.18,
+    "roof_equipment": false
   },
   "default_side": {
     "base_wall": "#d4d0c7",
@@ -25,14 +26,8 @@
       {
         "z0": 0,
         "z1": 4.6,
-        "style": "shopfront",
-        "wall": "#43484b",
-        "glass": "#203747",
-        "frame": "#948d82",
-        "material": "polished_granite",
-        "bay_m": 4.9,
-        "shutter_prob": 0.09,
-        "fascia_h_m": 1.27
+        "style": "blank",
+        "wall": "#d4d0c7"
       },
       {
         "z0": 4.6,

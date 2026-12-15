@@ -25,3 +25,35 @@ Luminous neon strokes and calligraphy outlines are baked onto floating 2D HDR em
 **Next candidate if Fake 2D falls short of the visual quality bar:** Option 4 — 2-Tier LOD using Godot `visibility_range` (reduced 3-sided 3D neon tubes for close-up hero distances `< 25 m`, swapping to the Fake 2D HDR emissive quads at `25–150 m`).
 
 These are review meshes with no collision or LOD. For production, verify bearings, scale, projections, clearance and the real site first, and add distance culling or LODs as needed. No historical or current site is claimed to be reconstructed here.
+
+## Shopfront study
+
+Run `sh tools/city/street_review/shopfronts/study.sh` from the project root to regenerate the nine study scenes, their 36 day/night views, triangle counts and docs/SHOPFRONT_IDEAS.html. The script uses the current sign geometry and refreshes the textures in captures/shopfront_study. Set GODOT_BIN for another Godot installation. The study files under captures are disposable.
+
+## Bonham Strand and Wing Lok Street
+
+See the [survey and interpretation notes](../../../docs/BONHAM_WING_LOK.md) before editing. The placement schedule lives in tools/source/city/bonham_winglok.json. Endpoints are world X and Z in metres, left to right as viewed from the street. The share values divide each wall. Numeric references refer to the photo list. Board, letters and shade are sRGB hex values. Blade dimensions are projection and height in metres followed by colour.
+
+The runtime block uses the study's glass and sticker painting tools and the sign kit's CJK mask function. Blender extrudes fascias and brackets and prints independent UVs on both projecting faces. New units require regenerating the texture pair and the GLB together because tiles follow schedule order. The asset sheet uses a spare tile for solid trim colours. Keep the two block textures GPU compressed with mipmaps.
+
+From the repository root on macOS with the city Python environment, Blender, Godot and ffmpeg installed, rebuild with
+
+```sh
+.venv-city/bin/python tools/city/street_review/check.py
+.venv-city/bin/python tools/city/street_review/bonham.py
+.venv-city/bin/python tools/city/facades/build_facade_atlas.py block_-1_-1 --ppm 13
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/city/build_blocks.py -- --block block_-1_-1
+.venv-city/bin/python tests/test_bonham_winglok.py
+godot_bin=/Applications/Godot.app/Contents/MacOS/Godot
+"$godot_bin" --path . --headless --import
+"$godot_bin" --path . --script tools/city/facades/bake_block_gi.gd -- block_-1_-1
+```
+
+Before rebuilding, record the old block with the same drive command using `base` in place of `street`. Keep that baseline when repeating the comparison. Then record the new run and build the local review.
+
+```sh
+"$godot_bin" --path . --disable-vsync --script tools/city/street_review/drive.gd -- street film
+.venv-city/bin/python tools/city/street_review/review_pilot.py
+```
+
+The report opens at captures/pilot/review.html. The optional local reference photos go in captures/facade_review/bonham_winglok/gsv_ref using the filenames in the survey. The report links to the originals even when those files are absent. The optional Blender layer report requires the standard city-block retexture review stages. Photos and frame sequences stay out of the production asset tree.

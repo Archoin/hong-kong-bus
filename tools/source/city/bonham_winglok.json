@@ -1,0 +1,761 @@
+[
+  {
+    "building": "B335491638502063C0",
+    "reference": "65",
+    "start": [
+      -115.93,
+      -57.84
+    ],
+    "end": [
+      -108.31,
+      -53.43
+    ],
+    "units": [
+      {
+        "id": "B127ad",
+        "style": "poster",
+        "zh": "海風咖啡",
+        "en": "HARBOUR BREW",
+        "board": "95674f",
+        "letters": "ffe8b4",
+        "share": 1,
+        "rail": [
+          0.95,
+          7.98,
+          1.29
+        ]
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "65",
+    "start": [
+      -108.31,
+      -53.43
+    ],
+    "end": [
+      -107.12,
+      -52.74
+    ],
+    "units": [
+      {
+        "id": "B127",
+        "style": "gate",
+        "zh": "127",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "65",
+    "start": [
+      -107.12,
+      -52.74
+    ],
+    "end": [
+      -99.4,
+      -48.15
+    ],
+    "units": [
+      {
+        "id": "B127shop",
+        "style": "mart",
+        "zh": "廿五時便利",
+        "en": "HOUR25 MART",
+        "board": "fff9df",
+        "letters": "127453",
+        "share": 1,
+        "ac": 4
+      }
+    ]
+  },
+  {
+    "building": "B335571637501063C0",
+    "reference": "70",
+    "start": [
+      -99.39,
+      -48.12
+    ],
+    "end": [
+      -95.42,
+      -45.72
+    ],
+    "units": [
+      {
+        "id": "B123",
+        "style": "gate",
+        "zh": "123",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.21
+      },
+      {
+        "id": "B123shop",
+        "style": "hardware",
+        "zh": "順風冷氣",
+        "en": "FAIR WIND ENGINEERING",
+        "board": "bc2425",
+        "letters": "fff4e8",
+        "share": 0.79,
+        "boxes": true
+      }
+    ]
+  },
+  {
+    "building": "B335591637001063C0",
+    "reference": "70",
+    "start": [
+      -95.37,
+      -45.66
+    ],
+    "end": [
+      -91.44,
+      -43.16
+    ],
+    "units": [
+      {
+        "id": "B121",
+        "style": "books",
+        "zh": "紙鳶書室",
+        "en": "PAPER KITE BOOKS",
+        "board": "196753",
+        "letters": "f7f3dc",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335641637101063C0",
+    "reference": "71",
+    "start": [
+      -91.45,
+      -43.21
+    ],
+    "end": [
+      -88.08,
+      -41.12
+    ],
+    "units": [
+      {
+        "id": "B119shop",
+        "style": "shutter",
+        "zh": "春山茶莊",
+        "en": "SPRING HILL TEA",
+        "board": "ba8885",
+        "letters": "fff4e7",
+        "share": 0.76
+      },
+      {
+        "id": "B119",
+        "style": "gate",
+        "zh": "119",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.24
+      }
+    ]
+  },
+  {
+    "building": "B335661636501063C0",
+    "reference": "71",
+    "start": [
+      -88.1,
+      -41.1
+    ],
+    "end": [
+      -84.4,
+      -38.76
+    ],
+    "units": [
+      {
+        "id": "B117",
+        "style": "grille",
+        "zh": "源記南北行",
+        "en": "YUEN TRADING",
+        "board": "f1e1c1",
+        "letters": "912322",
+        "share": 1,
+        "piers": true
+      }
+    ]
+  },
+  {
+    "building": "B335721636801063C0",
+    "reference": "72",
+    "start": [
+      -84.41,
+      -38.77
+    ],
+    "end": [
+      -80.69,
+      -36.47
+    ],
+    "units": [
+      {
+        "id": "B115",
+        "style": "wood",
+        "zh": "榮海木行",
+        "en": "WING HOI TIMBER",
+        "board": "c8c0b2",
+        "letters": "af2426",
+        "share": 1,
+        "shade": "30568b",
+        "stripe": true
+      }
+    ]
+  },
+  {
+    "building": "B335771636601063C0",
+    "reference": "72",
+    "start": [
+      -80.7,
+      -36.47
+    ],
+    "end": [
+      -76.19,
+      -35.24
+    ],
+    "units": [
+      {
+        "id": "B113",
+        "style": "wood",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335811635902063C0",
+    "reference": "63",
+    "start": [
+      -75.03,
+      -36.08
+    ],
+    "end": [
+      -69.18,
+      -34.53
+    ],
+    "units": [
+      {
+        "id": "B111",
+        "style": "lobby",
+        "zh": "111",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1,
+        "clad": [
+          [
+            -76.05,
+            -35.72
+          ],
+          [
+            -68.41,
+            -33.69
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "building": "B335871635701063C0",
+    "reference": "62 + tea",
+    "start": [
+      -68.59,
+      -33.01
+    ],
+    "end": [
+      -60.76,
+      -30.94
+    ],
+    "units": [
+      {
+        "id": "B107",
+        "style": "gate",
+        "zh": "107",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.19
+      },
+      {
+        "id": "B105",
+        "style": "tea",
+        "zh": "雲岫茶莊",
+        "en": "CLOUD PEAK TEA",
+        "board": "44312a",
+        "letters": "f0c577",
+        "share": 0.81,
+        "shade": "146044",
+        "blade": [
+          0.82,
+          1.55,
+          "185740"
+        ],
+        "ac": 2
+      }
+    ]
+  },
+  {
+    "building": "B336011636702063C0",
+    "reference": "66",
+    "start": [
+      -60.73,
+      -30.97
+    ],
+    "end": [
+      -56.25,
+      -29.8
+    ],
+    "units": [
+      {
+        "id": "B99L",
+        "style": "silver",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B336011636702063C0",
+    "reference": "66",
+    "start": [
+      -55.48,
+      -32.75
+    ],
+    "end": [
+      -51.01,
+      -31.59
+    ],
+    "units": [
+      {
+        "id": "B99",
+        "style": "lobby",
+        "zh": "99",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1,
+        "fascia_depth": 0.39,
+        "recess": [
+          3.04,
+          1.32
+        ]
+      }
+    ]
+  },
+  {
+    "building": "B336011636702063C0",
+    "reference": "66",
+    "start": [
+      -51.77,
+      -28.64
+    ],
+    "end": [
+      -48.54,
+      -27.8
+    ],
+    "units": [
+      {
+        "id": "B99R",
+        "style": "silver",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B336061637901063C0",
+    "reference": "68 + LandsD south elevation",
+    "start": [
+      -48.65,
+      -27.44
+    ],
+    "end": [
+      -44.74,
+      -26.42
+    ],
+    "units": [
+      {
+        "id": "B97",
+        "style": "shutter",
+        "zh": "海盛行",
+        "en": "HOI SHING",
+        "board": "603533",
+        "letters": "ffe8b4",
+        "share": 1,
+        "fascia_depth": 0.55
+      }
+    ]
+  },
+  {
+    "building": "B336061637901063C0",
+    "reference": "40",
+    "start": [
+      -36.98,
+      -54.84
+    ],
+    "end": [
+      -49.37,
+      -57.91
+    ],
+    "units": [
+      {
+        "id": "W121",
+        "style": "shutter",
+        "zh": "益隆行",
+        "en": "YICK LUNG",
+        "board": "7b2d32",
+        "letters": "ffe8b4",
+        "share": 1
+      },
+      {
+        "id": "W123",
+        "style": "nest",
+        "zh": "翠庭燕窩",
+        "en": "JADE NEST",
+        "board": "008056",
+        "letters": "fffdf1",
+        "share": 1,
+        "boxes": true
+      },
+      {
+        "id": "W125",
+        "style": "tonic",
+        "zh": "金棗參茸",
+        "en": "GOLDEN DATE",
+        "board": "ed842c",
+        "letters": "fff3ac",
+        "share": 1,
+        "shade": "328290",
+        "boxes": true
+      }
+    ]
+  },
+  {
+    "building": "B336011636702063C0",
+    "reference": "40",
+    "start": [
+      -49.36,
+      -57.88
+    ],
+    "end": [
+      -53.21,
+      -58.84
+    ],
+    "units": [
+      {
+        "id": "W127",
+        "style": "slats",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335891638001063C0",
+    "reference": "41",
+    "start": [
+      -56.82,
+      -60.58
+    ],
+    "end": [
+      -65.23,
+      -63.27
+    ],
+    "units": [
+      {
+        "id": "W131",
+        "style": "shutter",
+        "zh": "金根參行",
+        "en": "GOLD ROOT",
+        "board": "983531",
+        "letters": "ffe8b4",
+        "share": 1
+      },
+      {
+        "id": "W133",
+        "style": "shutter",
+        "zh": "德興海味",
+        "en": "TAK HING",
+        "board": "782126",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335841638401063C0",
+    "reference": "45",
+    "start": [
+      -65.17,
+      -63.29
+    ],
+    "end": [
+      -73.29,
+      -65.32
+    ],
+    "units": [
+      {
+        "id": "W135",
+        "style": "herbs",
+        "zh": "瑞豐參茸行",
+        "en": "SUI FUNG GINSENG",
+        "board": "fff6df",
+        "letters": "b1191e",
+        "share": 0.44,
+        "blade": [
+          2.8,
+          0.92,
+          "bc2534"
+        ],
+        "shade": "24497b",
+        "piers": true,
+        "boxes": true
+      },
+      {
+        "id": "W135A",
+        "style": "gate",
+        "zh": "135A",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.12
+      },
+      {
+        "id": "W137",
+        "style": "herbs",
+        "zh": "厚德藥行",
+        "en": "HAU TAK HERBS",
+        "board": "fff4cf",
+        "letters": "242020",
+        "share": 0.44,
+        "shade": "194078",
+        "piers": true
+      }
+    ]
+  },
+  {
+    "building": "B335801638601063C0",
+    "reference": "41",
+    "start": [
+      -73.3,
+      -65.28
+    ],
+    "end": [
+      -85.94,
+      -67.82
+    ],
+    "units": [
+      {
+        "id": "W139",
+        "style": "shutter",
+        "zh": "海豐海味",
+        "en": "HOI FUNG SEAFOOD",
+        "board": "594334",
+        "letters": "ecbf64",
+        "share": 0.41,
+        "shade": "27624e",
+        "blade": [
+          2.18,
+          0.88,
+          "f8e4b5"
+        ]
+      },
+      {
+        "id": "W141",
+        "style": "lobby",
+        "zh": "141",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.21
+      },
+      {
+        "id": "W143",
+        "style": "noodles",
+        "zh": "滿碗麵家",
+        "en": "FULL BOWL",
+        "board": "84202b",
+        "letters": "fff1c8",
+        "share": 0.38,
+        "shade": "832635",
+        "blade": [
+          0.7,
+          2,
+          "f5ba39"
+        ]
+      }
+    ]
+  },
+  {
+    "building": "B335641639001063C0",
+    "reference": "41",
+    "start": [
+      -85.93,
+      -67.87
+    ],
+    "end": [
+      -90.12,
+      -68.74
+    ],
+    "units": [
+      {
+        "id": "W145",
+        "style": "tonic",
+        "zh": "同福參茸",
+        "en": "TUNG FUK",
+        "board": "493026",
+        "letters": "ffe8b4",
+        "share": 1
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "106 + coffee",
+    "start": [
+      -90.31,
+      -67.95
+    ],
+    "end": [
+      -98.18,
+      -69.56
+    ],
+    "units": [
+      {
+        "id": "W147",
+        "style": "shutter",
+        "zh": "廣益參茸",
+        "en": "KWONG YICK",
+        "board": "9c2827",
+        "letters": "ffe8b4",
+        "share": 0.54
+      },
+      {
+        "id": "Wservice",
+        "style": "vent",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 0.46
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "106",
+    "start": [
+      -98.18,
+      -69.56
+    ],
+    "end": [
+      -105.76,
+      -71.11
+    ],
+    "units": [
+      {
+        "id": "Wutility",
+        "style": "vent",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1,
+        "ac": 3
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "coffee",
+    "start": [
+      -105.76,
+      -71.11
+    ],
+    "end": [
+      -109.44,
+      -71.86
+    ],
+    "units": [
+      {
+        "id": "Wcoffee",
+        "style": "cafe",
+        "zh": "海風咖啡",
+        "en": "HARBOUR BREW",
+        "board": "483631",
+        "letters": "fff6de",
+        "share": 1,
+        "fascia_depth": 0.43
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "coffee",
+    "start": [
+      -109.44,
+      -71.86
+    ],
+    "end": [
+      -111.82,
+      -70.86
+    ],
+    "units": [
+      {
+        "id": "Wcorner",
+        "style": "cafe",
+        "zh": "",
+        "en": "",
+        "board": "474344",
+        "letters": "ffe8b4",
+        "share": 1,
+        "fascia_depth": 0.43
+      }
+    ]
+  },
+  {
+    "building": "B335491638502063C0",
+    "reference": "coffee",
+    "start": [
+      -111.82,
+      -70.86
+    ],
+    "end": [
+      -117.25,
+      -62.57
+    ],
+    "units": [
+      {
+        "id": "Mcoffee",
+        "style": "cafe",
+        "zh": "海風咖啡",
+        "en": "HARBOUR BREW",
+        "board": "483631",
+        "letters": "fff6de",
+        "share": 1,
+        "fascia_depth": 0.43
+      }
+    ]
+  }
+]

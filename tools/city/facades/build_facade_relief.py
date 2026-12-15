@@ -712,4 +712,10 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         f"awnings={sum(len(b[1]) for b in awn_buckets)//5}, roof={len(roof_f)}",
         flush=True,
     )
-    return created, [blade_bsdf, horiz_bsdf]
+    shaders = [blade_bsdf, horiz_bsdf]
+    if block_name == "block_-1_-1":
+        import bonham_relief
+        obj, shader = bonham_relief.build(out_tex_dir, _make_emissive_sign_mat)
+        created.append(obj)
+        shaders.append(shader)
+    return created, shaders

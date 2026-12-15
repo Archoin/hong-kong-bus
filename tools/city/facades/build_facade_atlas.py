@@ -1115,7 +1115,7 @@ def main():
             "trim": (sw.get("trim", "#c8c4ba"), float(sw.get("trim_rough", 0.72)), float(sw.get("trim_metal", 0.08)), False),
             "podium_trim": (sw.get("podium_trim", sw.get("trim", "#8e8a84")), float(sw.get("podium_trim_rough", 0.78)), float(sw.get("podium_trim_metal", 0.06)), False),
             "duct": (sw.get("duct", "#8b9094"), 0.50, 0.35, False),
-            "roof": (sw.get("roof", "#8a8d89"), float(sw.get("roof_rough", 0.92)), 0.0, True),
+            "roof": (sw.get("roof", "#8a8d89"), float(sw.get("roof_rough", 0.92)), 0.0, sw.get("roof_seams", args.block != "block_-1_-1")),
             "soffit": (sw.get("soffit", "#6e706d"), 0.90, 0.0, False),
             "skirt": (sw.get("skirt", "#555754"), 0.92, 0.0, False),
         }

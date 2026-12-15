@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from shapely.geometry import LineString
 import build as b
+from lettering import mask
 from build import box,face,lamp,tube,group,HERE,ROOT
 
 out=ROOT/'captures/atlas_kit'
@@ -56,13 +57,6 @@ def frame(w,h,blade=True):
     else:
         for dx in [-.38,.38]:
             box(dx*w,0,-.16,.09,.8*h,.17,metal)
-def mask(txt,style):
-    file,index={'serif':('Supplemental/Songti.ttc',2),'sans':('STHeiti Medium.ttc',0),'en':('Helvetica.ttc',1)}[style]
-    font=ImageFont.truetype('/System/Library/Fonts/'+file,156,index=index)
-    l,t,r,bot=font.getbbox(txt)
-    im=Image.new('L',(r-l+8,bot-t+8))
-    ImageDraw.Draw(im).text((4-l,4-t),txt,255,font)
-    return im.crop(im.getbbox())
 def outlines(im):
     # Follow the directed boundaries of the glyph pixels, retaining counters.
     a=np.pad(np.asarray(im)>120,1)

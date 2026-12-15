@@ -222,6 +222,10 @@ for manifest_path in manifest_paths:
     hasher=hashlib.sha256(code_hash+manifest_path.read_bytes())
     if is_polished:
         hasher.update(atlas_layout_path.read_bytes())
+        if name == "block_-1_-1":
+            for source in ("tools/city/facades/bonham_relief.py", "tools/city/facades/frontage_layout.py", "tools/source/city/bonham_winglok.json",
+                           "assets/city/facades/bonham_winglok_albedo.png", "assets/city/facades/bonham_winglok_emit.png"):
+                hasher.update((ROOT/source).read_bytes())
         if name == "block_-2_-2":
             for module in ("market_bays.py", "market_relief.py"):
                 hasher.update((ROOT/"tools/city/facades"/module).read_bytes())
