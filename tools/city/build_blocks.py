@@ -23,7 +23,8 @@ if args.detail:
 def _build_gltf_pbr_material(block_name: str, layout: dict):
     """Build a glTF-2.0-compliant Principled BSDF material (ORM: G=Roughness, B=Metallic, + Normal + Emit)
     so Blender's glTF exporter preserves every PBR texture cleanly for Godot 4."""
-    mat = bpy.data.materials.new(f"Facade_{block_name}")
+    mat_prefix = "FacadeV3" if layout.get("workflow_version") == 3 else "Facade"
+    mat = bpy.data.materials.new(f"{mat_prefix}_{block_name}")
     mat.use_nodes = True
     mat.use_backface_culling = True
     nt = mat.node_tree
@@ -234,6 +235,7 @@ for manifest_path in manifest_paths:
         for extra_p in (
             ROOT/'assets/city/facades'/(name + '_albedo.png'),
             ROOT/'assets/city/facades'/(name + '_pbr.png'),
+            ROOT/'assets/city/facades'/(name + '_meta.png'),
             ROOT/'assets/city/facades'/(name + '_emit_color.png'),
             ROOT/'assets/city/facades'/(name + '_normal.png'),
             ROOT/'assets/city/facades'/(name + '_construction.json'),

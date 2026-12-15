@@ -8,6 +8,17 @@ signal mode_changed(mode: String)
 
 const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
 const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
+const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
+const FACADE_KIT_NAMES := [
+	"granite_ashlar",
+	"precast_stone",
+	"anodized_metal_cassette",
+	"hk_mosaic_tile",
+	"painted_concrete",
+	"plaster",
+	"curtain_wall_spandrel",
+	"red_brick",
+]
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
 const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
 const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
@@ -687,15 +698,78 @@ func _init_polished_day_emission(root: Node):
 		if is_instance_valid(entry.mat):
 			entry.mat.emission_energy_multiplier = entry.day
 
+var _v3_facades := {}
+var _kit_albedo_arr: Texture2DArray
+var _kit_rough_arr: Texture2DArray
+var _kit_normal_arr: Texture2DArray
+
+func _load_kit_array(suffix: String) -> Texture2DArray:
+	var images: Array[Image] = []
+	for preset in FACADE_KIT_NAMES:
+		var path := "res://assets/city/materials/facade_kit/%s_%s.png" % [preset, suffix]
+		var tex := load(path) as Texture2D
+		if tex == null:
+			push_warning("RenderModes: missing facade kit texture %s" % path)
+			return null
+		var img := tex.get_image()
+		if img.is_compressed():
+			img.decompress()
+		if img.get_format() != Image.FORMAT_RGB8:
+			img.convert(Image.FORMAT_RGB8)
+		img.generate_mipmaps()
+		images.append(img)
+	var arr := Texture2DArray.new()
+	arr.create_from_images(images)
+	return arr
+
+func _ensure_facade_kit():
+	if _kit_albedo_arr != null:
+		return
+	_kit_albedo_arr = _load_kit_array("albedo")
+	_kit_rough_arr = _load_kit_array("rough")
+	_kit_normal_arr = _load_kit_array("normal")
+
+func _get_v3_facade_material(block_name: String) -> ShaderMaterial:
+	if _v3_facades.has(block_name):
+		return _v3_facades[block_name]
+	_ensure_facade_kit()
+	var mat := ShaderMaterial.new()
+	mat.shader = FACADE_V3_SHADER
+	var base := "res://assets/city/facades/%s" % block_name
+	var alb := load(base + "_albedo.png")
+	var pbr := load(base + "_pbr.png")
+	var meta := load(base + "_meta.png")
+	var nrm := load(base + "_normal.png")
+	var emit := load(base + "_emit_color.png")
+	if alb: mat.set_shader_parameter("albedo_tex", alb)
+	if pbr: mat.set_shader_parameter("pbr_tex", pbr)
+	if meta: mat.set_shader_parameter("meta_tex", meta)
+	if nrm: mat.set_shader_parameter("normal_tex", nrm)
+	if emit: mat.set_shader_parameter("emit_tex", emit)
+	if _kit_albedo_arr: mat.set_shader_parameter("kit_albedo", _kit_albedo_arr)
+	if _kit_rough_arr: mat.set_shader_parameter("kit_rough", _kit_rough_arr)
+	if _kit_normal_arr: mat.set_shader_parameter("kit_normal", _kit_normal_arr)
+	mat.set_shader_parameter("night", _night)
+	mat.set_shader_parameter("lit_fraction", _lit_fraction(hour))
+	mat.set_shader_parameter("shop_open", 1.0 if hour >= 9.5 and hour < 23.5 else 0.15)
+	mat.set_shader_parameter("wet", wet)
+	_v3_facades[block_name] = mat
+	return mat
+
 func _register_polished_materials(node: MeshInstance3D):
 	for i in node.mesh.get_surface_count():
 		var mat := node.mesh.surface_get_material(i)
+		if mat == null: continue
+		var mname := String(mat.resource_name)
+		if mname.begins_with("FacadeV3_"):
+			var block_name := mname.substr("FacadeV3_".length())
+			node.set_surface_override_material(i, _get_v3_facade_material(block_name))
+			continue
 		if not mat is BaseMaterial3D: continue
 		var bm := mat as BaseMaterial3D
 		if not bm.emission_enabled: continue
 		var mid := bm.get_instance_id()
 		if _polished_emissives.has(mid): continue
-		var mname := String(bm.resource_name)
 		var day_e := 0.0
 		var night_e := 2.2
 		if mname.begins_with("HK_BladeSigns") or mname.begins_with("HK_HorizSigns"):
@@ -798,10 +872,16 @@ func _update_time():
 		_sun.light_color = Color(0.55,0.65,0.95)
 		_sun.light_energy = 0.07
 	var lit := _lit_fraction(hour)
+	var s_open := 1.0 if hour>=9.5 and hour<23.5 else 0.15
 	_building.set_shader_parameter("night",_night)
 	_building.set_shader_parameter("lit_fraction",lit)
-	_building.set_shader_parameter("shop_open",1.0 if hour>=9.5 and hour<23.5 else 0.15)
+	_building.set_shader_parameter("shop_open",s_open)
 	_building.set_shader_parameter("wet",wet)
+	for v3m in _v3_facades.values():
+		v3m.set_shader_parameter("night", _night)
+		v3m.set_shader_parameter("lit_fraction", lit)
+		v3m.set_shader_parameter("shop_open", s_open)
+		v3m.set_shader_parameter("wet", wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night

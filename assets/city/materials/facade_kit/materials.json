@@ -1,0 +1,102 @@
+{
+  "version": 3,
+  "size": 512,
+  "materials": [
+    {
+      "id": 0,
+      "name": "granite_ashlar",
+      "tile_scale_m": 2.4,
+      "default_rough": 0.24,
+      "default_metal": 0.06,
+      "normal_strength": 1.15,
+      "description": "Honed/polished ashlar granite cladding with crisp recessed joints",
+      "albedo": "assets/city/materials/facade_kit/granite_ashlar_albedo.png",
+      "rough": "assets/city/materials/facade_kit/granite_ashlar_rough.png",
+      "normal": "assets/city/materials/facade_kit/granite_ashlar_normal.png"
+    },
+    {
+      "id": 1,
+      "name": "precast_stone",
+      "tile_scale_m": 2.8,
+      "default_rough": 0.56,
+      "default_metal": 0.0,
+      "normal_strength": 1.1,
+      "description": "Matte-satin architectural precast stone/limestone panels",
+      "albedo": "assets/city/materials/facade_kit/precast_stone_albedo.png",
+      "rough": "assets/city/materials/facade_kit/precast_stone_rough.png",
+      "normal": "assets/city/materials/facade_kit/precast_stone_normal.png"
+    },
+    {
+      "id": 2,
+      "name": "anodized_metal_cassette",
+      "tile_scale_m": 2.4,
+      "default_rough": 0.26,
+      "default_metal": 0.84,
+      "normal_strength": 1.25,
+      "description": "Brushed anodized bronze/aluminum cladding cassettes with shadow reveals",
+      "albedo": "assets/city/materials/facade_kit/anodized_metal_cassette_albedo.png",
+      "rough": "assets/city/materials/facade_kit/anodized_metal_cassette_rough.png",
+      "normal": "assets/city/materials/facade_kit/anodized_metal_cassette_normal.png"
+    },
+    {
+      "id": 3,
+      "name": "hk_mosaic_tile",
+      "tile_scale_m": 1.2,
+      "default_rough": 0.4,
+      "default_metal": 0.0,
+      "normal_strength": 1.35,
+      "description": "Classic Hong Kong ceramic mosaic tiles with crisp grout lines",
+      "albedo": "assets/city/materials/facade_kit/hk_mosaic_tile_albedo.png",
+      "rough": "assets/city/materials/facade_kit/hk_mosaic_tile_rough.png",
+      "normal": "assets/city/materials/facade_kit/hk_mosaic_tile_normal.png"
+    },
+    {
+      "id": 4,
+      "name": "painted_concrete",
+      "tile_scale_m": 3.2,
+      "default_rough": 0.84,
+      "default_metal": 0.0,
+      "normal_strength": 0.85,
+      "description": "Clean painted concrete/render with fine micro-stipple and formwork seams",
+      "albedo": "assets/city/materials/facade_kit/painted_concrete_albedo.png",
+      "rough": "assets/city/materials/facade_kit/painted_concrete_rough.png",
+      "normal": "assets/city/materials/facade_kit/painted_concrete_normal.png"
+    },
+    {
+      "id": 5,
+      "name": "plaster",
+      "tile_scale_m": 2.5,
+      "default_rough": 0.8,
+      "default_metal": 0.0,
+      "normal_strength": 0.65,
+      "description": "Smooth architectural plaster/stucco with subtle trowel variation",
+      "albedo": "assets/city/materials/facade_kit/plaster_albedo.png",
+      "rough": "assets/city/materials/facade_kit/plaster_rough.png",
+      "normal": "assets/city/materials/facade_kit/plaster_normal.png"
+    },
+    {
+      "id": 6,
+      "name": "curtain_wall_spandrel",
+      "tile_scale_m": 2.4,
+      "default_rough": 0.18,
+      "default_metal": 0.52,
+      "normal_strength": 1.05,
+      "description": "Metallic/fritted curtain-wall spandrel bands with crisp transom joints",
+      "albedo": "assets/city/materials/facade_kit/curtain_wall_spandrel_albedo.png",
+      "rough": "assets/city/materials/facade_kit/curtain_wall_spandrel_rough.png",
+      "normal": "assets/city/materials/facade_kit/curtain_wall_spandrel_normal.png"
+    },
+    {
+      "id": 7,
+      "name": "red_brick",
+      "tile_scale_m": 1.6,
+      "default_rough": 0.74,
+      "default_metal": 0.0,
+      "normal_strength": 1.45,
+      "description": "Clean heritage brick stretcher bond with crisp recessed mortar",
+      "albedo": "assets/city/materials/facade_kit/red_brick_albedo.png",
+      "rough": "assets/city/materials/facade_kit/red_brick_rough.png",
+      "normal": "assets/city/materials/facade_kit/red_brick_normal.png"
+    }
+  ]
+}

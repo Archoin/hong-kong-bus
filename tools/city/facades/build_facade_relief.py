@@ -706,6 +706,9 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             bpy.context.collection.objects.link(obj)
             created.append(obj)
 
+    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets
+    created.extend(_build_parametric_v3_relief(block_name, building_panels, specs, bvhs))
+
     print(
         f"RELIEF_BUILT {block_name}: ac={len(ac_f)}, hoods={len(hood_f)}, "
         f"blades={len(blade_f)//6}, horiz={len(horiz_f)//6}, plates={len(plate_f)//6}, "
@@ -719,3 +722,145 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         created.append(obj)
         shaders.append(shader)
     return created, shaders
+
+
+def _hex_rgba(h: str) -> tuple[float, float, float, float]:
+    s = h.strip().lstrip("#")
+    # Convert sRGB hex to linear-ish Blender Principled base color
+    def s2l(v):
+        c = v / 255.0
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    return (s2l(int(s[0:2], 16)), s2l(int(s[2:4], 16)), s2l(int(s[4:6], 16)), 1.0)
+
+
+def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: dict, bvhs: dict):
+    """Build non-colliding JSON-driven architectural relief presets:
+    vertical_ribs, horizontal_ledges, podium_columns, shopfront_frames."""
+    buckets: dict[tuple[str, float, float], tuple[list, list]] = {}
+
+    def get_bucket(color_hex: str, rough: float, metal: float):
+        key = (color_hex.lower(), round(float(rough), 2), round(float(metal), 2))
+        if key not in buckets:
+            buckets[key] = ([], [])
+        return buckets[key]
+
+    for bid, info in building_panels.items():
+        spec = specs.get(bid, {})
+        presets = spec.get("relief_presets")
+        if not presets:
+            continue
+        bounds = info["bounds"]
+        min_z, max_z = bounds[4], bounds[5]
+        other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        panels = info.get("facade_panels", [])
+
+        for preset in presets:
+            ptype = preset.get("type")
+            allowed_sides = set(preset.get("sides", ["N", "S", "E", "W"]))
+
+            for p in panels:
+                if p["side"] not in allowed_sides:
+                    continue
+                n_dir = p["normal"]
+                u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+                u_span = p["u_span"]
+                c_xy = p["center_xy"]
+                pz0, pz1 = p["z_min"], p["z_max"]
+
+                if ptype == "vertical_ribs":
+                    z0 = max(pz0, min_z + float(preset.get("z0", 5.0)))
+                    z1 = min(pz1, min_z + float(preset.get("z1", max_z - min_z)))
+                    if z1 - z0 < 1.5 or u_span < 2.0:
+                        continue
+                    spacing = max(0.8, float(preset.get("spacing_m", 2.4)))
+                    depth = float(preset.get("depth_m", 0.28))
+                    width = float(preset.get("width_m", 0.16))
+                    v, f = get_bucket(preset.get("color", "#6b655c"), preset.get("rough", 0.35), preset.get("metal", 0.7))
+                    n_ribs = max(2, int(round(u_span / spacing)))
+                    z_mid = (z0 + z1) * 0.5
+                    for i in range(n_ribs + 1):
+                        u_off = -u_span * 0.5 + 0.15 + (u_span - 0.30) * (i / n_ribs)
+                        pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
+                        if _clear_ray(pt + n_dir * 0.06, n_dir, depth + 0.45, other_bvhs):
+                            _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, z1 - z0)
+
+                elif ptype == "horizontal_ledges":
+                    depth = float(preset.get("depth_m", 0.34))
+                    height = float(preset.get("height_m", 0.24))
+                    v, f = get_bucket(preset.get("color", "#a6a096"), preset.get("rough", 0.45), preset.get("metal", 0.2))
+                    z_levels = preset.get("z_levels")
+                    if z_levels is None:
+                        z0_l = float(preset.get("z0", 5.0))
+                        z1_l = float(preset.get("z1", max_z - min_z))
+                        step = max(2.2, float(preset.get("step_m", 3.6)))
+                        z_levels = []
+                        cur = z0_l
+                        while cur <= z1_l + 0.05:
+                            z_levels.append(cur)
+                            cur += step
+                    for zl in z_levels:
+                        z_w = min_z + float(zl)
+                        if z_w < pz0 - 0.2 or z_w > pz1 + 0.2 or u_span < 1.8:
+                            continue
+                        pt = Vector((c_xy.x, c_xy.y, z_w))
+                        if _clear_ray(pt + n_dir * 0.08, n_dir, depth + 0.45, other_bvhs):
+                            _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, u_span - 0.12, depth, height)
+
+                elif ptype == "podium_columns":
+                    z0 = max(pz0, min_z + float(preset.get("z0", 0.0)))
+                    z1 = min(pz1, min_z + float(preset.get("z1", 5.6)))
+                    if z1 - z0 < 2.2 or u_span < 3.0:
+                        continue
+                    spacing = max(2.5, float(preset.get("spacing_m", 4.6)))
+                    col_w = float(preset.get("col_width_m", 0.56))
+                    col_d = float(preset.get("col_depth_m", 0.46))
+                    sof_d = float(preset.get("soffit_depth_m", 1.15))
+                    sof_t = float(preset.get("soffit_thickness_m", 0.36))
+                    vc, fc = get_bucket(preset.get("col_color", "#5a4636"), preset.get("col_rough", 0.28), preset.get("col_metal", 0.80))
+                    vs, fs = get_bucket(preset.get("soffit_color", "#c4c8cc"), preset.get("soffit_rough", 0.26), preset.get("soffit_metal", 0.78))
+
+                    # Projecting podium canopy / soffit slab at z1
+                    pt_sof = Vector((c_xy.x, c_xy.y, z1))
+                    if _clear_ray(pt_sof + n_dir * 0.10, n_dir, sof_d + 0.5, other_bvhs):
+                        _append_box(vs, fs, pt_sof + n_dir * (sof_d * 0.46), u_dir, n_dir, u_span, sof_d, sof_t)
+
+                    # Street-level bronze/granite columns along podium frontage
+                    n_cols = max(2, int(round(u_span / spacing)))
+                    z_mid = (z0 + z1) * 0.5
+                    for i in range(n_cols + 1):
+                        u_off = -u_span * 0.5 + col_w * 0.6 + (u_span - col_w * 1.2) * (i / n_cols)
+                        pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
+                        if _clear_ray(pt + n_dir * 0.08, n_dir, col_d + 0.45, other_bvhs):
+                            _append_box(vc, fc, pt + n_dir * (col_d * 0.45), u_dir, n_dir, col_w, col_d, z1 - z0)
+
+                elif ptype == "shopfront_frames":
+                    z0 = max(pz0, min_z + float(preset.get("z0", 0.0)))
+                    z1 = min(pz1, min_z + float(preset.get("z1", 4.2)))
+                    if z1 - z0 < 2.2 or u_span < 2.8:
+                        continue
+                    depth = float(preset.get("frame_depth_m", 0.22))
+                    pw = float(preset.get("pillar_w_m", 0.26))
+                    hh = float(preset.get("header_h_m", 0.34))
+                    v, f = get_bucket(preset.get("color", "#463d36"), preset.get("rough", 0.32), preset.get("metal", 0.65))
+                    pt_top = Vector((c_xy.x, c_xy.y, z1 - hh * 0.5))
+                    if _clear_ray(pt_top + n_dir * 0.06, n_dir, depth + 0.4, other_bvhs):
+                        _append_box(v, f, pt_top + n_dir * (depth * 0.45), u_dir, n_dir, u_span - 0.1, depth, hh)
+                        z_mid = (z0 + z1 - hh) * 0.5
+                        for side_s in (-1.0, 1.0):
+                            pt_p = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * (side_s * (u_span * 0.5 - pw * 0.55))
+                            _append_box(v, f, pt_p + n_dir * (depth * 0.45), u_dir, n_dir, pw, depth, z1 - hh - z0)
+
+    out_objs = []
+    for idx, ((col_hex, rough, metal), (v, f)) in enumerate(buckets.items()):
+        if not f:
+            continue
+        mat_name = f"ReliefV3_{block_name}_{idx}"
+        mat = _make_mat(mat_name, _hex_rgba(col_hex), rough=rough, metal=metal)
+        mesh = bpy.data.meshes.new(f"ReliefV3_{block_name}_{idx}")
+        mesh.from_pydata(v, [], f)
+        mesh.update()
+        mesh.materials.append(mat)
+        obj = bpy.data.objects.new(f"ReliefV3_{block_name}_{idx}", mesh)
+        bpy.context.collection.objects.link(obj)
+        out_objs.append(obj)
+    return out_objs
