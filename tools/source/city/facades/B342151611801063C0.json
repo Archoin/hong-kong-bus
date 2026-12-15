@@ -4,6 +4,8 @@
   "workflow_version": 3,
   "role": "utility",
   "name": "Connaught Footbridge Lift Shaft",
+  "omit_in_build": true,
+  "omit_reason": "Orphaned LandsD Central Elevated Walkway footbridge lift/landing stub with no elevated walkway deck modeled in city blocks; causes detached corner structure in street view.",
   "uv_mode": "standard",
   "podium_h": 2.0,
   "default_material": "anodized_metal_cassette",

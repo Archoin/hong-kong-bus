@@ -250,6 +250,8 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
     face_island_u = {}
     stats = defaultdict(int)
     facade_panels = []
+    ad_panels = []
+    island_records = []
 
     for start_fi in vertical_faces:
         if start_fi in visited:
@@ -292,7 +294,6 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                 face_class[fi] = "trim"
             continue
         nh.normalize()
-        # Horizontal tangent along this island's plane
         tx, ty = -nh.y, nh.x
 
         pz_min, pz_max = 1e9, -1e9
@@ -307,6 +308,54 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                 u_val = co.x * tx + co.y * ty
                 pu_min = min(pu_min, u_val); pu_max = max(pu_max, u_val)
 
+        fx, fy = nh.dot(ax), nh.dot(ay)
+        if abs(fx) >= abs(fy):
+            side = "E" if fx >= 0 else "W"
+        else:
+            side = "N" if fy >= 0 else "S"
+
+        island_records.append({
+            "island": island,
+            "area_sum": area_sum,
+            "avg_n": avg_n,
+            "nh": nh,
+            "tx": tx,
+            "ty": ty,
+            "fx": fx,
+            "fy": fy,
+            "side": side,
+            "d_plane": plane_d_sum / area_sum,
+            "pz_min": pz_min,
+            "pz_max": pz_max,
+            "pu_min": pu_min,
+            "pu_max": pu_max,
+            "centers": centers,
+        })
+
+    # Find the main facade plane offset per side (largest total vertical area) to detect
+    # protruding 2F-4F billboard / ad-panel boxes (never paint windows onto ad panels!)
+    side_plane_areas: dict[str, dict[float, float]] = defaultdict(lambda: defaultdict(float))
+    for rec in island_records:
+        if rec["area_sum"] >= 10.0 and (rec["pz_max"] - rec["pz_min"]) >= 4.0:
+            side_plane_areas[rec["side"]][round(rec["d_plane"], 1)] += rec["area_sum"]
+    main_plane_by_side = {
+        s: max(dm.items(), key=lambda kv: kv[1])[0]
+        for s, dm in side_plane_areas.items() if dm
+    }
+
+    for rec in island_records:
+        island = rec["island"]
+        area_sum = rec["area_sum"]
+        avg_n = rec["avg_n"]
+        nh = rec["nh"]
+        tx, ty = rec["tx"], rec["ty"]
+        fx, fy = rec["fx"], rec["fy"]
+        side = rec["side"]
+        d_plane = rec["d_plane"]
+        pz_min, pz_max = rec["pz_min"], rec["pz_max"]
+        pu_min, pu_max = rec["pu_min"], rec["pu_max"]
+        centers = rec["centers"]
+
         z_span = pz_max - pz_min
         u_span = pu_max - pu_min
         bbox_area = max(u_span * z_span, 1e-5)
@@ -314,13 +363,18 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
         eff_thick = area_sum / max(u_span, z_span, 1e-5)
         avg_z_local = (pz_min + pz_max) * 0.5 - min_z
         is_ground_shop = (pz_min - min_z) < 0.6 and z_span >= 2.1 and u_span >= 1.8 and area_sum >= 5.0
-
-        # Cardinal side
-        fx, fy = nh.dot(ax), nh.dot(ay)
-        if abs(fx) >= abs(fy):
-            side = "E" if fx >= 0 else "W"
-        else:
-            side = "N" if fy >= 0 else "S"
+        main_d = main_plane_by_side.get(side)
+        is_protruding_ad_panel = (
+            (not is_ground_shop)
+            and main_d is not None
+            and (d_plane > main_d + 1.0)
+            and (pz_min - min_z) >= 2.5
+            and (pz_max - min_z) <= 24.0
+            and 2.0 <= z_span <= 8.5
+            and u_span >= 4.0
+            and area_sum >= 12.0
+            and max(abs(fx), abs(fy)) >= 0.70
+        )
 
         uv_mode = b_atlas.get("uv_mode", "standard")
         if uv_mode == "market":
@@ -342,7 +396,6 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
             else:
                 cls = f"side:{side}"
                 if area_sum >= 8.0 and u_span >= 4.0 and z_span >= 3.0:
-                    d_plane = plane_d_sum / area_sum
                     u_mid = (pu_min + pu_max) * 0.5
                     c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
                     facade_panels.append({
@@ -355,6 +408,21 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                         "z_max": pz_max,
                         "area": area_sum,
                     })
+        # 0) Protruding 2F-4F billboard / ad-panel boxes: never paint windows on them!
+        elif is_protruding_ad_panel:
+            cls = "blank"
+            u_mid = (pu_min + pu_max) * 0.5
+            c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
+            ad_panels.append({
+                "side": side,
+                "normal": nh.copy(),
+                "center_xy": c_xy,
+                "u_span": u_span,
+                "z_span": z_span,
+                "z_min": pz_min,
+                "z_max": pz_max,
+                "area": area_sum,
+            })
         # 1) Pipes, exhaust ducts, narrow L-shaped chases: sparse bounding box & thin effective width
         elif fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
             cls = "duct"
@@ -362,7 +430,7 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
         elif (max(abs(fx), abs(fy)) < 0.86 and u_span < 3.2) or (u_span < 2.0 and z_span > u_span * 2.4):
             cls = "podium_trim" if avg_z_local < podium_h else "trim"
         # 3) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
-        elif (not is_ground_shop) and (z_span < 2.2 or u_span < 1.7 or area_sum < 6.5 or eff_thick < 1.35):
+        elif (not is_ground_shop) and (z_span < 2.65 or u_span < 1.8 or area_sum < 6.5 or eff_thick < 1.35):
             cls = "podium_trim" if avg_z_local < podium_h else "trim"
         # 3) Explicit blank side in building spec
         elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
@@ -387,7 +455,6 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                 cls = "podium_trim" if avg_z_local < podium_h else "blank"
             else:
                 cls = f"side:{side}"
-                d_plane = plane_d_sum / area_sum
                 u_mid = (pu_min + pu_max) * 0.5
                 c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
                 facade_panels.append({
@@ -420,7 +487,7 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
             roof_pts.append((poly.area, poly.center))
     roof_center = max(roof_pts, key=lambda x: x[0])[1].copy() if roof_pts else None
 
-    # Pass 3: Assign final UVs per polygon loop
+    # Pass 3: Assign final UVs per polygon loop (keep islands whole; never split quads along diagonals!)
     for fi, poly in enumerate(mesh.polygons):
         kind = face_meta[fi]
         cls = face_class[fi] if kind == "vertical" else kind
@@ -468,7 +535,7 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                     vn = 0.5
                 uv_layer.data[li].uv = (u0 + un * (u1 - u0), v0 + vn * (v1 - v0))
 
-    return dict(stats), facade_panels, roof_center
+    return dict(stats), facade_panels, roof_center, ad_panels
 
 
 def build_pbr_material(block_name: str, layout: dict):
@@ -764,10 +831,10 @@ def main():
     building_panels = {}
     for bid, obj, is_skirt, bounds in b_entries:
         other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
-        stats, facade_panels, roof_center = classify_and_uv_building(
-            obj, is_skirt, bounds, layout["buildings"][bid], layout["rects"], other_bvhs
+        stats, facade_panels, roof_center, ad_panels = classify_and_uv_building(
+            obj, is_skirt, bounds, layout["buildings"][bid], layout["rects"], other_bvhs, self_bvh=bvhs[bid]
         )
-        building_panels[bid] = {"bounds": bounds, "facade_panels": facade_panels, "roof_center": roof_center}
+        building_panels[bid] = {"bounds": bounds, "facade_panels": facade_panels, "roof_center": roof_center, "ad_panels": ad_panels}
         print(f"UV_APPLIED {bid}: {stats}", flush=True)
 
     # Layer 2: Lightweight 3D facade relief (HK neon signs, street plates, awnings, window hoods, AC units, roof tanks)

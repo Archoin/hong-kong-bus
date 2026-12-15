@@ -114,6 +114,9 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
 
     for row in manifest["buildings"]:
         bid = row["id"]
+        if specs[bid].get("omit_in_build", False):
+            print(f"  [omit] {bid}: {specs[bid].get('omit_reason', 'omit_in_build')}", flush=True)
+            continue
         audit = {}
         verts, faces, is_skirt, bounds, base_z = build_building_geometry(
             row, cx, cy, cz, specs[bid].get("marine", False), audit
@@ -163,10 +166,15 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
     building_panels = {}
     for bid, obj, is_skirt, bounds in b_entries:
         other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
-        _, facade_panels, roof_center = classify_and_uv_building(
+        _, facade_panels, roof_center, ad_panels = classify_and_uv_building(
             obj, is_skirt, bounds, layout["buildings"][bid], layout["rects"], other_bvhs, self_bvh=bvhs[bid]
         )
-        building_panels[bid] = {"bounds": bounds, "facade_panels": facade_panels, "roof_center": roof_center}
+        building_panels[bid] = {
+            "bounds": bounds,
+            "facade_panels": facade_panels,
+            "roof_center": roof_center,
+            "ad_panels": ad_panels,
+        }
 
     # Layer 2: 3D HK neon signs, corner street plates, awnings, window hoods, AC units, roof tanks
     relief_objs, sign_bsdfs = add_facade_relief_for_block(

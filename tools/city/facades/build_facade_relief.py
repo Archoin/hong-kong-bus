@@ -706,12 +706,14 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             bpy.context.collection.objects.link(obj)
             created.append(obj)
 
-    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets + crisp high-res signboards + comical shopfronts
+    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets + crisp high-res signboards + comical shopfronts + ad placeholders
     created.extend(_build_parametric_v3_relief(block_name, building_panels, specs, bvhs))
     sign_objs, v3_sign_bsdf = _build_v3_signboards(block_name, building_panels, bvhs, out_tex_dir)
     created.extend(sign_objs)
     shop_objs, v3_shop_bsdf = _build_v3_shopfronts(block_name, building_panels, specs, bvhs, out_tex_dir)
     created.extend(shop_objs)
+    ad_objs, v3_ad_bsdf = _build_v3_ad_panels(block_name, building_panels, specs, bvhs, out_tex_dir)
+    created.extend(ad_objs)
 
     print(
         f"RELIEF_BUILT {block_name}: ac={len(ac_f)}, hoods={len(hood_f)}, "
@@ -724,6 +726,8 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         shaders.append(v3_sign_bsdf)
     if v3_shop_bsdf is not None:
         shaders.append(v3_shop_bsdf)
+    if v3_ad_bsdf is not None:
+        shaders.append(v3_ad_bsdf)
     if block_name == "block_-1_-1":
         import bonham_relief
         obj, shader = bonham_relief.build(out_tex_dir, _make_emissive_sign_mat)
@@ -1189,4 +1193,73 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
             uv_layer.data[li].uv = uv
     obj = bpy.data.objects.new(f"ShopfrontsV3_{block_name}", mesh)
     bpy.context.collection.objects.link(obj)
+    return [obj], bsdf
+
+
+def _build_v3_ad_panels(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
+    """Mount crisp 'Ads to be added' placeholder quads onto detected protruding 2F-4F
+    billboard/ad-panel faces (and any explicit spec `ad_panels`), ray-snapped strictly
+    to verified solid wall so no ad panel ever floats or overlaps."""
+    alb_p = out_tex_dir / "hk_ads_placeholder_albedo.png"
+    emit_p = out_tex_dir / "hk_ads_placeholder_emit.png"
+    if not alb_p.exists():
+        return [], None
+
+    verts, faces, uvs = [], [], []
+    all_bvhs = list(bvhs.values())
+
+    for bid, info in building_panels.items():
+        self_bvh = bvhs.get(bid)
+        other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        for ap in info.get("ad_panels", []):
+            n_dir = ap["normal"]
+            u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+            w_m = ap["u_span"] - 0.30
+            h_m = (ap["z_max"] - ap["z_min"]) - 0.24
+            if w_m < 2.2 or h_m < 1.4:
+                continue
+            z_mid = (ap["z_min"] + ap["z_max"]) * 0.5
+            wall_pt = Vector((ap["center_xy"].x, ap["center_xy"].y, z_mid))
+            hw, hh = w_m * 0.5, h_m * 0.5
+            up = Vector((0.0, 0.0, 1.0))
+            if self_bvh is not None:
+                checks = [
+                    wall_pt,
+                    wall_pt - u_dir * (hw * 0.80) - up * (hh * 0.70),
+                    wall_pt + u_dir * (hw * 0.80) - up * (hh * 0.70),
+                    wall_pt + u_dir * (hw * 0.80) + up * (hh * 0.70),
+                    wall_pt - u_dir * (hw * 0.80) + up * (hh * 0.70),
+                ]
+                if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.55)) is None or (h - q).length > 0.16 for q in checks):
+                    continue
+            center = wall_pt + n_dir * 0.07
+            if not _clear_ray(center + n_dir * 0.05, n_dir, 0.80, all_bvhs):
+                continue
+            if other_bvhs and not _clear_ray(center + n_dir * 0.08, n_dir, 2.5, other_bvhs):
+                continue
+            o = len(verts)
+            verts.extend([
+                tuple(center - u_dir * hw - up * hh),
+                tuple(center + u_dir * hw - up * hh),
+                tuple(center + u_dir * hw + up * hh),
+                tuple(center - u_dir * hw + up * hh),
+            ])
+            faces.append((o, o + 1, o + 2, o + 3))
+            uvs.append([(0.002, 0.002), (0.998, 0.002), (0.998, 0.998), (0.002, 0.998)])
+
+    if not faces:
+        return [], None
+
+    mat, bsdf = _make_emissive_sign_mat(f"HK_HorizSigns_Ads_{block_name}", alb_p, emit_p, rough=0.35, metal=0.05)
+    mesh = bpy.data.meshes.new(f"AdPanelsV3_{block_name}")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    mesh.materials.append(mat)
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, fuv in zip(mesh.polygons, uvs):
+        for li, uv in zip(poly.loop_indices, fuv):
+            uv_layer.data[li].uv = uv
+    obj = bpy.data.objects.new(f"AdPanelsV3_{block_name}", mesh)
+    bpy.context.collection.objects.link(obj)
+    print(f"AD_PANELS_BUILT {block_name}: {len(faces)} placeholder panels", flush=True)
     return [obj], bsdf
