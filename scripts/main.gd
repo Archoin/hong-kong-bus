@@ -719,6 +719,11 @@ func play_sound(sound: String):
 	if sounds.has(sound): sounds[sound].play()
 
 func desired_bgm() -> String:
+	if is_instance_valid(render) and render.mode == "pbr":
+		var h := fposmod(render.hour, 24.0)
+		if h >= 5.0 and h < 12.0: return "morning"
+		if h >= 12.0 and h < 18.5: return "afternoon"
+		return "night"
 	if state in ["race","countdown","paused"]:
 		return "night" if race.remaining <= 60.0 else "afternoon"
 	return "morning"

@@ -539,7 +539,7 @@ def main():
     ap.add_argument("--draft", action="store_true", help="Render 1280x720 @ 30fps draft")
     ap.add_argument("--master", action="store_true", help="Render 1920x1080 @ 60fps master")
     ap.add_argument("--assemble-only", action="store_true", help="Skip Godot rendering; assemble existing shot frames")
-    ap.add_argument("--music", default="assets/audio/music.wav", help="Background music WAV path")
+    ap.add_argument("--music", default="assets/audio/bgm_afternoon.wav", help="Background music WAV path")
     args = ap.parse_args()
 
     sb_path = (REPO_ROOT / args.storyboard).resolve()
