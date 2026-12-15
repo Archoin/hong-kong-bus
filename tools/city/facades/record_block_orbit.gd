@@ -28,21 +28,49 @@ const BLOCK_ORBIT_PRESETS := {
 		],
 	},
 	"block_5_2": {
-		"center": Vector3(555.0, 24.0, 232.0),
-		"end_target": Vector3(572.0, 22.0, 268.0),
-		"dio_center": Vector3(555.0, 32.0, 252.0),
+		"center": Vector3(555.0, 22.0, 250.0),
+		"end_target": Vector3(568.0, 20.0, 265.0),
+		"dio_center": Vector3(555.0, 34.0, 252.0),
 		"dio_r": 152.0,
-		"dio_h_start": 112.0,
-		"dio_h_end": 92.0,
+		"dio_h_start": 115.0,
+		"dio_h_end": 95.0,
+		"dio_full_360": true,
 		"closed": false,
-		# Verified >= 15m clearance along wide Connaught Road Central boulevard
+		# All drivable street corridors bordering block_5_2 (verified clear of buildings):
+		# Pass 1: Connaught Road Central (NE boulevard, 15-23m clearance, NW -> SE)
+		# Pass 2: Des Voeux Road Central (SW tram/bus corridor, 7-10m clearance, NW -> SE)
+		"street_passes": [
+			{
+				"start_target": Vector3(556.0, 22.0, 226.0),
+				"end_target": Vector3(580.0, 20.0, 268.0),
+				"pts": [
+					Vector3(558.0, 4.8, 164.0),
+					Vector3(574.0, 4.8, 186.0),
+					Vector3(590.0, 4.8, 208.0),
+					Vector3(606.0, 4.8, 230.0),
+					Vector3(622.0, 4.8, 252.0),
+					Vector3(636.0, 4.8, 272.0),
+				],
+			},
+			{
+				"start_target": Vector3(536.0, 18.0, 246.0),
+				"end_target": Vector3(574.0, 18.0, 286.0),
+				"pts": [
+					Vector3(509.1, 4.6, 232.8),
+					Vector3(525.8, 4.6, 255.6),
+					Vector3(543.0, 4.6, 279.2),
+					Vector3(559.6, 4.6, 302.0),
+					Vector3(568.0, 4.6, 314.0),
+				],
+			},
+		],
 		"street_pts": [
-			Vector3(558.0, 8.5, 164.0),
-			Vector3(574.0, 8.5, 186.0),
-			Vector3(590.0, 8.5, 208.0),
-			Vector3(606.0, 8.5, 230.0),
-			Vector3(622.0, 8.5, 252.0),
-			Vector3(636.0, 8.5, 272.0),
+			Vector3(558.0, 4.8, 164.0),
+			Vector3(574.0, 4.8, 186.0),
+			Vector3(590.0, 4.8, 208.0),
+			Vector3(606.0, 4.8, 230.0),
+			Vector3(622.0, 4.8, 252.0),
+			Vector3(636.0, 4.8, 272.0),
 		],
 	},
 	"block_6_1": {
@@ -322,11 +350,20 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 	var closed: bool = bool(preset["closed"])
 	var street_pts: Array = preset["street_pts"]
 	var end_target: Vector3 = preset.get("end_target", center)
+	var dio_full_360: bool = bool(preset.get("dio_full_360", false))
+	var street_passes: Array = preset.get("street_passes", [
+		{
+			"pts": street_pts,
+			"start_target": center,
+			"end_target": end_target,
+			"closed": closed,
+		}
+	])
 
 	var frames_dir := ProjectSettings.globalize_path("res://captures/render_experiment/%s/orbit_frames" % block_name)
 	DirAccess.make_dir_recursive_absolute(frames_dir)
 
-	anchor.position = street_pts[0]
+	anchor.position = street_passes[0]["pts"][0]
 	# A review stays in one neighbourhood. Skip distant cube map updates.
 	for probe in render._probes:
 		probe.visible = probe.position.distance_to(dio_center) < 220.0
@@ -340,39 +377,50 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 		for _w in 24:
 			await process_frame
 
-	# --- Segment 1: Daytime Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
+	var record_street_segment := func(total_frames: int, start_idx: int) -> int:
+		var idx := start_idx
+		var num_passes := street_passes.size()
+		for pi in num_passes:
+			var sp: Dictionary = street_passes[pi]
+			var pts: Array = sp["pts"]
+			var sp_closed: bool = bool(sp.get("closed", false))
+			var sp_start: Vector3 = sp.get("start_target", center)
+			var sp_end: Vector3 = sp.get("end_target", end_target)
+			var n_frames := total_frames / num_passes
+			if pi == num_passes - 1:
+				n_frames = total_frames - n_frames * (num_passes - 1)
+			for i in n_frames:
+				var u := float(i) / float(n_frames if sp_closed else max(1, n_frames - 1))
+				var pos := _sample_path(pts, u, sp_closed)
+				var raw_tgt := sp_start.lerp(sp_end, smoothstep(0.05, 0.90, u))
+				# Subtle driver forward-lead at approach -> broadside -> trailing corner look
+				var u_next := minf(1.0, u + 0.04)
+				var fwd := (_sample_path(pts, u_next, sp_closed) - pos)
+				fwd.y = 0.0
+				if fwd.length() > 0.05 and not sp_closed:
+					var lead := (1.0 - 2.0 * u) * 10.0
+					raw_tgt += fwd.normalized() * lead
+				var tgt := _smooth_target(pos, raw_tgt)
+				cam.position = pos
+				cam.look_at(tgt, Vector3.UP)
+				render.update_tilt_shift(minf(pos.distance_to(tgt), 22.0), false)
+				await process_frame
+				RenderingServer.force_draw(false)
+				var img := root_win.get_texture().get_image()
+				img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, idx], 0.94)
+				idx += 1
+		return idx
+
+	# --- Segment 1: Daytime Street-Canyon Passes (270 frames = 9.0 s @ 30fps) ---
 	cam.fov = 58.0
 	await settle_time.call(14.5)
 	render.set_optics_override(preset.get("optics", {}))
-	var n_street := 270
-	for i in n_street:
-		var u := float(i) / float(n_street if closed else (n_street - 1))
-		var pos := _sample_path(street_pts, u, closed)
-		var tgt := _smooth_target(pos, center.lerp(end_target, smoothstep(0.05, 0.85, u)))
-		cam.position = pos
-		cam.look_at(tgt, Vector3.UP)
-		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
-		await process_frame
-		RenderingServer.force_draw(false)
-		var img := root_win.get_texture().get_image()
-		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
-		frame_idx += 1
+	frame_idx = await record_street_segment.call(270, frame_idx)
 	print("SEG1_DONE day_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
-	# --- Segment 2: Nighttime Street-Canyon Orbit (270 frames = 9.0 s @ 30fps) ---
+	# --- Segment 2: Nighttime Street-Canyon Passes (270 frames = 9.0 s @ 30fps) ---
 	await settle_time.call(21.5)
-	for i in n_street:
-		var u := float(i) / float(n_street if closed else (n_street - 1))
-		var pos := _sample_path(street_pts, u, closed)
-		var tgt := _smooth_target(pos, center.lerp(end_target, smoothstep(0.05, 0.85, u)))
-		cam.position = pos
-		cam.look_at(tgt, Vector3.UP)
-		render.update_tilt_shift(minf(pos.distance_to(tgt), 18.0), false)
-		await process_frame
-		RenderingServer.force_draw(false)
-		var img := root_win.get_texture().get_image()
-		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
-		frame_idx += 1
+	frame_idx = await record_street_segment.call(270, frame_idx)
 	print("SEG2_DONE night_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 3: Elevated Telephoto Miniature Diorama Sweep (210 frames = 7.0 s @ 30fps) ---
@@ -380,11 +428,11 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 	cam.fov = 28.0
 	var n_dio := 105
 
-	# 3A: Daytime Diorama Sweep (NE -> NW)
+	# 3A: Daytime Diorama Sweep (full 360 deg if dio_full_360, else 96 deg arc)
 	await settle_time.call(14.5)
 	for i in n_dio:
-		var frac := float(i) / float(n_dio - 1)
-		var ang := deg_to_rad(lerpf(-42.0, -138.0, frac))
+		var frac := float(i) / float(n_dio if dio_full_360 else (n_dio - 1))
+		var ang := deg_to_rad(lerpf(-42.0, 318.0, frac) if dio_full_360 else lerpf(-42.0, -138.0, frac))
 		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(dio_h_start, dio_h_end, frac), dio_center.z + sin(ang) * dio_r)
 		cam.position = pos
 		cam.look_at(dio_center, Vector3.UP)
@@ -395,11 +443,11 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 		img.save_jpg("%s/frame_%04d.jpg" % [frames_dir, frame_idx], 0.94)
 		frame_idx += 1
 
-	# 3B: Nighttime Diorama Sweep (NW -> NE return)
+	# 3B: Nighttime Diorama Sweep (full 360 deg if dio_full_360, else return arc)
 	await settle_time.call(21.5)
 	for i in n_dio:
-		var frac := float(i) / float(n_dio - 1)
-		var ang := deg_to_rad(lerpf(-138.0, -42.0, frac))
+		var frac := float(i) / float(n_dio if dio_full_360 else (n_dio - 1))
+		var ang := deg_to_rad(lerpf(-42.0, 318.0, frac) if dio_full_360 else lerpf(-138.0, -42.0, frac))
 		var pos := Vector3(dio_center.x + cos(ang) * dio_r, lerpf(dio_h_end, dio_h_start, frac), dio_center.z + sin(ang) * dio_r)
 		cam.position = pos
 		cam.look_at(dio_center, Vector3.UP)
