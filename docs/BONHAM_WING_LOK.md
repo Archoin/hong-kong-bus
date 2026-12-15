@@ -45,6 +45,14 @@ I compared the photographs with the project OSM extract, the game road graph, gr
 
 [HKU's Wing Lok night photograph, 4 February 2016](https://arthistory.hku.hk/HKinTransition/image_detail.php?id=26724) supports contrast between bright and dark frontages. No exact night survey or verification of present tenants. Opening states, colour values, graphic motifs, light intensities, heights and minor furnishings are interpretations. Projecting signs may be raised or shortened for game clearance. A dated source takes precedence over the generic shop collection. The pilot has no garden or invented commercial mascots.
 
+## Shop opening hours and reference limitations
+
+Track the work in the [project TODO list](../TODO.md#time-dependent-shopfronts).
+
+The photographs above show a particular moment. Photos 40, 41 and 45 show Wing Lok Street on Saturday 13 January 2024 at 09:35–09:37. The coffee corner was photographed on Saturday 18 October 2025 at 07:58–07:59. Photos 65–73 include Bonham Strand on Sunday 23 February 2025 at 13:53–13:57. Photo 70 shows both open shops and closed shutters. None of these views establishes weekday opening hours.
+
+The [tea merchant at 105–107 Bonham Strand](https://www.lkytea.com/pages/contact-us) lists 09:30–18:00 Monday to Saturday and closure on Sundays and public holidays (checked 15 December 2026). This fits the Sunday shutter in photo 62. The current game uses its open display. Treat these hours as evidence for that address only.
+
 ## Pilot build and review
 
 The fitted lengths along separate wall planes are 76.6 m on Bonham Strand and 73.2 m on Wing Lok Street. The additional 9.9 m return follows Morrison Street. These figures include gates and wall panels and exclude gaps. The opposite sides of the roads retain the earlier art. The 37 sections cover 15 building IDs. The [placement schedule](../tools/source/city/bonham_winglok.json) records the wall endpoints, frontage order and references.
