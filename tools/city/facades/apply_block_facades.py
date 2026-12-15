@@ -122,16 +122,24 @@ def build_building_geometry(row, cx, cy, cz, marine=False, audit=None):
     return verts, faces, is_skirt, bounds, base - cy
 
 
-def prune_floating_survey_stubs(obj, min_z: float, max_z: float):
-    """For non-landmark buildings (docs/ART_STYLE_GUIDE.md), remove small floating/dangling
-    photogrammetry stubs (old sign boxes, hanging canopy half-pillars) from the visual mesh
-    while leaving collision hulls untouched."""
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bm.faces.ensure_lookup_table()
+def prune_floating_survey_stubs(obj, min_z: float, max_z: float, is_skirt: list[bool]):
+    """Welded-safe removal of genuinely disconnected mid-air photogrammetry sign boxes /
+    hanging half-pillars (e.g. 10-tri floating boxes in LandsD GLTF0) WITHOUT ever
+    breaking or punching holes in the main building shell or canopies."""
+    # Build a temporary welded copy ONLY to find true topological components
+    bm_w = bmesh.new()
+    bm_w.from_mesh(obj.data)
+    bm_w.faces.ensure_lookup_table()
+    # Tag original face index on a custom int layer before welding
+    orig_idx_layer = bm_w.faces.layers.int.new("orig_fi")
+    for f in bm_w.faces:
+        f[orig_idx_layer] = f.index
+    bmesh.ops.remove_doubles(bm_w, verts=bm_w.verts, dist=0.08)
+    bm_w.faces.ensure_lookup_table()
+
     visited = set()
-    to_delete = []
-    for f in bm.faces:
+    delete_orig_fis = set()
+    for f in bm_w.faces:
         if f.index in visited:
             continue
         comp = []
@@ -153,14 +161,27 @@ def prune_floating_survey_stubs(obj, min_z: float, max_z: float):
         cz0, cz1 = min(zs), max(zs)
         c_h = cz1 - cz0
         c_xy = max(max(xs) - min(xs), max(ys) - min(ys))
-        if cz0 > min_z + 0.9 and cz1 < max_z - 2.0 and c_h < 5.5 and c_xy < 5.0:
-            to_delete.extend(comp)
-    if to_delete:
-        bmesh.ops.delete(bm, geom=to_delete, context="FACES")
-        bm.to_mesh(obj.data)
-        obj.data.update()
+        # Strict criteria: genuinely disconnected small mid-air box/stub (<= 24 tris)
+        # that does NOT touch ground and does NOT reach roof!
+        if len(comp) <= 24 and cz0 > min_z + 1.5 and cz1 < max_z - 5.0 and c_h < 5.5 and c_xy < 5.5:
+            for cf in comp:
+                delete_orig_fis.add(cf[orig_idx_layer])
+    bm_w.free()
+
+    if not delete_orig_fis:
+        return 0, is_skirt
+
+    # Delete ONLY those exact disconnected faces from the unwelded mesh (zero holes in main shell!)
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.faces.ensure_lookup_table()
+    del_faces = [bm.faces[i] for i in sorted(delete_orig_fis) if i < len(bm.faces)]
+    new_is_skirt = [sk for i, sk in enumerate(is_skirt) if i not in delete_orig_fis]
+    bmesh.ops.delete(bm, geom=del_faces, context="FACES")
+    bm.to_mesh(obj.data)
+    obj.data.update()
     bm.free()
-    return len(to_delete)
+    return len(del_faces), new_is_skirt
 
 
 def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, self_bvh=None):

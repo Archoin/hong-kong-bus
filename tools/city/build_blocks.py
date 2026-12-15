@@ -94,7 +94,7 @@ def _build_gltf_pbr_material(block_name: str, layout: dict):
 def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path: Path):
     """Build a polished v2 block (Layer 1 PBR facades + Layer 2 HK 3D relief + Layer 3 construction fill)
     and export as a Godot-ready GLB."""
-    from apply_block_facades import build_building_geometry, classify_and_uv_building
+    from apply_block_facades import build_building_geometry, classify_and_uv_building, prune_floating_survey_stubs
     from build_facade_relief import add_facade_relief_for_block
     from build_construction_site import add_construction_sites_for_block
 
@@ -125,6 +125,12 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
         obj = bpy.data.objects.new(bid, mesh)
         bpy.context.collection.objects.link(obj)
         export_objs.append(obj)
+
+        # Welded-safe removal of genuinely disconnected mid-air photogrammetry sign boxes / stubs
+        if specs[bid].get("role") != "hero":
+            pruned, is_skirt = prune_floating_survey_stubs(obj, bounds[4], bounds[5], is_skirt)
+            if pruned:
+                print(f"  [clean] {bid}: pruned {pruned} disconnected mid-air stub faces", flush=True)
 
         bm = bmesh.new()
         bm.from_mesh(mesh)
