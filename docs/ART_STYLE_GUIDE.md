@@ -1,0 +1,41 @@
+# Neon Bus: Hong Kong — Art Style Guide
+
+**Status:** Active project art direction (created 15 December 2026)  
+**Companion docs:** [AGENTS.md](../AGENTS.md) (Hong Kong reference-first rule), [BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md), [CITY_REBUILD_PRIORITIES.md](CITY_REBUILD_PRIORITIES.md), [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)
+
+---
+
+## Core Visual Pillar: Clean PBR Hong Kong Exteriors + Comical Stylized Interiors
+
+Our visual identity is an intentional **blend of physically based (PBR) Hong Kong realism outside and playful, comical stylization inside**:
+
+### 1. Exteriors — Accurate, Recognizable Hong Kong
+- **Reference-first:** Always verify real Hong Kong buildings, streets, proportions, podium/tower splits, colors, signage placement, and street furniture against Street View, Lands Department 4-side sheets, and real photographs before designing or modeling ([AGENTS.md](../AGENTS.md)).
+- **Physical PBR readability:** Rely on crisp architectural silhouette, true-to-life color blocks, and clear physical material contrast (reflective glass, brushed/anodized metal, honed granite, ceramic tile, smooth precast stone, matte concrete) lit by real sunlight, sky reflections, and night neon/street-lamp bounce.
+- **Trademark safety:** Keep public street names real; always fictionalize commercial brands, building titles, and shop names using [BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md) (`docs/brand_alternatives.csv`).
+
+### 2. Storefronts & Interiors — Comical, Stylized, Zero-Carved-Geometry
+- **Never waste triangle budgets carving 3D interior rooms.**
+- Present ground-floor storefronts and visible interiors in a **comical, stylized way** (following the locked-in Best-Of Mix in [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md): Sticker-Bombed Glass, Shadow-Puppet Frosted Glass, Paper-Theater 2-Layer Parallax, Roll-Up Shutter Gags with Shop Cats, Sidewalk Spillover Bas-Relief, and Kinetic Exterior Gimmicks).
+- Storefronts should read immediately at bus driving speed with bold bilingual Traditional Chinese + English fascias, humorous visual gags, and vivid color — never dead empty boxes or sterile grey grids.
+
+### 3. Textures — Clean, Crisp, Never "Dirty"
+- **Clean architectural surfaces only.** Do **not** add grime, rain streaks, rust stains, soot, chipped paint, or noisy photo grunge just to make surfaces look "real".
+- Subtle, tidy architectural structure (clean panel joints, crisp tile grids, subtle brushed sheen) is welcome; visual noise and dirt are not.
+
+### 4. The Simplification Rule
+- **When choosing between oversimplification and overcomplication, always choose oversimplification.**
+- A clean, well-proportioned, readable surface with accurate color and material response always beats noisy, over-detailed, or half-baked micro-geometry/textures.
+- If reference evidence for a minor detail is missing, keep it clean and simple rather than inventing clutter.
+
+---
+
+## Pending Alignment Decisions
+
+*(To be locked in before the next `block_5_2` polish pass)*
+
+1. **Upper-floor window interiors (offices & residential):** Stylized/simple clean glow & silhouettes vs. faux-3D interior room parallax.
+2. **Close-up material relief strength:** Smooth, subtle panel joints & roughness contrast vs. stronger normal-map embossing.
+3. **Central commercial podiums vs. retail bays:** Keep sleek glass/granite lobbies where real Central towers have lobbies, and concentrate comical shopfront gags on actual street-level retail/cafe bays.
+4. **Night palette balance:** Warm cozy amber/gold + vivid HK neon contrast vs. cooler neutral office fluorescent lighting.
+5. **Tilt-shift / miniature optics:** Keep tilt-shift strictly for elevated diorama / PV showcase shots, or also keep subtle DoF during normal street driving.
