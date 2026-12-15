@@ -30,12 +30,16 @@ Our visual identity is an intentional **blend of physically based (PBR) Hong Kon
 
 ---
 
-## Pending Alignment Decisions
+## Locked Art-Direction Decisions
 
-*(To be locked in before the next `block_5_2` polish pass)*
-
-1. **Upper-floor window interiors (offices & residential):** Stylized/simple clean glow & silhouettes vs. faux-3D interior room parallax.
-2. **Close-up material relief strength:** Smooth, subtle panel joints & roughness contrast vs. stronger normal-map embossing.
-3. **Central commercial podiums vs. retail bays:** Keep sleek glass/granite lobbies where real Central towers have lobbies, and concentrate comical shopfront gags on actual street-level retail/cafe bays.
-4. **Night palette balance:** Warm cozy amber/gold + vivid HK neon contrast vs. cooler neutral office fluorescent lighting.
-5. **Tilt-shift / miniature optics:** Keep tilt-shift strictly for elevated diorama / PV showcase shots, or also keep subtle DoF during normal street driving.
+1. **Upper-floor window interiors (offices & residential) — Simple & Stylized:**
+   - **Day:** Crisp, clean tinted reflective glass (low roughness + Fresnel sky/city reflections) — no noisy faux-3D room clutter.
+   - **Night:** Soft, coherent suite-grouped glow (3–8 contiguous office bays; per-flat residential warmth) with minimal, clean stylized blinds or subtle silhouettes — favoring readability and simplicity over fake 3D ceiling grids.
+2. **Close-up material relief — Smooth & Subtle:**
+   - Keep architectural materials (`granite_ashlar`, `precast_stone`, `anodized_metal_cassette`, `hk_mosaic_tile`, `painted_concrete`, `plaster`, `curtain_wall_spandrel`, `red_brick`) **smooth and tidy**: light, crisp panel seams and strong roughness/metallic contrast, with **low normal-map bump** (never lumpy or over-embossed close up).
+3. **Central commercial podiums vs. retail bays — Reference-Matched Split:**
+   - Match real Hong Kong street usage: keep **sleek glass/granite lobbies** where real Central towers have office lobbies, and apply the **comical Best-Of Mix shopfront treatments** (sticker-bombed glass, paper-theater parallax, shutter gags with shop cats, bold bilingual fascias) to actual street-level retail, cafe, and dining bays.
+4. **Night lighting mood — Warm Cozy Hong Kong Night:**
+   - Favor **warm golden/amber interior glows and vivid HK signage/neon** contrasting against a cool deep-blue night sky (with occasional soft neutral-warm office floors for variety — never harsh clinical all-white fluorescent walls).
+5. **QA Review Camera Clarity:**
+   - Street-level review passes should be rendered **sharp and clear** (no heavy tilt-shift blur obscuring the target facades) with dynamic street lamps following the camera; reserve Tilt-Shift miniature optics for elevated diorama / PV showcase shots.
