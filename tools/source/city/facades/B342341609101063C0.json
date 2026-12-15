@@ -258,5 +258,18 @@
         }
       ]
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "noodle_roast",
+      "sides": [
+        "N",
+        "E"
+      ],
+      "z_bottom": 0.12,
+      "height_m": 2.95,
+      "bay_width_m": 4.6,
+      "offset_m": 0.14
+    }
+  ]
 }

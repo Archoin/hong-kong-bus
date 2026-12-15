@@ -24,8 +24,9 @@ Our visual identity is an intentional **blend of physically based (PBR) Hong Kon
 - **Clean architectural surfaces only.** Do **not** add grime, rain streaks, rust stains, soot, chipped paint, or noisy photo grunge just to make surfaces look "real".
 - Subtle, tidy architectural structure (clean panel joints, crisp tile grids, subtle brushed sheen) is welcome; visual noise and dirt are not.
 
-### 4. The Simplification Rule
+### 4. The Simplification & Structural Soundness Rule
 - **When choosing between oversimplification and overcomplication, always choose oversimplification.**
+- **For non-landmark (regular) buildings (75%+ target), structural soundness takes priority over literal reconstruction accuracy.** Clean, solid, plausible architectural geometry beats preserving photogrammetry quirks: prune or suppress floating/dangling survey stubs, overhanging photogrammetry sign boxes, and broken half-pillars from visual meshes (keeping collision hulls invariant), and never let windows or 3D relief overlap or clip into canopies, columns, or setbacks.
 - A clean, well-proportioned, readable surface with accurate color and material response always beats noisy, over-detailed, or half-baked micro-geometry/textures.
 - If reference evidence for a minor detail is missing, keep it clean and simple rather than inventing clutter.
 

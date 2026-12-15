@@ -2,7 +2,7 @@
   "id": "B342111606801063C0",
   "block": "block_5_2",
   "workflow_version": 3,
-  "role": "hero",
+  "role": "regular",
   "name": "Central Granite-Podium Glass Tower",
   "uv_mode": "standard",
   "podium_h": 13.5,
@@ -83,7 +83,7 @@
   ],
   "review": {
     "street": "Des Voeux Road Central",
-    "target": "landmark",
+    "target": "regular",
     "status": "pending_qa",
     "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },

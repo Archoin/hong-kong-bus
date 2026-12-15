@@ -52,8 +52,8 @@
         "S",
         "E"
       ],
-      "z_bottom": 2.7,
-      "height_m": 0.9,
+      "z_bottom": 2.6,
+      "height_m": 0.82,
       "width_m": 4.2,
       "offset_m": 0.18
     }
@@ -153,5 +153,19 @@
       "blank_swatch": true
     }
   },
-  "allow_windows": true
+  "allow_windows": true,
+  "comical_shopfronts": [
+    {
+      "kind": "shutter_cat",
+      "sides": [
+        "S",
+        "E"
+      ],
+      "z_bottom": 0.08,
+      "height_m": 2.35,
+      "bay_width_m": 4.0,
+      "offset_m": 0.12,
+      "mix_shutter_cat": false
+    }
+  ]
 }

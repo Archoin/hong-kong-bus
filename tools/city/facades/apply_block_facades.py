@@ -122,7 +122,48 @@ def build_building_geometry(row, cx, cy, cz, marine=False, audit=None):
     return verts, faces, is_skirt, bounds, base - cy
 
 
-def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
+def prune_floating_survey_stubs(obj, min_z: float, max_z: float):
+    """For non-landmark buildings (docs/ART_STYLE_GUIDE.md), remove small floating/dangling
+    photogrammetry stubs (old sign boxes, hanging canopy half-pillars) from the visual mesh
+    while leaving collision hulls untouched."""
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.faces.ensure_lookup_table()
+    visited = set()
+    to_delete = []
+    for f in bm.faces:
+        if f.index in visited:
+            continue
+        comp = []
+        stack = [f]
+        visited.add(f.index)
+        while stack:
+            cur = stack.pop()
+            comp.append(cur)
+            for e in cur.edges:
+                for lf in e.link_faces:
+                    if lf.index not in visited:
+                        visited.add(lf.index)
+                        stack.append(lf)
+        xs = [v.co.x for cf in comp for v in cf.verts]
+        ys = [v.co.y for cf in comp for v in cf.verts]
+        zs = [v.co.z for cf in comp for v in cf.verts]
+        if not zs:
+            continue
+        cz0, cz1 = min(zs), max(zs)
+        c_h = cz1 - cz0
+        c_xy = max(max(xs) - min(xs), max(ys) - min(ys))
+        if cz0 > min_z + 0.9 and cz1 < max_z - 2.0 and c_h < 5.5 and c_xy < 5.0:
+            to_delete.extend(comp)
+    if to_delete:
+        bmesh.ops.delete(bm, geom=to_delete, context="FACES")
+        bm.to_mesh(obj.data)
+        obj.data.update()
+    bm.free()
+    return len(to_delete)
+
+
+def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, self_bvh=None):
     """Classify faces using true connected coplanar islands to keep windows strictly on
     real exterior wall panels (never on 3D pipes/ducts, AC boxes, awnings, canopies, or party walls)."""
     min_x, max_x, min_y, max_y, min_z, max_z = bounds
@@ -306,22 +347,23 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
         elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
             cls = "blank"
         else:
-            # 4) Automatic party-wall occlusion check against neighboring buildings in block
+            # 4) Automatic party-wall & self-occlusion check (prevents windows overlapping canopies/columns/neighbors)
             centers.sort(key=lambda item: -item[0])
             sample_pts = [pt for _, pt in centers[:5]]
             hits = 0
+            all_check_bvhs = list(other_bvhs) + ([self_bvh] if self_bvh is not None else [])
             for pt in sample_pts:
-                origin = pt + avg_n * 0.15
+                origin = pt + avg_n * 0.18
                 hit_any = False
-                for obvh in other_bvhs:
+                for obvh in all_check_bvhs:
                     loc, _, _, dist = obvh.ray_cast(origin, avg_n, 2.0)
                     if loc is not None and dist <= 2.0:
                         hit_any = True
                         break
                 if hit_any:
                     hits += 1
-            if sample_pts and (hits / len(sample_pts)) >= 0.6:
-                cls = "blank"
+            if sample_pts and (hits / len(sample_pts)) >= 0.45:
+                cls = "podium_trim" if avg_z_local < podium_h else "blank"
             else:
                 cls = f"side:{side}"
                 d_plane = plane_d_sum / area_sum

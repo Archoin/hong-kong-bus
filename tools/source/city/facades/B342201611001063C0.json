@@ -2,7 +2,7 @@
   "id": "B342201611001063C0",
   "block": "block_5_2",
   "workflow_version": 3,
-  "role": "hero",
+  "role": "regular",
   "name": "Connaught Dark Glass & Silver-Fin Tower",
   "uv_mode": "standard",
   "podium_h": 6.5,
@@ -85,8 +85,8 @@
         "N",
         "E"
       ],
-      "z_bottom": 3.9,
-      "height_m": 1.15,
+      "z_bottom": 3.4,
+      "height_m": 1.05,
       "width_m": 6.0,
       "offset_m": 0.24
     }
@@ -96,7 +96,7 @@
   ],
   "review": {
     "street": "Connaught Road Central",
-    "target": "landmark",
+    "target": "regular",
     "status": "pending_qa",
     "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
@@ -227,5 +227,18 @@
     "S": {
       "blank_swatch": true
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "cafe",
+      "sides": [
+        "N",
+        "E"
+      ],
+      "z_bottom": 0.12,
+      "height_m": 2.95,
+      "bay_width_m": 4.8,
+      "offset_m": 0.14
+    }
+  ]
 }

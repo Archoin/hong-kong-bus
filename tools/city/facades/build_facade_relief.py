@@ -706,10 +706,12 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             bpy.context.collection.objects.link(obj)
             created.append(obj)
 
-    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets + crisp high-res signboards
+    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets + crisp high-res signboards + comical shopfronts
     created.extend(_build_parametric_v3_relief(block_name, building_panels, specs, bvhs))
     sign_objs, v3_sign_bsdf = _build_v3_signboards(block_name, building_panels, bvhs, out_tex_dir)
     created.extend(sign_objs)
+    shop_objs, v3_shop_bsdf = _build_v3_shopfronts(block_name, building_panels, specs, bvhs, out_tex_dir)
+    created.extend(shop_objs)
 
     print(
         f"RELIEF_BUILT {block_name}: ac={len(ac_f)}, hoods={len(hood_f)}, "
@@ -720,6 +722,8 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
     shaders = [blade_bsdf, horiz_bsdf]
     if v3_sign_bsdf is not None:
         shaders.append(v3_sign_bsdf)
+    if v3_shop_bsdf is not None:
+        shaders.append(v3_shop_bsdf)
     if block_name == "block_-1_-1":
         import bonham_relief
         obj, shader = bonham_relief.build(out_tex_dir, _make_emissive_sign_mat)
@@ -785,9 +789,17 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                     z_mid = (z0 + z1) * 0.5
                     for i in range(n_ribs + 1):
                         u_off = -usable_u * 0.5 + usable_u * (i / n_ribs)
-                        pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
-                        if _clear_ray(pt + n_dir * 0.06, n_dir, depth + 0.45, other_bvhs):
-                            _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, z1 - z0)
+                        all_bvhs = list(bvhs.values())
+                        pt_bot = Vector((c_xy.x, c_xy.y, z0 + 0.25)) + u_dir * u_off
+                        pt_mid = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
+                        pt_top = Vector((c_xy.x, c_xy.y, z1 - 0.25)) + u_dir * u_off
+                        # Verify bottom, mid, and top clear self overhangs & neighbors!
+                        if (
+                            _clear_ray(pt_bot + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
+                            and _clear_ray(pt_mid + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
+                            and _clear_ray(pt_top + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
+                        ):
+                            _append_box(v, f, pt_mid + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, z1 - z0)
 
                 elif ptype == "horizontal_ledges":
                     depth = float(preset.get("depth_m", 0.34))
@@ -923,8 +935,16 @@ def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out
             sw = min(w_m, p["u_span"] - 0.6)
             if sw < 2.2:
                 continue
-            center = Vector((p["center_xy"].x, p["center_xy"].y, z_bot + h_m * 0.5)) + n_dir * off_m
-            if not _clear_ray(center, n_dir, 1.4, other_bvhs):
+            self_bvh = bvhs.get(bid)
+            # Check if an overhanging soffit/canopy sits right above the sign; if so, drop cleanly below it!
+            z_use = z_bot
+            if self_bvh is not None:
+                probe_up = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + n_dir * (off_m + 0.15)
+                loc_u, _, _, dist_u = self_bvh.ray_cast(probe_up, Vector((0.0, 0.0, 1.0)), h_m * 0.75)
+                if loc_u is not None and dist_u < h_m * 0.65:
+                    z_use = max(min_z + 2.2, z_use - (h_m * 0.65 - dist_u) - 0.18)
+            center = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + n_dir * off_m
+            if not _clear_ray(center, n_dir, 1.2, other_bvhs):
                 continue
             hw = sw * 0.5
             hh = h_m * 0.5
@@ -953,5 +973,88 @@ def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out
         for li, uv in zip(poly.loop_indices, fuv):
             uv_layer.data[li].uv = uv
     obj = bpy.data.objects.new(f"SignboardsV3_{block_name}", mesh)
+    bpy.context.collection.objects.link(obj)
+    return [obj], bsdf
+
+
+def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
+    """Mount crisp high-res 1024x512 comical HK shopfront quads (2 tris/bay) from
+    `hk_comical_shopfronts_{albedo,emit}.png` onto verified ground-anchored retail panels."""
+    alb_p = out_tex_dir / "hk_comical_shopfronts_albedo.png"
+    emit_p = out_tex_dir / "hk_comical_shopfronts_emit.png"
+    if not alb_p.exists():
+        return [], None
+
+    # 2x2 grid in 2048x1024 (Blender UV: v=0 bottom, v=1 top)
+    SLOT_UV = {
+        "cafe":         (0.002, 0.502, 0.498, 0.998),
+        "bakery":       (0.502, 0.502, 0.998, 0.998),
+        "noodle_roast": (0.002, 0.002, 0.498, 0.498),
+        "shutter_cat":  (0.502, 0.002, 0.998, 0.498),
+    }
+
+    verts, faces, uvs = [], [], []
+    all_bvhs = list(bvhs.values())
+
+    for bid, info in building_panels.items():
+        sp = specs.get(bid, {})
+        sf_list = sp.get("comical_shopfronts")
+        if not sf_list:
+            continue
+        min_z = info["bounds"][4]
+        for sf in sf_list:
+            kind = sf.get("kind", "cafe")
+            u0, v0, u1, v1 = SLOT_UV.get(kind, SLOT_UV["cafe"])
+            allowed_sides = set(sf.get("sides", ["N", "S", "E", "W"]))
+            z_bot = min_z + float(sf.get("z_bottom", 0.12))
+            h_m = float(sf.get("height_m", 2.95))
+            bay_w = float(sf.get("bay_width_m", 4.6))
+            off_m = float(sf.get("offset_m", 0.14))
+
+            for p in info.get("facade_panels", []):
+                if p["side"] not in allowed_sides:
+                    continue
+                if p["z_min"] > min_z + 0.85 or p["u_span"] < 3.2:
+                    continue
+                n_dir = p["normal"]
+                u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+                usable = p["u_span"] - 0.6
+                n_bays = max(1, min(4, int(usable // bay_w)))
+                w_each = min(bay_w - 0.25, usable / n_bays - 0.20)
+                if w_each < 2.2:
+                    continue
+                for bi in range(n_bays):
+                    u_off = -usable * 0.5 + usable * ((bi + 0.5) / n_bays)
+                    center = Vector((p["center_xy"].x, p["center_xy"].y, z_bot + h_m * 0.5)) + u_dir * u_off + n_dir * off_m
+                    # Check clearance so shopfront quad never overlaps columns or neighbors
+                    if not _clear_ray(center + n_dir * 0.06, n_dir, 0.85, all_bvhs):
+                        continue
+                    # Alternate shutter_cat on the last bay when there are >=3 bays for authentic HK rhythm
+                    use_uv = SLOT_UV["shutter_cat"] if (n_bays >= 3 and bi == n_bays - 1 and sf.get("mix_shutter_cat", True)) else (u0, v0, u1, v1)
+                    hw, hh = w_each * 0.5, h_m * 0.5
+                    up = Vector((0.0, 0.0, 1.0))
+                    o = len(verts)
+                    verts.extend([
+                        tuple(center - u_dir * hw - up * hh),
+                        tuple(center + u_dir * hw - up * hh),
+                        tuple(center + u_dir * hw + up * hh),
+                        tuple(center - u_dir * hw + up * hh),
+                    ])
+                    faces.append((o, o + 1, o + 2, o + 3))
+                    uvs.append([(use_uv[0], use_uv[1]), (use_uv[2], use_uv[1]), (use_uv[2], use_uv[3]), (use_uv[0], use_uv[3])])
+
+    if not faces:
+        return [], None
+
+    mat, bsdf = _make_emissive_sign_mat(f"HK_HorizSigns_Shopfronts_{block_name}", alb_p, emit_p, rough=0.14, metal=0.06)
+    mesh = bpy.data.meshes.new(f"ShopfrontsV3_{block_name}")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    mesh.materials.append(mat)
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, fuv in zip(mesh.polygons, uvs):
+        for li, uv in zip(poly.loop_indices, fuv):
+            uv_layer.data[li].uv = uv
+    obj = bpy.data.objects.new(f"ShopfrontsV3_{block_name}", mesh)
     bpy.context.collection.objects.link(obj)
     return [obj], bsdf

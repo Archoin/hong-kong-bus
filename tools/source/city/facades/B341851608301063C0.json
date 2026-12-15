@@ -2,7 +2,7 @@
   "id": "B341851608301063C0",
   "block": "block_5_2",
   "workflow_version": 3,
-  "role": "hero",
+  "role": "regular",
   "name": "Central Bronze Corner Tower",
   "uv_mode": "standard",
   "podium_h": 11.5,
@@ -88,9 +88,9 @@
         "N",
         "W"
       ],
-      "z_bottom": 3.3,
-      "height_m": 1.25,
-      "width_m": 4.8,
+      "z_bottom": 2.95,
+      "height_m": 1.05,
+      "width_m": 4.4,
       "offset_m": 0.55
     }
   ],
@@ -101,7 +101,7 @@
   ],
   "review": {
     "street": "Connaught Road Central / Pottinger Street",
-    "target": "landmark",
+    "target": "regular",
     "status": "pending_qa",
     "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
@@ -343,5 +343,19 @@
     "E": {
       "blank_swatch": true
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "cafe",
+      "sides": [
+        "N",
+        "W"
+      ],
+      "z_bottom": 0.1,
+      "height_m": 2.7,
+      "bay_width_m": 4.4,
+      "offset_m": 0.14,
+      "mix_shutter_cat": false
+    }
+  ]
 }
