@@ -15,8 +15,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[3]
-SHEET_W, SHEET_H = 2048, 1024
-COLS, ROWS = 2, 4  # 8 crisp slots of 1024x256 px each!
+SHEET_W, SHEET_H = 2048, 2048
+COLS, ROWS = 2, 8  # 16 crisp slots of 1024x256 px each!
 
 _FONT_CACHE: dict[tuple[str, int], ImageFont.FreeTypeFont] = {}
 

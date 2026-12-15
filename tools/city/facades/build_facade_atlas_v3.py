@@ -154,6 +154,7 @@ def _draw_side(
     height_m: float,
     ppm: float,
     has_3d_shopfront: bool = False,
+    ad_panel_masks: list[dict] | None = None,
 ):
     x0, y0, rw, rh = rect
     d_alb = ImageDraw.Draw(alb)
@@ -336,6 +337,29 @@ def _draw_side(
                 d_pbr.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(f255(0.32), f255(0.15), 0))
                 d_meta.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(mat_id_u8("anodized_metal_cassette"), 0, 0, 0))
                 d_hgt.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=165)
+
+    # Mask any spec-declared billboard/ad_panel regions on this side to clean opaque wall
+    # so windows NEVER bleed out from behind mounted billboards!
+    if ad_panel_masks:
+        b_rgb = hex_rgb(base_wall)
+        br_def, bm_def = mat_defaults(base_mat)
+        b_mid = mat_id_u8(base_mat)
+        for ap in ad_panel_masks:
+            az0 = float(ap.get("z0", 0.0))
+            az1 = float(ap.get("z1", 0.0))
+            if az1 <= az0 + 0.5:
+                continue
+            ay_top = max(y0, z_to_py(az1))
+            ay_bot = min(y0 + rh, z_to_py(az0))
+            u0f = max(0.0, min(1.0, float(ap.get("u0_frac", 0.0))))
+            u1f = max(0.0, min(1.0, float(ap.get("u1_frac", 1.0))))
+            ax0 = x0 + int(round(rw * u0f))
+            ax1 = x0 + int(round(rw * u1f))
+            if ay_bot > ay_top and ax1 > ax0:
+                d_alb.rectangle([ax0, ay_top, ax1 - 1, ay_bot - 1], fill=b_rgb)
+                d_pbr.rectangle([ax0, ay_top, ax1 - 1, ay_bot - 1], fill=(f255(br_def), f255(bm_def), 0))
+                d_meta.rectangle([ax0, ay_top, ax1 - 1, ay_bot - 1], fill=(b_mid, 0, 0, 0))
+                d_hgt.rectangle([ax0, ay_top, ax1 - 1, ay_bot - 1], fill=148)
 
 
 def _paint_comical_shop_bay(
@@ -551,7 +575,8 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
                 key = f"{bid}:side:{sk}"
                 wm, hm = side_dims[(bid, sk)]
                 has_sf = any(sk in sf.get("sides", []) for sf in sp.get("comical_shopfronts", []))
-                _draw_side(bid, sk, sdef, alb, pbr, meta, hgt, emit, rects[key], wm, hm, chosen_ppm, has_3d_shopfront=has_sf)
+                ap_masks = [ap for ap in sp.get("ad_panels", []) if ap.get("side") == sk or sk in ap.get("sides", [])]
+                _draw_side(bid, sk, sdef, alb, pbr, meta, hgt, emit, rects[key], wm, hm, chosen_ppm, has_3d_shopfront=has_sf, ad_panel_masks=ap_masks)
                 sides_map[sk] = key
                 # Record dominant upper-zone bay count for per-island integer-bay UV alignment
                 dom_bay_m = 2.5
@@ -561,9 +586,11 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
                         break
                 side_bays[sk] = [round(wm, 2), max(1, int(round(wm / max(dom_bay_m, 1.0))))]
 
+        elev_axes = sp.get("elevation_axes") or {}
         b_layout[bid] = {
             "uv_mode": sp.get("uv_mode", "standard"),
             "podium_h": float(sp.get("podium_h", 5.0)),
+            "angle_deg": float(elev_axes.get("angle_deg", 0.0) or 0.0),
             "elevation_axes": sp.get("elevation_axes"),
             "swatches": sw_keys,
             "sides": sides_map,

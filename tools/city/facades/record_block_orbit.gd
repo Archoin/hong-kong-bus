@@ -41,14 +41,14 @@ const BLOCK_ORBIT_PRESETS := {
 		# Pass 2: Des Voeux Road Central (SW tram/bus corridor, NW -> SE)
 		"street_passes": [
 			{
-				"start_target": Vector3(556.0, 18.0, 226.0),
-				"end_target": Vector3(580.0, 18.0, 268.0),
+				"start_target": Vector3(564.0, 18.0, 222.0),
+				"end_target": Vector3(592.0, 18.0, 266.0),
 				"pts": [
-					Vector3(576.0, 4.8, 190.0),
-					Vector3(592.0, 4.8, 212.0),
-					Vector3(608.0, 4.8, 234.0),
-					Vector3(624.0, 4.8, 256.0),
-					Vector3(636.0, 4.8, 272.0),
+					Vector3(574.0, 5.0, 198.0),
+					Vector3(587.0, 5.0, 216.0),
+					Vector3(599.0, 5.0, 233.0),
+					Vector3(611.0, 5.0, 249.0),
+					Vector3(622.0, 5.0, 265.0),
 				],
 			},
 			{

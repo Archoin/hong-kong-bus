@@ -18,10 +18,10 @@ const RenderModesScript = preload("res://scripts/render_modes.gd")
 # Each entry: { "street_1": [pos, target, fov], "street_2": ..., "closeup": ..., "oblique": ... }
 const BLOCK_QA_SHOTS := {
 	"block_5_2": {
-		"anchor": Vector3(535.0, 5.5, 265.0),
-		"street_1": [Vector3(525.8, 5.8, 255.6), Vector3(555.7, 22.0, 259.2), 54.0],
-		"street_2": [Vector3(518.0, 6.2, 212.0), Vector3(552.0, 24.0, 244.0), 54.0],
-		"closeup":  [Vector3(528.0, 12.5, 248.0), Vector3(546.0, 16.0, 242.0), 34.0],
+		"anchor": Vector3(555.0, 5.5, 250.0),
+		"street_1": [Vector3(525.8, 5.6, 255.6), Vector3(556.0, 20.0, 260.0), 54.0],
+		"street_2": [Vector3(603.0, 5.4, 235.0), Vector3(574.0, 20.0, 242.0), 56.0],
+		"closeup":  [Vector3(530.0, 11.0, 250.0), Vector3(548.0, 13.0, 244.0), 34.0],
 		"oblique":  [Vector3(492.0, 62.0, 212.0), Vector3(552.0, 26.0, 260.0), 48.0],
 	},
 	"block_5_1": {

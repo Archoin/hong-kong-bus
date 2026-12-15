@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Central White Stepped Bank Tower",
   "uv_mode": "standard",
-  "podium_h": 6.5,
+  "podium_h": 16.7,
   "default_material": "precast_stone",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#eceae4",
     "trim": "#eceae4",
-    "podium_trim": "#4a4844",
+    "podium_trim": "#d8d5ce",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -40,25 +40,7 @@
     "roof_equipment": false,
     "ac_density": 0
   },
-  "relief_presets": [
-    {
-      "type": "horizontal_ledges",
-      "sides": [
-        "N",
-        "S",
-        "E",
-        "W"
-      ],
-      "z0": 6.5,
-      "z1": 90.75,
-      "step_m": 7.0,
-      "depth_m": 0.28,
-      "height_m": 0.22,
-      "color": "#f0eee8",
-      "rough": 0.52,
-      "metal": 0.0
-    }
-  ],
+  "relief_presets": [],
   "signboards": [
     {
       "zh": "維港銀行",
@@ -67,13 +49,13 @@
       "fg": "#ffffff",
       "style": "fascia",
       "sides": [
-        "S",
-        "N"
+        "E",
+        "W"
       ],
-      "z_bottom": 3.8,
-      "height_m": 1.25,
-      "width_m": 9.5,
-      "offset_m": 0.24
+      "z_bottom": 5.25,
+      "height_m": 1.1,
+      "width_m": 11.5,
+      "offset_m": 0.16
     }
   ],
   "references": [
@@ -91,34 +73,41 @@
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#eceae4",
+      "base_wall": "#eeece6",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 5.2,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#5a5652",
-          "glass": "#1a262e",
+          "wall": "#52504c",
+          "glass": "#1c2830",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.72,
-          "lit_prob": 0.88
+          "floor_h_m": 5.2,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
+          "z0": 5.2,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e8e6e0"
+        },
+        {
+          "z0": 16.7,
           "z1": 91.75,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#eceae4",
-          "glass": "#1a3038",
+          "wall": "#eeece6",
+          "glass": "#1e3038",
           "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.26,
-          "win_y1": 0.8,
+          "win_y0": 0.24,
+          "win_y1": 0.78,
           "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
@@ -133,34 +122,41 @@
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#eceae4",
+      "base_wall": "#eeece6",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 5.2,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#5a5652",
-          "glass": "#1a262e",
+          "wall": "#52504c",
+          "glass": "#1c2830",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.72,
-          "lit_prob": 0.88
+          "floor_h_m": 5.2,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
+          "z0": 5.2,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e8e6e0"
+        },
+        {
+          "z0": 16.7,
           "z1": 91.75,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#eceae4",
-          "glass": "#1a3038",
+          "wall": "#eeece6",
+          "glass": "#1e3038",
           "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.26,
-          "win_y1": 0.8,
+          "win_y0": 0.24,
+          "win_y1": 0.78,
           "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
@@ -175,34 +171,41 @@
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#eceae4",
+      "base_wall": "#eeece6",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 5.2,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#5a5652",
-          "glass": "#1a262e",
+          "wall": "#52504c",
+          "glass": "#1c2830",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.72,
-          "lit_prob": 0.88
+          "floor_h_m": 5.2,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
+          "z0": 5.2,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e8e6e0"
+        },
+        {
+          "z0": 16.7,
           "z1": 91.75,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#eceae4",
-          "glass": "#1a3038",
+          "wall": "#eeece6",
+          "glass": "#1e3038",
           "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.26,
-          "win_y1": 0.8,
+          "win_y0": 0.24,
+          "win_y1": 0.78,
           "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
@@ -217,34 +220,41 @@
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#eceae4",
+      "base_wall": "#eeece6",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 5.2,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#5a5652",
-          "glass": "#1a262e",
+          "wall": "#52504c",
+          "glass": "#1c2830",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.72,
-          "lit_prob": 0.88
+          "floor_h_m": 5.2,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
+          "z0": 5.2,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e8e6e0"
+        },
+        {
+          "z0": 16.7,
           "z1": 91.75,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#eceae4",
-          "glass": "#1a3038",
+          "wall": "#eeece6",
+          "glass": "#1e3038",
           "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.26,
-          "win_y1": 0.8,
+          "win_y0": 0.24,
+          "win_y1": 0.78,
           "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
@@ -257,5 +267,37 @@
         }
       ]
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "bank_lobby",
+      "sides": [
+        "E",
+        "W"
+      ],
+      "z_bottom": 0.06,
+      "height_m": 4.2,
+      "bay_width_m": 4.5,
+      "offset_m": 0.08,
+      "mix_shutter_cat": false
+    }
+  ],
+  "ad_panels": [
+    {
+      "side": "E",
+      "z0": 6.8,
+      "z1": 15.8,
+      "u0_frac": 0.04,
+      "u1_frac": 0.96,
+      "offset_m": 0.14
+    },
+    {
+      "side": "W",
+      "z0": 6.8,
+      "z1": 15.8,
+      "u0_frac": 0.04,
+      "u1_frac": 0.96,
+      "offset_m": 0.14
+    }
+  ]
 }

@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Central Granite-Podium Glass Tower",
   "uv_mode": "standard",
-  "podium_h": 13.5,
+  "podium_h": 16.2,
   "default_material": "anodized_metal_cassette",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#a6acb2",
     "trim": "#a6acb2",
-    "podium_trim": "#2f3836",
+    "podium_trim": "#2c3634",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -44,17 +44,15 @@
     {
       "type": "vertical_ribs",
       "sides": [
-        "N",
-        "S",
         "W",
         "E"
       ],
-      "z0": 13.5,
-      "z1": 114.0,
-      "spacing_m": 3.6,
-      "depth_m": 0.22,
-      "width_m": 0.16,
-      "color": "#a4aab0",
+      "z0": 16.5,
+      "z1": 113.5,
+      "spacing_m": 2.8,
+      "depth_m": 0.2,
+      "width_m": 0.14,
+      "color": "#a8aeb4",
       "rough": 0.26,
       "metal": 0.84
     }
@@ -63,17 +61,16 @@
     {
       "zh": "協成中心",
       "en": "Central Wealth Plaza",
-      "bg": "#f4f2ec",
-      "fg": "#24364a",
+      "bg": "#283230",
+      "fg": "#f0d488",
       "style": "fascia",
       "sides": [
-        "S",
         "W"
       ],
-      "z_bottom": 4.8,
-      "height_m": 1.35,
-      "width_m": 6.4,
-      "offset_m": 0.22
+      "z_bottom": 12.2,
+      "height_m": 1.45,
+      "width_m": 7.6,
+      "offset_m": 0.2
     }
   ],
   "references": [
@@ -94,31 +91,38 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 13.5,
+          "z1": 5.6,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#303937",
+          "wall": "#2c3634",
           "glass": "#1e2c34",
           "frame": "#7a8288",
-          "bay_m": 4.2,
-          "floor_h_m": 6.75,
-          "win_y0": 0.06,
-          "win_y1": 0.86,
-          "lit_prob": 0.88
+          "bay_m": 4.5,
+          "floor_h_m": 5.6,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 13.5,
+          "z0": 5.6,
+          "z1": 16.2,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#2c3634"
+        },
+        {
+          "z0": 16.2,
           "z1": 114.0,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#50565c",
-          "glass": "#222e36",
-          "frame": "#a6acb2",
-          "bay_m": 2.4,
+          "wall": "#5a646c",
+          "glass": "#22323e",
+          "frame": "#b0b6bc",
+          "bay_m": 2.8,
           "floor_h_m": 3.6,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "sub_mullions": 1,
+          "win_y0": 0.14,
+          "win_y1": 0.88,
+          "sub_mullions": 0,
           "lit_prob": 0.6
         },
         {
@@ -136,31 +140,38 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 13.5,
+          "z1": 5.6,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#303937",
+          "wall": "#2c3634",
           "glass": "#1e2c34",
           "frame": "#7a8288",
-          "bay_m": 4.2,
-          "floor_h_m": 6.75,
-          "win_y0": 0.06,
-          "win_y1": 0.86,
-          "lit_prob": 0.88
+          "bay_m": 4.5,
+          "floor_h_m": 5.6,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 13.5,
+          "z0": 5.6,
+          "z1": 16.2,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#2c3634"
+        },
+        {
+          "z0": 16.2,
           "z1": 114.0,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#50565c",
-          "glass": "#222e36",
-          "frame": "#a6acb2",
-          "bay_m": 2.4,
+          "wall": "#5a646c",
+          "glass": "#22323e",
+          "frame": "#b0b6bc",
+          "bay_m": 2.8,
           "floor_h_m": 3.6,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "sub_mullions": 1,
+          "win_y0": 0.14,
+          "win_y1": 0.88,
+          "sub_mullions": 0,
           "lit_prob": 0.6
         },
         {
@@ -178,31 +189,38 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 13.5,
+          "z1": 5.6,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#303937",
+          "wall": "#2c3634",
           "glass": "#1e2c34",
           "frame": "#7a8288",
-          "bay_m": 4.2,
-          "floor_h_m": 6.75,
-          "win_y0": 0.06,
-          "win_y1": 0.86,
-          "lit_prob": 0.88
+          "bay_m": 4.5,
+          "floor_h_m": 5.6,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 13.5,
+          "z0": 5.6,
+          "z1": 16.2,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#2c3634"
+        },
+        {
+          "z0": 16.2,
           "z1": 114.0,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#50565c",
-          "glass": "#222e36",
-          "frame": "#a6acb2",
-          "bay_m": 2.4,
+          "wall": "#5a646c",
+          "glass": "#22323e",
+          "frame": "#b0b6bc",
+          "bay_m": 2.8,
           "floor_h_m": 3.6,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "sub_mullions": 1,
+          "win_y0": 0.14,
+          "win_y1": 0.88,
+          "sub_mullions": 0,
           "lit_prob": 0.6
         },
         {
@@ -220,31 +238,38 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 13.5,
+          "z1": 5.6,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#303937",
+          "wall": "#2c3634",
           "glass": "#1e2c34",
           "frame": "#7a8288",
-          "bay_m": 4.2,
-          "floor_h_m": 6.75,
-          "win_y0": 0.06,
-          "win_y1": 0.86,
-          "lit_prob": 0.88
+          "bay_m": 4.5,
+          "floor_h_m": 5.6,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 13.5,
+          "z0": 5.6,
+          "z1": 16.2,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#2c3634"
+        },
+        {
+          "z0": 16.2,
           "z1": 114.0,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#50565c",
-          "glass": "#222e36",
-          "frame": "#a6acb2",
-          "bay_m": 2.4,
+          "wall": "#5a646c",
+          "glass": "#22323e",
+          "frame": "#b0b6bc",
+          "bay_m": 2.8,
           "floor_h_m": 3.6,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "sub_mullions": 1,
+          "win_y0": 0.14,
+          "win_y1": 0.88,
+          "sub_mullions": 0,
           "lit_prob": 0.6
         },
         {
@@ -256,5 +281,28 @@
         }
       ]
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "bank_lobby",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 0.06,
+      "height_m": 4.4,
+      "bay_width_m": 4.5,
+      "offset_m": 0.08,
+      "mix_shutter_cat": false
+    }
+  ],
+  "ad_panels": [
+    {
+      "side": "W",
+      "z0": 6.8,
+      "z1": 11.2,
+      "u0_frac": 0.16,
+      "u1_frac": 0.84,
+      "offset_m": 0.14
+    }
+  ]
 }

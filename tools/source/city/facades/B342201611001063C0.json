@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Connaught Dark Glass & Silver-Fin Tower",
   "uv_mode": "standard",
-  "podium_h": 6.5,
+  "podium_h": 7.4,
   "default_material": "curtain_wall_spandrel",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -16,8 +16,8 @@
   },
   "swatches": {
     "blank": "#2e3c46",
-    "trim": "#2e3c46",
-    "podium_trim": "#4a4844",
+    "trim": "#b8bec4",
+    "podium_trim": "#383d42",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -25,7 +25,7 @@
   },
   "swatch_materials": {
     "blank": "curtain_wall_spandrel",
-    "trim": "curtain_wall_spandrel",
+    "trim": "anodized_metal_cassette",
     "podium_trim": "granite_ashlar",
     "roof": "painted_concrete",
     "duct": "painted_concrete",
@@ -44,34 +44,16 @@
     {
       "type": "vertical_ribs",
       "sides": [
-        "N",
-        "E",
-        "W"
+        "N"
       ],
-      "z0": 6.5,
-      "z1": 73.83,
+      "z0": 7.8,
+      "z1": 73.2,
       "spacing_m": 2.2,
-      "depth_m": 0.3,
+      "depth_m": 0.22,
       "width_m": 0.16,
-      "color": "#b4bcc4",
-      "rough": 0.24,
-      "metal": 0.86
-    },
-    {
-      "type": "horizontal_ledges",
-      "sides": [
-        "N",
-        "E",
-        "W"
-      ],
-      "z_levels": [
-        6.5
-      ],
-      "depth_m": 0.85,
-      "height_m": 0.32,
-      "color": "#48423c",
-      "rough": 0.3,
-      "metal": 0.72
+      "color": "#b4bac0",
+      "rough": 0.26,
+      "metal": 0.84
     }
   ],
   "signboards": [
@@ -82,13 +64,13 @@
       "fg": "#ffe5a3",
       "style": "fascia",
       "sides": [
-        "N",
-        "E"
+        "E",
+        "N"
       ],
-      "z_bottom": 4.9,
+      "z_bottom": 4.8,
       "height_m": 1.05,
-      "width_m": 6.0,
-      "offset_m": 0.24
+      "width_m": 6.4,
+      "offset_m": 0.18
     }
   ],
   "references": [
@@ -103,124 +85,148 @@
   "sides": {
     "N": {
       "material": "curtain_wall_spandrel",
-      "base_wall": "#2c3a44",
+      "base_wall": "#38444e",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#323438",
-          "glass": "#18242e",
-          "frame": "#5c5044",
-          "bay_m": 4.0,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#2c3034",
+          "glass": "#1e2a34",
+          "frame": "#6a727a",
+          "bay_m": 4.4,
+          "floor_h_m": 4.4,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.92
         },
         {
           "z0": 6.5,
+          "z1": 7.6,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#444a50"
+        },
+        {
+          "z0": 7.6,
           "z1": 73.83,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#2c3a44",
-          "glass": "#182834",
-          "frame": "#adb4bc",
+          "wall": "#38444e",
+          "glass": "#1e2e3a",
+          "frame": "#aeb4bc",
           "bay_m": 2.2,
           "floor_h_m": 3.5,
-          "win_y0": 0.14,
-          "win_y1": 0.9,
-          "lit_prob": 0.64
+          "win_y0": 0.16,
+          "win_y1": 0.86,
+          "sub_mullions": 0,
+          "lit_prob": 0.62
         },
         {
           "z0": 73.83,
           "z1": 77.83,
           "style": "blank",
           "material": "anodized_metal_cassette",
-          "wall": "#98a0a8"
+          "wall": "#c4cacf"
         }
       ]
     },
     "E": {
       "material": "curtain_wall_spandrel",
-      "base_wall": "#2c3a44",
+      "base_wall": "#38444e",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#323438",
-          "glass": "#18242e",
-          "frame": "#5c5044",
-          "bay_m": 4.0,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#2c3034",
+          "glass": "#1e2a34",
+          "frame": "#6a727a",
+          "bay_m": 4.4,
+          "floor_h_m": 4.4,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.92
         },
         {
           "z0": 6.5,
+          "z1": 7.6,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#444a50"
+        },
+        {
+          "z0": 7.6,
           "z1": 73.83,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#2c3a44",
-          "glass": "#182834",
-          "frame": "#adb4bc",
+          "wall": "#38444e",
+          "glass": "#1e2e3a",
+          "frame": "#aeb4bc",
           "bay_m": 2.2,
           "floor_h_m": 3.5,
-          "win_y0": 0.14,
-          "win_y1": 0.9,
-          "lit_prob": 0.64
+          "win_y0": 0.16,
+          "win_y1": 0.86,
+          "sub_mullions": 0,
+          "lit_prob": 0.62
         },
         {
           "z0": 73.83,
           "z1": 77.83,
           "style": "blank",
           "material": "anodized_metal_cassette",
-          "wall": "#98a0a8"
+          "wall": "#c4cacf"
         }
       ]
     },
     "W": {
       "material": "curtain_wall_spandrel",
-      "base_wall": "#2c3a44",
+      "base_wall": "#38444e",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#323438",
-          "glass": "#18242e",
-          "frame": "#5c5044",
-          "bay_m": 4.0,
-          "floor_h_m": 6.5,
-          "win_y0": 0.05,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#2c3034",
+          "glass": "#1e2a34",
+          "frame": "#6a727a",
+          "bay_m": 4.4,
+          "floor_h_m": 4.4,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.92
         },
         {
           "z0": 6.5,
+          "z1": 7.6,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#444a50"
+        },
+        {
+          "z0": 7.6,
           "z1": 73.83,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
-          "wall": "#2c3a44",
-          "glass": "#182834",
-          "frame": "#adb4bc",
+          "wall": "#38444e",
+          "glass": "#1e2e3a",
+          "frame": "#aeb4bc",
           "bay_m": 2.2,
           "floor_h_m": 3.5,
-          "win_y0": 0.14,
-          "win_y1": 0.9,
-          "lit_prob": 0.64
+          "win_y0": 0.16,
+          "win_y1": 0.86,
+          "sub_mullions": 0,
+          "lit_prob": 0.62
         },
         {
           "z0": 73.83,
           "z1": 77.83,
           "style": "blank",
           "material": "anodized_metal_cassette",
-          "wall": "#98a0a8"
+          "wall": "#c4cacf"
         }
       ]
     },
@@ -232,13 +238,14 @@
     {
       "kind": "cafe",
       "sides": [
-        "N",
-        "E"
+        "E",
+        "N"
       ],
-      "z_bottom": 0.12,
-      "height_m": 2.95,
-      "bay_width_m": 4.8,
-      "offset_m": 0.14
+      "z_bottom": 0.08,
+      "height_m": 3.4,
+      "bay_width_m": 4.4,
+      "offset_m": 0.1,
+      "mix_shutter_cat": true
     }
   ]
 }

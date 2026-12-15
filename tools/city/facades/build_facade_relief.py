@@ -862,10 +862,21 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                     depth = float(preset.get("depth_m", 0.28))
                     width = float(preset.get("width_m", 0.16))
                     v, f = get_bucket(preset.get("color", "#6b655c"), preset.get("rough", 0.35), preset.get("metal", 0.7))
-                    usable_u = max(0.5, u_span - 0.80)
-                    n_ribs = max(2, int(round(usable_u / spacing)))
-                    for i in range(n_ribs + 1):
-                        u_off = -usable_u * 0.5 + usable_u * (i / n_ribs)
+                    # Align 1:1 with the atlas's integer-bay pier boundaries (`k_bays`) so 3D ribs
+                    # NEVER run across window glass!
+                    k_bays = p.get("k_bays")
+                    if k_bays is not None and k_bays >= 1:
+                        n_ribs = int(k_bays)
+                        bay_w = u_span / n_ribs
+                        u_positions = [-u_span * 0.5 + bay_w * i for i in range(n_ribs + 1)]
+                        # Inset outer corner ribs slightly so they sit cleanly on solid wall
+                        u_positions[0] = min(u_positions[0] + max(0.14, width * 0.6), 0.0)
+                        u_positions[-1] = max(u_positions[-1] - max(0.14, width * 0.6), 0.0)
+                    else:
+                        usable_u = max(0.5, u_span - 0.80)
+                        n_ribs = max(2, int(round(usable_u / spacing)))
+                        u_positions = [-usable_u * 0.5 + usable_u * (i / n_ribs) for i in range(n_ribs + 1)]
+                    for u_off in u_positions:
                         for za, zb in _solid_z_runs(c_xy, u_dir, n_dir, u_off, z0, z1, self_bvh, all_bvhs, depth + 0.45):
                             pt_mid = Vector((c_xy.x, c_xy.y, (za + zb) * 0.5)) + u_dir * u_off
                             _append_box(v, f, pt_mid + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, zb - za)
@@ -999,41 +1010,56 @@ def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out
         w_m = float(pl["width_m"])
         off_m = float(pl["offset_m"])
 
-        # Pick the widest ground-anchored panel on each allowed side
+        # Pick the best matching wall panel on each allowed side that covers z_bot..z_bot+h_m
+        # (prefer outermost facade plane, then widest u_span)
         best_by_side = {}
+        z_mid_target = z_bot + h_m * 0.5
         for p in info.get("facade_panels", []):
             if p["side"] not in allowed_sides:
                 continue
-            if p["z_min"] > min_z + 1.2 or p["u_span"] < 3.0:
+            if p["u_span"] < 2.8:
                 continue
+            # Panel must either touch ground or span the requested signboard elevation
+            covers_z = (p["z_min"] - 0.8 <= z_mid_target <= p["z_max"] + 0.6)
+            if not covers_z and p["z_min"] > min_z + 1.2:
+                continue
+            score = (1 if covers_z else 0, round(p["center_xy"].dot(p["normal"]), 1), p["u_span"])
             prev = best_by_side.get(p["side"])
-            if prev is None or p["u_span"] > prev["u_span"]:
-                best_by_side[p["side"]] = p
+            if prev is None or score > prev[0]:
+                best_by_side[p["side"]] = (score, p)
 
-        for p in best_by_side.values():
+        for _, p in best_by_side.values():
             n_dir = p["normal"]
             u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
-            sw = min(w_m, p["u_span"] - 0.6)
+            sw = min(w_m, p["u_span"] - 0.5)
             if sw < 2.2:
                 continue
             self_bvh = bvhs.get(bid)
-            # Check if an overhanging soffit/canopy sits right above the sign; if so, drop cleanly below it!
             z_use = z_bot
+            # Snap forward if a protruding canopy/fascia sits right in front of the wall at z_use
+            base_pt = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5))
             if self_bvh is not None:
-                probe_up = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + n_dir * (off_m + 0.15)
-                loc_u, _, _, dist_u = self_bvh.ray_cast(probe_up, Vector((0.0, 0.0, 1.0)), h_m * 0.75)
-                if loc_u is not None and dist_u < h_m * 0.65:
-                    z_use = max(min_z + 2.2, z_use - (h_m * 0.65 - dist_u) - 0.18)
-            center = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + n_dir * off_m
-            if not _clear_ray(center, n_dir, 1.2, other_bvhs):
+                # Raycast inward from 4.5m in front to find the true outermost solid surface (canopy lip or wall)
+                f_loc, f_n, _, f_d = self_bvh.ray_cast(base_pt + n_dir * 4.5, -n_dir, 4.9)
+                if f_loc is not None and f_n.dot(n_dir) > 0.72 and f_d < 4.55:
+                    base_pt = f_loc
+                else:
+                    # Check if an overhanging soffit/canopy sits right above the sign; if so, drop cleanly below it!
+                    probe_up = base_pt + n_dir * (off_m + 0.15)
+                    loc_u, _, _, dist_u = self_bvh.ray_cast(probe_up, Vector((0.0, 0.0, 1.0)), h_m * 0.75)
+                    if loc_u is not None and dist_u < h_m * 0.65:
+                        z_use = max(min_z + 2.2, z_use - (h_m * 0.65 - dist_u) - 0.18)
+                        base_pt = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5))
+            center = base_pt + n_dir * off_m
+            if not _clear_ray(center + n_dir * 0.04, n_dir, 1.2, other_bvhs):
                 continue
-            # Verify solid wall sits behind left, center, and right of signboard
+            # Verify solid wall/canopy sits behind left, center, and right of signboard
             if self_bvh is not None:
                 sb_checks = [
-                    Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + u_dir * (s * sw * 0.42)
+                    base_pt + u_dir * (s * sw * 0.38)
                     for s in (-1.0, 0.0, 1.0)
                 ]
-                if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.65)) is None or (h - q).length > 0.25 for q in sb_checks):
+                if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.75)) is None or (h - q).length > 0.32 for q in sb_checks):
                     continue
             hw = sw * 0.5
             hh = h_m * 0.5
@@ -1075,12 +1101,29 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
     if not alb_p.exists():
         return [], None
 
-    # 2x2 grid in 2048x1024 (Blender UV: v=0 bottom, v=1 top)
+    # 2 cols x 4 rows in 2048x2048 (Blender UV: v=0 bottom, v=1 top)
     SLOT_UV = {
-        "cafe":         (0.002, 0.502, 0.498, 0.998),
-        "bakery":       (0.502, 0.502, 0.998, 0.998),
-        "noodle_roast": (0.002, 0.002, 0.498, 0.498),
-        "shutter_cat":  (0.502, 0.002, 0.998, 0.498),
+        "cafe":             (0.002, 0.752, 0.498, 0.998),
+        "cafe_shadow":      (0.502, 0.752, 0.998, 0.998),
+        "bakery":           (0.002, 0.502, 0.498, 0.748),
+        "noodle_roast":     (0.502, 0.502, 0.998, 0.748),
+        "pharmacy_sticker": (0.002, 0.252, 0.498, 0.498),
+        "convenience":      (0.502, 0.252, 0.998, 0.498),
+        "shutter_cat":      (0.002, 0.002, 0.498, 0.248),
+        "bank_lobby":       (0.502, 0.002, 0.998, 0.248),
+    }
+    # Strict `shop_kind`-safe variety cycles (enforces "No Twin Neighbors" per hk-comical-shopfronts!)
+    KIND_CYCLES = {
+        "cafe":             ["cafe", "cafe_shadow", "bakery", "cafe_shadow", "cafe", "shutter_cat"],
+        "cafe_shadow":      ["cafe_shadow", "cafe", "bakery", "shutter_cat"],
+        "bakery":           ["bakery", "cafe_shadow", "cafe", "shutter_cat"],
+        "noodle_roast":     ["noodle_roast", "cafe_shadow", "cafe", "shutter_cat"],
+        "pharmacy":         ["pharmacy_sticker", "shutter_cat", "convenience"],
+        "pharmacy_sticker": ["pharmacy_sticker", "shutter_cat", "convenience"],
+        "convenience":      ["convenience", "pharmacy_sticker", "shutter_cat"],
+        "shutter_cat":      ["shutter_cat", "convenience"],
+        "bank_lobby":       ["bank_lobby"],
+        "lobby":            ["bank_lobby"],
     }
 
     verts, faces, uvs = [], [], []
@@ -1096,7 +1139,7 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
 
         for sf in sf_list:
             kind = sf.get("kind", "cafe")
-            u0, v0, u1, v1 = SLOT_UV.get(kind, SLOT_UV["cafe"])
+            cycle = KIND_CYCLES.get(kind, [kind if kind in SLOT_UV else "cafe", "cafe_shadow"])
             allowed_sides = set(sf.get("sides", ["N", "S", "E", "W"]))
             off_m = float(sf.get("offset_m", 0.06))
 
@@ -1168,7 +1211,11 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
                         continue
                     if other_bvhs and not _clear_ray(center + n_dir * 0.08, n_dir, 3.2, other_bvhs):
                         continue
-                    use_uv = SLOT_UV["shutter_cat"] if (n_bays >= 3 and bi == n_bays - 1 and sf.get("mix_shutter_cat", True)) else (u0, v0, u1, v1)
+                    if sf.get("mix_shutter_cat", True) and kind not in ("bank_lobby", "lobby") and n_bays >= 3 and bi == n_bays - 1:
+                        slot_name = "shutter_cat"
+                    else:
+                        slot_name = cycle[bi % len(cycle)]
+                    use_uv = SLOT_UV[slot_name]
                     o = len(verts)
                     verts.extend([
                         tuple(center - u_dir * hw - up * hh),
@@ -1197,55 +1244,116 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
 
 
 def _build_v3_ad_panels(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
-    """Mount crisp 'Ads to be added' placeholder quads onto detected protruding 2F-4F
-    billboard/ad-panel faces (and any explicit spec `ad_panels`), ray-snapped strictly
-    to verified solid wall so no ad panel ever floats or overlaps."""
+    """Mount crisp 'Ads to be added' placeholder quads onto BOTH:
+      1) Auto-detected protruding 2F-4F billboard/ad-panel boxes, AND
+      2) Explicit spec-declared `ad_panels` (horizontal podium billboards & tall vertical wall ads),
+    ray-snapped strictly to verified solid wall so no ad panel ever floats or overlaps."""
     alb_p = out_tex_dir / "hk_ads_placeholder_albedo.png"
     emit_p = out_tex_dir / "hk_ads_placeholder_emit.png"
     if not alb_p.exists():
         return [], None
 
+    # 2048x1024 multi-aspect sheet (Blender UV: v=0 bottom, v=1 top):
+    #   landscape (left-top):    0.002..0.498, 0.502..0.998
+    #   wide      (left-bottom): 0.002..0.498, 0.002..0.498 (pre-condensed for 4:1 fascia banners!)
+    #   portrait  (right):       0.502..0.998, 0.002..0.998
+    UV_LANDSCAPE = (0.002, 0.502, 0.498, 0.998)
+    UV_WIDE      = (0.002, 0.002, 0.498, 0.498)
+    UV_PORTRAIT  = (0.502, 0.002, 0.998, 0.998)
+
     verts, faces, uvs = [], [], []
     all_bvhs = list(bvhs.values())
 
-    for bid, info in building_panels.items():
+    def _try_mount_ad(bid: str, n_dir: Vector, wall_pt: Vector, w_m: float, h_m: float, off_m: float):
+        if w_m < 2.2 or h_m < 1.4:
+            return False
+        u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+        hw, hh = w_m * 0.5, h_m * 0.5
+        up = Vector((0.0, 0.0, 1.0))
         self_bvh = bvhs.get(bid)
         other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        if self_bvh is not None:
+            checks = [
+                wall_pt,
+                wall_pt - u_dir * (hw * 0.78) - up * (hh * 0.72),
+                wall_pt + u_dir * (hw * 0.78) - up * (hh * 0.72),
+                wall_pt + u_dir * (hw * 0.78) + up * (hh * 0.72),
+                wall_pt - u_dir * (hw * 0.78) + up * (hh * 0.72),
+            ]
+            if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.65)) is None or (h - q).length > 0.22 for q in checks):
+                return False
+        center = wall_pt + n_dir * off_m
+        if not _clear_ray(center + n_dir * 0.05, n_dir, 0.80, all_bvhs):
+            return False
+        if other_bvhs and not _clear_ray(center + n_dir * 0.08, n_dir, 2.5, other_bvhs):
+            return False
+        aspect = w_m / max(h_m, 0.1)
+        if aspect < 0.82:
+            au0, av0, au1, av1 = UV_PORTRAIT
+        elif aspect >= 2.8:
+            au0, av0, au1, av1 = UV_WIDE
+        else:
+            au0, av0, au1, av1 = UV_LANDSCAPE
+        o = len(verts)
+        verts.extend([
+            tuple(center - u_dir * hw - up * hh),
+            tuple(center + u_dir * hw - up * hh),
+            tuple(center + u_dir * hw + up * hh),
+            tuple(center - u_dir * hw + up * hh),
+        ])
+        faces.append((o, o + 1, o + 2, o + 3))
+        uvs.append([(au0, av0), (au1, av0), (au1, av1), (au0, av1)])
+        return True
+
+    for bid, info in building_panels.items():
+        min_z = info["bounds"][4]
+        sp = specs.get(bid, {})
+
+        # 1) Auto-detected protruding billboard boxes
         for ap in info.get("ad_panels", []):
-            n_dir = ap["normal"]
-            u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
             w_m = ap["u_span"] - 0.30
             h_m = (ap["z_max"] - ap["z_min"]) - 0.24
-            if w_m < 2.2 or h_m < 1.4:
-                continue
             z_mid = (ap["z_min"] + ap["z_max"]) * 0.5
             wall_pt = Vector((ap["center_xy"].x, ap["center_xy"].y, z_mid))
-            hw, hh = w_m * 0.5, h_m * 0.5
-            up = Vector((0.0, 0.0, 1.0))
-            if self_bvh is not None:
-                checks = [
-                    wall_pt,
-                    wall_pt - u_dir * (hw * 0.80) - up * (hh * 0.70),
-                    wall_pt + u_dir * (hw * 0.80) - up * (hh * 0.70),
-                    wall_pt + u_dir * (hw * 0.80) + up * (hh * 0.70),
-                    wall_pt - u_dir * (hw * 0.80) + up * (hh * 0.70),
-                ]
-                if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.55)) is None or (h - q).length > 0.16 for q in checks):
+            _try_mount_ad(bid, ap["normal"], wall_pt, w_m, h_m, 0.08)
+
+        # 2) Explicit spec-declared `ad_panels` (verified against real HK street photos / LandsD sheets)
+        for sap in sp.get("ad_panels", []):
+            target_sides = set(sap.get("sides", [sap["side"]] if "side" in sap else []))
+            az0 = min_z + float(sap.get("z0", 6.0))
+            az1 = min_z + float(sap.get("z1", 14.0))
+            if az1 <= az0 + 1.2:
+                continue
+            u0f = max(0.02, min(0.95, float(sap.get("u0_frac", 0.04))))
+            u1f = max(u0f + 0.05, min(0.98, float(sap.get("u1_frac", 0.96))))
+            off_m = float(sap.get("offset_m", 0.10))
+
+            for sk in sorted(target_sides):
+                # Pick outermost facade panel on this side that overlaps [az0, az1]
+                cands = []
+                for p in info.get("facade_panels", []):
+                    if p["side"] != sk:
+                        continue
+                    ov = min(p["z_max"], az1) - max(p["z_min"], az0)
+                    if ov < 1.5 or p["u_span"] < 3.0:
+                        continue
+                    ext = round(p["center_xy"].dot(p["normal"]), 1)
+                    cands.append((ext, ov, p["u_span"], p))
+                if not cands:
                     continue
-            center = wall_pt + n_dir * 0.07
-            if not _clear_ray(center + n_dir * 0.05, n_dir, 0.80, all_bvhs):
-                continue
-            if other_bvhs and not _clear_ray(center + n_dir * 0.08, n_dir, 2.5, other_bvhs):
-                continue
-            o = len(verts)
-            verts.extend([
-                tuple(center - u_dir * hw - up * hh),
-                tuple(center + u_dir * hw - up * hh),
-                tuple(center + u_dir * hw + up * hh),
-                tuple(center - u_dir * hw + up * hh),
-            ])
-            faces.append((o, o + 1, o + 2, o + 3))
-            uvs.append([(0.002, 0.002), (0.998, 0.002), (0.998, 0.998), (0.002, 0.998)])
+                cands.sort(key=lambda item: (-item[0], -item[1], -item[2]))
+                p = cands[0][3]
+                n_dir = p["normal"]
+                u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+                zb = max(p["z_min"] + 0.16, az0)
+                zt = min(p["z_max"] - 0.16, az1)
+                h_m = zt - zb
+                u_lo = -p["u_span"] * 0.5 + p["u_span"] * u0f
+                u_hi = -p["u_span"] * 0.5 + p["u_span"] * u1f
+                w_m = u_hi - u_lo
+                u_mid = (u_lo + u_hi) * 0.5
+                wall_pt = Vector((p["center_xy"].x, p["center_xy"].y, (zb + zt) * 0.5)) + u_dir * u_mid
+                _try_mount_ad(bid, n_dir, wall_pt, w_m, h_m, off_m)
 
     if not faces:
         return [], None

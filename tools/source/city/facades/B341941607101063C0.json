@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Pottinger Mid-Rise Commercial",
   "uv_mode": "standard",
-  "podium_h": 5.0,
+  "podium_h": 7.1,
   "default_material": "hk_mosaic_tile",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#cac6bc",
     "trim": "#cac6bc",
-    "podium_trim": "#4a4844",
+    "podium_trim": "#d4cec2",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -26,7 +26,7 @@
   "swatch_materials": {
     "blank": "hk_mosaic_tile",
     "trim": "hk_mosaic_tile",
-    "podium_trim": "granite_ashlar",
+    "podium_trim": "precast_stone",
     "roof": "painted_concrete",
     "duct": "painted_concrete",
     "soffit": "painted_concrete",
@@ -41,7 +41,22 @@
     "ac_density": 0
   },
   "relief_presets": [],
-  "signboards": [],
+  "signboards": [
+    {
+      "zh": "仁濟大藥房",
+      "en": "Yan Chai Dispensary",
+      "bg": "#185e42",
+      "fg": "#ffe596",
+      "style": "fascia",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 4.2,
+      "height_m": 1.0,
+      "width_m": 5.4,
+      "offset_m": 0.14
+    }
+  ],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B341941607101063C0.png"
   ],
@@ -54,175 +69,212 @@
   "sides": {
     "N": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#cac6bc",
+      "base_wall": "#dbd5c8",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.1,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#3c3834",
+          "glass": "#1e262c",
+          "frame": "#5c544c",
+          "bay_m": 3.3,
+          "floor_h_m": 4.0,
+          "win_y0": 0.05,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 43.51,
+          "z0": 6.1,
+          "z1": 7.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#dbd5c8"
+        },
+        {
+          "z0": 7.1,
+          "z1": 43.5,
           "style": "punched_office",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc",
-          "glass": "#1e2a30",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
+          "wall": "#dbd5c8",
+          "glass": "#222e36",
+          "frame": "#52585e",
+          "bay_m": 2.2,
           "floor_h_m": 3.3,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.16,
+          "lit_prob": 0.56
         },
         {
-          "z0": 43.51,
+          "z0": 43.5,
           "z1": 47.01,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc"
+          "wall": "#d4cec2"
         }
       ]
     },
     "S": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#cac6bc",
+      "base_wall": "#dbd5c8",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.1,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#3c3834",
+          "glass": "#1e262c",
+          "frame": "#5c544c",
+          "bay_m": 3.3,
+          "floor_h_m": 4.0,
+          "win_y0": 0.05,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 43.51,
+          "z0": 6.1,
+          "z1": 7.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#dbd5c8"
+        },
+        {
+          "z0": 7.1,
+          "z1": 43.5,
           "style": "punched_office",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc",
-          "glass": "#1e2a30",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
+          "wall": "#dbd5c8",
+          "glass": "#222e36",
+          "frame": "#52585e",
+          "bay_m": 2.2,
           "floor_h_m": 3.3,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.16,
+          "lit_prob": 0.56
         },
         {
-          "z0": 43.51,
+          "z0": 43.5,
           "z1": 47.01,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc"
+          "wall": "#d4cec2"
         }
       ]
     },
     "E": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#cac6bc",
+      "base_wall": "#dbd5c8",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.1,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#3c3834",
+          "glass": "#1e262c",
+          "frame": "#5c544c",
+          "bay_m": 3.3,
+          "floor_h_m": 4.0,
+          "win_y0": 0.05,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 43.51,
+          "z0": 6.1,
+          "z1": 7.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#dbd5c8"
+        },
+        {
+          "z0": 7.1,
+          "z1": 43.5,
           "style": "punched_office",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc",
-          "glass": "#1e2a30",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
+          "wall": "#dbd5c8",
+          "glass": "#222e36",
+          "frame": "#52585e",
+          "bay_m": 2.2,
           "floor_h_m": 3.3,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.16,
+          "lit_prob": 0.56
         },
         {
-          "z0": 43.51,
+          "z0": 43.5,
           "z1": 47.01,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc"
+          "wall": "#d4cec2"
         }
       ]
     },
     "W": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#cac6bc",
+      "base_wall": "#dbd5c8",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.1,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#3c3834",
+          "glass": "#1e262c",
+          "frame": "#5c544c",
+          "bay_m": 3.3,
+          "floor_h_m": 4.0,
+          "win_y0": 0.05,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 43.51,
+          "z0": 6.1,
+          "z1": 7.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#dbd5c8"
+        },
+        {
+          "z0": 7.1,
+          "z1": 43.5,
           "style": "punched_office",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc",
-          "glass": "#1e2a30",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
+          "wall": "#dbd5c8",
+          "glass": "#222e36",
+          "frame": "#52585e",
+          "bay_m": 2.2,
           "floor_h_m": 3.3,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.16,
+          "lit_prob": 0.56
         },
         {
-          "z0": 43.51,
+          "z0": 43.5,
           "z1": 47.01,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#cac6bc"
+          "wall": "#d4cec2"
         }
       ]
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "pharmacy",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 0.08,
+      "height_m": 3.2,
+      "bay_width_m": 3.3,
+      "offset_m": 0.08,
+      "mix_shutter_cat": false
+    }
+  ]
 }

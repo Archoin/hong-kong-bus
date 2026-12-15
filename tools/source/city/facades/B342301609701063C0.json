@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Connaught Terracotta Ribbon Office",
   "uv_mode": "standard",
-  "podium_h": 5.0,
+  "podium_h": 7.4,
   "default_material": "precast_stone",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -49,13 +49,12 @@
       "fg": "#ffffff",
       "style": "fascia",
       "sides": [
-        "N",
         "E"
       ],
-      "z_bottom": 3.5,
+      "z_bottom": 4.4,
       "height_m": 1.05,
-      "width_m": 4.8,
-      "offset_m": 0.22
+      "width_m": 4.4,
+      "offset_m": 0.18
     }
   ],
   "references": [
@@ -71,36 +70,41 @@
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#a87c6e",
+      "base_wall": "#9c5e46",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#2c2826",
+          "glass": "#1e282e",
+          "frame": "#5a463c",
+          "bay_m": 2.6,
+          "floor_h_m": 4.2,
+          "win_y0": 0.05,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 6.5,
+          "z1": 7.4,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#8e543e"
+        },
+        {
+          "z0": 7.4,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#a87c6e",
-          "glass": "#1c322c",
-          "frame": "#4a4e52",
-          "bay_m": 2.2,
+          "wall": "#9c5e46",
+          "glass": "#1e2e34",
+          "frame": "#4c3e36",
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
           "lit_prob": 0.58
         },
         {
@@ -108,42 +112,47 @@
           "z1": 51.22,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#a87c6e"
+          "wall": "#945842"
         }
       ]
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#a87c6e",
+      "base_wall": "#9c5e46",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#2c2826",
+          "glass": "#1e282e",
+          "frame": "#5a463c",
+          "bay_m": 2.6,
+          "floor_h_m": 4.2,
+          "win_y0": 0.05,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 6.5,
+          "z1": 7.4,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#8e543e"
+        },
+        {
+          "z0": 7.4,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#a87c6e",
-          "glass": "#1c322c",
-          "frame": "#4a4e52",
-          "bay_m": 2.2,
+          "wall": "#9c5e46",
+          "glass": "#1e2e34",
+          "frame": "#4c3e36",
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
           "lit_prob": 0.58
         },
         {
@@ -151,42 +160,47 @@
           "z1": 51.22,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#a87c6e"
+          "wall": "#945842"
         }
       ]
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#a87c6e",
+      "base_wall": "#9c5e46",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#2c2826",
+          "glass": "#1e282e",
+          "frame": "#5a463c",
+          "bay_m": 2.6,
+          "floor_h_m": 4.2,
+          "win_y0": 0.05,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 6.5,
+          "z1": 7.4,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#8e543e"
+        },
+        {
+          "z0": 7.4,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#a87c6e",
-          "glass": "#1c322c",
-          "frame": "#4a4e52",
-          "bay_m": 2.2,
+          "wall": "#9c5e46",
+          "glass": "#1e2e34",
+          "frame": "#4c3e36",
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
           "lit_prob": 0.58
         },
         {
@@ -194,42 +208,47 @@
           "z1": 51.22,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#a87c6e"
+          "wall": "#945842"
         }
       ]
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#a87c6e",
+      "base_wall": "#9c5e46",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 6.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
-          "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "wall": "#2c2826",
+          "glass": "#1e282e",
+          "frame": "#5a463c",
+          "bay_m": 2.6,
+          "floor_h_m": 4.2,
+          "win_y0": 0.05,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 6.5,
+          "z1": 7.4,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#8e543e"
+        },
+        {
+          "z0": 7.4,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#a87c6e",
-          "glass": "#1c322c",
-          "frame": "#4a4e52",
-          "bay_m": 2.2,
+          "wall": "#9c5e46",
+          "glass": "#1e2e34",
+          "frame": "#4c3e36",
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
           "lit_prob": 0.58
         },
         {
@@ -237,7 +256,7 @@
           "z1": 51.22,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#a87c6e"
+          "wall": "#945842"
         }
       ]
     }
@@ -246,13 +265,13 @@
     {
       "kind": "bakery",
       "sides": [
-        "N",
         "E"
       ],
-      "z_bottom": 0.12,
-      "height_m": 2.95,
-      "bay_width_m": 4.6,
-      "offset_m": 0.14
+      "z_bottom": 0.08,
+      "height_m": 3.2,
+      "bay_width_m": 2.6,
+      "offset_m": 0.08,
+      "mix_shutter_cat": false
     }
   ]
 }

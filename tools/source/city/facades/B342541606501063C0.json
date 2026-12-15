@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Stepped Ivory Institutional Office",
   "uv_mode": "standard",
-  "podium_h": 5.0,
+  "podium_h": 5.3,
   "default_material": "precast_stone",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#e4ded2",
     "trim": "#e4ded2",
-    "podium_trim": "#4a4844",
+    "podium_trim": "#e4dfd2",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -49,13 +49,13 @@
       "fg": "#fff2cc",
       "style": "fascia",
       "sides": [
-        "N",
-        "E"
+        "E",
+        "S"
       ],
-      "z_bottom": 3.6,
-      "height_m": 1.15,
-      "width_m": 5.8,
-      "offset_m": 0.24
+      "z_bottom": 4.1,
+      "height_m": 0.9,
+      "width_m": 5.6,
+      "offset_m": 0.16
     }
   ],
   "references": [
@@ -71,173 +71,341 @@
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#e4ded2",
+      "base_wall": "#e4dfd2",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.0,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#343230",
+          "glass": "#1e262c",
+          "frame": "#5a544c",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.0,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 39.87,
+          "z0": 4.0,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 5.3,
+          "z1": 8.8,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2830",
+          "frame": "#4c4a46",
+          "bay_m": 3.2,
+          "floor_h_m": 3.5,
+          "win_y0": 0.12,
+          "win_y1": 0.86,
+          "lit_prob": 0.8
+        },
+        {
+          "z0": 8.8,
+          "z1": 25.2,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#e4ded2",
-          "glass": "#1e262c",
-          "frame": "#4a4e52",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
           "bay_m": 2.4,
-          "floor_h_m": 3.6,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.22,
+          "lit_prob": 0.56
         },
         {
-          "z0": 39.87,
+          "z0": 25.2,
+          "z1": 26.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 26.5,
+          "z1": 39.8,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
+          "bay_m": 2.4,
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.2,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 39.8,
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#e4ded2"
+          "wall": "#dcd7ca"
         }
       ]
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#e4ded2",
+      "base_wall": "#e4dfd2",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.0,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#343230",
+          "glass": "#1e262c",
+          "frame": "#5a544c",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.0,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 39.87,
+          "z0": 4.0,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 5.3,
+          "z1": 8.8,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2830",
+          "frame": "#4c4a46",
+          "bay_m": 3.2,
+          "floor_h_m": 3.5,
+          "win_y0": 0.12,
+          "win_y1": 0.86,
+          "lit_prob": 0.8
+        },
+        {
+          "z0": 8.8,
+          "z1": 25.2,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#e4ded2",
-          "glass": "#1e262c",
-          "frame": "#4a4e52",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
           "bay_m": 2.4,
-          "floor_h_m": 3.6,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.22,
+          "lit_prob": 0.56
         },
         {
-          "z0": 39.87,
+          "z0": 25.2,
+          "z1": 26.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 26.5,
+          "z1": 39.8,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
+          "bay_m": 2.4,
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.2,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 39.8,
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#e4ded2"
+          "wall": "#dcd7ca"
         }
       ]
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#e4ded2",
+      "base_wall": "#e4dfd2",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.0,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#343230",
+          "glass": "#1e262c",
+          "frame": "#5a544c",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.0,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 39.87,
+          "z0": 4.0,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 5.3,
+          "z1": 8.8,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2830",
+          "frame": "#4c4a46",
+          "bay_m": 3.2,
+          "floor_h_m": 3.5,
+          "win_y0": 0.12,
+          "win_y1": 0.86,
+          "lit_prob": 0.8
+        },
+        {
+          "z0": 8.8,
+          "z1": 25.2,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#e4ded2",
-          "glass": "#1e262c",
-          "frame": "#4a4e52",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
           "bay_m": 2.4,
-          "floor_h_m": 3.6,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.22,
+          "lit_prob": 0.56
         },
         {
-          "z0": 39.87,
+          "z0": 25.2,
+          "z1": 26.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 26.5,
+          "z1": 39.8,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
+          "bay_m": 2.4,
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.2,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 39.8,
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#e4ded2"
+          "wall": "#dcd7ca"
         }
       ]
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#e4ded2",
+      "base_wall": "#e4dfd2",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.0,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#343230",
+          "glass": "#1e262c",
+          "frame": "#5a544c",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.0,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
-          "z1": 39.87,
+          "z0": 4.0,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 5.3,
+          "z1": 8.8,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2830",
+          "frame": "#4c4a46",
+          "bay_m": 3.2,
+          "floor_h_m": 3.5,
+          "win_y0": 0.12,
+          "win_y1": 0.86,
+          "lit_prob": 0.8
+        },
+        {
+          "z0": 8.8,
+          "z1": 25.2,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#e4ded2",
-          "glass": "#1e262c",
-          "frame": "#4a4e52",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
           "bay_m": 2.4,
-          "floor_h_m": 3.6,
-          "win_y0": 0.24,
-          "win_y1": 0.84,
-          "win_x_margin": 0.18,
-          "sub_mullions": 0,
-          "lit_prob": 0.58
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.22,
+          "lit_prob": 0.56
         },
         {
-          "z0": 39.87,
+          "z0": 25.2,
+          "z1": 26.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#e4dfd2"
+        },
+        {
+          "z0": 26.5,
+          "z1": 39.8,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#e4dfd2",
+          "glass": "#1e2a32",
+          "frame": "#54585c",
+          "bay_m": 2.4,
+          "floor_h_m": 3.3,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "win_x_margin": 0.2,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 39.8,
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#e4ded2"
+          "wall": "#dcd7ca"
         }
       ]
     }
@@ -246,13 +414,14 @@
     {
       "kind": "cafe",
       "sides": [
-        "N",
-        "E"
+        "E",
+        "S"
       ],
-      "z_bottom": 0.12,
-      "height_m": 2.95,
-      "bay_width_m": 4.6,
-      "offset_m": 0.14
+      "z_bottom": 0.08,
+      "height_m": 3.2,
+      "bay_width_m": 3.8,
+      "offset_m": 0.1,
+      "mix_shutter_cat": true
     }
   ]
 }

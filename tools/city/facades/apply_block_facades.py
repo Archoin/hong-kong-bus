@@ -161,9 +161,20 @@ def prune_floating_survey_stubs(obj, min_z: float, max_z: float, is_skirt: list[
         cz0, cz1 = min(zs), max(zs)
         c_h = cz1 - cz0
         c_xy = max(max(xs) - min(xs), max(ys) - min(ys))
-        # Strict criteria: genuinely disconnected small mid-air box/stub (<= 24 tris)
-        # that does NOT touch ground and does NOT reach roof!
-        if len(comp) <= 24 and cz0 > min_z + 1.5 and cz1 < max_z - 5.0 and c_h < 5.5 and c_xy < 5.5:
+        # Strict criteria for disconnected photogrammetry debris (welded-safe: zero holes in main shell!):
+        #   A) Small mid-air floating boxes / rooftop fin scraps (<= 24 tris)
+        #   B) Disconnected protruding vertical photogrammetry sign boards (<= 20 tris, narrow XY)
+        #   C) Paper-thin broken canopy slivers (<= 6 tris, height < 0.8m)
+        is_small_box = (
+            len(comp) <= 24 and cz0 > min_z + 1.5 and cz1 < max_z - 3.0 and c_h < 5.5 and c_xy < 5.5
+        )
+        is_vert_sign_stub = (
+            len(comp) <= 20 and cz0 > min_z + 6.0 and cz1 < max_z - 10.0 and c_xy < 4.5 and 5.5 <= c_h < 22.0
+        )
+        is_thin_sliver = (
+            len(comp) <= 6 and cz0 > min_z + 1.5 and c_h < 0.85
+        )
+        if is_small_box or is_vert_sign_stub or is_thin_sliver:
             for cf in comp:
                 delete_orig_fis.add(cf[orig_idx_layer])
     bm_w.free()
@@ -198,7 +209,11 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
 
     # Project into the surveyed tower's own coordinate system. Keep the mesh
     # and the normals returned to the relief builder in world-aligned axes.
-    angle = math.radians(b_atlas.get("angle_deg", 0))
+    elev_axes = b_atlas.get("elevation_axes") or {}
+    angle_deg = b_atlas.get("angle_deg")
+    if angle_deg is None:
+        angle_deg = elev_axes.get("angle_deg", 0.0)
+    angle = math.radians(float(angle_deg or 0.0))
     ax = Vector((math.cos(angle), math.sin(angle), 0))
     ay = Vector((-ax.y, ax.x, 0))
     if angle:
@@ -426,13 +441,18 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
         # 1) Pipes, exhaust ducts, narrow L-shaped chases: sparse bounding box & thin effective width
         elif fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
             cls = "duct"
-        # 2) Faceted cylindrical/curved structural columns & narrow piers (never wrap windows on round pillars!)
-        elif (max(abs(fx), abs(fy)) < 0.86 and u_span < 3.2) or (u_span < 2.0 and z_span > u_span * 2.4):
+        # 2) Faceted cylindrical/curved structural columns & narrow trim cheeks (never wrap windows on round pillars!)
+        #    Note: allow cardinal-aligned tall glass bays between 3D fins (u_span >= 1.25m, z_span >= 6m, align >= 0.92).
+        elif (
+            (max(abs(fx), abs(fy)) < 0.88 and u_span < 3.2)
+            or (u_span < 1.15)
+            or (u_span < 1.95 and z_span > u_span * 2.4 and not (max(abs(fx), abs(fy)) >= 0.92 and u_span >= 1.25 and z_span >= 6.0 and area_sum >= 10.0))
+        ):
             cls = "podium_trim" if avg_z_local < podium_h else "trim"
         # 3) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
-        elif (not is_ground_shop) and (z_span < 2.65 or u_span < 1.8 or area_sum < 6.5 or eff_thick < 1.35):
+        elif (not is_ground_shop) and (z_span < 2.65 or u_span < 1.25 or area_sum < 6.5 or eff_thick < 1.20):
             cls = "podium_trim" if avg_z_local < podium_h else "trim"
-        # 3) Explicit blank side in building spec
+        # 3b) Explicit blank side in building spec
         elif b_atlas["sides"][side] == b_atlas["swatches"]["blank"]:
             cls = "blank"
         else:
@@ -457,6 +477,12 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                 cls = f"side:{side}"
                 u_mid = (pu_min + pu_max) * 0.5
                 c_xy = Vector((nh.x * d_plane + tx * u_mid, nh.y * d_plane + ty * u_mid, 0.0))
+                side_bay_info = b_atlas.get("side_bays", {}).get(side)
+                k_bays = None
+                if side_bay_info is not None:
+                    ref_w_m, ref_n_bays = float(side_bay_info[0]), max(1, int(side_bay_info[1]))
+                    bay_w_m = ref_w_m / ref_n_bays
+                    k_bays = max(1, min(ref_n_bays, int(round(u_span / max(bay_w_m, 0.5)))))
                 facade_panels.append({
                     "side": side,
                     "normal": nh.copy(),
@@ -466,9 +492,38 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs, 
                     "z_min": pz_min,
                     "z_max": pz_max,
                     "area": area_sum,
+                    "k_bays": k_bays,
                 })
 
         for fi in island:
+            if cls.startswith("side:") and (other_bvhs or self_bvh is not None):
+                # Per-polygon occlusion check: even on a tall partially-exposed island,
+                # mask any individual polygon buried directly behind a neighbor building or
+                # protruding self-podium/column so windows never bleed into solid overlaps.
+                poly = mesh.polygons[fi]
+                c_pt = poly.center
+                p_n = poly.normal
+                pts_chk = [c_pt]
+                for vi in poly.vertices[:2]:
+                    pts_chk.append(c_pt.lerp(mesh.vertices[vi].co, 0.45))
+                occ_hits = 0
+                for q in pts_chk:
+                    orig = q + p_n * 0.14
+                    hit_n = False
+                    for obvh in other_bvhs:
+                        loc, _, _, dist = obvh.ray_cast(orig, p_n, 1.35)
+                        if loc is not None and dist <= 1.35:
+                            hit_n = True
+                            break
+                    if not hit_n and self_bvh is not None:
+                        loc, _, _, dist = self_bvh.ray_cast(orig, p_n, 0.75)
+                        if loc is not None and dist <= 0.75:
+                            hit_n = True
+                    if hit_n:
+                        occ_hits += 1
+                if occ_hits == len(pts_chk):
+                    face_class[fi] = "podium_trim" if (c_pt.z - min_z) < podium_h else "blank"
+                    continue
             face_class[fi] = cls
             if cls.startswith("side:"):
                 face_island_u[fi] = (tx, ty, pu_min, pu_max)

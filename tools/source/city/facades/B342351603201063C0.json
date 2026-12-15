@@ -5,7 +5,7 @@
   "role": "utility",
   "name": "Des Voeux Street Kiosk & Entrance",
   "uv_mode": "standard",
-  "podium_h": 4.03,
+  "podium_h": 4.0,
   "default_material": "granite_ashlar",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -15,9 +15,9 @@
     ]
   },
   "swatches": {
-    "blank": "#505c58",
+    "blank": "#3c5450",
     "trim": "#505c58",
-    "podium_trim": "#4a4844",
+    "podium_trim": "#3c5450",
     "roof": "#96928a",
     "duct": "#72767a",
     "soffit": "#9a9892",
@@ -49,13 +49,13 @@
       "fg": "#ffe066",
       "style": "fascia",
       "sides": [
-        "S",
-        "E"
+        "W",
+        "S"
       ],
-      "z_bottom": 2.6,
+      "z_bottom": 2.75,
       "height_m": 0.82,
       "width_m": 4.2,
-      "offset_m": 0.18
+      "offset_m": 0.14
     }
   ],
   "references": [
@@ -70,82 +70,82 @@
   "sides": {
     "S": {
       "material": "granite_ashlar",
-      "base_wall": "#505c58",
+      "base_wall": "#3c5450",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.5300000000000002,
+          "z1": 3.53,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#505c58",
-          "glass": "#1e282e",
-          "frame": "#3e4244",
-          "bay_m": 3.4,
-          "floor_h_m": 3.5300000000000002,
-          "win_y0": 0.08,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#3c5450",
+          "glass": "#1e2c32",
+          "frame": "#5a6a68",
+          "bay_m": 4.0,
+          "floor_h_m": 3.53,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.92
         },
         {
-          "z0": 3.5300000000000002,
-          "z1": 4.03,
+          "z0": 3.53,
+          "z1": 4.04,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c4c0b6"
+          "wall": "#c8c4bc"
         }
       ]
     },
     "E": {
       "material": "granite_ashlar",
-      "base_wall": "#505c58",
+      "base_wall": "#3c5450",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.5300000000000002,
+          "z1": 3.53,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#505c58",
-          "glass": "#1e282e",
-          "frame": "#3e4244",
-          "bay_m": 3.4,
-          "floor_h_m": 3.5300000000000002,
-          "win_y0": 0.08,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#3c5450",
+          "glass": "#1e2c32",
+          "frame": "#5a6a68",
+          "bay_m": 4.0,
+          "floor_h_m": 3.53,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.92
         },
         {
-          "z0": 3.5300000000000002,
-          "z1": 4.03,
+          "z0": 3.53,
+          "z1": 4.04,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c4c0b6"
+          "wall": "#c8c4bc"
         }
       ]
     },
     "W": {
       "material": "granite_ashlar",
-      "base_wall": "#505c58",
+      "base_wall": "#3c5450",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.5300000000000002,
+          "z1": 3.53,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#505c58",
-          "glass": "#1e282e",
-          "frame": "#3e4244",
-          "bay_m": 3.4,
-          "floor_h_m": 3.5300000000000002,
-          "win_y0": 0.08,
-          "win_y1": 0.78,
-          "lit_prob": 0.9
+          "wall": "#3c5450",
+          "glass": "#1e2c32",
+          "frame": "#5a6a68",
+          "bay_m": 4.0,
+          "floor_h_m": 3.53,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.92
         },
         {
-          "z0": 3.5300000000000002,
-          "z1": 4.03,
+          "z0": 3.53,
+          "z1": 4.04,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c4c0b6"
+          "wall": "#c8c4bc"
         }
       ]
     },
@@ -156,15 +156,15 @@
   "allow_windows": true,
   "comical_shopfronts": [
     {
-      "kind": "shutter_cat",
+      "kind": "convenience",
       "sides": [
-        "S",
-        "E"
+        "W",
+        "S"
       ],
-      "z_bottom": 0.08,
-      "height_m": 2.35,
+      "z_bottom": 0.06,
+      "height_m": 2.4,
       "bay_width_m": 4.0,
-      "offset_m": 0.12,
+      "offset_m": 0.08,
       "mix_shutter_cat": false
     }
   ]

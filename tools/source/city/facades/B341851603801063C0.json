@@ -5,7 +5,7 @@
   "role": "regular",
   "name": "Des Voeux Granite & Glass Office",
   "uv_mode": "standard",
-  "podium_h": 5.0,
+  "podium_h": 8.4,
   "default_material": "granite_ashlar",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -54,175 +54,218 @@
   "sides": {
     "N": {
       "material": "granite_ashlar",
-      "base_wall": "#8a827a",
+      "base_wall": "#6e6c68",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 7.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#383634",
+          "glass": "#1e2a32",
+          "frame": "#5c5854",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.2,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 7.5,
+          "z1": 8.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#706e6a"
+        },
+        {
+          "z0": 8.4,
           "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
-          "wall": "#8a827a",
-          "glass": "#1c2a34",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
-          "floor_h_m": 3.5,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
-          "lit_prob": 0.58
+          "wall": "#6e6c68",
+          "glass": "#1e2c34",
+          "frame": "#585c60",
+          "bay_m": 2.5,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.56
         },
         {
           "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
-          "wall": "#8a827a"
+          "wall": "#666460"
         }
       ]
     },
     "S": {
       "material": "granite_ashlar",
-      "base_wall": "#8a827a",
+      "base_wall": "#6e6c68",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 7.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#383634",
+          "glass": "#1e2a32",
+          "frame": "#5c5854",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.2,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 7.5,
+          "z1": 8.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#706e6a"
+        },
+        {
+          "z0": 8.4,
           "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
-          "wall": "#8a827a",
-          "glass": "#1c2a34",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
-          "floor_h_m": 3.5,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
-          "lit_prob": 0.58
+          "wall": "#6e6c68",
+          "glass": "#1e2c34",
+          "frame": "#585c60",
+          "bay_m": 2.5,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.56
         },
         {
           "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
-          "wall": "#8a827a"
+          "wall": "#666460"
         }
       ]
     },
     "E": {
       "material": "granite_ashlar",
-      "base_wall": "#8a827a",
+      "base_wall": "#6e6c68",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 7.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#383634",
+          "glass": "#1e2a32",
+          "frame": "#5c5854",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.2,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 7.5,
+          "z1": 8.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#706e6a"
+        },
+        {
+          "z0": 8.4,
           "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
-          "wall": "#8a827a",
-          "glass": "#1c2a34",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
-          "floor_h_m": 3.5,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
-          "lit_prob": 0.58
+          "wall": "#6e6c68",
+          "glass": "#1e2c34",
+          "frame": "#585c60",
+          "bay_m": 2.5,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.56
         },
         {
           "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
-          "wall": "#8a827a"
+          "wall": "#666460"
         }
       ]
     },
     "W": {
       "material": "granite_ashlar",
-      "base_wall": "#8a827a",
+      "base_wall": "#6e6c68",
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 7.5,
           "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#484440",
-          "glass": "#1c262e",
-          "frame": "#5a5652",
+          "wall": "#383634",
+          "glass": "#1e2a32",
+          "frame": "#5c5854",
           "bay_m": 3.8,
-          "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.86
+          "floor_h_m": 4.2,
+          "win_y0": 0.04,
+          "win_y1": 0.86,
+          "lit_prob": 0.9
         },
         {
-          "z0": 5.0,
+          "z0": 7.5,
+          "z1": 8.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#706e6a"
+        },
+        {
+          "z0": 8.4,
           "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
-          "wall": "#8a827a",
-          "glass": "#1c2a34",
-          "frame": "#4a4e52",
-          "bay_m": 2.4,
-          "floor_h_m": 3.5,
-          "win_y0": 0.12,
-          "win_y1": 0.9,
-          "win_x_margin": 0.08,
-          "sub_mullions": 1,
-          "lit_prob": 0.58
+          "wall": "#6e6c68",
+          "glass": "#1e2c34",
+          "frame": "#585c60",
+          "bay_m": 2.5,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.56
         },
         {
           "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
-          "wall": "#8a827a"
+          "wall": "#666460"
         }
       ]
     }
-  }
+  },
+  "comical_shopfronts": [
+    {
+      "kind": "convenience",
+      "sides": [
+        "E"
+      ],
+      "z_bottom": 0.08,
+      "height_m": 3.2,
+      "bay_width_m": 3.8,
+      "offset_m": 0.1,
+      "mix_shutter_cat": true
+    }
+  ],
+  "ad_panels": [
+    {
+      "side": "S",
+      "z0": 16.0,
+      "z1": 45.0,
+      "u0_frac": 0.55,
+      "u1_frac": 0.92,
+      "offset_m": 0.14
+    }
+  ]
 }
