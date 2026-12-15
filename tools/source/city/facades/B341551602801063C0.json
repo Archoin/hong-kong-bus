@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#c8b8a4",
-    "trim": "#c8b8a4",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#ccbeaa",
+    "trim": "#ccbeaa",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -41,6 +41,7 @@
     "ac_density": 0
   },
   "relief_presets": [],
+  "signboards": [],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B341551602801063C0.png"
   ],
@@ -48,12 +49,12 @@
     "street": "Pottinger Street",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#c8b8a4",
+      "base_wall": "#ccbeaa",
       "zones": [
         {
           "z0": 0.0,
@@ -65,32 +66,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "善心西餅",
-            "en": "Maysin Bakery",
-            "bg": "#8a2230",
-            "fg": "#ffe6a8",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4",
+          "wall": "#ccbeaa",
           "glass": "#222c32",
           "frame": "#4a4e52",
           "bay_m": 2.4,
           "floor_h_m": 3.2,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -99,13 +91,13 @@
           "z1": 24.26,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4"
+          "wall": "#ccbeaa"
         }
       ]
     },
     "S": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#c8b8a4",
+      "base_wall": "#ccbeaa",
       "zones": [
         {
           "z0": 0.0,
@@ -117,32 +109,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "善心西餅",
-            "en": "Maysin Bakery",
-            "bg": "#8a2230",
-            "fg": "#ffe6a8",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4",
+          "wall": "#ccbeaa",
           "glass": "#222c32",
           "frame": "#4a4e52",
           "bay_m": 2.4,
           "floor_h_m": 3.2,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -151,13 +134,13 @@
           "z1": 24.26,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4"
+          "wall": "#ccbeaa"
         }
       ]
     },
     "E": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#c8b8a4",
+      "base_wall": "#ccbeaa",
       "zones": [
         {
           "z0": 0.0,
@@ -169,32 +152,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "善心西餅",
-            "en": "Maysin Bakery",
-            "bg": "#8a2230",
-            "fg": "#ffe6a8",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4",
+          "wall": "#ccbeaa",
           "glass": "#222c32",
           "frame": "#4a4e52",
           "bay_m": 2.4,
           "floor_h_m": 3.2,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -203,13 +177,13 @@
           "z1": 24.26,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4"
+          "wall": "#ccbeaa"
         }
       ]
     },
     "W": {
       "material": "hk_mosaic_tile",
-      "base_wall": "#c8b8a4",
+      "base_wall": "#ccbeaa",
       "zones": [
         {
           "z0": 0.0,
@@ -221,32 +195,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "善心西餅",
-            "en": "Maysin Bakery",
-            "bg": "#8a2230",
-            "fg": "#ffe6a8",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4",
+          "wall": "#ccbeaa",
           "glass": "#222c32",
           "frame": "#4a4e52",
           "bay_m": 2.4,
           "floor_h_m": 3.2,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -255,7 +220,7 @@
           "z1": 24.26,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#c8b8a4"
+          "wall": "#ccbeaa"
         }
       ]
     }

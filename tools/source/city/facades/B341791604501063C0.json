@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#b4b2aa",
-    "trim": "#b4b2aa",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#b8b6ae",
+    "trim": "#b8b6ae",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -41,6 +41,7 @@
     "ac_density": 0
   },
   "relief_presets": [],
+  "signboards": [],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B341791604501063C0.png"
   ],
@@ -48,12 +49,12 @@
     "street": "Des Voeux Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#b4b2aa",
+      "base_wall": "#b8b6ae",
       "zones": [
         {
           "z0": 0.0,
@@ -65,32 +66,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#2b3e52",
-            "fg": "#f6e4be",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 51.31,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#b4b2aa",
+          "wall": "#b8b6ae",
           "glass": "#1e2a34",
           "frame": "#4a4e52",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 1,
           "lit_prob": 0.58
         },
@@ -99,13 +91,13 @@
           "z1": 54.81,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#b4b2aa"
+          "wall": "#b8b6ae"
         }
       ]
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#b4b2aa",
+      "base_wall": "#b8b6ae",
       "zones": [
         {
           "z0": 0.0,
@@ -117,32 +109,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#2b3e52",
-            "fg": "#f6e4be",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 51.31,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#b4b2aa",
+          "wall": "#b8b6ae",
           "glass": "#1e2a34",
           "frame": "#4a4e52",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 1,
           "lit_prob": 0.58
         },
@@ -151,13 +134,13 @@
           "z1": 54.81,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#b4b2aa"
+          "wall": "#b8b6ae"
         }
       ]
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#b4b2aa",
+      "base_wall": "#b8b6ae",
       "zones": [
         {
           "z0": 0.0,
@@ -169,32 +152,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#2b3e52",
-            "fg": "#f6e4be",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 51.31,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#b4b2aa",
+          "wall": "#b8b6ae",
           "glass": "#1e2a34",
           "frame": "#4a4e52",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 1,
           "lit_prob": 0.58
         },
@@ -203,13 +177,13 @@
           "z1": 54.81,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#b4b2aa"
+          "wall": "#b8b6ae"
         }
       ]
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#b4b2aa",
+      "base_wall": "#b8b6ae",
       "zones": [
         {
           "z0": 0.0,
@@ -221,32 +195,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#2b3e52",
-            "fg": "#f6e4be",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 51.31,
           "style": "ribbon",
           "material": "precast_stone",
-          "wall": "#b4b2aa",
+          "wall": "#b8b6ae",
           "glass": "#1e2a34",
           "frame": "#4a4e52",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.08,
           "sub_mullions": 1,
           "lit_prob": 0.58
         },
@@ -255,7 +220,7 @@
           "z1": 54.81,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#b4b2aa"
+          "wall": "#b8b6ae"
         }
       ]
     }

@@ -103,6 +103,7 @@ def gate_build(block: str, ppm: float = 10.0, skip_gi: bool = False):
     # Hard gate: never build if validation fails
     gate_validate(block)
     _run([PY, "tools/city/facades/build_facade_atlas_v3.py", block, "--ppm", str(ppm)], "Gate 3: build compact v3 atlas")
+    _run([PY, "tools/city/facades/build_v3_signboards.py", block], "Gate 3: build crisp high-res signboards")
     _run([
         BLENDER, "--background", "--python-exit-code", "1",
         "--python", "tools/city/build_blocks.py", "--", "--block", block, "--force",
@@ -158,6 +159,16 @@ def gate_qa(block: str, out_sub: str = "qa_v3", baseline_sub: str | None = None,
                 f"<img src='{v3_rel}'></div>"
             )
 
+    street_ref_dir = review_dir / "street_refs"
+    street_imgs = sorted(
+        p for p in (street_ref_dir.glob("*") if street_ref_dir.exists() else [])
+        if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
+    )
+    street_ref_html = "".join(
+        f"<figure><img src='street_refs/{html.escape(p.name)}'><figcaption>{html.escape(p.stem)}</figcaption></figure>"
+        for p in street_imgs
+    )
+
     ref_imgs = sorted(review_dir.glob("ref_sheet_*.png"))
     ref_html = "".join(
         f"<figure><img src='{p.name}'><figcaption>{html.escape(p.stem)}</figcaption></figure>"
@@ -177,7 +188,10 @@ figcaption {{ font-size: 12px; color: #a7b0be; margin-top: 6px; }}
 .pair, .card {{ margin-bottom: 22px; }}
 </style></head><body>
 <h1>Facade Workflow v3 QA — {html.escape(block)}</h1>
-<p>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} · 6 Fixed Godot Forward+ Shots</p>
+<p>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} · 6 Fixed Godot Forward+ Shots + Real HK Street References</p>
+<h2>Real Hong Kong Street Reference Photographs</h2>
+<div class="refs">{street_ref_html or '<p>No street photos in street_refs/ yet.</p>'}</div>
+<h2>Godot 4.6 Forward+ QA Captures</h2>
 {''.join(cards)}
 <h2>LandsD 4-Side Reference Sheets</h2>
 <div class="refs">{ref_html}</div>

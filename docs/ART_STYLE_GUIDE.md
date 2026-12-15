@@ -16,8 +16,9 @@ Our visual identity is an intentional **blend of physically based (PBR) Hong Kon
 
 ### 2. Storefronts & Interiors — Comical, Stylized, Zero-Carved-Geometry
 - **Never waste triangle budgets carving 3D interior rooms.**
-- Present ground-floor storefronts and visible interiors in a **comical, stylized way** (following the locked-in Best-Of Mix in [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md): Sticker-Bombed Glass, Shadow-Puppet Frosted Glass, Paper-Theater 2-Layer Parallax, Roll-Up Shutter Gags with Shop Cats, Sidewalk Spillover Bas-Relief, and Kinetic Exterior Gimmicks).
-- Storefronts should read immediately at bus driving speed with bold bilingual Traditional Chinese + English fascias, humorous visual gags, and vivid color — never dead empty boxes or sterile grey grids.
+- **Never pre-render signage text or comical storefront illustrations into the low-res per-block building atlas.** The per-block building atlas (`<= 4096×4096`) is strictly for architectural wall zones, window openings, spandrels, and frames.
+- Render all **bilingual signage text and comical storefront art** via dedicated high-resolution signboards / 2-tri shopfront quads (`>= 64–128 px/m` or crisp Godot `Label3D` / shared high-res shopfront textures from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md): Sticker-Bombed Glass, Shadow-Puppet Frosted Glass, Paper-Theater 2-Layer Parallax, Roll-Up Shutter Gags with Shop Cats, Sidewalk Spillover Bas-Relief, and Kinetic Exterior Gimmicks).
+- Storefronts should read immediately at bus driving speed with razor-sharp bilingual Traditional Chinese + English fascias, humorous visual gags, and vivid color — never blurry low-res atlas text or dead empty boxes.
 
 ### 3. Textures — Clean, Crisp, Never "Dirty"
 - **Clean architectural surfaces only.** Do **not** add grime, rain streaks, rust stains, soot, chipped paint, or noisy photo grunge just to make surfaces look "real".

@@ -185,6 +185,7 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
     # Pass 2: Connected coplanar vertical islands (shared quantized vertex + dot(n1, n2) > 0.94)
     visited = set()
     face_class = {}
+    face_island_u = {}
     stats = defaultdict(int)
     facade_panels = []
 
@@ -339,6 +340,8 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
 
         for fi in island:
             face_class[fi] = cls
+            if cls.startswith("side:"):
+                face_island_u[fi] = (tx, ty, pu_min, pu_max)
 
     # Pass through the identical projection used for the texture. Adjacent
     # coplanar islands must share a shopfront grid, even on a rotated street.
@@ -364,9 +367,19 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
             s = cls.split(":")[1]
             rkey = b_atlas["sides"][s]
             u0, v0, u1, v1 = rects[rkey]
+            isl_u = face_island_u.get(fi)
+            side_bay_info = b_atlas.get("side_bays", {}).get(s)
             for li in poly.loop_indices:
                 co = mesh.vertices[mesh.loops[li].vertex_index].co
-                if s == "S":
+                if isl_u is not None and side_bay_info is not None:
+                    itx, ity, ipu0, ipu1 = isl_u
+                    u_span_m = max(ipu1 - ipu0, 0.01)
+                    ref_w_m, ref_n_bays = float(side_bay_info[0]), max(1, int(side_bay_info[1]))
+                    bay_w_m = ref_w_m / ref_n_bays
+                    k_bays = max(1, min(ref_n_bays, int(round(u_span_m / max(bay_w_m, 0.5)))))
+                    local_u = max(0.0, min(1.0, (co.x * itx + co.y * ity - ipu0) / u_span_m))
+                    un = local_u * (float(k_bays) / float(ref_n_bays))
+                elif s == "S":
                     un = (co.dot(ax) - min_x) / span_x
                 elif s == "N":
                     un = (max_x - co.dot(ax)) / span_x

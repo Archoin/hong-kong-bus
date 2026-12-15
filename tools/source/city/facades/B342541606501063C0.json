@@ -3,7 +3,7 @@
   "block": "block_5_2",
   "workflow_version": 3,
   "role": "regular",
-  "name": "Stepped Cream Precast Institutional Office",
+  "name": "Stepped Ivory Institutional Office",
   "uv_mode": "standard",
   "podium_h": 5.0,
   "default_material": "precast_stone",
@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#d4cec0",
-    "trim": "#d4cec0",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#e4ded2",
+    "trim": "#e4ded2",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -41,19 +41,37 @@
     "ac_density": 0
   },
   "relief_presets": [],
+  "signboards": [
+    {
+      "zh": "大快意",
+      "en": "Gladwood",
+      "bg": "#c4541c",
+      "fg": "#fff2cc",
+      "style": "fascia",
+      "sides": [
+        "N",
+        "E"
+      ],
+      "z_bottom": 3.6,
+      "height_m": 1.15,
+      "width_m": 5.8,
+      "offset_m": 0.24
+    }
+  ],
   "references": [
-    "captures/facade_review/block_5_2/ref_sheet_B342541606501063C0.png"
+    "captures/facade_review/block_5_2/ref_sheet_B342541606501063C0.png",
+    "captures/facade_review/block_5_2/street_refs/connaught_cgcc_1.jpg"
   ],
   "review": {
     "street": "Connaught Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#d4cec0",
+      "base_wall": "#e4ded2",
       "zones": [
         {
           "z0": 0.0,
@@ -65,32 +83,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "roast",
-          "fascia": {
-            "zh": "港味燒臘",
-            "en": "HK Roast",
-            "bg": "#942420",
-            "fg": "#ffd86e",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 39.87,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d4cec0",
-          "glass": "#222c32",
+          "wall": "#e4ded2",
+          "glass": "#1e262c",
           "frame": "#4a4e52",
-          "bay_m": 2.6,
+          "bay_m": 2.4,
           "floor_h_m": 3.6,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.18,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -99,13 +108,13 @@
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#d4cec0"
+          "wall": "#e4ded2"
         }
       ]
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#d4cec0",
+      "base_wall": "#e4ded2",
       "zones": [
         {
           "z0": 0.0,
@@ -117,32 +126,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "roast",
-          "fascia": {
-            "zh": "港味燒臘",
-            "en": "HK Roast",
-            "bg": "#942420",
-            "fg": "#ffd86e",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 39.87,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d4cec0",
-          "glass": "#222c32",
+          "wall": "#e4ded2",
+          "glass": "#1e262c",
           "frame": "#4a4e52",
-          "bay_m": 2.6,
+          "bay_m": 2.4,
           "floor_h_m": 3.6,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.18,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -151,13 +151,13 @@
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#d4cec0"
+          "wall": "#e4ded2"
         }
       ]
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#d4cec0",
+      "base_wall": "#e4ded2",
       "zones": [
         {
           "z0": 0.0,
@@ -169,32 +169,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "roast",
-          "fascia": {
-            "zh": "港味燒臘",
-            "en": "HK Roast",
-            "bg": "#942420",
-            "fg": "#ffd86e",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 39.87,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d4cec0",
-          "glass": "#222c32",
+          "wall": "#e4ded2",
+          "glass": "#1e262c",
           "frame": "#4a4e52",
-          "bay_m": 2.6,
+          "bay_m": 2.4,
           "floor_h_m": 3.6,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.18,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -203,13 +194,13 @@
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#d4cec0"
+          "wall": "#e4ded2"
         }
       ]
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#d4cec0",
+      "base_wall": "#e4ded2",
       "zones": [
         {
           "z0": 0.0,
@@ -221,32 +212,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "roast",
-          "fascia": {
-            "zh": "港味燒臘",
-            "en": "HK Roast",
-            "bg": "#942420",
-            "fg": "#ffd86e",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.86
         },
         {
           "z0": 5.0,
           "z1": 39.87,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d4cec0",
-          "glass": "#222c32",
+          "wall": "#e4ded2",
+          "glass": "#1e262c",
           "frame": "#4a4e52",
-          "bay_m": 2.6,
+          "bay_m": 2.4,
           "floor_h_m": 3.6,
           "win_y0": 0.24,
           "win_y1": 0.84,
+          "win_x_margin": 0.18,
           "sub_mullions": 0,
           "lit_prob": 0.58
         },
@@ -255,7 +237,7 @@
           "z1": 43.37,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#d4cec0"
+          "wall": "#e4ded2"
         }
       ]
     }

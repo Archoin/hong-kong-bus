@@ -17,10 +17,10 @@
   "swatches": {
     "blank": "#2e3c46",
     "trim": "#2e3c46",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -74,6 +74,23 @@
       "metal": 0.72
     }
   ],
+  "signboards": [
+    {
+      "zh": "海風咖啡",
+      "en": "Harbour Brew",
+      "bg": "#243b52",
+      "fg": "#ffe5a3",
+      "style": "fascia",
+      "sides": [
+        "N",
+        "E"
+      ],
+      "z_bottom": 3.9,
+      "height_m": 1.15,
+      "width_m": 6.0,
+      "offset_m": 0.24
+    }
+  ],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B342201611001063C0.png"
   ],
@@ -81,7 +98,7 @@
     "street": "Connaught Road Central",
     "target": "landmark",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
@@ -99,18 +116,8 @@
           "bay_m": 4.0,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#243b52",
-            "fg": "#ffe5a3",
-            "height_m": 1.15,
-            "top_drop_m": 0.65,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 6.5,
@@ -150,18 +157,8 @@
           "bay_m": 4.0,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#243b52",
-            "fg": "#ffe5a3",
-            "height_m": 1.15,
-            "top_drop_m": 0.65,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 6.5,
@@ -201,18 +198,8 @@
           "bay_m": 4.0,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.68,
-          "lit_prob": 0.9,
-          "comical_shop": "bakery",
-          "fascia": {
-            "zh": "海風咖啡",
-            "en": "Harbour Brew",
-            "bg": "#243b52",
-            "fg": "#ffe5a3",
-            "height_m": 1.15,
-            "top_drop_m": 0.65,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 6.5,

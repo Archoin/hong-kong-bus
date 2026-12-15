@@ -300,20 +300,14 @@ def _draw_side(
                 d_hgt.rectangle([gx0 - 1, wy_top - 1, gx1, wy_bot], fill=165)
 
                 # Recessed glass pane (B=255 -> glass_mask=1.0 for facade_v3.gdshader)
+                # Per docs/ART_STYLE_GUIDE.md: NEVER pre-render shopfront text or comical art
+                # into the low-res building atlas — crisp high-res signage & shopfronts are
+                # mounted as dedicated high-res quads in Layer 2 (build_facade_relief.py).
                 s_id, s_thresh = suite_assignments[bi]
                 d_alb.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=glass_rgb)
                 d_pbr.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=(f255(glass_rough), f255(glass_metal), 255))
                 d_meta.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=(mid, s_id, win_kind_code, s_thresh))
                 d_hgt.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=105)
-
-                # Comical stylized Hong Kong shopfront window art (zero extra triangles!)
-                comical = zone.get("comical_shop")
-                if comical and style in ("shopfront", "retail") and fl == 0 and (gx1 - gx0) >= 12 and (wy_bot - wy_top) >= 14:
-                    _paint_comical_shop_bay(
-                        d_alb, d_pbr, d_meta, d_emit,
-                        gx0, wy_top, gx1 - 1, wy_bot - 1,
-                        comical, bi, rng, mid, s_id, s_thresh,
-                    )
 
                 # Crisp sub-mullions inside wide bays
                 if sub_mullions > 0 and (gx1 - gx0) >= (sub_mullions + 1) * 4:
@@ -324,36 +318,18 @@ def _draw_side(
                         d_meta.line([(sx, wy_top), (sx, wy_bot - 1)], fill=(mid, 0, 0, 0), width=1)
                         d_hgt.line([(sx, wy_top), (sx, wy_bot - 1)], fill=155, width=1)
 
-            # Optional crisp bilingual shopfront fascia band placed cleanly below canopy overhang
+            # Clean architectural fascia color band only (NO low-res baked text in atlas!)
             if style in ("shopfront", "retail", "lobby") and fl == 0 and zone.get("fascia"):
                 fas = zone["fascia"]
-                fas_h_px = max(8, min(fh_px // 3, int(round(float(fas.get("height_m", 1.15)) * ppm))))
-                # Place fascia 0.65m below top of ground floor so projecting soffits never hide it
-                top_drop = int(round(float(fas.get("top_drop_m", 0.55)) * ppm))
+                fas_h_px = max(6, min(fh_px // 3, int(round(float(fas.get("height_m", 1.05)) * ppm))))
+                top_drop = int(round(float(fas.get("top_drop_m", 0.50)) * ppm))
                 fy_f0 = min(fy_bot - fas_h_px - 2, fy_top + top_drop)
                 fy_f1 = fy_f0 + fas_h_px
-                f_bg = hex_rgb(fas.get("bg", "#8a1e2a"))
-                f_fg = hex_rgb(fas.get("fg", "#ffe394"))
+                f_bg = hex_rgb(fas.get("bg", "#4a3c32"))
                 d_alb.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=f_bg)
-                d_pbr.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(f255(0.28), f255(0.08), 0))
+                d_pbr.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(f255(0.32), f255(0.15), 0))
                 d_meta.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(mat_id_u8("anodized_metal_cassette"), 0, 0, 0))
-                d_hgt.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=175)
-                if fas.get("illuminated", True):
-                    d_emit.rectangle([inner_x0 + 1, fy_f0 + 1, inner_x0 + inner_w - 2, fy_f1 - 1], fill=mul_rgb(f_bg, 0.72))
-
-                zh_txt = fas.get("zh", "")
-                en_txt = fas.get("en", "")
-                label = f"{zh_txt}  {en_txt}".strip()
-                if label and fas_h_px >= 10:
-                    f_size = max(9, int(round(fas_h_px * 0.60)))
-                    font = get_font(f_size, fas.get("font", "heiti"))
-                    bbox = d_alb.textbbox((0, 0), label, font=font)
-                    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-                    tx = inner_x0 + max(4, (inner_w - tw) // 2)
-                    ty = fy_f0 + max(1, (fas_h_px - th) // 2 - bbox[1])
-                    d_alb.text((tx, ty), label, fill=f_fg, font=font)
-                    if fas.get("illuminated", True):
-                        d_emit.text((tx, ty), label, fill=f_fg, font=font)
+                d_hgt.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=165)
 
 
 def _paint_comical_shop_bay(
@@ -560,6 +536,7 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
             sw_keys[sw_name] = key
 
         sides_map = {}
+        side_bays = {}
         for sk in ("N", "S", "E", "W"):
             sdef = sp.get("sides", {}).get(sk, {"blank_swatch": True})
             if sdef.get("blank_swatch"):
@@ -569,6 +546,13 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
                 wm, hm = side_dims[(bid, sk)]
                 _draw_side(bid, sk, sdef, alb, pbr, meta, hgt, emit, rects[key], wm, hm, chosen_ppm)
                 sides_map[sk] = key
+                # Record dominant upper-zone bay count for per-island integer-bay UV alignment
+                dom_bay_m = 2.5
+                for z in sdef.get("zones", []):
+                    if z.get("style") not in ("blank", "louvre", "shopfront", "retail", "lobby") and z.get("bay_m"):
+                        dom_bay_m = float(z["bay_m"])
+                        break
+                side_bays[sk] = [round(wm, 2), max(1, int(round(wm / max(dom_bay_m, 1.0))))]
 
         b_layout[bid] = {
             "uv_mode": sp.get("uv_mode", "standard"),
@@ -576,6 +560,7 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
             "elevation_axes": sp.get("elevation_axes"),
             "swatches": sw_keys,
             "sides": sides_map,
+            "side_bays": side_bays,
         }
 
     nrm = _height_to_normal_rgb(hgt, strength=1.15)

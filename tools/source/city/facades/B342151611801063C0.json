@@ -17,10 +17,10 @@
   "swatches": {
     "blank": "#3c4c4a",
     "trim": "#3c4c4a",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -41,6 +41,7 @@
     "ac_density": 0
   },
   "relief_presets": [],
+  "signboards": [],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B342151611801063C0.png"
   ],
@@ -48,7 +49,7 @@
     "street": "Connaught Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {

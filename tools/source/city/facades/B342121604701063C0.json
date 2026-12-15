@@ -3,7 +3,7 @@
   "block": "block_5_2",
   "workflow_version": 3,
   "role": "hero",
-  "name": "Central Stepped Stone Office Tower",
+  "name": "Central White Stepped Bank Tower",
   "uv_mode": "standard",
   "podium_h": 6.5,
   "default_material": "precast_stone",
@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#d2d0c8",
-    "trim": "#d2d0c8",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#eceae4",
+    "trim": "#eceae4",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -52,63 +52,74 @@
       "z0": 6.5,
       "z1": 90.75,
       "step_m": 7.0,
-      "depth_m": 0.3,
-      "height_m": 0.24,
-      "color": "#dad8d0",
+      "depth_m": 0.28,
+      "height_m": 0.22,
+      "color": "#f0eee8",
       "rough": 0.52,
-      "metal": 0.05
+      "metal": 0.0
+    }
+  ],
+  "signboards": [
+    {
+      "zh": "維港銀行",
+      "en": "VHBK CENTRAL",
+      "bg": "#b81c22",
+      "fg": "#ffffff",
+      "style": "fascia",
+      "sides": [
+        "S",
+        "N"
+      ],
+      "z_bottom": 3.8,
+      "height_m": 1.25,
+      "width_m": 9.5,
+      "offset_m": 0.24
     }
   ],
   "references": [
-    "captures/facade_review/block_5_2/ref_sheet_B342121604701063C0.png"
+    "captures/facade_review/block_5_2/ref_sheet_B342121604701063C0.png",
+    "captures/facade_review/block_5_2/street_refs/dvr_hip_shing_hong_1.jpg",
+    "captures/facade_review/block_5_2/street_refs/dvr_hip_shing_hong_2.jpg",
+    "captures/facade_review/block_5_2/street_refs/connaught_cgcc_1.jpg"
   ],
   "review": {
     "street": "Des Voeux Road Central",
     "target": "landmark",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
       "material": "precast_stone",
-      "base_wall": "#d2d0c8",
+      "base_wall": "#eceae4",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#3c3a38",
+          "wall": "#5a5652",
           "glass": "#1a262e",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.8,
-          "lit_prob": 0.85,
-          "fascia": {
-            "zh": "維港銀行",
-            "en": "VHBK Central",
-            "bg": "#6c1c28",
-            "fg": "#f6dea0",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y1": 0.72,
+          "lit_prob": 0.88
         },
         {
           "z0": 6.5,
           "z1": 91.75,
-          "style": "ribbon",
+          "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d2d0c8",
-          "glass": "#1c2c34",
-          "frame": "#4a5256",
+          "wall": "#eceae4",
+          "glass": "#1a3038",
+          "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.28,
-          "win_y1": 0.82,
-          "sub_mullions": 1,
+          "win_y0": 0.26,
+          "win_y1": 0.8,
+          "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
         {
@@ -116,50 +127,41 @@
           "z1": 95.75,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c8c6be"
+          "wall": "#e6e4de"
         }
       ]
     },
     "S": {
       "material": "precast_stone",
-      "base_wall": "#d2d0c8",
+      "base_wall": "#eceae4",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#3c3a38",
+          "wall": "#5a5652",
           "glass": "#1a262e",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.8,
-          "lit_prob": 0.85,
-          "fascia": {
-            "zh": "維港銀行",
-            "en": "VHBK Central",
-            "bg": "#6c1c28",
-            "fg": "#f6dea0",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y1": 0.72,
+          "lit_prob": 0.88
         },
         {
           "z0": 6.5,
           "z1": 91.75,
-          "style": "ribbon",
+          "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d2d0c8",
-          "glass": "#1c2c34",
-          "frame": "#4a5256",
+          "wall": "#eceae4",
+          "glass": "#1a3038",
+          "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.28,
-          "win_y1": 0.82,
-          "sub_mullions": 1,
+          "win_y0": 0.26,
+          "win_y1": 0.8,
+          "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
         {
@@ -167,50 +169,41 @@
           "z1": 95.75,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c8c6be"
+          "wall": "#e6e4de"
         }
       ]
     },
     "E": {
       "material": "precast_stone",
-      "base_wall": "#d2d0c8",
+      "base_wall": "#eceae4",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#3c3a38",
+          "wall": "#5a5652",
           "glass": "#1a262e",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.8,
-          "lit_prob": 0.85,
-          "fascia": {
-            "zh": "維港銀行",
-            "en": "VHBK Central",
-            "bg": "#6c1c28",
-            "fg": "#f6dea0",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y1": 0.72,
+          "lit_prob": 0.88
         },
         {
           "z0": 6.5,
           "z1": 91.75,
-          "style": "ribbon",
+          "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d2d0c8",
-          "glass": "#1c2c34",
-          "frame": "#4a5256",
+          "wall": "#eceae4",
+          "glass": "#1a3038",
+          "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.28,
-          "win_y1": 0.82,
-          "sub_mullions": 1,
+          "win_y0": 0.26,
+          "win_y1": 0.8,
+          "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
         {
@@ -218,50 +211,41 @@
           "z1": 95.75,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c8c6be"
+          "wall": "#e6e4de"
         }
       ]
     },
     "W": {
       "material": "precast_stone",
-      "base_wall": "#d2d0c8",
+      "base_wall": "#eceae4",
       "zones": [
         {
           "z0": 0.0,
           "z1": 6.5,
           "style": "lobby",
           "material": "granite_ashlar",
-          "wall": "#3c3a38",
+          "wall": "#5a5652",
           "glass": "#1a262e",
           "frame": "#6e5c4c",
           "bay_m": 4.5,
           "floor_h_m": 6.5,
           "win_y0": 0.05,
-          "win_y1": 0.8,
-          "lit_prob": 0.85,
-          "fascia": {
-            "zh": "維港銀行",
-            "en": "VHBK Central",
-            "bg": "#6c1c28",
-            "fg": "#f6dea0",
-            "height_m": 1.05,
-            "top_drop_m": 0.45,
-            "illuminated": true
-          }
+          "win_y1": 0.72,
+          "lit_prob": 0.88
         },
         {
           "z0": 6.5,
           "z1": 91.75,
-          "style": "ribbon",
+          "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d2d0c8",
-          "glass": "#1c2c34",
-          "frame": "#4a5256",
+          "wall": "#eceae4",
+          "glass": "#1a3038",
+          "frame": "#5a6266",
           "bay_m": 2.6,
           "floor_h_m": 3.5,
-          "win_y0": 0.28,
-          "win_y1": 0.82,
-          "sub_mullions": 1,
+          "win_y0": 0.26,
+          "win_y1": 0.8,
+          "win_x_margin": 0.14,
           "lit_prob": 0.58
         },
         {
@@ -269,7 +253,7 @@
           "z1": 95.75,
           "style": "blank",
           "material": "precast_stone",
-          "wall": "#c8c6be"
+          "wall": "#e6e4de"
         }
       ]
     }

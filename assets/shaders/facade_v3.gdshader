@@ -58,12 +58,18 @@ void fragment() {
 	float base_metal = pbr.g;
 	float glass_mask = smoothstep(0.35, 0.65, pbr.b);
 
-	// World-space metric wall coordinates for smooth, tidy shared PBR material tiling
+	// World-space metric wall coordinates + guaranteed world-aligned tangent basis
 	vec2 wall_m;
+	vec3 wall_right_ws;
+	vec3 wall_up_ws;
 	if (abs(n.y) < 0.65) {
 		vec2 t2 = normalize(vec2(n.z, -n.x) + vec2(1e-5));
+		wall_right_ws = vec3(t2.x, 0.0, t2.y);
+		wall_up_ws = vec3(0.0, 1.0, 0.0);
 		wall_m = vec2(dot(wpos.xz, t2), wpos.y);
 	} else {
+		wall_right_ws = vec3(1.0, 0.0, 0.0);
+		wall_up_ws = vec3(0.0, 0.0, 1.0);
 		wall_m = wpos.xz;
 	}
 
@@ -75,16 +81,15 @@ void fragment() {
 	float k_rough = texture(kit_rough, kit_uv).r;
 	vec3 k_nrm = texture(kit_normal, kit_uv).rgb * 2.0 - 1.0;
 
-	// Smooth & subtle opaque architectural surface (clean, dirt-free PBR contrast)
-	float alb_mod = mix(1.0, k_alb / 0.95, detail_fade * 0.55);
+	// Clean, subtle architectural surface (no ugly dark grid wallpaper)
+	float alb_mod = mix(1.0, k_alb / 0.97, detail_fade * 0.35);
 	vec3 wall_albedo = clamp(alb_base * alb_mod, vec3(0.0), vec3(1.0));
-	float wall_rough = clamp(mix(base_rough, (base_rough * 0.62 + k_rough * 0.38), detail_fade), 0.10, 0.96);
+	float wall_rough = clamp(mix(base_rough, (base_rough * 0.65 + k_rough * 0.35), detail_fade), 0.10, 0.96);
 	float wall_metal = base_metal;
 
-	// Gentle normal blending (avoid lumpy/embossed close-up frames)
-	vec3 n_mac = vec3(nrm_macro.xy * 0.52, nrm_macro.z);
-	vec3 n_det = vec3(k_nrm.xy * detail_normal_strength * detail_fade * (1.0 - glass_mask), k_nrm.z);
-	vec3 n_blend = normalize(vec3(n_mac.xy + n_det.xy, max(0.15, n_mac.z * n_det.z)));
+	// World-aligned normal perturbation (immune to rotated Central street grid / UV flips!)
+	float det_w = detail_normal_strength * detail_fade * (1.0 - glass_mask);
+	vec3 n_ws = normalize(n + wall_right_ws * (k_nrm.x * det_w) + wall_up_ws * (k_nrm.y * det_w));
 
 	// Fresnel reflection factor
 	vec3 v_ws = normalize(CAMERA_POSITION_WORLD - wpos);
@@ -156,7 +161,8 @@ void fragment() {
 	ROUGHNESS = final_rough;
 	METALLIC = final_metal;
 	SPECULAR = mix(0.5, 0.85, glass_mask);
-	NORMAL_MAP = n_blend * 0.5 + 0.5;
-	NORMAL_MAP_DEPTH = 1.0;
+	NORMAL = normalize((VIEW_MATRIX * vec4(n_ws, 0.0)).xyz);
+	NORMAL_MAP = normalize(vec3(nrm_macro.xy * 0.45, max(0.2, nrm_macro.z))) * 0.5 + 0.5;
+	NORMAL_MAP_DEPTH = 0.65;
 	EMISSION = final_emit;
 }

@@ -190,98 +190,84 @@ def _grid_joints(size: int, cols: int, rows: int, joint_px: int, stagger: bool =
 
 
 def _gen_granite_ashlar(size: int):
-    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=4, joint_px=3, stagger=True)
+    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=4, joint_px=2, stagger=True)
     rng = np.random.default_rng(101)
-    block_var = rng.uniform(0.93, 1.03, size=(4, 2)).astype(np.float32)
+    block_var = rng.uniform(0.97, 1.02, size=(4, 2)).astype(np.float32)
     bvar = block_var[ry % 4, cx % 2]
-    speck = _fbm(size, 32, 4, seed=102)
-    fine = _tileable_noise(size, 128, seed=103)
+    speck = _fbm(size, 32, 3, seed=102)
 
-    alb = bvar * (0.94 + 0.09 * speck + 0.04 * (fine - 0.5))
-    alb = alb * (1.0 - 0.24 * joint)
-    rough = 0.20 + 0.08 * speck + 0.45 * joint
-    height = bevel * (0.88 + 0.08 * speck + 0.04 * fine)
-    return alb, rough, _height_to_normal(height, 2.4)
-
-
-def _gen_precast_stone(size: int):
-    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=4, joint_px=4, stagger=False)
-    rng = np.random.default_rng(201)
-    block_var = rng.uniform(0.95, 1.02, size=(4, 2)).astype(np.float32)
-    bvar = block_var[ry % 4, cx % 2]
-    grain = _fbm(size, 16, 4, seed=202)
-    pore = _tileable_noise(size, 128, seed=203)
-
-    alb = bvar * (0.94 + 0.08 * grain - 0.03 * pore) * (1.0 - 0.22 * joint)
-    rough = 0.50 + 0.14 * grain + 0.28 * joint
-    height = bevel * (0.86 + 0.10 * grain - 0.04 * pore)
-    return alb, rough, _height_to_normal(height, 2.2)
-
-
-def _gen_anodized_metal_cassette(size: int):
-    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=3, joint_px=4, stagger=False)
-    rng = np.random.default_rng(301)
-    panel_var = rng.uniform(0.94, 1.04, size=(3, 2)).astype(np.float32)
-    pvar = panel_var[ry % 3, cx % 2]
-    # Fine horizontal brushed metal grain (anisotropic)
-    brush_y = _tileable_noise(size, 128, seed=302)
-    brush_x = _tileable_noise(size, 8, seed=303)
-    brush = 0.65 * brush_y + 0.35 * brush_x
-    broad = _fbm(size, 4, 2, seed=304)
-
-    alb = pvar * (0.94 + 0.06 * brush + 0.04 * (broad - 0.5)) * (1.0 - 0.42 * joint)
-    rough = 0.22 + 0.09 * brush + 0.45 * joint
-    height = bevel * (0.94 + 0.03 * brush)
-    return alb, rough, _height_to_normal(height, 2.8)
-
-
-def _gen_hk_mosaic_tile(size: int):
-    joint, bevel, ry, cx = _grid_joints(size, cols=16, rows=16, joint_px=2, stagger=False)
-    rng = np.random.default_rng(401)
-    tile_var = rng.uniform(0.90, 1.06, size=(16, 16)).astype(np.float32)
-    tvar = tile_var[ry % 16, cx % 16]
-    glaze = _fbm(size, 16, 3, seed=402)
-
-    # Crisp slightly lighter/cooler grout vs glazed ceramic tile
-    alb = tvar * (0.95 + 0.06 * glaze) * (1.0 - 0.16 * joint)
-    rough = 0.30 + 0.14 * (1.0 - tvar * 0.5) + 0.52 * joint
-    height = bevel * (0.92 + 0.05 * glaze)
-    return alb, rough, _height_to_normal(height, 2.6)
-
-
-def _gen_painted_concrete(size: int):
-    # Subtle horizontal formwork lifts every 1/2 tile
-    joint, bevel, _, _ = _grid_joints(size, cols=1, rows=2, joint_px=2, stagger=False)
-    broad = _fbm(size, 8, 4, seed=501)
-    stipple = _tileable_noise(size, 128, seed=502)
-
-    alb = (0.93 + 0.08 * broad + 0.03 * (stipple - 0.5)) * (1.0 - 0.08 * joint)
-    rough = 0.78 + 0.12 * broad + 0.06 * stipple
-    height = (0.85 + 0.10 * broad + 0.05 * stipple) * (0.92 + 0.08 * bevel)
-    return alb, rough, _height_to_normal(height, 1.4)
-
-
-def _gen_plaster(size: int):
-    trowel = _fbm(size, 6, 4, seed=601)
-    fine = _tileable_noise(size, 96, seed=602)
-
-    alb = 0.95 + 0.06 * trowel + 0.02 * (fine - 0.5)
-    rough = 0.74 + 0.12 * trowel + 0.04 * fine
-    height = 0.88 + 0.09 * trowel + 0.03 * fine
+    alb = bvar * (0.97 + 0.04 * speck) * (1.0 - 0.09 * joint)
+    rough = 0.20 + 0.05 * speck + 0.25 * joint
+    height = bevel * (0.94 + 0.04 * speck)
     return alb, rough, _height_to_normal(height, 1.1)
 
 
-def _gen_curtain_wall_spandrel(size: int):
-    # Horizontal spandrel bands with crisp transom shadow joints & vertical mullion lines
-    joint, bevel, ry, cx = _grid_joints(size, cols=3, rows=2, joint_px=4, stagger=False)
-    rng = np.random.default_rng(701)
-    pvar = rng.uniform(0.95, 1.03, size=(2, 3)).astype(np.float32)[ry % 2, cx % 3]
-    micro = _fbm(size, 16, 3, seed=702)
+def _gen_precast_stone(size: int):
+    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=4, joint_px=2, stagger=False)
+    rng = np.random.default_rng(201)
+    block_var = rng.uniform(0.98, 1.02, size=(4, 2)).astype(np.float32)
+    bvar = block_var[ry % 4, cx % 2]
+    grain = _fbm(size, 16, 3, seed=202)
 
-    alb = pvar * (0.96 + 0.04 * micro) * (1.0 - 0.45 * joint)
-    rough = 0.14 + 0.08 * micro + 0.55 * joint
-    height = bevel * (0.96 + 0.02 * micro)
-    return alb, rough, _height_to_normal(height, 2.5)
+    alb = bvar * (0.97 + 0.04 * grain) * (1.0 - 0.08 * joint)
+    rough = 0.54 + 0.08 * grain + 0.18 * joint
+    height = bevel * (0.94 + 0.04 * grain)
+    return alb, rough, _height_to_normal(height, 0.95)
+
+
+def _gen_anodized_metal_cassette(size: int):
+    joint, bevel, ry, cx = _grid_joints(size, cols=2, rows=3, joint_px=2, stagger=False)
+    rng = np.random.default_rng(301)
+    panel_var = rng.uniform(0.97, 1.03, size=(3, 2)).astype(np.float32)
+    pvar = panel_var[ry % 3, cx % 2]
+    brush_y = _tileable_noise(size, 128, seed=302)
+    brush_x = _tileable_noise(size, 8, seed=303)
+    brush = 0.65 * brush_y + 0.35 * brush_x
+
+    alb = pvar * (0.97 + 0.03 * brush) * (1.0 - 0.14 * joint)
+    rough = 0.22 + 0.06 * brush + 0.30 * joint
+    height = bevel * (0.96 + 0.02 * brush)
+    return alb, rough, _height_to_normal(height, 1.2)
+
+
+def _gen_hk_mosaic_tile(size: int):
+    joint, bevel, ry, cx = _grid_joints(size, cols=16, rows=16, joint_px=1, stagger=False)
+    rng = np.random.default_rng(401)
+    tile_var = rng.uniform(0.95, 1.04, size=(16, 16)).astype(np.float32)
+    tvar = tile_var[ry % 16, cx % 16]
+    glaze = _fbm(size, 16, 2, seed=402)
+
+    alb = tvar * (0.97 + 0.03 * glaze) * (1.0 - 0.07 * joint)
+    rough = 0.32 + 0.08 * (1.0 - tvar * 0.5) + 0.30 * joint
+    height = bevel * (0.95 + 0.03 * glaze)
+    return alb, rough, _height_to_normal(height, 1.0)
+
+
+def _gen_painted_concrete(size: int):
+    broad = _fbm(size, 8, 3, seed=501)
+    alb = 0.97 + 0.04 * broad
+    rough = 0.80 + 0.08 * broad
+    height = 0.94 + 0.05 * broad
+    return alb, rough, _height_to_normal(height, 0.55)
+
+
+def _gen_plaster(size: int):
+    trowel = _fbm(size, 6, 3, seed=601)
+    alb = 0.98 + 0.03 * trowel
+    rough = 0.78 + 0.08 * trowel
+    height = 0.95 + 0.04 * trowel
+    return alb, rough, _height_to_normal(height, 0.45)
+
+
+def _gen_curtain_wall_spandrel(size: int):
+    joint, bevel, ry, cx = _grid_joints(size, cols=3, rows=2, joint_px=2, stagger=False)
+    rng = np.random.default_rng(701)
+    pvar = rng.uniform(0.97, 1.02, size=(2, 3)).astype(np.float32)[ry % 2, cx % 3]
+
+    alb = pvar * (1.0 - 0.12 * joint)
+    rough = 0.16 + 0.25 * joint
+    height = bevel * 0.97
+    return alb, rough, _height_to_normal(height, 1.0)
 
 
 def _gen_red_brick(size: int):

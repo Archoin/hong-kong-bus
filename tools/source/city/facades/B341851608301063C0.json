@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#5a4b3c",
-    "trim": "#5a4b3c",
-    "podium_trim": "#d4cec0",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#5a4938",
+    "trim": "#5a4938",
+    "podium_trim": "#d8d4ca",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -55,9 +55,9 @@
       "soffit_depth_m": 1.15,
       "soffit_thickness_m": 0.34,
       "col_color": "#584434",
-      "col_rough": 0.26,
+      "col_rough": 0.24,
       "col_metal": 0.82,
-      "soffit_color": "#c8ccd0",
+      "soffit_color": "#ccd0d4",
       "soffit_rough": 0.24,
       "soffit_metal": 0.78
     },
@@ -77,16 +77,33 @@
       "metal": 0.84
     }
   ],
+  "signboards": [
+    {
+      "zh": "大家歡",
+      "en": "Café de Pearl",
+      "bg": "#861e2a",
+      "fg": "#ffde6a",
+      "style": "pill",
+      "sides": [
+        "N",
+        "W"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.25,
+      "width_m": 4.8,
+      "offset_m": 0.55
+    }
+  ],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B341851608301063C0.png",
-    "https://commons.wikimedia.org/wiki/File:HK_Central_34-37_Connaught_Road_%E8%8F%AF%E6%87%8B%E5%A4%A7%E5%BB%88_ChinaChem_Building_%E7%A0%B5%E7%94%B8%E4%B9%8D%E8%A1%97_Pottinger_Street_main_entrance_Dec-2011.jpg",
-    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%B9%B2%E8%AB%BE%E9%81%93%E4%B8%AD_Connaught_Road_Central_ChinaChem_Tower_shop_Cafe_de_Coral_Restaurant_sign_Saturday_Morning_November_2019_SS2.jpg"
+    "captures/facade_review/block_5_2/street_refs/chinachem_connaught_2019.jpg",
+    "captures/facade_review/block_5_2/street_refs/chinachem_pottinger_2011.jpg"
   ],
   "review": {
     "street": "Connaught Road Central / Pottinger Street",
     "target": "landmark",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "N": {
@@ -97,32 +114,22 @@
           "z0": 0.0,
           "z1": 5.2,
           "style": "shopfront",
-          "material": "granite_ashlar",
-          "wall": "#4a3c32",
-          "glass": "#242c30",
+          "material": "anodized_metal_cassette",
+          "wall": "#4e3c2c",
+          "glass": "#1e2428",
           "frame": "#5c4836",
           "bay_m": 4.2,
           "floor_h_m": 5.2,
           "win_y0": 0.04,
-          "win_y1": 0.68,
-          "lit_prob": 0.94,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "大家歡",
-            "en": "Café de Pearl",
-            "bg": "#861e2a",
-            "fg": "#ffde8a",
-            "height_m": 1.15,
-            "top_drop_m": 0.55,
-            "illuminated": true
-          }
+          "win_y1": 0.84,
+          "lit_prob": 0.94
         },
         {
           "z0": 5.2,
           "z1": 11.5,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d6d0c2",
+          "wall": "#dcd8ce",
           "glass": "#1c262e",
           "frame": "#4d3f32",
           "bay_m": 2.6,
@@ -185,32 +192,22 @@
           "z0": 0.0,
           "z1": 5.2,
           "style": "shopfront",
-          "material": "granite_ashlar",
-          "wall": "#4a3c32",
-          "glass": "#242c30",
+          "material": "anodized_metal_cassette",
+          "wall": "#4e3c2c",
+          "glass": "#1e2428",
           "frame": "#5c4836",
           "bay_m": 4.2,
           "floor_h_m": 5.2,
           "win_y0": 0.04,
-          "win_y1": 0.68,
-          "lit_prob": 0.94,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "大家歡",
-            "en": "Café de Pearl",
-            "bg": "#861e2a",
-            "fg": "#ffde8a",
-            "height_m": 1.15,
-            "top_drop_m": 0.55,
-            "illuminated": true
-          }
+          "win_y1": 0.84,
+          "lit_prob": 0.94
         },
         {
           "z0": 5.2,
           "z1": 11.5,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d6d0c2",
+          "wall": "#dcd8ce",
           "glass": "#1c262e",
           "frame": "#4d3f32",
           "bay_m": 2.6,
@@ -273,32 +270,22 @@
           "z0": 0.0,
           "z1": 5.2,
           "style": "shopfront",
-          "material": "granite_ashlar",
-          "wall": "#4a3c32",
-          "glass": "#242c30",
+          "material": "anodized_metal_cassette",
+          "wall": "#4e3c2c",
+          "glass": "#1e2428",
           "frame": "#5c4836",
           "bay_m": 4.2,
           "floor_h_m": 5.2,
           "win_y0": 0.04,
-          "win_y1": 0.68,
-          "lit_prob": 0.94,
-          "comical_shop": "cafe",
-          "fascia": {
-            "zh": "大家歡",
-            "en": "Café de Pearl",
-            "bg": "#861e2a",
-            "fg": "#ffde8a",
-            "height_m": 1.15,
-            "top_drop_m": 0.55,
-            "illuminated": true
-          }
+          "win_y1": 0.84,
+          "lit_prob": 0.94
         },
         {
           "z0": 5.2,
           "z1": 11.5,
           "style": "punched_office",
           "material": "precast_stone",
-          "wall": "#d6d0c2",
+          "wall": "#dcd8ce",
           "glass": "#1c262e",
           "frame": "#4d3f32",
           "bay_m": 2.6,

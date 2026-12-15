@@ -706,8 +706,10 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
             bpy.context.collection.objects.link(obj)
             created.append(obj)
 
-    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets
+    # Tier-1 v3 finite JSON-driven parametric 3D architectural relief presets + crisp high-res signboards
     created.extend(_build_parametric_v3_relief(block_name, building_panels, specs, bvhs))
+    sign_objs, v3_sign_bsdf = _build_v3_signboards(block_name, building_panels, bvhs, out_tex_dir)
+    created.extend(sign_objs)
 
     print(
         f"RELIEF_BUILT {block_name}: ac={len(ac_f)}, hoods={len(hood_f)}, "
@@ -716,6 +718,8 @@ def add_facade_relief_for_block(block_name: str, building_panels: dict, specs: d
         flush=True,
     )
     shaders = [blade_bsdf, horiz_bsdf]
+    if v3_sign_bsdf is not None:
+        shaders.append(v3_sign_bsdf)
     if block_name == "block_-1_-1":
         import bonham_relief
         obj, shader = bonham_relief.build(out_tex_dir, _make_emissive_sign_mat)
@@ -871,3 +875,83 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
         bpy.context.collection.objects.link(obj)
         out_objs.append(obj)
     return out_objs
+
+
+def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out_tex_dir: Path):
+    """Mount crisp high-resolution 1024x256 signboard quads from `<block>_signs.json`
+    onto verified ground-anchored exterior facade panels (zero baked atlas text!)."""
+    import json
+    meta_p = out_tex_dir / f"{block_name}_signs.json"
+    if not meta_p.exists():
+        return [], None
+    meta = json.loads(meta_p.read_text())
+    alb_p = ROOT / meta["albedo"]
+    emit_p = ROOT / meta["emit"]
+    if not alb_p.exists():
+        return [], None
+
+    verts, faces, uvs = [], [], []
+    slot_uvs = meta["slot_uvs"]
+    for pl in meta.get("placements", []):
+        bid = pl["bid"]
+        info = building_panels.get(bid)
+        if not info:
+            continue
+        min_z = info["bounds"][4]
+        other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        allowed_sides = set(pl.get("sides", ["N", "S"]))
+        u0, v0, u1, v1 = slot_uvs[pl["slot"]]
+        z_bot = min_z + float(pl["z_bottom"])
+        h_m = float(pl["height_m"])
+        w_m = float(pl["width_m"])
+        off_m = float(pl["offset_m"])
+
+        # Pick the widest ground-anchored panel on each allowed side
+        best_by_side = {}
+        for p in info.get("facade_panels", []):
+            if p["side"] not in allowed_sides:
+                continue
+            if p["z_min"] > min_z + 1.2 or p["u_span"] < 3.0:
+                continue
+            prev = best_by_side.get(p["side"])
+            if prev is None or p["u_span"] > prev["u_span"]:
+                best_by_side[p["side"]] = p
+
+        for p in best_by_side.values():
+            n_dir = p["normal"]
+            u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+            sw = min(w_m, p["u_span"] - 0.6)
+            if sw < 2.2:
+                continue
+            center = Vector((p["center_xy"].x, p["center_xy"].y, z_bot + h_m * 0.5)) + n_dir * off_m
+            if not _clear_ray(center, n_dir, 1.4, other_bvhs):
+                continue
+            hw = sw * 0.5
+            hh = h_m * 0.5
+            up = Vector((0.0, 0.0, 1.0))
+            o = len(verts)
+            # Counter-clockwise outward-facing quad: BL, BR, TR, TL
+            verts.extend([
+                tuple(center - u_dir * hw - up * hh),
+                tuple(center + u_dir * hw - up * hh),
+                tuple(center + u_dir * hw + up * hh),
+                tuple(center - u_dir * hw + up * hh),
+            ])
+            faces.append((o, o + 1, o + 2, o + 3))
+            uvs.append([(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
+
+    if not faces:
+        return [], None
+
+    mat, bsdf = _make_emissive_sign_mat(f"HK_HorizSigns_V3_{block_name}", alb_p, emit_p, rough=0.22, metal=0.10)
+    mesh = bpy.data.meshes.new(f"SignboardsV3_{block_name}")
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    mesh.materials.append(mat)
+    uv_layer = mesh.uv_layers.new(name="UVMap")
+    for poly, fuv in zip(mesh.polygons, uvs):
+        for li, uv in zip(poly.loop_indices, fuv):
+            uv_layer.data[li].uv = uv
+    obj = bpy.data.objects.new(f"SignboardsV3_{block_name}", mesh)
+    bpy.context.collection.objects.link(obj)
+    return [obj], bsdf

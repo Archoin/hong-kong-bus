@@ -15,12 +15,12 @@
     ]
   },
   "swatches": {
-    "blank": "#5a6660",
-    "trim": "#5a6660",
-    "podium_trim": "#56524c",
-    "roof": "#8e8a82",
-    "duct": "#6e7276",
-    "soffit": "#8a867e",
+    "blank": "#505c58",
+    "trim": "#505c58",
+    "podium_trim": "#4a4844",
+    "roof": "#96928a",
+    "duct": "#72767a",
+    "soffit": "#9a9892",
     "skirt": "#4e4a46"
   },
   "swatch_materials": {
@@ -41,6 +41,23 @@
     "ac_density": 0
   },
   "relief_presets": [],
+  "signboards": [
+    {
+      "zh": "廿五時便利",
+      "en": "Hour25 Mart",
+      "bg": "#1d5c38",
+      "fg": "#ffe066",
+      "style": "fascia",
+      "sides": [
+        "S",
+        "E"
+      ],
+      "z_bottom": 2.7,
+      "height_m": 0.9,
+      "width_m": 4.2,
+      "offset_m": 0.18
+    }
+  ],
   "references": [
     "captures/facade_review/block_5_2/ref_sheet_B342351603201063C0.png"
   ],
@@ -48,7 +65,7 @@
     "street": "Des Voeux Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
+    "follow_up": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
   },
   "sides": {
     "S": {
@@ -66,18 +83,8 @@
           "bay_m": 3.4,
           "floor_h_m": 3.5300000000000002,
           "win_y0": 0.08,
-          "win_y1": 0.72,
-          "lit_prob": 0.9,
-          "comical_shop": "shutter_cat",
-          "fascia": {
-            "zh": "廿五時便利",
-            "en": "Hour25 Mart",
-            "bg": "#1d5c38",
-            "fg": "#ffe066",
-            "height_m": 0.85,
-            "top_drop_m": 0.15,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 3.5300000000000002,
@@ -103,18 +110,8 @@
           "bay_m": 3.4,
           "floor_h_m": 3.5300000000000002,
           "win_y0": 0.08,
-          "win_y1": 0.72,
-          "lit_prob": 0.9,
-          "comical_shop": "shutter_cat",
-          "fascia": {
-            "zh": "廿五時便利",
-            "en": "Hour25 Mart",
-            "bg": "#1d5c38",
-            "fg": "#ffe066",
-            "height_m": 0.85,
-            "top_drop_m": 0.15,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 3.5300000000000002,
@@ -140,18 +137,8 @@
           "bay_m": 3.4,
           "floor_h_m": 3.5300000000000002,
           "win_y0": 0.08,
-          "win_y1": 0.72,
-          "lit_prob": 0.9,
-          "comical_shop": "shutter_cat",
-          "fascia": {
-            "zh": "廿五時便利",
-            "en": "Hour25 Mart",
-            "bg": "#1d5c38",
-            "fg": "#ffe066",
-            "height_m": 0.85,
-            "top_drop_m": 0.15,
-            "illuminated": true
-          }
+          "win_y1": 0.78,
+          "lit_prob": 0.9
         },
         {
           "z0": 3.5300000000000002,
