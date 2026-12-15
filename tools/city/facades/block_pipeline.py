@@ -115,11 +115,18 @@ def gate_build(block: str, ppm: float = 10.0, skip_gi: bool = False):
     gate_validate(block)
 
 
-def gate_qa(block: str, out_sub: str = "qa_v3", baseline_sub: str | None = None):
+def gate_qa(block: str, out_sub: str = "qa_v3", baseline_sub: str | None = None, skip_orbit: bool = False):
     _run([
         GODOT, "--path", ".", "--script", "tools/city/facades/qa_block_shots.gd",
         "--", block, "--out", out_sub,
     ], f"Gate 4: render 6 fixed Godot QA shots ({out_sub})")
+
+    if not skip_orbit:
+        _run([
+            GODOT, "--path", ".", "--script", "tools/city/facades/record_block_orbit.gd",
+            "--", block,
+        ], f"Gate 4: record 25s 360-deg Godot orbit frames ({block})")
+        _run(["bash", "tools/city/facades/encode_orbits.sh", block], f"Gate 4: encode orbit MP4 ({block})")
 
     # Build a clean HTML QA report comparing the 6 shots + optional baseline + ref sheets
     review_dir = ROOT / "captures/facade_review" / block
@@ -218,10 +225,11 @@ def main():
     p_bld.add_argument("--ppm", type=float, default=10.0)
     p_bld.add_argument("--skip-gi", action="store_true")
 
-    p_qa = sub.add_parser("qa", help="Gate 4: Render 6 fixed Godot QA shots & HTML comparison")
+    p_qa = sub.add_parser("qa", help="Gate 4: Render 6 fixed Godot QA shots, 25s orbit MP4 & HTML comparison")
     p_qa.add_argument("block")
     p_qa.add_argument("--out", default="qa_v3")
     p_qa.add_argument("--baseline", default=None, help="Optional baseline capture subdir (e.g. qa_pv_eight_blocks)")
+    p_qa.add_argument("--skip-orbit", action="store_true", help="Skip 25s orbit MP4 recording")
 
     p_app = sub.add_parser("approve", help="Gate 5: Record human visual sign-off in progress.json")
     p_app.add_argument("block")
@@ -236,7 +244,7 @@ def main():
     elif args.cmd == "build":
         gate_build(args.block, ppm=args.ppm, skip_gi=args.skip_gi)
     elif args.cmd == "qa":
-        gate_qa(args.block, out_sub=args.out, baseline_sub=args.baseline)
+        gate_qa(args.block, out_sub=args.out, baseline_sub=args.baseline, skip_orbit=args.skip_orbit)
     elif args.cmd == "approve":
         gate_approve(args.block, area=args.area, notes=args.notes)
 
