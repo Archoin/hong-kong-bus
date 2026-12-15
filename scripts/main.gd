@@ -1,6 +1,9 @@
 extends Node3D
 
 const D = preload("res://scripts/district.gd")
+const BGM_TRACKS := {"morning":"res://assets/audio/bgm_morning.wav","afternoon":"res://assets/audio/bgm_afternoon.wav","night":"res://assets/audio/bgm_night.wav"}
+const BGM_VOLUME_DB := -14.0
+const BGM_FADE_DURATION := 1.2
 const QUIPS = ["Auntie says: this is NOT my stop!", "The pineapple bun has right of way.", "Your passengers have discovered prayer.", "That wall does not accept Octopus.", "Five stars for enthusiasm. One for parking."]
 var state := "title"
 var race := BusRace.new()
@@ -32,6 +35,10 @@ var camera_mode := 0 # 0: chase, 1: high, 2: miniature diorama (telephoto tilt-s
 var muted := false
 var sounds := {}
 var music: AudioStreamPlayer
+var music_fade: AudioStreamPlayer
+var bgm_streams := {}
+var current_bgm := ""
+var bgm_fade_time := 0.0
 var visual_timer := 0.0
 var elapsed := 0.0
 var payout_committed := false
@@ -139,14 +146,18 @@ func _ready():
 		audio.volume_db = -10
 		add_child(audio)
 		sounds[sound] = audio
+	for key in BGM_TRACKS:
+		var stream: AudioStreamWAV = load(BGM_TRACKS[key]).duplicate()
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end = int(stream.get_length()*stream.mix_rate)
+		bgm_streams[key] = stream
 	music = AudioStreamPlayer.new()
-	var stream: AudioStreamWAV = load("res://assets/audio/music.wav").duplicate()
-	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	stream.loop_end = int(stream.get_length()*stream.mix_rate)
-	music.stream = stream
-	music.volume_db = -21
+	music.volume_db = BGM_VOLUME_DB
 	add_child(music)
-	if DisplayServer.get_name() != "headless": music.play()
+	music_fade = AudioStreamPlayer.new()
+	music_fade.volume_db = -50.0
+	add_child(music_fade)
+	set_bgm(desired_bgm(),true)
 	if player.engine:
 		var eng: AudioStreamWAV = player.engine.stream.duplicate()
 		eng.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -296,6 +307,7 @@ func _process(delta: float):
 		visual_timer = 0
 		update_stop_visuals()
 	update_camera(delta)
+	update_bgm(delta)
 	route_guide.visible = state in ["race","countdown"] and not show_map
 	hud.queue_redraw()
 	if fps_log:
@@ -706,12 +718,46 @@ func play_sound(sound: String):
 	if DisplayServer.get_name() == "headless": return
 	if sounds.has(sound): sounds[sound].play()
 
+func desired_bgm() -> String:
+	if state in ["race","countdown","paused"]:
+		return "night" if race.remaining <= 60.0 else "afternoon"
+	return "morning"
+
+func set_bgm(key: String, immediate := false):
+	if key == current_bgm or not bgm_streams.has(key): return
+	current_bgm = key
+	if immediate or not is_instance_valid(music) or not music.playing:
+		if is_instance_valid(music_fade): music_fade.stop()
+		music.stream = bgm_streams[key]
+		music.volume_db = BGM_VOLUME_DB
+		bgm_fade_time = 0.0
+		if DisplayServer.get_name() != "headless": music.play()
+		return
+	var prev := music
+	music = music_fade
+	music_fade = prev
+	music.stream = bgm_streams[key]
+	music.volume_db = -50.0
+	bgm_fade_time = BGM_FADE_DURATION
+	if DisplayServer.get_name() != "headless": music.play()
+
+func update_bgm(delta: float):
+	set_bgm(desired_bgm())
+	if bgm_fade_time <= 0.0: return
+	bgm_fade_time = maxf(0.0,bgm_fade_time-delta)
+	var t := 1.0 - (bgm_fade_time / BGM_FADE_DURATION)
+	if is_instance_valid(music): music.volume_db = lerpf(-50.0,BGM_VOLUME_DB,t)
+	if is_instance_valid(music_fade):
+		music_fade.volume_db = lerpf(BGM_VOLUME_DB,-50.0,t)
+		if bgm_fade_time <= 0.0: music_fade.stop()
+
 func _exit_tree():
 	if free_roam and state in ["race","paused"]:
 		bank_roam_fares(0)
 		save_progress()
 	for audio in sounds.values(): audio.stop()
 	if is_instance_valid(music): music.stop()
+	if is_instance_valid(music_fade): music_fade.stop()
 	if is_instance_valid(player) and is_instance_valid(player.engine): player.engine.stop()
 
 func bank_roam_fares(delta: float):
