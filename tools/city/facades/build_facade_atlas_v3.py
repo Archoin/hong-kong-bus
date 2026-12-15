@@ -153,6 +153,7 @@ def _draw_side(
     width_m: float,
     height_m: float,
     ppm: float,
+    has_3d_shopfront: bool = False,
 ):
     x0, y0, rw, rh = rect
     d_alb = ImageDraw.Draw(alb)
@@ -200,6 +201,11 @@ def _draw_side(
             # Optional crisp horizontal parapet/ledge shadow line at top of blank zone
             if zy_bot - zy_top >= 4:
                 d_hgt.rectangle([x0, zy_top, x0 + rw - 1, zy_top + 1], fill=165)
+            continue
+
+        # When crisp high-res 3D comical shopfront quads are mounted on this side's ground floor,
+        # keep the ground-floor atlas wall clean solid granite/bronze so mullions never clash!
+        if has_3d_shopfront and style in ("shopfront", "retail") and z0 <= 0.5:
             continue
 
         if style == "louvre":
@@ -544,7 +550,8 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
             else:
                 key = f"{bid}:side:{sk}"
                 wm, hm = side_dims[(bid, sk)]
-                _draw_side(bid, sk, sdef, alb, pbr, meta, hgt, emit, rects[key], wm, hm, chosen_ppm)
+                has_sf = any(sk in sf.get("sides", []) for sf in sp.get("comical_shopfronts", []))
+                _draw_side(bid, sk, sdef, alb, pbr, meta, hgt, emit, rects[key], wm, hm, chosen_ppm, has_3d_shopfront=has_sf)
                 sides_map[sk] = key
                 # Record dominant upper-zone bay count for per-island integer-bay UV alignment
                 dom_bay_m = 2.5

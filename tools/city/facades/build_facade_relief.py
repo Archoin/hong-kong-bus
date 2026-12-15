@@ -978,8 +978,9 @@ def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out
 
 
 def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bvhs: dict, out_tex_dir: Path):
-    """Mount crisp high-res 1024x512 comical HK shopfront quads (2 tris/bay) from
-    `hk_comical_shopfronts_{albedo,emit}.png` onto verified ground-anchored retail panels."""
+    """Mount crisp high-res 1024x512 comical HK shopfront quads (2 tris/bay) strictly
+    sized and aligned to each ground-floor window bay's exact opening rectangle
+    (bay_m, floor_h_m, win_y0, win_y1, win_x_margin) — zero pier overlap, zero gap."""
     alb_p = out_tex_dir / "hk_comical_shopfronts_albedo.png"
     emit_p = out_tex_dir / "hk_comical_shopfronts_emit.png"
     if not alb_p.exists():
@@ -1002,36 +1003,65 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
         if not sf_list:
             continue
         min_z = info["bounds"][4]
+        dims = sp.get("elevation_axes", {}).get("dimensions_m", [20.0, 20.0])
+
         for sf in sf_list:
             kind = sf.get("kind", "cafe")
             u0, v0, u1, v1 = SLOT_UV.get(kind, SLOT_UV["cafe"])
             allowed_sides = set(sf.get("sides", ["N", "S", "E", "W"]))
-            z_bot = min_z + float(sf.get("z_bottom", 0.12))
-            h_m = float(sf.get("height_m", 2.95))
-            bay_w = float(sf.get("bay_width_m", 4.6))
-            off_m = float(sf.get("offset_m", 0.14))
+            off_m = float(sf.get("offset_m", 0.06))
 
             for p in info.get("facade_panels", []):
-                if p["side"] not in allowed_sides:
+                sk = p["side"]
+                if sk not in allowed_sides:
                     continue
-                if p["z_min"] > min_z + 0.85 or p["u_span"] < 3.2:
+                if p["z_min"] > min_z + 0.85 or p["u_span"] < 3.6:
                     continue
+
+                # Read exact ground-floor shopfront zone geometry from building spec
+                side_spec = sp.get("sides", {}).get(sk, {})
+                gf_zone = None
+                for z in side_spec.get("zones", []):
+                    if float(z.get("z0", 0.0)) <= 0.5 and z.get("style") in ("shopfront", "retail", "lobby"):
+                        gf_zone = z
+                        break
+                if gf_zone is None:
+                    continue
+
+                z0 = float(gf_zone.get("z0", 0.0))
+                z1 = float(gf_zone.get("z1", 5.0))
+                fl_h = min(z1 - z0, max(2.2, float(gf_zone.get("floor_h_m", z1 - z0))))
+                wy0 = float(gf_zone.get("win_y0", 0.06))
+                wy1 = float(gf_zone.get("win_y1", 0.80))
+                wx_margin = float(gf_zone.get("win_x_margin", 0.08))
+                bay_m = max(1.5, float(gf_zone.get("bay_m", 3.8)))
+
+                # Exact vertical window opening bounds, clamped strictly inside this panel's z_min..z_max
+                win_z_bot = max(p["z_min"] + 0.04, min_z + z0 + fl_h * wy0)
+                win_z_top = min(p["z_max"] - 0.08, min_z + z0 + fl_h * wy1)
+                win_h = win_z_top - win_z_bot
+                if win_h < 1.4:
+                    continue
+
+                # Match exact integer bay count along this panel's u_span (matching apply_block_facades.py!)
+                u_span = p["u_span"]
+                n_bays = max(1, int(round(u_span / bay_m)))
+                bay_w = u_span / n_bays
+                # Fit strictly inside each window opening (inset by win_x_margin on each side)
+                open_w = bay_w * (1.0 - 2.0 * max(0.06, wx_margin))
+                if open_w < 1.2:
+                    continue
+
                 n_dir = p["normal"]
                 u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
-                usable = p["u_span"] - 0.6
-                n_bays = max(1, min(4, int(usable // bay_w)))
-                w_each = min(bay_w - 0.25, usable / n_bays - 0.20)
-                if w_each < 2.2:
-                    continue
                 for bi in range(n_bays):
-                    u_off = -usable * 0.5 + usable * ((bi + 0.5) / n_bays)
-                    center = Vector((p["center_xy"].x, p["center_xy"].y, z_bot + h_m * 0.5)) + u_dir * u_off + n_dir * off_m
-                    # Check clearance so shopfront quad never overlaps columns or neighbors
-                    if not _clear_ray(center + n_dir * 0.06, n_dir, 0.85, all_bvhs):
+                    u_center = -u_span * 0.5 + bay_w * (bi + 0.5)
+                    center = Vector((p["center_xy"].x, p["center_xy"].y, (win_z_bot + win_z_top) * 0.5)) + u_dir * u_center + n_dir * off_m
+                    # Check clearance in front of window so quad never clips into columns or neighbors
+                    if not _clear_ray(center + n_dir * 0.04, n_dir, 0.60, all_bvhs):
                         continue
-                    # Alternate shutter_cat on the last bay when there are >=3 bays for authentic HK rhythm
                     use_uv = SLOT_UV["shutter_cat"] if (n_bays >= 3 and bi == n_bays - 1 and sf.get("mix_shutter_cat", True)) else (u0, v0, u1, v1)
-                    hw, hh = w_each * 0.5, h_m * 0.5
+                    hw, hh = open_w * 0.5, win_h * 0.5
                     up = Vector((0.0, 0.0, 1.0))
                     o = len(verts)
                     verts.extend([
