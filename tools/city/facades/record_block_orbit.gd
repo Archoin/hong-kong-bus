@@ -14,6 +14,110 @@ extends SceneTree
 const RenderModesScript = preload("res://scripts/render_modes.gd")
 
 const BLOCK_ORBIT_PRESETS := {
+	"block_5_1": {
+		"center": Vector3(510, 14, 177),
+		"end_target": Vector3(529, 14, 201),
+		"dio_center": Vector3(550, 40, 150),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(528.91, 6.03, 113.75), Vector3(542.25, 5.97, 137.18),
+			Vector3(556.0, 5.91, 161.33), Vector3(569.34, 5.85, 184.76),
+		],
+	},
+	"block_5_2": {
+		"center": Vector3(535, 13, 248),
+		"end_target": Vector3(580, 13, 280),
+		"dio_center": Vector3(550, 39, 250),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(509.1, 5.53, 232.77), Vector3(525.78, 5.46, 255.63),
+			Vector3(542.96, 5.39, 279.18), Vector3(559.63, 5.33, 302.04),
+		],
+	},
+	"block_6_1": {
+		"center": Vector3(636, 23, 172),
+		"end_target": Vector3(642, 23, 172),
+		"dio_center": Vector3(650, 40, 150),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(600, 33, 240), Vector3(616, 32, 240),
+			Vector3(632, 31, 240), Vector3(648, 30, 240),
+		],
+	},
+	"block_0_-2": {
+		"center": Vector3(8, 14, -150),
+		"end_target": Vector3(93, 14, -126),
+		"dio_center": Vector3(50, 40, -150),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(2.19, 5.8, -183.43), Vector3(29.93, 5.85, -176.17),
+			Vector3(58.51, 5.9, -168.68), Vector3(86.26, 5.95, -161.42),
+		],
+	},
+	"block_-1_-3": {
+		"center": Vector3(-46, 54, -252),
+		"end_target": Vector3(-46, 54, -252),
+		"dio_center": Vector3(-50, 40, -250),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-77.0, 36, -213.01), Vector3(-54.85, 32, -203.84),
+			Vector3(-32.03, 28, -194.39), Vector3(-9.88, 24, -185.22),
+		],
+	},
+	"block_-2_-3": {
+		"center": Vector3(-197, 34, -205),
+		"end_target": Vector3(-187, 28, -207),
+		"dio_center": Vector3(-150, 39, -250),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-204.56, 22, -248.94), Vector3(-178.76, 23, -239.93),
+			Vector3(-152.18, 24, -230.64), Vector3(-126.38, 25, -221.63),
+		],
+	},
+	"block_-1_1": {
+		"center": Vector3(-76, 11, 126),
+		"end_target": Vector3(-94, 10, 115),
+		"dio_center": Vector3(-50, 42, 150),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-36.63, 8.23, 145.43), Vector3(-45.78, 7.92, 141.01),
+			Vector3(-55.2, 7.61, 136.45), Vector3(-64.35, 7.31, 132.02),
+		],
+	},
+	"block_-2_2": {
+		"center": Vector3(-186, 51, 254),
+		"end_target": Vector3(-185, 48, 253),
+		"dio_center": Vector3(-150, 77, 250),
+		"dio_r": 63.0,
+		"dio_h_start": 305.0,
+		"dio_h_end": 267.0,
+		"closed": false,
+		"street_pts": [
+			Vector3(-230.21, 41.47, 197.51), Vector3(-222, 41.9, 204.05),
+			Vector3(-214.68, 42.27, 209.87), Vector3(-207, 42.66, 216),
+		],
+	},
 	"block_-1_-1": {
 		"center": Vector3(-96, 7, -69),
 		"end_target": Vector3(-31, 6.5, -54),
@@ -160,28 +264,10 @@ func run_record():
 		quit(1)
 		return
 
-	var block_name := "block_-1_-2"
-	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("block_"):
-			block_name = arg
-
-	var preset: Dictionary = BLOCK_ORBIT_PRESETS.get(block_name, _load_fallback_preset(block_name))
-	var center: Vector3 = preset["center"]
-	var dio_center: Vector3 = preset["dio_center"]
-	var dio_r: float = float(preset["dio_r"])
-	var dio_h_start: float = float(preset["dio_h_start"])
-	var dio_h_end: float = float(preset["dio_h_end"])
-	var closed: bool = bool(preset["closed"])
-	var street_pts: Array = preset["street_pts"]
-	var end_target: Vector3 = preset.get("end_target", center)
-
 	var root_win := root
 	# Match the recording aspect instead of inheriting the 16:10 game viewport.
 	root_win.content_scale_size = Vector2i(1280, 720)
 	root_win.size = Vector2i(1280, 720)
-
-	var frames_dir := ProjectSettings.globalize_path("res://captures/render_experiment/%s/orbit_frames" % block_name)
-	DirAccess.make_dir_recursive_absolute(frames_dir)
 
 	var world: Node3D = load("res://scenes/district.tscn").instantiate()
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
@@ -199,7 +285,6 @@ func run_record():
 	render.set_mode("pbr")
 
 	var anchor := Node3D.new()
-	anchor.position = Vector3(center.x, 4.0, center.z)
 	world.add_child(anchor)
 	render.player_anchor = anchor
 
@@ -211,6 +296,35 @@ func run_record():
 	cam.current = true
 	render.attach_camera(cam)
 
+	var requested: Array[String] = []
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("block_"):
+			requested.append(arg)
+	if requested.is_empty():
+		requested.append("block_-1_-2")
+	for block_name in requested:
+		await record_one(block_name, cam, render, anchor)
+	quit()
+
+func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
+	var root_win := root
+	var preset: Dictionary = BLOCK_ORBIT_PRESETS.get(block_name, _load_fallback_preset(block_name))
+	var center: Vector3 = preset["center"]
+	var dio_center: Vector3 = preset["dio_center"]
+	var dio_r: float = float(preset["dio_r"])
+	var dio_h_start: float = float(preset["dio_h_start"])
+	var dio_h_end: float = float(preset["dio_h_end"])
+	var closed: bool = bool(preset["closed"])
+	var street_pts: Array = preset["street_pts"]
+	var end_target: Vector3 = preset.get("end_target", center)
+
+	var frames_dir := ProjectSettings.globalize_path("res://captures/render_experiment/%s/orbit_frames" % block_name)
+	DirAccess.make_dir_recursive_absolute(frames_dir)
+
+	anchor.position = street_pts[0]
+	# A review stays in one neighbourhood. Skip distant cube map updates.
+	for probe in render._probes:
+		probe.visible = probe.position.distance_to(dio_center) < 220.0
 	var frame_idx := 0
 	var t_start := Time.get_ticks_msec()
 
@@ -292,4 +406,3 @@ func run_record():
 		frame_idx += 1
 
 	print("ORBIT_RECORD_COMPLETE block=", block_name, " frames=", frame_idx, " total_ms=", Time.get_ticks_msec() - t_start)
-	quit()

@@ -36,18 +36,18 @@ func run_bake():
 	render.set_tilt_shift(false)
 	render.set_mode("pbr")
 
-	var filter_block := ""
+	var requested: Array[String] = []
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("block_"):
-			filter_block = arg
+			requested.append(arg)
 
 	for spec in RenderModesScript.BLOCK_VOXEL_GI_SPECS:
-		if filter_block != "" and spec.block != filter_block:
+		if not requested.is_empty() and not requested.has(spec.block):
 			continue
 		var vgi := VoxelGI.new()
 		vgi.position = spec.pos
 		vgi.size = spec.size
-		vgi.subdiv = VoxelGI.SUBDIV_256
+		vgi.subdiv = spec.get("subdiv", VoxelGI.SUBDIV_256)
 		world.add_child(vgi)
 
 		for pass_info in [["day", 14.5, spec.day_res, 1.25], ["night", 21.5, spec.night_res, 1.55]]:

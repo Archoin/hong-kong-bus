@@ -59,8 +59,80 @@ const BLOCK_VOXEL_GI_SPECS := [
 		"day_res": "res://assets/city/gi/block_-2_-1_voxelgi_day.res",
 		"night_res": "res://assets/city/gi/block_-2_-1_voxelgi_night.res",
 	},
+	{
+		"block": "block_5_1",
+		"pos": Vector3(550, 55, 150),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_5_1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_5_1_voxelgi_night.res",
+	},
+	{
+		"block": "block_5_2",
+		"pos": Vector3(550, 54, 250),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_5_2_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_5_2_voxelgi_night.res",
+	},
+	{
+		"block": "block_6_1",
+		"pos": Vector3(650, 55, 150),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_6_1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_6_1_voxelgi_night.res",
+	},
+	{
+		"block": "block_0_-2",
+		"pos": Vector3(50, 55, -150),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_0_-2_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_0_-2_voxelgi_night.res",
+	},
+	{
+		"block": "block_-1_-3",
+		"pos": Vector3(-50, 55, -250),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_-1_-3_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-1_-3_voxelgi_night.res",
+	},
+	{
+		"block": "block_-2_-3",
+		"pos": Vector3(-150, 54, -250),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_-2_-3_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-2_-3_voxelgi_night.res",
+	},
+	{
+		"block": "block_-1_1",
+		"pos": Vector3(-50, 57, 150),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_-1_1_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-1_1_voxelgi_night.res",
+	},
+	{
+		"block": "block_-2_2",
+		"pos": Vector3(-150, 92, 250),
+		"size": Vector3(128, 128, 128),
+		"subdiv": VoxelGI.SUBDIV_128,
+		"day_res": "res://assets/city/gi/block_-2_2_voxelgi_day.res",
+		"night_res": "res://assets/city/gi/block_-2_2_voxelgi_night.res",
+	},
 ]
 const BLOCK_PROBE_SPECS := [
+	["RP_block_5_1", Vector3(549.13, 8.84, 149.26), Vector3(82, 38, 82)],
+	["RP_block_5_2", Vector3(534.37, 8.33, 267.4), Vector3(82, 38, 82)],
+	["RP_block_6_1", Vector3(647.74, 8.89, 140.69), Vector3(82, 38, 82)],
+	["RP_block_0_-2", Vector3(44.22, 8.77, -172.43), Vector3(82, 38, 82)],
+	["RP_block_-1_-3", Vector3(-43.44, 8.82, -199.11), Vector3(82, 38, 82)],
+	["RP_block_-2_-3", Vector3(-165.47, 8.07, -235.29), Vector3(82, 38, 82)],
+	["RP_block_-1_1", Vector3(-50.49, 10.67, 138.73), Vector3(82, 38, 82)],
+	["RP_block_-2_2", Vector3(-206.68, 45.59, 216.24), Vector3(82, 38, 82)],
 	["RP_Hollywood", Vector3(-173, 26.5, 154), Vector3(50, 32, 46)],
 	["RP_ManMo", Vector3(-132, 28, 185.5), Vector3(54, 34, 46)],
 	["RP_ManKwong", Vector3(560, 11, -199), Vector3(100, 32, 70)],
@@ -764,7 +836,7 @@ func _ensure_gi_and_probes():
 			vgi.name = "VoxelGI_" + spec.block
 			vgi.position = spec.pos
 			vgi.size = spec.size
-			vgi.subdiv = VoxelGI.SUBDIV_256
+			vgi.subdiv = spec.get("subdiv", VoxelGI.SUBDIV_256)
 			add_child(vgi)
 			var day_data: VoxelGIData = load(spec.day_res) if ResourceLoader.exists(spec.day_res) else null
 			var night_data: VoxelGIData = load(spec.night_res) if ResourceLoader.exists(spec.night_res) else null
