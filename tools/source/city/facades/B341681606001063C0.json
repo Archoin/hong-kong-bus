@@ -1,0 +1,240 @@
+{
+  "id": "B341681606001063C0",
+  "block": "block_5_2",
+  "workflow_version": 3,
+  "role": "regular",
+  "name": "Warm Tan Ribbed Commercial Tower",
+  "uv_mode": "standard",
+  "podium_h": 5.0,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 36.3,
+    "dimensions_m": [
+      29.19,
+      24.82
+    ]
+  },
+  "swatches": {
+    "blank": "#baa890",
+    "trim": "#baa890",
+    "podium_trim": "#5e5a54",
+    "roof": "#8e8a82",
+    "duct": "#6e7276",
+    "soffit": "#8a867e",
+    "skirt": "#4e4a46"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "precast_stone",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "roof_equipment": false,
+    "ac_density": 0
+  },
+  "relief_presets": [
+    {
+      "type": "vertical_ribs",
+      "sides": [
+        "N",
+        "S",
+        "E"
+      ],
+      "z0": 5.0,
+      "z1": 56.73,
+      "spacing_m": 2.2,
+      "depth_m": 0.24,
+      "width_m": 0.16,
+      "color": "#c2b098",
+      "rough": 0.52,
+      "metal": 0.0
+    }
+  ],
+  "references": [
+    "captures/facade_review/block_5_2/ref_sheet_B341681606001063C0.png"
+  ],
+  "review": {
+    "street": "Des Voeux Road Central",
+    "target": "regular",
+    "status": "pending_qa",
+    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+  },
+  "sides": {
+    "N": {
+      "material": "precast_stone",
+      "base_wall": "#baa890",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#484440",
+          "glass": "#1c262e",
+          "frame": "#5a5652",
+          "bay_m": 3.8,
+          "floor_h_m": 5.0,
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.82
+        },
+        {
+          "z0": 5.0,
+          "z1": 56.73,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#baa890",
+          "glass": "#1e262c",
+          "frame": "#4a4e52",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.84,
+          "sub_mullions": 0,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 56.73,
+          "z1": 59.23,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#baa890"
+        }
+      ]
+    },
+    "S": {
+      "material": "precast_stone",
+      "base_wall": "#baa890",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#484440",
+          "glass": "#1c262e",
+          "frame": "#5a5652",
+          "bay_m": 3.8,
+          "floor_h_m": 5.0,
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.82
+        },
+        {
+          "z0": 5.0,
+          "z1": 56.73,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#baa890",
+          "glass": "#1e262c",
+          "frame": "#4a4e52",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.84,
+          "sub_mullions": 0,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 56.73,
+          "z1": 59.23,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#baa890"
+        }
+      ]
+    },
+    "E": {
+      "material": "precast_stone",
+      "base_wall": "#baa890",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#484440",
+          "glass": "#1c262e",
+          "frame": "#5a5652",
+          "bay_m": 3.8,
+          "floor_h_m": 5.0,
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.82
+        },
+        {
+          "z0": 5.0,
+          "z1": 56.73,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#baa890",
+          "glass": "#1e262c",
+          "frame": "#4a4e52",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.84,
+          "sub_mullions": 0,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 56.73,
+          "z1": 59.23,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#baa890"
+        }
+      ]
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#baa890",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#484440",
+          "glass": "#1c262e",
+          "frame": "#5a5652",
+          "bay_m": 3.8,
+          "floor_h_m": 5.0,
+          "win_y0": 0.06,
+          "win_y1": 0.8,
+          "lit_prob": 0.82
+        },
+        {
+          "z0": 5.0,
+          "z1": 56.73,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#baa890",
+          "glass": "#1e262c",
+          "frame": "#4a4e52",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.84,
+          "sub_mullions": 0,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 56.73,
+          "z1": 59.23,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#baa890"
+        }
+      ]
+    }
+  }
+}

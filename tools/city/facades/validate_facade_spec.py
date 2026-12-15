@@ -146,7 +146,10 @@ def validate_block(block_name: str) -> tuple[bool, list[str], list[str]]:
             continue
 
         height_m = float(row["height"])
-        fp_area = _polygon_area(row.get("ground_geometry", {}))
+        fp_area = max(
+            _polygon_area(row.get("ground_geometry", {})),
+            _polygon_area(row.get("footprint_geometry", {})),
+        )
 
         # 1. Role & review metadata
         role = spec.get("role")

@@ -26,7 +26,7 @@ uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float lit_fraction : hint_range(0.0, 1.0) = 0.55;
 uniform float shop_open : hint_range(0.0, 1.0) = 1.0;
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
-uniform float emission_gain = 1.45;
+uniform float emission_gain = 1.05;
 uniform float detail_normal_strength : hint_range(0.0, 2.0) = 0.80;
 uniform float detail_fade_distance = 420.0;
 
@@ -79,17 +79,17 @@ vec3 shade_interior(
 	vec3 lamp_col;
 	if (is_office) {
 		// Modern HK office: crisp neutral-cool white with occasional warm executive suite
-		lamp_col = mix(vec3(0.84, 0.91, 1.0), vec3(1.0, 0.88, 0.72), smoothstep(0.68, 0.85, r_warm));
+		lamp_col = mix(vec3(0.82, 0.90, 1.0), vec3(1.0, 0.86, 0.68), smoothstep(0.62, 0.82, r_warm));
 	} else if (is_retail) {
-		// Shop/lobby: bright warm-neutral showcase lighting
-		lamp_col = mix(vec3(1.0, 0.90, 0.74), vec3(0.95, 0.96, 1.0), step(0.62, r_warm));
+		// Shop/lobby: warm golden showcase lighting
+		lamp_col = mix(vec3(1.0, 0.82, 0.56), vec3(1.0, 0.92, 0.78), step(0.68, r_warm));
 	} else {
 		// Residential flat: warm tungsten or HK domestic fluorescent
-		lamp_col = mix(vec3(1.0, 0.79, 0.54), vec3(0.88, 0.93, 1.0), step(0.72, r_warm));
+		lamp_col = mix(vec3(1.0, 0.76, 0.48), vec3(0.86, 0.92, 1.0), step(0.74, r_warm));
 	}
 
-	vec3 wall_base = is_office ? vec3(0.58, 0.60, 0.62)
-		: (is_retail ? vec3(0.66, 0.62, 0.56) : vec3(0.62, 0.57, 0.50));
+	vec3 wall_base = is_office ? vec3(0.46, 0.48, 0.50)
+		: (is_retail ? vec3(0.54, 0.46, 0.36) : vec3(0.52, 0.46, 0.38));
 	vec3 room_col = wall_base * (0.42 + 0.58 * (1.0 - depth_norm * 0.65));
 	float light_boost = 0.0;
 
@@ -132,13 +132,13 @@ vec3 shade_interior(
 
 	// Daytime interior looks deep and shaded behind tinted glass;
 	// lit suites glow cleanly at night (and subtly in shaded day lobbies/retail)
-	vec3 day_interior = mix(glass_tint * 0.42, room_col * glass_tint * 0.65, 0.55);
-	float suite_intensity = 0.65 + 0.55 * r_suite;
-	float day_retail_glow = is_retail ? (0.16 * shop_open) : 0.0;
+	vec3 day_interior = mix(glass_tint * 0.24, room_col * glass_tint * 0.42, 0.45);
+	float suite_intensity = (is_retail ? 0.55 : 0.68) + 0.42 * r_suite;
+	float day_retail_glow = is_retail ? (0.045 * shop_open) : 0.0;
 	float active_glow = is_lit * (night * suite_intensity + day_retail_glow);
 
 	interior_emit = lamp_col * room_col * light_boost * active_glow;
-	return mix(day_interior, room_col * lamp_col, clamp(active_glow * 0.45, 0.0, 0.75));
+	return mix(day_interior, room_col * lamp_col * 0.78, clamp(active_glow * 0.40, 0.0, 0.65));
 }
 
 void fragment() {

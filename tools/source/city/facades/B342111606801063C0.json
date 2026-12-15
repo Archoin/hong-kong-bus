@@ -1,0 +1,245 @@
+{
+  "id": "B342111606801063C0",
+  "block": "block_5_2",
+  "workflow_version": 3,
+  "role": "hero",
+  "name": "Central Silver-Frame Glass Tower",
+  "uv_mode": "standard",
+  "podium_h": 13.5,
+  "default_material": "anodized_metal_cassette",
+  "elevation_axes": {
+    "angle_deg": 36.3,
+    "dimensions_m": [
+      32.38,
+      30.13
+    ]
+  },
+  "swatches": {
+    "blank": "#8f969c",
+    "trim": "#8f969c",
+    "podium_trim": "#5e5a54",
+    "roof": "#8e8a82",
+    "duct": "#6e7276",
+    "soffit": "#8a867e",
+    "skirt": "#4e4a46"
+  },
+  "swatch_materials": {
+    "blank": "anodized_metal_cassette",
+    "trim": "anodized_metal_cassette",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "relief": {
+    "blade_signs": false,
+    "horiz_signs": false,
+    "shop_awnings": false,
+    "window_hoods": false,
+    "roof_equipment": false,
+    "ac_density": 0
+  },
+  "relief_presets": [
+    {
+      "type": "vertical_ribs",
+      "sides": [
+        "N",
+        "S",
+        "W",
+        "E"
+      ],
+      "z0": 13.5,
+      "z1": 114.0,
+      "spacing_m": 3.6,
+      "depth_m": 0.24,
+      "width_m": 0.18,
+      "color": "#9ca2a8",
+      "rough": 0.26,
+      "metal": 0.84
+    }
+  ],
+  "references": [
+    "captures/facade_review/block_5_2/ref_sheet_B342111606801063C0.png"
+  ],
+  "review": {
+    "street": "Des Voeux Road Central",
+    "target": "landmark",
+    "status": "pending_qa",
+    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+  },
+  "sides": {
+    "N": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#8f969c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 13.5,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#383c40",
+          "glass": "#1e2c34",
+          "frame": "#7a8288",
+          "bay_m": 4.2,
+          "floor_h_m": 6.75,
+          "win_y0": 0.06,
+          "win_y1": 0.9,
+          "lit_prob": 0.85
+        },
+        {
+          "z0": 13.5,
+          "z1": 114.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#484d52",
+          "glass": "#262e32",
+          "frame": "#949ca4",
+          "bay_m": 2.4,
+          "floor_h_m": 3.6,
+          "win_y0": 0.12,
+          "win_y1": 0.92,
+          "edge_inset_m": 2.2,
+          "sub_mullions": 1,
+          "lit_prob": 0.6
+        },
+        {
+          "z0": 114.0,
+          "z1": 126.0,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#9ea4aa"
+        }
+      ]
+    },
+    "S": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#8f969c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 13.5,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#383c40",
+          "glass": "#1e2c34",
+          "frame": "#7a8288",
+          "bay_m": 4.2,
+          "floor_h_m": 6.75,
+          "win_y0": 0.06,
+          "win_y1": 0.9,
+          "lit_prob": 0.85
+        },
+        {
+          "z0": 13.5,
+          "z1": 114.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#484d52",
+          "glass": "#262e32",
+          "frame": "#949ca4",
+          "bay_m": 2.4,
+          "floor_h_m": 3.6,
+          "win_y0": 0.12,
+          "win_y1": 0.92,
+          "edge_inset_m": 2.2,
+          "sub_mullions": 1,
+          "lit_prob": 0.6
+        },
+        {
+          "z0": 114.0,
+          "z1": 126.0,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#9ea4aa"
+        }
+      ]
+    },
+    "E": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#8f969c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 13.5,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#383c40",
+          "glass": "#1e2c34",
+          "frame": "#7a8288",
+          "bay_m": 4.2,
+          "floor_h_m": 6.75,
+          "win_y0": 0.06,
+          "win_y1": 0.9,
+          "lit_prob": 0.85
+        },
+        {
+          "z0": 13.5,
+          "z1": 114.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#484d52",
+          "glass": "#262e32",
+          "frame": "#949ca4",
+          "bay_m": 2.4,
+          "floor_h_m": 3.6,
+          "win_y0": 0.12,
+          "win_y1": 0.92,
+          "edge_inset_m": 2.2,
+          "sub_mullions": 1,
+          "lit_prob": 0.6
+        },
+        {
+          "z0": 114.0,
+          "z1": 126.0,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#9ea4aa"
+        }
+      ]
+    },
+    "W": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#8f969c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 13.5,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#383c40",
+          "glass": "#1e2c34",
+          "frame": "#7a8288",
+          "bay_m": 4.2,
+          "floor_h_m": 6.75,
+          "win_y0": 0.06,
+          "win_y1": 0.9,
+          "lit_prob": 0.85
+        },
+        {
+          "z0": 13.5,
+          "z1": 114.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#484d52",
+          "glass": "#262e32",
+          "frame": "#949ca4",
+          "bay_m": 2.4,
+          "floor_h_m": 3.6,
+          "win_y0": 0.12,
+          "win_y1": 0.92,
+          "edge_inset_m": 2.2,
+          "sub_mullions": 1,
+          "lit_prob": 0.6
+        },
+        {
+          "z0": 114.0,
+          "z1": 126.0,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#9ea4aa"
+        }
+      ]
+    }
+  }
+}

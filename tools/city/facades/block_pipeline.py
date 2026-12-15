@@ -80,7 +80,10 @@ def gate_refs(block: str, force: bool = False):
     for row in manifest["buildings"]:
         bid = row["id"]
         h = float(row["height"])
-        area = _polygon_area(row.get("ground_geometry", {}))
+        area = max(
+            _polygon_area(row.get("ground_geometry", {})),
+            _polygon_area(row.get("footprint_geometry", {})),
+        )
         if h < 6.0 or area < 45.0:
             role = "utility"
         elif h >= 85.0:
@@ -105,7 +108,7 @@ def gate_build(block: str, ppm: float = 10.0, skip_gi: bool = False):
         "--python", "tools/city/build_blocks.py", "--", "--block", block, "--force",
     ], "Gate 3: Blender UV + 3D relief + GLB export")
     _run([GODOT, "--headless", "--import", "--path", "."], "Gate 3: Godot resource import")
-    _run([GODOT, "--headless", "--path", ".", "--script", "tools/city/assemble_city.gd"], "Gate 3: assemble city scene")
+    _run([GODOT, "--path", ".", "--script", "tools/city/assemble_city.gd"], "Gate 3: assemble city scene")
     if not skip_gi:
         _run([GODOT, "--path", ".", "--script", "tools/city/facades/bake_block_gi.gd", "--", block], "Gate 3: bake Day/Night VoxelGI")
     # Re-validate post-build to confirm atlas cap
