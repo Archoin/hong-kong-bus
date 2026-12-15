@@ -741,9 +741,82 @@ def _hex_rgba(h: str) -> tuple[float, float, float, float]:
     return (s2l(int(s[0:2], 16)), s2l(int(s[2:4], 16)), s2l(int(s[4:6], 16)), 1.0)
 
 
+def _solid_u_runs(c_xy: Vector, u_dir: Vector, n_dir: Vector, u_span: float, z_w: float,
+                  self_bvh, all_bvhs, clear_dist: float, step: float = 0.50,
+                  min_run_len: float = 1.6) -> list[tuple[float, float]]:
+    """Sample along u at elevation z_w and return contiguous (u_start, u_end) intervals
+    where solid building wall sits directly behind the plane AND clear_dist is unobstructed."""
+    half = u_span * 0.5 - 0.15
+    if half <= 0.4:
+        return []
+    n_samples = max(3, int(math.ceil((2.0 * half) / step)) + 1)
+    us = [-half + (2.0 * half) * (i / (n_samples - 1)) for i in range(n_samples)]
+    valid = []
+    for u_off in us:
+        pt = Vector((c_xy.x, c_xy.y, z_w)) + u_dir * u_off
+        hit = _snap_to_wall(pt, n_dir, self_bvh, back_dist=0.55)
+        ok = (
+            hit is not None
+            and (hit - pt).length < 0.18
+            and _clear_ray(hit + n_dir * 0.08, n_dir, clear_dist, all_bvhs)
+        )
+        valid.append(ok)
+    runs: list[tuple[float, float]] = []
+    i = 0
+    while i < n_samples:
+        if not valid[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n_samples and valid[j + 1]:
+            j += 1
+        u_lo, u_hi = us[i] + 0.08, us[j] - 0.08
+        if u_hi - u_lo >= min_run_len:
+            runs.append((u_lo, u_hi))
+        i = j + 1
+    return runs
+
+
+def _solid_z_runs(c_xy: Vector, u_dir: Vector, n_dir: Vector, u_off: float,
+                  z0: float, z1: float, self_bvh, all_bvhs, clear_dist: float,
+                  step: float = 1.25, min_run_len: float = 2.0) -> list[tuple[float, float]]:
+    """Sample along z at horizontal offset u_off and return contiguous (z_lo, z_hi) intervals
+    where solid building wall sits directly behind the plane AND clear_dist is unobstructed."""
+    if z1 - z0 < min_run_len:
+        return []
+    n_samples = max(4, int(math.ceil((z1 - z0) / step)) + 1)
+    zs = [z0 + (z1 - z0) * (i / (n_samples - 1)) for i in range(n_samples)]
+    valid = []
+    for zv in zs:
+        pt = Vector((c_xy.x, c_xy.y, zv)) + u_dir * u_off
+        hit = _snap_to_wall(pt, n_dir, self_bvh, back_dist=0.55)
+        ok = (
+            hit is not None
+            and (hit - pt).length < 0.18
+            and _clear_ray(hit + n_dir * 0.08, n_dir, clear_dist, all_bvhs)
+        )
+        valid.append(ok)
+    runs: list[tuple[float, float]] = []
+    i = 0
+    while i < n_samples:
+        if not valid[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n_samples and valid[j + 1]:
+            j += 1
+        za, zb = zs[i] + 0.10, zs[j] - 0.10
+        if zb - za >= min_run_len:
+            runs.append((za, zb))
+        i = j + 1
+    return runs
+
+
 def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: dict, bvhs: dict):
     """Build non-colliding JSON-driven architectural relief presets:
-    vertical_ribs, horizontal_ledges, podium_columns, shopfront_frames."""
+    vertical_ribs, horizontal_ledges, podium_columns, shopfront_frames.
+    Every element is ray-verified against self_bvh (_snap_to_wall) so no ledge, rib,
+    or column ever overhangs an L-shaped wall notch or floats into mid-air."""
     buckets: dict[tuple[str, float, float], tuple[list, list]] = {}
 
     def get_bucket(color_hex: str, rough: float, metal: float):
@@ -752,6 +825,7 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
             buckets[key] = ([], [])
         return buckets[key]
 
+    all_bvhs = list(bvhs.values())
     for bid, info in building_panels.items():
         spec = specs.get(bid, {})
         presets = spec.get("relief_presets")
@@ -759,7 +833,7 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
             continue
         bounds = info["bounds"]
         min_z, max_z = bounds[4], bounds[5]
-        other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
+        self_bvh = bvhs[bid]
         panels = info.get("facade_panels", [])
 
         for preset in presets:
@@ -786,20 +860,11 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                     v, f = get_bucket(preset.get("color", "#6b655c"), preset.get("rough", 0.35), preset.get("metal", 0.7))
                     usable_u = max(0.5, u_span - 0.80)
                     n_ribs = max(2, int(round(usable_u / spacing)))
-                    z_mid = (z0 + z1) * 0.5
                     for i in range(n_ribs + 1):
                         u_off = -usable_u * 0.5 + usable_u * (i / n_ribs)
-                        all_bvhs = list(bvhs.values())
-                        pt_bot = Vector((c_xy.x, c_xy.y, z0 + 0.25)) + u_dir * u_off
-                        pt_mid = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
-                        pt_top = Vector((c_xy.x, c_xy.y, z1 - 0.25)) + u_dir * u_off
-                        # Verify bottom, mid, and top clear self overhangs & neighbors!
-                        if (
-                            _clear_ray(pt_bot + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
-                            and _clear_ray(pt_mid + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
-                            and _clear_ray(pt_top + n_dir * 0.08, n_dir, depth + 0.45, all_bvhs)
-                        ):
-                            _append_box(v, f, pt_mid + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, z1 - z0)
+                        for za, zb in _solid_z_runs(c_xy, u_dir, n_dir, u_off, z0, z1, self_bvh, all_bvhs, depth + 0.45):
+                            pt_mid = Vector((c_xy.x, c_xy.y, (za + zb) * 0.5)) + u_dir * u_off
+                            _append_box(v, f, pt_mid + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, zb - za)
 
                 elif ptype == "horizontal_ledges":
                     depth = float(preset.get("depth_m", 0.34))
@@ -817,11 +882,12 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                             cur += step
                     for zl in z_levels:
                         z_w = min_z + float(zl)
-                        if z_w < pz0 - 0.2 or z_w > pz1 + 0.2 or u_span < 1.8:
+                        if z_w < pz0 + 0.15 or z_w > pz1 - 0.15 or u_span < 1.8:
                             continue
-                        pt = Vector((c_xy.x, c_xy.y, z_w))
-                        if _clear_ray(pt + n_dir * 0.08, n_dir, depth + 0.45, other_bvhs):
-                            _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, u_span - 0.12, depth, height)
+                        for u_lo, u_hi in _solid_u_runs(c_xy, u_dir, n_dir, u_span, z_w, self_bvh, all_bvhs, depth + 0.45):
+                            u_mid = (u_lo + u_hi) * 0.5
+                            pt = Vector((c_xy.x, c_xy.y, z_w)) + u_dir * u_mid
+                            _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, u_hi - u_lo, depth, height)
 
                 elif ptype == "podium_columns":
                     # Only place columns on ground-anchored panels so no pillar ever floats!
@@ -839,18 +905,25 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                     vc, fc = get_bucket(preset.get("col_color", "#5a4636"), preset.get("col_rough", 0.28), preset.get("col_metal", 0.80))
                     vs, fs = get_bucket(preset.get("soffit_color", "#c4c8cc"), preset.get("soffit_rough", 0.26), preset.get("soffit_metal", 0.78))
 
-                    # Projecting podium canopy / soffit slab at z1
-                    pt_sof = Vector((c_xy.x, c_xy.y, z1))
-                    if _clear_ray(pt_sof + n_dir * 0.10, n_dir, sof_d + 0.5, other_bvhs):
-                        _append_box(vs, fs, pt_sof + n_dir * (sof_d * 0.46), u_dir, n_dir, u_span, sof_d, sof_t)
+                    # Projecting podium canopy / soffit slab at z1 — clipped strictly to solid wall behind it
+                    for u_lo, u_hi in _solid_u_runs(c_xy, u_dir, n_dir, u_span, z1 - 0.15, self_bvh, all_bvhs, sof_d + 0.5):
+                        u_mid = (u_lo + u_hi) * 0.5
+                        pt_sof = Vector((c_xy.x, c_xy.y, z1)) + u_dir * u_mid
+                        _append_box(vs, fs, pt_sof + n_dir * (sof_d * 0.46), u_dir, n_dir, u_hi - u_lo, sof_d, sof_t)
 
-                    # Street-level bronze/granite columns along podium frontage
+                    # Street-level bronze/granite columns along podium frontage — verified against wall
                     n_cols = max(2, int(round(u_span / spacing)))
                     z_mid = (z0 + z1) * 0.5
                     for i in range(n_cols + 1):
                         u_off = -u_span * 0.5 + col_w * 0.6 + (u_span - col_w * 1.2) * (i / n_cols)
-                        pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
-                        if _clear_ray(pt + n_dir * 0.08, n_dir, col_d + 0.45, other_bvhs):
+                        checks = [Vector((c_xy.x, c_xy.y, zv)) + u_dir * u_off for zv in (z0 + 0.35, z_mid, z1 - 0.35)]
+                        if all(
+                            (h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.55)) is not None
+                            and (h - q).length < 0.18
+                            and _clear_ray(h + n_dir * 0.08, n_dir, col_d + 0.45, all_bvhs)
+                            for q in checks
+                        ):
+                            pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
                             _append_box(vc, fc, pt + n_dir * (col_d * 0.45), u_dir, n_dir, col_w, col_d, z1 - z0)
 
                 elif ptype == "shopfront_frames":
@@ -865,13 +938,17 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                     pw = float(preset.get("pillar_w_m", 0.26))
                     hh = float(preset.get("header_h_m", 0.34))
                     v, f = get_bucket(preset.get("color", "#463d36"), preset.get("rough", 0.32), preset.get("metal", 0.65))
-                    pt_top = Vector((c_xy.x, c_xy.y, z1 - hh * 0.5))
-                    if _clear_ray(pt_top + n_dir * 0.06, n_dir, depth + 0.4, other_bvhs):
-                        _append_box(v, f, pt_top + n_dir * (depth * 0.45), u_dir, n_dir, u_span - 0.1, depth, hh)
+                    for u_lo, u_hi in _solid_u_runs(c_xy, u_dir, n_dir, u_span, z1 - hh * 0.5, self_bvh, all_bvhs, depth + 0.4, min_run_len=2.2):
+                        u_mid = (u_lo + u_hi) * 0.5
+                        span = u_hi - u_lo
+                        pt_top = Vector((c_xy.x, c_xy.y, z1 - hh * 0.5)) + u_dir * u_mid
+                        _append_box(v, f, pt_top + n_dir * (depth * 0.45), u_dir, n_dir, span, depth, hh)
                         z_mid = (z0 + z1 - hh) * 0.5
                         for side_s in (-1.0, 1.0):
-                            pt_p = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * (side_s * (u_span * 0.5 - pw * 0.55))
-                            _append_box(v, f, pt_p + n_dir * (depth * 0.45), u_dir, n_dir, pw, depth, z1 - hh - z0)
+                            pt_p = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * (u_mid + side_s * (span * 0.5 - pw * 0.55))
+                            h = _snap_to_wall(pt_p, n_dir, self_bvh, back_dist=0.55)
+                            if h is not None and (h - pt_p).length < 0.18:
+                                _append_box(v, f, pt_p + n_dir * (depth * 0.45), u_dir, n_dir, pw, depth, z1 - hh - z0)
 
     out_objs = []
     for idx, ((col_hex, rough, metal), (v, f)) in enumerate(buckets.items()):
@@ -946,6 +1023,14 @@ def _build_v3_signboards(block_name: str, building_panels: dict, bvhs: dict, out
             center = Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + n_dir * off_m
             if not _clear_ray(center, n_dir, 1.2, other_bvhs):
                 continue
+            # Verify solid wall sits behind left, center, and right of signboard
+            if self_bvh is not None:
+                sb_checks = [
+                    Vector((p["center_xy"].x, p["center_xy"].y, z_use + h_m * 0.5)) + u_dir * (s * sw * 0.42)
+                    for s in (-1.0, 0.0, 1.0)
+                ]
+                if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.65)) is None or (h - q).length > 0.25 for q in sb_checks):
+                    continue
             hw = sw * 0.5
             hh = h_m * 0.5
             up = Vector((0.0, 0.0, 1.0))
@@ -1054,15 +1139,32 @@ def _build_v3_shopfronts(block_name: str, building_panels: dict, specs: dict, bv
 
                 n_dir = p["normal"]
                 u_dir = Vector((-n_dir.y, n_dir.x, 0.0)).normalized()
+                self_bvh = bvhs.get(bid)
+                other_bvhs = [bvh for obid, bvh in bvhs.items() if obid != bid]
                 for bi in range(n_bays):
                     u_center = -u_span * 0.5 + bay_w * (bi + 0.5)
-                    center = Vector((p["center_xy"].x, p["center_xy"].y, (win_z_bot + win_z_top) * 0.5)) + u_dir * u_center + n_dir * off_m
-                    # Check clearance in front of window so quad never clips into columns or neighbors
-                    if not _clear_ray(center + n_dir * 0.04, n_dir, 0.60, all_bvhs):
-                        continue
-                    use_uv = SLOT_UV["shutter_cat"] if (n_bays >= 3 and bi == n_bays - 1 and sf.get("mix_shutter_cat", True)) else (u0, v0, u1, v1)
+                    z_mid = (win_z_bot + win_z_top) * 0.5
+                    wall_pt = Vector((p["center_xy"].x, p["center_xy"].y, z_mid)) + u_dir * u_center
                     hw, hh = open_w * 0.5, win_h * 0.5
                     up = Vector((0.0, 0.0, 1.0))
+                    # Verify solid building wall directly behind all 4 corners + center of this bay!
+                    if self_bvh is not None:
+                        bay_checks = [
+                            wall_pt,
+                            wall_pt - u_dir * (hw * 0.85) - up * (hh * 0.80),
+                            wall_pt + u_dir * (hw * 0.85) - up * (hh * 0.80),
+                            wall_pt + u_dir * (hw * 0.85) + up * (hh * 0.80),
+                            wall_pt - u_dir * (hw * 0.85) + up * (hh * 0.80),
+                        ]
+                        if any((h := _snap_to_wall(q, n_dir, self_bvh, back_dist=0.55)) is None or (h - q).length > 0.14 for q in bay_checks):
+                            continue
+                    center = wall_pt + n_dir * off_m
+                    # Require clear street frontage (>= 3.2m from neighboring buildings) and no self overhang right in front
+                    if not _clear_ray(center + n_dir * 0.04, n_dir, 0.65, all_bvhs):
+                        continue
+                    if other_bvhs and not _clear_ray(center + n_dir * 0.08, n_dir, 3.2, other_bvhs):
+                        continue
+                    use_uv = SLOT_UV["shutter_cat"] if (n_bays >= 3 and bi == n_bays - 1 and sf.get("mix_shutter_cat", True)) else (u0, v0, u1, v1)
                     o = len(verts)
                     verts.extend([
                         tuple(center - u_dir * hw - up * hh),
