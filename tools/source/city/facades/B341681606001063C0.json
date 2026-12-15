@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#baa890",
     "trim": "#baa890",
-    "podium_trim": "#5e5a54",
+    "podium_trim": "#56524c",
     "roof": "#8e8a82",
     "duct": "#6e7276",
     "soffit": "#8a867e",
@@ -49,10 +49,10 @@
         "E"
       ],
       "z0": 5.0,
-      "z1": 56.73,
+      "z1": 55.73,
       "spacing_m": 2.2,
-      "depth_m": 0.24,
-      "width_m": 0.16,
+      "depth_m": 0.22,
+      "width_m": 0.14,
       "color": "#c2b098",
       "rough": 0.52,
       "metal": 0.0
@@ -65,7 +65,7 @@
     "street": "Des Voeux Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
   },
   "sides": {
     "N": {
@@ -82,13 +82,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "roast",
+          "fascia": {
+            "zh": "港味燒臘",
+            "en": "HK Roast",
+            "bg": "#942420",
+            "fg": "#ffd86e",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 56.73,
+          "z1": 55.73,
           "style": "punched_office",
           "material": "precast_stone",
           "wall": "#baa890",
@@ -99,12 +109,12 @@
           "win_y0": 0.24,
           "win_y1": 0.84,
           "sub_mullions": 0,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 56.73,
+          "z0": 55.73,
           "z1": 59.23,
-          "style": "blank",
+          "style": "louvre",
           "material": "precast_stone",
           "wall": "#baa890"
         }
@@ -124,13 +134,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "roast",
+          "fascia": {
+            "zh": "港味燒臘",
+            "en": "HK Roast",
+            "bg": "#942420",
+            "fg": "#ffd86e",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 56.73,
+          "z1": 55.73,
           "style": "punched_office",
           "material": "precast_stone",
           "wall": "#baa890",
@@ -141,12 +161,12 @@
           "win_y0": 0.24,
           "win_y1": 0.84,
           "sub_mullions": 0,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 56.73,
+          "z0": 55.73,
           "z1": 59.23,
-          "style": "blank",
+          "style": "louvre",
           "material": "precast_stone",
           "wall": "#baa890"
         }
@@ -166,13 +186,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "roast",
+          "fascia": {
+            "zh": "港味燒臘",
+            "en": "HK Roast",
+            "bg": "#942420",
+            "fg": "#ffd86e",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 56.73,
+          "z1": 55.73,
           "style": "punched_office",
           "material": "precast_stone",
           "wall": "#baa890",
@@ -183,12 +213,12 @@
           "win_y0": 0.24,
           "win_y1": 0.84,
           "sub_mullions": 0,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 56.73,
+          "z0": 55.73,
           "z1": 59.23,
-          "style": "blank",
+          "style": "louvre",
           "material": "precast_stone",
           "wall": "#baa890"
         }
@@ -208,13 +238,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "roast",
+          "fascia": {
+            "zh": "港味燒臘",
+            "en": "HK Roast",
+            "bg": "#942420",
+            "fg": "#ffd86e",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 56.73,
+          "z1": 55.73,
           "style": "punched_office",
           "material": "precast_stone",
           "wall": "#baa890",
@@ -225,12 +265,12 @@
           "win_y0": 0.24,
           "win_y1": 0.84,
           "sub_mullions": 0,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 56.73,
+          "z0": 55.73,
           "z1": 59.23,
-          "style": "blank",
+          "style": "louvre",
           "material": "precast_stone",
           "wall": "#baa890"
         }

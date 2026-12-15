@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#8a827a",
     "trim": "#8a827a",
-    "podium_trim": "#5e5a54",
+    "podium_trim": "#56524c",
     "roof": "#8e8a82",
     "duct": "#6e7276",
     "soffit": "#8a867e",
@@ -48,7 +48,7 @@
     "street": "Des Voeux Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
   },
   "sides": {
     "N": {
@@ -65,13 +65,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "cafe",
+          "fascia": {
+            "zh": "大快意",
+            "en": "Gladwood",
+            "bg": "#c4541c",
+            "fg": "#fff2cc",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 49.53,
+          "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
           "wall": "#8a827a",
@@ -82,10 +92,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 49.53,
+          "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
@@ -107,13 +117,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "cafe",
+          "fascia": {
+            "zh": "大快意",
+            "en": "Gladwood",
+            "bg": "#c4541c",
+            "fg": "#fff2cc",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 49.53,
+          "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
           "wall": "#8a827a",
@@ -124,10 +144,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 49.53,
+          "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
@@ -149,13 +169,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "cafe",
+          "fascia": {
+            "zh": "大快意",
+            "en": "Gladwood",
+            "bg": "#c4541c",
+            "fg": "#fff2cc",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 49.53,
+          "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
           "wall": "#8a827a",
@@ -166,10 +196,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 49.53,
+          "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",
@@ -191,13 +221,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "cafe",
+          "fascia": {
+            "zh": "大快意",
+            "en": "Gladwood",
+            "bg": "#c4541c",
+            "fg": "#fff2cc",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 49.53,
+          "z1": 48.53,
           "style": "curtain_wall",
           "material": "granite_ashlar",
           "wall": "#8a827a",
@@ -208,10 +248,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 49.53,
+          "z0": 48.53,
           "z1": 52.03,
           "style": "blank",
           "material": "granite_ashlar",

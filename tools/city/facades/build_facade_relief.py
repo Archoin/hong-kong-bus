@@ -768,18 +768,19 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                 pz0, pz1 = p["z_min"], p["z_max"]
 
                 if ptype == "vertical_ribs":
-                    z0 = max(pz0, min_z + float(preset.get("z0", 5.0)))
-                    z1 = min(pz1, min_z + float(preset.get("z1", max_z - min_z)))
-                    if z1 - z0 < 1.5 or u_span < 2.0:
+                    z0 = max(pz0 + 0.18, min_z + float(preset.get("z0", 5.0)))
+                    z1 = min(pz1 - 0.18, min_z + float(preset.get("z1", max_z - min_z)))
+                    if z1 - z0 < 2.0 or u_span < 2.8:
                         continue
                     spacing = max(0.8, float(preset.get("spacing_m", 2.4)))
                     depth = float(preset.get("depth_m", 0.28))
                     width = float(preset.get("width_m", 0.16))
                     v, f = get_bucket(preset.get("color", "#6b655c"), preset.get("rough", 0.35), preset.get("metal", 0.7))
-                    n_ribs = max(2, int(round(u_span / spacing)))
+                    usable_u = max(0.5, u_span - 0.80)
+                    n_ribs = max(2, int(round(usable_u / spacing)))
                     z_mid = (z0 + z1) * 0.5
                     for i in range(n_ribs + 1):
-                        u_off = -u_span * 0.5 + 0.15 + (u_span - 0.30) * (i / n_ribs)
+                        u_off = -usable_u * 0.5 + usable_u * (i / n_ribs)
                         pt = Vector((c_xy.x, c_xy.y, z_mid)) + u_dir * u_off
                         if _clear_ray(pt + n_dir * 0.06, n_dir, depth + 0.45, other_bvhs):
                             _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, width, depth, z1 - z0)
@@ -807,6 +808,9 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                             _append_box(v, f, pt + n_dir * (depth * 0.45), u_dir, n_dir, u_span - 0.12, depth, height)
 
                 elif ptype == "podium_columns":
+                    # Only place columns on ground-anchored panels so no pillar ever floats!
+                    if pz0 > min_z + 0.65:
+                        continue
                     z0 = max(pz0, min_z + float(preset.get("z0", 0.0)))
                     z1 = min(pz1, min_z + float(preset.get("z1", 5.6)))
                     if z1 - z0 < 2.2 or u_span < 3.0:
@@ -834,6 +838,9 @@ def _build_parametric_v3_relief(block_name: str, building_panels: dict, specs: d
                             _append_box(vc, fc, pt + n_dir * (col_d * 0.45), u_dir, n_dir, col_w, col_d, z1 - z0)
 
                 elif ptype == "shopfront_frames":
+                    # Only place shopfront frames on ground-anchored panels
+                    if pz0 > min_z + 0.65:
+                        continue
                     z0 = max(pz0, min_z + float(preset.get("z0", 0.0)))
                     z1 = min(pz1, min_z + float(preset.get("z1", 4.2)))
                     if z1 - z0 < 2.2 or u_span < 2.8:

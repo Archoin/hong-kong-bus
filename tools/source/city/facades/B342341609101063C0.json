@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#3e4e58",
     "trim": "#3e4e58",
-    "podium_trim": "#5e5a54",
+    "podium_trim": "#56524c",
     "roof": "#8e8a82",
     "duct": "#6e7276",
     "soffit": "#8a867e",
@@ -48,7 +48,7 @@
     "street": "Connaught Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
   },
   "sides": {
     "N": {
@@ -65,13 +65,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "pharmacy",
+          "fascia": {
+            "zh": "威臣氏",
+            "en": "Wexsons",
+            "bg": "#146b6e",
+            "fg": "#f6fbfa",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 74.35,
+          "z1": 73.35,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
           "wall": "#3e4e58",
@@ -82,10 +92,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 74.35,
+          "z0": 73.35,
           "z1": 76.85,
           "style": "blank",
           "material": "curtain_wall_spandrel",
@@ -107,13 +117,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "pharmacy",
+          "fascia": {
+            "zh": "威臣氏",
+            "en": "Wexsons",
+            "bg": "#146b6e",
+            "fg": "#f6fbfa",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 74.35,
+          "z1": 73.35,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
           "wall": "#3e4e58",
@@ -124,10 +144,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 74.35,
+          "z0": 73.35,
           "z1": 76.85,
           "style": "blank",
           "material": "curtain_wall_spandrel",
@@ -149,13 +169,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "pharmacy",
+          "fascia": {
+            "zh": "威臣氏",
+            "en": "Wexsons",
+            "bg": "#146b6e",
+            "fg": "#f6fbfa",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 74.35,
+          "z1": 73.35,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
           "wall": "#3e4e58",
@@ -166,10 +196,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 74.35,
+          "z0": 73.35,
           "z1": 76.85,
           "style": "blank",
           "material": "curtain_wall_spandrel",
@@ -191,13 +221,23 @@
           "frame": "#5a5652",
           "bay_m": 3.8,
           "floor_h_m": 5.0,
-          "win_y0": 0.06,
-          "win_y1": 0.8,
-          "lit_prob": 0.82
+          "win_y0": 0.05,
+          "win_y1": 0.68,
+          "lit_prob": 0.9,
+          "comical_shop": "pharmacy",
+          "fascia": {
+            "zh": "威臣氏",
+            "en": "Wexsons",
+            "bg": "#146b6e",
+            "fg": "#f6fbfa",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 5.0,
-          "z1": 74.35,
+          "z1": 73.35,
           "style": "curtain_wall",
           "material": "curtain_wall_spandrel",
           "wall": "#3e4e58",
@@ -208,10 +248,10 @@
           "win_y0": 0.12,
           "win_y1": 0.9,
           "sub_mullions": 1,
-          "lit_prob": 0.56
+          "lit_prob": 0.58
         },
         {
-          "z0": 74.35,
+          "z0": 73.35,
           "z1": 76.85,
           "style": "blank",
           "material": "curtain_wall_spandrel",

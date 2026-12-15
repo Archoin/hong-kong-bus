@@ -199,7 +199,15 @@ def _draw_side(
         if style == "blank":
             # Optional crisp horizontal parapet/ledge shadow line at top of blank zone
             if zy_bot - zy_top >= 4:
-                d_hgt.rectangle([x0, zy_top, x0 + rw - 1, zy_top + 1], fill=185)
+                d_hgt.rectangle([x0, zy_top, x0 + rw - 1, zy_top + 1], fill=165)
+            continue
+
+        if style == "louvre":
+            # Clean horizontal architectural mechanical louvre slats
+            slat_col = mul_rgb(wall_rgb, 0.62)
+            for sy in range(zy_top + 1, zy_bot - 1, 3):
+                d_alb.line([(x0, sy), (x0 + rw - 1, sy)], fill=slat_col, width=1)
+                d_hgt.line([(x0, sy), (x0 + rw - 1, sy)], fill=105, width=1)
             continue
 
         # Windowed or shopfront zone
@@ -296,7 +304,16 @@ def _draw_side(
                 d_alb.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=glass_rgb)
                 d_pbr.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=(f255(glass_rough), f255(glass_metal), 255))
                 d_meta.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=(mid, s_id, win_kind_code, s_thresh))
-                d_hgt.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=75)
+                d_hgt.rectangle([gx0, wy_top, gx1 - 1, wy_bot - 1], fill=105)
+
+                # Comical stylized Hong Kong shopfront window art (zero extra triangles!)
+                comical = zone.get("comical_shop")
+                if comical and style in ("shopfront", "retail") and fl == 0 and (gx1 - gx0) >= 12 and (wy_bot - wy_top) >= 14:
+                    _paint_comical_shop_bay(
+                        d_alb, d_pbr, d_meta, d_emit,
+                        gx0, wy_top, gx1 - 1, wy_bot - 1,
+                        comical, bi, rng, mid, s_id, s_thresh,
+                    )
 
                 # Crisp sub-mullions inside wide bays
                 if sub_mullions > 0 and (gx1 - gx0) >= (sub_mullions + 1) * 4:
@@ -307,26 +324,28 @@ def _draw_side(
                         d_meta.line([(sx, wy_top), (sx, wy_bot - 1)], fill=(mid, 0, 0, 0), width=1)
                         d_hgt.line([(sx, wy_top), (sx, wy_bot - 1)], fill=155, width=1)
 
-            # Optional crisp bilingual shopfront fascia band at top of ground-floor shopfront zone
+            # Optional crisp bilingual shopfront fascia band placed cleanly below canopy overhang
             if style in ("shopfront", "retail", "lobby") and fl == 0 and zone.get("fascia"):
                 fas = zone["fascia"]
-                fas_h_px = max(6, min(fh_px // 3, int(round(float(fas.get("height_m", 1.15)) * ppm))))
-                fy_f0 = fy_top + 1
+                fas_h_px = max(8, min(fh_px // 3, int(round(float(fas.get("height_m", 1.15)) * ppm))))
+                # Place fascia 0.65m below top of ground floor so projecting soffits never hide it
+                top_drop = int(round(float(fas.get("top_drop_m", 0.55)) * ppm))
+                fy_f0 = min(fy_bot - fas_h_px - 2, fy_top + top_drop)
                 fy_f1 = fy_f0 + fas_h_px
-                f_bg = hex_rgb(fas.get("bg", "#7a1c28"))
-                f_fg = hex_rgb(fas.get("fg", "#f7e6c4"))
+                f_bg = hex_rgb(fas.get("bg", "#8a1e2a"))
+                f_fg = hex_rgb(fas.get("fg", "#ffe394"))
                 d_alb.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=f_bg)
-                d_pbr.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(f255(0.28), f255(0.10), 0))
+                d_pbr.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(f255(0.28), f255(0.08), 0))
                 d_meta.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=(mat_id_u8("anodized_metal_cassette"), 0, 0, 0))
-                d_hgt.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=195)
+                d_hgt.rectangle([inner_x0, fy_f0, inner_x0 + inner_w - 1, fy_f1], fill=175)
                 if fas.get("illuminated", True):
-                    d_emit.rectangle([inner_x0 + 1, fy_f0 + 1, inner_x0 + inner_w - 2, fy_f1 - 1], fill=mul_rgb(f_bg, 0.55))
+                    d_emit.rectangle([inner_x0 + 1, fy_f0 + 1, inner_x0 + inner_w - 2, fy_f1 - 1], fill=mul_rgb(f_bg, 0.72))
 
                 zh_txt = fas.get("zh", "")
                 en_txt = fas.get("en", "")
                 label = f"{zh_txt}  {en_txt}".strip()
                 if label and fas_h_px >= 10:
-                    f_size = max(8, int(round(fas_h_px * 0.58)))
+                    f_size = max(9, int(round(fas_h_px * 0.60)))
                     font = get_font(f_size, fas.get("font", "heiti"))
                     bbox = d_alb.textbbox((0, 0), label, font=font)
                     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
@@ -337,7 +356,78 @@ def _draw_side(
                         d_emit.text((tx, ty), label, fill=f_fg, font=font)
 
 
-def _height_to_normal_rgb(hgt: Image.Image, strength: float = 2.2) -> Image.Image:
+def _paint_comical_shop_bay(
+    d_alb: ImageDraw.ImageDraw,
+    d_pbr: ImageDraw.ImageDraw,
+    d_meta: ImageDraw.ImageDraw,
+    d_emit: ImageDraw.ImageDraw,
+    x0: int, y0: int, x1: int, y1: int,
+    shop_kind: str, bay_idx: int, rng: random.Random,
+    mid: int, s_id: int, s_thresh: int,
+):
+    """Paint clean, colorful comical Hong Kong storefront art into a glass bay (zero extra triangles)."""
+    w = x1 - x0
+    h = y1 - y0
+    if shop_kind == "auto":
+        shop_kind = ["cafe", "bakery", "pharmacy", "shutter_cat"][bay_idx % 4]
+
+    if shop_kind == "shutter_cat" and (bay_idx % 3 == 2):
+        # Closed corrugated roll-up shutter with a cute orange HK shop cat!
+        d_alb.rectangle([x0, y0, x1, y1], fill=(138, 142, 146))
+        d_pbr.rectangle([x0, y0, x1, y1], fill=(f255(0.45), f255(0.55), 0))
+        d_meta.rectangle([x0, y0, x1, y1], fill=(mid, 0, 0, 0))
+        for sy in range(y0 + 2, y1 - 1, 3):
+            d_alb.line([(x0, sy), (x1, sy)], fill=(108, 112, 118), width=1)
+        # Cute stylized orange tabby cat silhouette at bottom-center
+        cx = (x0 + x1) // 2
+        cy = y1 - max(4, h // 5)
+        r = max(3, min(w // 6, h // 6))
+        d_alb.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(232, 148, 56))
+        d_alb.polygon([(cx - r, cy - r), (cx - r // 2, cy - r * 2), (cx - 1, cy - r)], fill=(232, 148, 56))
+        d_alb.polygon([(cx + 1, cy - r), (cx + r // 2, cy - r * 2), (cx + r, cy - r)], fill=(232, 148, 56))
+        return
+
+    # Warm cozy stylized interior backdrop (amber/cream/wood)
+    palettes = {
+        "cafe":     ((126, 78, 46),  (214, 158, 92), (186, 46, 52),  (250, 214, 108)),
+        "bakery":   ((152, 102, 54), (236, 188, 116),(218, 86, 42),  (255, 232, 162)),
+        "pharmacy": ((96, 128, 122), (206, 224, 214),(204, 42, 46),  (252, 232, 134)),
+        "roast":    ((118, 56, 40),  (212, 136, 74), (196, 36, 38),  (255, 216, 110)),
+    }
+    bg_dark, bg_warm, accent_a, accent_b = palettes.get(shop_kind, palettes["cafe"])
+
+    # Upper interior warm glow + lower counter silhouette
+    counter_y = y0 + int(h * 0.64)
+    d_alb.rectangle([x0, y0, x1, counter_y], fill=bg_warm)
+    d_alb.rectangle([x0, counter_y, x1, y1], fill=bg_dark)
+
+    # Cozy awning valence strip along top of glass
+    aw_h = max(2, h // 8)
+    stripe_w = max(3, w // 6)
+    for idx_s, sx in enumerate(range(x0, x1, stripe_w)):
+        col = accent_a if (idx_s % 2 == 0) else (246, 240, 228)
+        d_alb.rectangle([sx, y0, min(x1, sx + stripe_w - 1), y0 + aw_h], fill=col)
+
+    # Comical hanging menu stickers / promo posters on glass (Sticker-Bombed Glass)
+    n_stickers = min(3, max(1, w // 12))
+    for k in range(n_stickers):
+        sw = max(4, min(10, w // 4))
+        sh = max(5, min(12, h // 3))
+        sx0 = x0 + 2 + int((w - sw - 4) * ((k + 0.5) / n_stickers))
+        sy0 = y0 + aw_h + 2 + (k % 2) * 3
+        st_col = accent_b if (k % 2 == 0) else accent_a
+        d_alb.rectangle([sx0, sy0, sx0 + sw, min(counter_y - 2, sy0 + sh)], fill=st_col)
+        d_emit.rectangle([sx0, sy0, sx0 + sw, min(counter_y - 2, sy0 + sh)], fill=mul_rgb(st_col, 0.45))
+
+    # Hanging cozy warm pendant lamps
+    lamp_y = y0 + aw_h + max(3, h // 7)
+    for k in range(2):
+        lx = x0 + int(w * (0.30 + 0.40 * k))
+        d_alb.ellipse([lx - 2, lamp_y - 2, lx + 2, lamp_y + 2], fill=(255, 242, 190))
+        d_emit.ellipse([lx - 2, lamp_y - 2, lx + 2, lamp_y + 2], fill=(255, 226, 148))
+
+
+def _height_to_normal_rgb(hgt: Image.Image, strength: float = 1.2) -> Image.Image:
     h = np.asarray(hgt, dtype=np.float32) / 255.0
     p = np.pad(h, 1, mode="edge")
     tl, tc, tr = p[:-2, :-2], p[:-2, 1:-1], p[:-2, 2:]
@@ -488,7 +578,7 @@ def build_block_atlas_v3(block_name: str, target_ppm: float = 10.0) -> Path:
             "sides": sides_map,
         }
 
-    nrm = _height_to_normal_rgb(hgt, strength=2.4)
+    nrm = _height_to_normal_rgb(hgt, strength=1.15)
 
     out_dir = ROOT / "assets/city/facades"
     out_dir.mkdir(parents=True, exist_ok=True)

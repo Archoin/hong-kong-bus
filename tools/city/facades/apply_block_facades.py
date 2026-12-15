@@ -295,7 +295,10 @@ def classify_and_uv_building(obj, is_skirt, bounds, b_atlas, rects, other_bvhs):
         # 1) Pipes, exhaust ducts, narrow L-shaped chases: sparse bounding box & thin effective width
         elif fill_ratio < 0.44 and eff_thick < 1.85 and area_sum < 45.0:
             cls = "duct"
-        # 2) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
+        # 2) Faceted cylindrical/curved structural columns & narrow piers (never wrap windows on round pillars!)
+        elif (max(abs(fx), abs(fy)) < 0.86 and u_span < 3.2) or (u_span < 2.0 and z_span > u_span * 2.4):
+            cls = "podium_trim" if avg_z_local < podium_h else "trim"
+        # 3) Small protruding AC boxes, projecting awning/canopy strips, balcony rails, narrow piers/fins
         elif (not is_ground_shop) and (z_span < 2.2 or u_span < 1.7 or area_sum < 6.5 or eff_thick < 1.35):
             cls = "podium_trim" if avg_z_local < podium_h else "trim"
         # 3) Explicit blank side in building spec

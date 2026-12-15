@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#d2d0c8",
     "trim": "#d2d0c8",
-    "podium_trim": "#5e5a54",
+    "podium_trim": "#56524c",
     "roof": "#8e8a82",
     "duct": "#6e7276",
     "soffit": "#8a867e",
@@ -52,24 +52,11 @@
       "z0": 6.5,
       "z1": 90.75,
       "step_m": 7.0,
-      "depth_m": 0.32,
-      "height_m": 0.26,
+      "depth_m": 0.3,
+      "height_m": 0.24,
       "color": "#dad8d0",
       "rough": 0.52,
       "metal": 0.05
-    },
-    {
-      "type": "shopfront_frames",
-      "sides": [
-        "N",
-        "S"
-      ],
-      "z0": 0.0,
-      "z1": 6.2,
-      "frame_depth_m": 0.24,
-      "color": "#4e443c",
-      "rough": 0.3,
-      "metal": 0.6
     }
   ],
   "references": [
@@ -79,7 +66,7 @@
     "street": "Des Voeux Road Central",
     "target": "landmark",
     "status": "pending_qa",
-    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
   },
   "sides": {
     "N": {
@@ -89,7 +76,7 @@
         {
           "z0": 0.0,
           "z1": 6.5,
-          "style": "shopfront",
+          "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#3c3a38",
           "glass": "#1a262e",
@@ -98,7 +85,16 @@
           "floor_h_m": 6.5,
           "win_y0": 0.05,
           "win_y1": 0.8,
-          "lit_prob": 0.85
+          "lit_prob": 0.85,
+          "fascia": {
+            "zh": "維港銀行",
+            "en": "VHBK Central",
+            "bg": "#6c1c28",
+            "fg": "#f6dea0",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 6.5,
@@ -131,7 +127,7 @@
         {
           "z0": 0.0,
           "z1": 6.5,
-          "style": "shopfront",
+          "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#3c3a38",
           "glass": "#1a262e",
@@ -140,7 +136,16 @@
           "floor_h_m": 6.5,
           "win_y0": 0.05,
           "win_y1": 0.8,
-          "lit_prob": 0.85
+          "lit_prob": 0.85,
+          "fascia": {
+            "zh": "維港銀行",
+            "en": "VHBK Central",
+            "bg": "#6c1c28",
+            "fg": "#f6dea0",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 6.5,
@@ -173,7 +178,7 @@
         {
           "z0": 0.0,
           "z1": 6.5,
-          "style": "shopfront",
+          "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#3c3a38",
           "glass": "#1a262e",
@@ -182,7 +187,16 @@
           "floor_h_m": 6.5,
           "win_y0": 0.05,
           "win_y1": 0.8,
-          "lit_prob": 0.85
+          "lit_prob": 0.85,
+          "fascia": {
+            "zh": "維港銀行",
+            "en": "VHBK Central",
+            "bg": "#6c1c28",
+            "fg": "#f6dea0",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 6.5,
@@ -215,7 +229,7 @@
         {
           "z0": 0.0,
           "z1": 6.5,
-          "style": "shopfront",
+          "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#3c3a38",
           "glass": "#1a262e",
@@ -224,7 +238,16 @@
           "floor_h_m": 6.5,
           "win_y0": 0.05,
           "win_y1": 0.8,
-          "lit_prob": 0.85
+          "lit_prob": 0.85,
+          "fascia": {
+            "zh": "維港銀行",
+            "en": "VHBK Central",
+            "bg": "#6c1c28",
+            "fg": "#f6dea0",
+            "height_m": 1.05,
+            "top_drop_m": 0.45,
+            "illuminated": true
+          }
         },
         {
           "z0": 6.5,

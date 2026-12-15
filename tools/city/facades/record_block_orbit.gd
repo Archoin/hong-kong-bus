@@ -31,30 +31,29 @@ const BLOCK_ORBIT_PRESETS := {
 		"center": Vector3(555.0, 22.0, 250.0),
 		"end_target": Vector3(568.0, 20.0, 265.0),
 		"dio_center": Vector3(555.0, 34.0, 252.0),
-		"dio_r": 152.0,
-		"dio_h_start": 115.0,
-		"dio_h_end": 95.0,
+		"dio_r": 115.0,
+		"dio_h_start": 168.0,
+		"dio_h_end": 152.0,
 		"dio_full_360": true,
 		"closed": false,
 		# All drivable street corridors bordering block_5_2 (verified clear of buildings):
-		# Pass 1: Connaught Road Central (NE boulevard, 15-23m clearance, NW -> SE)
-		# Pass 2: Des Voeux Road Central (SW tram/bus corridor, 7-10m clearance, NW -> SE)
+		# Pass 1: Connaught Road Central (NE boulevard, starts directly facing block_5_2)
+		# Pass 2: Des Voeux Road Central (SW tram/bus corridor, NW -> SE)
 		"street_passes": [
 			{
-				"start_target": Vector3(556.0, 22.0, 226.0),
-				"end_target": Vector3(580.0, 20.0, 268.0),
+				"start_target": Vector3(556.0, 18.0, 226.0),
+				"end_target": Vector3(580.0, 18.0, 268.0),
 				"pts": [
-					Vector3(558.0, 4.8, 164.0),
-					Vector3(574.0, 4.8, 186.0),
-					Vector3(590.0, 4.8, 208.0),
-					Vector3(606.0, 4.8, 230.0),
-					Vector3(622.0, 4.8, 252.0),
+					Vector3(576.0, 4.8, 190.0),
+					Vector3(592.0, 4.8, 212.0),
+					Vector3(608.0, 4.8, 234.0),
+					Vector3(624.0, 4.8, 256.0),
 					Vector3(636.0, 4.8, 272.0),
 				],
 			},
 			{
-				"start_target": Vector3(536.0, 18.0, 246.0),
-				"end_target": Vector3(574.0, 18.0, 286.0),
+				"start_target": Vector3(536.0, 16.0, 246.0),
+				"end_target": Vector3(574.0, 16.0, 286.0),
 				"pts": [
 					Vector3(509.1, 4.6, 232.8),
 					Vector3(525.8, 4.6, 255.6),
@@ -65,11 +64,10 @@ const BLOCK_ORBIT_PRESETS := {
 			},
 		],
 		"street_pts": [
-			Vector3(558.0, 4.8, 164.0),
-			Vector3(574.0, 4.8, 186.0),
-			Vector3(590.0, 4.8, 208.0),
-			Vector3(606.0, 4.8, 230.0),
-			Vector3(622.0, 4.8, 252.0),
+			Vector3(576.0, 4.8, 190.0),
+			Vector3(592.0, 4.8, 212.0),
+			Vector3(608.0, 4.8, 234.0),
+			Vector3(624.0, 4.8, 256.0),
 			Vector3(636.0, 4.8, 272.0),
 		],
 	},
@@ -403,7 +401,10 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 				var tgt := _smooth_target(pos, raw_tgt)
 				cam.position = pos
 				cam.look_at(tgt, Vector3.UP)
-				render.update_tilt_shift(minf(pos.distance_to(tgt), 22.0), false)
+				# Keep street lamps following the camera along every street pass
+				if i == 0 or (i % 15) == 0:
+					anchor.position = pos
+					render._update_lamps()
 				await process_frame
 				RenderingServer.force_draw(false)
 				var img := root_win.get_texture().get_image()
@@ -411,21 +412,22 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 				idx += 1
 		return idx
 
-	# --- Segment 1: Daytime Street-Canyon Passes (270 frames = 9.0 s @ 30fps) ---
+	# --- Segment 1: Daytime Street-Canyon Passes (270 frames = 9.0 s @ 30fps, crisp & unblurred) ---
+	render.set_tilt_shift(false)
 	cam.fov = 58.0
 	await settle_time.call(14.5)
-	render.set_optics_override(preset.get("optics", {}))
 	frame_idx = await record_street_segment.call(270, frame_idx)
 	print("SEG1_DONE day_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
-	# --- Segment 2: Nighttime Street-Canyon Passes (270 frames = 9.0 s @ 30fps) ---
+	# --- Segment 2: Nighttime Street-Canyon Passes (270 frames = 9.0 s @ 30fps, crisp & unblurred) ---
 	await settle_time.call(21.5)
 	frame_idx = await record_street_segment.call(270, frame_idx)
 	print("SEG2_DONE night_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 3: Elevated Telephoto Miniature Diorama Sweep (210 frames = 7.0 s @ 30fps) ---
+	render.set_tilt_shift(true)
 	render.clear_optics_override()
-	cam.fov = 28.0
+	cam.fov = 34.0 if dio_full_360 else 28.0
 	var n_dio := 105
 
 	# 3A: Daytime Diorama Sweep (full 360 deg if dio_full_360, else 96 deg arc)

@@ -5,7 +5,7 @@
   "role": "utility",
   "name": "Connaught Footbridge Lift Shaft",
   "uv_mode": "standard",
-  "podium_h": 3.0,
+  "podium_h": 2.0,
   "default_material": "anodized_metal_cassette",
   "elevation_axes": {
     "angle_deg": 36.3,
@@ -17,7 +17,7 @@
   "swatches": {
     "blank": "#3c4c4a",
     "trim": "#3c4c4a",
-    "podium_trim": "#5e5a54",
+    "podium_trim": "#56524c",
     "roof": "#8e8a82",
     "duct": "#6e7276",
     "soffit": "#8a867e",
@@ -45,10 +45,10 @@
     "captures/facade_review/block_5_2/ref_sheet_B342151611801063C0.png"
   ],
   "review": {
-    "street": "Connaught Road Central / Des Voeux Road Central",
+    "street": "Connaught Road Central",
     "target": "regular",
     "status": "pending_qa",
-    "follow_up": "Verify Day/Night v3 shader reflections, interior parallax, and material contrast in Gate 4 QA"
+    "follow_up": "Verify clean PBR exteriors, comical retail bays, visible corner fascia, and cozy night glow"
   },
   "sides": {
     "N": {
@@ -57,10 +57,17 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 12.23,
+          "z1": 2.0,
           "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c4c0b8"
+        },
+        {
+          "z0": 2.0,
+          "z1": 12.23,
+          "style": "louvre",
           "material": "anodized_metal_cassette",
-          "wall": "#3c4c4a"
+          "wall": "#364a48"
         }
       ]
     },
@@ -70,10 +77,17 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 12.23,
+          "z1": 2.0,
           "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c4c0b8"
+        },
+        {
+          "z0": 2.0,
+          "z1": 12.23,
+          "style": "louvre",
           "material": "anodized_metal_cassette",
-          "wall": "#3c4c4a"
+          "wall": "#364a48"
         }
       ]
     },
@@ -83,10 +97,17 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 12.23,
+          "z1": 2.0,
           "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c4c0b8"
+        },
+        {
+          "z0": 2.0,
+          "z1": 12.23,
+          "style": "louvre",
           "material": "anodized_metal_cassette",
-          "wall": "#3c4c4a"
+          "wall": "#364a48"
         }
       ]
     },
@@ -96,10 +117,17 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 12.23,
+          "z1": 2.0,
           "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c4c0b8"
+        },
+        {
+          "z0": 2.0,
+          "z1": 12.23,
+          "style": "louvre",
           "material": "anodized_metal_cassette",
-          "wall": "#3c4c4a"
+          "wall": "#364a48"
         }
       ]
     }
