@@ -3,20 +3,21 @@
   "block": "block_-1_1",
   "workflow_version": 4,
   "role": "regular",
-  "name": "Bridges St West Cream-Beige Tower",
+  "use_survey_mesh": false,
+  "name": "block_-1_1 Building 3",
   "uv_mode": "standard",
   "podium_h": 4.8,
   "default_material": "hk_mosaic_tile",
   "elevation_axes": {
-    "angle_deg": 70.0,
+    "angle_deg": 56.4,
     "dimensions_m": [
-      10.65,
-      14.15
+      13.0,
+      15.68
     ]
   },
   "swatches": {
-    "blank": "#cfc6b4",
-    "trim": "#cfc6b4",
+    "blank": "#d8d2c6",
+    "trim": "#d8d2c6",
     "podium_trim": "#3c3a38",
     "roof": "#8e8c86",
     "duct": "#72767a",
@@ -34,10 +35,10 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": -59.4,
-      "ne1": -48.75,
-      "nw0": 23.65,
-      "nw1": 37.8
+      "ne0": -66.5,
+      "ne1": -53.5,
+      "nw0": 9.47,
+      "nw1": 25.15
     },
     "exposed_sides": [
       "E",
@@ -45,52 +46,64 @@
       "N",
       "S"
     ],
-    "parapet_h": 1.5,
-    "crown_material": "hk_mosaic_tile",
-    "crown_color": "#dad2c0",
+    "parapet_h": 1.4,
+    "crown_material": "precast_stone",
+    "crown_color": "#d6cfc2",
     "tiers": [
       {
         "z0": 0.0,
-        "z1": 10.0,
+        "z1": 91.54,
         "insets": {},
-        "core_material": "granite_ashlar",
-        "core_color": "#2e3236"
-      },
-      {
-        "z0": 10.0,
-        "z1": 85.0,
-        "insets": {
-          "E": 0.6,
-          "W": 0.6
-        },
         "core_material": "hk_mosaic_tile",
-        "core_color": "#cfc6b4"
-      },
-      {
-        "z0": 85.0,
-        "z1": 91.44,
-        "insets": {
-          "E": 1.6,
-          "W": 1.6,
-          "N": 1.2,
-          "S": 1.2
-        },
-        "core_material": "hk_mosaic_tile",
-        "core_color": "#dad2c0"
+        "core_color": "#c8c0b2"
       }
     ],
     "ground_floor": {
-      "W": {
-        "height_m": 4.8,
+      "E": {
+        "height_m": 4.6,
         "material": "granite_ashlar",
-        "wall": "#282a2e",
-        "frame": "#52565c",
+        "wall": "#34363a",
+        "frame": "#56585c",
         "canopy": true,
         "canopy_depth_m": 1.2,
-        "canopy_thick_m": 0.34,
-        "canopy_color": "#2c3036",
-        "shop_kind": "bank_lobby",
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#323438",
+        "shop_kind": "cafe",
         "mix_shutter_cat": false
+      },
+      "W": {
+        "height_m": 4.6,
+        "material": "granite_ashlar",
+        "wall": "#34363a",
+        "frame": "#56585c",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#323438",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": false
+      },
+      "N": {
+        "height_m": 4.6,
+        "material": "granite_ashlar",
+        "wall": "#34363a",
+        "frame": "#56585c",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#323438",
+        "shop_kind": "cafe"
+      },
+      "S": {
+        "height_m": 4.6,
+        "material": "granite_ashlar",
+        "wall": "#34363a",
+        "frame": "#56585c",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#323438",
+        "shop_kind": "cafe"
       }
     }
   },
@@ -98,12 +111,13 @@
   "ad_panels": [],
   "references": [
     "captures/facade_review/block_-1_1/ref_sheet_B335581613401063C0.png",
-    "captures/facade_review/block_-1_1/ref_view_oblique_sw.png"
+    "captures/facade_review/block_-1_1/street_refs/hollywood_rd_123.jpg",
+    "captures/facade_review/block_-1_1/street_refs/shing_wong_st.jpg"
   ],
   "review": {
-    "street": "Bridges St / Ladder St",
+    "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
     "target": "regular",
-    "status": "draft_v4_first_pass",
+    "status": "draft_v4_scaffold",
     "escalation_flags": [
       "non_rectangular_or_angled_footprint(fill=0.62)",
       "tall_tower_check_setbacks(h=93m)"
@@ -112,250 +126,194 @@
   },
   "sides": {
     "N": {
-      "material": "granite_ashlar",
-      "base_wall": "#282a2e",
+      "material": "hk_mosaic_tile",
+      "base_wall": "#d8d2c6",
       "zones": [
         {
           "z0": 0.0,
           "z1": 4.8,
-          "style": "blank",
+          "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#282a2e"
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
           "z0": 4.8,
-          "z1": 10.0,
-          "style": "ribbon",
-          "material": "granite_ashlar",
-          "wall": "#32363a",
-          "glass": "#1c2832",
-          "frame": "#52565c",
+          "z1": 5.3,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        },
+        {
+          "z0": 5.3,
+          "z1": 89.94,
+          "style": "punched_office",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6",
+          "glass": "#202e36",
+          "frame": "#545a60",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.18,
-          "win_y1": 0.82,
-          "lit_prob": 0.6
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
         },
         {
-          "z0": 10.0,
-          "z1": 85.0,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#cfc6b4",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.56
-        },
-        {
-          "z0": 85.0,
-          "z1": 91.44,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#dad2c0",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.52
-        },
-        {
-          "z0": 91.44,
+          "z0": 89.94,
           "z1": 92.94,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#dad2c0"
+          "wall": "#d8d2c6"
         }
       ]
     },
     "S": {
-      "material": "granite_ashlar",
-      "base_wall": "#282a2e",
+      "material": "hk_mosaic_tile",
+      "base_wall": "#d8d2c6",
       "zones": [
         {
           "z0": 0.0,
           "z1": 4.8,
-          "style": "blank",
+          "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#282a2e"
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
           "z0": 4.8,
-          "z1": 10.0,
-          "style": "ribbon",
-          "material": "granite_ashlar",
-          "wall": "#32363a",
-          "glass": "#1c2832",
-          "frame": "#52565c",
+          "z1": 5.3,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        },
+        {
+          "z0": 5.3,
+          "z1": 89.94,
+          "style": "punched_office",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6",
+          "glass": "#202e36",
+          "frame": "#545a60",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.18,
-          "win_y1": 0.82,
-          "lit_prob": 0.6
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
         },
         {
-          "z0": 10.0,
-          "z1": 85.0,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#cfc6b4",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.56
-        },
-        {
-          "z0": 85.0,
-          "z1": 91.44,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#dad2c0",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.52
-        },
-        {
-          "z0": 91.44,
+          "z0": 89.94,
           "z1": 92.94,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#dad2c0"
+          "wall": "#d8d2c6"
         }
       ]
     },
     "E": {
-      "material": "granite_ashlar",
-      "base_wall": "#282a2e",
+      "material": "hk_mosaic_tile",
+      "base_wall": "#d8d2c6",
       "zones": [
         {
           "z0": 0.0,
           "z1": 4.8,
-          "style": "blank",
+          "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#282a2e"
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
           "z0": 4.8,
-          "z1": 10.0,
-          "style": "ribbon",
-          "material": "granite_ashlar",
-          "wall": "#32363a",
-          "glass": "#1c2832",
-          "frame": "#52565c",
+          "z1": 5.3,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        },
+        {
+          "z0": 5.3,
+          "z1": 89.94,
+          "style": "punched_office",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6",
+          "glass": "#202e36",
+          "frame": "#545a60",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.18,
-          "win_y1": 0.82,
-          "lit_prob": 0.6
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
         },
         {
-          "z0": 10.0,
-          "z1": 85.0,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#cfc6b4",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.56
-        },
-        {
-          "z0": 85.0,
-          "z1": 91.44,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#dad2c0",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.52
-        },
-        {
-          "z0": 91.44,
+          "z0": 89.94,
           "z1": 92.94,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#dad2c0"
+          "wall": "#d8d2c6"
         }
       ]
     },
     "W": {
-      "material": "granite_ashlar",
-      "base_wall": "#282a2e",
+      "material": "hk_mosaic_tile",
+      "base_wall": "#d8d2c6",
       "zones": [
         {
           "z0": 0.0,
           "z1": 4.8,
-          "style": "blank",
+          "style": "shopfront",
           "material": "granite_ashlar",
-          "wall": "#282a2e"
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
         },
         {
           "z0": 4.8,
-          "z1": 10.0,
-          "style": "ribbon",
-          "material": "granite_ashlar",
-          "wall": "#32363a",
-          "glass": "#1c2832",
-          "frame": "#52565c",
+          "z1": 5.3,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        },
+        {
+          "z0": 5.3,
+          "z1": 89.94,
+          "style": "punched_office",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6",
+          "glass": "#202e36",
+          "frame": "#545a60",
           "bay_m": 2.6,
           "floor_h_m": 3.4,
-          "win_y0": 0.18,
-          "win_y1": 0.82,
-          "lit_prob": 0.6
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
         },
         {
-          "z0": 10.0,
-          "z1": 85.0,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#cfc6b4",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.56
-        },
-        {
-          "z0": 85.0,
-          "z1": 91.44,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#dad2c0",
-          "glass": "#1e2c38",
-          "frame": "#5a544c",
-          "bay_m": 2.5,
-          "floor_h_m": 3.1,
-          "win_y0": 0.22,
-          "win_y1": 0.78,
-          "lit_prob": 0.52
-        },
-        {
-          "z0": 91.44,
+          "z0": 89.94,
           "z1": 92.94,
           "style": "blank",
           "material": "hk_mosaic_tile",
-          "wall": "#dad2c0"
+          "wall": "#d8d2c6"
         }
       ]
     }

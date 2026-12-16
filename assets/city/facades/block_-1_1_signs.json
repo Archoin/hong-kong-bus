@@ -37,6 +37,36 @@
       0.628906,
       0.996094,
       0.746094
+    ],
+    "6": [
+      0.003906,
+      0.503906,
+      0.496094,
+      0.621094
+    ],
+    "7": [
+      0.503906,
+      0.503906,
+      0.996094,
+      0.621094
+    ],
+    "8": [
+      0.003906,
+      0.378906,
+      0.496094,
+      0.496094
+    ],
+    "9": [
+      0.503906,
+      0.378906,
+      0.996094,
+      0.496094
+    ],
+    "10": [
+      0.003906,
+      0.253906,
+      0.496094,
+      0.371094
     ]
   },
   "placements": [
@@ -44,69 +74,133 @@
       "bid": "B335541620301063C0",
       "slot": "0",
       "sides": [
-        "E"
+        "N",
+        "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.9,
-      "width_m": 5.8,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     },
     {
       "bid": "B335681619401063C0",
       "slot": "1",
       "sides": [
-        "E"
+        "N",
+        "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.9,
-      "width_m": 6.0,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     },
     {
       "bid": "B335821618501063C0",
       "slot": "2",
       "sides": [
-        "E"
+        "N",
+        "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.95,
-      "width_m": 7.4,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     },
     {
-      "bid": "B336291622201063C0",
+      "bid": "B335821618501063C0",
       "slot": "3",
       "sides": [
         "N",
-        "W"
+        "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.9,
-      "width_m": 5.4,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
+    },
+    {
+      "bid": "B336211619601063C0",
+      "slot": "4",
+      "sides": [
+        "N",
+        "S"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
+    },
+    {
+      "bid": "B336291622201063C0",
+      "slot": "5",
+      "sides": [
+        "N",
+        "S"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     },
     {
       "bid": "B336391621002063C0",
-      "slot": "4",
+      "slot": "6",
       "sides": [
-        "E",
+        "N",
         "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.9,
-      "width_m": 6.4,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
+    },
+    {
+      "bid": "B336391621002063C0",
+      "slot": "7",
+      "sides": [
+        "N",
+        "S"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
+    },
+    {
+      "bid": "B336401621601063C0",
+      "slot": "8",
+      "sides": [
+        "N",
+        "S"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
+    },
+    {
+      "bid": "B336461618301063C0",
+      "slot": "9",
+      "sides": [
+        "N",
+        "S"
+      ],
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     },
     {
       "bid": "B336461622301063C0",
-      "slot": "5",
+      "slot": "10",
       "sides": [
-        "N"
+        "N",
+        "S"
       ],
-      "z_bottom": 4.4,
-      "height_m": 0.9,
-      "width_m": 5.8,
-      "offset_m": 0.16
+      "z_bottom": 3.3,
+      "height_m": 1.15,
+      "width_m": 5.2,
+      "offset_m": 0.22
     }
   ]
 }
