@@ -3,7 +3,7 @@
   "block": "block_-1_1",
   "workflow_version": 4,
   "role": "hero",
-  "use_survey_mesh": true,
+  "use_survey_mesh": false,
   "name": "block_-1_1 Building 12",
   "uv_mode": "standard",
   "podium_h": 4.8,
@@ -55,7 +55,89 @@
         "z1": 32.23,
         "insets": {},
         "core_material": "granite_ashlar",
-        "core_color": "#787268"
+        "core_color": "#787268",
+        "boxes": [
+          {
+            "insets": {
+              "W": 6.0,
+              "E": 34.43,
+              "S": 54.0,
+              "N": 3.34
+            }
+          },
+          {
+            "insets": {
+              "W": 26.0,
+              "E": 4.43,
+              "S": 15.0,
+              "N": 48.34
+            }
+          },
+          {
+            "insets": {
+              "W": 6.0,
+              "E": 30.43,
+              "S": 45.0,
+              "N": 21.34
+            }
+          },
+          {
+            "insets": {
+              "W": 16.0,
+              "E": 8.43,
+              "S": 33.0,
+              "N": 36.34
+            }
+          },
+          {
+            "insets": {
+              "W": 22.0,
+              "E": 6.43,
+              "S": 27.0,
+              "N": 42.34
+            }
+          },
+          {
+            "insets": {
+              "W": 32.0,
+              "E": 18.43,
+              "S": 6.0,
+              "N": 63.34
+            }
+          },
+          {
+            "insets": {
+              "W": 12.0,
+              "E": 14.43,
+              "S": 39.0,
+              "N": 33.34
+            }
+          },
+          {
+            "insets": {
+              "W": 8.0,
+              "E": 18.43,
+              "S": 42.0,
+              "N": 30.34
+            }
+          },
+          {
+            "insets": {
+              "W": 28.0,
+              "E": 16.43,
+              "S": 12.0,
+              "N": 60.34
+            }
+          },
+          {
+            "insets": {
+              "W": 34.0,
+              "E": 30.43,
+              "S": 3.0,
+              "N": 69.34
+            }
+          }
+        ]
       }
     ],
     "ground_floor": {
@@ -99,7 +181,89 @@
         "canopy": false,
         "shop_kind": "bank_lobby"
       }
-    }
+    },
+    "skirt_boxes": [
+      {
+        "insets": {
+          "W": 6.0,
+          "E": 34.43,
+          "S": 54.0,
+          "N": 3.34
+        }
+      },
+      {
+        "insets": {
+          "W": 26.0,
+          "E": 4.43,
+          "S": 15.0,
+          "N": 48.34
+        }
+      },
+      {
+        "insets": {
+          "W": 6.0,
+          "E": 30.43,
+          "S": 45.0,
+          "N": 21.34
+        }
+      },
+      {
+        "insets": {
+          "W": 16.0,
+          "E": 8.43,
+          "S": 33.0,
+          "N": 36.34
+        }
+      },
+      {
+        "insets": {
+          "W": 22.0,
+          "E": 6.43,
+          "S": 27.0,
+          "N": 42.34
+        }
+      },
+      {
+        "insets": {
+          "W": 32.0,
+          "E": 18.43,
+          "S": 6.0,
+          "N": 63.34
+        }
+      },
+      {
+        "insets": {
+          "W": 12.0,
+          "E": 14.43,
+          "S": 39.0,
+          "N": 33.34
+        }
+      },
+      {
+        "insets": {
+          "W": 8.0,
+          "E": 18.43,
+          "S": 42.0,
+          "N": 30.34
+        }
+      },
+      {
+        "insets": {
+          "W": 28.0,
+          "E": 16.43,
+          "S": 12.0,
+          "N": 60.34
+        }
+      },
+      {
+        "insets": {
+          "W": 34.0,
+          "E": 30.43,
+          "S": 3.0,
+          "N": 69.34
+        }
+      }
+    ]
   },
   "signboards": [],
   "ad_panels": [],
@@ -115,8 +279,8 @@
     "status": "draft_v4_scaffold",
     "escalation_flags": [
       "complex_landmark_hero_candidate",
-      "non_rectangular_or_angled_footprint(fill=0.60)",
-      "hillside_contoured_podium(span=23.1m)"
+      "hillside_contoured_podium(span=23.1m)",
+      "decomposed_boxes(10)"
     ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
   },

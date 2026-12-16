@@ -9,10 +9,10 @@
   "podium_h": 4.8,
   "default_material": "precast_stone",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 26.8,
     "dimensions_m": [
-      37.22,
-      32.89
+      35.55,
+      30.46
     ]
   },
   "swatches": {
@@ -35,10 +35,10 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": -30.24,
-      "ne1": 6.98,
-      "nw0": -63.53,
-      "nw1": -30.64
+      "ne0": -4.85,
+      "ne1": 30.7,
+      "nw0": -61.09,
+      "nw1": -30.62
     },
     "exposed_sides": [
       "E",
@@ -55,7 +55,57 @@
         "z1": 12.0,
         "insets": {},
         "core_material": "hk_mosaic_tile",
-        "core_color": "#964c42"
+        "core_color": "#964c42",
+        "boxes": [
+          {
+            "insets": {
+              "W": 1.97,
+              "E": 1.97,
+              "S": 8.71,
+              "N": 17.41
+            }
+          },
+          {
+            "insets": {
+              "W": 9.88,
+              "E": 1.97,
+              "S": 13.06,
+              "N": 13.06
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 9.88,
+              "S": 2.18,
+              "N": 21.76
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 11.85,
+              "S": 21.76,
+              "N": 2.18
+            }
+          },
+          {
+            "insets": {
+              "W": 1.97,
+              "E": 1.97,
+              "S": 17.41,
+              "N": 10.88
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 1.97,
+              "S": 19.59,
+              "N": 8.71
+            }
+          }
+        ]
       },
       {
         "z0": 12.0,
@@ -65,7 +115,57 @@
           "S": 0.6
         },
         "core_material": "hk_mosaic_tile",
-        "core_color": "#cca992"
+        "core_color": "#cca992",
+        "boxes": [
+          {
+            "insets": {
+              "W": 1.97,
+              "E": 1.97,
+              "S": 9.31,
+              "N": 18.01
+            }
+          },
+          {
+            "insets": {
+              "W": 9.88,
+              "E": 1.97,
+              "S": 13.66,
+              "N": 13.66
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 9.88,
+              "S": 2.78,
+              "N": 22.36
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 11.85,
+              "S": 22.36,
+              "N": 2.78
+            }
+          },
+          {
+            "insets": {
+              "W": 1.97,
+              "E": 1.97,
+              "S": 18.01,
+              "N": 11.48
+            }
+          },
+          {
+            "insets": {
+              "W": 11.85,
+              "E": 1.97,
+              "S": 20.19,
+              "N": 9.31
+            }
+          }
+        ]
       }
     ],
     "ground_floor": {
@@ -115,7 +215,57 @@
         "canopy_color": "#523c38",
         "shop_kind": "bank_lobby"
       }
-    }
+    },
+    "skirt_boxes": [
+      {
+        "insets": {
+          "W": 1.97,
+          "E": 1.97,
+          "S": 8.71,
+          "N": 17.41
+        }
+      },
+      {
+        "insets": {
+          "W": 9.88,
+          "E": 1.97,
+          "S": 13.06,
+          "N": 13.06
+        }
+      },
+      {
+        "insets": {
+          "W": 11.85,
+          "E": 9.88,
+          "S": 2.18,
+          "N": 21.76
+        }
+      },
+      {
+        "insets": {
+          "W": 11.85,
+          "E": 11.85,
+          "S": 21.76,
+          "N": 2.18
+        }
+      },
+      {
+        "insets": {
+          "W": 1.97,
+          "E": 1.97,
+          "S": 17.41,
+          "N": 10.88
+        }
+      },
+      {
+        "insets": {
+          "W": 11.85,
+          "E": 1.97,
+          "S": 19.59,
+          "N": 8.71
+        }
+      }
+    ]
   },
   "signboards": [],
   "ad_panels": [],
@@ -129,9 +279,9 @@
     "target": "regular",
     "status": "draft_v4_scaffold",
     "escalation_flags": [
-      "non_rectangular_or_angled_footprint(fill=0.52)",
       "elevated_or_sloped_base(cg=53/633m2)",
-      "tall_tower_check_setbacks(h=111m)"
+      "tall_tower_check_setbacks(h=111m)",
+      "decomposed_boxes(6)"
     ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
   },

@@ -59,7 +59,6 @@ def _poly_rings(geom: dict) -> list[list[list[float]]]:
 
 def _detect_block_angle_deg(manifest: dict) -> float:
     """Estimate the block's dominant street-grid angle (in degrees, [0, 90)) from surveyed footprints."""
-    cx, _, cz = manifest["center"]
     bins = defaultdict(float)
     for row in manifest["buildings"]:
         geom = row.get("footprint_geometry") or row.get("clipped_geometry", {})
@@ -71,15 +70,139 @@ def _detect_block_angle_deg(manifest: dict) -> float:
                 if elen < 3.0:
                     continue
                 ang = math.degrees(math.atan2(dy, dx)) % 90.0
-                # Quantize to 0.5 deg bins
                 bins[round(ang * 2.0) / 2.0] += elen
     if not bins:
         return 0.0
-    # Smooth peak with +/- 1.5 deg neighbors
     best_a = max(bins.keys(), key=lambda a: sum(w for k, w in bins.items() if abs(k - a) <= 1.5))
     num = sum(k * w for k, w in bins.items() if abs(k - best_a) <= 1.5)
     den = sum(w for k, w in bins.items() if abs(k - best_a) <= 1.5)
     return round(num / max(den, 1e-6), 1)
+
+
+def _detect_building_angle_deg(row: dict, block_angle: float) -> float:
+    """Detect a building's own dominant footprint angle [0, 90), falling back to block_angle when aligned."""
+    bins = defaultdict(float)
+    geom = row.get("footprint_geometry") or row.get("clipped_geometry", {})
+    for ring in _poly_rings(geom):
+        for p1, p2 in zip(ring, ring[1:]):
+            dx = (p2[0] - p1[0])
+            dy = -(p2[1] - p1[1])
+            elen = math.hypot(dx, dy)
+            if elen < 2.5:
+                continue
+            ang = math.degrees(math.atan2(dy, dx)) % 90.0
+            bins[round(ang * 2.0) / 2.0] += elen
+    if not bins:
+        return block_angle
+    best_a = max(bins.keys(), key=lambda a: sum(w for k, w in bins.items() if abs(k - a) <= 2.0))
+    num = sum(k * w for k, w in bins.items() if abs(k - best_a) <= 2.0)
+    den = sum(w for k, w in bins.items() if abs(k - best_a) <= 2.0)
+    local_a = round(num / max(den, 1e-6), 1)
+    diff = abs(local_a - block_angle)
+    diff = min(diff, 90.0 - diff)
+    return local_a if diff > 4.0 else block_angle
+
+
+def _point_in_ring(x: float, y: float, ring: list[tuple[float, float]]) -> bool:
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i]
+        xj, yj = ring[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / ((yj - yi) if abs(yj - yi) > 1e-12 else 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _decompose_footprint_boxes(row: dict, cx: float, cz: float, angle_deg: float, obb: dict) -> list[dict]:
+    """Decompose a non-rectangular footprint into tight rectangular sub-boxes strictly inside the LandsD polygon."""
+    ang = math.radians(angle_deg)
+    ca, sa = math.cos(ang), math.sin(ang)
+    geom = row.get("footprint_geometry") or row.get("clipped_geometry", {})
+    rings = []
+    for ring in _poly_rings(geom):
+        pts = [((p[0] - cx) * ca + (-(p[1] - cz)) * sa, (p[0] - cx) * (-sa) + (-(p[1] - cz)) * ca) for p in ring]
+        if len(pts) >= 3:
+            rings.append(pts)
+    if not rings:
+        return []
+
+    ne0, ne1, nw0, nw1 = obb["ne0"], obb["ne1"], obb["nw0"], obb["nw1"]
+    step_nw = max(1.5, min(3.0, (nw1 - nw0) / 14.0))
+    step_ne = max(1.0, min(2.0, (ne1 - ne0) / 18.0))
+
+    # Sample horizontal strips inside the polygon
+    strips = []
+    y = nw0 + step_nw * 0.5
+    while y < nw1:
+        y_lo = max(nw0, y - step_nw * 0.5)
+        y_hi = min(nw1, y + step_nw * 0.5)
+        # Find contiguous inside spans along X at y (and verify both y_lo+0.2 and y_hi-0.2)
+        in_xs = []
+        x = ne0 + step_ne * 0.5
+        cur_start = None
+        while x < ne1:
+            inside = any(
+                _point_in_ring(x, y, r)
+                and _point_in_ring(x, y_lo + 0.15, r)
+                and _point_in_ring(x, y_hi - 0.15, r)
+                for r in rings
+            )
+            if inside and cur_start is None:
+                cur_start = max(ne0, x - step_ne * 0.5)
+            elif not inside and cur_start is not None:
+                x_end = min(ne1, x - step_ne * 0.5)
+                if x_end - cur_start >= 2.0:
+                    in_xs.append((cur_start, x_end))
+                cur_start = None
+            x += step_ne
+        if cur_start is not None:
+            x_end = ne1
+            if x_end - cur_start >= 2.0:
+                in_xs.append((cur_start, x_end))
+        for xs, xe in in_xs:
+            strips.append([xs, xe, y_lo, y_hi])
+        y += step_nw
+
+    if not strips:
+        return []
+
+    # Merge vertically adjacent strips with similar [xs, xe] (taking intersection of X so we NEVER protrude!)
+    merged = []
+    for st in strips:
+        xs, xe, y0, y1 = st
+        placed = False
+        for m in merged:
+            if abs(m[3] - y0) < 0.25 and abs(m[0] - xs) <= 2.2 and abs(m[1] - xe) <= 2.2:
+                # Intersection in X keeps the merged box strictly inside the polygon
+                nx0, nx1 = max(m[0], xs), min(m[1], xe)
+                if nx1 - nx0 >= 2.0:
+                    m[0], m[1], m[3] = nx0, nx1, y1
+                    placed = True
+                    break
+        if not placed:
+            merged.append([xs, xe, y0, y1])
+
+    # Keep boxes >= 2.0 m in both dimensions, up to 10 largest boxes
+    merged = [m for m in merged if (m[1] - m[0]) >= 2.0 and (m[3] - m[2]) >= 2.0]
+    merged.sort(key=lambda m: (m[1] - m[0]) * (m[3] - m[2]), reverse=True)
+    merged = merged[:10]
+    if len(merged) <= 1:
+        return []
+
+    boxes = []
+    for xs, xe, y0, y1 in merged:
+        boxes.append({
+            "insets": {
+                "W": round(max(0.0, xs - ne0), 2),
+                "E": round(max(0.0, ne1 - xe), 2),
+                "S": round(max(0.0, y0 - nw0), 2),
+                "N": round(max(0.0, nw1 - y1), 2),
+            }
+        })
+    return boxes
 
 
 def _geom_area(geom: dict) -> float:
@@ -201,8 +324,12 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
     manifest = json.loads(manifest_p.read_text())
     cx, _, cz = manifest["center"]
 
-    angle_deg = angle_override if angle_override is not None else _detect_block_angle_deg(manifest)
-    obbs = {r["id"]: _compute_obb(r, cx, cz, angle_deg) for r in manifest["buildings"]}
+    block_angle = angle_override if angle_override is not None else _detect_block_angle_deg(manifest)
+    b_angles = {
+        r["id"]: (angle_override if angle_override is not None else _detect_building_angle_deg(r, block_angle))
+        for r in manifest["buildings"]
+    }
+    obbs = {r["id"]: _compute_obb(r, cx, cz, b_angles[r["id"]]) for r in manifest["buildings"]}
     heights = {r["id"]: float(r["height"]) for r in manifest["buildings"]}
 
     review_dir = REVIEWS_DIR / block_name
@@ -212,8 +339,8 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
         if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")
     )
 
-    print(f"\n=== arch_v4 Block Triage & Scaffold: {block_name} ({len(manifest['buildings'])} buildings, angle={angle_deg}°) ===")
-    print(f"{'Building ID':20s} {'H':>6s} {'W_NE×W_NW':>11s} {'Fill':>5s} {'Role':>8s} {'Exposed':>9s}  Escalation Flags")
+    print(f"\n=== arch_v4 Block Triage & Scaffold: {block_name} ({len(manifest['buildings'])} buildings, block_angle={block_angle}°) ===")
+    print(f"{'Building ID':20s} {'H':>6s} {'Ang':>5s} {'W_NE×W_NW':>11s} {'Fill':>5s} {'Role':>8s} {'Exposed':>9s}  Escalation Flags")
 
     escalate_count = 0
     written = 0
@@ -222,13 +349,18 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
     for idx, row in enumerate(manifest["buildings"]):
         bid = row["id"]
         h = heights[bid]
+        b_ang = b_angles[bid]
         obb = obbs[bid]
         role, flags = _triage_building(row, obb)
+        sub_boxes = _decompose_footprint_boxes(row, cx, cz, b_ang, obb) if (obb["fill"] < 0.72 and obb["area"] >= 60.0) else []
+        if sub_boxes:
+            flags = [f for f in flags if not f.startswith("non_rectangular")]
+            flags.append(f"decomposed_boxes({len(sub_boxes)})")
         exposed = _detect_exposed_sides(bid, obbs, heights)
         if flags:
             escalate_count += 1
 
-        print(f"{bid:20s} {h:5.1f}m {obb['w_ne']:5.1f}×{obb['w_nw']:<5.1f} {obb['fill']:5.2f} {role:>8s} {','.join(exposed):>9s}  {', '.join(flags) or 'OK (Hydrogen first-pass)'}")
+        print(f"{bid:20s} {h:5.1f}m {b_ang:4.1f}° {obb['w_ne']:5.1f}×{obb['w_nw']:<5.1f} {obb['fill']:5.2f} {role:>8s} {','.join(exposed):>9s}  {', '.join(flags) or 'OK (Hydrogen first-pass)'}")
 
         if triage_only:
             continue
@@ -290,18 +422,39 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
             else:
                 sides[sk] = {"blank_swatch": True}
 
+        tier0 = {"z0": 0.0, "z1": tier_top, "insets": {}, "core_material": mat_name, "core_color": wall_hex}
+        if sub_boxes:
+            tier0["boxes"] = sub_boxes
+
+        arch_v4_cfg = {
+            "obb_override": {
+                "ne0": obb["ne0"],
+                "ne1": obb["ne1"],
+                "nw0": obb["nw0"],
+                "nw1": obb["nw1"],
+            },
+            "exposed_sides": exposed,
+            "parapet_h": parapet_h,
+            "crown_material": mat_name,
+            "crown_color": wall_hex,
+            "tiers": [tier0],
+            "ground_floor": gf_cfg,
+        }
+        if sub_boxes:
+            arch_v4_cfg["skirt_boxes"] = [{"insets": sb["insets"]} for sb in sub_boxes]
+
         spec = {
             "id": bid,
             "block": block_name,
             "workflow_version": 4,
             "role": spec_role,
-            "use_survey_mesh": any("hillside_contoured_podium" in fl for fl in flags),
+            "use_survey_mesh": any("hillside_contoured_podium" in fl for fl in flags) and not sub_boxes,
             "name": f"{block_name} Building {idx + 1}",
             "uv_mode": "standard",
             "podium_h": gf_h,
             "default_material": mat_name,
             "elevation_axes": {
-                "angle_deg": angle_deg,
+                "angle_deg": b_ang,
                 "dimensions_m": [obb["w_ne"], obb["w_nw"]],
             },
             "swatches": {
@@ -322,22 +475,7 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
                 "soffit": "painted_concrete",
                 "skirt": "granite_ashlar",
             },
-            "arch_v4": {
-                "obb_override": {
-                    "ne0": obb["ne0"],
-                    "ne1": obb["ne1"],
-                    "nw0": obb["nw0"],
-                    "nw1": obb["nw1"],
-                },
-                "exposed_sides": exposed,
-                "parapet_h": parapet_h,
-                "crown_material": mat_name,
-                "crown_color": wall_hex,
-                "tiers": [
-                    {"z0": 0.0, "z1": tier_top, "insets": {}, "core_material": mat_name, "core_color": wall_hex},
-                ],
-                "ground_floor": gf_cfg,
-            },
+            "arch_v4": arch_v4_cfg,
             "signboards": [],
             "ad_panels": [],
             "references": refs,

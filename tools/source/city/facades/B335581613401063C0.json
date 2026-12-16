@@ -9,10 +9,10 @@
   "podium_h": 4.8,
   "default_material": "hk_mosaic_tile",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 69.3,
     "dimensions_m": [
-      13.0,
-      15.68
+      10.69,
+      14.25
     ]
   },
   "swatches": {
@@ -35,10 +35,10 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": -66.5,
-      "ne1": -53.5,
-      "nw0": 9.47,
-      "nw1": 25.15
+      "ne0": -59.85,
+      "ne1": -49.16,
+      "nw0": 22.94,
+      "nw1": 37.19
     },
     "exposed_sides": [
       "E",
@@ -119,7 +119,6 @@
     "target": "regular",
     "status": "draft_v4_scaffold",
     "escalation_flags": [
-      "non_rectangular_or_angled_footprint(fill=0.62)",
       "tall_tower_check_setbacks(h=93m)"
     ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."

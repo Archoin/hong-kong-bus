@@ -9,10 +9,10 @@
   "podium_h": 4.8,
   "default_material": "anodized_metal_cassette",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 88.1,
     "dimensions_m": [
-      26.33,
-      27.78
+      18.01,
+      30.67
     ]
   },
   "swatches": {
@@ -35,13 +35,12 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": 35.52,
-      "ne1": 61.86,
-      "nw0": -29.74,
-      "nw1": -1.97
+      "ne0": 22.79,
+      "ne1": 40.8,
+      "nw0": -57.1,
+      "nw1": -26.44
     },
     "exposed_sides": [
-      "E",
       "W",
       "N",
       "S"
@@ -55,34 +54,122 @@
         "z1": 6.5,
         "insets": {},
         "core_material": "precast_stone",
-        "core_color": "#b4a692"
+        "core_color": "#b4a692",
+        "boxes": [
+          {
+            "insets": {
+              "W": 3.0,
+              "E": 2.0,
+              "S": 19.71,
+              "N": 4.38
+            }
+          },
+          {
+            "insets": {
+              "W": 9.0,
+              "E": 2.0,
+              "S": 8.76,
+              "N": 15.33
+            }
+          },
+          {
+            "insets": {
+              "W": 6.0,
+              "E": 2.0,
+              "S": 15.33,
+              "N": 10.95
+            }
+          },
+          {
+            "insets": {
+              "W": 8.0,
+              "E": 2.0,
+              "S": 26.28,
+              "N": 0.0
+            }
+          },
+          {
+            "insets": {
+              "W": 12.01,
+              "E": 4.0,
+              "S": 2.19,
+              "N": 24.09
+            }
+          },
+          {
+            "insets": {
+              "W": 10.01,
+              "E": 5.0,
+              "S": 6.57,
+              "N": 21.9
+            }
+          }
+        ]
       },
       {
         "z0": 6.5,
         "z1": 12.4,
         "insets": {
-          "E": 1.4,
-          "W": 1.4,
-          "N": 1.2,
-          "S": 1.2
+          "E": 1.0,
+          "W": 1.0,
+          "N": 1.0,
+          "S": 1.0
         },
         "core_material": "curtain_wall_spandrel",
-        "core_color": "#3a444c"
+        "core_color": "#3a444c",
+        "boxes": [
+          {
+            "insets": {
+              "W": 4.0,
+              "E": 3.0,
+              "S": 20.71,
+              "N": 5.38
+            }
+          },
+          {
+            "insets": {
+              "W": 10.0,
+              "E": 3.0,
+              "S": 9.76,
+              "N": 16.33
+            }
+          },
+          {
+            "insets": {
+              "W": 7.0,
+              "E": 3.0,
+              "S": 16.33,
+              "N": 11.95
+            }
+          },
+          {
+            "insets": {
+              "W": 9.0,
+              "E": 3.0,
+              "S": 27.28,
+              "N": 1.0
+            }
+          },
+          {
+            "insets": {
+              "W": 13.01,
+              "E": 5.0,
+              "S": 3.19,
+              "N": 25.09
+            }
+          },
+          {
+            "insets": {
+              "W": 11.01,
+              "E": 6.0,
+              "S": 7.57,
+              "N": 22.9
+            }
+          }
+        ]
       }
     ],
     "ground_floor": {
-      "E": {
-        "height_m": 4.8,
-        "material": "precast_stone",
-        "wall": "#3c342e",
-        "frame": "#746658",
-        "canopy": true,
-        "canopy_depth_m": 1.4,
-        "canopy_thick_m": 0.34,
-        "canopy_color": "#363c42",
-        "shop_kind": "bakery",
-        "mix_shutter_cat": true
-      },
       "W": {
         "height_m": 4.8,
         "material": "precast_stone",
@@ -104,7 +191,8 @@
         "canopy_depth_m": 1.4,
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
-        "shop_kind": "bakery"
+        "shop_kind": "bakery",
+        "mix_shutter_cat": true
       },
       "S": {
         "height_m": 4.8,
@@ -117,7 +205,57 @@
         "canopy_color": "#363c42",
         "shop_kind": "bakery"
       }
-    }
+    },
+    "skirt_boxes": [
+      {
+        "insets": {
+          "W": 3.0,
+          "E": 2.0,
+          "S": 19.71,
+          "N": 4.38
+        }
+      },
+      {
+        "insets": {
+          "W": 9.0,
+          "E": 2.0,
+          "S": 8.76,
+          "N": 15.33
+        }
+      },
+      {
+        "insets": {
+          "W": 6.0,
+          "E": 2.0,
+          "S": 15.33,
+          "N": 10.95
+        }
+      },
+      {
+        "insets": {
+          "W": 8.0,
+          "E": 2.0,
+          "S": 26.28,
+          "N": 0.0
+        }
+      },
+      {
+        "insets": {
+          "W": 12.01,
+          "E": 4.0,
+          "S": 2.19,
+          "N": 24.09
+        }
+      },
+      {
+        "insets": {
+          "W": 10.01,
+          "E": 5.0,
+          "S": 6.57,
+          "N": 21.9
+        }
+      }
+    ]
   },
   "signboards": [
     {
@@ -132,7 +270,7 @@
       "fg": "#f8f0dc"
     },
     {
-      "side": "E",
+      "side": "N",
       "z0": 4.9,
       "z1": 6.0,
       "u0": 0.18,
@@ -154,8 +292,8 @@
     "target": "regular",
     "status": "draft_v4_scaffold",
     "escalation_flags": [
-      "non_rectangular_or_angled_footprint(fill=0.38)",
-      "elevated_or_sloped_base(cg=21/279m2)"
+      "elevated_or_sloped_base(cg=21/279m2)",
+      "decomposed_boxes(6)"
     ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
   },
@@ -257,52 +395,7 @@
       ]
     },
     "E": {
-      "material": "anodized_metal_cassette",
-      "base_wall": "#56483a",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 4.8,
-          "style": "shopfront",
-          "material": "granite_ashlar",
-          "wall": "#343230",
-          "glass": "#1e2a32",
-          "frame": "#5a5854",
-          "bay_m": 4.0,
-          "floor_h_m": 4.8,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
-        },
-        {
-          "z0": 4.8,
-          "z1": 5.3,
-          "style": "blank",
-          "material": "anodized_metal_cassette",
-          "wall": "#56483a"
-        },
-        {
-          "z0": 5.3,
-          "z1": 10.3,
-          "style": "curtain_wall",
-          "material": "anodized_metal_cassette",
-          "wall": "#56483a",
-          "glass": "#1e2830",
-          "frame": "#6e5c4a",
-          "bay_m": 2.6,
-          "floor_h_m": 3.4,
-          "win_y0": 0.2,
-          "win_y1": 0.8,
-          "lit_prob": 0.58
-        },
-        {
-          "z0": 10.3,
-          "z1": 13.3,
-          "style": "blank",
-          "material": "anodized_metal_cassette",
-          "wall": "#56483a"
-        }
-      ]
+      "blank_swatch": true
     },
     "W": {
       "material": "anodized_metal_cassette",

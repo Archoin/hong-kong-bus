@@ -41,8 +41,10 @@
       "nw1": 6.92
     },
     "exposed_sides": [
+      "E",
       "W",
-      "N"
+      "N",
+      "S"
     ],
     "parapet_h": 0.4,
     "crown_material": "curtain_wall_spandrel",
@@ -57,6 +59,18 @@
       }
     ],
     "ground_floor": {
+      "E": {
+        "height_m": 4.4,
+        "material": "curtain_wall_spandrel",
+        "wall": "#32383e",
+        "frame": "#565e66",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#363e44",
+        "shop_kind": "bakery",
+        "mix_shutter_cat": true
+      },
       "W": {
         "height_m": 4.4,
         "material": "curtain_wall_spandrel",
@@ -78,8 +92,18 @@
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.32,
         "canopy_color": "#363e44",
-        "shop_kind": "bakery",
-        "mix_shutter_cat": true
+        "shop_kind": "bakery"
+      },
+      "S": {
+        "height_m": 4.4,
+        "material": "curtain_wall_spandrel",
+        "wall": "#32383e",
+        "frame": "#565e66",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#363e44",
+        "shop_kind": "bakery"
       }
     }
   },
@@ -146,10 +170,100 @@
       ]
     },
     "S": {
-      "blank_swatch": true
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 6.59,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 6.59,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 6.59,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c"
+        },
+        {
+          "z0": 7.09,
+          "z1": 9.09,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c",
+          "glass": "#1e2e3a",
+          "frame": "#a4acb4",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 9.09,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c"
+        }
+      ]
     },
     "E": {
-      "blank_swatch": true
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 6.59,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 6.59,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 6.59,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c"
+        },
+        {
+          "z0": 7.09,
+          "z1": 9.09,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c",
+          "glass": "#1e2e3a",
+          "frame": "#a4acb4",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 9.09,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#46525c"
+        }
+      ]
     },
     "W": {
       "material": "curtain_wall_spandrel",

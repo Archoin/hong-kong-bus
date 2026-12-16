@@ -9,10 +9,10 @@
   "podium_h": 7.05,
   "default_material": "hk_mosaic_tile",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 79.6,
     "dimensions_m": [
-      7.61,
-      5.78
+      6.97,
+      3.34
     ]
   },
   "swatches": {
@@ -35,13 +35,12 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": -59.58,
-      "ne1": -51.98,
-      "nw0": 0.33,
-      "nw1": 6.11
+      "ne0": -53.52,
+      "ne1": -46.55,
+      "nw0": 23.3,
+      "nw1": 26.64
     },
     "exposed_sides": [
-      "E",
       "W",
       "S"
     ],
@@ -58,14 +57,6 @@
       }
     ],
     "ground_floor": {
-      "E": {
-        "height_m": 4.2,
-        "material": "painted_concrete",
-        "wall": "#32363a",
-        "frame": "#4a4e52",
-        "canopy": false,
-        "shop_kind": "bank_lobby"
-      },
       "W": {
         "height_m": 4.2,
         "material": "painted_concrete",

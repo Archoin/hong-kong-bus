@@ -9,10 +9,10 @@
   "podium_h": 4.8,
   "default_material": "precast_stone",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 75.9,
     "dimensions_m": [
-      9.29,
-      7.58
+      8.54,
+      5.02
     ]
   },
   "swatches": {
@@ -35,13 +35,12 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": -61.44,
-      "ne1": -52.16,
-      "nw0": 4.76,
-      "nw1": 12.34
+      "ne0": -54.86,
+      "ne1": -46.32,
+      "nw0": 24.48,
+      "nw1": 29.49
     },
     "exposed_sides": [
-      "E",
       "W",
       "N",
       "S"
@@ -59,14 +58,6 @@
       }
     ],
     "ground_floor": {
-      "E": {
-        "height_m": 4.4,
-        "material": "painted_concrete",
-        "wall": "#303438",
-        "frame": "#4e5256",
-        "canopy": false,
-        "shop_kind": "bank_lobby"
-      },
       "W": {
         "height_m": 4.4,
         "material": "painted_concrete",

@@ -9,10 +9,10 @@
   "podium_h": 4.8,
   "default_material": "hk_mosaic_tile",
   "elevation_axes": {
-    "angle_deg": 56.4,
+    "angle_deg": 88.8,
     "dimensions_m": [
-      12.62,
-      8.93
+      12.98,
+      8.15
     ]
   },
   "swatches": {
@@ -35,15 +35,15 @@
   },
   "arch_v4": {
     "obb_override": {
-      "ne0": 46.34,
-      "ne1": 58.97,
-      "nw0": -1.02,
-      "nw1": 7.91
+      "ne0": 39.66,
+      "ne1": 52.65,
+      "nw0": -27.12,
+      "nw1": -18.97
     },
     "exposed_sides": [
       "E",
-      "N",
-      "S"
+      "W",
+      "N"
     ],
     "parapet_h": 0.9,
     "crown_material": "painted_concrete",
@@ -54,11 +54,41 @@
         "z1": 24.31,
         "insets": {},
         "core_material": "hk_mosaic_tile",
-        "core_color": "#9c8e72"
+        "core_color": "#9c8e72",
+        "boxes": [
+          {
+            "insets": {
+              "W": 1.0,
+              "E": 1.99,
+              "S": 0.0,
+              "N": 3.65
+            }
+          },
+          {
+            "insets": {
+              "W": 4.0,
+              "E": 6.99,
+              "S": 4.5,
+              "N": 0.65
+            }
+          }
+        ]
       }
     ],
     "ground_floor": {
       "E": {
+        "height_m": 4.8,
+        "material": "painted_concrete",
+        "wall": "#443c36",
+        "frame": "#685e54",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#48342e",
+        "shop_kind": "noodle_roast",
+        "mix_shutter_cat": true
+      },
+      "W": {
         "height_m": 4.8,
         "material": "painted_concrete",
         "wall": "#443c36",
@@ -81,20 +111,26 @@
         "canopy_color": "#48342e",
         "shop_kind": "noodle_roast",
         "mix_shutter_cat": true
-      },
-      "S": {
-        "height_m": 4.8,
-        "material": "painted_concrete",
-        "wall": "#443c36",
-        "frame": "#685e54",
-        "canopy": true,
-        "canopy_depth_m": 1.35,
-        "canopy_thick_m": 0.34,
-        "canopy_color": "#48342e",
-        "shop_kind": "noodle_roast",
-        "mix_shutter_cat": true
       }
-    }
+    },
+    "skirt_boxes": [
+      {
+        "insets": {
+          "W": 1.0,
+          "E": 1.99,
+          "S": 0.0,
+          "N": 3.65
+        }
+      },
+      {
+        "insets": {
+          "W": 4.0,
+          "E": 6.99,
+          "S": 4.5,
+          "N": 0.65
+        }
+      }
+    ]
   },
   "signboards": [
     {
@@ -119,7 +155,9 @@
     "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
     "target": "regular",
     "status": "draft_v4_scaffold",
-    "escalation_flags": [],
+    "escalation_flags": [
+      "decomposed_boxes(2)"
+    ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
   },
   "sides": {
@@ -172,52 +210,7 @@
       ]
     },
     "S": {
-      "material": "hk_mosaic_tile",
-      "base_wall": "#d8d2c6",
-      "zones": [
-        {
-          "z0": 0.0,
-          "z1": 4.8,
-          "style": "shopfront",
-          "material": "granite_ashlar",
-          "wall": "#343230",
-          "glass": "#1e2a32",
-          "frame": "#5a5854",
-          "bay_m": 4.0,
-          "floor_h_m": 4.8,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
-        },
-        {
-          "z0": 4.8,
-          "z1": 5.3,
-          "style": "blank",
-          "material": "hk_mosaic_tile",
-          "wall": "#d8d2c6"
-        },
-        {
-          "z0": 5.3,
-          "z1": 22.21,
-          "style": "punched_office",
-          "material": "hk_mosaic_tile",
-          "wall": "#d8d2c6",
-          "glass": "#202e36",
-          "frame": "#545a60",
-          "bay_m": 2.6,
-          "floor_h_m": 3.4,
-          "win_y0": 0.2,
-          "win_y1": 0.8,
-          "lit_prob": 0.58
-        },
-        {
-          "z0": 22.21,
-          "z1": 25.21,
-          "style": "blank",
-          "material": "hk_mosaic_tile",
-          "wall": "#d8d2c6"
-        }
-      ]
+      "blank_swatch": true
     },
     "E": {
       "material": "hk_mosaic_tile",
@@ -268,7 +261,52 @@
       ]
     },
     "W": {
-      "blank_swatch": true
+      "material": "hk_mosaic_tile",
+      "base_wall": "#d8d2c6",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#343230",
+          "glass": "#1e2a32",
+          "frame": "#5a5854",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        },
+        {
+          "z0": 5.3,
+          "z1": 22.21,
+          "style": "punched_office",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6",
+          "glass": "#202e36",
+          "frame": "#545a60",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 22.21,
+          "z1": 25.21,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#d8d2c6"
+        }
+      ]
     }
   }
 }

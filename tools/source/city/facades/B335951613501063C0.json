@@ -55,7 +55,73 @@
         "z1": 12.0,
         "insets": {},
         "core_material": "hk_mosaic_tile",
-        "core_color": "#944e44"
+        "core_color": "#944e44",
+        "boxes": [
+          {
+            "insets": {
+              "W": 1.7,
+              "E": 3.39,
+              "S": 12.72,
+              "N": 12.72
+            }
+          },
+          {
+            "insets": {
+              "W": 8.48,
+              "E": 8.48,
+              "S": 22.89,
+              "N": 2.54
+            }
+          },
+          {
+            "insets": {
+              "W": 15.27,
+              "E": 8.48,
+              "S": 2.54,
+              "N": 25.44
+            }
+          },
+          {
+            "insets": {
+              "W": 8.48,
+              "E": 3.39,
+              "S": 10.17,
+              "N": 22.89
+            }
+          },
+          {
+            "insets": {
+              "W": 8.48,
+              "E": 16.97,
+              "S": 2.54,
+              "N": 25.44
+            }
+          },
+          {
+            "insets": {
+              "W": 0.0,
+              "E": 23.75,
+              "S": 22.89,
+              "N": 10.17
+            }
+          },
+          {
+            "insets": {
+              "W": 0.0,
+              "E": 23.75,
+              "S": 10.17,
+              "N": 22.89
+            }
+          },
+          {
+            "insets": {
+              "W": 23.75,
+              "E": 1.7,
+              "S": 22.89,
+              "N": 10.17
+            }
+          }
+        ]
       },
       {
         "z0": 12.0,
@@ -65,7 +131,73 @@
           "W": 0.6
         },
         "core_material": "hk_mosaic_tile",
-        "core_color": "#c2a08a"
+        "core_color": "#c2a08a",
+        "boxes": [
+          {
+            "insets": {
+              "W": 2.3,
+              "E": 3.99,
+              "S": 12.72,
+              "N": 12.72
+            }
+          },
+          {
+            "insets": {
+              "W": 9.08,
+              "E": 9.08,
+              "S": 22.89,
+              "N": 2.54
+            }
+          },
+          {
+            "insets": {
+              "W": 15.87,
+              "E": 9.08,
+              "S": 2.54,
+              "N": 25.44
+            }
+          },
+          {
+            "insets": {
+              "W": 9.08,
+              "E": 3.99,
+              "S": 10.17,
+              "N": 22.89
+            }
+          },
+          {
+            "insets": {
+              "W": 9.08,
+              "E": 17.57,
+              "S": 2.54,
+              "N": 25.44
+            }
+          },
+          {
+            "insets": {
+              "W": 0.6,
+              "E": 24.35,
+              "S": 22.89,
+              "N": 10.17
+            }
+          },
+          {
+            "insets": {
+              "W": 0.6,
+              "E": 24.35,
+              "S": 10.17,
+              "N": 22.89
+            }
+          },
+          {
+            "insets": {
+              "W": 24.35,
+              "E": 2.3,
+              "S": 22.89,
+              "N": 10.17
+            }
+          }
+        ]
       }
     ],
     "ground_floor": {
@@ -115,7 +247,73 @@
         "canopy_color": "#523c38",
         "shop_kind": "bank_lobby"
       }
-    }
+    },
+    "skirt_boxes": [
+      {
+        "insets": {
+          "W": 1.7,
+          "E": 3.39,
+          "S": 12.72,
+          "N": 12.72
+        }
+      },
+      {
+        "insets": {
+          "W": 8.48,
+          "E": 8.48,
+          "S": 22.89,
+          "N": 2.54
+        }
+      },
+      {
+        "insets": {
+          "W": 15.27,
+          "E": 8.48,
+          "S": 2.54,
+          "N": 25.44
+        }
+      },
+      {
+        "insets": {
+          "W": 8.48,
+          "E": 3.39,
+          "S": 10.17,
+          "N": 22.89
+        }
+      },
+      {
+        "insets": {
+          "W": 8.48,
+          "E": 16.97,
+          "S": 2.54,
+          "N": 25.44
+        }
+      },
+      {
+        "insets": {
+          "W": 0.0,
+          "E": 23.75,
+          "S": 22.89,
+          "N": 10.17
+        }
+      },
+      {
+        "insets": {
+          "W": 0.0,
+          "E": 23.75,
+          "S": 10.17,
+          "N": 22.89
+        }
+      },
+      {
+        "insets": {
+          "W": 23.75,
+          "E": 1.7,
+          "S": 22.89,
+          "N": 10.17
+        }
+      }
+    ]
   },
   "signboards": [],
   "ad_panels": [],
@@ -129,9 +327,9 @@
     "target": "regular",
     "status": "draft_v4_scaffold",
     "escalation_flags": [
-      "non_rectangular_or_angled_footprint(fill=0.61)",
       "elevated_or_sloped_base(cg=23/664m2)",
-      "tall_tower_check_setbacks(h=109m)"
+      "tall_tower_check_setbacks(h=109m)",
+      "decomposed_boxes(8)"
     ],
     "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
   },
