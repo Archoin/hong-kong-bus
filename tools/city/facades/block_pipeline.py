@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Tier-2 Canonical 5-Gate Per-Block Facade Pipeline CLI (v3).
 
-Enforces the strict 5-gate workflow from `docs/FACADE_WORKFLOW_V3_PLAN.md`:
-  Gate 1: refs <block>     - Extract LandsD 4-side sheets + classify Hero/Regular/Utility
-  Gate 2: validate <block> - Hard spec validation (0 errors required)
-  Gate 3: build <block>    - Validate -> compact v3 atlas -> Blender GLB -> Godot import + VoxelGI
-  Gate 4: qa <block>       - Render 6 fixed Godot QA shots + build side-by-side HTML report
-  Gate 5: approve <block>  - Mark block approved in progress.json (only after human sign-off)
+Enforces the strict 5-gate workflow (v4 clean parametric 3D architecture + tiered parallel execution):
+  Gate 1: refs <block>       - Extract LandsD 4-side sheets + classify Hero/Regular/Utility
+  Gate 1b: scaffold <block>  - Auto-scaffold clean arch_v4 specs + complexity escalation triage
+  Gate 2: validate <block>   - Hard spec validation (0 errors required)
+  Gate 3: build <block>      - Validate -> compact atlas/signboards -> Blender arch_v4 GLB -> Godot import + VoxelGI
+  Gate 4: qa <block>         - Render 6 fixed Godot QA shots + 25s orbit MP4 + side-by-side HTML report
+  Gate 5: approve <block>    - Mark block approved in progress.json (only after human sign-off)
+  Batch:  integrate <blocks> - Serialize Godot import, assemble_city, and VoxelGI bake after parallel block merges
 
 Usage:
   .venv-city/bin/python tools/city/facades/block_pipeline.py refs block_5_2
@@ -95,6 +97,29 @@ def gate_refs(block: str, force: bool = False):
         print(f"{bid:22s} {h:6.1f}m {area:6.0f}m2 {role:16s} {sheet_s}")
 
 
+def gate_scaffold(block: str, street: str, angle: float | None = None, overwrite: bool = False, triage_only: bool = False):
+    cmd = [PY, "tools/city/facades/scaffold_block_v4.py", block, "--street", street]
+    if angle is not None:
+        cmd.extend(["--angle", str(angle)])
+    if overwrite:
+        cmd.append("--overwrite")
+    if triage_only:
+        cmd.append("--triage-only")
+    _run(cmd, f"Gate 1b: scaffold/triage arch_v4 ({block})")
+
+
+def gate_integrate(blocks: list[str], skip_gi: bool = False):
+    for b in blocks:
+        gate_validate(b)
+    _run([GODOT, "--headless", "--import", "--path", "."], "Integrate: Godot resource import")
+    _run([GODOT, "--path", ".", "--script", "tools/city/assemble_city.gd"], "Integrate: assemble city scene")
+    if not skip_gi:
+        for b in blocks:
+            _run([GODOT, "--path", ".", "--script", "tools/city/facades/bake_block_gi.gd", "--", b], f"Integrate: bake VoxelGI ({b})")
+    print(f"[Integrate] Completed shared city integration for {', '.join(blocks)}.")
+    print("[Integrate] Reminder: restore untouched collision scenes with `git checkout -- assets/city/collision/` if hulls did not change, then run `./tests/run_checks.sh`.")
+
+
 def gate_validate(block: str):
     _run([PY, "tools/city/facades/validate_facade_spec.py", block], "Gate 2: validate v3 specs")
 
@@ -175,8 +200,17 @@ def gate_qa(block: str, out_sub: str = "qa_v3", baseline_sub: str | None = None,
         for p in ref_imgs
     )
 
+    orbit_mp4 = ROOT / "captures/render_experiment" / block / f"{block}_orbit_review.mp4"
+    orbit_html = (
+        f"<h2>360° Godot Orbit Review Video (25s Day / Night / Diorama)</h2>"
+        f"<video controls loop muted playsinline style='width:100%;max-width:960px;border-radius:8px;background:#000'>"
+        f"<source src='../../render_experiment/{html.escape(block)}/{html.escape(block)}_orbit_review.mp4' type='video/mp4'>"
+        f"</video>"
+        if orbit_mp4.exists() else ""
+    )
+
     report_html = f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>v3 QA Report — {html.escape(block)}</title>
+<html><head><meta charset="utf-8"><title>v4 QA Report — {html.escape(block)}</title>
 <style>
 body {{ font-family: -apple-system, sans-serif; background: #14161a; color: #eceef2; margin: 24px; }}
 h1, h2, h3 {{ margin: 12px 0 8px; }}
@@ -187,8 +221,9 @@ img {{ width: 100%; border-radius: 6px; display: block; }}
 figcaption {{ font-size: 12px; color: #a7b0be; margin-top: 6px; }}
 .pair, .card {{ margin-bottom: 22px; }}
 </style></head><body>
-<h1>Facade Workflow v3 QA — {html.escape(block)}</h1>
-<p>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} · 6 Fixed Godot Forward+ Shots + Real HK Street References</p>
+<h1>Facade Workflow v4 QA — {html.escape(block)}</h1>
+<p>Generated {datetime.now().strftime('%Y-%m-%d %H:%M')} · 6 Fixed Godot Forward+ Shots + 25s Orbit Video + Real HK Street References</p>
+{orbit_html}
 <h2>Real Hong Kong Street Reference Photographs</h2>
 <div class="refs">{street_ref_html or '<p>No street photos in street_refs/ yet.</p>'}</div>
 <h2>Godot 4.6 Forward+ QA Captures</h2>
@@ -207,11 +242,15 @@ def gate_approve(block: str, area: str, notes: str):
     gate_validate(block)
     manifest = json.loads((ROOT / "tools/source/city/blocks" / f"{block}.json").read_text())
     atlas = json.loads((ROOT / "assets/city/facades" / f"{block}_atlas.json").read_text())
+    uses_v4 = any(
+        json.loads((ROOT / "tools/source/city/facades" / f"{r['id']}.json").read_text()).get("arch_v4")
+        for r in manifest["buildings"]
+    )
     prog = json.loads(PROGRESS_PATH.read_text()) if PROGRESS_PATH.exists() else {}
     prog[block] = {
         "area": area,
         "status": "approved",
-        "workflow_version": 3,
+        "workflow_version": 4 if uses_v4 else 3,
         "building_count": len(manifest["buildings"]),
         "atlas_size": f"{atlas['width']}x{atlas['height']}",
         "atlas_ppm": atlas["ppm"],
@@ -230,6 +269,17 @@ def main():
     p_refs = sub.add_parser("refs", help="Gate 1: Extract LandsD refs & classify buildings")
     p_refs.add_argument("block")
     p_refs.add_argument("--force", action="store_true")
+
+    p_scaf = sub.add_parser("scaffold", help="Gate 1b: Auto-scaffold clean arch_v4 specs & triage complexity")
+    p_scaf.add_argument("block")
+    p_scaf.add_argument("--street", default="Central / Sheung Wan")
+    p_scaf.add_argument("--angle", type=float, default=None)
+    p_scaf.add_argument("--overwrite", action="store_true")
+    p_scaf.add_argument("--triage-only", action="store_true")
+
+    p_int = sub.add_parser("integrate", help="Batch: Import, assemble city scene, and bake VoxelGI after parallel block merges")
+    p_int.add_argument("blocks", nargs="+")
+    p_int.add_argument("--skip-gi", action="store_true")
 
     p_val = sub.add_parser("validate", help="Gate 2: Validate all building specs")
     p_val.add_argument("block")
@@ -253,6 +303,10 @@ def main():
     args = ap.parse_args()
     if args.cmd == "refs":
         gate_refs(args.block, force=args.force)
+    elif args.cmd == "scaffold":
+        gate_scaffold(args.block, street=args.street, angle=args.angle, overwrite=args.overwrite, triage_only=args.triage_only)
+    elif args.cmd == "integrate":
+        gate_integrate(args.blocks, skip_gi=args.skip_gi)
     elif args.cmd == "validate":
         gate_validate(args.block)
     elif args.cmd == "build":

@@ -1,114 +1,247 @@
 ---
 name: city-block-retexture
 description: >-
-  Re-texture Hong Kong city blocks cleanly in Blender using Lands Department
-  individualised GLTF models and Google Street View as visual reference,
-  generating crisp dirt-free parametric/vector PBR facade atlases, lightweight
-  3D HK neon/relief, and bamboo-scaffolding fill for missing sites before porting to Godot.
-  Use when polishing a city block's buildings, creating facade specs, or
-  verifying block visual fidelity against real Hong Kong architecture.
+  Rebuild and polish Hong Kong city blocks using the v4 Clean Parametric 3D
+  Architectural Pipeline (build_clean_arch_v4.py + arch_wall_v4/arch_glass_v4
+  shaders + block_pipeline.py 5-gate CLI) and scalable tiered multi-agent
+  production (parallel Hydrogen first pass -> batch human review -> Neon Medium
+  or Neon High escalation). Use when scaffolding, polishing, reviewing, or
+  scaling Hong Kong city blocks into Godot.
 ---
 
-# City Block Re-Texturing Workflow (v2 — PBR Facades + 3D HK Relief + Construction Fill)
+# City Block Architectural Rebuild Workflow (v4 — Parametric 3D + Scalable Tiered Agents)
 
-This skill governs block-by-block visual polishing of Hong Kong surveyed buildings (`block_X_Z`).
+This skill governs scalable, shippable-quality rebuilding of Hong Kong city blocks (`block_X_Z`) from surveyed Lands Department manifests into crisp, dirt-free, bay-aligned 3D architecture for Godot 4.6 Forward+.
 
-## Core Principles
+## Why v4 Replaced Photogrammetry Mesh Painting
 
-1. **Block-first packaging, ID-keyed specs:** Author and review one `block_X_Z` at a time, matching `tools/source/city/blocks/block_X_Z.json`. Store facade specs keyed by **LandsD Building ID** (`tools/source/city/facades/<building_id>.json`) so specs survive block re-bucketing and never duplicate work across streets.
-2. **Reference only — never ship raw LandsD photo textures or Street View:** Use Lands Department Individualised `GLTF` sheets (`tools/map_source/landsd/ref_textured/`, git-ignored) and temporary Street View captures (`captures/facade_review/`, git-ignored) solely as visual reference to match real daylight colors, materials, podium/tower splits, and window rhythm.
-3. **Copyright & trademark safety:** Keep real public geographic street names on official-style HK corner street-name plates, but **always fictionalize private/corporate building titles, commercial chains, transit liveries, and shop names** using the vetted trademark translation table in `docs/BRAND_ALTERNATIVES.md` (`docs/brand_alternatives.csv`) and original Cantonese look-alikes from `tools/source/city/facades/hk_brands.json`.
-4. **Clean stylized architectural realism (never "realistically dirty"):** Render crisp architectural surfaces with physical PBR material contrast (`brushed_aluminum`, `anodized_bronze`, `polished_granite`, `ceramic_tile`, `matte_concrete`, reflective glass) and baked tangent-space normal maps—no grime streaks, stains, or baked photo shadows.
-5. **Collision & survey geometry invariance:** Keep surveyed `GLTF0` building meshes, `headroom_cut` edits, foundation skirts, and collision hulls untouched. Preserve LandsD podium-mounted tower elevation (`matrix[13]`) whenever `matrix[13] - ground > 1.5 m`. Any Layer 2/3 relief or construction meshes are strictly non-colliding and raycast/footprint-clipped clear of roads and neighbors.
-6. **Blender-first visual QA before Godot:** Always render progressive stages (`layer1`, `layer12`, `layer123`, Day + Night) and review `captures/facade_review/<block>/layer_comparison.html` before porting to Godot.
-7. **Follow general city rebuild priorities:** Align effort and budget with `docs/CITY_REBUILD_PRIORITIES.md` — prioritize P1 landmark fidelity (95%+), regular building fidelity (75%+), streetview storefronts, signs, and neon lights before P3 urban facade clutter (window AC units, bamboo scaffolding, market stalls).
+Painting a 10 px/m flat atlas onto raw LandsD photogrammetry meshes produces misaligned 2F cuboids (photogrammetry models awnings/billboards as chunky solid boxes), arbitrary texture seams, and windows crossing setbacks or party walls.
+
+**v4 (`arch_v4`) builds clean, watertight parametric 3D architectural tiers strictly inside each building's surveyed footprint and height:**
+- **Single unified bay grid per facade:** True 3D recessed window reveals (`14–24 cm`), continuous vertical piers and horizontal spandrels, slim metallic mullions, harmonious canopies (`<= 0.55 m` thick, banning chunky 2F cuboids) with warm night under-canopy soffit strips, 3D-boxed lightboxes, framed billboards, optional classical portico columns, and raised roof parapets.
+- **256+ px/m material sharpness:** `assets/shaders/arch_wall_v4.gdshader` samples seamless 512×512 Tier-1 PBR textures (`assets/city/materials/facade_kit/`) directly on bay-aligned mesh UVs tinted by vertex `COLOR.rgb`.
+- **Zero-bleed glass & night lighting:** `assets/shaders/arch_glass_v4.gdshader` renders daytime Fresnel reflections and coherent suite-grouped warm HK office/residential night interiors on dedicated recessed glass planes.
+- **100% collision & manifest invariance:** `tools/city/build_blocks.py` computes surveyed manifest records and collision hulls from the raw LandsD geometry while exporting the clean `arch_v4` visual meshes, keeping `./tests/run_checks.sh` (`test_city_blocks`, `test_city_collision`, `test_street_fit`) 100% green.
+
+> **Benchmark:** `block_5_2` (16 active buildings, 1 orphaned footbridge stub omitted, `36,032 tris`, `0.66 s` build) passed Gate 5 human sign-off on this exact pipeline.
 
 ---
 
-## Directory & Artifact Layout
+## Non-Negotiable Rules
 
-| Path | Tracked in Git? | Purpose |
+1. **Inspect real Hong Kong references first (`AGENTS.md`):** Always run Gate 1 (`refs`) to inspect LandsD 4-side elevation sheets (`ref_sheet_<BID>.png`) AND collect/inspect real HK street photos (`captures/facade_review/<block>/street_refs/`) before authoring colors, setbacks, canopies, or storefronts. Record references in each `<BID>.json`.
+2. **Clean stylized architectural realism (`docs/ART_STYLE_GUIDE.md`):** Crisp, dirt-free PBR exteriors (never add artificial grime). On regular (non-landmark) buildings (75%+ target), clean unbroken geometry and human architectural alignment take priority over literal photogrammetry quirks. Choose oversimplification over overcomplication.
+3. **Comical ground-floor storefronts, zero carved interiors (`.agents/skills/hk-comical-shopfronts/SKILL.md`):** Use the shared crisp high-res storefront kit (`assets/city/facades/hk_comical_shopfronts_*.png`) and multi-aspect ad placeholder (`assets/city/facades/hk_ads_placeholder_*.png`). Never pre-render text or storefront art into a low-res per-block atlas.
+4. **Trademark safety (`docs/BRAND_ALTERNATIVES.md`):** Keep real public street names on official HK corner street-name plates, but fictionalize all commercial brands, banks, towers, and shop signs using `docs/BRAND_ALTERNATIVES.md` and `tools/source/city/facades/hk_brands.json`.
+5. **Human Gate 5 only:** Agents NEVER self-approve a block in `tools/source/city/facades/progress.json`. Only run `block_pipeline.py approve` after explicit human visual sign-off on the Gate 4 HTML report and 25 s orbit video.
+6. **Keep `assets/city/collision/` untouched:** `assemble_city.gd` re-saves collision `.scn` files with fresh sub-resource IDs even when hulls are unchanged. Always restore with `git checkout -- assets/city/collision/` unless a hull intentionally changed.
+
+---
+
+## Tier-1 Shared Assets & Core Scripts
+
+| Asset / Script | Role |
+|---|---|
+| `tools/city/facades/block_pipeline.py` | Canonical 5-gate CLI (`refs`, `scaffold`, `validate`, `build`, `qa`, `approve`, `integrate`) |
+| `tools/city/facades/scaffold_block_v4.py` | Deterministic OBB, street-grid `angle_deg`, party-wall detection, complexity triage & starter `arch_v4` spec generator |
+| `tools/city/facades/validate_facade_spec.py` | Hard Gate 2 validator (enforces references, materials, `arch_v4` canopy thickness `<= 0.55 m`, valid tiers/shop kinds/ad panels) |
+| `tools/city/facades/build_clean_arch_v4.py` | Parametric 3D architectural builder (recessed windows, tiers, canopies, lightboxes, framed billboards, portico columns, parapets) |
+| `tools/city/facades/build_v3_signboards.py` | 16-slot crisp `1024×256` Traditional HK Chinese/English signboards (`Songti.ttc` index 2 for Traditional HK glyphs) |
+| `tools/city/facades/build_shopfront_kit.py` | Shared 8-bay comical HK shopfront & travertine `bank_lobby` textures (`hk_comical_shopfronts_*.png`) |
+| `tools/city/facades/build_ads_placeholder.py` | Shared multi-aspect `2048×1024` `"Ads to be added / 廣告位招租"` framed billboard atlas |
+| `assets/shaders/arch_wall_v4.gdshader` | Bay-aligned Tier-1 PBR facade wall shader (512×512 `facade_kit` + vertex tint) |
+| `assets/shaders/arch_glass_v4.gdshader` | Recessed glass shader with daytime Fresnel + suite-grouped warm night lighting |
+| `scripts/render_modes.gd` | Runtime material & VoxelGI wiring (`ArchWallV4_*`, `ArchGlassV4`, `ArchSoffitGlowV4`, `BLOCK_VOXEL_GI_SPECS`, `BLOCK_PROBE_SPECS`) |
+
+---
+
+## Canonical 5-Gate Per-Block CLI
+
+```sh
+# Gate 1: Extract LandsD 4-side elevation sheets & print building summary
+.venv-city/bin/python tools/city/facades/block_pipeline.py refs <block>
+
+# Gate 1b: Triage block complexity (dry run) & scaffold Gate-2-ready arch_v4 starter specs
+.venv-city/bin/python tools/city/facades/block_pipeline.py scaffold <block> --triage-only
+.venv-city/bin/python tools/city/facades/block_pipeline.py scaffold <block> --street "<Street Name>"
+
+# (Inspect ref sheets + street_refs/, then refine tools/source/city/facades/<BID>.json)
+
+# Gate 2: Hard validation (0 errors required)
+.venv-city/bin/python tools/city/facades/block_pipeline.py validate <block>
+
+# Gate 3: Build signboards + compact atlas + Blender arch_v4 GLB + Godot import + VoxelGI
+.venv-city/bin/python tools/city/facades/block_pipeline.py build <block>
+
+# Gate 4: Render 6 fixed Godot Forward+ QA shots + 25s orbit MP4 + side-by-side HTML report
+.venv-city/bin/python tools/city/facades/block_pipeline.py qa <block>
+
+# Gate 5 (ONLY after human visual sign-off):
+.venv-city/bin/python tools/city/facades/block_pipeline.py approve <block> --area "<District / Streets>" --notes "<Summary>"
+```
+
+---
+
+## Scalable Tiered Multi-Agent Production Workflow
+
+Run city expansion in **waves of 3–6 blocks**, optimizing cost and throughput by delegating routine first passes to **Hydrogen** in parallel, batching human review, and reserving **Neon Medium / Neon High** strictly for escalated defects and hero landmarks.
+
+```
+[0. Coordinator Triage]  scaffold_block_v4.py --triage-only on candidate wave
+          │
+          ▼
+[1. Parallel Hydrogen First Pass]  (3–6 isolated worktrees/branches concurrently)
+    • Gate 1 refs + real HK street_refs/ + Gate 1b scaffold
+    • Match real HK colors, materials, tiers, canopies, shopfronts, signboards, ad panels
+    • Gate 2 validate -> Gate 3 build -> Gate 4 QA (6 shots + 25s orbit MP4 + HTML)
+    • Self-audit & emit Gate 4 Handoff Card (PASS_READY or ESCALATE)
+          │
+          ▼
+[2. Batch Human Review]  Watch orbit MP4s + qa_v3_report.html across all blocks in wave
+    ├── Clean & Shippable ──────────────────────────► [4. Serialized Integration & Gate 5 Approve]
+    ├── Moderate architectural / framing issues ────► [3a. Neon Medium Escalation]
+    └── Hero landmark / non-rect / new 3D primitive ► [3b. Neon High Escalation]
+```
+
+### Phase 0 — Coordinator Triage (Before Dispatching a Wave)
+
+Run `--triage-only` on candidate blocks to inspect building counts, dominant street angles, and automatic escalation flags:
+```sh
+for b in block_0_-2 block_-2_-3 block_-2_2 block_5_1 block_-1_-3 block_-1_1 block_6_1; do
+  .venv-city/bin/python tools/city/facades/block_pipeline.py scaffold "$b" --triage-only
+done
+```
+- **Best Hydrogen wave candidates:** Regular rectangular street blocks (`HYDROGEN_FIRST_PASS -> HUMAN REVIEW`) and mixed blocks where Hydrogen can finish all regular neighbors cleanly while boxing hero buildings for later upgrade.
+- **Pre-flag for likely Neon High:** Blocks with mega-complexes (`tris >= 4000`, e.g. IFC / Exchange Square), iconic P0 heritage landmarks (95%+ target), or heavily non-rectangular curved/angled towers (`fill < 0.65`).
+
+### Phase 1 — Parallel Hydrogen First Pass (3–6 Blocks Concurrently)
+
+Launch one Hydrogen agent per block in an **isolated branch / shared workspace** (`feat/block-<X>-<Z>`). Use the exact prompt template in `references/tiered_agent_prompts.md`.
+
+#### Strict Parallel File-Ownership Rules (Zero Merge Conflicts)
+A parallel Hydrogen worker **MAY ONLY create or edit** files belonging exclusively to its assigned `<block>`:
+- `tools/source/city/facades/<BID>.json` (only `<BID>`s listed in `tools/source/city/blocks/<block>.json`)
+- `assets/city/facades/<block>_*` (atlas, signboards)
+- `assets/city/blocks/<block>.glb` and `assets/city/manifests/<block>.json`
+- `assets/city/gi/<block>_voxelgi_{day,night}.res` (if GI spec already registered)
+- `captures/facade_review/<block>/*` and `captures/render_experiment/<block>/*` (git-ignored QA outputs)
+
+A parallel Hydrogen worker **MUST NEVER commit edits to shared files**:
+- `tools/city/facades/*.py` or `*.gd` (pipeline scripts, `qa_block_shots.gd`, `record_block_orbit.gd`)
+- `assets/shaders/*.gdshader` or `scripts/render_modes.gd`
+- `scenes/city/district_blocks.tscn` or `assets/city/collision/*` (run `git checkout -- scenes/city/district_blocks.tscn assets/city/collision/` after Gate 4 QA and before committing the block branch!)
+- `tools/source/city/facades/progress.json` or `assets/city/city_index.json`
+
+#### What Hydrogen Must Do Per Block
+1. Run `block_pipeline.py refs <block>` and inspect every `ref_sheet_<BID>.png`. Collect 3–6 real HK street photos into `captures/facade_review/<block>/street_refs/` covering each perimeter street.
+2. Run `block_pipeline.py scaffold <block> --street "<Perimeter Streets>"`.
+3. Refine every `<BID>.json` against the real HK references:
+   - **Omit orphaned survey stubs:** If a tiny detached lift/footbridge stub (`area < 25 m²`, flagged `detached_shaft_or_stub_candidate`) floats detached in mid-air or sits on a walkway without a real building, set `"omit_in_build": true` (same as `B342151611801063C0` in `block_5_2`).
+   - **Align street lines:** Check `arch_v4.obb_override` across adjacent buildings on the same street; snap buildings within `1.2 m` of the shared street line so facades form a crisp, human-aligned Hong Kong street wall.
+   - **Match real daylight materials & colors:** Pick from the 8 Tier-1 presets (`precast_stone`, `granite_ashlar`, `hk_mosaic_tile`, `curtain_wall_spandrel`, `anodized_metal_cassette`, `painted_concrete`, `terracotta_brick`, `brushed_aluminum`).
+   - **Set harmonious ground floors:** Keep `ground_floor.<side>.height_m` consistent (`4.4–5.2 m`) along continuous shopfront rows, `canopy_thick_m` between `0.28–0.42 m` (never `> 0.55 m`), and select `shop_kind` (`bank_lobby`, `cafe`, `bakery`, `pharmacy`, `noodle_roast`, `cha_chaan_teng`, `convenience`, `pawn_jewelry`) matching real street trades.
+   - **Add verified signboards & billboards only:** Add trademark-safe `signboards` (`docs/BRAND_ALTERNATIVES.md`) and `ad_panels` (`kind: "placeholder"`) ONLY where real refs show facade signboards/billboards—never invent clutter.
+   - **Match setbacks cleanly:** Add 2–3 `arch_v4.tiers` (`insets: {"E": ..., "W": ..., "N": ..., "S": ...}`) where ref sheets clearly show a podium + recessed tower.
+4. Run `block_pipeline.py validate <block>`, `block_pipeline.py build <block> --skip-gi` (if `BLOCK_VOXEL_GI_SPECS` doesn't yet list `<block>`), and `block_pipeline.py qa <block>`.
+5. Inspect all 6 PNGs (`captures/facade_review/<block>/qa_v3/*.png`) and key frames of the 25 s orbit video (`captures/render_experiment/<block>/<block>_orbit_review.mp4`).
+6. Restore shared files (`git checkout -- scenes/city/district_blocks.tscn assets/city/collision/`), commit per-block files on the branch, and output the **Gate 4 Handoff Card** (see `references/tiered_agent_prompts.md`).
+
+### Phase 2 — Batch Human Review & Escalation Routing
+
+Inspect the batch's `captures/facade_review/<block>/qa_v3_report.html` (which embeds the 25 s orbit MP4 + 6 fixed shots + real HK street refs) and each worker's Handoff Card:
+
+| Review Outcome | Route To | Typical Triggers |
 |---|---|---|
-| `tools/map_source/landsd/ref_textured/` | No (git-ignored) | Selective HTTP-Range textured LandsD `...A0` reference cache |
-| `tools/source/city/facades/hk_brands.json` | Yes | Shared copyright-safe HK shop & neon sign brand bible |
-| `tools/source/city/facades/<BID>.json` | Yes | Clean parametric/vector facade & material spec for one LandsD building |
-| `tools/source/city/facades/progress.json` | Yes | Tracks polished blocks/buildings and review status |
-| `assets/city/facades/<block>_{albedo,pbr,emit_color,normal}.png` | Yes | Crisp per-block PBR textures (`pbr`: `R=rough, G=metal, B=emit_mask`) |
-| `assets/city/facades/<block>_atlas.json` | Yes | UV rect layout + building side/swatch metadata |
-| `assets/city/facades/hk_{blade_signs,horiz_signs,street_plates,bamboo_net,hoarding}_*.png` | Yes | Shared vivid HK neon signage, corner street plates, bamboo netting & hoarding textures |
-| `assets/city/facades/<block>_construction.json` | Yes | Pre-clipped missing OSM lot polygons for Layer 3 construction scaffolding |
-| `captures/facade_review/<block>/` | No (git-ignored) | Reference sheets, Street View refs, Blender stages, `layer_comparison.html` |
+| Clean alignment, authentic colors, crisp Day+Night, no camera clipping | **Approve & Integrate** | Regular blocks with straight street walls and clean canopies |
+| Moderate defects fixable via spec/camera tuning | **Neon Medium** | Misaligned street wall or canopies, wrong setbacks/tiers, floating or overlapping signboards/billboards, bad default orbit/QA camera angles (e.g. blocked by flyover/walkway), blown-out night emissives, sloped/hillside ground-floor mismatch |
+| Architectural complexity beyond standard box tiers | **Neon High** | Iconic P0 hero landmarks (95%+ fidelity), mega-complexes (`tris >= 4000`, e.g. IFC / Exchange Square), curved/chamfered/diagrid/octagonal towers (`fill < 0.65`), heritage colonnades/verandas (e.g. Western Market), or adding new reusable 3D primitives to `build_clean_arch_v4.py` |
+
+### Phase 3 — Escalation Passes (Neon Medium & Neon High)
+
+- **Neon Medium Escalation:** Starts directly on the Hydrogen branch (never from scratch). Reads the human review feedback + Handoff Card, adjusts `arch_v4` tiers/OBBs/zones/signboards/billboards, adds verified unobstructed camera presets to `BLOCK_QA_SHOTS` (`qa_block_shots.gd`) and `BLOCK_ORBIT_PRESETS` (`record_block_orbit.gd`) when default cameras clip flyovers/bridges, rebuilds, re-renders Gate 4 QA, and returns for human review.
+- **Neon High Escalation:** Owns P0 hero architecture or reusable engine/builder upgrades:
+  - May extend `tools/city/facades/build_clean_arch_v4.py` with clean, reusable primitives (e.g. chamfered/cylindrical towers, arched heritage bays, stepped crowns, double-height sky lobbies, hillside stepped podiums) while keeping `block_5_2` regression-free.
+  - For true one-off P0 heritage landmarks where parametric boxes cannot hit 95%+ fidelity, may author a clean custom Blender mesh (`arch_v4.custom_mesh` or dedicated hero override) inside the surveyed footprint and collision hull.
+
+### Phase 4 — Serialized Coordinator Integration & Gate 5 Sign-Off
+
+Once a wave's blocks pass human visual review (either directly from Hydrogen or after Neon escalation), run **one** serialized integration pass on the main feature branch:
+
+1. Merge approved block branches (`git merge --no-ff feat/block-...` — zero conflicts because workers touched only per-block files).
+2. Add the wave's `BLOCK_VOXEL_GI_SPECS`, open-air `BLOCK_PROBE_SPECS` (`scripts/render_modes.gd`), and any custom `BLOCK_QA_SHOTS` / `BLOCK_ORBIT_PRESETS` once in a single clean commit.
+3. Run serialized Godot import, scene assembly, and VoxelGI baking for the whole wave:
+   ```sh
+   .venv-city/bin/python tools/city/facades/block_pipeline.py integrate block_0_-2 block_-2_-3 block_-2_2
+   git checkout -- assets/city/collision/
+   ```
+4. Run full regression checks:
+   ```sh
+   ./tests/run_checks.sh
+   ```
+5. Record Gate 5 human approval for each approved block:
+   ```sh
+   .venv-city/bin/python tools/city/facades/block_pipeline.py approve <block> --area "<Area>" --notes "<Notes>"
+   ```
+6. Commit the integrated wave cleanly.
 
 ---
 
-## Three-Layer Architecture
+## `arch_v4` Spec Quick Reference (`tools/source/city/facades/<BID>.json`)
 
-- **Layer 1 (2D PBR Facade Atlas + Normal Map):** `build_facade_atlas.py` generates synchronized Albedo, PBR (`R=roughness, G=metallic, B=emit_mask`), Night Emission Color, and Sobel-baked Normal Map at `16 px/m`. Supports `MATERIAL_PRESETS` (`brushed_aluminum`, `anodized_bronze`, `polished_granite`, `ceramic_tile`, `matte_concrete`, `plaster`), glass depth/blinds/retail interiors, metallic 3D building titles, gold-on-granite entrance plaques, and vivid Cantonese shopfront fascias with vertical pillar plaques (`柱牌`).
-- **Layer 2 (Lightweight Non-Colliding 3D Relief & HK Neon):** `build_facade_relief.py` places double-sided unmirrored vertical & horizontal cantilever neon signs (above `6.0 m` bus clearance, with dark steel truss frames & tension struts), canopy-lip illuminated shopfront signs, official-style 3D corner street-name plates, self-raycast-guarded 3D sloped awnings, concrete window hoods, split-unit AC boxes, and rooftop silhouettes—strictly on verified exterior facade islands.
-- **Layer 3 (Missing Lot HK Construction Fill):** `prepare_block_extras.py` detects OSM buildings (>150 m²) missing from LandsD (<15% overlap), clips them cleanly against neighbors and road carriageways, and `build_construction_site.py` generates iconic Hong Kong bamboo scaffolding with emerald safety netting, warm night work-lights, bilingual safety-banner hoarding, catch-fans, and a rooftop yellow tower crane.
-
----
-
-## Step-by-Step Procedure
-
-### Step 1 — Selectively Fetch Textured LandsD Reference (HTTP Range)
-```sh
-.venv-city/bin/python tools/city/facades/extract_block_refs.py <block_name>
+```json
+{
+  "id": "B342111606801063C0",
+  "block": "block_5_2",
+  "workflow_version": 4,
+  "role": "regular",
+  "omit_in_build": false,
+  "elevation_axes": { "angle_deg": 36.3, "dimensions_m": [27.0, 18.3] },
+  "arch_v4": {
+    "obb_override": { "ne0": 0.0, "ne1": 27.0, "nw0": 0.0, "nw1": 18.3 },
+    "exposed_sides": ["E", "W", "N", "S"],
+    "parapet_h": 1.6,
+    "crown_material": "granite_ashlar",
+    "crown_color": "#585652",
+    "tiers": [
+      { "z0": 0.0, "z1": 14.0, "insets": {}, "core_material": "granite_ashlar", "core_color": "#4e4c48" },
+      { "z0": 14.0, "z1": 124.4, "insets": { "E": 1.4, "W": 1.0 }, "core_material": "curtain_wall_spandrel", "core_color": "#3c4c58" }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#343230",
+        "frame": "#5a5854",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#3a3c40",
+        "shop_kind": "bank_lobby",
+        "portico_columns": false,
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    { "side": "E", "z0": 4.85, "z1": 6.1, "u0": 0.12, "u1": 0.88, "title_zh": "中環匯豐坊", "title_en": "CENTRAL EXCHANGE", "bg": "#1e3a52", "fg": "#f4efe2" }
+  ],
+  "ad_panels": [
+    { "side": "W", "z0": 5.2, "z1": 10.2, "u0": 0.10, "u1": 0.90, "kind": "placeholder" }
+  ],
+  "references": [
+    "captures/facade_review/block_5_2/ref_sheet_B342111606801063C0.png",
+    "captures/facade_review/block_5_2/street_refs/connaught_rd.jpg"
+  ],
+  "sides": { "E": { "zones": [ ... ] }, "W": { "zones": [ ... ] }, "N": { "blank_swatch": true }, "S": { "blank_swatch": true } }
+}
 ```
 
-### Step 2 — Gather Visual References (LandsD Elevations + Street View)
-```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
-  --python tools/city/facades/render_ref_sheets.py -- <block_name>
-.venv-city/bin/python tools/city/facades/compose_ref_sheets.py <block_name>
-```
-Cross-reference lower storeys and true daylight cladding colors via Street View (using the `browser` subagent to capture 1 shot per perimeter street into `captures/facade_review/<block>/gsv_ref/`).
+### Common Pitfalls & Guardrails
+- **Never exceed `canopy_thick_m: 0.55`:** Enforced by `validate_facade_spec.py` to prevent chunky 2F photogrammetry cuboids.
+- **No glass slivers above canopies:** Make sure ground-floor `shopfront`/`lobby` zone `z1` matches `ground_floor.<side>.height_m` (e.g. `4.8 m`), followed by a `blank` fascia/spandrel band (`4.8..5.3 m`) before the first upper window zone.
+- **Hillside / elevated bases (`elevated_or_sloped_base` flag):** When `clipped_geometry` area is much smaller than `footprint_geometry` area, verify the street slope on `ref_sheet_<BID>.png` so the ground-floor shopfront doesn't float or sink below the sidewalk.
+- **Unobstructed QA cameras:** Default auto-generated cameras in `qa_block_shots.gd` and `record_block_orbit.gd` may sit behind an elevated walkway or flyover parapet; flag this in the Handoff Card so Neon Medium or the Coordinator adds verified street-lane waypoints.
 
-### Step 3 — Author Per-Building Specs & Build Block Textures
-1. Author `tools/source/city/facades/<BID>.json` for every building in the block (using `MATERIAL_PRESETS`, copyright-safe fictional building/shop names, and `relief` flags).
-2. Generate shared HK neon/hoarding textures, pre-clipped construction sites, and the block PBR atlas:
-```sh
-.venv-city/bin/python tools/city/facades/prepare_block_extras.py <block_name>
-.venv-city/bin/python tools/city/facades/build_facade_atlas.py <block_name> --ppm 16
-```
-Note on macOS CJK fonts: Always use `Songti.ttc` **index 2** (`Songti TC Bold`, never index 0 which is Simplified Chinese), `ヒラギノ丸ゴ ProN W4.ttc` index 1, and `STHeiti Medium.ttc` index 0 so zero Traditional HK glyphs drop out.
+## Prompt Templates & Handoff Format
 
-### Step 4 — Render Progressive Blender Stages & Review HTML Report
-```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
-  --python tools/city/facades/apply_block_facades.py -- <block_name> --all-stages
-.venv-city/bin/python tools/city/facades/build_html_report.py <block_name>
-```
-Inspect `captures/facade_review/<block>/layer_comparison.html` (Day + Night) against the QA checklist:
-- [ ] Connected coplanar island classification keeps windows off 3D ducts/pipes, AC boxes, canopy edges, roofs, soffits, and party walls.
-- [ ] Physical PBR material contrast is clear (brushed aluminum reflects sky/horizon, granite/glass are glossy, concrete/plaster are matte).
-- [ ] Neon signs are vivid by day, richly saturated & glowing at night, unmirrored on both faces, and clear of neighboring buildings and `>6.0 m` bus headroom.
-- [ ] Zero real corporate/shop trademarks appear on buildings or shops (only public street names on street-name plates).
-- [ ] Podium-mounted towers sit at their true LandsD `matrix[13]` elevation.
-
-### Step 5 — Port Approved Block to Godot, Bake VoxelGI & Verify
-1. Export the polished block GLB via `tools/city/build_blocks.py --block <block_name>` (blocks with `assets/city/facades/<block>_atlas.json` automatically export with metric UVs, glTF-2.0 ORM-packed `Facade_<block>` PBR/normal/emit material, and non-colliding Layer 2/3 meshes while preserving LandsD `matrix[13]` elevation and existing collision hulls; unpolished blocks keep the procedural clay/shader fallback):
-```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --python-exit-code 1 \
-  --python tools/city/build_blocks.py -- --block <block_name>
-/Applications/Godot.app/Contents/MacOS/Godot --headless --import --path .
-/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/assemble_city.gd
-```
-2. Register the block's `BLOCK_VOXEL_GI_SPECS` volume and open-air street-corridor `BLOCK_PROBE_SPECS` in `scripts/render_modes.gd` (ensure all `ReflectionProbe` origins sit in clear street/open air, never inside solid towers), then bake compact Day + Night Prebaked `VoxelGI` `.res` files (`assets/city/gi/<block>_voxelgi_{day,night}.res`):
-```sh
-/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/bake_block_gi.gd -- <block_name>
-```
-3. Run `./tests/run_checks.sh` to verify zero collision, headroom, street-fit, or manifest triangle-count regressions.
-
-### Step 6 — Record Per-Block 360° Godot Orbit Review Video & Commit
-1. Add the block's verified clear street-corridor spline waypoints (`>= 4.0 m` clearance from all surrounding block footprints) to `BLOCK_ORBIT_PRESETS` in `tools/city/facades/record_block_orbit.gd`.
-2. Record a 25 s 1280×720 30 fps live Godot Forward+ showcase (9 s Day street-canyon sweep + 9 s Night street-canyon sweep with neon & VoxelGI bounce + 7 s elevated telephoto Direction C Tilt-Shift miniature diorama sweep) and encode to MP4:
-```sh
-/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_block_orbit.gd -- <block_name>
-/opt/homebrew/bin/ffmpeg -y -framerate 30 \
-  -i captures/render_experiment/<block_name>/orbit_frames/frame_%04d.jpg \
-  -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart \
-  captures/render_experiment/<block_name>/<block_name>_orbit_review.mp4
-```
-3. Visually inspect keyframe stills from all 3 segments (Day street, Night street, Diorama) to confirm zero camera clipping, crisp neon & AgX parity, clean VoxelGI bounce, and sharp material reflections, then present the MP4 + stills to the user.
-4. Update `tools/source/city/facades/progress.json` and commit.
+See `references/tiered_agent_prompts.md` for copy-pasteable prompts for **Hydrogen First-Pass Workers**, **Neon Medium Escalation**, **Neon High Escalation**, and the **Gate 4 Handoff Card**.

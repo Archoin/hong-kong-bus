@@ -29,6 +29,12 @@ MAX_ATLAS_DIM = 4096
 VALID_ROLES = {"hero", "regular", "utility"}
 VALID_UV_MODES = {"standard", "projected_heritage", "curved_glass", "market"}
 VALID_RELIEF_TYPES = {"vertical_ribs", "horizontal_ledges", "podium_columns", "shopfront_frames"}
+VALID_SIDES = {"N", "S", "E", "W"}
+VALID_SHOP_KINDS = {
+    "cafe", "cafe_shadow", "bakery", "noodle_roast",
+    "pharmacy", "pharmacy_sticker", "convenience",
+    "shutter_cat", "bank_lobby", "lobby",
+}
 WINDOW_STYLES = {
     "curtain_wall", "ribbon", "office", "punched_office",
     "residential", "punched", "tenement",
@@ -233,6 +239,51 @@ def validate_block(block_name: str) -> tuple[bool, list[str], list[str]]:
             pt = preset.get("type")
             if pt not in VALID_RELIEF_TYPES:
                 errors.append(f"{bid}.relief_presets[{pi}]: unsupported relief type {pt!r} (valid: {sorted(VALID_RELIEF_TYPES)})")
+
+        # 5b. Clean parametric 3D architecture (`arch_v4`) guardrails
+        arch = spec.get("arch_v4")
+        if arch is not None:
+            if not isinstance(arch, dict):
+                errors.append(f"{bid}.arch_v4: must be a JSON object")
+            else:
+                for sk in arch.get("exposed_sides", []):
+                    if sk not in VALID_SIDES:
+                        errors.append(f"{bid}.arch_v4.exposed_sides: invalid side {sk!r}")
+                for ti, tier in enumerate(arch.get("tiers", [])):
+                    tz0 = float(tier.get("z0", 0.0))
+                    tz1 = float(tier.get("z1", 0.0))
+                    if tz1 <= tz0 + 0.1:
+                        errors.append(f"{bid}.arch_v4.tiers[{ti}]: z1 ({tz1}) must be > z0 ({tz0})")
+                    for ik in tier.get("insets", {}).keys():
+                        if ik not in VALID_SIDES:
+                            errors.append(f"{bid}.arch_v4.tiers[{ti}].insets: invalid side {ik!r}")
+                for gsk, gcfg in arch.get("ground_floor", {}).items():
+                    if gsk not in VALID_SIDES:
+                        errors.append(f"{bid}.arch_v4.ground_floor: invalid side {gsk!r}")
+                        continue
+                    g_h = float(gcfg.get("height_m", 4.8))
+                    if not (2.4 <= g_h <= 7.5):
+                        errors.append(f"{bid}.arch_v4.ground_floor.{gsk}: height_m={g_h} outside [2.4, 7.5]")
+                    c_thick = float(gcfg.get("canopy_thick_m", 0.34))
+                    if c_thick > 0.55:
+                        errors.append(f"{bid}.arch_v4.ground_floor.{gsk}: canopy_thick_m={c_thick} > 0.55m (avoid chunky 2F cuboids!)")
+                    skind = gcfg.get("shop_kind", "bank_lobby")
+                    if skind not in VALID_SHOP_KINDS:
+                        errors.append(f"{bid}.arch_v4.ground_floor.{gsk}: invalid shop_kind {skind!r}")
+                    g_mat = gcfg.get("material", "granite_ashlar")
+                    if g_mat not in valid_mats:
+                        errors.append(f"{bid}.arch_v4.ground_floor.{gsk}: invalid material {g_mat!r}")
+
+        # 5c. Explicit billboard (`ad_panels`) guardrails
+        for ai, ap in enumerate(spec.get("ad_panels", [])):
+            az0 = float(ap.get("z0", 0.0))
+            az1 = float(ap.get("z1", 0.0))
+            if az1 <= az0 + 1.0:
+                errors.append(f"{bid}.ad_panels[{ai}]: z1 ({az1}) must be > z0 ({az0}) + 1.0m")
+            u0f = float(ap.get("u0_frac", 0.04))
+            u1f = float(ap.get("u1_frac", 0.96))
+            if not (0.0 <= u0f < u1f <= 1.0):
+                errors.append(f"{bid}.ad_panels[{ai}]: invalid u_frac range [{u0f}, {u1f}]")
 
         # 6. Trademark safety scan
         _scan_trademarks(spec, bid, forbidden, errors)

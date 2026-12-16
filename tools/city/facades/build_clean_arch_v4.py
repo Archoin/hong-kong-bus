@@ -276,7 +276,7 @@ AD_UV_PORTRAIT  = (0.502, 0.002, 0.998, 0.998)
 
 def _surveyed_obb(row: dict, cx: float, cy: float, cz: float, angle_deg: float):
     """Compute the building's clean rotated OBB (ne0, ne1, nw0, nw1, z0, z1, skirt_z)
-    from its surveyed clipped_geometry and surveyed height."""
+    from its surveyed footprint_geometry (fallback clipped_geometry) and surveyed height."""
     ang = math.radians(angle_deg)
     ca, sa = math.cos(ang), math.sin(ang)
 
@@ -288,7 +288,8 @@ def _surveyed_obb(row: dict, cx: float, cy: float, cz: float, angle_deg: float):
         return []
 
     nes, nws = [], []
-    for ring in _rings(row["clipped_geometry"]):
+    geom = row.get("footprint_geometry") or row["clipped_geometry"]
+    for ring in _rings(geom):
         for px, pz in ring:
             bx = px - cx
             by = -(pz - cz)
