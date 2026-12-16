@@ -257,6 +257,20 @@ def validate_block(block_name: str) -> tuple[bool, list[str], list[str]]:
                     for ik in tier.get("insets", {}).keys():
                         if ik not in VALID_SIDES:
                             errors.append(f"{bid}.arch_v4.tiers[{ti}].insets: invalid side {ik!r}")
+                    for sbi, sbx in enumerate(tier.get("boxes", [])):
+                        for ik in sbx.get("insets", {}).keys():
+                            if ik not in VALID_SIDES:
+                                errors.append(f"{bid}.arch_v4.tiers[{ti}].boxes[{sbi}].insets: invalid side {ik!r}")
+                        for sk in sbx.get("exposed_sides", []):
+                            if sk not in VALID_SIDES:
+                                errors.append(f"{bid}.arch_v4.tiers[{ti}].boxes[{sbi}].exposed_sides: invalid side {sk!r}")
+                    drums = tier.get("corner_drums")
+                    if drums is not None:
+                        if float(drums.get("radius_m", 0.0)) <= 0.2:
+                            errors.append(f"{bid}.arch_v4.tiers[{ti}].corner_drums: radius_m must be > 0.2")
+                        for ck in drums.get("corners", []):
+                            if ck not in ("NE", "NW", "SE", "SW"):
+                                errors.append(f"{bid}.arch_v4.tiers[{ti}].corner_drums: invalid corner {ck!r}")
                 for gsk, gcfg in arch.get("ground_floor", {}).items():
                     if gsk not in VALID_SIDES:
                         errors.append(f"{bid}.arch_v4.ground_floor: invalid side {gsk!r}")

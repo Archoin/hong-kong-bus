@@ -61,7 +61,21 @@
         "z0": 16.0,
         "z1": 125.0,
         "insets": {
-          "S": 2.4
+          "E": 1.4,
+          "W": 1.4,
+          "N": 1.4,
+          "S": 3.8
+        },
+        "corner_drums": {
+          "radius_m": 4.6,
+          "center_inset_m": 3.2,
+          "segments": 16,
+          "corners": ["NE", "NW", "SE", "SW"],
+          "material": "granite_ashlar",
+          "color": "#b88c74",
+          "glass": "#18242c",
+          "glass_bands": true,
+          "floor_h_m": 3.6
         },
         "core_material": "granite_ashlar",
         "core_color": "#b88c74"
@@ -70,7 +84,19 @@
         "z0": 125.0,
         "z1": 131.5,
         "insets": {
-          "S": 2.4
+          "E": 1.4,
+          "W": 1.4,
+          "N": 1.4,
+          "S": 3.8
+        },
+        "corner_drums": {
+          "radius_m": 4.6,
+          "center_inset_m": 3.2,
+          "segments": 16,
+          "corners": ["NE", "NW", "SE", "SW"],
+          "material": "granite_ashlar",
+          "color": "#bc9078",
+          "glass_bands": false
         },
         "core_material": "granite_ashlar",
         "core_color": "#bc9078"

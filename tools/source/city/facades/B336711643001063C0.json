@@ -61,6 +61,17 @@
         "insets": {
           "W": 2.0
         },
+        "corner_drums": {
+          "radius_m": 2.6,
+          "center_inset_m": 1.8,
+          "segments": 12,
+          "corners": ["NW", "SW"],
+          "material": "precast_stone",
+          "color": "#6e6454",
+          "glass": "#1e2c34",
+          "glass_bands": true,
+          "floor_h_m": 3.4
+        },
         "core_material": "precast_stone",
         "core_color": "#6e6454"
       }

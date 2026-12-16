@@ -52,6 +52,14 @@ class _MeshBucket:
         self.uvs.append(uvs)
         self.colors.append(rgba)
 
+    def add_tri(self, p0: Vector, p1: Vector, p2: Vector,
+                uvs: list[tuple[float, float]], rgba: tuple[float, float, float, float]):
+        o = len(self.verts)
+        self.verts.extend([tuple(p0), tuple(p1), tuple(p2)])
+        self.faces.append((o, o + 1, o + 2))
+        self.uvs.append(uvs)
+        self.colors.append(rgba)
+
     def add_box(self, center: Vector, u_dir: Vector, n_dir: Vector,
                 w_u: float, depth_n: float, h_z: float,
                 rgba: tuple[float, float, float, float],
@@ -98,10 +106,12 @@ class _MeshBucket:
 
     def add_cylinder(self, base_center: Vector, radius: float, height: float,
                      rgba: tuple[float, float, float, float], segments: int = 16,
-                     uv_tile: float = 2.4):
-        """Append a clean smooth architectural cylindrical column."""
+                     uv_tile: float = 2.4, cap_top: bool = False,
+                     uv_panes_u: float | None = None, uv_panes_v: float | None = None):
+        """Append a clean smooth architectural cylindrical column or drum."""
         up = Vector((0.0, 0.0, 1.0))
         circ = 2.0 * math.pi * radius
+        top_center = base_center + up * height
         for i in range(segments):
             a0 = 2.0 * math.pi * i / segments
             a1 = 2.0 * math.pi * ((i + 1) % segments) / segments
@@ -111,10 +121,17 @@ class _MeshBucket:
             b1 = base_center + r1
             t0 = b0 + up * height
             t1 = b1 + up * height
-            u0 = (i / segments) * (circ / uv_tile)
-            u1 = ((i + 1) / segments) * (circ / uv_tile)
-            v1 = height / uv_tile
+            if uv_panes_u is not None and uv_panes_v is not None:
+                u0 = (i / segments) * uv_panes_u
+                u1 = ((i + 1) / segments) * uv_panes_u
+                v1 = uv_panes_v
+            else:
+                u0 = (i / segments) * (circ / uv_tile)
+                u1 = ((i + 1) / segments) * (circ / uv_tile)
+                v1 = height / uv_tile
             self.add_quad(b0, b1, t1, t0, [(u0, 0.0), (u1, 0.0), (u1, v1), (u0, v1)], rgba)
+            if cap_top:
+                self.add_tri(top_center, t0, t1, [(0.5, 0.5), (0.5 + math.cos(a0)*0.5, 0.5 + math.sin(a0)*0.5), (0.5 + math.cos(a1)*0.5, 0.5 + math.sin(a1)*0.5)], rgba)
 
     def to_object(self, name: str, mat):
         if not self.faces:
@@ -736,12 +753,33 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
         skirt_hex = sp.get("swatches", {}).get("skirt", "#444240")
         parapet_h = float(arch.get("parapet_h", 1.15 if h_total > 12.0 else 0.45))
 
-        # 1) Foundation skirt (ground down to skirt_bottom)
-        sk_h = max(0.5, z_ground - skirt_z)
-        sk_center = ax * ((ne0 + ne1) * 0.5) + ay * ((nw0 + nw1) * 0.5) + up * (skirt_z + sk_h * 0.5)
-        wall_buckets.setdefault("granite_ashlar", _MeshBucket()).add_box(
-            sk_center, ax, ay, ne1 - ne0, nw1 - nw0, sk_h, (*_srgb_hex_to_linear(skirt_hex), 1.0)
-        )
+        # 1) Foundation skirt (ground down to skirt_bottom; supports hillside skirt_boxes or omit_skirt)
+        if not arch.get("omit_skirt", False):
+            skirt_boxes = arch.get("skirt_boxes")
+            if skirt_boxes:
+                for sb in skirt_boxes:
+                    s_ins = sb.get("insets", {})
+                    s_ne0 = ne0 + float(s_ins.get("W", 0.0))
+                    s_ne1 = ne1 - float(s_ins.get("E", 0.0))
+                    s_nw0 = nw0 + float(s_ins.get("S", 0.0))
+                    s_nw1 = nw1 - float(s_ins.get("N", 0.0))
+                    if s_ne1 - s_ne0 < 0.8 or s_nw1 - s_nw0 < 0.8:
+                        continue
+                    sz_bot = float(sb.get("z_bottom", skirt_z - z_ground)) + z_ground
+                    sz_top = float(sb.get("z_top", 0.0)) + z_ground
+                    sh = max(0.4, sz_top - sz_bot)
+                    sc = ax * ((s_ne0 + s_ne1) * 0.5) + ay * ((s_nw0 + s_nw1) * 0.5) + up * (sz_bot + sh * 0.5)
+                    s_mat = sb.get("material", "granite_ashlar")
+                    s_rgba = (*_srgb_hex_to_linear(sb.get("color", skirt_hex)), 1.0)
+                    wall_buckets.setdefault(s_mat, _MeshBucket()).add_box(
+                        sc, ax, ay, s_ne1 - s_ne0, s_nw1 - s_nw0, sh, s_rgba
+                    )
+            else:
+                sk_h = max(0.5, z_ground - skirt_z)
+                sk_center = ax * ((ne0 + ne1) * 0.5) + ay * ((nw0 + nw1) * 0.5) + up * (skirt_z + sk_h * 0.5)
+                wall_buckets.setdefault("granite_ashlar", _MeshBucket()).add_box(
+                    sk_center, ax, ay, ne1 - ne0, nw1 - nw0, sk_h, (*_srgb_hex_to_linear(skirt_hex), 1.0)
+                )
 
         # 2) Build clean massing tiers (default: 1 clean tier covering 0..h_total-parapet_h)
         tiers = arch.get("tiers") or [
@@ -753,164 +791,196 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
         side_master_bays: dict[str, int] = {}
 
         for ti, tier in enumerate(tiers):
-            tz0 = float(tier["z0"])
-            tz1 = float(tier["z1"])
-            if tz1 <= tz0 + 0.2:
-                continue
-            ins = tier.get("insets", {})
-            t_ne0 = ne0 + float(ins.get("W", 0.0))
-            t_ne1 = ne1 - float(ins.get("E", 0.0))
-            t_nw0 = nw0 + float(ins.get("S", 0.0))
-            t_nw1 = nw1 - float(ins.get("N", 0.0))
-            if t_ne1 - t_ne0 < 1.5 or t_nw1 - t_nw0 < 1.5:
+            base_tz0 = float(tier["z0"])
+            base_tz1 = float(tier["z1"])
+            if base_tz1 <= base_tz0 + 0.2:
                 continue
 
-            # Inner solid core box (inset 0.30m on exposed sides so recessed 3D windows have a watertight dark interior!)
-            c_ne0 = t_ne0 + (0.28 if "W" in exposed_sides else 0.0)
-            c_ne1 = t_ne1 - (0.28 if "E" in exposed_sides else 0.0)
-            c_nw0 = t_nw0 + (0.28 if "S" in exposed_sides else 0.0)
-            c_nw1 = t_nw1 - (0.28 if "N" in exposed_sides else 0.0)
-            core_c = ax * ((c_ne0 + c_ne1) * 0.5) + ay * ((c_nw0 + c_nw1) * 0.5) + up * (z_ground + (tz0 + tz1) * 0.5)
-            core_mat = tier.get("core_material", def_mat)
-            core_hex = tier.get("core_color", blank_hex)
-            wall_buckets.setdefault(core_mat, _MeshBucket()).add_box(
-                core_c, ax, ay, max(0.5, c_ne1 - c_ne0), max(0.5, c_nw1 - c_nw0), tz1 - tz0,
-                (*_srgb_hex_to_linear(core_hex), 1.0), uv_tile_u=3.0, uv_tile_v=3.0,
-            )
-
-            # Crisp tier roof / terrace slab + low coping parapet at top of tier
-            slab_c = ax * ((t_ne0 + t_ne1) * 0.5) + ay * ((t_nw0 + t_nw1) * 0.5) + up * (z_ground + tz1 - 0.14)
-            wall_buckets.setdefault("painted_concrete", _MeshBucket()).add_box(
-                slab_c, ax, ay, t_ne1 - t_ne0, t_nw1 - t_nw0, 0.28,
-                (*_srgb_hex_to_linear(roof_hex), 1.0), uv_tile_u=4.0, uv_tile_v=4.0,
-            )
-
-            # Build crisp 3D architectural facades on all exposed sides of this tier
-            for sk in ("E", "W", "N", "S"):
-                if sk not in exposed_sides:
+            sub_boxes = tier.get("boxes") or [{"insets": tier.get("insets", {})}]
+            for sbx in sub_boxes:
+                tz0 = float(sbx.get("z0", base_tz0))
+                tz1 = float(sbx.get("z1", base_tz1))
+                if tz1 <= tz0 + 0.2:
                     continue
-                sdef = sp.get("sides", {}).get(sk, {})
-                if sdef.get("blank_swatch"):
-                    # Clean blank party/flank wall flush at tier perimeter
+                ins = sbx.get("insets", tier.get("insets", {}))
+                t_ne0 = ne0 + float(ins.get("W", 0.0))
+                t_ne1 = ne1 - float(ins.get("E", 0.0))
+                t_nw0 = nw0 + float(ins.get("S", 0.0))
+                t_nw1 = nw1 - float(ins.get("N", 0.0))
+                if t_ne1 - t_ne0 < 1.5 or t_nw1 - t_nw0 < 1.5:
+                    continue
+                box_exposed = set(sbx.get("exposed_sides", exposed_sides))
+
+                # Inner solid core box (inset 0.28m on exposed sides so recessed 3D windows have a watertight dark interior!)
+                c_ne0 = t_ne0 + (0.28 if "W" in box_exposed else 0.0)
+                c_ne1 = t_ne1 - (0.28 if "E" in box_exposed else 0.0)
+                c_nw0 = t_nw0 + (0.28 if "S" in box_exposed else 0.0)
+                c_nw1 = t_nw1 - (0.28 if "N" in box_exposed else 0.0)
+                core_c = ax * ((c_ne0 + c_ne1) * 0.5) + ay * ((c_nw0 + c_nw1) * 0.5) + up * (z_ground + (tz0 + tz1) * 0.5)
+                core_mat = sbx.get("core_material", tier.get("core_material", def_mat))
+                core_hex = sbx.get("core_color", tier.get("core_color", blank_hex))
+                wall_buckets.setdefault(core_mat, _MeshBucket()).add_box(
+                    core_c, ax, ay, max(0.5, c_ne1 - c_ne0), max(0.5, c_nw1 - c_nw0), tz1 - tz0,
+                    (*_srgb_hex_to_linear(core_hex), 1.0), uv_tile_u=3.0, uv_tile_v=3.0,
+                )
+
+                # Crisp tier roof / terrace slab at top of tier box
+                slab_c = ax * ((t_ne0 + t_ne1) * 0.5) + ay * ((t_nw0 + t_nw1) * 0.5) + up * (z_ground + tz1 - 0.14)
+                wall_buckets.setdefault("painted_concrete", _MeshBucket()).add_box(
+                    slab_c, ax, ay, t_ne1 - t_ne0, t_nw1 - t_nw0, 0.28,
+                    (*_srgb_hex_to_linear(roof_hex), 1.0), uv_tile_u=4.0, uv_tile_v=4.0,
+                )
+
+                # Optional curved/chamfered architectural corner drums (e.g. Three Exchange Square)
+                drums = sbx.get("corner_drums", tier.get("corner_drums"))
+                if drums:
+                    dr_r = float(drums.get("radius_m", 4.0))
+                    dr_segs = int(drums.get("segments", 14))
+                    dr_mat = drums.get("material", core_mat)
+                    dr_rgba = (*_srgb_hex_to_linear(drums.get("color", core_hex)), 1.0)
+                    dr_glass_rgba = (*_srgb_hex_to_linear(drums.get("glass", "#18242c")), seed_f)
+                    dr_bands = bool(drums.get("glass_bands", True))
+                    dr_fh = float(drums.get("floor_h_m", 3.6))
+                    dr_inset = float(drums.get("center_inset_m", dr_r - 0.15))
+                    dr_bkt = wall_buckets.setdefault(dr_mat, _MeshBucket())
+                    for ck in drums.get("corners", ["NE", "NW", "SE", "SW"]):
+                        d_ne = (t_ne1 - dr_inset) if "E" in ck else (t_ne0 + dr_inset)
+                        d_nw = (t_nw1 - dr_inset) if "N" in ck else (t_nw0 + dr_inset)
+                        d_xy = ax * d_ne + ay * d_nw
+                        if not dr_bands:
+                            dr_bkt.add_cylinder(d_xy + up * (z_ground + tz0), dr_r, tz1 - tz0, dr_rgba, segments=dr_segs, cap_top=True)
+                        else:
+                            n_fl = max(1, int(round((tz1 - tz0) / dr_fh)))
+                            fh = (tz1 - tz0) / n_fl
+                            sp_h = fh * 0.48
+                            gl_h = fh - sp_h
+                            for fl in range(n_fl):
+                                fz = z_ground + tz0 + fl * fh
+                                dr_bkt.add_cylinder(d_xy + up * fz, dr_r, sp_h * 0.55, dr_rgba, segments=dr_segs)
+                                glass_bucket.add_cylinder(
+                                    d_xy + up * (fz + sp_h * 0.55), max(0.4, dr_r - 0.16), gl_h,
+                                    dr_glass_rgba, segments=dr_segs, uv_panes_u=10.0, uv_panes_v=1.0,
+                                )
+                                dr_bkt.add_cylinder(
+                                    d_xy + up * (fz + sp_h * 0.55 + gl_h), dr_r, sp_h * 0.45,
+                                    dr_rgba, segments=dr_segs, cap_top=(fl == n_fl - 1),
+                                )
+
+                # Build crisp 3D architectural facades on all exposed sides of this tier box
+                for sk in ("E", "W", "N", "S"):
+                    if sk not in box_exposed:
+                        continue
+                    sdef = sp.get("sides", {}).get(sk, {})
+                    if sdef.get("blank_swatch"):
+                        orig, u_d, n_d, w_m = _side_basis(sk, ax, ay, t_ne0, t_ne1, t_nw0, t_nw1)
+                        pt_b = orig + u_d * (w_m * 0.5) + up * (z_ground + (tz0 + tz1) * 0.5) - n_d * 0.16
+                        wall_buckets.setdefault(def_mat, _MeshBucket()).add_box(
+                            pt_b, u_d, n_d, w_m, 0.32, tz1 - tz0,
+                            (*_srgb_hex_to_linear(blank_hex), 1.0), uv_tile_u=3.0, uv_tile_v=3.2, skip_back=True,
+                        )
+                        continue
+
                     orig, u_d, n_d, w_m = _side_basis(sk, ax, ay, t_ne0, t_ne1, t_nw0, t_nw1)
-                    pt_b = orig + u_d * (w_m * 0.5) + up * (z_ground + (tz0 + tz1) * 0.5) - n_d * 0.16
-                    wall_buckets.setdefault(def_mat, _MeshBucket()).add_box(
-                        pt_b, u_d, n_d, w_m, 0.32, tz1 - tz0,
-                        (*_srgb_hex_to_linear(blank_hex), 1.0), uv_tile_u=3.0, uv_tile_v=3.2, skip_back=True,
-                    )
-                    continue
 
-                orig, u_d, n_d, w_m = _side_basis(sk, ax, ay, t_ne0, t_ne1, t_nw0, t_nw1)
+                    dom_bay_m = 2.6
+                    for z in sdef.get("zones", []):
+                        if z.get("style") not in ("blank", "louvre", "shopfront", "retail", "lobby") and z.get("bay_m"):
+                            dom_bay_m = float(z["bay_m"])
+                            break
+                    n_bays = _compute_master_bays(w_m, dom_bay_m, prefer_even=(w_m >= 9.0))
+                    if sk not in side_master_bays:
+                        side_master_bays[sk] = n_bays
 
-                # Determine unified master bay count for this side (consistent across tiers!)
-                dom_bay_m = 2.6
-                for z in sdef.get("zones", []):
-                    if z.get("style") not in ("blank", "louvre", "shopfront", "retail", "lobby") and z.get("bay_m"):
-                        dom_bay_m = float(z["bay_m"])
-                        break
-                n_bays = _compute_master_bays(w_m, dom_bay_m, prefer_even=(w_m >= 9.0))
-                if sk not in side_master_bays:
-                    side_master_bays[sk] = n_bays
+                    gf_cfg = arch.get("ground_floor", {}).get(sk)
+                    gf_h_used = 0.0
+                    if tz0 <= 0.1 and gf_cfg and not sbx.get("skip_ground_floor", False):
+                        gf_h_used = float(gf_cfg.get("height_m", 4.6))
+                        _build_ground_floor_3d(
+                            wall_buckets, metal_bucket, soffit_glow_bucket, shop_bucket,
+                            orig, u_d, n_d, w_m, z_ground, gf_h_used, n_bays, gf_cfg,
+                        )
 
-                # Check if this tier is the ground floor (tz0 <= 0.1)
-                gf_cfg = arch.get("ground_floor", {}).get(sk)
-                gf_h_used = 0.0
-                if tz0 <= 0.1 and gf_cfg:
-                    gf_h_used = float(gf_cfg.get("height_m", 4.6))
-                    _build_ground_floor_3d(
-                        wall_buckets, metal_bucket, soffit_glow_bucket, shop_bucket,
-                        orig, u_d, n_d, w_m, z_ground, gf_h_used, n_bays, gf_cfg,
-                    )
+                    if tz0 <= 0.1 and arch.get("classical_portico", {}).get("side") == sk and not sbx.get("skip_ground_floor", False):
+                        port = arch["classical_portico"]
+                        col_h = float(port.get("height_m", 15.2))
+                        col_r = float(port.get("radius_m", 0.58))
+                        col_hex = port.get("color", "#263230")
+                        col_rgba = (*_srgb_hex_to_linear(col_hex), 1.0)
+                        gb = wall_buckets.setdefault("granite_ashlar", _MeshBucket())
+                        for frac in (0.14, 0.86):
+                            c_base = orig + u_d * (w_m * frac) + n_dir_off(n_d, col_r * 0.65) + up * z_ground
+                            gb.add_box(c_base + up * 0.45, u_d, n_d, col_r * 2.25, col_r * 2.25, 0.90, col_rgba)
+                            gb.add_cylinder(c_base + up * 0.90, col_r, col_h - 1.50, col_rgba, segments=16)
+                            gb.add_box(c_base + up * (col_h - 0.30), u_d, n_d, col_r * 2.35, col_r * 2.35, 0.60, col_rgba)
+                        ent_pt = orig + u_d * (w_m * 0.5) + up * (z_ground + col_h + 0.45) + n_d * (col_r * 0.72)
+                        gb.add_box(ent_pt, u_d, n_d, w_m + 0.12, col_r * 2.4, 0.90, col_rgba, uv_tile_u=3.0, uv_tile_v=1.5)
 
-                # Classical granite portico columns (e.g. Hip Shing Hong Centre)
-                if tz0 <= 0.1 and arch.get("classical_portico", {}).get("side") == sk:
-                    port = arch["classical_portico"]
-                    col_h = float(port.get("height_m", 15.2))
-                    col_r = float(port.get("radius_m", 0.58))
-                    col_hex = port.get("color", "#263230")
-                    col_rgba = (*_srgb_hex_to_linear(col_hex), 1.0)
-                    gb = wall_buckets.setdefault("granite_ashlar", _MeshBucket())
-                    for frac in (0.14, 0.86):
-                        c_base = orig + u_d * (w_m * frac) + n_dir_off(n_d, col_r * 0.65) + up * z_ground
-                        # Clean chamfered base plinth + smooth cylindrical shaft + crisp capital
-                        gb.add_box(c_base + up * 0.45, u_d, n_d, col_r * 2.25, col_r * 2.25, 0.90, col_rgba)
-                        gb.add_cylinder(c_base + up * 0.90, col_r, col_h - 1.50, col_rgba, segments=16)
-                        gb.add_box(c_base + up * (col_h - 0.30), u_d, n_d, col_r * 2.35, col_r * 2.35, 0.60, col_rgba)
-                    # Crisp projecting classical granite entablature cornice above columns
-                    ent_pt = orig + u_d * (w_m * 0.5) + up * (z_ground + col_h + 0.45) + n_d * (col_r * 0.72)
-                    gb.add_box(ent_pt, u_d, n_d, w_m + 0.12, col_r * 2.4, 0.90, col_rgba, uv_tile_u=3.0, uv_tile_v=1.5)
+                    for zone in sdef.get("zones", []):
+                        if gf_h_used > 0.0 and zone.get("style") in ("shopfront", "retail", "lobby") and float(zone.get("z0", 0.0)) < 0.5:
+                            continue
+                        zz0 = max(tz0, gf_h_used, float(zone.get("z0", 0.0)))
+                        zz1 = min(tz1, float(zone.get("z1", tz1)))
+                        if zz1 <= zz0 + 0.25:
+                            continue
+                        z_copy = dict(zone)
+                        z_copy["z0"] = zz0
+                        z_copy["z1"] = zz1
+                        if sk in set(arch.get("fin_sides", [])) and z_copy.get("style") in ("curtain_wall", "punched_office"):
+                            z_copy["fin_proj_m"] = float(arch.get("fin_proj_m", 0.26))
+                        _build_facade_zone_3d(
+                            wall_buckets, glass_bucket, metal_bucket,
+                            orig, u_d, n_d, w_m, z_ground, z_copy, n_bays, seed_f, [],
+                        )
 
-                # Build upper zones clipped cleanly to [max(tz0, gf_h_used), tz1]
-                # Never emit miniature shopfront/lobby slivers above the ground-floor canopy!
-                for zone in sdef.get("zones", []):
-                    if gf_h_used > 0.0 and zone.get("style") in ("shopfront", "retail", "lobby") and float(zone.get("z0", 0.0)) < 0.5:
-                        continue
-                    zz0 = max(tz0, gf_h_used, float(zone.get("z0", 0.0)))
-                    zz1 = min(tz1, float(zone.get("z1", tz1)))
-                    if zz1 <= zz0 + 0.25:
-                        continue
-                    z_copy = dict(zone)
-                    z_copy["z0"] = zz0
-                    z_copy["z1"] = zz1
-                    # Apply extra architectural fin depth if specified in arch_v4
-                    if sk in set(arch.get("fin_sides", [])) and z_copy.get("style") in ("curtain_wall", "punched_office"):
-                        z_copy["fin_proj_m"] = float(arch.get("fin_proj_m", 0.26))
-                    _build_facade_zone_3d(
-                        wall_buckets, glass_bucket, metal_bucket,
-                        orig, u_d, n_d, w_m, z_ground, z_copy, n_bays, seed_f, [],
-                    )
+                    if not sbx.get("skip_attachments", False):
+                        for sap in sp.get("ad_panels", []):
+                            sap_sides = set(sap.get("sides", [sap["side"]] if "side" in sap else []))
+                            if sk not in sap_sides:
+                                continue
+                            az0 = float(sap.get("z0", 6.0))
+                            az1 = float(sap.get("z1", 15.0))
+                            if az0 < tz0 - 0.5 or az1 > tz1 + 0.5:
+                                continue
+                            u0f = float(sap.get("u0_frac", 0.04))
+                            u1f = float(sap.get("u1_frac", 0.96))
+                            aw = w_m * (u1f - u0f)
+                            ah = az1 - az0
+                            au_c = w_m * (u0f + u1f) * 0.5
+                            az_c = z_ground + (az0 + az1) * 0.5
+                            aspect = aw / max(ah, 0.1)
+                            if aspect < 0.82:
+                                auv = AD_UV_PORTRAIT
+                            elif aspect >= 2.8:
+                                auv = AD_UV_WIDE
+                            else:
+                                auv = AD_UV_LANDSCAPE
+                            _build_framed_box_graphic(
+                                metal_bucket, ad_bucket, orig, u_d, n_d,
+                                au_c, az_c, aw, ah, depth_m=0.22, uv_rect=auv,
+                                bezel_m=0.14, frame_hex="#262a30", n_start=0.02,
+                            )
 
-                # Mount bay-aligned 3D framed billboards (`ad_panels`) on this tier!
-                for sap in sp.get("ad_panels", []):
-                    sap_sides = set(sap.get("sides", [sap["side"]] if "side" in sap else []))
-                    if sk not in sap_sides:
-                        continue
-                    az0 = float(sap.get("z0", 6.0))
-                    az1 = float(sap.get("z1", 15.0))
-                    if az0 < tz0 - 0.5 or az1 > tz1 + 0.5:
-                        continue
-                    u0f = float(sap.get("u0_frac", 0.04))
-                    u1f = float(sap.get("u1_frac", 0.96))
-                    aw = w_m * (u1f - u0f)
-                    ah = az1 - az0
-                    au_c = w_m * (u0f + u1f) * 0.5
-                    az_c = z_ground + (az0 + az1) * 0.5
-                    aspect = aw / max(ah, 0.1)
-                    if aspect < 0.82:
-                        auv = AD_UV_PORTRAIT
-                    elif aspect >= 2.8:
-                        auv = AD_UV_WIDE
-                    else:
-                        auv = AD_UV_LANDSCAPE
-                    _build_framed_box_graphic(
-                        metal_bucket, ad_bucket, orig, u_d, n_d,
-                        au_c, az_c, aw, ah, depth_m=0.22, uv_rect=auv,
-                        bezel_m=0.14, frame_hex="#262a30", n_start=0.02,
-                    )
-
-                # Mount bay-aligned 3D framed signboards on this tier!
-                for pl in placements_by_bid.get(bid, []):
-                    if sk not in set(pl.get("sides", [])):
-                        continue
-                    sz0 = float(pl["z_bottom"])
-                    sh = float(pl["height_m"])
-                    if sz0 < tz0 - 0.3 or (sz0 + sh) > tz1 + 0.8:
-                        continue
-                    sw = min(float(pl["width_m"]), w_m - 0.5)
-                    if sw < 2.0:
-                        continue
-                    # If mounted at canopy height on a ground floor with a canopy, mount flush on the canopy front lip!
-                    n_off = 0.02
-                    if tz0 <= 0.1 and gf_cfg and gf_cfg.get("canopy", True):
-                        can_z = float(gf_cfg.get("canopy_z_m", gf_h_used))
-                        if abs((sz0 + sh * 0.5) - can_z) < 0.85:
-                            n_off = float(gf_cfg.get("canopy_depth_m", 1.25)) - 0.02
-                    uv_r = tuple(slot_uvs[pl["slot"]])
-                    _build_framed_box_graphic(
-                        metal_bucket, sign_bucket, orig, u_d, n_d,
-                        w_m * 0.5, z_ground + sz0 + sh * 0.5, sw, sh,
-                        depth_m=0.16, uv_rect=uv_r, bezel_m=0.06, frame_hex="#22252a", n_start=n_off,
-                    )
+                        for pl in placements_by_bid.get(bid, []):
+                            if sk not in set(pl.get("sides", [])):
+                                continue
+                            sz0 = float(pl["z_bottom"])
+                            sh = float(pl["height_m"])
+                            if sz0 < tz0 - 0.3 or (sz0 + sh) > tz1 + 0.8:
+                                continue
+                            sw = min(float(pl["width_m"]), w_m - 0.5)
+                            if sw < 2.0:
+                                continue
+                            n_off = 0.02
+                            if tz0 <= 0.1 and gf_cfg and gf_cfg.get("canopy", True):
+                                can_z = float(gf_cfg.get("canopy_z_m", gf_h_used))
+                                if abs((sz0 + sh * 0.5) - can_z) < 0.85:
+                                    n_off = float(gf_cfg.get("canopy_depth_m", 1.25)) - 0.02
+                            uv_r = tuple(slot_uvs[pl["slot"]])
+                            _build_framed_box_graphic(
+                                metal_bucket, sign_bucket, orig, u_d, n_d,
+                                w_m * 0.5, z_ground + sz0 + sh * 0.5, sw, sh,
+                                depth_m=0.16, uv_rect=uv_r, bezel_m=0.06, frame_hex="#22252a", n_start=n_off,
+                            )
 
         # 3) Clean Architectural Parapet Crown & Minimalist Rooftop Penthouse (reaches exact surveyed z_top!)
         top_tier = tiers[-1]
