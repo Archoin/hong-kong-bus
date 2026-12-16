@@ -61,16 +61,16 @@
     {
       "zh": "協成中心",
       "en": "Central Wealth Plaza",
-      "bg": "#283230",
-      "fg": "#f0d488",
+      "bg": "#24302e",
+      "fg": "#f2d688",
       "style": "fascia",
       "sides": [
         "W"
       ],
-      "z_bottom": 12.2,
+      "z_bottom": 12.0,
       "height_m": 1.45,
       "width_m": 7.6,
-      "offset_m": 0.2
+      "offset_m": 0.16
     }
   ],
   "references": [
@@ -91,7 +91,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c3634",
@@ -104,7 +104,7 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 16.2,
           "style": "blank",
           "material": "granite_ashlar",
@@ -140,7 +140,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c3634",
@@ -153,7 +153,7 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 16.2,
           "style": "blank",
           "material": "granite_ashlar",
@@ -189,7 +189,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c3634",
@@ -202,7 +202,7 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 16.2,
           "style": "blank",
           "material": "granite_ashlar",
@@ -238,7 +238,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c3634",
@@ -251,7 +251,7 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 16.2,
           "style": "blank",
           "material": "granite_ashlar",
@@ -298,11 +298,62 @@
   "ad_panels": [
     {
       "side": "W",
-      "z0": 6.8,
+      "z0": 6.2,
       "z1": 11.2,
-      "u0_frac": 0.16,
-      "u1_frac": 0.84,
-      "offset_m": 0.14
+      "u0_frac": 0.22,
+      "u1_frac": 0.78,
+      "offset_m": 0.1
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -12.3,
+      "ne1": 12.2,
+      "nw0": -15.9,
+      "nw1": -1.9
+    },
+    "exposed_sides": [
+      "W",
+      "E",
+      "N",
+      "S"
+    ],
+    "fin_sides": [
+      "W",
+      "E"
+    ],
+    "fin_proj_m": 0.18,
+    "parapet_h": 2.0,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#aeb4ba",
+    "classical_portico": {
+      "side": "W",
+      "height_m": 15.6,
+      "radius_m": 0.54,
+      "color": "#24302e"
+    },
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 123.5,
+        "insets": {},
+        "core_material": "anodized_metal_cassette",
+        "core_color": "#7c848c"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#263230",
+        "frame": "#7a8288",
+        "canopy": true,
+        "canopy_depth_m": 1.45,
+        "canopy_thick_m": 0.28,
+        "canopy_color": "#343e3c",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      }
+    }
+  }
 }

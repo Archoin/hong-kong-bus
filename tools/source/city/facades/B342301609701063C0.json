@@ -51,10 +51,10 @@
       "sides": [
         "E"
       ],
-      "z_bottom": 4.4,
-      "height_m": 1.05,
+      "z_bottom": 4.3,
+      "height_m": 0.95,
       "width_m": 4.4,
-      "offset_m": 0.18
+      "offset_m": 0.12
     }
   ],
   "references": [
@@ -74,7 +74,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#2c2826",
@@ -87,14 +87,14 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
-          "z1": 7.4,
+          "z0": 4.8,
+          "z1": 5.3,
           "style": "blank",
           "material": "precast_stone",
           "wall": "#8e543e"
         },
         {
-          "z0": 7.4,
+          "z0": 5.3,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
@@ -122,7 +122,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#2c2826",
@@ -135,14 +135,14 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
-          "z1": 7.4,
+          "z0": 4.8,
+          "z1": 5.3,
           "style": "blank",
           "material": "precast_stone",
           "wall": "#8e543e"
         },
         {
-          "z0": 7.4,
+          "z0": 5.3,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
@@ -170,7 +170,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#2c2826",
@@ -183,14 +183,14 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
-          "z1": 7.4,
+          "z0": 4.8,
+          "z1": 5.3,
           "style": "blank",
           "material": "precast_stone",
           "wall": "#8e543e"
         },
         {
-          "z0": 7.4,
+          "z0": 5.3,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
@@ -218,7 +218,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#2c2826",
@@ -231,14 +231,14 @@
           "lit_prob": 0.9
         },
         {
-          "z0": 6.5,
-          "z1": 7.4,
+          "z0": 4.8,
+          "z1": 5.3,
           "style": "blank",
           "material": "precast_stone",
           "wall": "#8e543e"
         },
         {
-          "z0": 7.4,
+          "z0": 5.3,
           "z1": 47.72,
           "style": "ribbon",
           "material": "precast_stone",
@@ -273,5 +273,42 @@
       "offset_m": 0.08,
       "mix_shutter_cat": false
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 20.2,
+      "ne1": 36.6,
+      "nw0": -1.7,
+      "nw1": 3.6
+    },
+    "exposed_sides": [
+      "E"
+    ],
+    "parapet_h": 1.4,
+    "crown_material": "precast_stone",
+    "crown_color": "#945842",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 49.4,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#945842"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2e2826",
+        "frame": "#5a463c",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#3a3230",
+        "shop_kind": "bakery",
+        "mix_shutter_cat": false
+      }
+    }
+  }
 }

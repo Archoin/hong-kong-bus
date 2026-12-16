@@ -254,39 +254,65 @@ def _paint_shutter_cat(alb: Image.Image, emit: Image.Image, ox: int, oy: int):
 
 
 def _paint_bank_lobby(alb: Image.Image, emit: Image.Image, ox: int, oy: int):
-    """Sleek Central commercial office & bank glass lobby (Art Style Guide Decision #3)."""
+    """Sleek Central commercial office & bank glass lobby with realistic 1-point interior depth."""
     da, de = ImageDraw.Draw(alb), ImageDraw.Draw(emit)
-    # Warm travertine / honed marble lobby backdrop behind dark-tinted glass
-    for y in range(CH):
-        t = y / float(CH)
-        r = int(172 - 58 * t)
-        g = int(152 - 54 * t)
-        b = int(124 - 46 * t)
-        da.line([(ox, oy + y), (ox + CW, oy + y)], fill=(r, g, b))
-        de.line([(ox + 16, oy + y), (ox + CW - 16, oy + y)], fill=(int(r * 0.62), int(g * 0.52), int(b * 0.34)))
+    # 1) Recessed architectural lobby interior backdrop (warm travertine stone & dark marble floor)
+    da.rectangle([ox, oy, ox + CW, oy + CH], fill=(46, 44, 42))
+    de.rectangle([ox, oy, ox + CW, oy + CH], fill=(12, 11, 10))
 
-    # Recessed ceiling soffit & warm architectural downlights
-    da.rectangle([ox, oy, ox + CW, oy + 78], fill=(64, 62, 58))
-    de.rectangle([ox, oy, ox + CW, oy + 78], fill=(18, 16, 14))
-    for lx in (ox + 160, ox + 360, ox + 512, ox + 664, ox + 864):
-        da.ellipse([lx - 26, oy + 26, lx + 26, oy + 52], fill=(255, 242, 206))
-        de.ellipse([lx - 30, oy + 22, lx + 30, oy + 56], fill=(255, 218, 144))
+    # Recessed coffered ceiling perspective trapezoid (dark soffit -> warm lit back lobby)
+    da.polygon([(ox, oy), (ox + CW, oy), (ox + 840, oy + 128), (ox + 184, oy + 128)], fill=(66, 62, 56))
+    # Warm travertine marble feature back wall with vertical architectural stone panel joints
+    bw0, by0, bw1, by1 = ox + 184, oy + 128, ox + 840, oy + 372
+    for y in range(by0, by1):
+        t = (y - by0) / max(1.0, float(by1 - by0))
+        # Subtle warm top cove-light wash fading gently down
+        r = int(204 - 56 * t)
+        g = int(178 - 54 * t)
+        b = int(136 - 46 * t)
+        da.line([(bw0, y), (bw1, y)], fill=(r, g, b))
+        de.line([(bw0 + 8, y), (bw1 - 8, y)], fill=(int(r * 0.52), int(g * 0.42), int(b * 0.24)))
+    for px in range(bw0 + 82, bw1, 82):
+        da.line([(px, by0), (px, by1)], fill=(138, 120, 96), width=2)
+    # Recessed warm linear cove light along top of back wall
+    da.rectangle([bw0 + 8, by0, bw1 - 8, by0 + 16], fill=(255, 240, 200))
+    de.rectangle([bw0 + 8, by0, bw1 - 8, by0 + 16], fill=(245, 198, 118))
 
-    # Subtle granite reception desk & floor reflection band
-    da.rectangle([ox + 180, oy + 356, ox + CW - 180, oy + 462], fill=(82, 74, 66), outline=(146, 134, 118), width=4)
-    da.rectangle([ox, oy + 458, ox + CW, oy + CH], fill=(58, 56, 54))
+    # Left & right angled side lobby walls (1-point perspective depth!)
+    da.polygon([(ox, oy), (bw0, by0), (bw0, by1), (ox, oy + CH)], fill=(96, 86, 74))
+    da.polygon([(ox + CW, oy), (bw1, by0), (bw1, by1), (ox + CW, oy + CH)], fill=(96, 86, 74))
+    de.polygon([(ox + 16, oy + 40), (bw0, by0), (bw0, by1), (ox + 16, oy + CH - 20)], fill=(38, 30, 20))
+    de.polygon([(ox + CW - 16, oy + 40), (bw1, by0), (bw1, by1), (ox + CW - 16, oy + CH - 20)], fill=(38, 30, 20))
 
-    # Crisp stainless-steel frameless double glass doors + horizontal transom & pull bars
-    da.line([(ox, oy + 112), (ox + CW, oy + 112)], fill=(192, 198, 204), width=8)
-    for mx in (ox + 260, ox + 512, ox + 764):
-        da.line([(mx, oy + 112), (mx, oy + CH)], fill=(176, 182, 188), width=7)
+    # Polished dark granite lobby floor with warm reflection strip
+    da.polygon([(ox, oy + CH), (bw0, by1), (bw1, by1), (ox + CW, oy + CH)], fill=(44, 42, 40))
+    da.polygon([(ox + 220, oy + CH), (bw0 + 110, by1), (bw1 - 110, by1), (ox + CW - 220, oy + CH)], fill=(64, 58, 50))
+    de.polygon([(ox + 260, oy + CH), (bw0 + 140, by1), (bw1 - 140, by1), (ox + CW - 260, oy + CH)], fill=(36, 28, 18))
+
+    # Sleek modern dark-stone & bronze concierge desk centered in back lobby
+    da.rectangle([ox + 372, oy + 312, ox + 652, oy + 382], fill=(56, 52, 48), outline=(146, 126, 98), width=3)
+    da.rectangle([ox + 380, oy + 322, ox + 644, oy + 332], fill=(168, 146, 112))
+
+    # Recessed architectural ceiling downlights (soft perspective ellipses, not crude dots)
+    for row_y, rx, ry, xs in [
+        (oy + 54, 24, 9, [ox + 240, ox + 512, ox + 784]),
+        (oy + 98, 18, 6, [ox + 300, ox + 512, ox + 724]),
+    ]:
+        for lx in xs:
+            da.ellipse([lx - rx, row_y - ry, lx + rx, row_y + ry], fill=(255, 244, 212))
+            de.ellipse([lx - rx - 4, row_y - ry - 2, lx + rx + 4, row_y + ry + 2], fill=(235, 188, 108))
+
+    # Crisp exterior brushed-steel frameless double glass doors + transom + subtle glass sheen
+    da.rectangle([ox, oy + 96, ox + CW, oy + 108], fill=(176, 182, 188))
+    for mx in (ox + 256, ox + 512, ox + 768):
+        da.rectangle([mx - 3, oy + 108, mx + 3, oy + CH], fill=(162, 168, 174))
     # Brushed steel vertical pull handles
-    for hx in (ox + 482, ox + 542):
-        da.rounded_rectangle([hx - 6, oy + 270, hx + 6, oy + 410], radius=4, fill=(214, 218, 224), outline=(88, 92, 98), width=2)
-    # Subtle glass safety band & PUSH decal
-    da.rectangle([ox + 12, oy + 324, ox + CW - 12, oy + 338], fill=(212, 216, 220))
-    draw_centered(da, ox + 448, oy + 331, "推 PUSH", "heiti", 18, (46, 50, 56))
-    da.rectangle([ox, oy, ox + CW - 1, oy + CH - 1], outline=(44, 46, 50), width=14)
+    for hx in (ox + 480, ox + 544):
+        da.rounded_rectangle([hx - 5, oy + 265, hx + 5, oy + 408], radius=4, fill=(214, 218, 224), outline=(74, 78, 84), width=2)
+    # Subtle glass safety strip + PUSH mark
+    da.rectangle([ox + 12, oy + 328, ox + CW - 12, oy + 338], fill=(192, 198, 204))
+    draw_centered(da, ox + 440, oy + 333, "推 PUSH", "heiti", 16, (44, 48, 54))
+    da.rectangle([ox, oy, ox + CW - 1, oy + CH - 1], outline=(38, 40, 44), width=14)
 
 
 def main():

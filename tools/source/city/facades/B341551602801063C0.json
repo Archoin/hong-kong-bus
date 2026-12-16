@@ -58,7 +58,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -71,7 +71,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
@@ -101,7 +101,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -114,7 +114,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
@@ -144,7 +144,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -157,7 +157,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
@@ -187,7 +187,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -200,7 +200,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 20.76,
           "style": "punched",
           "material": "hk_mosaic_tile",
@@ -223,6 +223,45 @@
           "wall": "#ccbeaa"
         }
       ]
+    }
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -65.2,
+      "ne1": -60.6,
+      "nw0": -20.5,
+      "nw1": -6.5
+    },
+    "exposed_sides": [
+      "W",
+      "S",
+      "N"
+    ],
+    "parapet_h": 1.2,
+    "crown_material": "hk_mosaic_tile",
+    "crown_color": "#ccbeaa",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 22.76,
+        "insets": {},
+        "core_material": "hk_mosaic_tile",
+        "core_color": "#ccbeaa"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.5,
+        "material": "granite_ashlar",
+        "wall": "#383634",
+        "frame": "#5a5652",
+        "canopy": true,
+        "canopy_depth_m": 1.0,
+        "canopy_thick_m": 0.3,
+        "canopy_color": "#484642",
+        "shop_kind": "bakery",
+        "mix_shutter_cat": false
+      }
     }
   }
 }

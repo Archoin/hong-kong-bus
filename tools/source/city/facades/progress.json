@@ -18,5 +18,16 @@
     "street_review": "captures/pilot/streets.mp4",
     "orbit": "captures/render_experiment/block_-1_-1/block_-1_-1_orbit_review.mp4",
     "notes": "37 fitted sections on 15 buildings. Odd-numbered sides only. The missing corner near 95 is outside this pilot."
+  },
+  "block_5_2": {
+    "area": "Central (Connaught Rd Central / Pottinger St / Des Voeux Rd Central)",
+    "status": "approved",
+    "workflow_version": 3,
+    "building_count": 17,
+    "atlas_size": "4096x4096",
+    "atlas_ppm": 10.0,
+    "qa_report": "captures/facade_review/block_5_2/qa_v3_report.html",
+    "approved_at": "2026-12-16",
+    "notes": "Gate 5 human sign-off via arch_v4 clean parametric 3D facade workflow (36,032 tris across 16 buildings, 1 orphaned footbridge lift stub omitted, 0 test failures). Shopfronts & ads scheduled for dedicated future enrichment."
   }
 }

@@ -52,10 +52,10 @@
         "W",
         "S"
       ],
-      "z_bottom": 2.75,
-      "height_m": 0.82,
-      "width_m": 4.2,
-      "offset_m": 0.14
+      "z_bottom": 3.15,
+      "height_m": 0.72,
+      "width_m": 3.8,
+      "offset_m": 0.1
     }
   ],
   "references": [
@@ -167,5 +167,56 @@
       "offset_m": 0.08,
       "mix_shutter_cat": false
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -11.5,
+      "ne1": 5.5,
+      "nw0": -55.8,
+      "nw1": -51.4
+    },
+    "exposed_sides": [
+      "W",
+      "S",
+      "E"
+    ],
+    "parapet_h": 0.45,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#384e4a",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 3.55,
+        "insets": {},
+        "core_material": "granite_ashlar",
+        "core_color": "#384e4a"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 3.55,
+        "material": "granite_ashlar",
+        "wall": "#384e4a",
+        "frame": "#667874",
+        "canopy": true,
+        "canopy_depth_m": 0.85,
+        "canopy_thick_m": 0.26,
+        "canopy_color": "#2f4440",
+        "shop_kind": "convenience",
+        "mix_shutter_cat": false
+      },
+      "S": {
+        "height_m": 3.55,
+        "material": "granite_ashlar",
+        "wall": "#384e4a",
+        "frame": "#667874",
+        "canopy": true,
+        "canopy_depth_m": 0.85,
+        "canopy_thick_m": 0.26,
+        "canopy_color": "#2f4440",
+        "shop_kind": "convenience",
+        "mix_shutter_cat": false
+      }
+    }
+  }
 }

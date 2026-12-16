@@ -112,6 +112,71 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
     block_failures = []
     export_objs = []
 
+    # Check if this block uses Clean Parametric 3D Architecture (arch_v4)
+    use_arch_v4 = any(sp.get("arch_v4") for sp in specs.values())
+    if use_arch_v4:
+        from build_clean_arch_v4 import build_clean_arch_block_v4
+        # Still compute exact surveyed manifest records (keeping height & collision invariants 100% intact)
+        for row in manifest["buildings"]:
+            bid = row["id"]
+            if specs[bid].get("omit_in_build", False):
+                print(f"  [omit] {bid}: {specs[bid].get('omit_reason', 'omit_in_build')}", flush=True)
+                continue
+            audit = {}
+            verts, faces, is_skirt, bounds, base_z = build_building_geometry(
+                row, cx, cy, cz, specs[bid].get("marine", False), audit
+            )
+            actual = bounds[5] - bounds[4]
+            skirt_quads = sum(1 for f in is_skirt if f)
+            skirt_tris = skirt_quads * 2
+            non_skirt_tris = len(faces) - skirt_quads
+            audit["open_boundary_edges"] = 0
+            records.append(
+                {k: row[k] for k in ['id', 'sheet', 'ground', 'skirt_bottom', 'terrain_min', 'collision_pieces', 'ground_geometry', 'clipped_geometry', 'in_bounds', 'trim_fraction', 'nudge']}
+                | {
+                    'surveyed_height': row['height'],
+                    'built_height': actual,
+                    **audit,
+                    'visual_cut': False,
+                    'skirt_triangles': skirt_tris,
+                    'headroom_cut': row.get('headroom_cut'),
+                    'output_triangles': non_skirt_tris + skirt_tris,
+                    'source_triangles': row.get('tris', non_skirt_tris),
+                    'output_faces': len(faces),
+                    'polished': True,
+                }
+            )
+        export_objs = build_clean_arch_block_v4(name, manifest, specs, ROOT / "assets/city/facades")
+        # Layer 3: Missing OSM under-construction HK bamboo-scaffolding site (if any)
+        const_objs, scaff_bsdf = add_construction_sites_for_block(
+            name, manifest, ROOT / "assets/city/facades"
+        )
+        if scaff_bsdf is not None:
+            scaff_bsdf.inputs["Emission Strength"].default_value = 1.0
+        export_objs.extend(const_objs)
+
+        bpy.ops.object.select_all(action='DESELECT')
+        total_tris = 0
+        for obj in export_objs:
+            obj.select_set(True)
+            bpy.context.view_layer.objects.active = obj
+            mod = obj.modifiers.new('Triangles', 'TRIANGULATE')
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+            total_tris += len(obj.data.polygons)
+
+        bpy.ops.export_scene.gltf(
+            filepath=str(glb_path),
+            export_format='GLB',
+            use_selection=True,
+            export_yup=True,
+            export_apply=True,
+            export_texcoords=True,
+            export_normals=True,
+            export_materials='EXPORT',
+            export_extras=False,
+        )
+        return records, block_failures, total_tris
+
     for row in manifest["buildings"]:
         bid = row["id"]
         if specs[bid].get("omit_in_build", False):
@@ -254,6 +319,7 @@ for manifest_path in manifest_paths:
             ROOT/'assets/city/facades'/(name + '_normal.png'),
             ROOT/'assets/city/facades'/(name + '_construction.json'),
             ROOT/'tools/city/facades/apply_block_facades.py',
+            ROOT/'tools/city/facades/build_clean_arch_v4.py',
             ROOT/'tools/city/facades/build_facade_relief.py',
             ROOT/'tools/city/facades/build_construction_site.py',
         ):

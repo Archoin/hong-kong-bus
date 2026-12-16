@@ -58,7 +58,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -71,7 +71,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 45.92,
           "style": "ribbon",
           "material": "hk_mosaic_tile",
@@ -101,7 +101,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -114,7 +114,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 45.92,
           "style": "ribbon",
           "material": "hk_mosaic_tile",
@@ -144,7 +144,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -157,7 +157,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 45.92,
           "style": "ribbon",
           "material": "hk_mosaic_tile",
@@ -187,7 +187,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.0,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#484440",
@@ -200,7 +200,7 @@
           "lit_prob": 0.86
         },
         {
-          "z0": 5.0,
+          "z0": 5.4,
           "z1": 45.92,
           "style": "ribbon",
           "material": "hk_mosaic_tile",
@@ -224,5 +224,31 @@
         }
       ]
     }
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -60.6,
+      "ne1": -49.8,
+      "nw0": -23.8,
+      "nw1": -6.8
+    },
+    "exposed_sides": [
+      "W",
+      "S",
+      "N"
+    ],
+    "parapet_h": 1.2,
+    "crown_material": "hk_mosaic_tile",
+    "crown_color": "#bcc2c0",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 47.92,
+        "insets": {},
+        "core_material": "hk_mosaic_tile",
+        "core_color": "#bcc2c0"
+      }
+    ],
+    "ground_floor": {}
   }
 }

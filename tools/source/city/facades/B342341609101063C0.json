@@ -66,10 +66,10 @@
       "sides": [
         "E"
       ],
-      "z_bottom": 6.1,
-      "height_m": 1.15,
+      "z_bottom": 4.3,
+      "height_m": 0.95,
       "width_m": 6.6,
-      "offset_m": 0.16
+      "offset_m": 0.12
     }
   ],
   "references": [
@@ -89,7 +89,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#343230",
@@ -102,7 +102,7 @@
           "lit_prob": 0.92
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 12.6,
           "style": "blank",
           "material": "precast_stone",
@@ -151,7 +151,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#343230",
@@ -164,7 +164,7 @@
           "lit_prob": 0.92
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 12.6,
           "style": "blank",
           "material": "precast_stone",
@@ -200,7 +200,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 5.6,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "granite_ashlar",
           "wall": "#343230",
@@ -213,7 +213,7 @@
           "lit_prob": 0.92
         },
         {
-          "z0": 5.6,
+          "z0": 4.8,
           "z1": 12.6,
           "style": "blank",
           "material": "precast_stone",
@@ -259,12 +259,62 @@
   ],
   "ad_panels": [
     {
+      "side": "E",
+      "z0": 5.8,
+      "z1": 11.4,
+      "u0_frac": 0.04,
+      "u1_frac": 0.96,
+      "offset_m": 0.1
+    },
+    {
       "side": "S",
       "z0": 38.0,
       "z1": 70.0,
-      "u0_frac": 0.18,
-      "u1_frac": 0.82,
-      "offset_m": 0.14
+      "u0_frac": 0.16,
+      "u1_frac": 0.84,
+      "offset_m": 0.1
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 18.2,
+      "ne1": 36.6,
+      "nw0": -15.9,
+      "nw1": -1.7
+    },
+    "exposed_sides": [
+      "E",
+      "S"
+    ],
+    "fin_sides": [
+      "E"
+    ],
+    "fin_proj_m": 0.22,
+    "parapet_h": 1.6,
+    "crown_material": "precast_stone",
+    "crown_color": "#d6d0c2",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 74.6,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#d6d0c2"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#32302e",
+        "frame": "#56524c",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#383634",
+        "shop_kind": "noodle_roast",
+        "mix_shutter_cat": true
+      }
+    }
+  }
 }

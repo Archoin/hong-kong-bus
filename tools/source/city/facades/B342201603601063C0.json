@@ -52,10 +52,10 @@
         "W",
         "S"
       ],
-      "z_bottom": 4.8,
-      "height_m": 1.05,
-      "width_m": 6.4,
-      "offset_m": 0.16
+      "z_bottom": 4.3,
+      "height_m": 0.95,
+      "width_m": 6.6,
+      "offset_m": 0.12
     }
   ],
   "references": [
@@ -74,41 +74,43 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c2e32",
-          "glass": "#1e2a34",
-          "frame": "#666c74",
           "bay_m": 3.8,
-          "floor_h_m": 4.6,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
+          "floor_h_m": 4.8
         },
         {
-          "z0": 6.5,
-          "z1": 7.5,
-          "style": "blank",
-          "material": "anodized_metal_cassette",
-          "wall": "#3c424a"
-        },
-        {
-          "z0": 7.5,
-          "z1": 51.03,
+          "z0": 4.8,
+          "z1": 16.0,
           "style": "ribbon",
           "material": "curtain_wall_spandrel",
           "wall": "#40464e",
           "glass": "#1e2c36",
           "frame": "#6a727a",
-          "bay_m": 2.5,
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.2,
           "win_y1": 0.82,
           "lit_prob": 0.56
         },
         {
-          "z0": 51.03,
+          "z0": 16.0,
+          "z1": 51.2,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#40464e",
+          "glass": "#1e2c36",
+          "frame": "#6a727a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.82,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 51.2,
           "z1": 54.53,
           "style": "blank",
           "material": "anodized_metal_cassette",
@@ -122,41 +124,43 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c2e32",
-          "glass": "#1e2a34",
-          "frame": "#666c74",
           "bay_m": 3.8,
-          "floor_h_m": 4.6,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
+          "floor_h_m": 4.8
         },
         {
-          "z0": 6.5,
-          "z1": 7.5,
-          "style": "blank",
-          "material": "anodized_metal_cassette",
-          "wall": "#3c424a"
-        },
-        {
-          "z0": 7.5,
-          "z1": 51.03,
+          "z0": 4.8,
+          "z1": 16.0,
           "style": "ribbon",
           "material": "curtain_wall_spandrel",
           "wall": "#40464e",
           "glass": "#1e2c36",
           "frame": "#6a727a",
-          "bay_m": 2.5,
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.2,
           "win_y1": 0.82,
           "lit_prob": 0.56
         },
         {
-          "z0": 51.03,
+          "z0": 16.0,
+          "z1": 51.2,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#40464e",
+          "glass": "#1e2c36",
+          "frame": "#6a727a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.82,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 51.2,
           "z1": 54.53,
           "style": "blank",
           "material": "anodized_metal_cassette",
@@ -170,41 +174,43 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c2e32",
-          "glass": "#1e2a34",
-          "frame": "#666c74",
           "bay_m": 3.8,
-          "floor_h_m": 4.6,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
+          "floor_h_m": 4.8
         },
         {
-          "z0": 6.5,
-          "z1": 7.5,
-          "style": "blank",
-          "material": "anodized_metal_cassette",
-          "wall": "#3c424a"
-        },
-        {
-          "z0": 7.5,
-          "z1": 51.03,
+          "z0": 4.8,
+          "z1": 16.0,
           "style": "ribbon",
           "material": "curtain_wall_spandrel",
           "wall": "#40464e",
           "glass": "#1e2c36",
           "frame": "#6a727a",
-          "bay_m": 2.5,
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.2,
           "win_y1": 0.82,
           "lit_prob": 0.56
         },
         {
-          "z0": 51.03,
+          "z0": 16.0,
+          "z1": 51.2,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#40464e",
+          "glass": "#1e2c36",
+          "frame": "#6a727a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.82,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 51.2,
           "z1": 54.53,
           "style": "blank",
           "material": "anodized_metal_cassette",
@@ -218,41 +224,36 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 6.5,
+          "z1": 4.8,
           "style": "lobby",
           "material": "granite_ashlar",
           "wall": "#2c2e32",
-          "glass": "#1e2a34",
-          "frame": "#666c74",
           "bay_m": 3.8,
-          "floor_h_m": 4.6,
-          "win_y0": 0.04,
-          "win_y1": 0.88,
-          "lit_prob": 0.9
+          "floor_h_m": 4.8
         },
         {
-          "z0": 6.5,
-          "z1": 7.5,
+          "z0": 4.8,
+          "z1": 16.0,
           "style": "blank",
           "material": "anodized_metal_cassette",
           "wall": "#3c424a"
         },
         {
-          "z0": 7.5,
-          "z1": 51.03,
+          "z0": 16.0,
+          "z1": 51.2,
           "style": "ribbon",
           "material": "curtain_wall_spandrel",
           "wall": "#40464e",
           "glass": "#1e2c36",
           "frame": "#6a727a",
-          "bay_m": 2.5,
+          "bay_m": 2.6,
           "floor_h_m": 3.4,
           "win_y0": 0.2,
           "win_y1": 0.82,
           "lit_prob": 0.56
         },
         {
-          "z0": 51.03,
+          "z0": 51.2,
           "z1": 54.53,
           "style": "blank",
           "material": "anodized_metal_cassette",
@@ -278,11 +279,70 @@
   "ad_panels": [
     {
       "side": "W",
-      "z0": 7.8,
-      "z1": 16.0,
-      "u0_frac": 0.08,
-      "u1_frac": 0.92,
+      "z0": 6.0,
+      "z1": 15.2,
+      "u0_frac": 0.06,
+      "u1_frac": 0.94,
       "offset_m": 0.12
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -12.3,
+      "ne1": 7.8,
+      "nw0": -49.6,
+      "nw1": -33.7
+    },
+    "exposed_sides": [
+      "W",
+      "S"
+    ],
+    "parapet_h": 1.4,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#3c424a",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 38.0,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#3c424a"
+      },
+      {
+        "z0": 38.0,
+        "z1": 52.8,
+        "insets": {
+          "S": 2.4
+        },
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#3c424a"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2c2e32",
+        "frame": "#666c74",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#34383e",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      },
+      "S": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2c2e32",
+        "frame": "#666c74",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#34383e",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      }
+    }
+  }
 }

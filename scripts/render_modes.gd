@@ -9,6 +9,8 @@ signal mode_changed(mode: String)
 const TOON_SHADER := preload("res://assets/shaders/toon.gdshader")
 const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
 const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
+const ARCH_WALL_V4_SHADER := preload("res://assets/shaders/arch_wall_v4.gdshader")
+const ARCH_GLASS_V4_SHADER := preload("res://assets/shaders/arch_glass_v4.gdshader")
 const FACADE_KIT_NAMES := [
 	"granite_ashlar",
 	"precast_stone",
@@ -699,6 +701,8 @@ func _init_polished_day_emission(root: Node):
 			entry.mat.emission_energy_multiplier = entry.day
 
 var _v3_facades := {}
+var _v4_walls := {}
+var _v4_glass: ShaderMaterial
 var _kit_albedo_arr: Texture2DArray
 var _kit_rough_arr: Texture2DArray
 var _kit_normal_arr: Texture2DArray
@@ -756,11 +760,60 @@ func _get_v3_facade_material(block_name: String) -> ShaderMaterial:
 	_v3_facades[block_name] = mat
 	return mat
 
+const ARCH_WALL_DEFAULTS := {
+	"granite_ashlar":          [0.34, 0.04, 0.24],
+	"precast_stone":           [0.64, 0.00, 0.22],
+	"anodized_metal_cassette": [0.28, 0.82, 0.20],
+	"hk_mosaic_tile":          [0.42, 0.02, 0.26],
+	"painted_concrete":        [0.84, 0.00, 0.18],
+	"plaster":                 [0.82, 0.00, 0.16],
+	"curtain_wall_spandrel":   [0.24, 0.55, 0.18],
+	"red_brick":               [0.78, 0.00, 0.30],
+}
+
+func _get_v4_wall_material(preset: String) -> ShaderMaterial:
+	if _v4_walls.has(preset):
+		return _v4_walls[preset]
+	var p := preset if ARCH_WALL_DEFAULTS.has(preset) else "precast_stone"
+	var mat := ShaderMaterial.new()
+	mat.shader = ARCH_WALL_V4_SHADER
+	var base := "res://assets/city/materials/facade_kit/%s" % p
+	var alb := load(base + "_albedo.png")
+	var rgh := load(base + "_rough.png")
+	var nrm := load(base + "_normal.png")
+	if alb: mat.set_shader_parameter("kit_albedo", alb)
+	if rgh: mat.set_shader_parameter("kit_rough", rgh)
+	if nrm: mat.set_shader_parameter("kit_normal", nrm)
+	var defs: Array = ARCH_WALL_DEFAULTS[p]
+	mat.set_shader_parameter("base_rough", float(defs[0]))
+	mat.set_shader_parameter("base_metal", float(defs[1]))
+	mat.set_shader_parameter("normal_depth", float(defs[2]))
+	mat.set_shader_parameter("wet", wet)
+	_v4_walls[preset] = mat
+	return mat
+
+func _get_v4_glass_material() -> ShaderMaterial:
+	if _v4_glass != null:
+		return _v4_glass
+	_v4_glass = ShaderMaterial.new()
+	_v4_glass.shader = ARCH_GLASS_V4_SHADER
+	_v4_glass.set_shader_parameter("night", _night)
+	_v4_glass.set_shader_parameter("lit_fraction", _lit_fraction(hour))
+	_v4_glass.set_shader_parameter("wet", wet)
+	return _v4_glass
+
 func _register_polished_materials(node: MeshInstance3D):
 	for i in node.mesh.get_surface_count():
 		var mat := node.mesh.surface_get_material(i)
 		if mat == null: continue
 		var mname := String(mat.resource_name)
+		if mname.begins_with("ArchWallV4_"):
+			var preset := mname.substr("ArchWallV4_".length())
+			node.set_surface_override_material(i, _get_v4_wall_material(preset))
+			continue
+		if mname == "ArchGlassV4":
+			node.set_surface_override_material(i, _get_v4_glass_material())
+			continue
 		if mname.begins_with("FacadeV3_"):
 			var block_name := mname.substr("FacadeV3_".length())
 			node.set_surface_override_material(i, _get_v3_facade_material(block_name))
@@ -772,9 +825,18 @@ func _register_polished_materials(node: MeshInstance3D):
 		if _polished_emissives.has(mid): continue
 		var day_e := 0.0
 		var night_e := 2.2
-		if mname.begins_with("HK_BladeSigns") or mname.begins_with("HK_HorizSigns"):
+		if mname.begins_with("ArchSoffitGlowV4"):
+			day_e = 0.0
+			night_e = 2.8
+		elif mname.begins_with("HK_HorizSigns_Shopfronts"):
+			day_e = 0.20
+			night_e = 1.65
+		elif mname.begins_with("HK_HorizSigns_Ads"):
+			day_e = 0.14
+			night_e = 1.35
+		elif mname.begins_with("HK_BladeSigns") or mname.begins_with("HK_HorizSigns"):
 			day_e = 0.25
-			night_e = 2.6
+			night_e = 2.4
 		elif mname.begins_with("HK_BambooScaffolding"):
 			day_e = 0.0
 			night_e = 0.9
@@ -882,6 +944,12 @@ func _update_time():
 		v3m.set_shader_parameter("lit_fraction", lit)
 		v3m.set_shader_parameter("shop_open", s_open)
 		v3m.set_shader_parameter("wet", wet)
+	for v4w in _v4_walls.values():
+		v4w.set_shader_parameter("wet", wet)
+	if _v4_glass != null:
+		_v4_glass.set_shader_parameter("night", _night)
+		_v4_glass.set_shader_parameter("lit_fraction", lit)
+		_v4_glass.set_shader_parameter("wet", wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night

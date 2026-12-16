@@ -65,13 +65,13 @@
       "fg": "#ffde6a",
       "style": "pill",
       "sides": [
-        "N",
-        "W"
+        "W",
+        "N"
       ],
-      "z_bottom": 4.05,
-      "height_m": 1.05,
-      "width_m": 4.6,
-      "offset_m": 0.14
+      "z_bottom": 4.3,
+      "height_m": 1.0,
+      "width_m": 4.8,
+      "offset_m": 0.12
     }
   ],
   "references": [
@@ -92,7 +92,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.8,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "anodized_metal_cassette",
           "wall": "#4c3a2b",
@@ -105,7 +105,7 @@
           "lit_prob": 0.94
         },
         {
-          "z0": 3.8,
+          "z0": 4.8,
           "z1": 5.4,
           "style": "blank",
           "material": "precast_stone",
@@ -185,7 +185,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.8,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "anodized_metal_cassette",
           "wall": "#4c3a2b",
@@ -198,7 +198,7 @@
           "lit_prob": 0.94
         },
         {
-          "z0": 3.8,
+          "z0": 4.8,
           "z1": 5.4,
           "style": "blank",
           "material": "precast_stone",
@@ -278,7 +278,7 @@
       "zones": [
         {
           "z0": 0.0,
-          "z1": 3.8,
+          "z1": 4.8,
           "style": "shopfront",
           "material": "anodized_metal_cassette",
           "wall": "#4c3a2b",
@@ -291,7 +291,7 @@
           "lit_prob": 0.94
         },
         {
-          "z0": 3.8,
+          "z0": 4.8,
           "z1": 5.4,
           "style": "blank",
           "material": "precast_stone",
@@ -382,5 +382,71 @@
       "offset_m": 0.1,
       "mix_shutter_cat": true
     }
-  ]
+  ],
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -12.3,
+      "ne1": 16.8,
+      "nw0": 4.6,
+      "nw1": 26.0
+    },
+    "exposed_sides": [
+      "W",
+      "N",
+      "S"
+    ],
+    "fin_sides": [
+      "W",
+      "N"
+    ],
+    "fin_proj_m": 0.24,
+    "parapet_h": 1.6,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#4e3f32",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 11.2,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#dcd8ce"
+      },
+      {
+        "z0": 11.2,
+        "z1": 70.8,
+        "insets": {
+          "W": 2.2,
+          "N": 1.6
+        },
+        "core_material": "anodized_metal_cassette",
+        "core_color": "#524336"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.8,
+        "material": "anodized_metal_cassette",
+        "wall": "#4e3c2c",
+        "frame": "#665240",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.36,
+        "canopy_color": "#d4d0c6",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": true
+      },
+      "N": {
+        "height_m": 4.8,
+        "material": "anodized_metal_cassette",
+        "wall": "#4e3c2c",
+        "frame": "#665240",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.36,
+        "canopy_color": "#d4d0c6",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": true
+      }
+    }
+  }
 }
