@@ -112,42 +112,86 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
     block_failures = []
     export_objs = []
 
-    # Check if this block uses Clean Parametric 3D Architecture (arch_v4)
-    use_arch_v4 = any(sp.get("arch_v4") for sp in specs.values())
-    if use_arch_v4:
+    # Hybrid per-building support: buildings with `arch_v4` (and not `use_survey_mesh`) use Clean Parametric 3D;
+    # complex contoured hillside retaining structures (`use_survey_mesh: true`) keep their surveyed contour geometry.
+    has_arch_v4 = any(
+        sp.get("arch_v4") and not sp.get("use_survey_mesh", False) and not sp.get("omit_in_build", False)
+        for sp in specs.values()
+    )
+    if has_arch_v4:
         from build_clean_arch_v4 import build_clean_arch_block_v4
-        # Still compute exact surveyed manifest records (keeping height & collision invariants 100% intact)
-        for row in manifest["buildings"]:
-            bid = row["id"]
-            if specs[bid].get("omit_in_build", False):
-                print(f"  [omit] {bid}: {specs[bid].get('omit_reason', 'omit_in_build')}", flush=True)
-                continue
-            audit = {}
-            verts, faces, is_skirt, bounds, base_z = build_building_geometry(
-                row, cx, cy, cz, specs[bid].get("marine", False), audit
-            )
-            actual = bounds[5] - bounds[4]
-            skirt_quads = sum(1 for f in is_skirt if f)
-            skirt_tris = skirt_quads * 2
-            non_skirt_tris = len(faces) - skirt_quads
+        export_objs.extend(build_clean_arch_block_v4(name, manifest, specs, ROOT / "assets/city/facades"))
+
+    for row in manifest["buildings"]:
+        bid = row["id"]
+        if specs[bid].get("omit_in_build", False):
+            print(f"  [omit] {bid}: {specs[bid].get('omit_reason', 'omit_in_build')}", flush=True)
+            continue
+        is_v4_bld = bool(specs[bid].get("arch_v4")) and not bool(specs[bid].get("use_survey_mesh", False))
+        audit = {}
+        verts, faces, is_skirt, bounds, base_z = build_building_geometry(
+            row, cx, cy, cz, specs[bid].get("marine", False), audit
+        )
+        if not is_v4_bld:
+            mesh = bpy.data.meshes.new(bid)
+            mesh.from_pydata(verts, [], faces)
+            mesh.update()
+            mesh.materials.append(mat)
+            obj = bpy.data.objects.new(bid, mesh)
+            bpy.context.collection.objects.link(obj)
+            export_objs.append(obj)
+
+            # Welded-safe removal of genuinely disconnected mid-air photogrammetry sign boxes / stubs
+            if specs[bid].get("role") != "hero":
+                pruned, is_skirt = prune_floating_survey_stubs(obj, bounds[4], bounds[5], is_skirt)
+                if pruned:
+                    print(f"  [clean] {bid}: pruned {pruned} disconnected mid-air stub faces", flush=True)
+
+            # Single-sided LandsD contoured hillside retaining shells become invisible from behind under backface culling;
+            # thicken inward by 0.22m so every parapet/terrace wall is solid from all street angles.
+            if specs[bid].get("use_survey_mesh", False):
+                bpy.context.view_layer.objects.active = obj
+                sol = obj.modifiers.new("SolidifyHillside", "SOLIDIFY")
+                sol.thickness = 0.22
+                sol.offset = -1.0
+                bpy.ops.object.modifier_apply(modifier=sol.name)
+                if len(obj.data.polygons) > len(is_skirt):
+                    is_skirt = list(is_skirt) + [False] * (len(obj.data.polygons) - len(is_skirt))
+                elif len(obj.data.polygons) < len(is_skirt):
+                    is_skirt = list(is_skirt[: len(obj.data.polygons)])
+
+            bm = bmesh.new()
+            bm.from_mesh(mesh)
+            bm.faces.ensure_lookup_table()
+            audit["open_boundary_edges"] = sum(e.is_boundary for e in bm.edges)
+            bvhs[bid] = BVHTree.FromBMesh(bm)
+            bm.free()
+            b_entries.append((bid, obj, is_skirt, bounds))
+        else:
             audit["open_boundary_edges"] = 0
-            records.append(
-                {k: row[k] for k in ['id', 'sheet', 'ground', 'skirt_bottom', 'terrain_min', 'collision_pieces', 'ground_geometry', 'clipped_geometry', 'in_bounds', 'trim_fraction', 'nudge']}
-                | {
-                    'surveyed_height': row['height'],
-                    'built_height': actual,
-                    **audit,
-                    'visual_cut': False,
-                    'skirt_triangles': skirt_tris,
-                    'headroom_cut': row.get('headroom_cut'),
-                    'output_triangles': non_skirt_tris + skirt_tris,
-                    'source_triangles': row.get('tris', non_skirt_tris),
-                    'output_faces': len(faces),
-                    'polished': True,
-                }
-            )
-        export_objs = build_clean_arch_block_v4(name, manifest, specs, ROOT / "assets/city/facades")
-        # Layer 3: Missing OSM under-construction HK bamboo-scaffolding site (if any)
+
+        actual = bounds[5] - bounds[4]
+        skirt_quads = sum(1 for f in is_skirt if f)
+        skirt_tris = skirt_quads * 2
+        non_skirt_tris = len(faces) - skirt_quads
+        records.append(
+            {k: row[k] for k in ['id', 'sheet', 'ground', 'skirt_bottom', 'terrain_min', 'collision_pieces', 'ground_geometry', 'clipped_geometry', 'in_bounds', 'trim_fraction', 'nudge']}
+            | {
+                'surveyed_height': row['height'],
+                'built_height': actual,
+                **audit,
+                'visual_cut': False,
+                'skirt_triangles': skirt_tris,
+                'headroom_cut': row.get('headroom_cut'),
+                'output_triangles': non_skirt_tris + skirt_tris,
+                'source_triangles': row.get('tris', non_skirt_tris),
+                'output_faces': len(faces),
+                'polished': True,
+            }
+        )
+
+    if has_arch_v4 and not b_entries:
+        # Pure arch_v4 block: add construction fill and export directly
         const_objs, scaff_bsdf = add_construction_sites_for_block(
             name, manifest, ROOT / "assets/city/facades"
         )
@@ -176,57 +220,6 @@ def _build_polished_block(name: str, manifest: dict, layout_path: Path, glb_path
             export_extras=False,
         )
         return records, block_failures, total_tris
-
-    for row in manifest["buildings"]:
-        bid = row["id"]
-        if specs[bid].get("omit_in_build", False):
-            print(f"  [omit] {bid}: {specs[bid].get('omit_reason', 'omit_in_build')}", flush=True)
-            continue
-        audit = {}
-        verts, faces, is_skirt, bounds, base_z = build_building_geometry(
-            row, cx, cy, cz, specs[bid].get("marine", False), audit
-        )
-        mesh = bpy.data.meshes.new(bid)
-        mesh.from_pydata(verts, [], faces)
-        mesh.update()
-        mesh.materials.append(mat)
-        obj = bpy.data.objects.new(bid, mesh)
-        bpy.context.collection.objects.link(obj)
-        export_objs.append(obj)
-
-        # Welded-safe removal of genuinely disconnected mid-air photogrammetry sign boxes / stubs
-        if specs[bid].get("role") != "hero":
-            pruned, is_skirt = prune_floating_survey_stubs(obj, bounds[4], bounds[5], is_skirt)
-            if pruned:
-                print(f"  [clean] {bid}: pruned {pruned} disconnected mid-air stub faces", flush=True)
-
-        bm = bmesh.new()
-        bm.from_mesh(mesh)
-        bm.faces.ensure_lookup_table()
-        audit["open_boundary_edges"] = sum(e.is_boundary for e in bm.edges)
-        bvhs[bid] = BVHTree.FromBMesh(bm)
-        bm.free()
-
-        b_entries.append((bid, obj, is_skirt, bounds))
-        actual = bounds[5] - bounds[4]
-        skirt_quads = sum(1 for f in is_skirt if f)
-        skirt_tris = skirt_quads * 2
-        non_skirt_tris = len(faces) - skirt_quads
-        records.append(
-            {k: row[k] for k in ['id', 'sheet', 'ground', 'skirt_bottom', 'terrain_min', 'collision_pieces', 'ground_geometry', 'clipped_geometry', 'in_bounds', 'trim_fraction', 'nudge']}
-            | {
-                'surveyed_height': row['height'],
-                'built_height': actual,
-                **audit,
-                'visual_cut': False,
-                'skirt_triangles': skirt_tris,
-                'headroom_cut': row.get('headroom_cut'),
-                'output_triangles': non_skirt_tris + skirt_tris,
-                'source_triangles': row.get('tris', non_skirt_tris),
-                'output_faces': len(faces),
-                'polished': True,
-            }
-        )
 
     building_panels = {}
     for bid, obj, is_skirt, bounds in b_entries:

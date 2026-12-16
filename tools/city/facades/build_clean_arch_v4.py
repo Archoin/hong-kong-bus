@@ -20,10 +20,49 @@ Core Architectural Principles:
 import hashlib
 import json
 import math
+import struct
 from pathlib import Path
 
 import bpy
 from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parents[3]
+
+
+def _load_terrain_sampler(cx: float, cy: float, cz: float):
+    """Return a fast local-space terrain_z(bx, by) sampler from assets/map_data/district.json + terrain.bin."""
+    dist_p = ROOT / "assets/map_data/district.json"
+    if not dist_p.exists():
+        return None
+    terr = json.loads(dist_p.read_text()).get("terrain")
+    if not terr:
+        return None
+    bin_rel = terr["file"].removeprefix("res://")
+    bin_p = ROOT / bin_rel
+    if not bin_p.exists():
+        return None
+    nx, nz = int(terr["nx"]), int(terr["nz"])
+    ox, oz = float(terr["origin"][0]), float(terr["origin"][1])
+    step = float(terr["step"])
+    raw = bin_p.read_bytes()
+    heights = struct.unpack(f"<{nx * nz}f", raw)
+
+    def sample_local_z(bx: float, by: float) -> float:
+        wx = cx + bx
+        wz = cz - by
+        u = max(0.0, min(nx - 1.0001, (wx - ox) / step))
+        v = max(0.0, min(nz - 1.0001, (wz - oz) / step))
+        ix, iz = int(u), int(v)
+        fx, fz = u - ix, v - iz
+        i00 = iz * nx + ix
+        h00 = heights[i00]
+        h10 = heights[i00 + 1]
+        h01 = heights[i00 + nx]
+        h11 = heights[i00 + nx + 1]
+        wy = (h00 * (1.0 - fx) + h10 * fx) * (1.0 - fz) + (h01 * (1.0 - fx) + h11 * fx) * fz
+        return wy - cy
+
+    return sample_local_z
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -543,6 +582,7 @@ def _build_ground_floor_3d(
     gf_h: float,
     n_tower_bays: int,
     gf_cfg: dict,
+    terrain_fn=None,
 ):
     """Build a crisp, human-designed 3D architectural ground floor locked 1:1 to the tower bay grid:
       - Structural columns aligned directly under the upper tower piers!
@@ -594,8 +634,15 @@ def _build_ground_floor_3d(
             u_c = width_m - cw * 0.5
         else:
             u_c = bi * bay_w
-        pt_c = origin_xy + u_dir * u_c + up * (z_base_world + (gf_h - fascia_h) * 0.5) - n_dir * (recess * 0.5)
-        wb.add_box(pt_c, u_dir, n_dir, cw, recess + 0.06, gf_h - fascia_h, wall_rgba,
+        col_bot = z_base_world
+        if terrain_fn is not None:
+            col_xy = origin_xy + u_dir * u_c + n_dir * 0.25
+            ty_col = terrain_fn(col_xy.x, col_xy.y)
+            if z_base_world > ty_col + 0.14 and (z_base_world - ty_col) < 3.5:
+                col_bot = ty_col - 0.35
+        col_top = z_base_world + (gf_h - fascia_h)
+        pt_c = origin_xy + u_dir * u_c + up * ((col_bot + col_top) * 0.5) - n_dir * (recess * 0.5)
+        wb.add_box(pt_c, u_dir, n_dir, cw, recess + 0.06, col_top - col_bot, wall_rgba,
                    uv_tile_u=bay_w, uv_tile_v=gf_h, skip_back=True)
 
     # 3) Recessed shopfront / bank lobby bays framed with 3D granite plinth + slim metal frame
@@ -611,9 +658,28 @@ def _build_ground_floor_3d(
             continue
         u_mid = (u_lo + u_hi) * 0.5
 
-        # Granite plinth base
-        pt_pl = origin_xy + u_dir * u_mid + up * (z_base_world + plinth_h * 0.5) - n_dir * (recess * 0.55)
-        wb.add_box(pt_pl, u_dir, n_dir, ow + 0.04, recess * 0.9, plinth_h, wall_rgba,
+        # Granite plinth base + HK hillside paved doorway steps if terrain drops below z_base_world
+        pl_bot = z_base_world
+        if terrain_fn is not None:
+            bay_xy = origin_xy + u_dir * u_mid + n_dir * 0.55
+            ty_bay = terrain_fn(bay_xy.x, bay_xy.y)
+            drop = z_base_world - ty_bay
+            if 0.14 < drop < 3.5:
+                pl_bot = ty_bay - 0.35
+                n_steps = max(1, min(5, int(round(drop / 0.22))))
+                step_h = drop / n_steps
+                step_d = 0.36
+                for si in range(n_steps):
+                    sz_top = z_base_world - si * step_h
+                    sz_bot = pl_bot
+                    sh_s = max(0.20, sz_top - sz_bot)
+                    sn_off = (si + 0.5) * step_d
+                    pt_st = origin_xy + u_dir * u_mid + up * (sz_bot + sh_s * 0.5) + n_dir * sn_off
+                    wb.add_box(pt_st, u_dir, n_dir, ow * 0.88, step_d + 0.04, sh_s, wall_rgba,
+                               uv_tile_u=1.6, uv_tile_v=1.6)
+        pl_top = z_base_world + plinth_h
+        pt_pl = origin_xy + u_dir * u_mid + up * ((pl_bot + pl_top) * 0.5) - n_dir * (recess * 0.55)
+        wb.add_box(pt_pl, u_dir, n_dir, ow + 0.04, recess * 0.9, pl_top - pl_bot, wall_rgba,
                    uv_tile_u=bay_w, uv_tile_v=1.2, skip_back=True)
 
         # Slim metallic perimeter frame inside the opening
@@ -722,11 +788,12 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
         placements_by_bid.setdefault(pl["bid"], []).append(pl)
 
     up = Vector((0.0, 0.0, 1.0))
+    terrain_fn = _load_terrain_sampler(cx, cy, cz)
 
     for row in manifest["buildings"]:
         bid = row["id"]
         sp = specs[bid]
-        if sp.get("omit_in_build", False):
+        if sp.get("omit_in_build", False) or sp.get("use_survey_mesh", False):
             continue
 
         arch = sp.get("arch_v4", {})
@@ -898,6 +965,7 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
                         _build_ground_floor_3d(
                             wall_buckets, metal_bucket, soffit_glow_bucket, shop_bucket,
                             orig, u_d, n_d, w_m, z_ground, gf_h_used, n_bays, gf_cfg,
+                            terrain_fn=terrain_fn,
                         )
 
                     if tz0 <= 0.1 and arch.get("classical_portico", {}).get("side") == sk and not sbx.get("skip_ground_floor", False):

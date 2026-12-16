@@ -239,7 +239,7 @@ Once a wave's blocks pass human visual review (either directly from Hydrogen or 
 ### Common Pitfalls & Guardrails
 - **Never exceed `canopy_thick_m: 0.55`:** Enforced by `validate_facade_spec.py` to prevent chunky 2F photogrammetry cuboids.
 - **No glass slivers above canopies:** Make sure ground-floor `shopfront`/`lobby` zone `z1` matches `ground_floor.<side>.height_m` (e.g. `4.8 m`), followed by a `blank` fascia/spandrel band (`4.8..5.3 m`) before the first upper window zone.
-- **Hillside / elevated bases (`elevated_or_sloped_base` flag):** When `clipped_geometry` area is much smaller than `footprint_geometry` area, verify the street slope on `ref_sheet_<BID>.png` so the ground-floor shopfront doesn't float or sink below the sidewalk.
+- **Hillside / elevated bases (`hillside_contoured_podium` / `elevated_or_sloped_base` flags):** Follow [hk-hillside-slopes](../hk-hillside-slopes/SKILL.md) whenever `scaffold_block_v4.py --triage-only` flags `hillside_contoured_podium` (`slope_span > 8 m`, `tris >= 1500`, `h < 45 m` → hybrid `"use_survey_mesh": true` + inward Solidify) or `elevated_or_sloped_base` (`4 m < slope_span <= 8 m` → `terrain.bin` per-bay doorway entry steps and extended column plinths).
 - **Unobstructed QA cameras:** Default auto-generated cameras in `qa_block_shots.gd` and `record_block_orbit.gd` may sit behind an elevated walkway or flyover parapet; flag this in the Handoff Card so Neon Medium or the Coordinator adds verified street-lane waypoints.
 
 ## Prompt Templates & Handoff Format

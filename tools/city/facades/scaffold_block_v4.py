@@ -181,7 +181,10 @@ def _triage_building(row: dict, obb: dict) -> tuple[str, list[str]]:
 
     if fill < 0.65 and area >= 120.0:
         flags.append(f"non_rectangular_or_angled_footprint(fill={fill:.2f})")
-    if area >= 120.0 and cg_area < area * 0.25:
+    slope_span = float(row.get("ground", 0.0)) - float(row.get("skirt_bottom", 0.0))
+    if slope_span > 8.0 and tris >= 1500 and h < 45.0:
+        flags.append(f"hillside_contoured_podium(span={slope_span:.1f}m)")
+    elif area >= 120.0 and cg_area < area * 0.25:
         flags.append(f"elevated_or_sloped_base(cg={cg_area:.0f}/{area:.0f}m2)")
     if tris >= 1500 and role != "hero":
         flags.append(f"high_survey_detail(tris={tris})")
@@ -292,6 +295,7 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
             "block": block_name,
             "workflow_version": 4,
             "role": spec_role,
+            "use_survey_mesh": any("hillside_contoured_podium" in fl for fl in flags),
             "name": f"{block_name} Building {idx + 1}",
             "uv_mode": "standard",
             "podium_h": gf_h,
