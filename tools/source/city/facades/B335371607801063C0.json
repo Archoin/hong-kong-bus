@@ -1,0 +1,240 @@
+{
+  "id": "B335371607801063C0",
+  "block": "block_-2_2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "35 Bridges Street",
+  "uv_mode": "standard",
+  "podium_h": 4.6,
+  "default_material": "plaster",
+  "elevation_axes": {
+    "angle_deg": 80.9,
+    "dimensions_m": [
+      9.93,
+      7.75
+    ]
+  },
+  "swatches": {
+    "blank": "#c4ae7a",
+    "trim": "#d4c49a",
+    "podium_trim": "#3a3632",
+    "roof": "#969084",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#4c4a46"
+  },
+  "swatch_materials": {
+    "blank": "plaster",
+    "trim": "plaster",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 6.9,
+      "ne1": 16.83,
+      "nw0": -37.16,
+      "nw1": -29.4
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N"
+    ],
+    "parapet_h": 0.8,
+    "crown_material": "plaster",
+    "crown_color": "#ccb888",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 14.0,
+        "insets": {},
+        "core_material": "plaster",
+        "core_color": "#c4ae7a"
+      },
+      {
+        "z0": 14.0,
+        "z1": 17.46,
+        "insets": {
+          "W": 1.1
+        },
+        "core_material": "plaster",
+        "core_color": "#ccb888"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.6,
+        "material": "granite_ashlar",
+        "wall": "#3a3632",
+        "frame": "#5a5650",
+        "canopy": true,
+        "canopy_depth_m": 1.15,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#4a443c",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "旺記冰室",
+      "en": "WONG KEE CAFE",
+      "bg": "#3a3632",
+      "fg": "#ffe596",
+      "style": "fascia",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 4.15,
+      "height_m": 0.85,
+      "width_m": 5.8
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-2_2/ref_sheet_B335371607801063C0.png",
+    "captures/facade_review/block_-2_2/ref_view_east_street.png",
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+  ],
+  "review": {
+    "street": "35 Bridges Street",
+    "target": "regular",
+    "status": "v4_hydrogen_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Verify aligned Bridges St south frontage (ne0=6.90) with B33541 & B33547 and setback 3/F."
+  },
+  "sides": {
+    "W": {
+      "material": "plaster",
+      "base_wall": "#c4ae7a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#3a3632"
+        },
+        {
+          "z0": 4.6,
+          "z1": 5.1,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#c4ae7a"
+        },
+        {
+          "z0": 5.1,
+          "z1": 14.0,
+          "style": "punched",
+          "material": "plaster",
+          "wall": "#c4ae7a",
+          "glass": "#1e2a32",
+          "frame": "#44484c",
+          "bay_m": 2.8,
+          "floor_h_m": 4.45,
+          "win_y0": 0.24,
+          "win_y1": 0.72,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 14.0,
+          "z1": 17.4,
+          "style": "punched",
+          "material": "plaster",
+          "wall": "#ccb888",
+          "glass": "#1e2a32",
+          "frame": "#44484c",
+          "bay_m": 2.6,
+          "floor_h_m": 3.4,
+          "win_y0": 0.26,
+          "win_y1": 0.78,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 17.4,
+          "z1": 18.26,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#ccb888"
+        }
+      ]
+    },
+    "E": {
+      "material": "plaster",
+      "base_wall": "#b8b08a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#a8a080"
+        },
+        {
+          "z0": 4.6,
+          "z1": 17.2,
+          "style": "punched",
+          "material": "plaster",
+          "wall": "#b8b08a",
+          "glass": "#1e2a32",
+          "frame": "#4a4e52",
+          "bay_m": 3.0,
+          "floor_h_m": 3.15,
+          "win_y0": 0.26,
+          "win_y1": 0.72,
+          "lit_prob": 0.42
+        },
+        {
+          "z0": 17.2,
+          "z1": 18.26,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#b8b08a"
+        }
+      ]
+    },
+    "N": {
+      "material": "plaster",
+      "base_wall": "#b8b08a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#a8a080"
+        },
+        {
+          "z0": 4.6,
+          "z1": 17.2,
+          "style": "punched",
+          "material": "plaster",
+          "wall": "#b8b08a",
+          "glass": "#1e2a32",
+          "frame": "#4a4e52",
+          "bay_m": 3.4,
+          "floor_h_m": 3.15,
+          "win_y0": 0.26,
+          "win_y1": 0.72,
+          "lit_prob": 0.4
+        },
+        {
+          "z0": 17.2,
+          "z1": 18.26,
+          "style": "blank",
+          "material": "plaster",
+          "wall": "#b8b08a"
+        }
+      ]
+    },
+    "S": {
+      "blank_swatch": true
+    }
+  },
+  "omit_in_build": false
+}

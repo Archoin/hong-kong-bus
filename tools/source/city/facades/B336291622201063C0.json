@@ -1,0 +1,260 @@
+{
+  "id": "B336291622201063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Hollywood Rd East Corner Walk-Up",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": -2.0,
+    "dimensions_m": [
+      8.1,
+      13.06
+    ]
+  },
+  "swatches": {
+    "blank": "#827c6c",
+    "trim": "#827c6c",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 18.35,
+      "ne1": 26.45,
+      "nw0": 39.99,
+      "nw1": 53.05
+    },
+    "exposed_sides": [
+      "N",
+      "W",
+      "S"
+    ],
+    "parapet_h": 0.9,
+    "crown_material": "painted_concrete",
+    "crown_color": "#928c7c",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 21.2,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#827c6c"
+      },
+      {
+        "z0": 21.2,
+        "z1": 24.31,
+        "insets": {
+          "N": 1.2,
+          "S": 1.2
+        },
+        "core_material": "painted_concrete",
+        "core_color": "#928c7c"
+      }
+    ],
+    "ground_floor": {
+      "N": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2c2824",
+        "frame": "#564e46",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#2c2e32",
+        "shop_kind": "noodle_roast",
+        "mix_shutter_cat": true
+      },
+      "W": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2c2824",
+        "frame": "#564e46",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#2c2e32",
+        "shop_kind": "pharmacy",
+        "mix_shutter_cat": true
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "德康中西藥房",
+      "en": "TAK HONG DISPENSARY",
+      "bg": "#0e5e46",
+      "fg": "#ffffff",
+      "style": "fascia",
+      "sides": [
+        "N",
+        "W"
+      ],
+      "z_bottom": 4.4,
+      "height_m": 0.9,
+      "width_m": 5.4,
+      "offset_m": 0.16
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B336291622201063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "painted_concrete",
+      "base_wall": "#827c6c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2c2824",
+          "glass": "#1e2a32",
+          "frame": "#564e46",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#827c6c"
+        },
+        {
+          "z0": 5.3,
+          "z1": 24.31,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#827c6c",
+          "glass": "#1e2b34",
+          "frame": "#4c4a42",
+          "bay_m": 2.1,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 24.31,
+          "z1": 25.21,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#928c7c"
+        }
+      ]
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#827c6c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#827c6c"
+        },
+        {
+          "z0": 4.8,
+          "z1": 24.31,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#827c6c",
+          "glass": "#1e2b34",
+          "frame": "#4c4a42",
+          "bay_m": 2.1,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 24.31,
+          "z1": 25.21,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#928c7c"
+        }
+      ]
+    },
+    "E": {
+      "blank_swatch": true
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#827c6c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2c2824",
+          "glass": "#1e2a32",
+          "frame": "#564e46",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#827c6c"
+        },
+        {
+          "z0": 5.3,
+          "z1": 24.31,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#827c6c",
+          "glass": "#1e2b34",
+          "frame": "#4c4a42",
+          "bay_m": 2.1,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 24.31,
+          "z1": 25.21,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#928c7c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "id": "B335661613301063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Bridges St Narrow Charcoal Annex",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      8.61,
+      4.95
+    ]
+  },
+  "swatches": {
+    "blank": "#3e4248",
+    "trim": "#3e4248",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -56.66,
+      "ne1": -48.05,
+      "nw0": 20.69,
+      "nw1": 25.64
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "S"
+    ],
+    "parapet_h": 1.0,
+    "crown_material": "painted_concrete",
+    "crown_color": "#464a50",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 28.42,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#3e4248"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335661613301063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_oblique_sw.png"
+  ],
+  "review": {
+    "street": "Bridges St",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [
+      "detached_shaft_or_stub_candidate"
+    ],
+    "follow_up": "Real narrow annex building adjacent to B335581613401063C0; not a floating stub."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#6e7276",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 3.2,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6e7276"
+        },
+        {
+          "z0": 3.2,
+          "z1": 28.42,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#6e7276",
+          "glass": "#1b2630",
+          "frame": "#52565a",
+          "bay_m": 2.4,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "lit_prob": 0.4
+        },
+        {
+          "z0": 28.42,
+          "z1": 29.42,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6e7276"
+        }
+      ]
+    },
+    "E": {
+      "material": "painted_concrete",
+      "base_wall": "#6e7276",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 3.2,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6e7276"
+        },
+        {
+          "z0": 3.2,
+          "z1": 28.42,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#6e7276",
+          "glass": "#1b2630",
+          "frame": "#52565a",
+          "bay_m": 2.4,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "lit_prob": 0.4
+        },
+        {
+          "z0": 28.42,
+          "z1": 29.42,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6e7276"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#363a40",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 3.2,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#363a40"
+        },
+        {
+          "z0": 3.2,
+          "z1": 28.42,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#363a40",
+          "glass": "#1b2630",
+          "frame": "#586068",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "lit_prob": 0.45
+        },
+        {
+          "z0": 28.42,
+          "z1": 29.42,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#464a50"
+        }
+      ]
+    }
+  },
+  "allow_windows": true
+}

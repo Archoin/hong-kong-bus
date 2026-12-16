@@ -1,0 +1,206 @@
+{
+  "id": "B334571652502063C0",
+  "block": "block_-2_-3",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Connaught West Suites Podium",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      21.39,
+      8.76
+    ]
+  },
+  "swatches": {
+    "blank": "#2b333d",
+    "trim": "#8a949e",
+    "podium_trim": "#262a30",
+    "roof": "#787c82",
+    "duct": "#6c7278",
+    "soffit": "#8c8a84",
+    "skirt": "#36383c"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "anodized_metal_cassette",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -68.11,
+      "ne1": -46.72,
+      "nw0": 28.76,
+      "nw1": 37.52
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 0.9,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#2b333d",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 15.93,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#2b333d"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#24282e",
+        "frame": "#8a929a",
+        "canopy": true,
+        "canopy_depth_m": 1.3,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#2c323a",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "海景匯寓",
+      "en": "HARBOUR VIEW SUITES",
+      "bg": "#1e262f",
+      "fg": "#eef0f4",
+      "style": "fascia",
+      "sides": [
+        "E"
+      ],
+      "z_bottom": 4.85,
+      "height_m": 1.15,
+      "width_m": 6.2
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-2_-3/ref_sheet_B334571652502063C0.png",
+    "captures/facade_review/block_-2_-3/ref_view_north_street.png",
+    "captures/facade_review/block_-2_-3/ref_view_oblique_ne.png"
+  ],
+  "review": {
+    "street": "Connaught Rd West (16 Connaught Rd West Podium)",
+    "target": "regular",
+    "status": "pending_qa",
+    "escalation_flags": [],
+    "follow_up": "Dark charcoal granite/curtain-wall podium under North Tower; trademark-safe hotel fascia on Connaught Rd West (E)."
+  },
+  "sides": {
+    "N": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#2b333d",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 16.83,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#2b333d"
+        }
+      ]
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#8e9296",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 16.83,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#8e9296"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#2b333d",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#24282e",
+          "glass": "#18242e",
+          "frame": "#8a929a",
+          "bay_m": 4.2,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#2b333d"
+        },
+        {
+          "z0": 5.4,
+          "z1": 15.93,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#2b333d",
+          "glass": "#182430",
+          "frame": "#8e98a2",
+          "bay_m": 2.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 15.93,
+          "z1": 16.83,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#2b333d"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#3c424a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#34383e"
+        },
+        {
+          "z0": 5.4,
+          "z1": 15.93,
+          "style": "louvre",
+          "material": "curtain_wall_spandrel",
+          "wall": "#363e48"
+        },
+        {
+          "z0": 15.93,
+          "z1": 16.83,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#3c424a"
+        }
+      ]
+    }
+  }
+}

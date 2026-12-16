@@ -1,0 +1,216 @@
+{
+  "id": "B337141645502063C0",
+  "block": "block_0_-2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Connaught 128 Corner Podium",
+  "uv_mode": "standard",
+  "podium_h": 5.0,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 75.1,
+    "dimensions_m": [
+      23.86,
+      9.27
+    ]
+  },
+  "swatches": {
+    "blank": "#a8a298",
+    "trim": "#a8a298",
+    "podium_trim": "#363432",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -24.92,
+      "ne1": -1.05,
+      "nw0": -20.35,
+      "nw1": -11.0
+    },
+    "exposed_sides": [
+      "E",
+      "S",
+      "W"
+    ],
+    "parapet_h": 0.6,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#a8a298",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 15.12,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#a8a298"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 5.0,
+        "material": "granite_ashlar",
+        "wall": "#2c3036",
+        "frame": "#7a8088",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.36,
+        "canopy_color": "#c4c8cc",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      },
+      "S": {
+        "height_m": 5.0,
+        "material": "granite_ashlar",
+        "wall": "#2c3036",
+        "frame": "#7a8088",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.36,
+        "canopy_color": "#c4c8cc",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "干諾道中128號",
+      "en": "CONNAUGHT 128",
+      "bg": "#c4c8cc",
+      "fg": "#1e242b",
+      "style": "fascia",
+      "sides": [
+        "E",
+        "S"
+      ],
+      "z_bottom": 4.68,
+      "height_m": 0.68,
+      "width_m": 6.0
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_0_-2/ref_sheet_B337141645502063C0.png",
+    "captures/facade_review/block_0_-2/ref_view_north_street.png",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+  ],
+  "review": {
+    "street": "Connaught Rd Central / Hillier St",
+    "target": "regular",
+    "status": "revisit",
+    "escalation_flags": [],
+    "follow_up": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#a8a298",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#2c3036",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 4.2,
+          "floor_h_m": 5.0,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 5.0,
+          "z1": 15.1,
+          "style": "curtain_wall",
+          "material": "precast_stone",
+          "wall": "#a8a298",
+          "glass": "#1e2a34",
+          "frame": "#585e64",
+          "bay_m": 3.4,
+          "floor_h_m": 3.35,
+          "win_y0": 0.16,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 15.1,
+          "z1": 15.72,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#a09a90"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#a8a298",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.0,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#2c3036",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 3.8,
+          "floor_h_m": 5.0,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 5.0,
+          "z1": 15.1,
+          "style": "curtain_wall",
+          "material": "precast_stone",
+          "wall": "#a8a298",
+          "glass": "#1e2a34",
+          "frame": "#585e64",
+          "bay_m": 2.6,
+          "floor_h_m": 3.35,
+          "win_y0": 0.16,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 15.1,
+          "z1": 15.72,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#a09a90"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#343c44",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 15.72,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#343c44"
+        }
+      ]
+    }
+  },
+  "omit_in_build": false
+}

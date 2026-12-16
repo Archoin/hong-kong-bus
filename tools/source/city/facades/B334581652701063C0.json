@@ -1,0 +1,260 @@
+{
+  "id": "B334581652701063C0",
+  "block": "block_-2_-3",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Connaught West Suites North Tower",
+  "uv_mode": "standard",
+  "podium_h": 16.7,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      16.1,
+      8.64
+    ]
+  },
+  "swatches": {
+    "blank": "#2a3038",
+    "trim": "#8e98a2",
+    "podium_trim": "#24282e",
+    "roof": "#787e84",
+    "duct": "#6c7278",
+    "soffit": "#8c8a84",
+    "skirt": "#36383c"
+  },
+  "swatch_materials": {
+    "blank": "anodized_metal_cassette",
+    "trim": "anodized_metal_cassette",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -63.24,
+      "ne1": -47.13,
+      "nw0": 28.8,
+      "nw1": 37.44
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "fin_sides": [
+      "E"
+    ],
+    "fin_proj_m": 0.14,
+    "parapet_h": 1.4,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#6e767e",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 16.7,
+        "insets": {
+          "E": 0.45,
+          "W": 0.45,
+          "N": 0.45,
+          "S": 0.45
+        },
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#242c34"
+      },
+      {
+        "z0": 16.7,
+        "z1": 85.5,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#26303a"
+      },
+      {
+        "z0": 85.5,
+        "z1": 95.77,
+        "insets": {
+          "E": 2.4,
+          "N": 1.4
+        },
+        "core_material": "anodized_metal_cassette",
+        "core_color": "#6e767e"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-2_-3/ref_sheet_B334581652701063C0.png",
+    "captures/facade_review/block_-2_-3/ref_view_north_street.png",
+    "captures/facade_review/block_-2_-3/ref_view_oblique_ne.png",
+    "captures/facade_review/block_-2_-3/ref_view_oblique_sw.png"
+  ],
+  "review": {
+    "street": "Connaught Rd West (16 Connaught Rd West North Tower)",
+    "target": "regular",
+    "status": "pending_qa",
+    "escalation_flags": [
+      "tall_tower_check_setbacks(h=97m)"
+    ],
+    "follow_up": "Lower core (0..16.7m) inset inside podium B334571652502063C0; setback mechanical crown (85.5..97.17m) in medium grey anodized metal."
+  },
+  "sides": {
+    "N": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#2c3138",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 20.5,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#2c3138"
+        },
+        {
+          "z0": 20.5,
+          "z1": 85.5,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#2c3138",
+          "glass": "#18242e",
+          "frame": "#8c949c",
+          "bay_m": 2.68,
+          "floor_h_m": 3.1,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "win_x_margin": 0.14,
+          "lit_prob": 0.52
+        },
+        {
+          "z0": 85.5,
+          "z1": 94.5,
+          "style": "louvre",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        },
+        {
+          "z0": 94.5,
+          "z1": 97.17,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        }
+      ]
+    },
+    "S": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#2c3036",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 85.5,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#2c3036"
+        },
+        {
+          "z0": 85.5,
+          "z1": 94.5,
+          "style": "louvre",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        },
+        {
+          "z0": 94.5,
+          "z1": 97.17,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#26303a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#242c34"
+        },
+        {
+          "z0": 16.7,
+          "z1": 85.5,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#28323c",
+          "glass": "#162430",
+          "frame": "#929ca6",
+          "bay_m": 2.16,
+          "floor_h_m": 3.1,
+          "win_y0": 0.1,
+          "win_y1": 0.9,
+          "sub_mullions": 1,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 85.5,
+          "z1": 94.5,
+          "style": "louvre",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        },
+        {
+          "z0": 94.5,
+          "z1": 97.17,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        }
+      ]
+    },
+    "W": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#2e333a",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 16.7,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#2e333a"
+        },
+        {
+          "z0": 16.7,
+          "z1": 85.5,
+          "style": "punched_office",
+          "material": "anodized_metal_cassette",
+          "wall": "#2e333a",
+          "glass": "#18222a",
+          "frame": "#4c525a",
+          "bay_m": 2.85,
+          "floor_h_m": 3.1,
+          "win_y0": 0.28,
+          "win_y1": 0.7,
+          "win_x_margin": 0.26,
+          "lit_prob": 0.45
+        },
+        {
+          "z0": 85.5,
+          "z1": 94.5,
+          "style": "louvre",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        },
+        {
+          "z0": 94.5,
+          "z1": 97.17,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#6e767e"
+        }
+      ]
+    }
+  }
+}

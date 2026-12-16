@@ -1,0 +1,134 @@
+{
+  "id": "B334561660901063C0",
+  "block": "block_-2_-3",
+  "workflow_version": 4,
+  "role": "utility",
+  "name": "Tung Hing Lane Footbridge Lift Shaft (HF119A)",
+  "omit_in_build": true,
+  "omit_reason": "Orphaned LandsD Tung Hing Lane Footbridge (HF119A) lift shaft stub (14.3 m2); footbridge deck is not modeled in city streets, leaving a severed bridge cutout and floating canopy stub.",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      4.48,
+      3.2
+    ]
+  },
+  "swatches": {
+    "blank": "#c8c6c0",
+    "trim": "#7c8288",
+    "podium_trim": "#46484a",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "anodized_metal_cassette",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 19.98,
+      "ne1": 24.46,
+      "nw0": 54.58,
+      "nw1": 57.78
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 0.6,
+    "crown_material": "precast_stone",
+    "crown_color": "#c8c6c0",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 11.56,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#c8c6c0"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-2_-3/ref_sheet_B334561660901063C0.png",
+    "captures/facade_review/block_-2_-3/ref_view_oblique_ne.png",
+    "captures/facade_review/block_-2_-3/ref_view_south_street.png"
+  ],
+  "review": {
+    "street": "Chung Kong Rd (Footbridge HF119A)",
+    "target": "utility",
+    "status": "pending_qa",
+    "escalation_flags": [
+      "detached_shaft_or_stub_candidate"
+    ],
+    "follow_up": "Verified orphaned footbridge lift shaft stub (14.3 m2, no bridge deck in build_streets.py); omitted in build."
+  },
+  "sides": {
+    "N": {
+      "material": "precast_stone",
+      "base_wall": "#c8c6c0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "S": {
+      "material": "precast_stone",
+      "base_wall": "#c8c6c0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "E": {
+      "material": "precast_stone",
+      "base_wall": "#c8c6c0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#c8c6c0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    }
+  }
+}

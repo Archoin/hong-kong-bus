@@ -1,0 +1,169 @@
+{
+  "id": "B335521618001063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Ladder Street Public Convenience & Retaining Wall",
+  "uv_mode": "standard",
+  "podium_h": 3.53,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      4.55,
+      28.16
+    ]
+  },
+  "swatches": {
+    "blank": "#b8562e",
+    "trim": "#b8562e",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#686a64"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -26.65,
+      "ne1": -22.1,
+      "nw0": 32.11,
+      "nw1": 60.27
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 0.35,
+    "crown_material": "painted_concrete",
+    "crown_color": "#b8562e",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 4.5,
+        "insets": {},
+        "core_material": "granite_ashlar",
+        "core_color": "#767872"
+      },
+      {
+        "z0": 4.5,
+        "z1": 6.71,
+        "insets": {
+          "S": 19.5
+        },
+        "core_material": "painted_concrete",
+        "core_color": "#b8562e"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335521618001063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_west_street.png",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Ladder_Street_near_public_toilet_September_2021_SS2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_2025.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_3_in_September_2021.jpg"
+  ],
+  "review": {
+    "street": "Ladder St / Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Ladder Street Public Convenience orange/terracotta upper block at NW end over granite retaining wall."
+  },
+  "sides": {
+    "N": {
+      "material": "granite_ashlar",
+      "base_wall": "#767872",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#767872"
+        },
+        {
+          "z0": 4.5,
+          "z1": 7.06,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#b8562e"
+        }
+      ]
+    },
+    "S": {
+      "material": "granite_ashlar",
+      "base_wall": "#767872",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#767872"
+        },
+        {
+          "z0": 4.5,
+          "z1": 7.06,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#b8562e"
+        }
+      ]
+    },
+    "E": {
+      "material": "granite_ashlar",
+      "base_wall": "#767872",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#767872"
+        },
+        {
+          "z0": 4.5,
+          "z1": 7.06,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#b8562e"
+        }
+      ]
+    },
+    "W": {
+      "material": "granite_ashlar",
+      "base_wall": "#767872",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#767872"
+        },
+        {
+          "z0": 4.5,
+          "z1": 7.06,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#b8562e"
+        }
+      ]
+    }
+  }
+}

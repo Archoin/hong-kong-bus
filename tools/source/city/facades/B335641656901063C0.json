@@ -1,0 +1,132 @@
+{
+  "id": "B335641656901063C0",
+  "block": "block_-1_-3",
+  "workflow_version": 4,
+  "role": "utility",
+  "name": "Connaught Rd West Footbridge Lift Stub",
+  "omit_in_build": true,
+  "omit_reason": "Orphaned LandsD elevated footbridge lift shaft stub detached west of Shun Tak Centre with unmodeled footbridge deck (grey occluded lower faces on N/E/W in ref_sheet_B335641656901063C0.png).",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      3.45,
+      3.17
+    ]
+  },
+  "swatches": {
+    "blank": "#46525c",
+    "trim": "#46525c",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -15.59,
+      "ne1": -12.14,
+      "nw0": 36.43,
+      "nw1": 39.6
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 0.9,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#46525c",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 13.97,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#46525c"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_-3/ref_sheet_B335641656901063C0.png"
+  ],
+  "review": {
+    "street": "Connaught Rd Central / Chung Kong Rd",
+    "target": "utility",
+    "status": "pending_qa",
+    "escalation_flags": [
+      "detached_shaft_or_stub_candidate"
+    ],
+    "follow_up": "Omitted in visual build as orphaned footbridge lift shaft; collision hull remains invariant."
+  },
+  "sides": {
+    "N": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 14.87,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "S": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 14.87,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 14.87,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    },
+    "W": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#46525c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 14.87,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#949088"
+        }
+      ]
+    }
+  }
+}

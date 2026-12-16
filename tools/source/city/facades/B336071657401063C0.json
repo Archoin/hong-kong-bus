@@ -1,0 +1,404 @@
+{
+  "id": "B336071657401063C0",
+  "block": "block_-1_-3",
+  "workflow_version": 4,
+  "role": "hero",
+  "name": "Sheung Wan Ferry Plaza Tower",
+  "omit_in_build": false,
+  "uv_mode": "standard",
+  "podium_h": 21.5,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      40.11,
+      52.17
+    ]
+  },
+  "swatches": {
+    "blank": "#b8b0a4",
+    "trim": "#9e3240",
+    "podium_trim": "#9e3240",
+    "roof": "#8a8680",
+    "duct": "#72767a",
+    "soffit": "#b8b2a8",
+    "skirt": "#5a222a"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "curtain_wall_spandrel",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -16.59,
+      "ne1": 23.52,
+      "nw0": -29.31,
+      "nw1": 22.85
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 1.4,
+    "crown_material": "precast_stone",
+    "crown_color": "#d4cfc6",
+    "tiers": [
+      {
+        "z0": 21.5,
+        "z1": 73.0,
+        "insets": {
+          "E": 0.45,
+          "W": 0.45,
+          "N": 0.45,
+          "S": 0.45
+        },
+        "core_material": "precast_stone",
+        "core_color": "#b8b0a4"
+      },
+      {
+        "z0": 73.0,
+        "z1": 79.0,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#9e3240"
+      },
+      {
+        "z0": 79.0,
+        "z1": 126.5,
+        "insets": {
+          "E": 0.45,
+          "W": 0.45,
+          "N": 0.45,
+          "S": 0.45
+        },
+        "core_material": "precast_stone",
+        "core_color": "#b8b0a4"
+      },
+      {
+        "z0": 126.5,
+        "z1": 133.5,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#9e3240"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_-3/ref_sheet_B336071657401063C0.png",
+    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%AD%E6%B8%AF%E9%81%93_Chung_Kong_Road_view_Yardley_Commercial_Building_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre.JPG",
+    "https://commons.wikimedia.org/wiki/File:Shun_Tak_Centre_Pick-up_area_2015.jpg"
+  ],
+  "review": {
+    "street": "Connaught Rd Central / Chung Kong Rd",
+    "target": "hero",
+    "status": "pending_qa",
+    "escalation_flags": [
+      "complex_landmark_hero_candidate"
+    ],
+    "follow_up": "Tier-2 fix: removed 0-21.5m crimson podium tier and ground_floor bays so tower starts cleanly at z0=21.5m flush atop the adjacent surveyed ferry terminal podium roof (landsd_m13=21.46m), eliminating under-deck intersection while preserving the pale precast stone spandrels, dark bronze ribbon glass, and proud crimson belt bands (73-79m, 126.5-133.5m)."
+  },
+  "sides": {
+    "N": {
+      "material": "precast_stone",
+      "base_wall": "#b8b0a4",
+      "zones": [
+        {
+          "z0": 21.5,
+          "z1": 73.0,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.43,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 73.0,
+          "z1": 79.0,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 6.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 79.0,
+          "z1": 126.5,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.39,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 126.5,
+          "z1": 133.5,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 7.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 133.5,
+          "z1": 141.9,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#d4cfc6"
+        }
+      ]
+    },
+    "S": {
+      "material": "precast_stone",
+      "base_wall": "#b8b0a4",
+      "zones": [
+        {
+          "z0": 21.5,
+          "z1": 73.0,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.43,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 73.0,
+          "z1": 79.0,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 6.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 79.0,
+          "z1": 126.5,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.39,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 126.5,
+          "z1": 133.5,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 7.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 133.5,
+          "z1": 141.9,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#d4cfc6"
+        }
+      ]
+    },
+    "E": {
+      "material": "precast_stone",
+      "base_wall": "#b8b0a4",
+      "zones": [
+        {
+          "z0": 21.5,
+          "z1": 73.0,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.43,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 73.0,
+          "z1": 79.0,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 6.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 79.0,
+          "z1": 126.5,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.39,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 126.5,
+          "z1": 133.5,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 7.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 133.5,
+          "z1": 141.9,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#d4cfc6"
+        }
+      ]
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#b8b0a4",
+      "zones": [
+        {
+          "z0": 21.5,
+          "z1": 73.0,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.43,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 73.0,
+          "z1": 79.0,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 6.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 79.0,
+          "z1": 126.5,
+          "style": "ribbon",
+          "material": "precast_stone",
+          "wall": "#b8b0a4",
+          "glass": "#28241e",
+          "frame": "#4c443c",
+          "bay_m": 2.2,
+          "floor_h_m": 3.39,
+          "win_y0": 0.2,
+          "win_y1": 0.84,
+          "recess_m": 0.16,
+          "lit_prob": 0.62
+        },
+        {
+          "z0": 126.5,
+          "z1": 133.5,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#9e3240",
+          "glass": "#181d22",
+          "frame": "#8e2c38",
+          "bay_m": 2.2,
+          "floor_h_m": 7.0,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "recess_m": 0.36,
+          "lit_prob": 0.15
+        },
+        {
+          "z0": 133.5,
+          "z1": 141.9,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#d4cfc6"
+        }
+      ]
+    }
+  }
+}

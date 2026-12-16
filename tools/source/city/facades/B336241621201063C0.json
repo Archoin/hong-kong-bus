@@ -1,0 +1,107 @@
+{
+  "id": "B336241621201063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "utility",
+  "name": "Hollywood Rd Grey Mosaic Substation",
+  "uv_mode": "standard",
+  "podium_h": 3.54,
+  "default_material": "hk_mosaic_tile",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      9.45,
+      8.1
+    ]
+  },
+  "swatches": {
+    "blank": "#989690",
+    "trim": "#989690",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "hk_mosaic_tile",
+    "trim": "hk_mosaic_tile",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 38.21,
+      "ne1": 47.66,
+      "nw0": -1.18,
+      "nw1": 6.92
+    },
+    "exposed_sides": [
+      "W",
+      "N"
+    ],
+    "parapet_h": 0.4,
+    "crown_material": "hk_mosaic_tile",
+    "crown_color": "#989690",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 6.69,
+        "insets": {},
+        "core_material": "hk_mosaic_tile",
+        "core_color": "#989690"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B336241621201063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "utility",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "hk_mosaic_tile",
+      "base_wall": "#989690",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#989690"
+        }
+      ]
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "blank_swatch": true
+    },
+    "W": {
+      "material": "hk_mosaic_tile",
+      "base_wall": "#989690",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 7.09,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#989690"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "id": "B335011606701063C0",
+  "block": "block_-2_2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "58 Bridges Street Primary School",
+  "uv_mode": "standard",
+  "podium_h": 4.6,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 80.9,
+    "dimensions_m": [
+      15.95,
+      48.52
+    ]
+  },
+  "swatches": {
+    "blank": "#cfd2d6",
+    "trim": "#2e6ea8",
+    "podium_trim": "#96989c",
+    "roof": "#9ea2a6",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#74767a"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "painted_concrete",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -17.97,
+      "ne1": -2.02,
+      "nw0": -24.28,
+      "nw1": 24.24
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "S"
+    ],
+    "parapet_h": 1.4,
+    "crown_material": "painted_concrete",
+    "crown_color": "#cfd2d6",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 18.84,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#cfd2d6"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-2_2/ref_sheet_B335011606701063C0.png",
+    "captures/facade_review/block_-2_2/ref_view_south_street.png",
+    "captures/facade_review/block_-2_2/ref_view_oblique_ne.png",
+    "captures/facade_review/block_-2_2/ref_view_oblique_sw.png",
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+  ],
+  "review": {
+    "street": "58 Bridges Street",
+    "target": "regular",
+    "status": "v4_hydrogen_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Verify north cobalt-blue and south mauve-rose classroom spandrel bands."
+  },
+  "sides": {
+    "E": {
+      "material": "painted_concrete",
+      "base_wall": "#2e6ea8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#96989c"
+        },
+        {
+          "z0": 4.6,
+          "z1": 17.8,
+          "style": "ribbon",
+          "material": "painted_concrete",
+          "wall": "#2e6ea8",
+          "glass": "#202e38",
+          "frame": "#d4d8dc",
+          "bay_m": 4.0,
+          "floor_h_m": 3.3,
+          "win_y0": 0.28,
+          "win_y1": 0.8,
+          "lit_prob": 0.4
+        },
+        {
+          "z0": 17.8,
+          "z1": 20.24,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#cfd2d6"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#8a5a6e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#a4a2a6"
+        },
+        {
+          "z0": 4.6,
+          "z1": 17.8,
+          "style": "ribbon",
+          "material": "painted_concrete",
+          "wall": "#8a5a6e",
+          "glass": "#202e38",
+          "frame": "#cfd2d6",
+          "bay_m": 4.0,
+          "floor_h_m": 3.3,
+          "win_y0": 0.28,
+          "win_y1": 0.8,
+          "lit_prob": 0.4
+        },
+        {
+          "z0": 17.8,
+          "z1": 20.24,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c8c6c8"
+        }
+      ]
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#c8c6c0",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#a8a6a0"
+        },
+        {
+          "z0": 4.6,
+          "z1": 17.8,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#c8c6c0",
+          "glass": "#202e38",
+          "frame": "#6c7074",
+          "bay_m": 3.8,
+          "floor_h_m": 3.3,
+          "win_y0": 0.28,
+          "win_y1": 0.72,
+          "lit_prob": 0.32
+        },
+        {
+          "z0": 17.8,
+          "z1": 20.24,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c8c6c0"
+        }
+      ]
+    },
+    "N": {
+      "blank_swatch": true
+    }
+  },
+  "omit_in_build": false
+}

@@ -1,0 +1,347 @@
+{
+  "id": "B335821618501063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Hollywood Rd 3-Tier Mosaic Tower & Market Podium",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "hk_mosaic_tile",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      40.38,
+      19.48
+    ]
+  },
+  "swatches": {
+    "blank": "#c8ae8c",
+    "trim": "#c8ae8c",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "hk_mosaic_tile",
+    "trim": "hk_mosaic_tile",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -39.5,
+      "ne1": 0.88,
+      "nw0": 9.81,
+      "nw1": 29.29
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 1.3,
+    "crown_material": "hk_mosaic_tile",
+    "crown_color": "#dfd4c2",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 15.5,
+        "insets": {},
+        "core_material": "granite_ashlar",
+        "core_color": "#3e4042"
+      },
+      {
+        "z0": 15.5,
+        "z1": 51.0,
+        "insets": {
+          "E": 2.4,
+          "W": 2.0
+        },
+        "core_material": "hk_mosaic_tile",
+        "core_color": "#c8ae8c"
+      },
+      {
+        "z0": 51.0,
+        "z1": 76.67,
+        "insets": {
+          "E": 5.0,
+          "W": 4.0,
+          "N": 2.0,
+          "S": 2.0
+        },
+        "core_material": "hk_mosaic_tile",
+        "core_color": "#dfd4c2"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#26282c",
+        "frame": "#54585e",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.36,
+        "canopy_color": "#2c3036",
+        "shop_kind": "convenience",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "滿鮮食品",
+      "en": "MANSIN FOODS",
+      "bg": "#1e242b",
+      "fg": "#f4efe2",
+      "style": "fascia",
+      "sides": [
+        "E"
+      ],
+      "z_bottom": 4.4,
+      "height_m": 0.95,
+      "width_m": 7.4,
+      "offset_m": 0.16
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335821618501063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "granite_ashlar",
+      "base_wall": "#444648",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 15.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#444648"
+        },
+        {
+          "z0": 15.5,
+          "z1": 51.0,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#c8ae8c",
+          "glass": "#1e2b36",
+          "frame": "#5e544a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 51.0,
+          "z1": 76.67,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2",
+          "glass": "#1e2b36",
+          "frame": "#645c52",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 76.67,
+          "z1": 77.97,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2"
+        }
+      ]
+    },
+    "S": {
+      "material": "granite_ashlar",
+      "base_wall": "#444648",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 15.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#444648"
+        },
+        {
+          "z0": 15.5,
+          "z1": 51.0,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#c8ae8c",
+          "glass": "#1e2b36",
+          "frame": "#5e544a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 51.0,
+          "z1": 76.67,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2",
+          "glass": "#1e2b36",
+          "frame": "#645c52",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 76.67,
+          "z1": 77.97,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2"
+        }
+      ]
+    },
+    "E": {
+      "material": "granite_ashlar",
+      "base_wall": "#26282c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#26282c",
+          "glass": "#1e2a32",
+          "frame": "#54585e",
+          "bay_m": 4.2,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#3e4042"
+        },
+        {
+          "z0": 5.4,
+          "z1": 15.5,
+          "style": "ribbon",
+          "material": "granite_ashlar",
+          "wall": "#444648",
+          "glass": "#1e2a34",
+          "frame": "#62666c",
+          "bay_m": 3.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.82,
+          "lit_prob": 0.65
+        },
+        {
+          "z0": 15.5,
+          "z1": 51.0,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#c8ae8c",
+          "glass": "#1e2b36",
+          "frame": "#5e544a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 51.0,
+          "z1": 76.67,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2",
+          "glass": "#1e2b36",
+          "frame": "#645c52",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.56
+        },
+        {
+          "z0": 76.67,
+          "z1": 77.97,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2"
+        }
+      ]
+    },
+    "W": {
+      "material": "granite_ashlar",
+      "base_wall": "#444648",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 15.5,
+          "style": "blank",
+          "material": "granite_ashlar",
+          "wall": "#444648"
+        },
+        {
+          "z0": 15.5,
+          "z1": 51.0,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#c8ae8c",
+          "glass": "#1e2b36",
+          "frame": "#5e544a",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 51.0,
+          "z1": 76.67,
+          "style": "punched",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2",
+          "glass": "#1e2b36",
+          "frame": "#645c52",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.54
+        },
+        {
+          "z0": 76.67,
+          "z1": 77.97,
+          "style": "blank",
+          "material": "hk_mosaic_tile",
+          "wall": "#dfd4c2"
+        }
+      ]
+    }
+  }
+}

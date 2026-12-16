@@ -1,0 +1,118 @@
+{
+  "id": "B335701613001063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "utility",
+  "name": "Bridges St Low Utility Enclosure",
+  "uv_mode": "standard",
+  "podium_h": 3.77,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 75.0,
+    "dimensions_m": [
+      7.1,
+      4.21
+    ]
+  },
+  "swatches": {
+    "blank": "#3a4048",
+    "trim": "#3a4048",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -55.37,
+      "ne1": -48.27,
+      "nw0": 16.02,
+      "nw1": 20.23
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "S"
+    ],
+    "parapet_h": 0.4,
+    "crown_material": "painted_concrete",
+    "crown_color": "#40464e",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 7.15,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#3a4048"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335701613001063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_oblique_sw.png"
+  ],
+  "review": {
+    "street": "Bridges St",
+    "target": "utility",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#3a4048",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 7.55,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#3a4048"
+        }
+      ]
+    },
+    "E": {
+      "material": "painted_concrete",
+      "base_wall": "#3a4048",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 7.55,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#3a4048"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#3a4048",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 7.55,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#3a4048"
+        }
+      ]
+    }
+  }
+}

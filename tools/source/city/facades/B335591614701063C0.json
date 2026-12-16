@@ -1,0 +1,190 @@
+{
+  "id": "B335591614701063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Ladder St Mid-Hillside Tenement",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 70.0,
+    "dimensions_m": [
+      6.93,
+      18.47
+    ]
+  },
+  "swatches": {
+    "blank": "#787c74",
+    "trim": "#787c74",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -44.55,
+      "ne1": -37.62,
+      "nw0": 20.4,
+      "nw1": 38.87
+    },
+    "exposed_sides": [
+      "E",
+      "N",
+      "W"
+    ],
+    "parapet_h": 0.8,
+    "crown_material": "painted_concrete",
+    "crown_color": "#7c8078",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 9.0,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#6e736c"
+      },
+      {
+        "z0": 9.0,
+        "z1": 21.13,
+        "insets": {
+          "E": 0.6
+        },
+        "core_material": "painted_concrete",
+        "core_color": "#7c8078"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335591614701063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_west_street.png"
+  ],
+  "review": {
+    "street": "Ladder St",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "painted_concrete",
+      "base_wall": "#666a64",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.0,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#666a64"
+        },
+        {
+          "z0": 4.0,
+          "z1": 21.13,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#787c74",
+          "glass": "#1d2830",
+          "frame": "#4e524c",
+          "bay_m": 2.5,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.52
+        },
+        {
+          "z0": 21.13,
+          "z1": 21.93,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#7c8078"
+        }
+      ]
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "material": "painted_concrete",
+      "base_wall": "#666a64",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.0,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#666a64"
+        },
+        {
+          "z0": 4.0,
+          "z1": 21.13,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#787c74",
+          "glass": "#1d2830",
+          "frame": "#4e524c",
+          "bay_m": 2.5,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.52
+        },
+        {
+          "z0": 21.13,
+          "z1": 21.93,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#7c8078"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#666a64",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.0,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#666a64"
+        },
+        {
+          "z0": 4.0,
+          "z1": 21.13,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#787c74",
+          "glass": "#1d2830",
+          "frame": "#4e524c",
+          "bay_m": 2.5,
+          "floor_h_m": 3.1,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.52
+        },
+        {
+          "z0": 21.13,
+          "z1": 21.93,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#7c8078"
+        }
+      ]
+    }
+  }
+}

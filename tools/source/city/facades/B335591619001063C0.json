@@ -1,0 +1,144 @@
+{
+  "id": "B335591619001063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Hollywood Rd Boutique Charcoal Frontage",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "anodized_metal_cassette",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      5.74,
+      8.75
+    ]
+  },
+  "swatches": {
+    "blank": "#34383e",
+    "trim": "#34383e",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "anodized_metal_cassette",
+    "trim": "anodized_metal_cassette",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -4.86,
+      "ne1": 0.88,
+      "nw0": 42.28,
+      "nw1": 51.03
+    },
+    "exposed_sides": [
+      "E"
+    ],
+    "parapet_h": 1.1,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#34383e",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 16.37,
+        "insets": {},
+        "core_material": "anodized_metal_cassette",
+        "core_color": "#34383e"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "anodized_metal_cassette",
+        "wall": "#26292e",
+        "frame": "#464a50",
+        "canopy": true,
+        "canopy_depth_m": 1.15,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#23262a",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335591619001063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Front podium block aligned at ne0=-4.86 to abut B335601619202063C0 cleanly without overlap."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "material": "anodized_metal_cassette",
+      "base_wall": "#26292e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "anodized_metal_cassette",
+          "wall": "#26292e",
+          "glass": "#1c2832",
+          "frame": "#464a50",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#34383e"
+        },
+        {
+          "z0": 5.4,
+          "z1": 13.5,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#34383e",
+          "glass": "#1e3240",
+          "frame": "#4a525a",
+          "bay_m": 2.8,
+          "floor_h_m": 3.8,
+          "win_y0": 0.12,
+          "win_y1": 0.88,
+          "lit_prob": 0.65
+        },
+        {
+          "z0": 13.5,
+          "z1": 17.47,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#34383e"
+        }
+      ]
+    },
+    "W": {
+      "blank_swatch": true
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "B336461643801063C0",
+  "block": "block_0_-2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Des Voeux Morrison Corner House",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 75.1,
+    "dimensions_m": [
+      24.39,
+      5.9
+    ]
+  },
+  "swatches": {
+    "blank": "#ccc4b4",
+    "trim": "#ccc4b4",
+    "podium_trim": "#363432",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -51.0,
+      "ne1": -26.4,
+      "nw0": 44.45,
+      "nw1": 50.36
+    },
+    "exposed_sides": [
+      "W",
+      "N",
+      "E",
+      "S"
+    ],
+    "parapet_h": 1.4,
+    "crown_material": "painted_concrete",
+    "crown_color": "#ccc4b4",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 23.3,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#ccc4b4"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2a2828",
+        "frame": "#504c48",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#34363a",
+        "shop_kind": "noodle_roast",
+        "mix_shutter_cat": false
+      },
+      "N": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2a2828",
+        "frame": "#504c48",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#34363a",
+        "shop_kind": "convenience",
+        "mix_shutter_cat": true
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "寶信金行珠寶",
+      "en": "PO SHUN JEWELLERY",
+      "bg": "#a81c20",
+      "fg": "#ffe680",
+      "style": "fascia",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 4.55,
+      "height_m": 0.78,
+      "width_m": 5.0
+    },
+    {
+      "zh": "金通找換行",
+      "en": "KAM TUNG EXCHANGE",
+      "bg": "#b81d24",
+      "fg": "#fff0b8",
+      "style": "fascia",
+      "sides": [
+        "N"
+      ],
+      "z_bottom": 4.55,
+      "height_m": 0.78,
+      "width_m": 6.4
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_0_-2/ref_sheet_B336461643801063C0.png",
+    "captures/facade_review/block_0_-2/ref_view_south_street.png",
+    "captures/facade_review/block_0_-2/ref_view_west_street.png"
+  ],
+  "review": {
+    "street": "Des Voeux Rd Central / Morrison St",
+    "target": "regular",
+    "status": "revisit",
+    "escalation_flags": [],
+    "follow_up": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  "sides": {
+    "N": {
+      "material": "painted_concrete",
+      "base_wall": "#ccc4b4",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2a2828",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 3.6,
+          "floor_h_m": 4.8,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c2baaa"
+        },
+        {
+          "z0": 5.4,
+          "z1": 22.0,
+          "style": "ribbon",
+          "material": "painted_concrete",
+          "wall": "#ccc4b4",
+          "glass": "#1c262e",
+          "frame": "#524c44",
+          "bay_m": 2.6,
+          "floor_h_m": 3.3,
+          "win_y0": 0.26,
+          "win_y1": 0.78,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 22.0,
+          "z1": 24.7,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c6beb0"
+        }
+      ]
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "blank_swatch": true
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#ccc4b4",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2a2828",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 2.8,
+          "floor_h_m": 4.8,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c2baaa"
+        },
+        {
+          "z0": 5.4,
+          "z1": 22.0,
+          "style": "ribbon",
+          "material": "painted_concrete",
+          "wall": "#ccc4b4",
+          "glass": "#1c262e",
+          "frame": "#524c44",
+          "bay_m": 2.0,
+          "floor_h_m": 3.3,
+          "win_y0": 0.26,
+          "win_y1": 0.78,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 22.0,
+          "z1": 24.7,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#c6beb0"
+        }
+      ]
+    }
+  },
+  "omit_in_build": false
+}

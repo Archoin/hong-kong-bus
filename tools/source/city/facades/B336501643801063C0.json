@@ -1,0 +1,140 @@
+{
+  "id": "B336501643801063C0",
+  "block": "block_0_-2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Des Voeux Dispensary Shophouse",
+  "uv_mode": "standard",
+  "podium_h": 4.6,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 75.1,
+    "dimensions_m": [
+      6.08,
+      4.22
+    ]
+  },
+  "swatches": {
+    "blank": "#d4ccb8",
+    "trim": "#d4ccb8",
+    "podium_trim": "#363432",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "precast_stone",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -51.15,
+      "ne1": -45.26,
+      "nw0": 40.28,
+      "nw1": 44.45
+    },
+    "exposed_sides": [
+      "W",
+      "E"
+    ],
+    "parapet_h": 0.6,
+    "crown_material": "precast_stone",
+    "crown_color": "#d4ccb8",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 8.3,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#d4ccb8"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.6,
+        "material": "granite_ashlar",
+        "wall": "#3a3430",
+        "frame": "#645c52",
+        "canopy": true,
+        "canopy_depth_m": 1.2,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#46423e",
+        "shop_kind": "pharmacy",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "德康中西藥房",
+      "en": "TAK HONG DISPENSARY",
+      "bg": "#d8ccb4",
+      "fg": "#5a3e28",
+      "style": "fascia",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 4.65,
+      "height_m": 0.78,
+      "width_m": 3.6
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_0_-2/ref_sheet_B336501643801063C0.png",
+    "captures/facade_review/block_0_-2/ref_view_south_street.png"
+  ],
+  "review": {
+    "street": "Des Voeux Rd Central",
+    "target": "regular",
+    "status": "revisit",
+    "escalation_flags": [],
+    "follow_up": "Verified on ref_sheet as an occupied 2F Des Voeux Rd pharmacy infill between B33646 and B33657; retained with allow_windows=true."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "blank_swatch": true
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#d4ccb8",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.6,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#3a3430",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 3.8,
+          "floor_h_m": 4.6,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 4.6,
+          "z1": 8.9,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#d4ccb8"
+        }
+      ]
+    }
+  },
+  "allow_windows": true,
+  "omit_in_build": false
+}

@@ -1,0 +1,146 @@
+{
+  "id": "B336611643301063C0",
+  "block": "block_0_-2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Des Voeux Narrow Commercial House",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 75.1,
+    "dimensions_m": [
+      23.74,
+      4.45
+    ]
+  },
+  "swatches": {
+    "blank": "#ccb898",
+    "trim": "#ccb898",
+    "podium_trim": "#363432",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "precast_stone",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -53.45,
+      "ne1": -29.73,
+      "nw0": 27.47,
+      "nw1": 31.75
+    },
+    "exposed_sides": [
+      "W",
+      "E"
+    ],
+    "parapet_h": 1.2,
+    "crown_material": "precast_stone",
+    "crown_color": "#ccb898",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 21.9,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#ccb898"
+      }
+    ],
+    "ground_floor": {
+      "W": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#383028",
+        "frame": "#625446",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#403830",
+        "shop_kind": "noodle_roast",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_0_-2/ref_sheet_B336611643301063C0.png",
+    "captures/facade_review/block_0_-2/ref_view_south_street.png"
+  ],
+  "review": {
+    "street": "Des Voeux Rd Central",
+    "target": "regular",
+    "status": "revisit",
+    "escalation_flags": [],
+    "follow_up": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "blank_swatch": true
+    },
+    "E": {
+      "blank_swatch": true
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#ccb898",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#383028",
+          "glass": "#1e2c36",
+          "frame": "#585e64",
+          "bay_m": 3.8,
+          "floor_h_m": 4.8,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c0ac8c"
+        },
+        {
+          "z0": 5.4,
+          "z1": 21.2,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#ccb898",
+          "glass": "#1e2a32",
+          "frame": "#5a4e40",
+          "bay_m": 2.1,
+          "floor_h_m": 3.15,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 21.2,
+          "z1": 23.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#c4b090"
+        }
+      ]
+    }
+  },
+  "omit_in_build": false
+}

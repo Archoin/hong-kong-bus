@@ -1,0 +1,217 @@
+{
+  "id": "B335601619202063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Hollywood Rd Slender Grey-Blue Tower",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      12.44,
+      8.73
+    ]
+  },
+  "swatches": {
+    "blank": "#aeb4ba",
+    "trim": "#aeb4ba",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "precast_stone",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -17.3,
+      "ne1": -4.86,
+      "nw0": 42.25,
+      "nw1": 50.98
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 1.5,
+    "crown_material": "precast_stone",
+    "crown_color": "#aeb4ba",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 76.07,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#aeb4ba"
+      }
+    ],
+    "ground_floor": {}
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335601619202063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png",
+    "captures/facade_review/block_-1_1/ref_view_oblique_sw.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "precast_stone",
+      "base_wall": "#b2b6bc",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 17.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        },
+        {
+          "z0": 17.5,
+          "z1": 74.0,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#b2b6bc",
+          "glass": "#1f2d38",
+          "frame": "#6a7078",
+          "bay_m": 3.0,
+          "floor_h_m": 3.1,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "win_x_margin": 0.24,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 74.0,
+          "z1": 77.57,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        }
+      ]
+    },
+    "S": {
+      "material": "precast_stone",
+      "base_wall": "#b2b6bc",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 17.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        },
+        {
+          "z0": 17.5,
+          "z1": 74.0,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#b2b6bc",
+          "glass": "#1f2d38",
+          "frame": "#6a7078",
+          "bay_m": 3.0,
+          "floor_h_m": 3.1,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "win_x_margin": 0.24,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 74.0,
+          "z1": 77.57,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        }
+      ]
+    },
+    "E": {
+      "material": "precast_stone",
+      "base_wall": "#aeb4ba",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 17.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#aeb4ba"
+        },
+        {
+          "z0": 17.5,
+          "z1": 74.0,
+          "style": "ribbon",
+          "material": "curtain_wall_spandrel",
+          "wall": "#8c96a0",
+          "glass": "#1e2e3a",
+          "frame": "#545e68",
+          "bay_m": 2.5,
+          "floor_h_m": 3.1,
+          "win_y0": 0.18,
+          "win_y1": 0.82,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 74.0,
+          "z1": 77.57,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#aeb4ba"
+        }
+      ]
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#b2b6bc",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 17.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        },
+        {
+          "z0": 17.5,
+          "z1": 74.0,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#b2b6bc",
+          "glass": "#1f2d38",
+          "frame": "#6a7078",
+          "bay_m": 3.0,
+          "floor_h_m": 3.1,
+          "win_y0": 0.24,
+          "win_y1": 0.76,
+          "win_x_margin": 0.24,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 74.0,
+          "z1": 77.57,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b2b6bc"
+        }
+      ]
+    }
+  }
+}

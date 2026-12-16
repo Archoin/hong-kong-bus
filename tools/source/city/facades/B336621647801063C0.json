@@ -1,0 +1,327 @@
+{
+  "id": "B336621647801063C0",
+  "block": "block_0_-2",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Cove Shipping Tower (Connaught Rd)",
+  "uv_mode": "standard",
+  "podium_h": 13.5,
+  "default_material": "precast_stone",
+  "elevation_axes": {
+    "angle_deg": 75.1,
+    "dimensions_m": [
+      19.13,
+      17.24
+    ]
+  },
+  "swatches": {
+    "blank": "#c0c4c2",
+    "trim": "#c0c4c2",
+    "podium_trim": "#363432",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "precast_stone",
+    "trim": "precast_stone",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -20.89,
+      "ne1": -1.75,
+      "nw0": 31.75,
+      "nw1": 48.94
+    },
+    "exposed_sides": [
+      "E",
+      "N",
+      "W",
+      "S"
+    ],
+    "parapet_h": 2.4,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#204038",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 13.5,
+        "insets": {},
+        "core_material": "granite_ashlar",
+        "core_color": "#c6c4be"
+      },
+      {
+        "z0": 13.5,
+        "z1": 113.6,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#b4ac9e"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 5.2,
+        "material": "granite_ashlar",
+        "wall": "#c6c4be",
+        "frame": "#7a8286",
+        "canopy": false,
+        "canopy_depth_m": 0.0,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#384044",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      },
+      "N": {
+        "height_m": 5.2,
+        "material": "granite_ashlar",
+        "wall": "#c6c4be",
+        "frame": "#7a8286",
+        "canopy": false,
+        "canopy_depth_m": 0.0,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#384044",
+        "shop_kind": "bank_lobby",
+        "mix_shutter_cat": false
+      }
+    },
+    "fin_sides": [
+      "E",
+      "N"
+    ],
+    "fin_proj_m": 0.14
+  },
+  "signboards": [
+    {
+      "zh": "維港航運中心",
+      "en": "COVE SHIPPING TOWER",
+      "bg": "#1e3a34",
+      "fg": "#e8ece6",
+      "style": "fascia",
+      "sides": [
+        "E"
+      ],
+      "z_bottom": 107.0,
+      "height_m": 2.2,
+      "width_m": 10.5
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_0_-2/ref_sheet_B336621647801063C0.png",
+    "captures/facade_review/block_0_-2/ref_view_north_street.png",
+    "captures/facade_review/block_0_-2/ref_view_west_street.png",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Connaught_Road_Central_Chu_Kong_Shipping_Tower_March_2026_N13P_01.jpg"
+  ],
+  "review": {
+    "street": "Connaught Rd Central / Morrison St",
+    "target": "regular",
+    "status": "revisit",
+    "escalation_flags": [
+      "tall_tower_check_setbacks(h=116m)"
+    ],
+    "follow_up": "Verified against Chu Kong Shipping Tower ref_sheet & Commons photo: green glass + light grey stone horizontal bands, sleek Connaught Rd lobby portal, trademark-safe crown title."
+  },
+  "sides": {
+    "N": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#c2c6c4",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.2,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#c6c4be",
+          "glass": "#162624",
+          "frame": "#7a8286",
+          "bay_m": 4.2,
+          "floor_h_m": 5.2,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 5.2,
+          "z1": 13.5,
+          "style": "punched_office",
+          "material": "granite_ashlar",
+          "wall": "#c6c4be",
+          "glass": "#182826",
+          "frame": "#7a8286",
+          "bay_m": 3.0,
+          "floor_h_m": 4.1,
+          "win_y0": 0.18,
+          "win_y1": 0.78,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 13.5,
+          "z1": 105.5,
+          "style": "curtain_wall",
+          "material": "precast_stone",
+          "wall": "#c2c6c4",
+          "glass": "#183830",
+          "frame": "#687a76",
+          "bay_m": 3.0,
+          "floor_h_m": 3.4,
+          "win_y0": 0.38,
+          "win_y1": 0.92,
+          "lit_prob": 0.58,
+          "sub_mullions": 1
+        },
+        {
+          "z0": 105.5,
+          "z1": 116.1,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#24443c",
+          "glass": "#183830",
+          "frame": "#7a8c88",
+          "bay_m": 3.0,
+          "floor_h_m": 3.5,
+          "win_y0": 0.18,
+          "win_y1": 0.88,
+          "lit_prob": 0.58
+        }
+      ]
+    },
+    "S": {
+      "material": "precast_stone",
+      "base_wall": "#b4ac9e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 54.0,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b4ac9e"
+        },
+        {
+          "z0": 54.0,
+          "z1": 112.0,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#b4ac9e",
+          "glass": "#1c2828",
+          "frame": "#746e66",
+          "bay_m": 4.2,
+          "floor_h_m": 3.4,
+          "win_y0": 0.34,
+          "win_y1": 0.68,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 112.0,
+          "z1": 116.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b4ac9e"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#c2c6c4",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.2,
+          "style": "lobby",
+          "material": "granite_ashlar",
+          "wall": "#c6c4be",
+          "glass": "#162624",
+          "frame": "#7a8286",
+          "bay_m": 4.0,
+          "floor_h_m": 5.2,
+          "win_y0": 0.22,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 5.2,
+          "z1": 13.5,
+          "style": "punched_office",
+          "material": "granite_ashlar",
+          "wall": "#c6c4be",
+          "glass": "#182826",
+          "frame": "#7a8286",
+          "bay_m": 2.8,
+          "floor_h_m": 4.1,
+          "win_y0": 0.18,
+          "win_y1": 0.78,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 13.5,
+          "z1": 105.5,
+          "style": "curtain_wall",
+          "material": "precast_stone",
+          "wall": "#c2c6c4",
+          "glass": "#183830",
+          "frame": "#687a76",
+          "bay_m": 2.8,
+          "floor_h_m": 3.4,
+          "win_y0": 0.38,
+          "win_y1": 0.92,
+          "lit_prob": 0.58,
+          "sub_mullions": 1
+        },
+        {
+          "z0": 105.5,
+          "z1": 116.1,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#24443c",
+          "glass": "#183830",
+          "frame": "#7a8c88",
+          "bay_m": 2.8,
+          "floor_h_m": 3.5,
+          "win_y0": 0.18,
+          "win_y1": 0.88,
+          "lit_prob": 0.58
+        }
+      ]
+    },
+    "W": {
+      "material": "precast_stone",
+      "base_wall": "#b4ac9e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 13.5,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b4ac9e"
+        },
+        {
+          "z0": 13.5,
+          "z1": 112.0,
+          "style": "punched_office",
+          "material": "precast_stone",
+          "wall": "#b4ac9e",
+          "glass": "#1c2828",
+          "frame": "#746e66",
+          "bay_m": 4.0,
+          "floor_h_m": 3.4,
+          "win_y0": 0.34,
+          "win_y1": 0.68,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 112.0,
+          "z1": 116.1,
+          "style": "blank",
+          "material": "precast_stone",
+          "wall": "#b4ac9e"
+        }
+      ]
+    }
+  },
+  "omit_in_build": false
+}

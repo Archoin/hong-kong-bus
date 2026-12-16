@@ -1,0 +1,223 @@
+{
+  "id": "B335681619401063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Hollywood Rd Dark Glass Antique Shop Block",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      16.18,
+      10.0
+    ]
+  },
+  "swatches": {
+    "blank": "#36404a",
+    "trim": "#36404a",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -15.3,
+      "ne1": 0.88,
+      "nw0": 31.75,
+      "nw1": 41.75
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "S"
+    ],
+    "parapet_h": 1.0,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#36404a",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 25.24,
+        "insets": {},
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#36404a"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "granite_ashlar",
+        "wall": "#2c2422",
+        "frame": "#5a463a",
+        "canopy": true,
+        "canopy_depth_m": 1.25,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#2b2e34",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": true
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "雲鶴古玩",
+      "en": "CLOUD CRANE ANTIQUES",
+      "bg": "#733733",
+      "fg": "#ffe8b0",
+      "style": "fascia",
+      "sides": [
+        "E"
+      ],
+      "z_bottom": 4.4,
+      "height_m": 0.9,
+      "width_m": 6.0,
+      "offset_m": 0.16
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335681619401063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_north_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#666a6c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#666a6c"
+        },
+        {
+          "z0": 5.4,
+          "z1": 24.5,
+          "style": "punched_office",
+          "material": "painted_concrete",
+          "wall": "#6c7072",
+          "glass": "#1e2c36",
+          "frame": "#4e545a",
+          "bay_m": 2.8,
+          "floor_h_m": 3.2,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 24.5,
+          "z1": 26.24,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6c7072"
+        }
+      ]
+    },
+    "E": {
+      "material": "granite_ashlar",
+      "base_wall": "#2c2422",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2c2422",
+          "glass": "#1e2a32",
+          "frame": "#5a463a",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#36404a"
+        },
+        {
+          "z0": 5.4,
+          "z1": 24.5,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#3a4650",
+          "glass": "#1c2c38",
+          "frame": "#626e78",
+          "bay_m": 2.5,
+          "floor_h_m": 3.2,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.6
+        },
+        {
+          "z0": 24.5,
+          "z1": 26.24,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#36404a"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#666a6c",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 5.4,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#666a6c"
+        },
+        {
+          "z0": 5.4,
+          "z1": 24.5,
+          "style": "punched_office",
+          "material": "painted_concrete",
+          "wall": "#6c7072",
+          "glass": "#1e2c36",
+          "frame": "#4e545a",
+          "bay_m": 2.8,
+          "floor_h_m": 3.2,
+          "win_y0": 0.22,
+          "win_y1": 0.78,
+          "lit_prob": 0.5
+        },
+        {
+          "z0": 24.5,
+          "z1": 26.24,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#6c7072"
+        }
+      ]
+    }
+  }
+}

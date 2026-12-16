@@ -1,0 +1,266 @@
+{
+  "id": "B336461618301063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Staunton Slope Grey-Olive Tenement",
+  "uv_mode": "standard",
+  "podium_h": 4.5,
+  "default_material": "painted_concrete",
+  "elevation_axes": {
+    "angle_deg": 26.0,
+    "dimensions_m": [
+      14.26,
+      10.47
+    ]
+  },
+  "swatches": {
+    "blank": "#72766e",
+    "trim": "#72766e",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "painted_concrete",
+    "trim": "painted_concrete",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 39.22,
+      "ne1": 53.48,
+      "nw0": -16.16,
+      "nw1": -5.69
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 0.9,
+    "crown_material": "painted_concrete",
+    "crown_color": "#767a72",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 26.26,
+        "insets": {},
+        "core_material": "painted_concrete",
+        "core_color": "#72766e"
+      }
+    ],
+    "ground_floor": {
+      "N": {
+        "height_m": 4.5,
+        "material": "granite_ashlar",
+        "wall": "#2e3032",
+        "frame": "#4e5256",
+        "canopy": true,
+        "canopy_depth_m": 1.15,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#36383c",
+        "shop_kind": "shutter_cat",
+        "mix_shutter_cat": true
+      },
+      "W": {
+        "height_m": 4.5,
+        "material": "granite_ashlar",
+        "wall": "#2e3032",
+        "frame": "#4e5256",
+        "canopy": true,
+        "canopy_depth_m": 1.15,
+        "canopy_thick_m": 0.32,
+        "canopy_color": "#36383c",
+        "shop_kind": "shutter_cat",
+        "mix_shutter_cat": true
+      }
+    }
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B336461618301063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_east_street.png"
+  ],
+  "review": {
+    "street": "Staunton St / Bridges St",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "material": "painted_concrete",
+      "base_wall": "#72766e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2e3032",
+          "glass": "#1e2a32",
+          "frame": "#4e5256",
+          "bay_m": 4.0,
+          "floor_h_m": 4.5,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.5,
+          "z1": 5.0,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#72766e"
+        },
+        {
+          "z0": 5.0,
+          "z1": 26.26,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#72766e",
+          "glass": "#1e2a32",
+          "frame": "#4a4e48",
+          "bay_m": 2.5,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 26.26,
+          "z1": 27.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#767a72"
+        }
+      ]
+    },
+    "S": {
+      "material": "painted_concrete",
+      "base_wall": "#72766e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#72766e"
+        },
+        {
+          "z0": 4.8,
+          "z1": 26.26,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#72766e",
+          "glass": "#1e2a32",
+          "frame": "#4a4e48",
+          "bay_m": 2.5,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 26.26,
+          "z1": 27.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#767a72"
+        }
+      ]
+    },
+    "E": {
+      "material": "painted_concrete",
+      "base_wall": "#72766e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#72766e"
+        },
+        {
+          "z0": 4.8,
+          "z1": 26.26,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#72766e",
+          "glass": "#1e2a32",
+          "frame": "#4a4e48",
+          "bay_m": 2.5,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 26.26,
+          "z1": 27.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#767a72"
+        }
+      ]
+    },
+    "W": {
+      "material": "painted_concrete",
+      "base_wall": "#72766e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.5,
+          "style": "shopfront",
+          "material": "granite_ashlar",
+          "wall": "#2e3032",
+          "glass": "#1e2a32",
+          "frame": "#4e5256",
+          "bay_m": 4.0,
+          "floor_h_m": 4.5,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.5,
+          "z1": 5.0,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#72766e"
+        },
+        {
+          "z0": 5.0,
+          "z1": 26.26,
+          "style": "punched",
+          "material": "painted_concrete",
+          "wall": "#72766e",
+          "glass": "#1e2a32",
+          "frame": "#4a4e48",
+          "bay_m": 2.5,
+          "floor_h_m": 3.2,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 26.26,
+          "z1": 27.16,
+          "style": "blank",
+          "material": "painted_concrete",
+          "wall": "#767a72"
+        }
+      ]
+    }
+  }
+}

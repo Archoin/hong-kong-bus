@@ -1,0 +1,263 @@
+{
+  "id": "B336391621002063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Soho Bend Low Boutique Retail Podium",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": -2.0,
+    "dimensions_m": [
+      30.66,
+      16.42
+    ]
+  },
+  "swatches": {
+    "blank": "#4a5864",
+    "trim": "#4a5864",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": 26.38,
+      "ne1": 57.04,
+      "nw0": 22.84,
+      "nw1": 39.26
+    },
+    "exposed_sides": [
+      "E",
+      "S",
+      "W"
+    ],
+    "parapet_h": 0.8,
+    "crown_material": "curtain_wall_spandrel",
+    "crown_color": "#4a5864",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 8.5,
+        "insets": {},
+        "core_material": "precast_stone",
+        "core_color": "#4a5864"
+      },
+      {
+        "z0": 8.5,
+        "z1": 12.5,
+        "insets": {
+          "E": 4.0,
+          "S": 1.8
+        },
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#485662"
+      }
+    ],
+    "ground_floor": {
+      "E": {
+        "height_m": 4.8,
+        "material": "precast_stone",
+        "wall": "#3a3836",
+        "frame": "#5c5650",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#3a4650",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": false
+      },
+      "S": {
+        "height_m": 4.8,
+        "material": "precast_stone",
+        "wall": "#3a3836",
+        "frame": "#5c5650",
+        "canopy": true,
+        "canopy_depth_m": 1.35,
+        "canopy_thick_m": 0.34,
+        "canopy_color": "#3a4650",
+        "shop_kind": "cafe",
+        "mix_shutter_cat": false
+      }
+    }
+  },
+  "signboards": [
+    {
+      "zh": "荷山書畫苑",
+      "en": "HO SHAN FINE ART",
+      "bg": "#38322d",
+      "fg": "#f2e8d4",
+      "style": "fascia",
+      "sides": [
+        "E",
+        "S"
+      ],
+      "z_bottom": 4.4,
+      "height_m": 0.9,
+      "width_m": 6.4,
+      "offset_m": 0.16
+    }
+  ],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B336391621002063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_east_street.png"
+  ],
+  "review": {
+    "street": "Hollywood Rd / Staunton St",
+    "target": "regular",
+    "status": "draft_v4_first_pass",
+    "escalation_flags": [
+      "non_rectangular_or_angled_footprint(fill=0.38)",
+      "elevated_or_sloped_base(cg=21/279m2)"
+    ],
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  "sides": {
+    "N": {
+      "blank_swatch": true
+    },
+    "S": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#4a5864",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "precast_stone",
+          "wall": "#3a3836",
+          "glass": "#1e2a32",
+          "frame": "#5c5650",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        },
+        {
+          "z0": 5.3,
+          "z1": 12.5,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864",
+          "glass": "#1c2c38",
+          "frame": "#667480",
+          "bay_m": 3.0,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 12.5,
+          "z1": 13.3,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        }
+      ]
+    },
+    "E": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#4a5864",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "shopfront",
+          "material": "precast_stone",
+          "wall": "#3a3836",
+          "glass": "#1e2a32",
+          "frame": "#5c5650",
+          "bay_m": 4.0,
+          "floor_h_m": 4.8,
+          "win_y0": 0.04,
+          "win_y1": 0.88,
+          "lit_prob": 0.9
+        },
+        {
+          "z0": 4.8,
+          "z1": 5.3,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        },
+        {
+          "z0": 5.3,
+          "z1": 12.5,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864",
+          "glass": "#1c2c38",
+          "frame": "#667480",
+          "bay_m": 3.0,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 12.5,
+          "z1": 13.3,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        }
+      ]
+    },
+    "W": {
+      "material": "curtain_wall_spandrel",
+      "base_wall": "#4a5864",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 4.8,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        },
+        {
+          "z0": 4.8,
+          "z1": 12.5,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864",
+          "glass": "#1c2c38",
+          "frame": "#667480",
+          "bay_m": 3.0,
+          "floor_h_m": 3.4,
+          "win_y0": 0.2,
+          "win_y1": 0.8,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 12.5,
+          "z1": 13.3,
+          "style": "blank",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4a5864"
+        }
+      ]
+    }
+  }
+}

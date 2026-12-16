@@ -1,0 +1,25 @@
+{
+  "albedo": "assets/city/facades/block_5_1_signs_albedo.png",
+  "emit": "assets/city/facades/block_5_1_signs_emit.png",
+  "slot_uvs": {
+    "0": [
+      0.003906,
+      0.878906,
+      0.496094,
+      0.996094
+    ]
+  },
+  "placements": [
+    {
+      "bid": "B341631611201063C0",
+      "slot": "0",
+      "sides": [
+        "W"
+      ],
+      "z_bottom": 4.25,
+      "height_m": 0.92,
+      "width_m": 6.8,
+      "offset_m": 0.22
+    }
+  ]
+}

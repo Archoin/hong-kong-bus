@@ -1,0 +1,331 @@
+{
+  "id": "B335951613501063C0",
+  "block": "block_-1_1",
+  "workflow_version": 4,
+  "role": "regular",
+  "name": "Bridges St / CentreStage West Residential Tower",
+  "uv_mode": "standard",
+  "podium_h": 4.8,
+  "default_material": "curtain_wall_spandrel",
+  "elevation_axes": {
+    "angle_deg": 56.4,
+    "dimensions_m": [
+      20.0,
+      22.0
+    ]
+  },
+  "swatches": {
+    "blank": "#4c5d6e",
+    "trim": "#4c5d6e",
+    "podium_trim": "#3c3a38",
+    "roof": "#8e8c86",
+    "duct": "#72767a",
+    "soffit": "#8c8a84",
+    "skirt": "#464442"
+  },
+  "swatch_materials": {
+    "blank": "curtain_wall_spandrel",
+    "trim": "curtain_wall_spandrel",
+    "podium_trim": "granite_ashlar",
+    "roof": "painted_concrete",
+    "duct": "painted_concrete",
+    "soffit": "painted_concrete",
+    "skirt": "granite_ashlar"
+  },
+  "arch_v4": {
+    "obb_override": {
+      "ne0": -39.0,
+      "ne1": -19.0,
+      "nw0": -22.5,
+      "nw1": -0.5
+    },
+    "exposed_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "parapet_h": 1.6,
+    "crown_material": "anodized_metal_cassette",
+    "crown_color": "#8e7866",
+    "tiers": [
+      {
+        "z0": 0.0,
+        "z1": 12.0,
+        "insets": {},
+        "core_material": "granite_ashlar",
+        "core_color": "#484a4e"
+      },
+      {
+        "z0": 12.0,
+        "z1": 101.0,
+        "insets": {
+          "E": 1.4,
+          "W": 1.4
+        },
+        "core_material": "curtain_wall_spandrel",
+        "core_color": "#4c5d6e"
+      },
+      {
+        "z0": 101.0,
+        "z1": 107.72,
+        "insets": {
+          "E": 3.0,
+          "W": 3.0,
+          "N": 2.4,
+          "S": 2.4
+        },
+        "core_material": "anodized_metal_cassette",
+        "core_color": "#8e7866"
+      }
+    ],
+    "ground_floor": {},
+    "fin_sides": [
+      "E",
+      "W",
+      "N",
+      "S"
+    ],
+    "fin_proj_m": 0.24
+  },
+  "signboards": [],
+  "ad_panels": [],
+  "references": [
+    "captures/facade_review/block_-1_1/ref_sheet_B335951613501063C0.png",
+    "captures/facade_review/block_-1_1/ref_view_oblique_sw.png",
+    "captures/facade_review/block_-1_1/ref_view_south_street.png"
+  ],
+  "review": {
+    "street": "Bridges St / Staunton St",
+    "target": "regular",
+    "status": "escalated_v4_neon_high",
+    "escalation_flags": [
+      "non_rectangular_or_angled_footprint(fill=0.61)",
+      "elevated_or_sloped_base(cg=23/664m2)",
+      "tall_tower_check_setbacks(h=109m)"
+    ],
+    "follow_up": "Neon High: trimmed arch_v4.obb_override (20.0x22.0 m) strictly onto CentreStage podium footprint and clear of Hollywood Rd (+2.53 m)."
+  },
+  "sides": {
+    "N": {
+      "material": "granite_ashlar",
+      "base_wall": "#484a4e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.0,
+          "style": "ribbon",
+          "material": "granite_ashlar",
+          "wall": "#484a4e",
+          "glass": "#1e2e3c",
+          "frame": "#6a6e72",
+          "bay_m": 2.8,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 12.0,
+          "z1": 101.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4c5d6e",
+          "glass": "#223446",
+          "frame": "#8e7664",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 101.0,
+          "z1": 107.72,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866",
+          "glass": "#223446",
+          "frame": "#9c8672",
+          "bay_m": 2.6,
+          "floor_h_m": 3.2,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 107.72,
+          "z1": 109.32,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866"
+        }
+      ]
+    },
+    "S": {
+      "material": "granite_ashlar",
+      "base_wall": "#484a4e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.0,
+          "style": "ribbon",
+          "material": "granite_ashlar",
+          "wall": "#484a4e",
+          "glass": "#1e2e3c",
+          "frame": "#6a6e72",
+          "bay_m": 2.8,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 12.0,
+          "z1": 101.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4c5d6e",
+          "glass": "#223446",
+          "frame": "#8e7664",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 101.0,
+          "z1": 107.72,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866",
+          "glass": "#223446",
+          "frame": "#9c8672",
+          "bay_m": 2.6,
+          "floor_h_m": 3.2,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 107.72,
+          "z1": 109.32,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866"
+        }
+      ]
+    },
+    "E": {
+      "material": "granite_ashlar",
+      "base_wall": "#484a4e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.0,
+          "style": "ribbon",
+          "material": "granite_ashlar",
+          "wall": "#484a4e",
+          "glass": "#1e2e3c",
+          "frame": "#6a6e72",
+          "bay_m": 2.8,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 12.0,
+          "z1": 101.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4c5d6e",
+          "glass": "#223446",
+          "frame": "#8e7664",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 101.0,
+          "z1": 107.72,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866",
+          "glass": "#223446",
+          "frame": "#9c8672",
+          "bay_m": 2.6,
+          "floor_h_m": 3.2,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 107.72,
+          "z1": 109.32,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866"
+        }
+      ]
+    },
+    "W": {
+      "material": "granite_ashlar",
+      "base_wall": "#484a4e",
+      "zones": [
+        {
+          "z0": 0.0,
+          "z1": 12.0,
+          "style": "ribbon",
+          "material": "granite_ashlar",
+          "wall": "#484a4e",
+          "glass": "#1e2e3c",
+          "frame": "#6a6e72",
+          "bay_m": 2.8,
+          "floor_h_m": 3.4,
+          "win_y0": 0.18,
+          "win_y1": 0.84,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 12.0,
+          "z1": 101.0,
+          "style": "curtain_wall",
+          "material": "curtain_wall_spandrel",
+          "wall": "#4c5d6e",
+          "glass": "#223446",
+          "frame": "#8e7664",
+          "bay_m": 2.6,
+          "floor_h_m": 3.1,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.58
+        },
+        {
+          "z0": 101.0,
+          "z1": 107.72,
+          "style": "curtain_wall",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866",
+          "glass": "#223446",
+          "frame": "#9c8672",
+          "bay_m": 2.6,
+          "floor_h_m": 3.2,
+          "win_y0": 0.14,
+          "win_y1": 0.86,
+          "lit_prob": 0.55
+        },
+        {
+          "z0": 107.72,
+          "z1": 109.32,
+          "style": "blank",
+          "material": "anodized_metal_cassette",
+          "wall": "#8e7866"
+        }
+      ]
+    }
+  }
+}
