@@ -2,14 +2,18 @@
   "block": "block_-1_1",
   "source": "hyd_rcd_1632210918434_60749 + terrain_heights.bin",
   "polygons_baked": 67,
-  "vertices": 26925,
-  "triangles": 10743,
+  "pedestrian_slope_polys": 38,
+  "pedestrian_stair_polys": 11,
+  "stair_grade_threshold": 0.16,
+  "kerb_height_m": 0.15,
+  "vertices": 29017,
+  "triangles": 11579,
   "triangles_by_material": {
-    "cw_asphalt": 2629,
-    "fw_clay_brick": 1621,
-    "fw_stone_slab": 961,
-    "lane_concrete": 228,
-    "kerb_granite": 5304
-  },
-  "kerb_height_m": 0.14
+    "cw_asphalt": 2823,
+    "fw_clay_brick": 1713,
+    "fw_stone_slab": 937,
+    "lane_concrete": 38,
+    "kerb_granite": 5720,
+    "stairs_granite": 348
+  }
 }

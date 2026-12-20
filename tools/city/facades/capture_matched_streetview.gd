@@ -43,6 +43,7 @@ func run_capture():
 	var manifest_path := ""
 	var out_sub := "streetview_matched"
 	var mute_neighbors := true
+	var hide_target := false
 	var csdi_obj_path := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
@@ -56,6 +57,9 @@ func run_capture():
 		elif args[i] == "--csdi-roads" and i + 1 < args.size():
 			csdi_obj_path = args[i + 1]
 			i += 2
+		elif args[i] == "--hide-target-block":
+			hide_target = true
+			i += 1
 		elif args[i] == "--no-mute":
 			mute_neighbors = false
 			i += 1
@@ -120,15 +124,17 @@ func run_capture():
 	render.setup([world] as Array[Node], env_node, sun)
 	render.set_mode("pbr")
 
-	if mute_neighbors:
-		var ghost_mat := StandardMaterial3D.new()
-		ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
-		ghost_mat.roughness = 0.96
-		ghost_mat.metallic = 0.0
-		for child in blocks.get_children():
-			if child.name.begins_with("block_") and child.name != block_name:
-				for mi in child.find_children("*", "MeshInstance3D", true, false):
-					(mi as MeshInstance3D).material_override = ghost_mat
+	var ghost_mat := StandardMaterial3D.new()
+	ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
+	ghost_mat.roughness = 0.96
+	ghost_mat.metallic = 0.0
+	for child in blocks.get_children():
+		if child.name == block_name and hide_target:
+			child.visible = false
+			print("HIDDEN_TARGET_BLOCK ", block_name)
+		elif mute_neighbors and child.name.begins_with("block_") and child.name != block_name:
+			for mi in child.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).material_override = ghost_mat
 
 	var anchor := Node3D.new()
 	world.add_child(anchor)
