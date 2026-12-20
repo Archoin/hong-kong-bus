@@ -793,8 +793,9 @@ def _build_ground_floor_3d(
         eff_w = bay_u_hi - bay_u_lo
         eff_mid = (bay_u_lo + bay_u_hi) * 0.5
 
-        # If uphill slope buries the opening (< 1.1m headroom), fill with solid granite plinth wall (never buried glass!)
-        if eff_w < 0.9 or (open_z1 - bay_open_z0) < 1.1:
+        # If uphill slope buries the opening OR bay is perched on a cliff far above street level,
+        # fill with solid granite retaining wall (NEVER render floating "floor 10" storefronts or buried glass!)
+        if eff_w < 0.9 or (open_z1 - bay_open_z0) < 1.1 or not at_street_level:
             pt_solid = origin_xy + u_dir * eff_mid + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.5)
             wb.add_box(pt_solid, u_dir, n_dir, eff_w + 0.04, recess * 0.95, open_z1 - pl_bot, wall_rgba,
                        uv_tile_u=bay_w, uv_tile_v=1.6, skip_back=True)
