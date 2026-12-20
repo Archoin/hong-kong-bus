@@ -363,6 +363,17 @@ func run_record():
 	if requested.is_empty():
 		requested.append("block_0_-2")
 
+	# Visually isolate the active review block: mute neighboring block_* nodes to matte cool-slate clay
+	var target_block := requested[0]
+	var ghost_mat := StandardMaterial3D.new()
+	ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
+	ghost_mat.roughness = 0.96
+	ghost_mat.metallic = 0.0
+	for child in blocks.get_children():
+		if child.name.begins_with("block_") and child.name != target_block:
+			for mi in child.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).material_override = ghost_mat
+
 	for block_name in requested:
 		await record_one(block_name, cam, render, anchor)
 	quit()

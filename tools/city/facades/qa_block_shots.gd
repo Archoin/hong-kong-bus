@@ -91,6 +91,16 @@ func run_qa():
 	render.setup([world] as Array[Node], env_node, sun)
 	render.set_mode("pbr")
 
+	# Visually isolate the target block: mute all neighboring block_* nodes to matte cool-slate clay
+	var ghost_mat := StandardMaterial3D.new()
+	ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
+	ghost_mat.roughness = 0.96
+	ghost_mat.metallic = 0.0
+	for child in blocks.get_children():
+		if child.name.begins_with("block_") and child.name != block_name:
+			for mi in child.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).material_override = ghost_mat
+
 	var preset: Dictionary = BLOCK_QA_SHOTS.get(block_name, _default_shots_for(block_name))
 	var anchor := Node3D.new()
 	anchor.position = preset["anchor"]

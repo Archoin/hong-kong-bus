@@ -25,7 +25,7 @@ OUT = ROOT / 'assets/map_data/terrain_heights.bin'
 DISTRICT = ROOT / 'assets/map_data/district.json'
 SUB_M = 4.0          # virtual node spacing along edges
 SMOOTH_M = 14.0      # bumps shorter than this are removed; longer slopes kept
-CORE_M = 2.2         # level beyond the carriageway edge (footway)
+CORE_M = 3.0         # level beyond the carriageway edge (footway)
 FEATHER_M = 5.0      # then blend back to the survey over this distance
 STEP_M = 1.0         # a jump this big between grid posts is a level change, not a slope
 WALL_AT = 0.85       # wall line sits this far from the upper post toward the lower one
@@ -245,16 +245,16 @@ def despike(H, road, ground):
             break
         H[spike] = med_nbr[spike]
         removed += n_sp
-    # Also flatten small 2-3 cell mounds immediately bordering carriageways (within 3 posts of road)
+    # Flatten small roadside mounds immediately bordering carriageways (including steep slopes — no ring-span skip)
     near_rd = road.copy()
-    for _ in range(3):
+    for _ in range(4):
         near_rd |= np.roll(near_rd, 1, 0) | np.roll(near_rd, -1, 0) | np.roll(near_rd, 1, 1) | np.roll(near_rd, -1, 1)
     ring = np.stack([
         np.roll(np.roll(H, dj, 0), di, 1)
         for dj in (-2, 0, 2) for di in (-2, 0, 2) if not (dj == 0 and di == 0)
     ], axis=0)
     ring_med = np.median(ring, axis=0)
-    mound = near_rd & (~road) & ground & (H - ring_med > 0.50) & (np.max(ring, axis=0) - np.min(ring, axis=0) < 1.8)
+    mound = near_rd & (~road) & ground & (H - ring_med > 0.32)
     mound[:2, :] = mound[-2:, :] = mound[:, :2] = mound[:, -2:] = False
     n_md = int(mound.sum())
     H[mound] = ring_med[mound]
