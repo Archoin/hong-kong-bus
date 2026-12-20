@@ -1,43 +1,37 @@
-# Official HK CSDI Pavement Polygon textured matte PBR materials
+# Clean untextured matte architectural CSDI Pavement Polygon materials
 newmtl cw_asphalt
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.220 0.240 0.270
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_cw_asphalt.png
 
 newmtl fw_clay_brick
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.580 0.370 0.320
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_fw_clay_brick.png
 
 newmtl fw_stone_slab
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.640 0.630 0.600
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_fw_stone_slab.png
 
 newmtl lane_concrete
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.480 0.470 0.450
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_lane_concrete.png
 
 newmtl kerb_granite
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.380 0.370 0.350
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_kerb_granite.png
 
 newmtl stairs_granite
-Kd 1.000 1.000 1.000
-Ks 0.03 0.03 0.03
-Ns 10.0
+Kd 0.560 0.540 0.510
+Ks 0.02 0.02 0.02
+Ns 6.0
 d 1.0
-map_Kd tex_stairs_granite.png
 

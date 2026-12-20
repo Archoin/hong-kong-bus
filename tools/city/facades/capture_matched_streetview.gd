@@ -128,6 +128,16 @@ func run_capture():
 	ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
 	ghost_mat.roughness = 0.96
 	ghost_mat.metallic = 0.0
+	if hide_target:
+		var terrain_clay := StandardMaterial3D.new()
+		terrain_clay.albedo_color = Color(0.26, 0.28, 0.32, 1.0)
+		terrain_clay.roughness = 0.96
+		terrain_clay.metallic = 0.0
+		for mi in world.find_children("*", "MeshInstance3D", true, false):
+			var nm := str(mi.name).to_lower()
+			if "terrain" in nm or "ground" in nm or "hill" in nm:
+				(mi as MeshInstance3D).material_override = terrain_clay
+		print("MUTED_TERRAIN_CLAY")
 	for child in blocks.get_children():
 		if child.name == block_name and hide_target:
 			child.visible = false
