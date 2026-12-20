@@ -1,0 +1,241 @@
+extends SceneTree
+# Exact-Camera-Matched Google Street View Capture & Side-by-Side Comparison Generator
+#
+# Reads captures/facade_review/<block>/streetview_shots.json (or --manifest <path>),
+# converts each WGS84 (lat, lon, heading, pitch, fov) panorama config to the exact
+# matching Godot Camera3D pose (ORIGIN = 22.2858, 114.1515; +Z = South; heading 0 = North),
+# renders the in-game view, saves <id>_game.png, and writes streetview_comparison.html
+# placing each real Google Street View screenshot side-by-side with its matched in-game render.
+#
+# Usage:
+#   /Applications/Godot.app/Contents/MacOS/Godot --path . \
+#     --script tools/city/facades/capture_matched_streetview.gd -- block_-1_1 \
+#     [--manifest path/to/streetview_shots.json] [--out streetview_matched] [--no-mute]
+
+const D = preload("res://scripts/district.gd")
+const RenderModesScript = preload("res://scripts/render_modes.gd")
+
+const ORIGIN_LAT := 22.2858
+const ORIGIN_LON := 114.1515
+const M_PER_DEG_LAT := 111320.0
+
+func _initialize():
+	call_deferred("run_capture")
+
+static func latlon_to_xz(lat: float, lon: float, origin_lat: float, origin_lon: float) -> Vector2:
+	var m_per_deg_lon := M_PER_DEG_LAT * cos(deg_to_rad(origin_lat))
+	var x := (lon - origin_lon) * m_per_deg_lon
+	var z := -(lat - origin_lat) * M_PER_DEG_LAT
+	return Vector2(x, z)
+
+static func heading_pitch_to_dir(heading_deg: float, pitch_deg: float) -> Vector3:
+	var h := deg_to_rad(heading_deg)
+	var p := deg_to_rad(pitch_deg)
+	return Vector3(sin(h) * cos(p), sin(p), -cos(h) * cos(p)).normalized()
+
+func run_capture():
+	if DisplayServer.get_name() == "headless":
+		push_error("capture_matched_streetview.gd requires rendering (do not pass --headless)")
+		quit(1)
+		return
+
+	var block_name := "block_-1_1"
+	var manifest_path := ""
+	var out_sub := "streetview_matched"
+	var mute_neighbors := true
+	var args := OS.get_cmdline_user_args()
+	var i := 0
+	while i < args.size():
+		if args[i] == "--manifest" and i + 1 < args.size():
+			manifest_path = args[i + 1]
+			i += 2
+		elif args[i] == "--out" and i + 1 < args.size():
+			out_sub = args[i + 1]
+			i += 2
+		elif args[i] == "--no-mute":
+			mute_neighbors = false
+			i += 1
+		elif args[i].begins_with("block_"):
+			block_name = args[i]
+			i += 1
+		else:
+			i += 1
+
+	if manifest_path.is_empty():
+		manifest_path = ProjectSettings.globalize_path("res://captures/facade_review/%s/streetview_shots.json" % block_name)
+	elif not manifest_path.is_absolute_path():
+		manifest_path = ProjectSettings.globalize_path("res://" + manifest_path)
+
+	if not FileAccess.file_exists(manifest_path):
+		push_error("Street View manifest not found: %s" % manifest_path)
+		quit(1)
+		return
+
+	var json_text := FileAccess.get_file_as_string(manifest_path)
+	var parsed = JSON.parse_string(json_text)
+	if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("shots"):
+		push_error("Invalid Street View manifest JSON: %s" % manifest_path)
+		quit(1)
+		return
+
+	var manifest: Dictionary = parsed
+	if manifest.has("block"):
+		block_name = str(manifest["block"])
+	var origin_lat := ORIGIN_LAT
+	var origin_lon := ORIGIN_LON
+	if manifest.has("origin_latlon") and manifest["origin_latlon"] is Array and manifest["origin_latlon"].size() == 2:
+		origin_lat = float(manifest["origin_latlon"][0])
+		origin_lon = float(manifest["origin_latlon"][1])
+
+	var root_win := root
+	root_win.size = Vector2i(1280, 720)
+
+	var out_dir := ProjectSettings.globalize_path("res://captures/facade_review/%s/%s" % [block_name, out_sub])
+	DirAccess.make_dir_recursive_absolute(out_dir)
+
+	var world: Node3D = load("res://scenes/district.tscn").instantiate()
+	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
+	world.add_child(blocks)
+	root_win.add_child(world)
+
+	var env_node: WorldEnvironment = world.find_children("*", "WorldEnvironment", true, false)[0]
+	var sun: DirectionalLight3D = world.find_children("*", "DirectionalLight3D", true, false)[0]
+
+	var render = RenderModesScript.new()
+	render.name = "RenderModes"
+	world.add_child(render)
+	render.setup([world] as Array[Node], env_node, sun)
+	render.set_mode("pbr")
+
+	if mute_neighbors:
+		var ghost_mat := StandardMaterial3D.new()
+		ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
+		ghost_mat.roughness = 0.96
+		ghost_mat.metallic = 0.0
+		for child in blocks.get_children():
+			if child.name.begins_with("block_") and child.name != block_name:
+				for mi in child.find_children("*", "MeshInstance3D", true, false):
+					(mi as MeshInstance3D).material_override = ghost_mat
+
+	var anchor := Node3D.new()
+	world.add_child(anchor)
+	render.player_anchor = anchor
+
+	var cam := Camera3D.new()
+	cam.near = 0.25
+	cam.far = 2200.0
+	world.add_child(cam)
+	cam.current = true
+
+	var last_hour := -1.0
+	var rows_html := ""
+	var shots: Array = manifest["shots"]
+	for s in shots:
+		if typeof(s) != TYPE_DICTIONARY:
+			continue
+		var sid: String = str(s.get("id", "shot"))
+		var label: String = str(s.get("label", sid))
+		var cdate: String = str(s.get("capture_date", "unknown"))
+		var lat := float(s["lat"])
+		var lon := float(s["lon"])
+		var heading := float(s.get("heading", 0.0))
+		var pitch := float(s.get("pitch", 0.0))
+		var fov := float(s.get("fov", 65.0))
+		var eye_h := float(s.get("eye_height_m", 2.5))
+		var extra_h := float(s.get("extra_height_m", 0.0))
+		var hr := float(s.get("hour", 14.5))
+		var ref_img := str(s.get("ref_image", ""))
+		var note := str(s.get("note", ""))
+
+		if absf(hr - last_hour) > 0.01:
+			render.hour = hr
+			render._update_time()
+			render._update_lamps()
+			last_hour = hr
+			for _f in 20:
+				await process_frame
+
+		var xz := latlon_to_xz(lat, lon, origin_lat, origin_lon)
+		var ground_y := float(D.drive_height(Vector3(xz.x, 0.0, xz.y)))
+		var cam_pos := Vector3(xz.x, ground_y + eye_h + extra_h, xz.y)
+		var fwd := heading_pitch_to_dir(heading, pitch)
+		anchor.position = cam_pos
+		cam.fov = fov
+		cam.position = cam_pos
+		cam.look_at(cam_pos + fwd * 25.0, Vector3.UP)
+
+		for _w in 12:
+			await process_frame
+		RenderingServer.force_draw(false)
+		var img := root_win.get_texture().get_image()
+		var out_p := "%s/%s_game.png" % [out_dir, sid]
+		img.save_png(out_p)
+		print("MATCHED_SV_SAVED %s | xz=(%.2f, %.2f) y=%.2f heading=%.1f pitch=%.1f fov=%.1f -> %s" % [sid, xz.x, xz.y, cam_pos.y, heading, pitch, fov, out_p])
+
+		var ref_rel := ref_img
+		if ref_rel.begins_with("captures/facade_review/%s/" % block_name):
+			ref_rel = "../" + ref_rel.substr(("captures/facade_review/%s/" % block_name).length())
+		var ref_tag := "<div class='missing'>No Street View image recorded</div>"
+		if not ref_img.is_empty():
+			ref_tag = "<img src='%s' alt='Google Street View %s'>" % [ref_rel, label]
+
+		rows_html += """
+  <section class='card'>
+    <div class='head'>
+      <h2>%s</h2>
+      <span class='meta'>%.6f, %.6f &middot; heading %.0f&deg; &middot; pitch %.0f&deg; &middot; fov %.0f&deg; &middot; Godot (%.1f, %.1f, %.1f) &middot; %s</span>
+    </div>
+    %s
+    <div class='pair'>
+      <figure class='sv'>%s<figcaption><b>Google Street View</b> (captured %s)</figcaption></figure>
+      <figure class='game'><img src='%s_game.png' alt='Matched in-game %s'><figcaption><b>Matched In-Game Render</b> (same lat/lon, heading, pitch &amp; FOV)</figcaption></figure>
+    </div>
+  </section>
+""" % [
+			label, lat, lon, heading, pitch, fov, cam_pos.x, cam_pos.y, cam_pos.z, cdate,
+			("<p class='note'>%s</p>" % note if not note.is_empty() else ""),
+			ref_tag, cdate, sid, label
+		]
+
+	var html := """<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<title>%s — Exact Matched Street View Comparison</title>
+<style>
+  body { margin:0; padding:28px 22px 60px; background:#0f1318; color:#e6ecf2; font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:24px; }
+  .sub { color:#98a6b5; margin:0 0 22px; font-size:13px; }
+  .card { background:#161c24; border:1px solid #2a3340; border-radius:10px; padding:16px 18px; margin-bottom:20px; }
+  .head h2 { margin:0 0 4px; font-size:18px; }
+  .meta { color:#8eb4dc; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  .note { color:#cbd6e2; margin:8px 0 12px; font-size:13px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+  figure { margin:0; background:#0b0e12; border:1px solid #2a3340; border-radius:6px; overflow:hidden; }
+  figure.sv { border-color:rgba(90,176,255,0.55); }
+  figure.game { border-color:rgba(62,207,142,0.55); }
+  img { display:block; width:100%%; height:auto; background:#000; }
+  figcaption { padding:7px 10px; font-size:12px; color:#b8c7d6; border-top:1px solid #2a3340; }
+  .missing { padding:40px; text-align:center; color:#ff7b7b; }
+  @media (max-width:860px) { .pair { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <h1>%s — Exact Camera-Matched Street View Comparison</h1>
+  <p class='sub'>Generated by <code>tools/city/facades/capture_matched_streetview.gd</code>. Each pair matches WGS84 lat/lon, compass heading, pitch, and vertical FOV so differences between real Hong Kong and the in-game block are directly comparable.</p>
+%s
+</div>
+</body>
+</html>
+""" % [block_name, block_name, rows_html]
+
+	var html_p := "%s/streetview_comparison.html" % out_dir
+	var hf := FileAccess.open(html_p, FileAccess.WRITE)
+	if hf:
+		hf.store_string(html)
+		hf.close()
+	print("MATCHED_SV_HTML ", html_p)
+	print("MATCHED_SV_COMPLETE ", block_name, " shots=", shots.size())
+	quit()

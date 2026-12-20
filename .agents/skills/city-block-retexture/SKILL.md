@@ -76,6 +76,11 @@ Painting a 10 px/m flat atlas onto raw LandsD photogrammetry meshes produces mis
 # Gate 4: Render 6 fixed Godot Forward+ QA shots + 25s orbit MP4 + side-by-side HTML report
 .venv-city/bin/python tools/city/facades/block_pipeline.py qa <block>
 
+# Gate 4b (MANDATORY for review reports): Exact camera-matched Google Street View vs in-game comparison
+# Uses captures/facade_review/<block>/streetview_shots.json (see hk-streetview-refs skill)
+/Applications/Godot.app/Contents/MacOS/Godot --path . \
+  --script tools/city/facades/capture_matched_streetview.gd -- <block>
+
 # Gate 5 (ONLY after human visual sign-off):
 .venv-city/bin/python tools/city/facades/block_pipeline.py approve <block> --area "<District / Streets>" --notes "<Summary>"
 ```
