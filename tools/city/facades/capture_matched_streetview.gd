@@ -133,11 +133,21 @@ func run_capture():
 		terrain_clay.albedo_color = Color(0.26, 0.28, 0.32, 1.0)
 		terrain_clay.roughness = 0.96
 		terrain_clay.metallic = 0.0
+		var hidden_legacy := 0
 		for mi in world.find_children("*", "MeshInstance3D", true, false):
-			var nm := str(mi.name).to_lower()
-			if "terrain" in nm or "ground" in nm or "hill" in nm:
+			var nm := str(mi.name)
+			var nml := nm.to_lower()
+			if "terrain" in nml or "ground" in nml or "hill" in nml:
 				(mi as MeshInstance3D).material_override = terrain_clay
-		print("MUTED_TERRAIN_CLAY")
+			elif nm.begins_with("Surface_") or nm.begins_with("RetainingWalls") or nm.begins_with("Detail_"):
+				if mi.name != "CSDI_Roads_Overlay":
+					mi.visible = false
+					hidden_legacy += 1
+		# Also hide legacy RetainingWalls container if it's a Node3D
+		var rw := world.get_node_or_null("RetainingWalls")
+		if rw != null:
+			rw.visible = false
+		print("MUTED_TERRAIN_CLAY hidden_legacy=", hidden_legacy)
 	for child in blocks.get_children():
 		if child.name == block_name and hide_target:
 			child.visible = false
