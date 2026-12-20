@@ -3,7 +3,7 @@
 
 Generates clean, Gate-2-valid `arch_v4` starter building specs (`tools/source/city/facades/<BID>.json`)
 for any Hong Kong city block from its surveyed manifest (`tools/source/city/blocks/<block>.json`),
-designed so lower-cost agents (Hydrogen) can run reliable parallel first passes and automatically
+designed so lower-cost agents (Helium) can run reliable parallel first passes and automatically
 flag hero/complex buildings for higher-cost agent escalation (Neon Medium / Neon High).
 
 What this script computes deterministically:
@@ -360,7 +360,7 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
         if flags:
             escalate_count += 1
 
-        print(f"{bid:20s} {h:5.1f}m {b_ang:4.1f}° {obb['w_ne']:5.1f}×{obb['w_nw']:<5.1f} {obb['fill']:5.2f} {role:>8s} {','.join(exposed):>9s}  {', '.join(flags) or 'OK (Hydrogen first-pass)'}")
+        print(f"{bid:20s} {h:5.1f}m {b_ang:4.1f}° {obb['w_ne']:5.1f}×{obb['w_nw']:<5.1f} {obb['fill']:5.2f} {role:>8s} {','.join(exposed):>9s}  {', '.join(flags) or 'OK (Helium first-pass)'}")
 
         if triage_only:
             continue
@@ -370,7 +370,7 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
             skipped += 1
             continue
 
-        # Choose clean placeholder architectural palette (Hydrogen replaces colors/materials from ref sheets & street_refs)
+        # Choose clean placeholder architectural palette (Helium replaces colors/materials from ref sheets & street_refs)
         mat_name, wall_hex, glass_hex, frame_hex, upper_style = DEFAULT_PALETTES[idx % len(DEFAULT_PALETTES)]
         gf_h = 4.8 if h >= 10.0 else max(3.2, round(h - 0.5, 2))
         parapet_h = 1.4 if h >= 30.0 else (0.9 if h >= 10.0 else 0.4)
@@ -493,11 +493,11 @@ def scaffold_block(block_name: str, street_label: str, angle_override: float | N
 
     hero_count = sum(1 for r in manifest["buildings"] if _triage_building(r, obbs[r["id"]])[0] == "hero")
     if hero_count > 0:
-        rec_tier = f"HYDROGEN_FIRST_PASS -> LIKELY NEON_HIGH ({hero_count} hero/mega-complex)"
+        rec_tier = f"HELIUM_FIRST_PASS -> LIKELY NEON_HIGH ({hero_count} hero/mega-complex)"
     elif escalate_count >= 4:
-        rec_tier = "HYDROGEN_FIRST_PASS -> LIKELY NEON_MEDIUM POLISH"
+        rec_tier = "HELIUM_FIRST_PASS -> LIKELY NEON_MEDIUM POLISH"
     else:
-        rec_tier = "HYDROGEN_FIRST_PASS -> HUMAN REVIEW"
+        rec_tier = "HELIUM_FIRST_PASS -> HUMAN REVIEW"
     print(f"\n[Summary] {block_name}: written={written}, skipped={skipped}, flagged={escalate_count}/{len(manifest['buildings'])} | Suggested track: {rec_tier}")
 
 

@@ -1,18 +1,18 @@
 # Tiered Multi-Agent Prompt Templates & Handoff Protocol (v4)
 
 Use these copy-pasteable prompts to run city-block rebuilds at scale:
-1. **Parallel First Pass (Hydrogen):** 3–6 blocks concurrently in isolated branches/workspaces.
+1. **Parallel First Pass (Helium):** 3–6 blocks concurrently in isolated branches/workspaces.
 2. **Batch Human Review:** Inspect `qa_v3_report.html` (embedded 25s orbit MP4 + 6 shots + real HK street photos) and Handoff Cards.
 3. **Targeted Escalation (Neon Medium / Neon High):** Only for blocks that fail human review or contain hero landmarks.
 
 ---
 
-## 1. Hydrogen Parallel First-Pass Worker Prompt
+## 1. Helium Parallel First-Pass Worker Prompt
 
-> Run one Hydrogen worker per block in an isolated workspace/branch (`feat/block-<X>-<Z>`).
+> Run one Helium worker per block in an isolated workspace/branch (`feat/block-<X>-<Z>`).
 
 ```markdown
-You are a Tier-1 (Hydrogen) City Block First-Pass Worker for `<BLOCK_NAME>` (`<STREET_NAMES>`).
+You are a Tier-1 (Helium) City Block First-Pass Worker for `<BLOCK_NAME>` (`<STREET_NAMES>`).
 Read `.agents/skills/city-block-retexture/SKILL.md`, `AGENTS.md`, `docs/ART_STYLE_GUIDE.md`, and `docs/BRAND_ALTERNATIVES.md` before starting.
 
 ### Goal
@@ -63,7 +63,7 @@ Before committing, ALWAYS run:
 ```markdown
 ### Gate 4 Handoff Card — `<BLOCK_NAME>`
 - **Branch / Commit:** `<branch>` @ `<sha>`
-- **Tier Completed:** Hydrogen First Pass | Neon Medium | Neon High
+- **Tier Completed:** Helium First Pass | Neon Medium | Neon High
 - **Buildings:** `<N>` active, `<K>` omitted (`<IDs + reason>`)
 - **Validation:** `validate_facade_spec.py` -> PASS (0 errors, 0 warnings)
 - **QA Report:** `captures/facade_review/<BLOCK_NAME>/qa_v3_report.html`
@@ -86,7 +86,7 @@ Before committing, ALWAYS run:
 
 ## 3. Neon Medium Escalation Worker Prompt
 
-> Dispatch ONLY after human batch review flags moderate visual, alignment, setback, signboard, or camera issues on an existing Hydrogen branch.
+> Dispatch ONLY after human batch review flags moderate visual, alignment, setback, signboard, or camera issues on an existing Helium branch.
 
 ```markdown
 You are a Tier-2 (Neon Medium) City Block Polish Worker escalating `<BLOCK_NAME>` on branch `<BRANCH>`.
@@ -96,7 +96,7 @@ Read `.agents/skills/city-block-retexture/SKILL.md`, `AGENTS.md`, and the human 
 <PASTE_HUMAN_NOTES_AND_HANDOFF_CARD_ISSUES>
 
 ### Scope & Permissions
-- Start directly from the Hydrogen branch; do NOT redo clean buildings from scratch.
+- Start directly from the Helium branch; do NOT redo clean buildings from scratch.
 - Fix the specific architectural issues in `tools/source/city/facades/<BID>.json`:
   - Multi-tier setbacks, cornice bands, portico columns, canopy/street-line alignment, sloped/hillside base adjustments, signboard/billboard sizing, and Day/Night balance.
 - If default QA or orbit cameras clip a flyover, footbridge, or adjacent tower, add verified unobstructed street-corridor waypoints for `<BLOCK_NAME>` in `tools/city/facades/qa_block_shots.gd` (`BLOCK_QA_SHOTS`) and `tools/city/facades/record_block_orbit.gd` (`BLOCK_ORBIT_PRESETS`).

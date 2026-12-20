@@ -4,7 +4,7 @@ description: >-
   Rebuild and polish Hong Kong city blocks using the v4 Clean Parametric 3D
   Architectural Pipeline (build_clean_arch_v4.py + arch_wall_v4/arch_glass_v4
   shaders + block_pipeline.py 5-gate CLI) and scalable tiered multi-agent
-  production (parallel Hydrogen first pass -> batch human review -> Neon Medium
+  production (parallel Helium first pass -> batch human review -> Neon Medium
   or Neon High escalation). Use when scaffolding, polishing, reviewing, or
   scaling Hong Kong city blocks into Godot.
 ---
@@ -84,13 +84,13 @@ Painting a 10 px/m flat atlas onto raw LandsD photogrammetry meshes produces mis
 
 ## Scalable Tiered Multi-Agent Production Workflow
 
-Run city expansion in **waves of 3–6 blocks**, optimizing cost and throughput by delegating routine first passes to **Hydrogen** in parallel, batching human review, and reserving **Neon Medium / Neon High** strictly for escalated defects and hero landmarks.
+Run city expansion in **waves of 3–6 blocks**, optimizing cost and throughput by delegating routine first passes to **Helium** in parallel, batching human review, and reserving **Neon Medium / Neon High** strictly for escalated defects and hero landmarks.
 
 ```
 [0. Coordinator Triage]  scaffold_block_v4.py --triage-only on candidate wave
           │
           ▼
-[1. Parallel Hydrogen First Pass]  (3–6 isolated worktrees/branches concurrently)
+[1. Parallel Helium First Pass]  (3–6 isolated worktrees/branches concurrently)
     • Gate 1 refs + real HK street_refs/ + Gate 1b scaffold
     • Match real HK colors, materials, tiers, canopies, shopfronts, signboards, ad panels
     • Gate 2 validate -> Gate 3 build -> Gate 4 QA (6 shots + 25s orbit MP4 + HTML)
@@ -111,28 +111,28 @@ for b in block_0_-2 block_-2_-3 block_-2_2 block_5_1 block_-1_-3 block_-1_1 bloc
   .venv-city/bin/python tools/city/facades/block_pipeline.py scaffold "$b" --triage-only
 done
 ```
-- **Best Hydrogen wave candidates:** Regular rectangular street blocks (`HYDROGEN_FIRST_PASS -> HUMAN REVIEW`) and mixed blocks where Hydrogen can finish all regular neighbors cleanly while boxing hero buildings for later upgrade.
+- **Best Helium wave candidates:** Regular rectangular street blocks (`HELIUM_FIRST_PASS -> HUMAN REVIEW`) and mixed blocks where Helium can finish all regular neighbors cleanly while boxing hero buildings for later upgrade.
 - **Pre-flag for likely Neon High:** Blocks with mega-complexes (`tris >= 4000`, e.g. IFC / Exchange Square), iconic P0 heritage landmarks (95%+ target), or heavily non-rectangular curved/angled towers (`fill < 0.65`).
 
-### Phase 1 — Parallel Hydrogen First Pass (3–6 Blocks Concurrently)
+### Phase 1 — Parallel Helium First Pass (3–6 Blocks Concurrently)
 
-Launch one Hydrogen agent per block in an **isolated branch / shared workspace** (`feat/block-<X>-<Z>`). Use the exact prompt template in `references/tiered_agent_prompts.md`.
+Launch one Helium agent per block in an **isolated branch / shared workspace** (`feat/block-<X>-<Z>`). Use the exact prompt template in `references/tiered_agent_prompts.md`.
 
 #### Strict Parallel File-Ownership Rules (Zero Merge Conflicts)
-A parallel Hydrogen worker **MAY ONLY create or edit** files belonging exclusively to its assigned `<block>`:
+A parallel Helium worker **MAY ONLY create or edit** files belonging exclusively to its assigned `<block>`:
 - `tools/source/city/facades/<BID>.json` (only `<BID>`s listed in `tools/source/city/blocks/<block>.json`)
 - `assets/city/facades/<block>_*` (atlas, signboards)
 - `assets/city/blocks/<block>.glb` and `assets/city/manifests/<block>.json`
 - `assets/city/gi/<block>_voxelgi_{day,night}.res` (if GI spec already registered)
 - `captures/facade_review/<block>/*` and `captures/render_experiment/<block>/*` (git-ignored QA outputs)
 
-A parallel Hydrogen worker **MUST NEVER commit edits to shared files**:
+A parallel Helium worker **MUST NEVER commit edits to shared files**:
 - `tools/city/facades/*.py` or `*.gd` (pipeline scripts, `qa_block_shots.gd`, `record_block_orbit.gd`)
 - `assets/shaders/*.gdshader` or `scripts/render_modes.gd`
 - `scenes/city/district_blocks.tscn` or `assets/city/collision/*` (run `git checkout -- scenes/city/district_blocks.tscn assets/city/collision/` after Gate 4 QA and before committing the block branch!)
 - `tools/source/city/facades/progress.json` or `assets/city/city_index.json`
 
-#### What Hydrogen Must Do Per Block
+#### What Helium Must Do Per Block
 1. Run `block_pipeline.py refs <block>` and inspect every `ref_sheet_<BID>.png`. Collect 3–6 real HK street photos into `captures/facade_review/<block>/street_refs/` covering each perimeter street.
 2. Run `block_pipeline.py scaffold <block> --street "<Perimeter Streets>"`.
 3. Refine every `<BID>.json` against the real HK references:
@@ -158,14 +158,14 @@ Inspect the batch's `captures/facade_review/<block>/qa_v3_report.html` (which em
 
 ### Phase 3 — Escalation Passes (Neon Medium & Neon High)
 
-- **Neon Medium Escalation:** Starts directly on the Hydrogen branch (never from scratch). Reads the human review feedback + Handoff Card, adjusts `arch_v4` tiers/OBBs/zones/signboards/billboards, adds verified unobstructed camera presets to `BLOCK_QA_SHOTS` (`qa_block_shots.gd`) and `BLOCK_ORBIT_PRESETS` (`record_block_orbit.gd`) when default cameras clip flyovers/bridges, rebuilds, re-renders Gate 4 QA, and returns for human review.
+- **Neon Medium Escalation:** Starts directly on the Helium branch (never from scratch). Reads the human review feedback + Handoff Card, adjusts `arch_v4` tiers/OBBs/zones/signboards/billboards, adds verified unobstructed camera presets to `BLOCK_QA_SHOTS` (`qa_block_shots.gd`) and `BLOCK_ORBIT_PRESETS` (`record_block_orbit.gd`) when default cameras clip flyovers/bridges, rebuilds, re-renders Gate 4 QA, and returns for human review.
 - **Neon High Escalation:** Owns P0 hero architecture or reusable engine/builder upgrades:
   - May extend `tools/city/facades/build_clean_arch_v4.py` with clean, reusable primitives (e.g. chamfered/cylindrical towers, arched heritage bays, stepped crowns, double-height sky lobbies, hillside stepped podiums) while keeping `block_5_2` regression-free.
   - For true one-off P0 heritage landmarks where parametric boxes cannot hit 95%+ fidelity, may author a clean custom Blender mesh (`arch_v4.custom_mesh` or dedicated hero override) inside the surveyed footprint and collision hull.
 
 ### Phase 4 — Serialized Coordinator Integration & Gate 5 Sign-Off
 
-Once a wave's blocks pass human visual review (either directly from Hydrogen or after Neon escalation), run **one** serialized integration pass on the main feature branch:
+Once a wave's blocks pass human visual review (either directly from Helium or after Neon escalation), run **one** serialized integration pass on the main feature branch:
 
 1. Merge approved block branches (`git merge --no-ff feat/block-...` — zero conflicts because workers touched only per-block files).
 2. Add the wave's `BLOCK_VOXEL_GI_SPECS`, open-air `BLOCK_PROBE_SPECS` (`scripts/render_modes.gd`), and any custom `BLOCK_QA_SHOTS` / `BLOCK_ORBIT_PRESETS` once in a single clean commit.
@@ -244,4 +244,4 @@ Once a wave's blocks pass human visual review (either directly from Hydrogen or 
 
 ## Prompt Templates & Handoff Format
 
-See `references/tiered_agent_prompts.md` for copy-pasteable prompts for **Hydrogen First-Pass Workers**, **Neon Medium Escalation**, **Neon High Escalation**, and the **Gate 4 Handoff Card**.
+See `references/tiered_agent_prompts.md` for copy-pasteable prompts for **Helium First-Pass Workers**, **Neon Medium Escalation**, **Neon High Escalation**, and the **Gate 4 Handoff Card**.
