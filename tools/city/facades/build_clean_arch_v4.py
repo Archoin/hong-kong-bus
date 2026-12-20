@@ -238,7 +238,7 @@ def _make_v4_wall_mat(preset_name: str):
     vcol = nt.nodes.new("ShaderNodeVertexColor")
     vcol.layer_name = "Color"
     nt.links.new(vcol.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = 0.55 if preset_name != "anodized_metal_cassette" else 0.30
+    bsdf.inputs["Roughness"].default_value = 0.82 if preset_name != "anodized_metal_cassette" else 0.30
     bsdf.inputs["Metallic"].default_value = 0.80 if preset_name == "anodized_metal_cassette" else 0.0
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
     return mat
@@ -734,13 +734,13 @@ def _build_ground_floor_3d(
         bay_u_lo, bay_u_hi = u_lo, u_hi
         pl_bot = min(z_base_world, ty_downhill - 0.45)
 
-        if slope_mode == "stepped_terrace" and sidewalk_d >= 0.85 and at_street_level and terrain_fn is not None:
+        if slope_mode == "stepped_terrace" and sidewalk_d >= 0.70 and at_street_level and terrain_fn is not None:
             # Option B + B1: curb-aware midpoint-level stepped terrace anchored to actual street height (ty_mid + 0.12)
-            # + 14 cm granite kerb + HK Type II railing strictly ON the kerb edge!
+            # + 14 cm granite kerb + HK Type II railing strictly ON the kerb edge when kerb clearance >= 1.10 m!
             tz = ty_mid + 0.12
             terrace_d = sidewalk_d
-            if prev_terrace_z is not None and abs(tz - prev_terrace_z) > 0.14 and ow > 2.2:
-                stair_w = min(1.15, ow * 0.32)
+            if prev_terrace_z is not None and abs(tz - prev_terrace_z) > 0.16 and ow > 1.65:
+                stair_w = min(1.15, ow * 0.36)
                 # Solid masonry wall behind stairs (NEVER glass/storefront/ad behind a stair!)
                 sw_c = origin_xy + u_dir * (u_lo + stair_w * 0.5) + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.45)
                 wb.add_box(sw_c, u_dir, n_dir, stair_w + 0.04, recess * 0.9, open_z1 - pl_bot, wall_rgba,
@@ -765,18 +765,19 @@ def _build_ground_floor_3d(
             kerb_h = max(0.24, kerb_z - pl_bot)
             pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + kerb_h * 0.5) + n_dir * (terrace_d + 0.08)
             kerb_wb.add_box(pt_kb, u_dir, n_dir, ow + col_w, 0.18, kerb_h, kerb_rgba, uv_tile_u=1.0, uv_tile_v=0.5)
-            # Authentic HK Type II railing strictly on the kerb edge separating carriageway & pedestrian terrace
-            rail_n = terrace_d + 0.08
-            rail_h = 0.98
-            pt_rt = origin_xy + u_dir * u_mid + up * (kerb_z + rail_h) + n_dir * rail_n
-            pt_rb = origin_xy + u_dir * u_mid + up * (kerb_z + 0.15) + n_dir * rail_n
-            metal_bucket.add_box(pt_rt, u_dir, n_dir, ow + col_w * 0.8, 0.036, 0.04, rail_rgba)
-            metal_bucket.add_box(pt_rb, u_dir, n_dir, ow + col_w * 0.8, 0.032, 0.034, rail_rgba)
-            n_pickets = max(4, int(round(ow / 0.36)))
-            for pi in range(n_pickets + 1):
-                pu = u_lo + (pi / n_pickets) * ow
-                pt_pk = origin_xy + u_dir * pu + up * (kerb_z + rail_h * 0.5) + n_dir * rail_n
-                metal_bucket.add_box(pt_pk, u_dir, n_dir, 0.022, 0.022, rail_h, rail_rgba)
+            # Authentic HK Type II railing strictly on the kerb edge ONLY when sidewalk >= 1.10 m
+            if terrace_d >= 1.10:
+                rail_n = terrace_d + 0.08
+                rail_h = 0.98
+                pt_rt = origin_xy + u_dir * u_mid + up * (kerb_z + rail_h) + n_dir * rail_n
+                pt_rb = origin_xy + u_dir * u_mid + up * (kerb_z + 0.15) + n_dir * rail_n
+                metal_bucket.add_box(pt_rt, u_dir, n_dir, ow + col_w * 0.8, 0.036, 0.04, rail_rgba)
+                metal_bucket.add_box(pt_rb, u_dir, n_dir, ow + col_w * 0.8, 0.032, 0.034, rail_rgba)
+                n_pickets = max(4, int(round(ow / 0.36)))
+                for pi in range(n_pickets + 1):
+                    pu = u_lo + (pi / n_pickets) * ow
+                    pt_pk = origin_xy + u_dir * pu + up * (kerb_z + rail_h * 0.5) + n_dir * rail_n
+                    metal_bucket.add_box(pt_pk, u_dir, n_dir, 0.022, 0.022, rail_h, rail_rgba)
             prev_terrace_z = tz
             bay_open_z0 = max(open_z0, tz + 0.04)
         else:
@@ -793,9 +794,10 @@ def _build_ground_floor_3d(
         eff_w = bay_u_hi - bay_u_lo
         eff_mid = (bay_u_lo + bay_u_hi) * 0.5
 
-        # If uphill slope buries the opening OR bay is perched on a cliff far above street level,
-        # fill with solid granite retaining wall (NEVER render floating "floor 10" storefronts or buried glass!)
-        if eff_w < 0.9 or (open_z1 - bay_open_z0) < 1.1 or not at_street_level:
+        # If uphill slope buries the opening, bay is too narrow for a lobby door,
+        # OR bay is perched on a cliff far above street level -> solid matte wall.
+        min_open_w = 1.85 if shop_kind in ("bank_lobby", "lobby") else 0.95
+        if eff_w < min_open_w or (open_z1 - bay_open_z0) < 1.1 or not at_street_level:
             pt_solid = origin_xy + u_dir * eff_mid + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.5)
             wb.add_box(pt_solid, u_dir, n_dir, eff_w + 0.04, recess * 0.95, open_z1 - pl_bot, wall_rgba,
                        uv_tile_u=bay_w, uv_tile_v=1.6, skip_back=True)
@@ -830,9 +832,15 @@ def _build_ground_floor_3d(
         p3 = origin_xy + u_dir * qu0 + n_dir * q_off + up * qz1
         shop_bucket.add_quad(p0, p1, p2, p3, [(su0, sv0), (su1, sv0), (su1, sv1), (su0, sv1)], (1, 1, 1, 1))
 
-    # 4) Sleek, Human-Scale Architectural Canopy (0.34m thin profile, NO giant weird 2F cuboids!)
+    # 4) Sleek, Human-Scale Architectural Canopy (clamped behind kerb so it NEVER overhangs carriageway!)
     if gf_cfg.get("canopy", True):
         can_d = float(gf_cfg.get("canopy_depth_m", 1.25))
+        if road_clear_fn is not None:
+            fm = origin_xy + u_dir * (width_m * 0.5)
+            dc_mid = road_clear_fn(fm.x, fm.y)
+            fo = fm + n_dir * 0.5
+            if dc_mid < 5.5 and road_clear_fn(fo.x, fo.y) < dc_mid - 0.12:
+                can_d = min(can_d, max(0.38, dc_mid - 0.35))
         can_t = float(gf_cfg.get("canopy_thick_m", 0.32))
         can_z = z_base_world + float(gf_cfg.get("canopy_z_m", gf_h))
         pt_can = origin_xy + u_dir * (width_m * 0.5) + up * (can_z - can_t * 0.5) + n_dir * (can_d * 0.5 - 0.04)
@@ -1176,13 +1184,8 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
                                 depth_m=0.16, uv_rect=uv_r, bezel_m=0.06, frame_hex="#22252a", n_start=n_off,
                             )
 
-        # 3) Clean Architectural Parapet Crown & Minimalist Rooftop Penthouse (reaches exact surveyed z_top!)
+        # 3) Clean Architectural Parapet Crown & Minimalist Rooftop Penthouse (per top-tier box!)
         top_tier = tiers[-1]
-        ins = top_tier.get("insets", {})
-        r_ne0 = ne0 + float(ins.get("W", 0.0))
-        r_ne1 = ne1 - float(ins.get("E", 0.0))
-        r_nw0 = nw0 + float(ins.get("S", 0.0))
-        r_nw1 = nw1 - float(ins.get("N", 0.0))
         top_z0 = z_ground + float(top_tier["z1"])
         rem_h = max(0.35, z_top - top_z0)
         p_wall_h = min(parapet_h, rem_h)
@@ -1191,22 +1194,44 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
         crown_hex = arch.get("crown_color", blank_hex)
         crown_rgba = (*_srgb_hex_to_linear(crown_hex), 1.0)
         cb = wall_buckets.setdefault(crown_mat, _MeshBucket())
-        # 4 perimeter parapet walls
-        cb.add_box(ax * (r_ne1 - p_t * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + p_wall_h * 0.5),
-                   ay, ax, r_nw1 - r_nw0, p_t, p_wall_h, crown_rgba)
-        cb.add_box(ax * (r_ne0 + p_t * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + p_wall_h * 0.5),
-                   -ay, -ax, r_nw1 - r_nw0, p_t, p_wall_h, crown_rgba)
-        cb.add_box(ax * ((r_ne0 + r_ne1) * 0.5) + ay * (r_nw1 - p_t * 0.5) + up * (top_z0 + p_wall_h * 0.5),
-                   -ax, ay, r_ne1 - r_ne0 - 2.0 * p_t, p_t, p_wall_h, crown_rgba)
-        cb.add_box(ax * ((r_ne0 + r_ne1) * 0.5) + ay * (r_nw0 + p_t * 0.5) + up * (top_z0 + p_wall_h * 0.5),
-                   ax, -ay, r_ne1 - r_ne0 - 2.0 * p_t, p_t, p_wall_h, crown_rgba)
-        # Clean minimalist rooftop mechanical penthouse if remaining height > parapet_h + 0.5m
-        if rem_h > p_wall_h + 0.45 and (r_ne1 - r_ne0) > 5.0 and (r_nw1 - r_nw0) > 5.0:
-            ph_h = rem_h
-            ph_w_ne = (r_ne1 - r_ne0) * 0.48
-            ph_w_nw = (r_nw1 - r_nw0) * 0.48
-            ph_c = ax * ((r_ne0 + r_ne1) * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + ph_h * 0.5)
-            cb.add_box(ph_c, ax, ay, ph_w_ne, ph_w_nw, ph_h, crown_rgba, uv_tile_u=3.0, uv_tile_v=3.0)
+
+        top_boxes_cfg = top_tier.get("boxes")
+        if top_boxes_cfg:
+            parapet_rects = []
+            for bx in top_boxes_cfg:
+                bins = bx.get("insets", {})
+                bne0 = ne0 + float(bins.get("W", 0.0))
+                bne1 = ne1 - float(bins.get("E", 0.0))
+                bnw0 = nw0 + float(bins.get("S", 0.0))
+                bnw1 = nw1 - float(bins.get("N", 0.0))
+                if (bne1 - bne0) > 1.2 and (bnw1 - bnw0) > 1.2:
+                    parapet_rects.append((bne0, bne1, bnw0, bnw1))
+        else:
+            ins = top_tier.get("insets", {})
+            parapet_rects = [(
+                ne0 + float(ins.get("W", 0.0)),
+                ne1 - float(ins.get("E", 0.0)),
+                nw0 + float(ins.get("S", 0.0)),
+                nw1 - float(ins.get("N", 0.0)),
+            )]
+
+        for r_ne0, r_ne1, r_nw0, r_nw1 in parapet_rects:
+            # 4 perimeter parapet walls hugging the ACTUAL top-tier box
+            cb.add_box(ax * (r_ne1 - p_t * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + p_wall_h * 0.5),
+                       ay, ax, r_nw1 - r_nw0, p_t, p_wall_h, crown_rgba)
+            cb.add_box(ax * (r_ne0 + p_t * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + p_wall_h * 0.5),
+                       -ay, -ax, r_nw1 - r_nw0, p_t, p_wall_h, crown_rgba)
+            cb.add_box(ax * ((r_ne0 + r_ne1) * 0.5) + ay * (r_nw1 - p_t * 0.5) + up * (top_z0 + p_wall_h * 0.5),
+                       -ax, ay, max(0.2, r_ne1 - r_ne0 - 2.0 * p_t), p_t, p_wall_h, crown_rgba)
+            cb.add_box(ax * ((r_ne0 + r_ne1) * 0.5) + ay * (r_nw0 + p_t * 0.5) + up * (top_z0 + p_wall_h * 0.5),
+                       ax, -ay, max(0.2, r_ne1 - r_ne0 - 2.0 * p_t), p_t, p_wall_h, crown_rgba)
+            # Clean minimalist rooftop mechanical penthouse only on boxes large enough to carry one
+            if rem_h > p_wall_h + 0.45 and (r_ne1 - r_ne0) > 6.5 and (r_nw1 - r_nw0) > 6.5:
+                ph_h = rem_h
+                ph_w_ne = (r_ne1 - r_ne0) * 0.48
+                ph_w_nw = (r_nw1 - r_nw0) * 0.48
+                ph_c = ax * ((r_ne0 + r_ne1) * 0.5) + ay * ((r_nw0 + r_nw1) * 0.5) + up * (top_z0 + ph_h * 0.5)
+                cb.add_box(ph_c, ax, ay, ph_w_ne, ph_w_nw, ph_h, crown_rgba, uv_tile_u=3.0, uv_tile_v=3.0)
 
     # Convert buckets to clean batched Blender mesh objects
     objs = []

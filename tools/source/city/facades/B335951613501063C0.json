@@ -203,9 +203,9 @@
     "ground_floor": {
       "E": {
         "height_m": 4.8,
-        "material": "granite_ashlar",
-        "wall": "#4a3632",
-        "frame": "#68544e",
+        "material": "painted_concrete",
+        "wall": "#b4a792",
+        "frame": "#7b7265",
         "canopy": true,
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.34,
@@ -216,9 +216,9 @@
       },
       "W": {
         "height_m": 4.8,
-        "material": "granite_ashlar",
-        "wall": "#4a3632",
-        "frame": "#68544e",
+        "material": "painted_concrete",
+        "wall": "#b4a792",
+        "frame": "#7b7265",
         "canopy": true,
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.34,
@@ -229,9 +229,9 @@
       },
       "N": {
         "height_m": 4.8,
-        "material": "granite_ashlar",
-        "wall": "#4a3632",
-        "frame": "#68544e",
+        "material": "painted_concrete",
+        "wall": "#b4a792",
+        "frame": "#7b7265",
         "canopy": true,
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.34,
@@ -241,9 +241,9 @@
       },
       "S": {
         "height_m": 4.8,
-        "material": "granite_ashlar",
-        "wall": "#4a3632",
-        "frame": "#68544e",
+        "material": "painted_concrete",
+        "wall": "#b4a792",
+        "frame": "#7b7265",
         "canopy": true,
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.34,
@@ -320,7 +320,17 @@
     ]
   },
   "signboards": [],
-  "ad_panels": [],
+  "ad_panels": [
+    {
+      "side": "S",
+      "kind": "placeholder",
+      "aspect": "landscape",
+      "z0": 9.0,
+      "z1": 12.6,
+      "u0": 0.25,
+      "u1": 0.75
+    }
+  ],
   "references": [
     "captures/facade_review/block_-1_1/ref_sheet_B335951613501063C0.png",
     "captures/facade_review/block_-1_1/street_refs/hollywood_terrace.jpg",

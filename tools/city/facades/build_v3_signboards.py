@@ -66,11 +66,17 @@ def build_signboards_for_block(block_name: str) -> Path | None:
             meta_p.unlink()
         return None
 
+    def _sb_zh(sb: dict) -> str:
+        return str(sb.get("zh") or sb.get("title_zh") or "")
+
+    def _sb_en(sb: dict) -> str:
+        return str(sb.get("en") or sb.get("title_en") or "")
+
     # Deduplicate by (zh, en, bg, fg, style)
     unique_designs: list[dict] = []
     design_key_to_slot: dict[tuple, int] = {}
     for _, sb in entries:
-        key = (sb.get("zh", ""), sb.get("en", ""), sb.get("bg", "#8a1e2a"), sb.get("fg", "#ffe596"), sb.get("style", "fascia"))
+        key = (_sb_zh(sb), _sb_en(sb), sb.get("bg", "#8a1e2a"), sb.get("fg", "#ffe596"), sb.get("style", "fascia"))
         if key not in design_key_to_slot and len(unique_designs) < COLS * ROWS:
             design_key_to_slot[key] = len(unique_designs)
             unique_designs.append({
@@ -149,15 +155,18 @@ def build_signboards_for_block(block_name: str) -> Path | None:
 
     placements = []
     for bid, sb in entries:
-        key = (sb.get("zh", ""), sb.get("en", ""), sb.get("bg", "#8a1e2a"), sb.get("fg", "#ffe596"), sb.get("style", "fascia"))
+        key = (_sb_zh(sb), _sb_en(sb), sb.get("bg", "#8a1e2a"), sb.get("fg", "#ffe596"), sb.get("style", "fascia"))
         if key not in design_key_to_slot:
             continue
+        sides = sb.get("sides") or ([sb["side"]] if sb.get("side") else ["N", "S"])
+        z_bot = float(sb.get("z_bottom", sb.get("z0", 3.3)))
+        h_m = float(sb.get("height_m", (float(sb["z1"]) - float(sb["z0"])) if ("z0" in sb and "z1" in sb) else 1.15))
         placements.append({
             "bid": bid,
             "slot": str(design_key_to_slot[key]),
-            "sides": sb.get("sides", ["N", "S"]),
-            "z_bottom": float(sb.get("z_bottom", 3.3)),
-            "height_m": float(sb.get("height_m", 1.15)),
+            "sides": sides,
+            "z_bottom": z_bot,
+            "height_m": h_m,
             "width_m": float(sb.get("width_m", 5.2)),
             "offset_m": float(sb.get("offset_m", 0.22)),
         })
