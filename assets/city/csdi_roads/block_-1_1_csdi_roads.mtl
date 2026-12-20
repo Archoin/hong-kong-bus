@@ -1,4 +1,4 @@
-# Clean untextured matte architectural CSDI Pavement Polygon materials
+# Clean untextured matte architectural CSDI Pavement + 3D Stair materials
 newmtl cw_asphalt
 Kd 0.220 0.240 0.270
 Ks 0.02 0.02 0.02
@@ -30,7 +30,13 @@ Ns 6.0
 d 1.0
 
 newmtl stairs_granite
-Kd 0.560 0.540 0.510
+Kd 0.600 0.580 0.550
+Ks 0.02 0.02 0.02
+Ns 6.0
+d 1.0
+
+newmtl riser_shadow
+Kd 0.320 0.310 0.300
 Ks 0.02 0.02 0.02
 Ns 6.0
 d 1.0
