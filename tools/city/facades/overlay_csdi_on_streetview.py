@@ -24,9 +24,48 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+class _TerrainDEM:
+    """Bilinear sampler over LandsD surveyed 2 m heightfield (assets/map_data/terrain_heights.bin)."""
+
+    def __init__(self, terrain_meta: dict):
+        self.ox = float(terrain_meta["origin"][0])
+        self.oz = float(terrain_meta["origin"][1])
+        self.step = float(terrain_meta["step"])
+        self.nx = int(terrain_meta["nx"])
+        self.nz = int(terrain_meta["nz"])
+        rel = str(terrain_meta["file"]).replace("res://", "")
+        self.h = np.fromfile(ROOT / rel, dtype=np.float32).reshape((self.nz, self.nx))
+
+    def sample(self, x: float, z: float) -> float:
+        fx = max(0.0, min(self.nx - 1.001, (x - self.ox) / self.step))
+        fz = max(0.0, min(self.nz - 1.001, (z - self.oz) / self.step))
+        ix, iz = int(fx), int(fz)
+        tx, tz = fx - ix, fz - iz
+        h00 = float(self.h[iz, ix])
+        h10 = float(self.h[iz, ix + 1])
+        h01 = float(self.h[iz + 1, ix])
+        h11 = float(self.h[iz + 1, ix + 1])
+        return (h00 * (1 - tx) + h10 * tx) * (1 - tz) + (h01 * (1 - tx) + h11 * tx) * tz
+
+
+def _subdivide_ring(ring_xz: list[tuple[float, float]], max_seg_m: float = 4.0) -> list[tuple[float, float]]:
+    out: list[tuple[float, float]] = []
+    n = len(ring_xz)
+    for i in range(n):
+        ax, az = ring_xz[i]
+        bx, bz = ring_xz[(i + 1) % n]
+        dist = math.hypot(bx - ax, bz - az)
+        steps = max(1, int(math.ceil(dist / max_seg_m)))
+        for s in range(steps):
+            t = s / steps
+            out.append((ax + (bx - ax) * t, az + (bz - az) * t))
+    return out
 
 FEAT_STYLE = {
     1: ((45, 130, 255, 52), (105, 185, 255, 215)),   # Carriageway (blue)
@@ -61,7 +100,8 @@ def _clip_near(pts: list[tuple[float, float, float]], z_near: float = 1.5) -> li
 def _project_and_draw(img_p: Path, out_p: Path, polys: list[tuple[int, list]],
                       cam_xz: tuple[float, float], eye_h: float,
                       heading_deg: float, pitch_deg: float, vfov_deg: float,
-                      label: str) -> int:
+                      label: str, dem: _TerrainDEM | None = None,
+                      offset_x: float = 0.0, offset_z: float = 0.0) -> int:
     im = Image.open(img_p).convert("RGBA")
     overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay, "RGBA")
@@ -82,14 +122,20 @@ def _project_and_draw(img_p: Path, out_p: Path, polys: list[tuple[int, list]],
     uz = rx * fy - ry * fx
 
     cam_x, cam_z = cam_xz
+    cam_y = (dem.sample(cam_x, cam_z) if dem else 0.0) + eye_h
     drawn = 0
     for ft, ring_xz in polys:
         fill, stroke = FEAT_STYLE.get(ft, ((140, 155, 175, 45), (200, 210, 225, 180)))
+        sub_ring = _subdivide_ring(ring_xz, max_seg_m=4.0) if dem else ring_xz
+        # Footway sits ~0.12 m above carriageway
+        y_bias = 0.12 if ft == 2 else 0.0
         cam_pts: list[tuple[float, float, float]] = []
-        for wx, wz in ring_xz:
-            dx = wx - cam_x
-            dy = -eye_h
-            dz = wz - cam_z
+        for wx, wz in sub_ring:
+            px, pz = wx + offset_x, wz + offset_z
+            wy = (dem.sample(px, pz) if dem else 0.0) + y_bias
+            dx = px - cam_x
+            dy = wy - cam_y
+            dz = pz - cam_z
             xc = dx * rx + dy * ry + dz * rz
             yc = dx * ux + dy * uy + dz * uz
             zc = dx * fx + dy * fy + dz * fz
@@ -129,12 +175,17 @@ def _project_and_draw(img_p: Path, out_p: Path, polys: list[tuple[int, list]],
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("block", help="Block name, e.g. block_-1_1")
+    ap.add_argument("--flat", action="store_true", help="Disable 3D terrain_heights.bin draping (use flat ground plane)")
+    ap.add_argument("--offset-east-m", type=float, default=0.0, help="Calibration offset (+East meters) applied to CSDI polygons")
+    ap.add_argument("--offset-north-m", type=float, default=0.0, help="Calibration offset (+North meters) applied to CSDI polygons")
+    ap.add_argument("--heading-offset-deg", type=float, default=0.0, help="Calibration heading delta (degrees)")
     args = ap.parse_args()
 
     base = ROOT / "captures/facade_review" / args.block
     shots_p = base / "streetview_shots.json"
     gj_p = ROOT / "tools/source/city/csdi" / args.block / "hyd_pavement_polygons.geojson"
     dist_data = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
+    dem = None if args.flat else _TerrainDEM(dist_data["terrain"])
     proj = dist_data["projection"]
     lon0, lat0 = float(proj["origin"][0]), float(proj["origin"][1])
     mx, mz = float(proj["x_m_per_deg"]), float(proj["z_m_per_deg"])
@@ -182,12 +233,14 @@ def main() -> int:
         gsv_out = out_dir / f"{sid}_gsv_overlay.png"
         game_out = out_dir / f"{sid}_game_overlay.png"
         n_gsv = _project_and_draw(
-            gsv_src, gsv_out, polys, cam_xz, eye_h, hdg, pitch, vfov,
-            f"GSV + CSDI | {sid} | h={hdg:.0f}deg"
+            gsv_src, gsv_out, polys, cam_xz, eye_h, hdg + args.heading_offset_deg, pitch, vfov,
+            f"GSV + CSDI (3D DEM) | {sid} | h={hdg:.0f}deg",
+            dem=dem, offset_x=args.offset_east_m, offset_z=-args.offset_north_m,
         )
         n_game = _project_and_draw(
-            game_src, game_out, polys, cam_xz, eye_h, hdg, pitch, vfov,
-            f"In-Game + CSDI | {sid} | h={hdg:.0f}deg"
+            game_src, game_out, polys, cam_xz, eye_h, hdg + args.heading_offset_deg, pitch, vfov,
+            f"In-Game + CSDI (3D DEM) | {sid} | h={hdg:.0f}deg",
+            dem=dem, offset_x=args.offset_east_m, offset_z=-args.offset_north_m,
         )
         print(f"OVERLAY {sid}: gsv={n_gsv} polys, game={n_game} polys")
 
