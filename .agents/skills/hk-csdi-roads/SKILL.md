@@ -5,6 +5,8 @@ description: Download, drape onto surveyed 3D terrain altitude (terrain_heights.
 
 # Hong Kong CSDI Carriageway & Footway Alignment Workflow
 
+> **Single Source of Truth:** Official HyD CSDI `Pavement Polygons` (`hyd_rcd_1632210918434_60749`) draped onto **`assets/map_data/terrain_heights.bin`** (surveyed 2 m LandsD DEM) are the authoritative source for all road, kerb, sidewalk, and lane geometry across `city-block-retexture` and `hk-hillside-slopes`. Buffered `district.json` road widths are legacy approximations only.
+
 Use Hong Kong's **official surveyed polygon data** — never pixel-guessed road widths — to verify and drive exact carriageways, footways/sidewalks, side/back lanes, and kerb seams on hillside blocks.
 
 ## Official Data Sources

@@ -35,6 +35,7 @@ Painting a 10 px/m flat atlas onto raw LandsD photogrammetry meshes produces mis
 4. **Trademark safety (`docs/BRAND_ALTERNATIVES.md`):** Keep real public street names on official HK corner street-name plates, but fictionalize all commercial brands, banks, towers, and shop signs using `docs/BRAND_ALTERNATIVES.md` and `tools/source/city/facades/hk_brands.json`.
 5. **Human Gate 5 only:** Agents NEVER self-approve a block in `tools/source/city/facades/progress.json`. Only run `block_pipeline.py approve` after explicit human visual sign-off on the Gate 4 HTML report and 25 s orbit video.
 6. **Keep `assets/city/collision/` untouched:** `assemble_city.gd` re-saves collision `.scn` files with fresh sub-resource IDs even when hulls are unchanged. Always restore with `git checkout -- assets/city/collision/` unless a hull intentionally changed.
+7. **Official CSDI + `terrain_heights.bin` as single source of truth for roads & sidewalks (`.agents/skills/hk-csdi-roads/SKILL.md`):** Drive carriageway, footway/sidewalk, side/back lane, and kerb boundaries from **official Hong Kong Highways Dept. CSDI `Pavement Polygon` data** (`hyd_rcd_1632210918434_60749`) draped onto **`assets/map_data/terrain_heights.bin`** (surveyed 2 m LandsD DEM). Do NOT treat buffered `district.json` road widths as authoritative — they overlap real HK sidewalks on curves and slopes.
 
 ---
 

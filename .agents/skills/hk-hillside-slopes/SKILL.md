@@ -5,6 +5,8 @@ description: Handle Hong Kong Island steep hillside slopes, dual-elevation podiu
 
 # Hong Kong Hillside Slopes & Retaining Podiums (v4 Pipeline)
 
+> **Single Source of Truth for Streets & Slopes:** Always derive carriageway, footway/sidewalk, side/back lane, and kerb boundaries from **official Hong Kong Highways Dept. CSDI `Pavement Polygons`** (`hyd_rcd_1632210918434_60749`) draped onto **`assets/map_data/terrain_heights.bin`** (surveyed 2 m LandsD DEM). See [hk-csdi-roads/SKILL.md](../hk-csdi-roads/SKILL.md). Do **not** rely on buffered `district.json` road widths when aligning sloped sidewalks, kerbs, railings, or doorway steps.
+
 Hong Kong Island's steep terrain (Central/Sheung Wan above Queen's Road Central into Mid-Levels) creates architectural conditions that break naive flat-base `arch_v4` extrusion:
 
 1. **Continuous sloped driveways** (Hollywood Road, Wyndham Street, Wellington Street): road grade rises 10–18% along a single building frontage.
