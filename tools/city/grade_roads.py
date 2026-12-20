@@ -229,23 +229,36 @@ def sharpen(H, core, ground):
 
 
 def despike(H, road, ground):
-    """Remove isolated single-post survey spikes (earth piles) next to buildings/roads
-    without flattening genuine retaining walls or continuous hillside slopes."""
+    """Remove isolated single-post and 2-3 cell roadside survey mounds (earth piles)
+    next to buildings/roads without flattening genuine retaining walls or hillside slopes."""
     removed = 0
-    for _ in range(2):
+    for _ in range(3):
         n0 = np.roll(H, 1, 0); n1 = np.roll(H, -1, 0)
         n2 = np.roll(H, 1, 1); n3 = np.roll(H, -1, 1)
         nbrs = np.stack([n0, n1, n2, n3], axis=0)
         max_nbr = np.max(nbrs, axis=0)
         med_nbr = np.median(nbrs, axis=0)
-        spike = (~road) & ground & (H - max_nbr > 0.45)
+        spike = (~road) & ground & (H - max_nbr > 0.40)
         spike[0, :] = spike[-1, :] = spike[:, 0] = spike[:, -1] = False
         n_sp = int(spike.sum())
         if n_sp == 0:
             break
         H[spike] = med_nbr[spike]
         removed += n_sp
-    print('despiked %d isolated terrain earth-pile posts' % removed)
+    # Also flatten small 2-3 cell mounds immediately bordering carriageways (within 3 posts of road)
+    near_rd = road.copy()
+    for _ in range(3):
+        near_rd |= np.roll(near_rd, 1, 0) | np.roll(near_rd, -1, 0) | np.roll(near_rd, 1, 1) | np.roll(near_rd, -1, 1)
+    ring = np.stack([
+        np.roll(np.roll(H, dj, 0), di, 1)
+        for dj in (-2, 0, 2) for di in (-2, 0, 2) if not (dj == 0 and di == 0)
+    ], axis=0)
+    ring_med = np.median(ring, axis=0)
+    mound = near_rd & (~road) & ground & (H - ring_med > 0.50) & (np.max(ring, axis=0) - np.min(ring, axis=0) < 1.8)
+    mound[:2, :] = mound[-2:, :] = mound[:, :2] = mound[:, -2:] = False
+    n_md = int(mound.sum())
+    H[mound] = ring_med[mound]
+    print('despiked %d isolated spikes + %d roadside mound posts' % (removed, n_md))
 
 
 def walls(H, core, road, built, t, write=True):

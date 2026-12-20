@@ -64,7 +64,39 @@ def _load_terrain_sampler(cx: float, cy: float, cz: float):
 
     return sample_local_z
 
-ROOT = Path(__file__).resolve().parents[3]
+
+def _load_road_clearance_fn(cx: float, cz: float):
+    """Return clearance_to_curb(bx, by) -> signed distance (m) from local point to nearest carriageway edge."""
+    dist_p = ROOT / "assets/map_data/district.json"
+    if not dist_p.exists():
+        return None
+    edges = json.loads(dist_p.read_text()).get("edges", [])
+    segs = []
+    for e in edges:
+        if e.get("underpass"):
+            continue
+        ax, _, az = e["a"]
+        bx, _, bz = e["b"]
+        if (abs(ax - cx) < 170.0 and abs(az - cz) < 170.0) or (abs(bx - cx) < 170.0 and abs(bz - cz) < 170.0):
+            hw = float(e.get("width", 8.0)) * 0.5
+            segs.append((ax, az, bx, bz, hw))
+    if not segs:
+        return None
+
+    def clearance_to_curb(bx: float, by: float) -> float:
+        wx = cx + bx
+        wz = cz - by
+        best = 999.0
+        for ax, az, ex, ez, hw in segs:
+            vx, vz = ex - ax, ez - az
+            l2 = vx * vx + vz * vz
+            t = max(0.0, min(1.0, ((wx - ax) * vx + (wz - az) * vz) / l2)) if l2 > 1e-9 else 0.0
+            d = math.hypot(wx - (ax + t * vx), wz - (az + t * vz)) - hw
+            if d < best:
+                best = d
+        return best
+
+    return clearance_to_curb
 
 
 def _srgb_hex_to_linear(h: str) -> tuple[float, float, float]:
@@ -583,6 +615,7 @@ def _build_ground_floor_3d(
     n_tower_bays: int,
     gf_cfg: dict,
     terrain_fn=None,
+    road_clear_fn=None,
 ):
     """Build a crisp, human-designed 3D architectural ground floor locked 1:1 to the tower bay grid:
       - Structural columns aligned directly under the upper tower piers!
@@ -619,16 +652,16 @@ def _build_ground_floor_3d(
     open_z0 = z_base_world + plinth_h
     open_z1 = z_base_world + gf_h - fascia_h
     slope_mode = gf_cfg.get("slope_mode", "flush_plinth")
-    # Keep shopfront recess strictly <= 0.26 m so glazing stays in front of the -0.28 m solid core wall!
+    # Keep shopfront recess strictly <= 0.26 m so glazing stays in front of the -0.28 m solid core wall.
+    # NEVER push columns outward into the sidewalk or street!
     recess = 0.26
-    arcade_out = 0.72 if slope_mode == "arcade_runin" else 0.0
 
     # 1) Solid continuous fascia frieze beam along top of ground floor (aligned across full width)
-    pt_f = origin_xy + u_dir * (width_m * 0.5) + up * (open_z1 + fascia_h * 0.5) + n_dir * (arcade_out * 0.5 - recess * 0.5)
-    wb.add_box(pt_f, u_dir, n_dir, width_m, recess + arcade_out + 0.08, fascia_h, wall_rgba,
+    pt_f = origin_xy + u_dir * (width_m * 0.5) + up * (open_z1 + fascia_h * 0.5) - n_dir * (recess * 0.5)
+    wb.add_box(pt_f, u_dir, n_dir, width_m, recess + 0.08, fascia_h, wall_rgba,
                uv_tile_u=bay_w, uv_tile_v=fascia_h, skip_back=True)
 
-    # 2) Structural columns aligned at every ground-floor bay boundary (running down to sidewalk)
+    # 2) Structural columns aligned at every ground-floor bay boundary (ALWAYS extending down to terrain; never float!)
     for bi in range(n_gf_bays + 1):
         cw = col_w * 1.15 if (bi == 0 or bi == n_gf_bays) else col_w
         if bi == 0:
@@ -639,18 +672,16 @@ def _build_ground_floor_3d(
             u_c = bi * bay_w
         col_bot = z_base_world
         if terrain_fn is not None:
-            col_xy = origin_xy + u_dir * u_c + n_dir * (0.25 + arcade_out)
+            col_xy = origin_xy + u_dir * u_c + n_dir * 0.15
             ty_col = terrain_fn(col_xy.x, col_xy.y)
-            if z_base_world > ty_col + 0.10 and (z_base_world - ty_col) < 6.0:
-                col_bot = ty_col - 0.35
+            if z_base_world > ty_col + 0.05:
+                col_bot = ty_col - 0.45
         col_top = z_base_world + (gf_h - fascia_h)
-        col_d = 0.40 if slope_mode == "arcade_runin" else (recess + 0.06)
-        col_n_c = (arcade_out - col_d * 0.5) if slope_mode == "arcade_runin" else (-recess * 0.5)
-        pt_c = origin_xy + u_dir * u_c + up * ((col_bot + col_top) * 0.5) + n_dir * col_n_c
-        wb.add_box(pt_c, u_dir, n_dir, cw, col_d, col_top - col_bot, wall_rgba,
+        pt_c = origin_xy + u_dir * u_c + up * ((col_bot + col_top) * 0.5) - n_dir * (recess * 0.5)
+        wb.add_box(pt_c, u_dir, n_dir, cw, recess + 0.06, col_top - col_bot, wall_rgba,
                    uv_tile_u=bay_w, uv_tile_v=gf_h, skip_back=True)
 
-    # 3) Recessed shopfront / bank lobby bays (Options A: flush_plinth, B+B1: stepped_terrace, C: arcade_runin)
+    # 3) Recessed shopfront / bank lobby bays (curb-aware: NEVER intrude into carriageway!)
     shop_kind = gf_cfg.get("shop_kind", "bank_lobby")
     mix_cat = bool(gf_cfg.get("mix_shutter_cat", shop_kind not in ("bank_lobby", "lobby")))
     cycle = SHOP_KIND_CYCLES.get(shop_kind, ["cafe", "cafe_shadow", "bakery", "shutter_cat"])
@@ -669,34 +700,51 @@ def _build_ground_floor_3d(
             continue
         u_mid = (u_lo + u_hi) * 0.5
 
-        # Sample terrain across the bay so glass/storefronts NEVER dip below the uphill slope
+        # Sample terrain and exact road carriageway clearance at the facade line
         ty_lo = ty_mid = ty_hi = z_base_world
         if terrain_fn is not None:
-            p_lo = origin_xy + u_dir * u_lo + n_dir * 0.55
-            p_mid = origin_xy + u_dir * u_mid + n_dir * 0.55
-            p_hi = origin_xy + u_dir * u_hi + n_dir * 0.55
+            p_lo = origin_xy + u_dir * u_lo + n_dir * 0.35
+            p_mid = origin_xy + u_dir * u_mid + n_dir * 0.35
+            p_hi = origin_xy + u_dir * u_hi + n_dir * 0.35
             ty_lo = terrain_fn(p_lo.x, p_lo.y)
             ty_mid = terrain_fn(p_mid.x, p_mid.y)
             ty_hi = terrain_fn(p_hi.x, p_hi.y)
         ty_uphill = max(ty_lo, ty_hi)
         ty_downhill = min(ty_lo, ty_hi)
 
-        bay_u_lo, bay_u_hi = u_lo, u_hi
-        pl_bot = min(z_base_world, ty_downhill - 0.35) if (z_base_world - ty_downhill) < 6.0 else z_base_world
+        # Curb-aware sidewalk depth: NEVER cross into the road carriageway!
+        d_curb = 99.0
+        if road_clear_fn is not None:
+            f_lo = origin_xy + u_dir * u_lo
+            f_mid = origin_xy + u_dir * u_mid
+            f_hi = origin_xy + u_dir * u_hi
+            d_curb = min(
+                road_clear_fn(f_lo.x, f_lo.y),
+                road_clear_fn(f_mid.x, f_mid.y),
+                road_clear_fn(f_hi.x, f_hi.y),
+            )
+            # Verify the normal actually faces TOWARD the road (clearance decreases outward along n_dir)
+            f_out = origin_xy + u_dir * u_mid + n_dir * 0.5
+            faces_road = road_clear_fn(f_out.x, f_out.y) < road_clear_fn(f_mid.x, f_mid.y) - 0.15
+        else:
+            faces_road = False
 
-        if slope_mode == "stepped_terrace" and terrain_fn is not None and (abs(ty_hi - ty_lo) > 0.08 or abs(z_base_world - ty_mid) > 0.14):
-            # Option B + B1: midpoint-level stepped terrace + 14 cm granite kerb + HK Type II railing on kerb
-            tz = max(z_base_world - 1.2, min(z_base_world, ty_mid + 0.10))
-            terrace_d = 1.45
-            # If stepping from previous terrace landing, reserve a solid masonry wall behind the connecting stairs
-            # (NEVER place glass, storefronts, or ads behind a stair!)
+        sidewalk_d = max(0.0, min(2.4, d_curb - 0.18)) if (faces_road and d_curb < 5.5) else 0.0
+        at_street_level = abs(z_base_world - ty_mid) <= 1.8
+        bay_u_lo, bay_u_hi = u_lo, u_hi
+        pl_bot = min(z_base_world, ty_downhill - 0.45)
+
+        if slope_mode == "stepped_terrace" and sidewalk_d >= 0.85 and at_street_level and terrain_fn is not None:
+            # Option B + B1: curb-aware midpoint-level stepped terrace anchored to actual street height (ty_mid + 0.12)
+            # + 14 cm granite kerb + HK Type II railing strictly ON the kerb edge!
+            tz = ty_mid + 0.12
+            terrace_d = sidewalk_d
             if prev_terrace_z is not None and abs(tz - prev_terrace_z) > 0.14 and ow > 2.2:
                 stair_w = min(1.15, ow * 0.32)
-                # Solid masonry wall behind stairs
+                # Solid masonry wall behind stairs (NEVER glass/storefront/ad behind a stair!)
                 sw_c = origin_xy + u_dir * (u_lo + stair_w * 0.5) + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.45)
                 wb.add_box(sw_c, u_dir, n_dir, stair_w + 0.04, recess * 0.9, open_z1 - pl_bot, wall_rgba,
                            uv_tile_u=1.5, uv_tile_v=2.0, skip_back=True)
-                # 3 connecting steps in front of the solid wall
                 n_st = 3
                 for si in range(n_st):
                     sz = prev_terrace_z + (tz - prev_terrace_z) * ((si + 1) / n_st)
@@ -706,20 +754,19 @@ def _build_ground_floor_3d(
                     pave_wb.add_box(pt_st, u_dir, n_dir, stair_w / n_st + 0.02, terrace_d, st_h, pave_rgba,
                                     uv_tile_u=1.2, uv_tile_v=1.2)
                 bay_u_lo = u_lo + stair_w
-            # Flat terrace landing for the storefront bay
             land_w = max(0.5, bay_u_hi - bay_u_lo)
             land_mid = (bay_u_lo + bay_u_hi) * 0.5
             land_h = max(0.25, tz - pl_bot)
             pt_land = origin_xy + u_dir * land_mid + up * (pl_bot + land_h * 0.5) + n_dir * (terrace_d * 0.5)
             pave_wb.add_box(pt_land, u_dir, n_dir, land_w + 0.04, terrace_d, land_h, pave_rgba,
                             uv_tile_u=1.8, uv_tile_v=1.8)
-            # Low 14 cm dressed granite kerb along outer terrace edge + authentic HK Type II vertical-picket railing
+            # Low 14 cm dressed granite kerb strictly at sidewalk_d (never inside carriageway!)
             kerb_z = ty_mid + 0.14
             kerb_h = max(0.24, kerb_z - pl_bot)
-            pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + kerb_h * 0.5) + n_dir * (terrace_d + 0.11)
-            kerb_wb.add_box(pt_kb, u_dir, n_dir, ow + col_w, 0.22, kerb_h, kerb_rgba, uv_tile_u=1.0, uv_tile_v=0.5)
-            # HK Type II railing strictly on outer kerb edge separating carriageway & footway
-            rail_n = terrace_d + 0.11
+            pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + kerb_h * 0.5) + n_dir * (terrace_d + 0.08)
+            kerb_wb.add_box(pt_kb, u_dir, n_dir, ow + col_w, 0.18, kerb_h, kerb_rgba, uv_tile_u=1.0, uv_tile_v=0.5)
+            # Authentic HK Type II railing strictly on the kerb edge separating carriageway & pedestrian terrace
+            rail_n = terrace_d + 0.08
             rail_h = 0.98
             pt_rt = origin_xy + u_dir * u_mid + up * (kerb_z + rail_h) + n_dir * rail_n
             pt_rb = origin_xy + u_dir * u_mid + up * (kerb_z + 0.15) + n_dir * rail_n
@@ -733,8 +780,14 @@ def _build_ground_floor_3d(
             prev_terrace_z = tz
             bay_open_z0 = max(open_z0, tz + 0.04)
         else:
-            # Option A (flush_plinth) & Option C (arcade_runin):
-            # Storefront sill strictly at or above uphill slope — NEVER below pavement!
+            # Option A / C: paved pedestrian sidewalk slab up to the kerb ONLY when at street level
+            if sidewalk_d >= 0.65 and at_street_level and terrain_fn is not None:
+                sw_z = ty_mid + 0.14
+                sw_h = max(0.24, sw_z - pl_bot)
+                pt_sw = origin_xy + u_dir * u_mid + up * (pl_bot + sw_h * 0.5) + n_dir * (sidewalk_d * 0.5)
+                pave_wb.add_box(pt_sw, u_dir, n_dir, ow + col_w, sidewalk_d, sw_h, pave_rgba, uv_tile_u=1.8, uv_tile_v=1.8)
+                pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + sw_h * 0.5) + n_dir * (sidewalk_d + 0.08)
+                kerb_wb.add_box(pt_kb, u_dir, n_dir, ow + col_w, 0.18, sw_h, kerb_rgba, uv_tile_u=1.0, uv_tile_v=0.5)
             bay_open_z0 = max(open_z0, ty_uphill + 0.10) if (ty_uphill - z_base_world) < 2.2 else open_z0
 
         eff_w = bay_u_hi - bay_u_lo
@@ -860,6 +913,7 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
 
     up = Vector((0.0, 0.0, 1.0))
     terrain_fn = _load_terrain_sampler(cx, cy, cz)
+    road_clear_fn = _load_road_clearance_fn(cx, cz)
 
     for row in manifest["buildings"]:
         bid = row["id"]
@@ -1036,7 +1090,7 @@ def build_clean_arch_block_v4(block_name: str, manifest: dict, specs: dict, out_
                         _build_ground_floor_3d(
                             wall_buckets, metal_bucket, soffit_glow_bucket, shop_bucket,
                             orig, u_d, n_d, w_m, z_ground, gf_h_used, n_bays, gf_cfg,
-                            terrain_fn=terrain_fn,
+                            terrain_fn=terrain_fn, road_clear_fn=road_clear_fn,
                         )
 
                     if tz0 <= 0.1 and arch.get("classical_portico", {}).get("side") == sk and not sbx.get("skip_ground_floor", False):
