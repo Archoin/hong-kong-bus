@@ -63,7 +63,8 @@
         "wall": "#32363a",
         "frame": "#4a4e52",
         "canopy": false,
-        "shop_kind": "bank_lobby"
+        "shop_kind": "bank_lobby",
+        "slope_mode": "stepped_terrace"
       },
       "S": {
         "height_m": 4.2,
@@ -71,7 +72,8 @@
         "wall": "#32363a",
         "frame": "#4a4e52",
         "canopy": false,
-        "shop_kind": "bank_lobby"
+        "shop_kind": "bank_lobby",
+        "slope_mode": "stepped_terrace"
       }
     }
   },

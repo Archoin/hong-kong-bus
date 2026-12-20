@@ -67,7 +67,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#282a2e",
         "shop_kind": "cafe",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "W": {
         "height_m": 4.8,
@@ -79,7 +80,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#282a2e",
         "shop_kind": "cafe",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       }
     }
   },

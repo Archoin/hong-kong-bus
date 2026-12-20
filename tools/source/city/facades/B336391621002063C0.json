@@ -180,7 +180,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
         "shop_kind": "bakery",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "stepped_terrace"
       },
       "N": {
         "height_m": 4.8,
@@ -192,7 +193,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
         "shop_kind": "bakery",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "stepped_terrace"
       },
       "S": {
         "height_m": 4.8,
@@ -203,7 +205,8 @@
         "canopy_depth_m": 1.4,
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
-        "shop_kind": "bakery"
+        "shop_kind": "bakery",
+        "slope_mode": "stepped_terrace"
       }
     },
     "skirt_boxes": [

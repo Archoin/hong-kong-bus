@@ -69,7 +69,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
         "shop_kind": "noodle_roast",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "W": {
         "height_m": 4.8,
@@ -81,7 +82,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
         "shop_kind": "noodle_roast",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "N": {
         "height_m": 4.8,
@@ -92,7 +94,8 @@
         "canopy_depth_m": 1.35,
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
-        "shop_kind": "noodle_roast"
+        "shop_kind": "noodle_roast",
+        "slope_mode": "flush_plinth"
       },
       "S": {
         "height_m": 4.8,
@@ -103,7 +106,8 @@
         "canopy_depth_m": 1.35,
         "canopy_thick_m": 0.34,
         "canopy_color": "#363c42",
-        "shop_kind": "noodle_roast"
+        "shop_kind": "noodle_roast",
+        "slope_mode": "flush_plinth"
       }
     }
   },

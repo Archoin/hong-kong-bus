@@ -69,7 +69,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#323438",
         "shop_kind": "cafe",
-        "mix_shutter_cat": false
+        "mix_shutter_cat": false,
+        "slope_mode": "stepped_terrace"
       },
       "W": {
         "height_m": 4.6,
@@ -81,7 +82,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#323438",
         "shop_kind": "cafe",
-        "mix_shutter_cat": false
+        "mix_shutter_cat": false,
+        "slope_mode": "stepped_terrace"
       },
       "N": {
         "height_m": 4.6,
@@ -92,7 +94,8 @@
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.32,
         "canopy_color": "#323438",
-        "shop_kind": "cafe"
+        "shop_kind": "cafe",
+        "slope_mode": "stepped_terrace"
       },
       "S": {
         "height_m": 4.6,
@@ -103,7 +106,8 @@
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.32,
         "canopy_color": "#323438",
-        "shop_kind": "cafe"
+        "shop_kind": "cafe",
+        "slope_mode": "stepped_terrace"
       }
     }
   },

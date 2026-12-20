@@ -618,11 +618,14 @@ def _build_ground_floor_3d(
     fascia_h = max(0.75, min(1.35, gf_h * 0.24))
     open_z0 = z_base_world + plinth_h
     open_z1 = z_base_world + gf_h - fascia_h
-    recess = 0.28
+    slope_mode = gf_cfg.get("slope_mode", "flush_plinth")
+    # Keep shopfront recess strictly <= 0.26 m so glazing stays in front of the -0.28 m solid core wall!
+    recess = 0.26
+    arcade_out = 0.72 if slope_mode == "arcade_runin" else 0.0
 
     # 1) Solid continuous fascia frieze beam along top of ground floor (aligned across full width)
-    pt_f = origin_xy + u_dir * (width_m * 0.5) + up * (open_z1 + fascia_h * 0.5) - n_dir * 0.16
-    wb.add_box(pt_f, u_dir, n_dir, width_m, 0.32, fascia_h, wall_rgba,
+    pt_f = origin_xy + u_dir * (width_m * 0.5) + up * (open_z1 + fascia_h * 0.5) + n_dir * (arcade_out * 0.5 - recess * 0.5)
+    wb.add_box(pt_f, u_dir, n_dir, width_m, recess + arcade_out + 0.08, fascia_h, wall_rgba,
                uv_tile_u=bay_w, uv_tile_v=fascia_h, skip_back=True)
 
     # 2) Structural columns aligned at every ground-floor bay boundary (running down to sidewalk)
@@ -636,19 +639,27 @@ def _build_ground_floor_3d(
             u_c = bi * bay_w
         col_bot = z_base_world
         if terrain_fn is not None:
-            col_xy = origin_xy + u_dir * u_c + n_dir * 0.25
+            col_xy = origin_xy + u_dir * u_c + n_dir * (0.25 + arcade_out)
             ty_col = terrain_fn(col_xy.x, col_xy.y)
-            if z_base_world > ty_col + 0.14 and (z_base_world - ty_col) < 3.5:
+            if z_base_world > ty_col + 0.10 and (z_base_world - ty_col) < 6.0:
                 col_bot = ty_col - 0.35
         col_top = z_base_world + (gf_h - fascia_h)
-        pt_c = origin_xy + u_dir * u_c + up * ((col_bot + col_top) * 0.5) - n_dir * (recess * 0.5)
-        wb.add_box(pt_c, u_dir, n_dir, cw, recess + 0.06, col_top - col_bot, wall_rgba,
+        col_d = 0.40 if slope_mode == "arcade_runin" else (recess + 0.06)
+        col_n_c = (arcade_out - col_d * 0.5) if slope_mode == "arcade_runin" else (-recess * 0.5)
+        pt_c = origin_xy + u_dir * u_c + up * ((col_bot + col_top) * 0.5) + n_dir * col_n_c
+        wb.add_box(pt_c, u_dir, n_dir, cw, col_d, col_top - col_bot, wall_rgba,
                    uv_tile_u=bay_w, uv_tile_v=gf_h, skip_back=True)
 
-    # 3) Recessed shopfront / bank lobby bays framed with 3D granite plinth + slim metal frame
+    # 3) Recessed shopfront / bank lobby bays (Options A: flush_plinth, B+B1: stepped_terrace, C: arcade_runin)
     shop_kind = gf_cfg.get("shop_kind", "bank_lobby")
     mix_cat = bool(gf_cfg.get("mix_shutter_cat", shop_kind not in ("bank_lobby", "lobby")))
     cycle = SHOP_KIND_CYCLES.get(shop_kind, ["cafe", "cafe_shadow", "bakery", "shutter_cat"])
+    kerb_wb = wall_buckets.setdefault("granite_ashlar", _MeshBucket())
+    pave_wb = wall_buckets.setdefault("precast_stone", _MeshBucket())
+    kerb_rgba = (*_srgb_hex_to_linear("#4a3e36"), 1.0)
+    pave_rgba = (*_srgb_hex_to_linear("#8c8880"), 1.0)
+    rail_rgba = (*_srgb_hex_to_linear("#b8bec4"), 1.0)
+    prev_terrace_z = None
 
     for bi in range(n_gf_bays):
         u_lo = (col_w * 1.15) if bi == 0 else (bi * bay_w + col_w * 0.5)
@@ -658,46 +669,106 @@ def _build_ground_floor_3d(
             continue
         u_mid = (u_lo + u_hi) * 0.5
 
-        # Granite plinth base + HK hillside paved doorway steps if terrain drops below z_base_world
-        pl_bot = z_base_world
+        # Sample terrain across the bay so glass/storefronts NEVER dip below the uphill slope
+        ty_lo = ty_mid = ty_hi = z_base_world
         if terrain_fn is not None:
-            bay_xy = origin_xy + u_dir * u_mid + n_dir * 0.55
-            ty_bay = terrain_fn(bay_xy.x, bay_xy.y)
-            drop = z_base_world - ty_bay
-            if 0.14 < drop < 3.5:
-                pl_bot = ty_bay - 0.35
-                n_steps = max(1, min(5, int(round(drop / 0.22))))
-                step_h = drop / n_steps
-                step_d = 0.36
-                for si in range(n_steps):
-                    sz_top = z_base_world - si * step_h
-                    sz_bot = pl_bot
-                    sh_s = max(0.20, sz_top - sz_bot)
-                    sn_off = (si + 0.5) * step_d
-                    pt_st = origin_xy + u_dir * u_mid + up * (sz_bot + sh_s * 0.5) + n_dir * sn_off
-                    wb.add_box(pt_st, u_dir, n_dir, ow * 0.88, step_d + 0.04, sh_s, wall_rgba,
-                               uv_tile_u=1.6, uv_tile_v=1.6)
-        pl_top = z_base_world + plinth_h
-        pt_pl = origin_xy + u_dir * u_mid + up * ((pl_bot + pl_top) * 0.5) - n_dir * (recess * 0.55)
-        wb.add_box(pt_pl, u_dir, n_dir, ow + 0.04, recess * 0.9, pl_top - pl_bot, wall_rgba,
+            p_lo = origin_xy + u_dir * u_lo + n_dir * 0.55
+            p_mid = origin_xy + u_dir * u_mid + n_dir * 0.55
+            p_hi = origin_xy + u_dir * u_hi + n_dir * 0.55
+            ty_lo = terrain_fn(p_lo.x, p_lo.y)
+            ty_mid = terrain_fn(p_mid.x, p_mid.y)
+            ty_hi = terrain_fn(p_hi.x, p_hi.y)
+        ty_uphill = max(ty_lo, ty_hi)
+        ty_downhill = min(ty_lo, ty_hi)
+
+        bay_u_lo, bay_u_hi = u_lo, u_hi
+        pl_bot = min(z_base_world, ty_downhill - 0.35) if (z_base_world - ty_downhill) < 6.0 else z_base_world
+
+        if slope_mode == "stepped_terrace" and terrain_fn is not None and (abs(ty_hi - ty_lo) > 0.08 or abs(z_base_world - ty_mid) > 0.14):
+            # Option B + B1: midpoint-level stepped terrace + 14 cm granite kerb + HK Type II railing on kerb
+            tz = max(z_base_world - 1.2, min(z_base_world, ty_mid + 0.10))
+            terrace_d = 1.45
+            # If stepping from previous terrace landing, reserve a solid masonry wall behind the connecting stairs
+            # (NEVER place glass, storefronts, or ads behind a stair!)
+            if prev_terrace_z is not None and abs(tz - prev_terrace_z) > 0.14 and ow > 2.2:
+                stair_w = min(1.15, ow * 0.32)
+                # Solid masonry wall behind stairs
+                sw_c = origin_xy + u_dir * (u_lo + stair_w * 0.5) + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.45)
+                wb.add_box(sw_c, u_dir, n_dir, stair_w + 0.04, recess * 0.9, open_z1 - pl_bot, wall_rgba,
+                           uv_tile_u=1.5, uv_tile_v=2.0, skip_back=True)
+                # 3 connecting steps in front of the solid wall
+                n_st = 3
+                for si in range(n_st):
+                    sz = prev_terrace_z + (tz - prev_terrace_z) * ((si + 1) / n_st)
+                    su = u_lo + (si + 0.5) * (stair_w / n_st)
+                    st_h = max(0.25, sz - pl_bot)
+                    pt_st = origin_xy + u_dir * su + up * (pl_bot + st_h * 0.5) + n_dir * (terrace_d * 0.5)
+                    pave_wb.add_box(pt_st, u_dir, n_dir, stair_w / n_st + 0.02, terrace_d, st_h, pave_rgba,
+                                    uv_tile_u=1.2, uv_tile_v=1.2)
+                bay_u_lo = u_lo + stair_w
+            # Flat terrace landing for the storefront bay
+            land_w = max(0.5, bay_u_hi - bay_u_lo)
+            land_mid = (bay_u_lo + bay_u_hi) * 0.5
+            land_h = max(0.25, tz - pl_bot)
+            pt_land = origin_xy + u_dir * land_mid + up * (pl_bot + land_h * 0.5) + n_dir * (terrace_d * 0.5)
+            pave_wb.add_box(pt_land, u_dir, n_dir, land_w + 0.04, terrace_d, land_h, pave_rgba,
+                            uv_tile_u=1.8, uv_tile_v=1.8)
+            # Low 14 cm dressed granite kerb along outer terrace edge + authentic HK Type II vertical-picket railing
+            kerb_z = ty_mid + 0.14
+            kerb_h = max(0.24, kerb_z - pl_bot)
+            pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + kerb_h * 0.5) + n_dir * (terrace_d + 0.11)
+            kerb_wb.add_box(pt_kb, u_dir, n_dir, ow + col_w, 0.22, kerb_h, kerb_rgba, uv_tile_u=1.0, uv_tile_v=0.5)
+            # HK Type II railing strictly on outer kerb edge separating carriageway & footway
+            rail_n = terrace_d + 0.11
+            rail_h = 0.98
+            pt_rt = origin_xy + u_dir * u_mid + up * (kerb_z + rail_h) + n_dir * rail_n
+            pt_rb = origin_xy + u_dir * u_mid + up * (kerb_z + 0.15) + n_dir * rail_n
+            metal_bucket.add_box(pt_rt, u_dir, n_dir, ow + col_w * 0.8, 0.036, 0.04, rail_rgba)
+            metal_bucket.add_box(pt_rb, u_dir, n_dir, ow + col_w * 0.8, 0.032, 0.034, rail_rgba)
+            n_pickets = max(4, int(round(ow / 0.36)))
+            for pi in range(n_pickets + 1):
+                pu = u_lo + (pi / n_pickets) * ow
+                pt_pk = origin_xy + u_dir * pu + up * (kerb_z + rail_h * 0.5) + n_dir * rail_n
+                metal_bucket.add_box(pt_pk, u_dir, n_dir, 0.022, 0.022, rail_h, rail_rgba)
+            prev_terrace_z = tz
+            bay_open_z0 = max(open_z0, tz + 0.04)
+        else:
+            # Option A (flush_plinth) & Option C (arcade_runin):
+            # Storefront sill strictly at or above uphill slope — NEVER below pavement!
+            bay_open_z0 = max(open_z0, ty_uphill + 0.10) if (ty_uphill - z_base_world) < 2.2 else open_z0
+
+        eff_w = bay_u_hi - bay_u_lo
+        eff_mid = (bay_u_lo + bay_u_hi) * 0.5
+
+        # If uphill slope buries the opening (< 1.1m headroom), fill with solid granite plinth wall (never buried glass!)
+        if eff_w < 0.9 or (open_z1 - bay_open_z0) < 1.1:
+            pt_solid = origin_xy + u_dir * eff_mid + up * ((pl_bot + open_z1) * 0.5) - n_dir * (recess * 0.5)
+            wb.add_box(pt_solid, u_dir, n_dir, eff_w + 0.04, recess * 0.95, open_z1 - pl_bot, wall_rgba,
+                       uv_tile_u=bay_w, uv_tile_v=1.6, skip_back=True)
+            continue
+
+        # Solid honed granite plinth from pl_bot up to bay_open_z0
+        pl_top = bay_open_z0
+        pt_pl = origin_xy + u_dir * eff_mid + up * ((pl_bot + pl_top) * 0.5) - n_dir * (recess * 0.55)
+        wb.add_box(pt_pl, u_dir, n_dir, eff_w + 0.04, recess * 0.9, max(0.15, pl_top - pl_bot), wall_rgba,
                    uv_tile_u=bay_w, uv_tile_v=1.2, skip_back=True)
 
         # Slim metallic perimeter frame inside the opening
         fr_t = 0.07
-        pt_top = origin_xy + u_dir * u_mid + up * (open_z1 - fr_t * 0.5) - n_dir * (recess - 0.05)
-        metal_bucket.add_box(pt_top, u_dir, n_dir, ow, 0.10, fr_t, trim_rgba, skip_back=True)
-        for side_u in (u_lo + fr_t * 0.5, u_hi - fr_t * 0.5):
-            pt_side = origin_xy + u_dir * side_u + up * ((open_z0 + open_z1) * 0.5) - n_dir * (recess - 0.05)
-            metal_bucket.add_box(pt_side, u_dir, n_dir, fr_t, 0.10, open_z1 - open_z0, trim_rgba, skip_back=True)
+        pt_top = origin_xy + u_dir * eff_mid + up * (open_z1 - fr_t * 0.5) - n_dir * (recess - 0.05)
+        metal_bucket.add_box(pt_top, u_dir, n_dir, eff_w, 0.10, fr_t, trim_rgba, skip_back=True)
+        for side_u in (bay_u_lo + fr_t * 0.5, bay_u_hi - fr_t * 0.5):
+            pt_side = origin_xy + u_dir * side_u + up * ((bay_open_z0 + open_z1) * 0.5) - n_dir * (recess - 0.05)
+            metal_bucket.add_box(pt_side, u_dir, n_dir, fr_t, 0.10, open_z1 - bay_open_z0, trim_rgba, skip_back=True)
 
-        # Recessed high-res shopfront / lobby quad (sits cleanly INSIDE the 3D frame!)
+        # Recessed high-res shopfront / lobby quad (sits strictly above bay_open_z0!)
         if mix_cat and n_gf_bays >= 3 and bi == n_gf_bays - 1:
             slot = "shutter_cat"
         else:
             slot = cycle[bi % len(cycle)]
         su0, sv0, su1, sv1 = SHOP_SLOT_UV[slot]
-        qz0, qz1 = open_z0 + 0.01, open_z1 - fr_t + 0.01
-        qu0, qu1 = u_lo + fr_t - 0.01, u_hi - fr_t + 0.01
+        qz0, qz1 = bay_open_z0 + 0.01, open_z1 - fr_t + 0.01
+        qu0, qu1 = bay_u_lo + fr_t - 0.01, bay_u_hi - fr_t + 0.01
         q_off = -recess + 0.02
         p0 = origin_xy + u_dir * qu0 + n_dir * q_off + up * qz0
         p1 = origin_xy + u_dir * qu1 + n_dir * q_off + up * qz0

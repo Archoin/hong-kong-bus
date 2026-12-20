@@ -68,7 +68,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#2b7a7e",
         "shop_kind": "pharmacy",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "W": {
         "height_m": 4.8,
@@ -80,7 +81,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#2b7a7e",
         "shop_kind": "pharmacy",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "N": {
         "height_m": 4.8,
@@ -91,7 +93,8 @@
         "canopy_depth_m": 1.35,
         "canopy_thick_m": 0.34,
         "canopy_color": "#2b7a7e",
-        "shop_kind": "pharmacy"
+        "shop_kind": "pharmacy",
+        "slope_mode": "flush_plinth"
       }
     }
   },

@@ -69,7 +69,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#363e44",
         "shop_kind": "bakery",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "W": {
         "height_m": 4.4,
@@ -81,7 +82,8 @@
         "canopy_thick_m": 0.32,
         "canopy_color": "#363e44",
         "shop_kind": "bakery",
-        "mix_shutter_cat": true
+        "mix_shutter_cat": true,
+        "slope_mode": "flush_plinth"
       },
       "N": {
         "height_m": 4.4,
@@ -92,7 +94,8 @@
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.32,
         "canopy_color": "#363e44",
-        "shop_kind": "bakery"
+        "shop_kind": "bakery",
+        "slope_mode": "flush_plinth"
       },
       "S": {
         "height_m": 4.4,
@@ -103,7 +106,8 @@
         "canopy_depth_m": 1.2,
         "canopy_thick_m": 0.32,
         "canopy_color": "#363e44",
-        "shop_kind": "bakery"
+        "shop_kind": "bakery",
+        "slope_mode": "flush_plinth"
       }
     }
   },

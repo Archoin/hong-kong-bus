@@ -171,6 +171,7 @@ def main():
     print('grid cells graded %d; move median %.2f p95 %.2f max %.2f m' % (moved.size, np.median(moved), np.percentile(moved, 95), moved.max()))
     before = graded.copy()
     sharpen(graded, core, ground)
+    despike(graded, road, ground)
     # A wall must never cut a drivable centreline (OSM puts some links across a
     # level change): those cells go back to their ramp and are left as ground.
     from shapely.geometry import LineString
@@ -225,6 +226,26 @@ def sharpen(H, core, ground):
         snapped += int(m.sum())
         H[m] = target[m]
     print('sharpened %d smeared step posts' % snapped)
+
+
+def despike(H, road, ground):
+    """Remove isolated single-post survey spikes (earth piles) next to buildings/roads
+    without flattening genuine retaining walls or continuous hillside slopes."""
+    removed = 0
+    for _ in range(2):
+        n0 = np.roll(H, 1, 0); n1 = np.roll(H, -1, 0)
+        n2 = np.roll(H, 1, 1); n3 = np.roll(H, -1, 1)
+        nbrs = np.stack([n0, n1, n2, n3], axis=0)
+        max_nbr = np.max(nbrs, axis=0)
+        med_nbr = np.median(nbrs, axis=0)
+        spike = (~road) & ground & (H - max_nbr > 0.45)
+        spike[0, :] = spike[-1, :] = spike[:, 0] = spike[:, -1] = False
+        n_sp = int(spike.sum())
+        if n_sp == 0:
+            break
+        H[spike] = med_nbr[spike]
+        removed += n_sp
+    print('despiked %d isolated terrain earth-pile posts' % removed)
 
 
 def walls(H, core, road, built, t, write=True):

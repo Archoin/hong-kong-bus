@@ -93,7 +93,8 @@
         "canopy_thick_m": 0.36,
         "canopy_color": "#363a3e",
         "shop_kind": "convenience",
-        "mix_shutter_cat": false
+        "mix_shutter_cat": false,
+        "slope_mode": "arcade_runin"
       },
       "W": {
         "height_m": 4.8,
@@ -105,7 +106,8 @@
         "canopy_thick_m": 0.36,
         "canopy_color": "#363a3e",
         "shop_kind": "convenience",
-        "mix_shutter_cat": false
+        "mix_shutter_cat": false,
+        "slope_mode": "arcade_runin"
       },
       "N": {
         "height_m": 4.8,
@@ -116,7 +118,8 @@
         "canopy_depth_m": 1.35,
         "canopy_thick_m": 0.36,
         "canopy_color": "#363a3e",
-        "shop_kind": "convenience"
+        "shop_kind": "convenience",
+        "slope_mode": "arcade_runin"
       },
       "S": {
         "height_m": 4.8,
@@ -127,7 +130,8 @@
         "canopy_depth_m": 1.35,
         "canopy_thick_m": 0.36,
         "canopy_color": "#363a3e",
-        "shop_kind": "convenience"
+        "shop_kind": "convenience",
+        "slope_mode": "arcade_runin"
       }
     }
   },
