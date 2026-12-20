@@ -729,10 +729,10 @@ def _build_ground_floor_3d(
         else:
             faces_road = False
 
-        sidewalk_d = max(0.0, min(2.4, d_curb - 0.18)) if (faces_road and d_curb < 5.5) else 0.0
+        sidewalk_d = max(0.0, min(2.6, d_curb - 0.14)) if (faces_road and d_curb < 6.0) else 0.0
         at_street_level = abs(z_base_world - ty_mid) <= 1.8
         bay_u_lo, bay_u_hi = u_lo, u_hi
-        pl_bot = min(z_base_world, ty_downhill - 0.45)
+        pl_bot = min(z_base_world, ty_downhill - 1.20)
 
         if slope_mode == "stepped_terrace" and sidewalk_d >= 0.70 and at_street_level and terrain_fn is not None:
             # Option B + B1: curb-aware midpoint-level stepped terrace anchored to actual street height (ty_mid + 0.12)
@@ -781,10 +781,10 @@ def _build_ground_floor_3d(
             prev_terrace_z = tz
             bay_open_z0 = max(open_z0, tz + 0.04)
         else:
-            # Option A / C: paved pedestrian sidewalk slab up to the kerb ONLY when at street level
-            if sidewalk_d >= 0.65 and at_street_level and terrain_fn is not None:
+            # Option A / C: paved pedestrian sidewalk slab up to the kerb whenever at street level
+            if sidewalk_d >= 0.45 and at_street_level and terrain_fn is not None:
                 sw_z = ty_mid + 0.14
-                sw_h = max(0.24, sw_z - pl_bot)
+                sw_h = max(0.30, sw_z - pl_bot)
                 pt_sw = origin_xy + u_dir * u_mid + up * (pl_bot + sw_h * 0.5) + n_dir * (sidewalk_d * 0.5)
                 pave_wb.add_box(pt_sw, u_dir, n_dir, ow + col_w, sidewalk_d, sw_h, pave_rgba, uv_tile_u=1.8, uv_tile_v=1.8)
                 pt_kb = origin_xy + u_dir * u_mid + up * (pl_bot + sw_h * 0.5) + n_dir * (sidewalk_d + 0.08)
