@@ -416,7 +416,7 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 		for _w in 20:
 			await process_frame
 
-	var record_street_passes := func(start_idx: int) -> int:
+	var record_street_passes := func(start_idx: int, look_y_override: float = INF) -> int:
 		var idx := start_idx
 		for sp in passes:
 			var pts: Array = sp["pts"]
@@ -425,6 +425,8 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 			var look_up: float = minf(4.2, float(sp.get("look_up", 3.5)))
 			if block_name == "block_-1_-3":
 				look_up = 6.5
+			if look_y_override < INF:
+				look_up = look_y_override
 			var fwd_dist: float = float(sp.get("fwd", 26.0))
 			var inward_dist: float = float(sp.get("inward", 20.0))
 
@@ -466,12 +468,16 @@ func record_one(block_name: String, cam: Camera3D, render, anchor: Node3D):
 	render.clear_optics_override()
 	cam.fov = 64.0
 	await settle_time.call(14.5)
-	frame_idx = await record_street_passes.call(frame_idx)
+	frame_idx = await record_street_passes.call(frame_idx, INF)
 	print("SEG1_DONE day_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
+
+	# --- Segment 1b: Daytime Street-Level Ground/Kerb Seam Pass (camera tilted downward) ---
+	frame_idx = await record_street_passes.call(frame_idx, -2.2)
+	print("SEG1B_DONE day_street_low block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 2: Nighttime Street-Level Review (All Street-Facing Sides, calm ~14 m/s) ---
 	await settle_time.call(21.5)
-	frame_idx = await record_street_passes.call(frame_idx)
+	frame_idx = await record_street_passes.call(frame_idx, INF)
 	print("SEG2_DONE night_street block=", block_name, " frames=", frame_idx, " elapsed_ms=", Time.get_ticks_msec() - t_start)
 
 	# --- Segment 3: Calm, Crisp Top-Down 360° Orbit (8 s Day + 6 s Night, unblurred) ---
