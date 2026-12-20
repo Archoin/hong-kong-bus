@@ -43,6 +43,7 @@ func run_capture():
 	var manifest_path := ""
 	var out_sub := "streetview_matched"
 	var mute_neighbors := true
+	var csdi_obj_path := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():
@@ -51,6 +52,9 @@ func run_capture():
 			i += 2
 		elif args[i] == "--out" and i + 1 < args.size():
 			out_sub = args[i + 1]
+			i += 2
+		elif args[i] == "--csdi-roads" and i + 1 < args.size():
+			csdi_obj_path = args[i + 1]
 			i += 2
 		elif args[i] == "--no-mute":
 			mute_neighbors = false
@@ -96,6 +100,15 @@ func run_capture():
 	var world: Node3D = load("res://scenes/district.tscn").instantiate()
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	world.add_child(blocks)
+	if not csdi_obj_path.is_empty():
+		var res_p := csdi_obj_path if csdi_obj_path.begins_with("res://") else ("res://" + csdi_obj_path)
+		var mesh_res = load(res_p)
+		if mesh_res != null:
+			var mi := MeshInstance3D.new()
+			mi.name = "CSDI_Roads_Overlay"
+			mi.mesh = mesh_res
+			world.add_child(mi)
+			print("LOADED_CSDI_ROADS ", res_p)
 	root_win.add_child(world)
 
 	var env_node: WorldEnvironment = world.find_children("*", "WorldEnvironment", true, false)[0]
@@ -175,6 +188,9 @@ func run_capture():
 		var ref_rel := ref_img
 		if ref_rel.begins_with("captures/facade_review/%s/" % block_name):
 			ref_rel = "../" + ref_rel.substr(("captures/facade_review/%s/" % block_name).length())
+		elif not ref_rel.begins_with("/") and not ref_rel.begins_with("http") and not ref_rel.is_empty():
+			# Path is relative to repo root; out_dir is captures/facade_review/<block>/<out_sub>/ (4 levels deep)
+			ref_rel = "../../../../" + ref_rel
 		var ref_tag := "<div class='missing'>No Street View image recorded</div>"
 		if not ref_img.is_empty():
 			ref_tag = "<img src='%s' alt='Google Street View %s'>" % [ref_rel, label]
