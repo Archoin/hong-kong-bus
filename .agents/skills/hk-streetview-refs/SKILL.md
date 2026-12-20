@@ -7,9 +7,21 @@ description: Compute exact WGS84 coordinates and capture real Google Street View
 
 Per [AGENTS.md](../../../AGENTS.md), **find and inspect real Hong Kong references before designing or reviewing** any block frontage, sidewalk, kerb, retaining wall, or facade. Do not rely on generic district photos or memory when the exact block coordinates are right inside the repo.
 
-## 1. Compute exact Street View URLs from `block_*.json`
+## 1. Automated (preferred): `fetch_block_streetview.py`
 
-Run the helper script (uses `ORIGIN = (114.1515, 22.2858)` from `tools/city/underpass.py` and Godot's `+Z = South` convention):
+With `GOOGLE_MAPS_API_KEY` set in your shell env (never commit it!), one command finds actual named vehicle carriageways around `<block>` in `assets/map_data/district.json`, queries the free Street View Metadata API (`source=outdoor`), downloads clean UI-free 16:9 Street View Static API images matched to Godot's vertical FOV (`65°` vertical → `~98°` horizontal), and writes `captures/facade_review/<block>/streetview_shots.json`:
+
+```bash
+python3 tools/city/facades/fetch_block_streetview.py <block> --max-shots 4
+# Or re-fetch clean API images for an existing manifest:
+python3 tools/city/facades/fetch_block_streetview.py <block> --refresh-manifest
+```
+
+Then immediately run the matched Godot capture (Step 3 below) — **100% automatic, zero browser subagent needed**.
+
+## 2. Fallback (no API key): `get_block_streetview_urls.py` + `browser` subagent
+
+If `GOOGLE_MAPS_API_KEY` is unavailable, compute URLs manually:
 
 ```bash
 python3 tools/city/facades/get_block_streetview_urls.py block_-1_1
@@ -17,20 +29,10 @@ python3 tools/city/facades/get_block_streetview_urls.py block_-1_1
 python3 tools/city/facades/get_block_streetview_urls.py block_-1_1 --edge-offset 45 --json
 ```
 
-This outputs:
-- Exact block center `(lat, lon)`
-- N / S / E / W street-edge Google Street View panorama URLs looking inward at the block
-- Top building `(lat, lon)` viewpoints for tall/hero podiums
-
-## 2. Capture panoramas with the `browser` subagent
-
 Invoke the `browser` subagent (`Model: "flash"`) with the generated Street View URLs:
 - Wait for each panorama to finish loading (do **not** bypass any CAPTCHA/anti-bot check — if blocked, stop and report `BLOCKED`).
-- Save a screenshot for each frontage into your sandbox, and record:
-  - Displayed street name / address label
-  - Capture date shown by Google Maps (e.g. `Feb 2024`)
-  - Exact snapped coordinates (Street View may snap to an adjacent alley/lane — always verify visually that you are on the main street!)
-  - Concrete visual details: sidewalk width & paving material (brick/stone/concrete), kerb height, railing presence & placement, podium cladding material & roughness (matte mosaic tile vs stone vs glass), doorway steps, signage placement, retaining walls, and pipes/awnings.
+- Verify it landed on the **official vehicle carriageway** (not a back alley, pedestrian stair, or off-road user photosphere!).
+- Record the displayed street label, capture date, and exact snapped `lat, lon` from the URL bar.
 
 ## 3. MANDATORY: Capture exact camera-matched in-game renders & compare side-by-side
 
