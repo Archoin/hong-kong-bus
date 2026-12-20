@@ -25,12 +25,32 @@ import json
 import math
 import os
 import re
+import shutil
+import sqlite3
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+CACHE_DB = ROOT / "tools/source/city/streetview_db/cache.sqlite"
 META_URL = "https://maps.googleapis.com/maps/api/streetview/metadata"
+
+
+def _lookup_cached_image(pano_id: str, heading: float, pitch: float, hfov: int, size: str) -> Path | None:
+    if not CACHE_DB.exists() or not pano_id:
+        return None
+    try:
+        con = sqlite3.connect(CACHE_DB)
+        row = con.execute(
+            "SELECT image_path FROM images WHERE pano_id=? AND ABS(heading-?)<1.0 AND ABS(pitch-?)<1.0 AND hfov=? AND size=?",
+            (pano_id, heading, pitch, hfov, size),
+        ).fetchone()
+        con.close()
+        if row and (ROOT / row[0]).exists():
+            return ROOT / row[0]
+    except Exception:
+        pass
+    return None
 IMG_URL = "https://maps.googleapis.com/maps/api/streetview"
 GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode/json"
 
@@ -163,18 +183,23 @@ def main() -> int:
             img_name = f"gsv_api_{s['id']}.jpg"
             img_p = refs_dir / img_name
             if not args.dry_run:
-                iq = urllib.parse.urlencode({
-                    "size": args.size,
-                    "pano": pano_id,
-                    "heading": heading,
-                    "pitch": pitch,
-                    "fov": hfov,
-                    "source": "outdoor",
-                    "key": api_key,
-                })
-                img_bytes = _http_bytes(f"{IMG_URL}?{iq}")
-                img_p.write_bytes(img_bytes)
-                print(f"FETCHED {s['id']} -> {img_p.relative_to(ROOT)} ({len(img_bytes)//1024} KB, date={cdate}, pano={pano_id})")
+                cached = _lookup_cached_image(pano_id, heading, pitch, hfov, args.size)
+                if cached is not None:
+                    shutil.copy2(cached, img_p)
+                    print(f"CACHE_HIT {s['id']} -> {img_p.relative_to(ROOT)} (from {cached.relative_to(ROOT)})")
+                else:
+                    iq = urllib.parse.urlencode({
+                        "size": args.size,
+                        "pano": pano_id,
+                        "heading": heading,
+                        "pitch": pitch,
+                        "fov": hfov,
+                        "source": "outdoor",
+                        "key": api_key,
+                    })
+                    img_bytes = _http_bytes(f"{IMG_URL}?{iq}")
+                    img_p.write_bytes(img_bytes)
+                    print(f"FETCHED {s['id']} -> {img_p.relative_to(ROOT)} ({len(img_bytes)//1024} KB, date={cdate}, pano={pano_id})")
                 ns = dict(s)
                 ns["lat"] = round(slat, 7)
                 ns["lon"] = round(slon, 7)

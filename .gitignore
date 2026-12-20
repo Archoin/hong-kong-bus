@@ -12,6 +12,8 @@ builds/
 tools/map_source/landsd/extracted/
 # Local textured LandsD GLTF reference cache (reference only, never committed or shipped)
 tools/map_source/landsd/ref_textured/
+# Local Google Street View reference image & SQLite quota cache (reference only, never committed or shipped)
+tools/source/city/streetview_db/
 
 # Python city build intermediates
 **/__pycache__/

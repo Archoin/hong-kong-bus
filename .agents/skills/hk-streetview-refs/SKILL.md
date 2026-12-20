@@ -1,79 +1,66 @@
 ---
 name: hk-streetview-refs
-description: Compute exact WGS84 coordinates and capture real Google Street View reference panoramas for any Hong Kong city block before designing, rebuilding, or QA-reviewing its streets, sidewalks, slopes, and facades.
+description: Build a local, quota-aware Google Street View (+ optional Places/Geocoding) database for any Hong Kong city block (100-200 carriageway images cached in SQLite), annotate shopfronts/signs/ads/kerbs for fictional replacement, and run mandatory exact camera-matched in-game vs Street View comparisons.
 ---
 
-# Hong Kong Exact-Coordinate Street View References
+# Hong Kong Street View Local DB & Exact-Match Verification Workflow
 
-Per [AGENTS.md](../../../AGENTS.md), **find and inspect real Hong Kong references before designing or reviewing** any block frontage, sidewalk, kerb, retaining wall, or facade. Do not rely on generic district photos or memory when the exact block coordinates are right inside the repo.
+Per [AGENTS.md](../../../AGENTS.md), **find and inspect real Hong Kong references before designing, rebuilding, or reviewing** any block. This skill defines the repeatable, quota-aware pipeline for every block.
 
-## 1. Automated (preferred): `fetch_block_streetview.py`
+## End-to-End 5-Step Workflow
 
-With `GOOGLE_MAPS_API_KEY` set in your shell env (never commit it!), one command finds actual named vehicle carriageways around `<block>` in `assets/map_data/district.json`, queries the free Street View Metadata API (`source=outdoor`), downloads clean UI-free 16:9 Street View Static API images matched to Godot's vertical FOV (`65°` vertical → `~98°` horizontal), and writes `captures/facade_review/<block>/streetview_shots.json`:
+### Step 1: Build the local Street View database (100–200 carriageway images/block)
 
-```bash
-python3 tools/city/facades/fetch_block_streetview.py <block> --max-shots 4
-# Or re-fetch clean API images for an existing manifest:
-python3 tools/city/facades/fetch_block_streetview.py <block> --refresh-manifest
-```
-
-Then immediately run the matched Godot capture (Step 3 below) — **100% automatic, zero browser subagent needed**.
-
-## 2. Fallback (no API key): `get_block_streetview_urls.py` + `browser` subagent
-
-If `GOOGLE_MAPS_API_KEY` is unavailable, compute URLs manually:
+Requires `GOOGLE_MAPS_API_KEY` in your shell env (never commit it). All images and metadata are cached locally in `tools/source/city/streetview_db/` (gitignored) with a shared `cache.sqlite` ledger so neighboring blocks **never re-download the same view** and monthly usage stays under the `10,000` free quota.
 
 ```bash
-python3 tools/city/facades/get_block_streetview_urls.py block_-1_1
-# Or structured JSON:
-python3 tools/city/facades/get_block_streetview_urls.py block_-1_1 --edge-offset 45 --json
+# Always preview first (FREE Metadata API only — prints pano count, cache hits & quota):
+python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --dry-run
+
+# Download 120 official outdoor carriageway images + auto-export 6 matched QA shots:
+python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --export-shots-json 6
+
+# Optional: enrich with Geocoding street addresses & Places API (New) trade categories (ref only):
+python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --with-geocode --with-places --export-shots-json 6
 ```
 
-Invoke the `browser` subagent (`Model: "flash"`) with the generated Street View URLs:
-- Wait for each panorama to finish loading (do **not** bypass any CAPTCHA/anti-bot check — if blocked, stop and report `BLOCKED`).
-- Verify it landed on the **official vehicle carriageway** (not a back alley, pedestrian stair, or off-road user photosphere!).
-- Record the displayed street label, capture date, and exact snapped `lat, lon` from the URL bar.
+Each image is saved with full metadata in `tools/source/city/streetview_db/<block>/manifest.json`:
+`pano_id`, `lat`, `lon`, `godot_x`, `godot_z`, `heading`, `pitch`, `vfov`, `hfov`, `size`, `eye_height_m`, `capture_date`, `road_name`, `road_width_m`, and optional `address`.
 
-## 3. MANDATORY: Capture exact camera-matched in-game renders & compare side-by-side
+### Step 2: Annotate shopfronts, signs, ad panels & street interfaces
 
-Every future block review report **MUST** include side-by-side comparisons pairing each Google Street View capture with an in-game Godot screenshot taken at the **exact same `(lat, lon, heading, pitch, fov)`**. Never compare Street View against an arbitrary/unaligned orbit or QA camera.
+```bash
+python3 tools/city/facades/streetview_annotations.py scaffold <block>
+# Fill observations in tools/source/city/streetview_db/<block>/annotations.json
+python3 tools/city/facades/streetview_annotations.py validate <block>
+```
 
-1. Record the snapped Street View viewpoints in `captures/facade_review/<block>/streetview_shots.json`:
-   ```json
-   {
-     "block": "block_-1_1",
-     "origin_latlon": [22.2858, 114.1515],
-     "shots": [
-       {
-         "id": "hollywood_rd_110",
-         "label": "110 Hollywood Rd",
-         "capture_date": "2024-02",
-         "lat": 22.2839271,
-         "lon": 114.1510154,
-         "heading": 0.0,
-         "pitch": 0.0,
-         "fov": 65.0,
-         "eye_height_m": 2.5,
-         "ref_image": "captures/facade_review/<block>/street_refs/gsv_hollywood_rd_110_2024_02.png"
-       }
-     ]
-   }
-   ```
-   Use `extra_height_m` only when a Street View trekker/panorama sits elevated above road level (e.g. a stepped lane).
+For each visible frontage feature, record approximate `est_width_m`, `est_height_m`, `est_z0_m`, sidewalk width/paving (`grey_stone_slab` / `red_brick` / `concrete`), kerb railing presence, and slope mode — and map replacements strictly to:
+- **Storefronts:** `shop_kind` in `.agents/skills/hk-comical-shopfronts/SKILL.md`
+- **Signs:** fictional brands from `docs/BRAND_ALTERNATIVES.md` (never ship real trademarks from Street View or Places API!)
+- **Ad panels / billboards:** `kind: "placeholder"` (`hk_ads_placeholder_albedo.png`, `"Ads to be added / 廣告位招租"`)
 
-2. Run the matched-camera Godot capture script (do **not** pass `--headless`):
-   ```bash
-   /Applications/Godot.app/Contents/MacOS/Godot --path . \
-     --script tools/city/facades/capture_matched_streetview.gd -- <block>
-   ```
-   This saves `<id>_game.png` and auto-generates `captures/facade_review/<block>/streetview_matched/streetview_comparison.html` with side-by-side **Google Street View vs Matched In-Game Render** cards.
+### Step 3: Rebuild `<block>` using the annotations
 
-3. Inspect `streetview_comparison.html` and link it from the block's Gate 4 / defect / fix-status report before presenting the block for human Gate 5 sign-off.
-   - Keep real commercial marks in **reference material only** — fictionalize all built signage using `docs/BRAND_ALTERNATIVES.md`, and use `hk_ads_placeholder_albedo.png` (`"Ads to be added / 廣告位招租"`) for placeholder ad bays.
-   - Copy verified screenshots into `captures/facade_review/<block>/street_refs/` and `chmod 644` them.
+Update `tools/source/city/facades/<BID>.json` specs to match the documented frontage layout, materials (e.g. matte mosaic tile vs stone vs brick), signage positions, ad panels, and continuous sidewalk/kerb interfaces, then run `block_pipeline.py build <block>`.
 
-## Quick checks when reviewing Street View snaps
+### Step 4 (MANDATORY): Exact camera-matched Street View vs In-Game comparison
 
-- If Google snaps into a back alley (e.g. Kwai Wa Lane behind Queen's Rd Central), note it explicitly and shift the viewpoint slightly onto the main road carriageway.
-- Combine daytime Street View captures with at least one verified night photo (e.g. Wikimedia Commons) before claiming accurate night window/signage lighting.
-- Check for rooftop clutter separately (aerial / Wikimedia Commons) since Street View does not see roofs.
+Render in-game Godot screenshots using the **exact same `(lat, lon, heading, pitch, fov)`** from `captures/facade_review/<block>/streetview_shots.json` (do **not** pass `--headless`):
+
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --path . \
+  --script tools/city/facades/capture_matched_streetview.gd -- <block>
+```
+
+This outputs `<id>_game.png` and `captures/facade_review/<block>/streetview_matched/streetview_comparison.html`. Embed or link these exact matched pairs inside the block's main defect / fix-status HTML report — **never** compare Street View against arbitrary/unaligned orbit shots.
+
+### Step 5: Human Gate 5 review
+
+Inspect every matched pair side-by-side (plus `SEG1` / `SEG1B` kerb-seam orbit frames). Fix mismatches until the geometry, sidewalks, kerbs, materials, shopfronts, and signs align cleanly with real Hong Kong.
+
+## Utility scripts & fallback
+
+- **Cache-first quick fetch:** `tools/city/facades/fetch_block_streetview.py <block> --refresh-manifest` checks `tools/source/city/streetview_db/cache.sqlite` first before calling the Static API.
+- **No API key fallback:** `tools/city/facades/get_block_streetview_urls.py <block>` prints Google Maps URLs to inspect via the `browser` subagent (verify official vehicle carriageway snaps — never alleys/stairs/user photospheres).
+- **Non-street context:** Combine Street View with verified night photos (Wikimedia Commons) for night lighting and aerial/rooftop photos for rooftop equipment.
