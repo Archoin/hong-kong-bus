@@ -4,20 +4,20 @@
   "textured": false,
   "has_3d_stairs": true,
   "polygons_baked": 67,
-  "pedestrian_slope_polys": 38,
-  "pedestrian_stair_polys": 11,
-  "stair_steps_total": 232,
-  "stair_grade_threshold": 0.16,
+  "pedestrian_slope_polys": 34,
+  "pedestrian_stair_polys": 15,
+  "stair_steps_total": 295,
+  "stair_grade_threshold": 0.14,
   "kerb_height_m": 0.15,
-  "vertices": 35438,
-  "triangles": 22706,
+  "vertices": 36814,
+  "triangles": 23826,
   "triangles_by_material": {
     "cw_asphalt": 2823,
-    "fw_clay_brick": 1727,
-    "fw_stone_slab": 765,
+    "fw_clay_brick": 1333,
+    "fw_stone_slab": 587,
     "lane_concrete": 38,
-    "kerb_granite": 10216,
-    "stairs_granite": 1013,
-    "riser_shadow": 6124
+    "kerb_granite": 7896,
+    "stairs_granite": 1713,
+    "riser_shadow": 9436
   }
 }

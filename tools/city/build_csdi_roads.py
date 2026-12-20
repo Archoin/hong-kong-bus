@@ -106,7 +106,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("block", help="Block name, e.g. block_-1_1")
     ap.add_argument("--kerb-height", type=float, default=0.15, help="Raised footway kerb height (m, default: 0.15)")
-    ap.add_argument("--stair-grade", type=float, default=0.16, help="Min slope (rise/run) for 3D stepped stairs (default: 0.16)")
+    ap.add_argument("--stair-grade", type=float, default=0.14, help="Min slope (rise/run) for 3D stepped stairs (default: 0.14)")
     args = ap.parse_args()
 
     out_dir = ROOT / "assets/city/csdi_roads"
@@ -215,7 +215,7 @@ def main() -> int:
             build_3d_stairs = (
                 ft in (2, 6)
                 and rise >= 0.65
-                and ((grade >= args.stair_grade) or (rise >= 1.2 and span_s <= 28.0))
+                and ((grade >= args.stair_grade) or (rise >= 1.2 and span_s <= 45.0))
             )
 
             if build_3d_stairs:
