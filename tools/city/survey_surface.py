@@ -72,6 +72,7 @@ class SurveyRaster:
         if np.isnan(self.h).all():
             raise SystemExit(f'No survey terrain covers {rect}')
         holes = np.isnan(self.h)
+        self.holes = holes.copy()   # nodes the survey did not cover (filled below with the nearest value)
         if holes.any():  # sea / sheet gaps: nearest surveyed value
             _, (ji, ii) = ndimage.distance_transform_edt(holes, return_indices=True)
             self.h = self.h[ji, ii]
@@ -155,6 +156,12 @@ class SurveyRaster:
 
     def sample(self, x, z):
         return self.bilinear(self.h, x, z)
+
+    def hole_at(self, x, z):
+        """True where the nearest raster node had no survey data (its height is filled in)."""
+        i = np.clip(np.rint((np.asarray(x) - self.x0) / self.res).astype(np.int64), 0, self.nx - 1)
+        j = np.clip(np.rint((np.asarray(z) - self.z0) / self.res).astype(np.int64), 0, self.nz - 1)
+        return self.holes[j, i]
 
     def masked_smooth(self, mask: np.ndarray, sigma_m: float, reject_m: float = 0.35, passes: int = 2) -> np.ndarray:
         """Survey smoothed only over `mask` (normalised convolution), with kerbs, wall

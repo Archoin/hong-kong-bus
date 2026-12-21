@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Build one block's carriageway, footway, lane/stair and ground meshes from the survey.
+"""Build carriageway, footway, lane/stair and ground meshes from the survey: per 100 m tile, or per block.
+
+Stage 1 of the city rebuild (docs/CITY_GROUND_STAGE1.md): `build_tile(tile)` builds tile
+block_<i>_<j> (x [100 i, 100 i + 100), z [100 j, 100 j + 100)) over the tile plus a margin, clips every
+triangle to the tile square, and writes assets/city/ground/<tile>.glb (meshes Roads and Ground),
+<tile>_meta.json (with inputs_sha256) and tools/cache/ground_facts/<tile>.npz. Run many with
+tools/city/build_ground.py. Nothing a tile computes depends on where its edge is: polygons come from the
+whole-city file with the overlap priority resolved on whole polygons, lane/stair profiles are fitted per
+whole polygon (the survey raster is extended to hold them, capped at 400 m), every site file near the
+tile is used, and smoothing sees the margin. The legacy CLI below (no --tile) still writes the old
+per-block OBJ outputs for the previews.
 
 Inputs
   * HyD CSDI pavement polygons (LVL 0; FEAT_TYPE 1 carriageway, 2 footway, 6 lane / stair)
@@ -24,20 +34,24 @@ Surfaces
   * Ground: the same survey on a 1 m grid over the block plus --margin, with the pavement
     polygons cut out so the ground can never poke through a road or footway.
 
-Outputs (assets/city/csdi_roads/)
+Legacy outputs (assets/city/csdi_roads/)
   <block>_csdi_roads.obj/.mtl, <block>_survey_ground.obj/.mtl, <block>_csdi_roads_meta.json
 
 Usage:
-  .venv-city/bin/python tools/city/build_csdi_roads.py block_-1_1
+  .venv-city/bin/python tools/city/build_csdi_roads.py block_-1_1          # legacy OBJ outputs
+  .venv-city/bin/python tools/city/build_csdi_roads.py block_-1_1 --tile   # stage 1 tile outputs
 Data: CSDI HyD pavement polygons; Lands Department 3D Visualisation Map terrain, via DATA.GOV.HK.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
+import struct
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import shapely
@@ -48,6 +62,7 @@ from shapely.ops import unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from survey_surface import SurveyRaster  # noqa: E402
 from site_features import MATERIALS as SITE_MATERIALS, SiteFeatures  # noqa: E402
+from ground_facts import tile_rect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -83,6 +98,9 @@ class Mesh:
         self.verts: list[tuple[float, float, float]] = []
         self.index: dict[tuple[str, int, int, int], int] = {}
         self.tris: dict[str, list[tuple[int, int, int]]] = {m: [] for m in materials}
+        # Ground-facts class of every triangle (parallel to tris); builders set `cur` before emitting.
+        self.cls: dict[str, list[int]] = {m: [] for m in materials}
+        self.cur = 0
 
     def v(self, mat: str, x: float, y: float, z: float) -> int:
         key = (mat, round(x * 1000), round(y * 1000), round(z * 1000))
@@ -103,6 +121,7 @@ class Mesh:
         if (ny < 0) == up:
             p1, p2 = p2, p1
         self.tris[mat].append((self.v(mat, *p0), self.v(mat, *p1), self.v(mat, *p2)))
+        self.cls[mat].append(self.cur)
 
     def wall(self, mat: str, a, b, ya_top, yb_top, ya_bot, yb_bot, out_x: float, out_z: float) -> None:
         """Vertical quad on segment a-b (xz), facing the horizontal direction (out_x, out_z)."""
@@ -119,11 +138,13 @@ class Mesh:
             p0, p1, p2, p3 = p1, p0, p3, p2
         for q0, q1, q2 in ((p0, p1, p2), (p0, p2, p3)):
             self.tris[mat].append((self.v(mat, *q0), self.v(mat, *q1), self.v(mat, *q2)))
+            self.cls[mat].append(self.cur)
 
     def quad(self, mat: str, p0, p1, p2, p3) -> None:
         """Quad as given: counter-clockwise seen from the side it faces."""
         a, b, c, d = (self.v(mat, *p) for p in (p0, p1, p2, p3))
         self.tris[mat] += [(a, b, c), (a, c, d)]
+        self.cls[mat] += [self.cur, self.cur]
 
     def _normals(self, faces: np.ndarray) -> np.ndarray:
         """Per-corner normals: area-weighted average of the faces around each vertex that lie
@@ -152,6 +173,21 @@ class Mesh:
         out = np.empty_like(acc)
         out[order] = acc
         return out.reshape(-1, 3, 3)
+
+    def arrays(self):
+        """{material: (triangles (n,3,3) xyz, corner normals (n,3,3), class codes (n,))}."""
+        mats = [m for m, tl in self.tris.items() if tl]
+        if not mats:
+            return {}
+        faces = np.array([t for m in mats for t in self.tris[m]], dtype=np.int64)
+        corner_n = self._normals(faces)
+        V = np.asarray(self.verts, float)
+        out, k = {}, 0
+        for m in mats:
+            n = len(self.tris[m])
+            out[m] = (V[faces[k:k + n] - 1], corner_n[k:k + n], np.array(self.cls[m], np.uint8))
+            k += n
+        return out
 
     def write(self, obj_p: Path, mtl_p: Path, colors: dict, name: str) -> int:
         lines = [f"newmtl {m}\nKd {r:.3f} {g:.3f} {b:.3f}\nKs 0.02 0.02 0.02\nNs 6.0\nd 1.0\n\n"
@@ -212,7 +248,13 @@ def _triangles(pieces) -> list[list[tuple[float, float]]]:
     return out
 
 
-def _grid_pieces(poly, cell: float):
+def _grid_pieces(poly, cell: float, win=None):
+    """Pieces of poly on an absolute `cell` grid. `win` (x0, z0, x1, z1) restricts the cells; the
+    window must lie on the grid so a clipped polygon gives the same pieces as an unclipped one."""
+    if win is not None:
+        poly = poly.intersection(box(*win))
+        if poly.is_empty:
+            return []
     minx, minz, maxx, maxz = poly.bounds
     xs = np.arange(math.floor(minx / cell) * cell, maxx, cell)
     zs = np.arange(math.floor(minz / cell) * cell, maxz, cell)
@@ -245,6 +287,15 @@ def _boundary_edges(tris_xz) -> list[tuple[tuple[float, float], tuple[float, flo
     return [v for v in count.values() if v is not None]
 
 
+def _slice(R, bounds):
+    """Index slice (rows, cols) of the raster nodes inside bounds (x0, z0, x1, z1)."""
+    i0 = max(int(math.floor((bounds[0] - R.x0) / R.res)) - 1, 0)
+    i1 = min(int(math.ceil((bounds[2] - R.x0) / R.res)) + 2, R.nx)
+    j0 = max(int(math.floor((bounds[1] - R.z0) / R.res)) - 1, 0)
+    j1 = min(int(math.ceil((bounds[3] - R.z0) / R.res)) + 2, R.nz)
+    return slice(j0, j1), slice(i0, i1)
+
+
 # ---------------------------------------------------------------------------------------------
 # Lane / stair profile model
 # ---------------------------------------------------------------------------------------------
@@ -254,9 +305,11 @@ class LaneModel:
         self.mean = P.mean(0)
         _, _, vt = np.linalg.svd(P - self.mean, full_matrices=False)
         self.ax = vt[0]
-        inside = shapely.contains_xy(poly, X, Z)
-        sx = (X[inside] - self.mean[0]) * self.ax[0] + (Z[inside] - self.mean[1]) * self.ax[1]
-        hv = R.h[inside]
+        sl = _slice(R, poly.bounds)
+        Xs, Zs = X[sl], Z[sl]
+        inside = shapely.contains_xy(poly, Xs, Zs)
+        sx = (Xs[inside] - self.mean[0]) * self.ax[0] + (Zs[inside] - self.mean[1]) * self.ax[1]
+        hv = R.h[sl][inside]
         s_proj = (P - self.mean) @ self.ax
         self.s0, self.s1 = float(s_proj.min()), float(s_proj.max())
         bins = np.arange(self.s0, self.s1 + 0.25, 0.25)
@@ -362,88 +415,326 @@ class LaneModel:
 
 
 # ---------------------------------------------------------------------------------------------
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("block", help="Block name, e.g. block_-1_1")
-    ap.add_argument("--kerb-height", type=float, default=0.15, help="Footway kerb above the carriageway (m, default 0.15)")
-    ap.add_argument("--stair-grade", type=float, default=0.20, help="Lane profile grade above which it is a stair flight (default 0.20)")
-    ap.add_argument("--margin", type=float, default=40.0, help="Metres beyond the 100 m block square to build (default 40)")
-    args = ap.parse_args()
+# Inputs: whole-city polygons, site files, hashes
+# ---------------------------------------------------------------------------------------------
+CSDI_DIR = ROOT / "tools/source/city/csdi"
+CITY_GJ = CSDI_DIR / "hyd_pavement_polygons_city.geojson"
+GROUND_DIR = ROOT / "assets/city/ground"
+FACTS_DIR = ROOT / "tools/cache/ground_facts"
+RANK = {1: 0, 2: 1, 6: 2}          # carriageway wins over footway wins over lane
+CODE_FILES = ("build_csdi_roads.py", "survey_surface.py", "site_features.py")
+FACTS_N, FACTS_RES = 201, 0.5      # nodes per side, metres between nodes
+KERB_DIST_CAP = 150.0              # kerb_dist saturates here (polygons farther than this are not read)
+NOT_WALKABLE = ("rail_galvanised",)  # site-feature railings never count as the walkable top surface
+CLS_GROUND, CLS_CARRIAGEWAY, CLS_FOOTWAY, CLS_LANE, CLS_STAIR, CLS_SITE, CLS_NONE = 0, 1, 2, 6, 7, 8, 255
 
-    out_dir = ROOT / "assets/city/csdi_roads"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    gj_p = ROOT / "tools/source/city/csdi" / args.block / "hyd_pavement_polygons.geojson"
-    if not gj_p.exists():
-        raise SystemExit(f"Missing {gj_p}")
-    gj = json.loads(gj_p.read_text(encoding="utf-8"))
-    dist = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
-    proj = dist["projection"]
-    lon0, lat0 = float(proj["origin"][0]), float(proj["origin"][1])
-    mx, mz = float(proj["x_m_per_deg"]), float(proj["z_m_per_deg"])
-    index = json.loads((ROOT / "assets/city/city_index.json").read_text(encoding="utf-8"))
-    blk = next(b for b in index["blocks"] if b["name"] == args.block)
-    cx, cz = float(blk["center"][0]), float(blk["center"][2])
-    half = 50.0 + args.margin
-    rect = (cx - half, cz - half, cx + half, cz + half)
+
+class GroundBuildError(RuntimeError):
+    """A tile cannot be built (no survey, raster too large ...). Reported by build_ground.py."""
+
+
+def _projection():
+    d = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))["projection"]
+    return float(d["origin"][0]), float(d["origin"][1]), float(d["x_m_per_deg"]), float(d["z_m_per_deg"])
+
+
+class PolyStore:
+    """Level-0 CSDI polygons (FEAT_TYPE 1, 2, 6) in game xz. Reads the whole-city file when it exists,
+    otherwise every per-block file, deduplicated by PG_UID in file order (as check_ground does)."""
+
+    def __init__(self):
+        paths = [CITY_GJ] if CITY_GJ.exists() else sorted(CSDI_DIR.glob("*/hyd_pavement_polygons.geojson"))
+        lon0, lat0, mx, mz = _projection()
+        seen: set = set()
+        self.items: list[dict] = []
+        for p in paths:
+            for f in json.loads(p.read_text(encoding="utf-8")).get("features", []):
+                pr = f.get("properties") or {}
+                uid = pr.get("PG_UID") or pr.get("OBJECTID")
+                if uid in seen or int(pr.get("LVL") or 0) != 0:
+                    continue
+                seen.add(uid)
+                ft = int(pr.get("FEAT_TYPE") or 0)
+                if ft not in RANK:
+                    continue
+                g = shapely.transform(shape(f["geometry"]),
+                                      lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
+                g = g.buffer(0)
+                # Pass the polygon through the same overlay step the per-block builder applied (a clip to a box,
+                # here one that always encloses it) so rings start at the same vertex as the legacy build: the
+                # lane model's axis depends on it, and the result is the same whatever tile reads the polygon.
+                g = g.intersection(box(*(np.array(g.bounds) + [-1.0, -1.0, 1.0, 1.0])))
+                self.items.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"),
+                                   "geom": g, "raw": f})
+        self.tree = shapely.STRtree([it["geom"] for it in self.items])
+
+    def query(self, geom) -> list[int]:
+        return sorted(int(i) for i in self.tree.query(geom, predicate="intersects"))
+
+    def raw_json(self, i: int) -> bytes:
+        f = self.items[i]["raw"]
+        return json.dumps({"properties": f.get("properties"), "geometry": f.get("geometry")},
+                          sort_keys=True, separators=(",", ":")).encode()
+
+    def resolve(self, idxs: list[int]) -> list[dict]:
+        """Whole polygons with the overlap priority applied: every polygon loses the parts covered by a
+        polygon of higher rank, or of the same rank earlier in the file. The result depends only on the
+        data, never on the area being built."""
+        out = []
+        for i in idxs:
+            it = self.items[i]
+            g = it["geom"]
+            higher = [self.items[k]["geom"] for k in self.tree.query(g, predicate="intersects")
+                      if (RANK[self.items[k]["ft"]], int(k)) < (RANK[it["ft"]], i)]
+            if higher:
+                g = g.difference(unary_union(higher)).buffer(0)
+            for p in _polys(g):
+                if p.area >= 0.5:
+                    out.append({"ft": it["ft"], "paver": it["paver"], "uid": it["uid"], "poly": p})
+        return out
+
+
+_STORE: PolyStore | None = None
+
+
+def polystore() -> PolyStore:
+    global _STORE
+    if _STORE is None:
+        _STORE = PolyStore()
+    return _STORE
+
+
+def site_bounds_xz(path: Path):
+    """Generous footprint (shapely polygon, game xz) of a site_features.json, read from its frame and
+    its (t, v) coordinates only, so a tile can tell whether a site matters before building it."""
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    fr = spec["frame"]
+    o = np.array(fr["origin_xz"], float)
+    u = np.array(fr["u_xz"], float)
+    u /= np.linalg.norm(u)
+    v = np.array([-u[1], u[0]])
+    pts = [tuple(p) for p in spec["wall"]["face_tv"]] + [tuple(p) for p in spec["plaza_zone_tv"]]
+    pts += [tuple(p) for p in spec["plaza_steps"]["path_tv"]]
+    for sg in spec["stair"]["segments"]:
+        pts += [(sg["t"][0], sg["v"][0]), (sg["t"][1], sg["v"][1])]
+    er = spec["stair"].get("east_railing")
+    if er:
+        pts += [(er["t"][0], er["v"]), (er["t"][1], er["v"])]
+    a = np.array(pts, float)
+    pad = float(spec["plaza_steps"]["run_m"]) + 3.0
+    t0, v0 = a.min(0) - pad
+    t1, v1 = a.max(0) + pad
+    corners = [o + u * t + v * w for t, w in ((t0, v0), (t1, v0), (t1, v1), (t0, v1))]
+    return Polygon(corners)
+
+
+def discover_sites(area):
+    """[(path, footprint polygon)] of every site_features.json whose footprint meets `area`."""
+    out = []
+    for p in sorted(CSDI_DIR.glob("*/site_features.json")):
+        b = site_bounds_xz(p)
+        if b.intersects(area):
+            out.append((p, b))
+    return out
+
+
+def tile_inputs(name: str, margin: float):
+    """(area, sites, feats) for a tile: the build area, the site files used, and the resolved polygons.
+    A site file is used when its footprint meets the build area or any lane polygon that reaches the
+    tile (a lane is built whole, and a site cuts it), so two tiles sharing a lane agree on its shape."""
+    rect = tile_rect(name)
+    area = box(rect[0] - margin, rect[1] - margin, rect[2] + margin, rect[3] + margin)
+    tile_buf = box(*rect).buffer(0.5)
+    store = polystore()
+    feats = store.resolve(store.query(area))
+    lanes = [f["poly"] for f in feats if f["ft"] == 6 and f["poly"].intersects(tile_buf)]
+    sites = discover_sites(unary_union([area] + lanes))
+    if sites:
+        feats = store.resolve(store.query(unary_union([area] + [b for _, b in sites])))
+    return area, sites, feats
+
+
+def _survey_identity():
+    from landsd_index import SHEETS
+    raw = ROOT / "tools/map_source/landsd/raw"
+    out = []
+    for s in sorted(SHEETS):
+        z = raw / f"{s}_GLTF0.zip"
+        out.append([s, z.stat().st_size if z.exists() else None])
+    return out
+
+
+def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stair_grade: float = 0.20) -> str:
+    """sha256 of everything a tile's outputs depend on: the builder code, the level-0 polygons it can
+    read (the build area plus the kerb-distance reach), every site file used, the street-kit layout, the
+    survey sheet files and the parameters."""
+    area, sites, _ = tile_inputs(name, margin)
+    store = polystore()
+    h = hashlib.sha256()
+    here = Path(__file__).resolve().parent
+    for fn in CODE_FILES:
+        h.update(fn.encode() + (here / fn).read_bytes())
+    h.update(json.dumps({"margin": margin, "kerb_height": kerb_height, "stair_grade": stair_grade,
+                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity()}, sort_keys=True).encode())
+    window = unary_union([area.buffer(KERB_DIST_CAP)] + [b for _, b in sites])
+    for i in store.query(window):
+        h.update(store.raw_json(i))
+    for p, _ in sites:
+        h.update(str(p.relative_to(ROOT)).encode() + p.read_bytes())
+    if STREET_LAYOUT.exists():
+        h.update(STREET_LAYOUT.read_bytes())
+    return h.hexdigest()
+
+
+# ---------------------------------------------------------------------------------------------
+# Core: build one area
+# ---------------------------------------------------------------------------------------------
+_LAYOUT_CACHE: dict = {}
+
+
+def _kit_kerbs(cw_edge, accept):
+    """Street-kit kerb segments [x0, z0, x1, z1] that no CSDI carriageway edge supports."""
+    if not STREET_LAYOUT.exists():
+        return None
+    if "layout" not in _LAYOUT_CACHE:
+        _LAYOUT_CACHE["layout"] = json.loads(STREET_LAYOUT.read_text())
+    out = []
+    for cor in _LAYOUT_CACHE["layout"]["corridors"].values():
+        for p, q in cor.get("curb", []):
+            seg = LineString([p, q])
+            if accept(seg):
+                mid = seg.interpolate(0.5, normalized=True)
+                d = cw_edge.distance(mid) if not cw_edge.is_empty else math.inf
+                if d > KIT_KERB_TOL:
+                    out.append([round(float(v), 3) for v in (*p, *q)])
+    return out
+
+
+def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, legacy: bool):
+    """Build the road and ground meshes of one area. legacy=True reproduces the original per-block
+    behaviour (polygons clipped to the area first, the block's own site file only, whole area meshed);
+    legacy=False builds a 100 m tile whose result never depends on where the tile edge is."""
+    ns = SimpleNamespace()
+    lon0, lat0, mx, mz = _projection()
+    if legacy:
+        index = json.loads((ROOT / "assets/city/city_index.json").read_text(encoding="utf-8"))
+        blk = next(b for b in index["blocks"] if b["name"] == name)
+        cx, cz = float(blk["center"][0]), float(blk["center"][2])
+        half = 50.0 + margin
+        rect = (cx - half, cz - half, cx + half, cz + half)
+        tile_r = (cx - 50.0, cz - 50.0, cx + 50.0, cz + 50.0)
+    else:
+        tile_r = tuple(float(v) for v in tile_rect(name))
+        rect = (tile_r[0] - margin, tile_r[1] - margin, tile_r[2] + margin, tile_r[3] + margin)
     area = box(*rect)
+    tile_box = box(*tile_r)
+    tile_buf = tile_box.buffer(0.5)
+    # Road pieces are meshed a few metres beyond the tile (on the cell grid) so edges, faces and normals
+    # at the tile edge see their neighbours; everything is clipped to the tile afterwards.
+    win = None if legacy else (tile_r[0] - 4.0, tile_r[1] - 4.0, tile_r[2] + 4.0, tile_r[3] + 4.0)
+    win_box = None if win is None else box(*win)
+    ns.rect, ns.tile_r = rect, tile_r
 
-    print(f"survey raster for {rect} ...", flush=True)
-    R = SurveyRaster((rect[0] - 4, rect[1] - 4, rect[2] + 4, rect[3] + 4), res=0.25)
+    # ---- site files ------------------------------------------------------------------------
+    if legacy:
+        p = CSDI_DIR / name / "site_features.json"
+        site_list = [(p, site_bounds_xz(p))] if p.exists() else []
+
+    # ---- polygons --------------------------------------------------------------------------
+    if legacy:
+        gj_p = CSDI_DIR / name / "hyd_pavement_polygons.geojson"
+        if not gj_p.exists():
+            raise SystemExit(f"Missing {gj_p}")
+        gj = json.loads(gj_p.read_text(encoding="utf-8"))
+        feats = []
+        for f in gj.get("features", []):
+            pr = f.get("properties") or {}
+            if int(pr.get("LVL") or 0) != 0:
+                continue
+            ft = int(pr.get("FEAT_TYPE") or 0)
+            if ft not in (1, 2, 6):
+                continue
+            g = shapely.transform(shape(f["geometry"]), lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
+            g = g.buffer(0).intersection(area)
+            for p in _polys(g):
+                if p.area >= 0.5:
+                    feats.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"), "poly": p})
+        # Overlapping polygons: carriageway wins over footway wins over lane, so each spot has one surface.
+        taken = None
+        for rank in (1, 2, 6):
+            for fe in [f for f in feats if f["ft"] == rank]:
+                if taken is not None:
+                    fe["poly"] = fe["poly"].difference(taken).buffer(0)
+                taken = fe["poly"] if taken is None else unary_union([taken, fe["poly"]])
+        feats = [dict(f, poly=p) for f in feats for p in _polys(f["poly"]) if p.area >= 0.5]
+        cw_raw = None
+    else:
+        store = polystore()
+        _, site_list, feats = tile_inputs(name, margin)
+        # lanes (stairs) are built whole, so only those that reach the tile are built at all
+        feats = [f for f in feats if f["ft"] != 6 or f["poly"].intersects(tile_buf)]
+        cw_raw = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(KERB_DIST_CAP))
+                              if store.items[i]["ft"] == 1])
+
+    # ---- survey raster: the build area, plus every lane polygon and site in full ------------
+    x0r, z0r, x1r, z1r = rect[0] - 4, rect[1] - 4, rect[2] + 4, rect[3] + 4
+    if not legacy:
+        ext = [f["poly"].bounds for f in feats if f["ft"] == 6] + [b.bounds for _, b in site_list]
+        for b in ext:
+            x0r, z0r = min(x0r, b[0] - 4), min(z0r, b[1] - 4)
+            x1r, z1r = max(x1r, b[2] + 4), max(z1r, b[3] + 4)
+        x0r, z0r = math.floor(x0r / 0.25) * 0.25, math.floor(z0r / 0.25) * 0.25
+        x1r, z1r = math.ceil(x1r / 0.25) * 0.25, math.ceil(z1r / 0.25) * 0.25
+        if max(x1r - x0r, z1r - z0r) > 400.0:
+            raise GroundBuildError(f"{name}: survey raster {x1r - x0r:.0f} x {z1r - z0r:.0f} m needed to hold "
+                                   f"every lane polygon and site in full exceeds the 400 m cap")
+    ns.raster_rect = (x0r, z0r, x1r, z1r)
+    print(f"survey raster for {ns.raster_rect} ...", flush=True)
+    try:
+        R = SurveyRaster(ns.raster_rect, res=0.25)
+    except SystemExit as e:
+        raise GroundBuildError(f"{name}: {e}") from None
     X, Z = R.node_xz()
+    ns.R = R
 
-    # ---- polygons, clipped to the build area -------------------------------------------------
-    feats = []
-    for f in gj.get("features", []):
-        pr = f.get("properties") or {}
-        if int(pr.get("LVL") or 0) != 0:
-            continue
-        ft = int(pr.get("FEAT_TYPE") or 0)
-        if ft not in (1, 2, 6):
-            continue
-        g = shapely.transform(shape(f["geometry"]), lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
-        g = g.buffer(0).intersection(area)
-        for p in _polys(g):
-            if p.area >= 0.5:
-                feats.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"), "poly": p})
-    # Overlapping polygons: carriageway wins over footway wins over lane, so each spot has one surface.
-    taken = None
-    for rank in (1, 2, 6):
-        for fe in [f for f in feats if f["ft"] == rank]:
-            if taken is not None:
-                fe["poly"] = fe["poly"].difference(taken).buffer(0)
-            taken = fe["poly"] if taken is None else unary_union([taken, fe["poly"]])
-    feats = [dict(f, poly=p) for f in feats for p in _polys(f["poly"]) if p.area >= 0.5]
-
-    # Hand-measured walls, flights and plaza steps (site_features.json), cut out of the
-    # polygons they replace so each spot still has exactly one surface.
-    site = None
+    # ---- site features: cut out of the polygons they replace -------------------------------
+    sites, fps = [], []
+    for sp, sb in site_list:
+        site = SiteFeatures(sp, R, LIFT + kerb_height)
+        if legacy:
+            fw = unary_union([f["poly"] for f in feats if f["ft"] == 2])
+        else:
+            fw = unary_union([f["poly"] for f in feats if f["ft"] == 2 and f["poly"].intersects(sb)])
+        fp = site.plan(fw)
+        sites.append((sp, site))
+        fps.append(fp)
+        print(f"site features from {sp.relative_to(ROOT)}: footprint {fp.area:.0f} m2, "
+              f"plaza plane rms {site.zone_rms:.3f} m", flush=True)
     site_fp = None
-    site_p = ROOT / "tools/source/city/csdi" / args.block / "site_features.json"
-    if site_p.exists():
-        site = SiteFeatures(site_p, R, LIFT + args.kerb_height)
-        site_fp = site.plan(unary_union([f["poly"] for f in feats if f["ft"] == 2]))
+    if fps:
+        site_fp = fps[0] if len(fps) == 1 else unary_union(fps)
         feats = [dict(f, poly=p) for f in feats for p in _polys(f["poly"].difference(site_fp).buffer(0)) if p.area >= 0.05]
         shapely.prepare(site_fp)
-        print(f"site features from {site_p.relative_to(ROOT)}: footprint {site_fp.area:.0f} m2, "
-              f"plaza plane rms {site.zone_rms:.3f} m", flush=True)
 
     mask = {ft: np.zeros(X.shape, bool) for ft in (1, 2, 6)}
     for fe in feats:
-        mask[fe["ft"]] |= shapely.contains_xy(fe["poly"], X, Z)
+        sl = _slice(R, fe["poly"].bounds)
+        mask[fe["ft"]][sl] |= shapely.contains_xy(fe["poly"], X[sl], Z[sl])
     cw_field = R.masked_smooth(mask[1], 1.5) if mask[1].any() else R.h
     fw_field = R.masked_smooth(mask[2], 0.75) if mask[2].any() else R.h
-    zone_xz = site.zone_xz.buffer(0.05) if site is not None else None
+    zones = [(s, s.zone_xz.buffer(0.05)) for _, s in sites]
 
     def footway_y(xs, zs):
         """Footway surface: smoothed survey plus kerb, or the fitted plane inside a level zone."""
         xs, zs = np.asarray(xs, float), np.asarray(zs, float)
-        ys = R.bilinear(fw_field, xs, zs) + LIFT + args.kerb_height
-        if zone_xz is not None:
-            inz = shapely.contains_xy(zone_xz, xs, zs)
-            ys = np.where(inz, site.zone_y(xs, zs) + LIFT + args.kerb_height, ys)
+        ys = R.bilinear(fw_field, xs, zs) + LIFT + kerb_height
+        for s, zone in zones:
+            inz = shapely.contains_xy(zone, xs, zs)
+            ys = np.where(inz, s.zone_y(xs, zs) + LIFT + kerb_height, ys)
         return ys
 
     mesh = Mesh(MAT_COLORS)
+    ns.mesh = mesh
     stats = {"carriageway": 0, "footway": 0, "lane": 0, "stair_polys": 0, "flights": 0, "risers": 0,
              "edge_faces": 0, "retaining_wall_m": 0.0}
     lanes_meta = []
@@ -485,11 +776,14 @@ def main() -> int:
 
     for fe in feats:
         ft, poly = fe["ft"], fe["poly"]
+        if win_box is not None and not poly.intersects(win_box):
+            continue
         if ft in (1, 2):
             field = cw_field if ft == 1 else fw_field
-            lift = LIFT + (args.kerb_height if ft == 2 else 0.0)
+            lift = LIFT + (kerb_height if ft == 2 else 0.0)
             mat = "cw_asphalt" if ft == 1 else ("fw_clay_brick" if fe["paver"] == "C" else "fw_stone_slab")
-            pieces = _grid_pieces(_densify(poly, 1.0), 2.0 if ft == 1 else 1.0)
+            mesh.cur = CLS_CARRIAGEWAY if ft == 1 else CLS_FOOTWAY
+            pieces = _grid_pieces(_densify(poly, 1.0), 2.0 if ft == 1 else 1.0, win)
             tris3d = []
             for t in _triangles(pieces):
                 xs = np.array([p[0] for p in t])
@@ -503,7 +797,7 @@ def main() -> int:
             continue
 
         # ---- lane / stair -----------------------------------------------------------------
-        lm = LaneModel(poly, R, X, Z, LIFT + args.kerb_height, args.stair_grade)
+        lm = LaneModel(poly, R, X, Z, LIFT + kerb_height, stair_grade)
         stats["lane"] += 1
         if lm.flights:
             stats["stair_polys"] += 1
@@ -527,18 +821,23 @@ def main() -> int:
                              tuple(lm.mean + lm.ax * s_lo + np.array([tx, tz]) * far)])
             pieces = _polys(dpoly.intersection(strip))
             for piece in pieces:
+                if win_box is not None and not piece.intersects(win_box):
+                    continue
                 sc = float(lm.s_of(*piece.representative_point().coords[0]))
                 f = lm.flight_at(sc)
                 for t in _triangles([piece]):
                     if f is not None:
                         y = lm.tread_y(f, sc)
                         tri = [(p[0], y, p[1]) for p in t]
+                        mesh.cur = CLS_STAIR
                         mesh.tri("stairs_granite", *tri)
                     else:
                         tri = [(p[0], float(lm.ramp_y(lm.s_of(*p))), p[1]) for p in t]
+                        mesh.cur = CLS_LANE
                         mesh.tri("lane_concrete", *tri)
                     tris3d.append(tri)
         # risers / level changes at each cut, across the polygon's width
+        mesh.cur = CLS_LANE
         for s in cuts:
             y_lo, y_hi = lm.y_at(s - 1e-3), lm.y_at(s + 1e-3)
             if abs(y_hi - y_lo) < 0.01:
@@ -551,22 +850,33 @@ def main() -> int:
             ox, oz = (-lm.ax[0], -lm.ax[1]) if y_hi > y_lo else (lm.ax[0], lm.ax[1])
             top, bot = max(y_lo, y_hi), min(y_lo, y_hi)
             for part in parts:
+                if win_box is not None and not part.intersects(win_box):
+                    continue
                 cs = list(part.coords)
                 if len(cs) >= 2:
                     mesh.wall("riser_shadow", cs[0], cs[-1], top, top, bot, bot, ox, oz)
         edge_faces(tris3d, 6)
 
-    site_stats = None
-    if site is not None:
-        site_stats = site.build(mesh, _triangles, footway_y)
-        print(f"  site: {site_stats}", flush=True)
+    site_stats_list = []
+    mesh.cur = CLS_SITE
+    for sp, site in sites:
+        st = site.build(mesh, _triangles, footway_y)
+        print(f"  site: {st}", flush=True)
+        site_stats_list.append({"spec": str(sp.relative_to(ROOT)), **st})
+    mesh.cur = CLS_GROUND
 
     # ---- ground: survey on a 1 m grid, pavement cut out ------------------------------------
     ground = Mesh({"survey_ground": GROUND_COLOR})
-    paved = unary_union([f["poly"] for f in feats] + ([site_fp] if site_fp is not None else [])) if feats else None
+    ns.ground = ground
+    g_rect = rect if legacy else tile_r
+    gbox = box(*g_rect).buffer(1.0)
+    paved_parts = [f["poly"] for f in feats if legacy or f["poly"].intersects(gbox)]
+    if site_fp is not None:
+        paved_parts.append(site_fp)
+    paved = unary_union(paved_parts) if paved_parts else None
     cell = 1.0
-    xs = np.arange(rect[0], rect[2], cell)
-    zs = np.arange(rect[1], rect[3], cell)
+    xs = np.arange(g_rect[0], g_rect[2], cell)
+    zs = np.arange(g_rect[1], g_rect[3], cell)
     GX, GZ = np.meshgrid(xs, zs)
     boxes = shapely.box(GX.ravel(), GZ.ravel(), GX.ravel() + cell, GZ.ravel() + cell)
     if paved is not None:
@@ -603,54 +913,369 @@ def main() -> int:
         ground.tri("survey_ground", *[(t[i][0], float(ys[i]), t[i][1]) for i in range(3)])
 
     # ---- street-kit kerbs that no CSDI carriageway edge supports (hidden by the preview) ----
-    kit_kerbs = None
-    if STREET_LAYOUT.exists():
+    if legacy:
         cw_edge = unary_union([f["poly"] for f in feats if f["ft"] == 1]).boundary
         rbox = box(*rect)
-        kit_kerbs = []
-        for cor in json.loads(STREET_LAYOUT.read_text())["corridors"].values():
-            for p, q in cor.get("curb", []):
-                seg = LineString([p, q])
-                if rbox.contains(seg) and cw_edge.distance(seg.interpolate(0.5, normalized=True)) > KIT_KERB_TOL:
-                    kit_kerbs.append([round(float(v), 3) for v in (*p, *q)])
-        print(f"  street kit: {len(kit_kerbs)} kerbstone segments off every CSDI carriageway edge", flush=True)
+        kit_kerbs = _kit_kerbs(cw_edge, lambda seg: rbox.contains(seg))
+        if kit_kerbs is not None:
+            print(f"  street kit: {len(kit_kerbs)} kerbstone segments off every CSDI carriageway edge", flush=True)
+    else:
+        near = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(5.0))
+                            if store.items[i]["ft"] == 1])
+        cw_edge = near.boundary
+        # a kerb segment belongs to the tile that holds its midpoint (half-open), so none is lost or doubled
+        def mine(seg):
+            m = seg.interpolate(0.5, normalized=True)
+            return tile_r[0] <= m.x < tile_r[2] and tile_r[1] <= m.y < tile_r[3]
+        kit_kerbs = _kit_kerbs(cw_edge, mine)
 
-    # ---- write ------------------------------------------------------------------------------
-    obj_p = out_dir / f"{args.block}_csdi_roads.obj"
-    n_tris = mesh.write(obj_p, out_dir / f"{args.block}_csdi_roads.mtl", MAT_COLORS, args.block)
-    g_obj = out_dir / f"{args.block}_survey_ground.obj"
-    n_ground = ground.write(g_obj, out_dir / f"{args.block}_survey_ground.mtl", {"survey_ground": GROUND_COLOR}, f"{args.block}_ground")
+    ns.feats, ns.stats, ns.lanes_meta = feats, stats, lanes_meta
+    ns.site_stats, ns.sites, ns.kit_kerbs, ns.cw_raw = site_stats_list, sites, kit_kerbs, cw_raw
+    ns.site_list = site_list
+    return ns
+
+
+# ---------------------------------------------------------------------------------------------
+# Clip, GLB, facts
+# ---------------------------------------------------------------------------------------------
+def clip_tris(P, N, C, rect):
+    """Clip triangles (P positions, N corner normals, C class codes) to the rectangle (x0, z0, x1, z1)
+    by splitting them on its edges (Sutherland-Hodgman on each side, then a fan), never dropping or
+    keeping a crossing triangle whole. Vertical faces are clipped the same way. A triangle lying wholly
+    on the upper edge x = x1 or z = z1 is left to the neighbour, which owns that edge as its lower one."""
+    x0, z0, x1, z1 = rect
+    for axis, bound, sign in ((0, x0, 1.0), (0, x1, -1.0), (2, z0, 1.0), (2, z1, -1.0)):
+        if not len(P):
+            break
+        d = sign * (P[:, :, axis] - bound)
+        ins = d >= 0
+        k = ins.sum(1)
+        keep = k == 3
+        outP, outN, outC = [P[keep]], [N[keep]], [C[keep]]
+        newP, newN, newC = [], [], []
+        for t in np.nonzero((k > 0) & (k < 3))[0]:
+            poly = []
+            for a in range(3):
+                b = (a + 1) % 3
+                if d[t, a] >= 0:
+                    poly.append((P[t, a], N[t, a]))
+                if (d[t, a] >= 0) != (d[t, b] >= 0):
+                    s = d[t, a] / (d[t, a] - d[t, b])
+                    pos = P[t, a] + (P[t, b] - P[t, a]) * s
+                    pos[axis] = bound
+                    poly.append((pos, N[t, a] + (N[t, b] - N[t, a]) * s))
+            for q in range(1, len(poly) - 1):
+                newP.append([poly[0][0], poly[q][0], poly[q + 1][0]])
+                newN.append([poly[0][1], poly[q][1], poly[q + 1][1]])
+                newC.append(C[t])
+        if newP:
+            outP.append(np.array(newP))
+            outN.append(np.array(newN))
+            outC.append(np.array(newC, dtype=C.dtype))
+        P, N, C = np.concatenate(outP), np.concatenate(outN), np.concatenate(outC)
+    if not len(P):
+        return P, N, C
+    area2 = np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
+    on_hi = (P[:, :, 0] >= x1 - 1e-9).all(1) | (P[:, :, 2] >= z1 - 1e-9).all(1)
+    ok = (area2 > 2e-8) & ~on_hi
+    n = np.linalg.norm(N, axis=2, keepdims=True)
+    N = np.where(n > 1e-9, N / np.maximum(n, 1e-9), np.array([0.0, 1.0, 0.0]))
+    return P[ok], N[ok], C[ok]
+
+
+def _srgb_to_linear(c):
+    return tuple(float(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4) for v in c)
+
+
+def _indexed(P, N):
+    """Deduplicated vertices (position to 1 mm, normal to 0.001) and triangle indices; collapsed triangles dropped."""
+    pos = np.round(P.reshape(-1, 3) * 1000).astype(np.int64)
+    nrm = np.round(N.reshape(-1, 3) * 1000).astype(np.int64)
+    uniq, inv = np.unique(np.concatenate([pos, nrm], axis=1), axis=0, return_inverse=True)
+    idx = inv.reshape(-1, 3)
+    idx = idx[(idx[:, 0] != idx[:, 1]) & (idx[:, 1] != idx[:, 2]) & (idx[:, 0] != idx[:, 2])]
+    vp = (uniq[:, :3] / 1000.0).astype(np.float32)
+    vn = (uniq[:, 3:] / 1000.0).astype(np.float32)
+    ln = np.linalg.norm(vn, axis=1, keepdims=True)
+    vn = np.where(ln > 1e-6, vn / np.maximum(ln, 1e-6), np.float32([0, 1, 0])).astype(np.float32)
+    return vp, vn, idx.astype(np.uint32).reshape(-1)
+
+
+def write_glb(path: Path, meshes: dict, colors: dict) -> int:
+    """glTF 2.0 binary: one untransformed node per mesh, one primitive per material, PBR metallic 0 /
+    roughness 1, base colour = the sRGB colour converted to the linear value glTF expects.
+    meshes = {"Roads": {material: (P, N)}, "Ground": {...}}. Returns the triangle count."""
+    chunks: list[bytes] = []
+    views, accs, mats, mat_ix, mesh_docs, nodes = [], [], [], {}, [], []
+    total = 0
+
+    def add(blob: bytes, target: int) -> int:
+        off = sum(len(c) for c in chunks)
+        chunks.append(blob)
+        views.append({"buffer": 0, "byteOffset": off, "byteLength": len(blob), "target": target})
+        return len(views) - 1
+
+    for mname, by_mat in meshes.items():
+        prims = []
+        for m, (P, N) in by_mat.items():
+            if not len(P):
+                continue
+            vp, vn, idx = _indexed(P, N)
+            if not len(idx):
+                continue
+            total += len(idx) // 3
+            if m not in mat_ix:
+                mat_ix[m] = len(mats)
+                r, g, b = _srgb_to_linear(colors[m])
+                mats.append({"name": m, "pbrMetallicRoughness": {"baseColorFactor": [r, g, b, 1.0],
+                                                                 "metallicFactor": 0.0, "roughnessFactor": 1.0}})
+            a_pos = len(accs)
+            accs.append({"bufferView": add(vp.tobytes(), 34962), "componentType": 5126, "count": len(vp), "type": "VEC3",
+                         "min": [float(v) for v in vp.min(0)], "max": [float(v) for v in vp.max(0)]})
+            accs.append({"bufferView": add(vn.tobytes(), 34962), "componentType": 5126, "count": len(vn), "type": "VEC3"})
+            accs.append({"bufferView": add(idx.tobytes(), 34963), "componentType": 5125, "count": len(idx), "type": "SCALAR"})
+            prims.append({"attributes": {"POSITION": a_pos, "NORMAL": a_pos + 1}, "indices": a_pos + 2,
+                          "material": mat_ix[m], "mode": 4})
+        if prims:
+            mesh_docs.append({"name": mname, "primitives": prims})
+            nodes.append({"name": mname, "mesh": len(mesh_docs) - 1})
+    blob = b"".join(chunks)
+    blob += b"\0" * (-len(blob) % 4)
+    doc = {"asset": {"version": "2.0", "generator": "tools/city/build_csdi_roads.py"},
+           "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": mesh_docs,
+           "materials": mats, "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
+    js = json.dumps(doc, separators=(",", ":")).encode()
+    js += b" " * (-len(js) % 4)
+    out = struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(blob))
+    out += struct.pack("<II", len(js), 0x4E4F534A) + js + struct.pack("<II", len(blob), 0x004E4942) + blob
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(out)
+    return total
+
+
+def _top_and_class(P, C, x0, z0, n, res, min_up=0.3):
+    """Highest up-facing surface at nodes x0 + i*res, z0 + j*res (same rule as check_ground.raster_top)
+    and the class code of the triangle that gives it. NaN / 255 where nothing covers the node."""
+    h = np.full((n, n), np.nan)
+    c = np.full((n, n), CLS_NONE, np.uint8)
+    if not len(P):
+        return h, c
+    nrm = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
+    up = np.abs(nrm[:, 1]) > min_up * np.maximum(np.linalg.norm(nrm, axis=1), 1e-12)
+    P, C = P[up], C[up]
+    xz = P[:, :, [0, 2]]
+    lo = np.maximum(np.floor((xz.min(1) - [x0, z0]) / res).astype(np.int64), 0)
+    hi = np.minimum(np.ceil((xz.max(1) - [x0, z0]) / res).astype(np.int64), n - 1)
+    w = np.maximum(hi[:, 0] - lo[:, 0] + 1, 0)
+    d = np.maximum(hi[:, 1] - lo[:, 1] + 1, 0)
+    counts = w * d
+    cells, ys, cs = [], [], []
+    start = 0
+    while start < len(P):
+        stop = start + max(1, int(np.searchsorted(np.cumsum(counts[start:]), 3_000_000)))
+        sel = np.arange(start, stop)
+        start = stop
+        cnt = counts[sel]
+        if cnt.sum() == 0:
+            continue
+        tid = np.repeat(sel, cnt)
+        k = np.arange(cnt.sum()) - np.repeat(np.cumsum(cnt) - cnt, cnt)
+        ii = lo[tid, 0] + k % w[tid]
+        jj = lo[tid, 1] + k // w[tid]
+        px, pz = x0 + ii * res, z0 + jj * res
+        a, b, cc = xz[tid, 0], xz[tid, 1], xz[tid, 2]
+        v0x, v0z = b[:, 0] - a[:, 0], b[:, 1] - a[:, 1]
+        v1x, v1z = cc[:, 0] - a[:, 0], cc[:, 1] - a[:, 1]
+        v2x, v2z = px - a[:, 0], pz - a[:, 1]
+        den = v0x * v1z - v1x * v0z
+        ok = np.abs(den) > 1e-12
+        den = np.where(ok, den, 1.0)
+        l1 = (v2x * v1z - v1x * v2z) / den
+        l2 = (v0x * v2z - v2x * v0z) / den
+        l0 = 1.0 - l1 - l2
+        ins = ok & (l0 >= -1e-7) & (l1 >= -1e-7) & (l2 >= -1e-7)
+        y = P[tid, 0, 1] * l0 + P[tid, 1, 1] * l1 + P[tid, 2, 1] * l2
+        cells.append((jj * n + ii)[ins])
+        ys.append(y[ins])
+        cs.append(C[tid][ins])
+    if not cells:
+        return h, c
+    cell, y, cl = np.concatenate(cells), np.concatenate(ys), np.concatenate(cs)
+    order = np.lexsort((y, cell))
+    cell, y, cl = cell[order], y[order], cl[order]
+    last = np.r_[cell[1:] != cell[:-1], True]
+    h.reshape(-1)[cell[last]] = y[last]
+    c.reshape(-1)[cell[last]] = cl[last]
+    return h, c
+
+
+def build_facts(ns, roads, ground, tile_r, digest: str):
+    """The ground facts grid (docs/CITY_GROUND_STAGE1.md): 201 x 201 nodes at 0.5 m, edges inclusive."""
+    n, res = FACTS_N, FACTS_RES
+    x0, z0 = tile_r[0], tile_r[1]
+    xs = x0 + np.arange(n) * res
+    zs = z0 + np.arange(n) * res
+    GX, GZ = np.meshgrid(xs, zs)
+    rp = [(P, C) for m, (P, N, C) in roads.items() if m not in NOT_WALKABLE]
+    rP = np.concatenate([p for p, _ in rp]) if rp else np.zeros((0, 3, 3))
+    rC = np.concatenate([c for _, c in rp]) if rp else np.zeros(0, np.uint8)
+    hr, cr = _top_and_class(rP, rC, x0, z0, n, res)
+    gP = ground[0] if ground is not None else np.zeros((0, 3, 3))
+    hg, cg = _top_and_class(gP, np.zeros(len(gP), np.uint8), x0, z0, n, res)
+    use_g = np.isnan(hr) | (~np.isnan(hg) & (hg > hr))
+    height = np.where(use_g, hg, hr)
+    cls = np.where(use_g, cg, cr)
+    miss = np.isnan(height)
+    if miss.any():  # steep faces (survey walls steeper than ~72 deg) are no "top": take the highest face there
+        hr2, cr2 = _top_and_class(rP, rC, x0, z0, n, res, min_up=-1.0)
+        hg2, cg2 = _top_and_class(gP, np.zeros(len(gP), np.uint8), x0, z0, n, res, min_up=-1.0)
+        use_g2 = np.isnan(hr2) | (~np.isnan(hg2) & (hg2 > hr2))
+        h2, c2 = np.where(use_g2, hg2, hr2), np.where(use_g2, cg2, cr2)
+        height[miss], cls[miss] = h2[miss], c2[miss]
+    miss = np.isnan(height)
+    if miss.any():  # not covered by any mesh (should not happen): fall back to the survey itself
+        height[miss] = ns.R.sample(GX[miss], GZ[miss])
+        cls[miss] = CLS_NONE
+    nosurvey = ns.R.hole_at(GX, GZ) & (cls == CLS_GROUND)
+    cls[nosurvey] = CLS_NONE
+    # signed distance to the nearest level-0 carriageway edge, negative inside (polygons beyond the tile included)
+    cw = ns.cw_raw
+    if cw is None or cw.is_empty:
+        kd = np.full((n, n), KERB_DIST_CAP)
+    else:
+        pts = shapely.points(GX.ravel(), GZ.ravel())
+        inside = shapely.contains_xy(cw, GX.ravel(), GZ.ravel())
+        dist = shapely.distance(pts, cw.boundary)
+        kd = np.clip(np.where(inside, -dist, dist), -KERB_DIST_CAP, KERB_DIST_CAP).reshape(n, n)
+    return {"height": height.astype(np.float32), "cls": cls.astype(np.uint8), "kerb_dist": kd.astype(np.float32),
+            "x0": np.float64(x0), "z0": np.float64(z0), "res": np.float64(res), "inputs_sha256": np.array(digest)}
+
+
+def build_tile(tile: str, margin: float = 40.0, kerb_height: float = 0.15, stair_grade: float = 0.20) -> dict:
+    """Build tile `block_<i>_<j>` and write its three outputs:
+      assets/city/ground/<tile>.glb          meshes Roads and Ground, world metres, clipped to the tile
+      assets/city/ground/<tile>_meta.json    the tile record (with inputs_sha256)
+      tools/cache/ground_facts/<tile>.npz    height / cls / kerb_dist on a 0.5 m grid
+    Everything is computed over the tile plus `margin`, then clipped to the tile square. Returns the meta."""
+    digest = inputs_hash(tile, margin, kerb_height, stair_grade)
+    ns = _compute(tile, margin, kerb_height, stair_grade, legacy=False)
+    tile_r = ns.tile_r
+    roads, ground = {}, None
+    for m, (P, N, C) in ns.mesh.arrays().items():
+        P, N, C = clip_tris(P, N, C, tile_r)
+        if len(P):
+            roads[m] = (P, N, C)
+    for m, (P, N, C) in ns.ground.arrays().items():
+        P, N, C = clip_tris(P, N, C, tile_r)
+        if len(P):
+            ground = (P, N, C)
+    colors = dict(MAT_COLORS, survey_ground=GROUND_COLOR)
+    glb_p = GROUND_DIR / f"{tile}.glb"
+    meshes = {"Roads": {m: (P, N) for m, (P, N, _) in roads.items()},
+              "Ground": {"survey_ground": (ground[0], ground[1])} if ground is not None else {}}
+    n_tris = write_glb(glb_p, meshes, colors)
+    facts = build_facts(ns, roads, ground, tile_r, digest)
+    FACTS_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez(FACTS_DIR / f"{tile}.npz", **facts)
+    by_mat = {m: int(len(P)) for m, (P, _, _) in roads.items()}
+    n_roads = sum(by_mat.values())
+    n_ground = int(len(ground[0])) if ground is not None else 0
+    warnings = [{"pg_uid": l["pg_uid"], "warning": "too steep for one straight flight"}
+                for l in ns.lanes_meta if any(f["too_steep"] for f in l["flights"])]
     meta = {
-        "block": args.block,
+        "tile": tile,
+        "inputs_sha256": digest,
+        "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+        "tile_rect_xz": list(tile_r),
+        "build_rect_xz": [round(v, 3) for v in ns.rect],
+        "survey_raster_rect_xz": list(ns.raster_rect),
+        "margin_m": margin,
+        "survey_triangles": ns.R.triangles,
+        "survey_spikes_flattened": ns.R.spikes_removed,
+        "survey_no_data_nodes": int(ns.R.holes.sum()),
+        "kerb_height_m": kerb_height,
+        "stair_grade_threshold": stair_grade,
+        "polygons": {k: ns.stats[k] for k in ("carriageway", "footway", "lane")},
+        "stair_polys": ns.stats["stair_polys"],
+        "flights": ns.stats["flights"],
+        "risers": ns.stats["risers"],
+        "retaining_wall_m": round(ns.stats["retaining_wall_m"], 1),
+        "triangles": n_roads,
+        "triangles_by_material": by_mat,
+        "ground_triangles": n_ground,
+        "total_triangles": n_tris,
+        "glb_bytes": glb_p.stat().st_size,
+        "lanes": ns.lanes_meta,
+        "lane_warnings": warnings,
+        "site_files_used": [str(p.relative_to(ROOT)) for p, _ in ns.site_list],
+        "site_features": ns.site_stats,
+        # [x0, z0, x1, z1] street-kit kerb segments (midpoint in this tile) the preview hides (None: layout.json not available)
+        "street_kit_kerbs_hidden_xz": ns.kit_kerbs,
+    }
+    (GROUND_DIR / f"{tile}_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"TILE {tile}: {n_roads} road + {n_ground} ground tris, {meta['glb_bytes'] / 1e6:.2f} MB, "
+          f"{ns.stats['stair_polys']} stair lanes", flush=True)
+    return meta
+
+
+# ---------------------------------------------------------------------------------------------
+def build_legacy(block: str, margin: float, kerb_height: float, stair_grade: float) -> int:
+    """The original per-block outputs (assets/city/csdi_roads/*.obj), kept until the previews move to the tiles."""
+    out_dir = ROOT / "assets/city/csdi_roads"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ns = _compute(block, margin, kerb_height, stair_grade, legacy=True)
+    mesh, ground, rect = ns.mesh, ns.ground, ns.rect
+    obj_p = out_dir / f"{block}_csdi_roads.obj"
+    n_tris = mesh.write(obj_p, out_dir / f"{block}_csdi_roads.mtl", MAT_COLORS, block)
+    g_obj = out_dir / f"{block}_survey_ground.obj"
+    n_ground = ground.write(g_obj, out_dir / f"{block}_survey_ground.mtl", {"survey_ground": GROUND_COLOR}, f"{block}_ground")
+    site_stats = ns.site_stats[0] if ns.site_stats else None
+    meta = {
+        "block": block,
         "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
         "build_rect_xz": [round(v, 3) for v in rect],
-        "survey_triangles": R.triangles,
-        "survey_spikes_flattened": R.spikes_removed,
-        "kerb_height_m": args.kerb_height,
-        "stair_grade_threshold": args.stair_grade,
-        "polygons": {k: stats[k] for k in ("carriageway", "footway", "lane")},
-        "stair_polys": stats["stair_polys"],
-        "flights": stats["flights"],
-        "risers": stats["risers"],
-        "retaining_wall_m": round(stats["retaining_wall_m"], 1),
+        "survey_triangles": ns.R.triangles,
+        "survey_spikes_flattened": ns.R.spikes_removed,
+        "kerb_height_m": kerb_height,
+        "stair_grade_threshold": stair_grade,
+        "polygons": {k: ns.stats[k] for k in ("carriageway", "footway", "lane")},
+        "stair_polys": ns.stats["stair_polys"],
+        "flights": ns.stats["flights"],
+        "risers": ns.stats["risers"],
+        "retaining_wall_m": round(ns.stats["retaining_wall_m"], 1),
         "triangles": n_tris,
         "triangles_by_material": {k: len(v) for k, v in mesh.tris.items()},
         "ground_obj": g_obj.name,
         "ground_triangles": n_ground,
-        "lanes": lanes_meta,
-        "site_features": ({"spec": str(site_p.relative_to(ROOT)), **site_stats} if site_stats else None),
+        "lanes": ns.lanes_meta,
+        "site_features": site_stats,
         # [x0, z0, x1, z1] street-kit kerb segments the preview hides (None: layout.json not available)
-        "street_kit_kerbs_hidden_xz": kit_kerbs,
+        "street_kit_kerbs_hidden_xz": ns.kit_kerbs,
     }
-    (out_dir / f"{args.block}_csdi_roads_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    print(f"BAKED {obj_p.relative_to(ROOT)}: {len(feats)} polygons, {stats['stair_polys']} stair lanes / "
-          f"{stats['flights']} flights / {stats['risers']} risers, {stats['retaining_wall_m']:.0f} m retaining wall, "
+    (out_dir / f"{block}_csdi_roads_meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"BAKED {obj_p.relative_to(ROOT)}: {len(ns.feats)} polygons, {ns.stats['stair_polys']} stair lanes / "
+          f"{ns.stats['flights']} flights / {ns.stats['risers']} risers, {ns.stats['retaining_wall_m']:.0f} m retaining wall, "
           f"{n_tris} tris; ground {n_ground} tris")
-    for lane in lanes_meta:
+    for lane in ns.lanes_meta:
         flag = " TOO STEEP FOR ONE STRAIGHT FLIGHT (check Street View)" if any(f["too_steep"] for f in lane["flights"]) else ""
         print(f"  lane {lane['pg_uid']}: {lane['walk_range_m'][0]}-{lane['walk_range_m'][1]} m, "
               f"{len(lane['flights'])} flights{flag}")
     return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("block", help="Block / tile name, e.g. block_-1_1")
+    ap.add_argument("--tile", action="store_true",
+                    help="build the stage 1 tile outputs (assets/city/ground/, ground facts) instead of the legacy OBJ")
+    ap.add_argument("--kerb-height", type=float, default=0.15, help="Footway kerb above the carriageway (m, default 0.15)")
+    ap.add_argument("--stair-grade", type=float, default=0.20, help="Lane profile grade above which it is a stair flight (default 0.20)")
+    ap.add_argument("--margin", type=float, default=40.0, help="Metres beyond the 100 m block square to build (default 40)")
+    args = ap.parse_args()
+    if args.tile:
+        build_tile(args.block, args.margin, args.kerb_height, args.stair_grade)
+        return 0
+    return build_legacy(args.block, args.margin, args.kerb_height, args.stair_grade)
 
 
 if __name__ == "__main__":
