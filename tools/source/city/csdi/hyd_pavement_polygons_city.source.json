@@ -1,0 +1,38 @@
+{
+  "copyright_text_layer": "",
+  "copyright_text_service": " ",
+  "extent_game_m": {
+    "margin_m": 200,
+    "x0": -3200,
+    "x1": 2600,
+    "z0": -700,
+    "z1": 1600
+  },
+  "extent_wgs84": {
+    "east": 114.17674153930534,
+    "north": 22.292088178224937,
+    "south": 22.271427021200143,
+    "west": 114.12043349008573
+  },
+  "feature_count": 5782,
+  "fetch_date": "2026-12-21",
+  "layer": "https://portal.csdi.gov.hk/server/rest/services/common/hyd_rcd_1632210918434_60749/FeatureServer/0",
+  "layer_name": "INV_PG",
+  "licence_note": "The service metadata carries no copyright or licence text (copyrightText is blank). Terms are not confirmed; the owner must confirm them (spec task T9).",
+  "max_record_count": 3000,
+  "parameters": {
+    "f": "geojson",
+    "geometry": "114.120433,22.271427,114.176742,22.292088",
+    "geometryType": "esriGeometryEnvelope",
+    "inSR": 4326,
+    "orderByFields": "OBJECTID",
+    "outFields": "*",
+    "outSR": 4326,
+    "resultOffset": "0, page, 2*page, ...",
+    "resultRecordCount": 2000,
+    "spatialRel": "esriSpatialRelIntersects",
+    "where": "1=1"
+  },
+  "service_description": "Pavement Polygon",
+  "url": "https://portal.csdi.gov.hk/server/rest/services/common/hyd_rcd_1632210918434_60749/FeatureServer/0/query"
+}
