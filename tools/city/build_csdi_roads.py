@@ -520,6 +520,98 @@ def polystore() -> PolyStore:
     return _STORE
 
 
+# ---- tramway fill -----------------------------------------------------------------------------
+# The HyD pavement polygons leave out the tramway along much of the tram line (57.5 % of its centreline
+# lies in no level-0 polygon). Hong Kong trams run flush with the road, so the part of a corridor around
+# the line that no polygon covers is built as carriageway, but only where it really is road: judged per
+# TRAM_STATION_M station of line, a gap counts when it is no wider than TRAM_MAX_W, its edge borders
+# pavement polygons (not bare ground) and borders carriageway along a good part of it. Gaps measured
+# along the line: 25th-75th percentile 4.6-5.4 m wide between pavement polygons, centreline off-centre
+# by about 1 m, so the corridor is 4.5 m each side.
+TRAM_HALF_W = 4.5
+TRAM_STATION_M = 8.0
+TRAM_MAX_W = 9.0       # two tracks plus a stop platform not mapped as a polygon
+TRAM_NARROW_W = 5.5    # a gap this narrow between pavement polygons, on the tram line, is the track itself
+TRAM_MIN_PAVED = 0.6   # share of the gap's edge (not the corridor's own edge) within 0.5 m of any pavement polygon
+TRAM_MIN_CW = 0.3      # ... and within 0.5 m of a carriageway polygon
+_TRAM_FILL = None
+
+
+def tram_fill():
+    """(pieces, rejected): whole polygons (game xz) to build as carriageway along the tram line, and the
+    stretches left out [{"from_xz", "to_xz", "length_m", "gap_m2", "width_m", "paved", "carriageway"}].
+    Depends only on the polygon data and district.json, never on the tile asked for."""
+    global _TRAM_FILL
+    if _TRAM_FILL is not None:
+        return _TRAM_FILL
+    from shapely.ops import substring
+    store = polystore()
+    d = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
+    line = shapely.LineString([(p[0], p[2]) for p in d["tram_route"]])
+    allp = unary_union([it["geom"] for it in store.items])
+    pav = allp.buffer(0.5)
+    cwb = unary_union([it["geom"] for it in store.items if ROLE[it["ft"]] == 1]).buffer(0.5)
+    corridor = line.buffer(TRAM_HALF_W, cap_style="flat")
+    gap_all = corridor.difference(allp)
+    stations = []
+    n = int(math.ceil(line.length / TRAM_STATION_M))
+    for i in range(n):
+        a, b = i * TRAM_STATION_M, min((i + 1) * TRAM_STATION_M, line.length)
+        seg = substring(line, a, b).buffer(TRAM_HALF_W, cap_style="flat")
+        gap = seg.difference(allp)
+        if gap.area < 1.0:   # slivers where polygon edges do not quite meet: harmless, fill them (keeps runs whole)
+            stations.append((i, a, b, gap.area, 1.0, 1.0, gap.area / (b - a), True))
+            continue
+        real = gap.boundary.difference(seg.boundary.buffer(0.02))
+        rl = max(real.length, 1e-9)
+        paved = real.intersection(pav).length / rl
+        cwf = real.intersection(cwb).length / rl
+        width = gap.area / (b - a)
+        ok = width <= TRAM_MAX_W and paved >= TRAM_MIN_PAVED and (cwf >= TRAM_MIN_CW or width <= TRAM_NARROW_W)
+        stations.append((i, a, b, gap.area, paved, cwf, width, ok))
+    # runs of consecutive kept stations are buffered as one stretch (round joins, so no wedge opens at a bend)
+    runs, k0 = [], None
+    for st in stations:
+        if st[7]:
+            if k0 is not None and st[0] - k0[0] == 1:
+                k0[0], k0[2] = st[0], st[2]
+            else:
+                k0 = [st[0], st[1], st[2]]
+                runs.append(k0)
+    mask = unary_union([substring(line, r[1], r[2]).buffer(TRAM_HALF_W, cap_style="flat") for r in runs]).buffer(0.05) if runs else Polygon()
+    pieces = [p for p in _polys(gap_all.intersection(mask)) if p.area >= 0.02]
+    pieces.sort(key=lambda p: (round(p.bounds[0], 3), round(p.bounds[1], 3)))
+    rejected, run = [], []
+    for st in stations + [None]:
+        if st is not None and not st[7] and (not run or st[0] - run[-1][0] <= 1):
+            run.append(st)
+            continue
+        if run:
+            p0, p1 = line.interpolate(run[0][1]), line.interpolate(run[-1][2])
+            rejected.append({"from_xz": [round(p0.x, 1), round(p0.y, 1)], "to_xz": [round(p1.x, 1), round(p1.y, 1)],
+                             "length_m": round(run[-1][2] - run[0][1], 1),
+                             "gap_m2": round(sum(r[3] for r in run), 1),
+                             "width_m": round(float(np.mean([r[6] for r in run])), 1),
+                             "paved": round(float(np.mean([r[4] for r in run])), 2),
+                             "carriageway": round(float(np.mean([r[5] for r in run])), 2)})
+        run = [st] if st is not None and not st[7] else []
+    _TRAM_FILL = (pieces, rejected)
+    return _TRAM_FILL
+
+
+def tram_fill_in(area) -> list:
+    """The tram fill pieces that meet `area` (a shapely polygon), cut to it."""
+    out = []
+    for p in tram_fill()[0]:
+        if p.intersects(area):
+            out.extend(q for q in _polys(p.intersection(area)) if q.area >= 0.02)
+    return out
+
+
+def _tram_feat(poly):
+    return {"ft": 1, "role": 1, "paver": "", "sur": 0, "uid": "tram_fill", "poly": poly}
+
+
 def site_bounds_xz(path: Path):
     """Generous footprint (shapely polygon, game xz) of a site_features.json, read from its frame and
     its (t, v) coordinates only, so a tile can tell whether a site matters before building it."""
@@ -567,6 +659,8 @@ def tile_inputs(name: str, margin: float):
     sites = discover_sites(unary_union([area] + lanes))
     if sites:
         feats = store.resolve(store.query(unary_union([area] + [b for _, b in sites])))
+    # the tramway the polygons leave out, cut to the area plus a margin beyond the raster's 4 m
+    feats = feats + [_tram_feat(q) for q in tram_fill_in(area.buffer(8.0))]
     return area, sites, feats
 
 
@@ -597,6 +691,8 @@ def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stai
         h.update(store.raw_json(i))
     for p, _ in sites:
         h.update(str(p.relative_to(ROOT)).encode() + p.read_bytes())
+    d = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
+    h.update(json.dumps(d["tram_route"], sort_keys=True).encode())   # the tram fill follows this line
     if STREET_LAYOUT.exists():
         h.update(STREET_LAYOUT.read_bytes())
     return h.hexdigest()
@@ -684,14 +780,16 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
                     fe["poly"] = fe["poly"].difference(taken).buffer(0)
                 taken = fe["poly"] if taken is None else unary_union([taken, fe["poly"]])
         feats = [dict(f, poly=p) for f in feats for p in _polys(f["poly"]) if p.area >= 0.5]
+        feats += [_tram_feat(q) for q in tram_fill_in(area) if q.area >= 0.5]
         cw_raw = None
     else:
         store = polystore()
         _, site_list, feats = tile_inputs(name, margin)
         # lanes (stairs) are built whole, so only those that reach the tile are built at all
         feats = [f for f in feats if f["ft"] != 6 or f["poly"].intersects(tile_buf)]
-        cw_raw = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(KERB_DIST_CAP))
-                              if ROLE[store.items[i]["ft"]] == 1])
+        cwbuf = tile_box.buffer(KERB_DIST_CAP)
+        cw_raw = unary_union([store.items[i]["geom"] for i in store.query(cwbuf)
+                              if ROLE[store.items[i]["ft"]] == 1] + tram_fill_in(cwbuf))
 
     # ---- survey raster: the build area, plus every lane polygon and site in full ------------
     x0r, z0r, x1r, z1r = rect[0] - 4, rect[1] - 4, rect[2] + 4, rect[3] + 4
@@ -797,6 +895,11 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
     cw_all = unary_union([f["poly"] for f in feats if f["role"] == 1]) if any(f["role"] == 1 for f in feats) else None
     fw_all = unary_union([f["poly"] for f in feats if f["role"] == 2]) if any(f["role"] == 2 for f in feats) else None
 
+    tram_polys = [f["poly"] for f in feats if f["uid"] == "tram_fill"]
+    cw_tram = unary_union(tram_polys) if tram_polys else None
+    plain = [f["poly"] for f in feats if f["role"] == 1 and f["uid"] != "tram_fill"]
+    cw_plain = unary_union(plain) if plain else None
+
     def runin_y(xs, zs, poly):
         """Run-in surface: the survey smoothed over the run-in itself, plus the lift, plus the kerb height
         in proportion to the distance from the carriageway: flush with it at its edge, rising over
@@ -837,6 +940,10 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
                 mesh.tri(mat, *tri)
                 tris3d.append(tri)
             skip = None
+            if carriage and (cw_tram is not None or fe["uid"] == "tram_fill"):
+                # fill and the carriageway it joins are flush: no face where they meet
+                other = cw_tram if fe["uid"] != "tram_fill" else cw_plain
+                skip = other.boundary if other is not None else None
             if role == 7:
                 near = [g for g in (cw_all, fw_all) if g is not None]
                 skip = unary_union(near).boundary if near else None
@@ -1031,7 +1138,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             print(f"  street kit: {len(kit_kerbs)} kerbstone segments off every CSDI carriageway edge", flush=True)
     else:
         near = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(5.0))
-                            if ROLE[store.items[i]["ft"]] == 1])
+                            if ROLE[store.items[i]["ft"]] == 1] + tram_fill_in(tile_box.buffer(5.0)))
         cw_edge = near.boundary
         # a kerb segment belongs to the tile that holds its midpoint (half-open), so none is lost or doubled
         def mine(seg):
@@ -1306,6 +1413,8 @@ def build_tile(tile: str, margin: float = 40.0, kerb_height: float = 0.15, stair
         "kerb_height_m": kerb_height,
         "stair_grade_threshold": stair_grade,
         "polygons": {k: ns.stats[k] for k in ("carriageway", "footway", "lane")},
+        "tram_fill_m2": round(sum(q.area for q in tram_fill_in(box(*tile_r))), 1),
+        "tram_fill_source": "tram_route in assets/map_data/district.json, +-%.1f m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)" % TRAM_HALF_W,
         "stair_polys": ns.stats["stair_polys"],
         "flights": ns.stats["flights"],
         "risers": ns.stats["risers"],
