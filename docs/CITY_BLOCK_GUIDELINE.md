@@ -282,13 +282,22 @@ The licence records are kept as references (dataset, floor, street and number), 
 | Sign texture inside the building atlas | Blurry at 16 px/m | Signs and storefront art on their own quads at 64–128 px/m, never in the building atlas. |
 | Street-name plates | Allowed | Real names, official style. |
 
-**How the comic treatments and the evidence rule fit together.** AGENTS.md says evidence decides what belongs, and a comedy preset never adds an unsupported feature. The shopfront skill's mix of 25 % of each treatment per 4 bays conflicts with that wherever the street disagrees, for example a run of lobbies and blank walls. Proposed rule (**Decision**):
+**How the comic treatments and the evidence rule fit together (owner decision, 2026-12-21).** AGENTS.md says evidence decides what belongs. This replaces the shopfront skill's fixed mix per four bays.
 
-- The census decides where each shop is, its size, its kind, its awning, spillover and signs.
-- The comic treatment is only the rendering style of what the evidence shows. Every shop has an open look (glazing, silhouettes or parallax) and a closed look (a shutter, where the shutter gags go).
-- **The game clock switches between the two looks**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. Opening hours per shop are not built yet; the old shader only dimmed every shop at once.
-- The variety rules apply only between options the evidence allows.
-- Spillover and kinetic props only go where a permitted source shows goods or signs outside the shop.
+| Decided by evidence (section 3) | Free for the script |
+|---|---|
+| Where each shop is, and how wide | The trade, as long as it suits the street |
+| Lobbies, stair doors and blank walls, which never become shops | Which window style it gets |
+| Sign position, size and form | Fictional name, artwork and colours |
+| Whether there is an awning | Shutter gags, shown when the shop is closed |
+
+- **Variety:** mix the window styles evenly across the real shops of a street. Neighbouring shops never share one.
+- **Open and closed looks:** every shop has an open look (glazing, silhouettes or parallax) and a closed look (a shutter, where the shutter gags go). **The game clock switches between them**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. Opening hours per shop are not built yet.
+- **Pavement props and moving extras** go only where photos show goods or signs outside that shop. A shop with no clear photo may have them if photos show them elsewhere on the same street; list them under `departures` as invented.
+- **Real street props come first:** stacked cartons, white sacks, hand trolleys and goods displays, as the Des Voeux Road West photos show. None of these are modelled yet.
+- **Jokes are occasional accents:** the arguing sign boards, the toilet paper tower, and the moving extras (LED strip, giant cup, green cross, tube man). At most one or two moving extras per block, and never over a shop name.
+- **Needs proper models:** the red stools and crates in the shopfront study are plain boxes.
+- Props and jokes still match the trade (`shop_kind`).
 
 ---
 
@@ -309,7 +318,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 3. ~~Approve the layer split~~ **Agreed 2026-12-21:** separate layers, starting from an empty city (section 2). Nothing is migrated.
 4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Shopfront positions and sizes come from the survey plus Mapillary, with rules where photos fall short (section 3).
 5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
-6. The evidence-first rule for comic treatments (section 5).
+6. ~~Comic treatments~~ **Agreed 2026-12-21:** evidence sets the shops, signs and awnings; the look is scripted; real street props first, jokes as accents (section 5).
 7. Order of work:
    - Stage 2 city-wide (shells and sockets) first, then stage 3 block by block in priority order (bus route first).
    - Or pilot both stages on one block before going city-wide. A pilot on block_-1_1 is recommended, since its ground and stair are already reviewed.

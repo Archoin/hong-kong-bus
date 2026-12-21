@@ -62,7 +62,7 @@ Every multi-bay street frontage should mix these 5 lightweight treatments so adj
   - Leaning 4-pack **Tower of Toilet Paper** with diagonal red packing tape.
   - **Arguing Neighbor A-Frame Boards** (`全港最平! >>` paired on an adjacent bay with `<< 隔離講大話 我先係最平!`).
   - Trade-matched sidewalk stacks: wooden antique crates, plastic red stools, beverage crate stacks, or wet-market foam boxes with cardboard price spikes.
-- **Kinetic Hero Gimmicks (Cap at `1–2` hero bays per 4-bay block face!):**
+- **Kinetic Hero Gimmicks (Cap at `1–2` per block!):**
   - **Scrolling LED Ticker (`走馬燈`, `14 tris`):** Thin dark housing + emissive dot-matrix strip on the awning valance (`UV.x += TIME * speed`) running bilingual promos & bus-driver jokes.
   - **Oversized Awning Mascot (`40–100 tris`, low-poly `CylinderMesh` with `radial_segments = 8, rings = 0, cap_bottom = false` → `24 tris/cylinder`):** Mounted on the outer front corner of the awning so it **never occludes the shop fascia lettering** (e.g., steaming milk-tea cup, glowing green pharmacy cross).
   - **Wacky Waving Inflatable Tube Man (`~110 tris`, 4× `radial_segments = 8, rings = 0, cap_bottom = false` tubes + vertex sine-wave sway):** Reserved for loud retail/convenience/electronics promotions only.
@@ -91,13 +91,11 @@ Every multi-bay street frontage should mix these 5 lightweight treatments so adj
 When populating a multi-bay street frontage (e.g., 4–8 bays along Des Voeux Rd, Queen's Rd, Wing Lok St, or Hollywood Rd):
 
 1. **No Twin Neighbors:** Never assign the exact same primary window treatment to two adjacent bays.
-2. **Recommended Distribution Per 4 Bays (The Locked-In Mix):**
-   - **1 bay:** Roll-Up Shutter Gag / Peeking Shop Cat (`~25%`)
-   - **1 bay:** Shadow-Puppet Frosted Glass (`~25%`)
-   - **1 bay:** Paper-Theater 2-Layer Parallax (`~25%`)
-   - **1 bay:** Sticker-Bombed Glass (`~25%`)
-   - **Sidewalk Spillover Props:** Attach to **2 of 4 bays** (ideally pairing an arguing A-frame duo across one shared bay boundary!).
-   - **Kinetic Hero Gimmicks:** Attach to **1–2 bays max** per 4-bay frontage so they act as memorable visual anchors without cluttering projecting neon signs.
+2. **Distribution (owner decision, 2026-12-21; replaces the old fixed mix per 4 bays):** follow section 5 of [the per-block guideline](../../../docs/CITY_BLOCK_GUIDELINE.md).
+   - Evidence decides where shops, lobbies, blank walls, signs and awnings are. Never add a shop to fill the mix.
+   - Spread the four window treatments evenly across the real shops of a street.
+   - **Sidewalk props:** only where photos show goods or signs outside that shop, or elsewhere on the same street when the shop has no clear photo (record it as invented). Real street props first: stacked cartons, white sacks, hand trolleys, goods displays.
+   - **Jokes and kinetic gimmicks** are occasional accents: **1–2 kinetic extras max per block**, never over a shop name.
 3. **Triangle Budget Targets:**
    - Flat/Parallax/Shutter bay (with simple 2-box awning): **`14–26 tris/bay`**
    - Bay with Sidewalk Spillover props: **`60–110 tris/bay`**
@@ -122,7 +120,7 @@ When populating a multi-bay street frontage (e.g., 4–8 bays along Des Voeux Rd
 ## Step-by-Step Authoring & Verification Procedure
 
 1. **Classify Each Bay's `shop_kind`:** Read the building's facade spec (`tools/source/city/facades/<BID>.json`) and resolve each ground-floor bay's trademark-safe brand + `shop_kind`.
-2. **Assign the Best-Of Mix Layout:** Pick a non-repeating sequence of primary treatments (Shutter / Shadow-Puppet / Parallax / Sticker) and trade-valid spillover/kinetic accents strictly from the `shop_kind` table above.
+2. **Assign the looks** (shops, lobbies and blank walls are already fixed by evidence; see the distribution rule above): Pick a non-repeating sequence of primary treatments (Shutter / Shadow-Puppet / Parallax / Sticker) and trade-valid spillover/kinetic accents strictly from the `shop_kind` table above.
 3. **Generate Textures & Materials:**
    - Generate crisp Traditional Chinese + English albedo/emissive/roughness textures (checking for zero missing glyphs).
    - For Parallax bays, emit `back`, `mid` (RGBA with thick white die-cut cutout borders), and `front` (RGBA glass frame + decals + sheen) textures and bind `references/paper_theater_parallax.gdshader`.
