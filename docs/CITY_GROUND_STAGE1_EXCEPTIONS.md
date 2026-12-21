@@ -8,9 +8,20 @@ Known gaps in the stage 1 ground, each with a reason and the task that owns it. 
 |---|---|---|---|
 | block_-8_5 | carriageway p95 0.259 m (limit 0.25) | Two neighbouring patches about 4 m across, near x -735, z 566-571, where the smoothed carriageway is 0.22 m above and 0.20 m below the survey. The survey has a short bump and dip that the smoothed road bridges; roads have no 0.4 m steps, so the smoothed road is the more plausible surface. Check with Street View (owner agreed 2026-12-21; first look in the stage 1 comparison report). | stage 3 |
 
+## Tram: tramway stretches left as ground
+
+The builder fills the tramway that the HyD polygons leave out (T5c: 24,817 m², corridor 4.5 m each side of the tram line). It leaves four stretches unfilled, because only footway polygons border them. The `tram` check fails there.
+
+| Tile | Stretch (x, z) | Gap | Next step |
+|---|---|---|---|
+| block_-19_-2 | (-1839, -162) to (-1815, -157), 24 m | 7.1 m wide, no carriageway beside it | Possibly the Whitty Street depot; check Street View in stage 3 |
+| block_-3_-3 | (-214, -231) to (-207, -229), 8 m | 6.0 m wide, 23 % carriageway | Stage 3 |
+| block_-2_-3 | (-168, -219) to (-153, -215), 16 m | 5.9 m wide, no carriageway | Stage 3 |
+| block_8_5 | (848, 574) to (854, 580), 8 m | 5.6 m wide, no carriageway | Stage 3 |
+
 ## Data: road lines without a level-0 carriageway
 
-63 tiles fail the `data` check: less than 95 % of their `district.json` road length lies within 4 m of a level-0 CSDI carriageway. T1 (2026-12-21) grouped the stray road points by likely cause, from CSDI levels and distances only, not from photos:
+58 tiles fail the `data` check (63 before T5b counted interchange and car park carriageways as road): less than 95 % of their `district.json` road length lies within 4 m of a level-0 CSDI carriageway. T1 (2026-12-21) grouped the stray road points by likely cause, from CSDI levels and distances only, not from photos:
 
 - near a flyover or tunnel carriageway (CSDI level other than 0), such as Garden Road and the Connaught Road West, Rumsey Street and Fenwick Pier Street flyovers: the road line is not at ground level;
 - near level-0 footway, lane or island only, such as Expo Drive East: the road line runs along a pedestrian area;

@@ -278,6 +278,16 @@ TRAM_TRACK_M, TRAM_STEP_M, TRAM_MIN = 1.5, 1.0, 0.99
 _TRAM = None
 
 
+TRAM_FILL_M = 4.6  # build_csdi_roads.tram_fill corridor half-width 4.5 m, plus rounding
+
+
+def near_tram(x, z):
+    from shapely.geometry import LineString
+    d = json.loads((ROOT / "assets/map_data/district.json").read_text())
+    line = LineString([(p[0], p[2]) for p in d["tram_route"]])
+    return shapely.dwithin(shapely.points(x, z), line, TRAM_FILL_M)
+
+
 def tram_points():
     global _TRAM
     if _TRAM is None:
@@ -397,7 +407,9 @@ def check_facts(tile, rect, road_top, ground_top, holes):
         edge = shapely.dwithin(shapely.points(pts_x, pts_z), bnd, res)
     hole = holes[jj * step, ii * step]
     agree = ((got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8))
-             | ((expect == 0) & (got == 255) & hole) | edge)
+             | ((expect == 0) & (got == 255) & hole) | edge
+             # tramway fill (T5c): carriageway where no polygon was mapped, only along the tram line
+             | ((expect == 0) & (got == 1) & near_tram(pts_x, pts_z)))
     frac_c = float(agree.mean())
     ok = frac_h >= FACTS_MIN_FRAC and frac_c >= FACTS_MIN_FRAC
     return {"status": "pass" if ok else "fail", "height_within_tol": round(frac_h, 4), "cls_agree": round(frac_c, 4)}
