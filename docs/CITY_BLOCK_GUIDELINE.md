@@ -319,7 +319,5 @@ The licence records are kept as references (dataset, floor, street and number), 
 4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Shopfront positions and sizes come from the survey plus Mapillary, with rules where photos fall short (section 3).
 5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
 6. ~~Comic treatments~~ **Agreed 2026-12-21:** evidence sets the shops, signs and awnings; the look is scripted; real street props first, jokes as accents (section 5).
-7. Order of work:
-   - Stage 2 city-wide (shells and sockets) first, then stage 3 block by block in priority order (bus route first).
-   - Or pilot both stages on one block before going city-wide. A pilot on block_-1_1 is recommended, since its ground and stair are already reviewed.
+7. ~~Order of work~~ **Agreed 2026-12-21:** pilot block_-7_-3 (Des Voeux Road West by Ko Shing Street; 20 buildings, game stop "Dried Seafood Street") from start to finish. Then fix the method, test Western Market against the landmark standard, build plain shells city-wide, and add shopfronts and signs block by block from the bus route.
 8. Bus stations: which one is the player's base, and which others get built in detail. The gameplay design for the base is a separate document.
