@@ -1,0 +1,195 @@
+{
+  "tile": "block_-1_-1",
+  "inputs_sha256": "d92a84f0e82715a8fffc9eb49b02d3da95e101e99f1150d66454d3c0f9dc1b27",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    -100.0,
+    -100.0,
+    0.0,
+    0.0
+  ],
+  "build_rect_xz": [
+    -140.0,
+    -140.0,
+    40.0,
+    40.0
+  ],
+  "survey_raster_rect_xz": [
+    -144.0,
+    -144.0,
+    44.0,
+    44.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 12281,
+  "survey_spikes_flattened": 10,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 11,
+    "footway": 22,
+    "lane": 3
+  },
+  "stair_polys": 0,
+  "flights": 0,
+  "risers": 0,
+  "retaining_wall_m": 25.1,
+  "triangles": 18000,
+  "triangles_by_material": {
+    "cw_asphalt": 2341,
+    "fw_clay_brick": 5100,
+    "fw_stone_slab": 689,
+    "lane_concrete": 286,
+    "kerb_granite": 9490,
+    "retaining_concrete": 94
+  },
+  "ground_triangles": 14240,
+  "total_triangles": 32240,
+  "glb_bytes": 1072644,
+  "lanes": [
+    {
+      "pg_uid": "PG2090007I",
+      "area_m2": 92.9,
+      "walk_range_m": [
+        3.35,
+        4.09
+      ],
+      "cross_spread_m": 0.25,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2090005I",
+      "area_m2": 319.6,
+      "walk_range_m": [
+        3.49,
+        4.49
+      ],
+      "cross_spread_m": 0.27,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2090006I",
+      "area_m2": 3.6,
+      "walk_range_m": [
+        3.31,
+        3.4
+      ],
+      "cross_spread_m": 0.03,
+      "flights": []
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": [
+    [
+      -18.734,
+      -89.911,
+      -18.142,
+      -90.955
+    ],
+    [
+      -16.474,
+      -91.689,
+      -15.279,
+      -91.575
+    ],
+    [
+      -15.279,
+      -91.575,
+      -14.085,
+      -91.461
+    ],
+    [
+      -14.085,
+      -91.461,
+      -12.89,
+      -91.347
+    ],
+    [
+      -43.586,
+      -100.078,
+      -42.429,
+      -99.761
+    ],
+    [
+      -42.429,
+      -99.761,
+      -41.271,
+      -99.444
+    ],
+    [
+      -41.271,
+      -99.444,
+      -40.114,
+      -99.126
+    ],
+    [
+      -40.114,
+      -99.126,
+      -38.957,
+      -98.809
+    ],
+    [
+      -38.957,
+      -98.809,
+      -37.8,
+      -98.491
+    ],
+    [
+      -37.8,
+      -98.491,
+      -36.642,
+      -98.174
+    ],
+    [
+      -36.642,
+      -98.174,
+      -35.485,
+      -97.857
+    ],
+    [
+      -35.485,
+      -97.857,
+      -34.328,
+      -97.539
+    ],
+    [
+      -34.328,
+      -97.539,
+      -33.171,
+      -97.222
+    ],
+    [
+      -31.576,
+      -97.752,
+      -30.482,
+      -97.26
+    ],
+    [
+      -30.482,
+      -97.26,
+      -29.387,
+      -96.768
+    ],
+    [
+      -28.293,
+      -96.276,
+      -27.198,
+      -95.783
+    ],
+    [
+      -26.977,
+      -94.997,
+      -27.04,
+      -93.799
+    ],
+    [
+      -27.04,
+      -93.799,
+      -27.104,
+      -92.601
+    ]
+  ]
+}

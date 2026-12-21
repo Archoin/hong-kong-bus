@@ -1,0 +1,195 @@
+{
+  "tile": "block_17_10",
+  "inputs_sha256": "a632a8ad3c3ebeaece0cc461d59c994064941ec2b5d27b3a0fd0b563d80a3d4e",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    1700.0,
+    1000.0,
+    1800.0,
+    1100.0
+  ],
+  "build_rect_xz": [
+    1660.0,
+    960.0,
+    1840.0,
+    1140.0
+  ],
+  "survey_raster_rect_xz": [
+    1656.0,
+    956.0,
+    1844.0,
+    1144.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 23196,
+  "survey_spikes_flattened": 434,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 11,
+    "footway": 18,
+    "lane": 5
+  },
+  "stair_polys": 2,
+  "flights": 4,
+  "risers": 28,
+  "retaining_wall_m": 130.9,
+  "triangles": 16465,
+  "triangles_by_material": {
+    "cw_asphalt": 2271,
+    "fw_clay_brick": 1938,
+    "fw_stone_slab": 2486,
+    "lane_concrete": 484,
+    "kerb_granite": 8550,
+    "stairs_granite": 80,
+    "riser_shadow": 56,
+    "retaining_concrete": 600
+  },
+  "ground_triangles": 15370,
+  "total_triangles": 31835,
+  "glb_bytes": 1077916,
+  "lanes": [
+    {
+      "pg_uid": "PG2760017I",
+      "area_m2": 259.3,
+      "walk_range_m": [
+        15.93,
+        16.52
+      ],
+      "cross_spread_m": 0.07,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760022I",
+      "area_m2": 14.0,
+      "walk_range_m": [
+        17.51,
+        18.26
+      ],
+      "cross_spread_m": 1.35,
+      "flights": [
+        {
+          "s_a": 2.798,
+          "s_b": 3.548,
+          "y_a": 17.658,
+          "y_b": 18.259,
+          "risers": 4,
+          "riser_m": 0.15,
+          "riser_s": [
+            2.892,
+            3.079,
+            3.267,
+            3.454
+          ],
+          "min_going_m": 0.188,
+          "too_steep": true
+        }
+      ]
+    },
+    {
+      "pg_uid": "PG2760018I",
+      "area_m2": 105.9,
+      "walk_range_m": [
+        15.41,
+        16.12
+      ],
+      "cross_spread_m": 0.12,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760020I",
+      "area_m2": 32.7,
+      "walk_range_m": [
+        16.25,
+        16.26
+      ],
+      "cross_spread_m": 0.0,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760021I",
+      "area_m2": 23.5,
+      "walk_range_m": [
+        15.41,
+        18.35
+      ],
+      "cross_spread_m": 0.11,
+      "flights": [
+        {
+          "s_a": -1.116,
+          "s_b": 1.634,
+          "y_a": 15.495,
+          "y_b": 18.337,
+          "risers": 17,
+          "riser_m": 0.167,
+          "riser_s": [
+            -1.035,
+            -0.874,
+            -0.712,
+            -0.55,
+            -0.388,
+            -0.227,
+            -0.065,
+            0.097,
+            0.259,
+            0.42,
+            0.582,
+            0.744,
+            0.906,
+            1.068,
+            1.229,
+            1.391,
+            1.553
+          ],
+          "min_going_m": 0.162,
+          "too_steep": true
+        },
+        {
+          "s_a": 5.634,
+          "s_b": 7.634,
+          "y_a": 18.24,
+          "y_b": 17.632,
+          "risers": 4,
+          "riser_m": 0.152,
+          "riser_s": [
+            5.791,
+            6.365,
+            6.902,
+            7.275
+          ],
+          "min_going_m": 0.373,
+          "too_steep": false
+        },
+        {
+          "s_a": 9.384,
+          "s_b": 11.134,
+          "y_a": 17.719,
+          "y_b": 18.216,
+          "risers": 3,
+          "riser_m": 0.166,
+          "riser_s": [
+            9.619,
+            10.253,
+            10.816
+          ],
+          "min_going_m": 0.563,
+          "too_steep": false
+        }
+      ]
+    }
+  ],
+  "lane_warnings": [
+    {
+      "pg_uid": "PG2760022I",
+      "warning": "too steep for one straight flight"
+    },
+    {
+      "pg_uid": "PG2760021I",
+      "warning": "too steep for one straight flight"
+    }
+  ],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

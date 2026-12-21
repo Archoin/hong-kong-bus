@@ -1,0 +1,97 @@
+{
+  "tile": "block_-19_-2",
+  "inputs_sha256": "7a711b6d9b1df84fb3324add4adbc715eae7138980bc776b130195f3afec90c3",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    -1900.0,
+    -200.0,
+    -1800.0,
+    -100.0
+  ],
+  "build_rect_xz": [
+    -1940.0,
+    -240.0,
+    -1760.0,
+    -60.0
+  ],
+  "survey_raster_rect_xz": [
+    -1944.0,
+    -244.0,
+    -1756.0,
+    -56.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 8513,
+  "survey_spikes_flattened": 1,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 7,
+    "footway": 8,
+    "lane": 1
+  },
+  "stair_polys": 1,
+  "flights": 2,
+  "risers": 4,
+  "retaining_wall_m": 63.8,
+  "triangles": 9312,
+  "triangles_by_material": {
+    "cw_asphalt": 2094,
+    "fw_clay_brick": 82,
+    "fw_stone_slab": 1945,
+    "lane_concrete": 302,
+    "kerb_granite": 4602,
+    "stairs_granite": 19,
+    "riser_shadow": 8,
+    "retaining_concrete": 260
+  },
+  "ground_triangles": 16079,
+  "total_triangles": 25391,
+  "glb_bytes": 772776,
+  "lanes": [
+    {
+      "pg_uid": "PG2820011I",
+      "area_m2": 143.6,
+      "walk_range_m": [
+        4.07,
+        4.79
+      ],
+      "cross_spread_m": 0.35,
+      "flights": [
+        {
+          "s_a": -22.647,
+          "s_b": -21.647,
+          "y_a": 4.441,
+          "y_b": 4.086,
+          "risers": 2,
+          "riser_m": 0.178,
+          "riser_s": [
+            -22.517,
+            -22.082
+          ],
+          "min_going_m": 0.435,
+          "too_steep": false
+        },
+        {
+          "s_a": 16.103,
+          "s_b": 17.353,
+          "y_a": 4.687,
+          "y_b": 4.316,
+          "risers": 2,
+          "riser_m": 0.185,
+          "riser_s": [
+            16.344,
+            17.111
+          ],
+          "min_going_m": 0.767,
+          "too_steep": false
+        }
+      ]
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

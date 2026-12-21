@@ -1,0 +1,309 @@
+{
+  "tile": "block_-10_-1",
+  "inputs_sha256": "3731b677de33199599212ce50c9748e8e88e6592127b567e163111b4d2bfdf10",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    -1000.0,
+    -100.0,
+    -900.0,
+    0.0
+  ],
+  "build_rect_xz": [
+    -1040.0,
+    -140.0,
+    -860.0,
+    40.0
+  ],
+  "survey_raster_rect_xz": [
+    -1044.0,
+    -144.0,
+    -856.0,
+    44.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 20775,
+  "survey_spikes_flattened": 213,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 12,
+    "footway": 13,
+    "lane": 3
+  },
+  "stair_polys": 3,
+  "flights": 9,
+  "risers": 105,
+  "retaining_wall_m": 223.6,
+  "triangles": 13721,
+  "triangles_by_material": {
+    "cw_asphalt": 2262,
+    "fw_clay_brick": 769,
+    "fw_stone_slab": 2611,
+    "lane_concrete": 163,
+    "kerb_granite": 6537,
+    "stairs_granite": 256,
+    "riser_shadow": 170,
+    "retaining_concrete": 953
+  },
+  "ground_triangles": 15357,
+  "total_triangles": 29078,
+  "glb_bytes": 980444,
+  "lanes": [
+    {
+      "pg_uid": "PG2840015I",
+      "area_m2": 45.1,
+      "walk_range_m": [
+        23.09,
+        25.52
+      ],
+      "cross_spread_m": 0.07,
+      "flights": [
+        {
+          "s_a": -8.953,
+          "s_b": -7.703,
+          "y_a": 23.098,
+          "y_b": 23.531,
+          "risers": 3,
+          "riser_m": 0.144,
+          "riser_s": [
+            -8.704,
+            -8.454,
+            -8.204
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": -6.453,
+          "s_b": -4.453,
+          "y_a": 23.652,
+          "y_b": 24.756,
+          "risers": 7,
+          "riser_m": 0.158,
+          "riser_s": [
+            -6.078,
+            -5.828,
+            -5.578,
+            -5.328,
+            -5.078,
+            -4.828,
+            -4.578
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": -3.453,
+          "s_b": -1.953,
+          "y_a": 24.878,
+          "y_b": 25.323,
+          "risers": 3,
+          "riser_m": 0.148,
+          "riser_s": [
+            -3.111,
+            -2.711,
+            -2.306
+          ],
+          "min_going_m": 0.4,
+          "too_steep": false
+        }
+      ]
+    },
+    {
+      "pg_uid": "PG2870005I",
+      "area_m2": 139.8,
+      "walk_range_m": [
+        18.81,
+        28.69
+      ],
+      "cross_spread_m": 0.24,
+      "flights": [
+        {
+          "s_a": -19.297,
+          "s_b": -14.047,
+          "y_a": 18.865,
+          "y_b": 21.031,
+          "risers": 13,
+          "riser_m": 0.167,
+          "riser_s": [
+            -19.106,
+            -18.722,
+            -18.338,
+            -17.955,
+            -17.571,
+            -17.188,
+            -16.804,
+            -16.421,
+            -16.124,
+            -15.78,
+            -15.396,
+            -15.013,
+            -14.597
+          ],
+          "min_going_m": 0.296,
+          "too_steep": false
+        },
+        {
+          "s_a": -13.547,
+          "s_b": 8.203,
+          "y_a": 21.128,
+          "y_b": 27.308,
+          "risers": 37,
+          "riser_m": 0.167,
+          "riser_s": [
+            -13.216,
+            -12.552,
+            -11.888,
+            -11.254,
+            -10.569,
+            -9.713,
+            -9.054,
+            -8.427,
+            -7.833,
+            -7.238,
+            -6.629,
+            -5.989,
+            -5.345,
+            -4.69,
+            -4.079,
+            -3.422,
+            -2.752,
+            -2.111,
+            -1.477,
+            -0.806,
+            -0.136,
+            0.535,
+            1.209,
+            1.887,
+            2.451,
+            2.853,
+            3.233,
+            3.886,
+            4.571,
+            5.243,
+            5.645,
+            5.972,
+            6.3,
+            6.64,
+            7.071,
+            7.384,
+            7.757
+          ],
+          "min_going_m": 0.314,
+          "too_steep": false
+        },
+        {
+          "s_a": 10.703,
+          "s_b": 14.453,
+          "y_a": 27.593,
+          "y_b": 28.57,
+          "risers": 6,
+          "riser_m": 0.163,
+          "riser_s": [
+            11.002,
+            11.72,
+            12.199,
+            12.74,
+            13.418,
+            14.096
+          ],
+          "min_going_m": 0.48,
+          "too_steep": false
+        }
+      ]
+    },
+    {
+      "pg_uid": "PG37373I",
+      "area_m2": 49.1,
+      "walk_range_m": [
+        27.51,
+        32.21
+      ],
+      "cross_spread_m": 1.81,
+      "flights": [
+        {
+          "s_a": -13.845,
+          "s_b": -11.095,
+          "y_a": 27.513,
+          "y_b": 31.47,
+          "risers": 24,
+          "riser_m": 0.165,
+          "riser_s": [
+            -13.788,
+            -13.673,
+            -13.559,
+            -13.444,
+            -13.329,
+            -13.215,
+            -13.1,
+            -12.986,
+            -12.871,
+            -12.756,
+            -12.642,
+            -12.527,
+            -12.413,
+            -12.298,
+            -12.184,
+            -12.069,
+            -11.954,
+            -11.84,
+            -11.725,
+            -11.611,
+            -11.496,
+            -11.381,
+            -11.267,
+            -11.152
+          ],
+          "min_going_m": 0.115,
+          "too_steep": true
+        },
+        {
+          "s_a": 6.905,
+          "s_b": 8.655,
+          "y_a": 31.937,
+          "y_b": 30.968,
+          "risers": 6,
+          "riser_m": 0.162,
+          "riser_s": [
+            7.113,
+            7.363,
+            7.613,
+            7.863,
+            8.113,
+            8.363
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 10.405,
+          "s_b": 12.155,
+          "y_a": 31.013,
+          "y_b": 32.069,
+          "risers": 6,
+          "riser_m": 0.176,
+          "riser_s": [
+            10.745,
+            10.995,
+            11.245,
+            11.495,
+            11.745,
+            11.995
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        }
+      ]
+    }
+  ],
+  "lane_warnings": [
+    {
+      "pg_uid": "PG37373I",
+      "warning": "too steep for one straight flight"
+    }
+  ],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

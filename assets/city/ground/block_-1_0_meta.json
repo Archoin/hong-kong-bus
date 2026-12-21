@@ -1,0 +1,201 @@
+{
+  "tile": "block_-1_0",
+  "inputs_sha256": "5a075e546870175be8e1c600cb339bef2726cde01a93135a76f492db0ba52e5d",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    -100.0,
+    0.0,
+    0.0,
+    100.0
+  ],
+  "build_rect_xz": [
+    -140.0,
+    -40.0,
+    40.0,
+    140.0
+  ],
+  "survey_raster_rect_xz": [
+    -150.5,
+    -44.0,
+    44.0,
+    165.5
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 16988,
+  "survey_spikes_flattened": 115,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 13,
+    "footway": 28,
+    "lane": 2
+  },
+  "stair_polys": 0,
+  "flights": 0,
+  "risers": 0,
+  "retaining_wall_m": 106.6,
+  "triangles": 17468,
+  "triangles_by_material": {
+    "cw_asphalt": 2178,
+    "fw_clay_brick": 4704,
+    "fw_stone_slab": 604,
+    "lane_concrete": 348,
+    "kerb_granite": 9236,
+    "retaining_concrete": 398
+  },
+  "ground_triangles": 15240,
+  "total_triangles": 32708,
+  "glb_bytes": 1090460,
+  "lanes": [
+    {
+      "pg_uid": "PG2090005I",
+      "area_m2": 319.6,
+      "walk_range_m": [
+        3.49,
+        4.49
+      ],
+      "cross_spread_m": 0.27,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2090010I",
+      "area_m2": 24.0,
+      "walk_range_m": [
+        3.05,
+        3.31
+      ],
+      "cross_spread_m": 0.02,
+      "flights": []
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [
+    "tools/source/city/csdi/block_-1_1/site_features.json"
+  ],
+  "site_features": [
+    {
+      "spec": "tools/source/city/csdi/block_-1_1/site_features.json",
+      "flights": [
+        {
+          "id": "F1",
+          "risers": 5,
+          "riser_m": 0.16,
+          "going_m": 0.32,
+          "bottom_y": 5.26,
+          "top_y": 6.06
+        },
+        {
+          "id": "F2",
+          "risers": 16,
+          "riser_m": 0.168,
+          "going_m": 0.275,
+          "bottom_y": 6.06,
+          "top_y": 8.74
+        },
+        {
+          "id": "F3",
+          "risers": 13,
+          "riser_m": 0.17,
+          "going_m": 0.338,
+          "bottom_y": 8.74,
+          "top_y": 10.95
+        },
+        {
+          "id": "F4",
+          "risers": 13,
+          "riser_m": 0.165,
+          "going_m": 0.262,
+          "bottom_y": 11.3,
+          "top_y": 13.44
+        },
+        {
+          "id": "F5",
+          "risers": 13,
+          "riser_m": 0.168,
+          "going_m": 0.323,
+          "bottom_y": 13.44,
+          "top_y": 15.63
+        },
+        {
+          "id": "F6",
+          "risers": 17,
+          "riser_m": 0.164,
+          "going_m": 0.271,
+          "bottom_y": 15.63,
+          "top_y": 18.42
+        }
+      ],
+      "wall_m": 25.5,
+      "landings": [
+        {
+          "id": "L1",
+          "t": [
+            1.4,
+            5.2
+          ],
+          "y": 6.06
+        },
+        {
+          "id": "L2",
+          "t": [
+            9.6,
+            13.2
+          ],
+          "y": 8.74
+        },
+        {
+          "id": "L3a",
+          "t": [
+            17.6,
+            21.3
+          ],
+          "y": 10.95
+        },
+        {
+          "id": "L3b",
+          "t": [
+            21.3,
+            24.8
+          ],
+          "y": 11.08
+        },
+        {
+          "id": "L4",
+          "t": [
+            28.2,
+            31.3
+          ],
+          "y": 13.44
+        },
+        {
+          "id": "L5",
+          "t": [
+            35.5,
+            39.2
+          ],
+          "y": 15.63
+        },
+        {
+          "id": "L6",
+          "t": [
+            43.8,
+            46.0
+          ],
+          "y": 18.42
+        }
+      ],
+      "plaza_steps": {
+        "risers": 4,
+        "riser_m": [
+          0.002,
+          0.149
+        ],
+        "going_m": 0.32,
+        "length_m": 13.2
+      },
+      "plaza_plane_rms_m": 0.033
+    }
+  ],
+  "street_kit_kerbs_hidden_xz": []
+}

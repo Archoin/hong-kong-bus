@@ -1,0 +1,152 @@
+{
+  "tile": "block_20_10",
+  "inputs_sha256": "78361093e892ec04e0e23713a699e6c285321df10346ae182118b9582fa19e1a",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    2000.0,
+    1000.0,
+    2100.0,
+    1100.0
+  ],
+  "build_rect_xz": [
+    1960.0,
+    960.0,
+    2140.0,
+    1140.0
+  ],
+  "survey_raster_rect_xz": [
+    1940.75,
+    956.0,
+    2144.0,
+    1161.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 14164,
+  "survey_spikes_flattened": 4,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 12,
+    "footway": 21,
+    "lane": 3
+  },
+  "stair_polys": 2,
+  "flights": 4,
+  "risers": 17,
+  "retaining_wall_m": 0.0,
+  "triangles": 19621,
+  "triangles_by_material": {
+    "cw_asphalt": 2910,
+    "fw_clay_brick": 2733,
+    "fw_stone_slab": 3642,
+    "lane_concrete": 292,
+    "kerb_granite": 10044
+  },
+  "ground_triangles": 13259,
+  "total_triangles": 32880,
+  "glb_bytes": 1076840,
+  "lanes": [
+    {
+      "pg_uid": "PG2760008I",
+      "area_m2": 199.4,
+      "walk_range_m": [
+        4.05,
+        4.21
+      ],
+      "cross_spread_m": 0.1,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760038I",
+      "area_m2": 248.9,
+      "walk_range_m": [
+        4.18,
+        6.2
+      ],
+      "cross_spread_m": 0.07,
+      "flights": [
+        {
+          "s_a": 21.303,
+          "s_b": 24.053,
+          "y_a": 4.671,
+          "y_b": 5.663,
+          "risers": 6,
+          "riser_m": 0.165,
+          "riser_s": [
+            21.614,
+            22.009,
+            22.413,
+            22.871,
+            23.312,
+            23.634
+          ],
+          "min_going_m": 0.322,
+          "too_steep": false
+        }
+      ]
+    },
+    {
+      "pg_uid": "PG2760052I",
+      "area_m2": 219.3,
+      "walk_range_m": [
+        4.13,
+        5.16
+      ],
+      "cross_spread_m": 0.14,
+      "flights": [
+        {
+          "s_a": 8.007,
+          "s_b": 9.507,
+          "y_a": 4.326,
+          "y_b": 5.157,
+          "risers": 5,
+          "riser_m": 0.166,
+          "riser_s": [
+            8.382,
+            8.632,
+            8.882,
+            9.132,
+            9.382
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 10.757,
+          "s_b": 12.257,
+          "y_a": 5.157,
+          "y_b": 4.453,
+          "risers": 4,
+          "riser_m": 0.176,
+          "riser_s": [
+            11.25,
+            11.5,
+            11.75,
+            12.0
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 13.507,
+          "s_b": 14.507,
+          "y_a": 4.582,
+          "y_b": 4.869,
+          "risers": 2,
+          "riser_m": 0.144,
+          "riser_s": [
+            13.688,
+            14.253
+          ],
+          "min_going_m": 0.565,
+          "too_steep": false
+        }
+      ]
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

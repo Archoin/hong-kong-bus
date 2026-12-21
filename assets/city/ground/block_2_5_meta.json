@@ -1,0 +1,290 @@
+{
+  "tile": "block_2_5",
+  "inputs_sha256": "2f17e19f7fc44659be15d8dd981649ad55a51b23237344c57aec3c61e27211ab",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    200.0,
+    500.0,
+    300.0,
+    600.0
+  ],
+  "build_rect_xz": [
+    160.0,
+    460.0,
+    340.0,
+    640.0
+  ],
+  "survey_raster_rect_xz": [
+    156.0,
+    456.0,
+    344.0,
+    644.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 25811,
+  "survey_spikes_flattened": 518,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 6,
+    "footway": 6,
+    "lane": 1
+  },
+  "stair_polys": 1,
+  "flights": 10,
+  "risers": 96,
+  "retaining_wall_m": 110.8,
+  "triangles": 3588,
+  "triangles_by_material": {
+    "cw_asphalt": 594,
+    "fw_clay_brick": 71,
+    "fw_stone_slab": 477,
+    "lane_concrete": 107,
+    "kerb_granite": 1626,
+    "stairs_granite": 185,
+    "riser_shadow": 122,
+    "retaining_concrete": 406
+  },
+  "ground_triangles": 19123,
+  "total_triangles": 22711,
+  "glb_bytes": 686072,
+  "lanes": [
+    {
+      "pg_uid": "PG2010023I",
+      "area_m2": 196.7,
+      "walk_range_m": [
+        58.28,
+        65.94
+      ],
+      "cross_spread_m": 0.63,
+      "flights": [
+        {
+          "s_a": -21.856,
+          "s_b": -20.606,
+          "y_a": 58.285,
+          "y_b": 58.797,
+          "risers": 3,
+          "riser_m": 0.171,
+          "riser_s": [
+            -21.743,
+            -21.371,
+            -20.921
+          ],
+          "min_going_m": 0.372,
+          "too_steep": false
+        },
+        {
+          "s_a": -19.106,
+          "s_b": -15.856,
+          "y_a": 58.784,
+          "y_b": 62.966,
+          "risers": 25,
+          "riser_m": 0.167,
+          "riser_s": [
+            -19.041,
+            -18.911,
+            -18.781,
+            -18.651,
+            -18.521,
+            -18.391,
+            -18.261,
+            -18.131,
+            -18.001,
+            -17.871,
+            -17.741,
+            -17.611,
+            -17.481,
+            -17.351,
+            -17.221,
+            -17.091,
+            -16.961,
+            -16.831,
+            -16.701,
+            -16.571,
+            -16.441,
+            -16.311,
+            -16.181,
+            -16.051,
+            -15.921
+          ],
+          "min_going_m": 0.13,
+          "too_steep": true
+        },
+        {
+          "s_a": -15.106,
+          "s_b": -13.606,
+          "y_a": 63.2,
+          "y_b": 61.883,
+          "risers": 8,
+          "riser_m": 0.165,
+          "riser_s": [
+            -15.012,
+            -14.825,
+            -14.637,
+            -14.45,
+            -14.262,
+            -14.075,
+            -13.887,
+            -13.7
+          ],
+          "min_going_m": 0.188,
+          "too_steep": true
+        },
+        {
+          "s_a": 1.644,
+          "s_b": 2.894,
+          "y_a": 61.66,
+          "y_b": 62.518,
+          "risers": 5,
+          "riser_m": 0.172,
+          "riser_s": [
+            1.769,
+            2.019,
+            2.269,
+            2.519,
+            2.769
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 3.144,
+          "s_b": 6.394,
+          "y_a": 62.193,
+          "y_b": 60.992,
+          "risers": 7,
+          "riser_m": 0.172,
+          "riser_s": [
+            3.602,
+            3.852,
+            4.382,
+            4.712,
+            5.048,
+            5.507,
+            5.937
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 7.144,
+          "s_b": 9.894,
+          "y_a": 60.915,
+          "y_b": 63.968,
+          "risers": 18,
+          "riser_m": 0.17,
+          "riser_s": [
+            7.221,
+            7.373,
+            7.526,
+            7.679,
+            7.832,
+            7.984,
+            8.137,
+            8.29,
+            8.443,
+            8.596,
+            8.748,
+            8.901,
+            9.054,
+            9.207,
+            9.359,
+            9.512,
+            9.665,
+            9.818
+          ],
+          "min_going_m": 0.153,
+          "too_steep": true
+        },
+        {
+          "s_a": 10.894,
+          "s_b": 13.644,
+          "y_a": 63.91,
+          "y_b": 65.937,
+          "risers": 12,
+          "riser_m": 0.169,
+          "riser_s": [
+            11.009,
+            11.238,
+            11.467,
+            11.696,
+            11.925,
+            12.155,
+            12.384,
+            12.613,
+            12.842,
+            13.071,
+            13.3,
+            13.53
+          ],
+          "min_going_m": 0.229,
+          "too_steep": false
+        },
+        {
+          "s_a": 15.394,
+          "s_b": 18.144,
+          "y_a": 65.724,
+          "y_b": 64.624,
+          "risers": 7,
+          "riser_m": 0.157,
+          "riser_s": [
+            15.669,
+            15.919,
+            16.199,
+            16.778,
+            17.079,
+            17.376,
+            17.968
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 19.644,
+          "s_b": 20.644,
+          "y_a": 64.658,
+          "y_b": 64.347,
+          "risers": 2,
+          "riser_m": 0.156,
+          "riser_s": [
+            19.912,
+            20.162
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        },
+        {
+          "s_a": 24.144,
+          "s_b": 26.894,
+          "y_a": 64.594,
+          "y_b": 63.048,
+          "risers": 9,
+          "riser_m": 0.172,
+          "riser_s": [
+            24.447,
+            24.872,
+            25.122,
+            25.372,
+            25.622,
+            25.872,
+            26.122,
+            26.372,
+            26.622
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        }
+      ]
+    }
+  ],
+  "lane_warnings": [
+    {
+      "pg_uid": "PG2010023I",
+      "warning": "too steep for one straight flight"
+    }
+  ],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

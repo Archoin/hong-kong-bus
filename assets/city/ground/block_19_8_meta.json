@@ -1,0 +1,106 @@
+{
+  "tile": "block_19_8",
+  "inputs_sha256": "7b4f6b2cdf09ee7184361912ac9f61f450e531aef14cb1723284049e23a130e4",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    1900.0,
+    800.0,
+    2000.0,
+    900.0
+  ],
+  "build_rect_xz": [
+    1860.0,
+    760.0,
+    2040.0,
+    940.0
+  ],
+  "survey_raster_rect_xz": [
+    1856.0,
+    756.0,
+    2044.0,
+    944.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 10624,
+  "survey_spikes_flattened": 0,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 15,
+    "footway": 19,
+    "lane": 5
+  },
+  "stair_polys": 0,
+  "flights": 0,
+  "risers": 0,
+  "retaining_wall_m": 0.8,
+  "triangles": 16006,
+  "triangles_by_material": {
+    "cw_asphalt": 3144,
+    "fw_clay_brick": 3924,
+    "fw_stone_slab": 583,
+    "lane_concrete": 433,
+    "kerb_granite": 7920,
+    "retaining_concrete": 2
+  },
+  "ground_triangles": 11702,
+  "total_triangles": 27708,
+  "glb_bytes": 893116,
+  "lanes": [
+    {
+      "pg_uid": "PG2760002I",
+      "area_m2": 17.3,
+      "walk_range_m": [
+        3.91,
+        3.91
+      ],
+      "cross_spread_m": 0.09,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760044I",
+      "area_m2": 25.5,
+      "walk_range_m": [
+        3.25,
+        3.36
+      ],
+      "cross_spread_m": 0.12,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760045I",
+      "area_m2": 55.5,
+      "walk_range_m": [
+        3.25,
+        3.5
+      ],
+      "cross_spread_m": 0.07,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760004I",
+      "area_m2": 218.4,
+      "walk_range_m": [
+        3.65,
+        4.05
+      ],
+      "cross_spread_m": 0.03,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760063I",
+      "area_m2": 267.4,
+      "walk_range_m": [
+        3.76,
+        3.76
+      ],
+      "cross_spread_m": 0.0,
+      "flights": []
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

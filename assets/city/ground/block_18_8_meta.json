@@ -1,0 +1,85 @@
+{
+  "tile": "block_18_8",
+  "inputs_sha256": "0434c0a8b909b2f207cff93d75c04ea5648ef441e303f3f0bbbd1fd8e0812487",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    1800.0,
+    800.0,
+    1900.0,
+    900.0
+  ],
+  "build_rect_xz": [
+    1760.0,
+    760.0,
+    1940.0,
+    940.0
+  ],
+  "survey_raster_rect_xz": [
+    1756.0,
+    756.0,
+    1944.0,
+    944.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 10745,
+  "survey_spikes_flattened": 0,
+  "survey_no_data_nodes": 0,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 6,
+    "footway": 13,
+    "lane": 3
+  },
+  "stair_polys": 0,
+  "flights": 0,
+  "risers": 0,
+  "retaining_wall_m": 0.0,
+  "triangles": 12569,
+  "triangles_by_material": {
+    "cw_asphalt": 2317,
+    "fw_clay_brick": 2835,
+    "fw_stone_slab": 863,
+    "lane_concrete": 498,
+    "kerb_granite": 6056
+  },
+  "ground_triangles": 12877,
+  "total_triangles": 25446,
+  "glb_bytes": 794764,
+  "lanes": [
+    {
+      "pg_uid": "PG2760003I",
+      "area_m2": 125.1,
+      "walk_range_m": [
+        4.25,
+        4.34
+      ],
+      "cross_spread_m": 0.24,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760001I",
+      "area_m2": 166.8,
+      "walk_range_m": [
+        4.0,
+        4.14
+      ],
+      "cross_spread_m": 0.03,
+      "flights": []
+    },
+    {
+      "pg_uid": "PG2760004I",
+      "area_m2": 218.4,
+      "walk_range_m": [
+        3.65,
+        4.05
+      ],
+      "cross_spread_m": 0.03,
+      "flights": []
+    }
+  ],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}
