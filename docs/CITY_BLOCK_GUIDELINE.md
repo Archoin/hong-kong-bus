@@ -17,25 +17,25 @@ Each building is compared with its evidence: the LandsD survey and 4-side sheets
 | Item | Points | Regular building | Landmark |
 |---|---|---|---|
 | Ground-floor bays: the building's own columns and openings | 15 | right count, widths within 25 % | right count, widths within 10 % |
-| Storefronts: position | 6 | each shop unit within 0.5 m along the wall | within 0.25 m |
-| Storefronts: size | 6 | width and height within 25 % | within 10 % |
-| Storefronts: type (the trade) | 3 | right trade family | right trade |
+| Storefronts: position | 8 | each shop unit within 0.5 m along the wall | within 0.25 m |
+| Storefronts: size | 7 | width and height within 25 % | within 10 % |
 | Canopies, balconies, fins | 10 | main ones | all |
 | Signs: position | 4 | within 1 m along the wall and in height | within 0.5 m |
 | Signs: size | 4 | width and height within 25 % | within 10 % |
-| Signs: type (fascia, projecting, vertical, wall) | 2 | right type | right type |
+| Signs: form (fascia, projecting, vertical, wall) | 2 | right form | right form |
 | Footprint and position | 10 | within 1 m of the survey | within 0.3 m |
 | Height and roofline | 10 | within 1 storey | within 0.5 m, with roof features |
 | Overall shape: podium, tower, setbacks | 10 | present | present, at measured offsets |
 | Windows and storey lines | 10 | right storeys and rhythm | every opening type right |
 | Colour and material | 10 | right family | right family and tone |
 
-- **Partial credit.** Countable items earn points by share: 8 of 10 signs in the right place earns 80 % of those points. A missing shop or sign scores zero for its position, size and type. So does an invented one, which counts as an extra entry.
+- **Partial credit.** Countable items earn points by share: 8 of 10 signs in the right place earns 80 % of those points. A missing shop scores zero for its position and size, and a missing sign for its position, size and form. So does an invented one, which counts as an extra entry.
 - **Sitting on the ground is pass or fail.** The base must be within 0.1 m of the stage 1 ground (0.05 m for a landmark). A floating or sunken building fails whatever its score.
 - **Not visible means not scored.** Items that no evidence shows are left out and the score is scaled to the rest. The report says what was left out.
 - **Stage 2** scores only the 75 points that need no storefronts or signs, scaled to 100.
 - **Shops are not walls.** A shop unit can span several bays. Lobbies, car park entrances and blank walls are not shops: putting a shop there is a position error.
 - **Open or shuttered is not scored.** It depends on the time of day (section 5).
+- **Shop type is not scored** (owner, 2026-12-21). Shopfronts are scripted replacements, so the trade does not have to match the real shop. `shop_kind` still picks a consistent set of props and signs for each scripted shop.
 - Brand names and sign text are never scored.
 
 **Landmarks (agreed 2026-12-21).** A building is a landmark if a Hong Kong player would recognise it from the bus and notice if it were wrong. These 20 need 95 points; every other building needs 75.
@@ -166,7 +166,12 @@ How we apply it (working rules, open to the owner's changes):
 - **Validate with Street View:** compare the finished block with the photos and score it (section 1). Do not trace, measure or list shops, signs or trees from the photos to create the layers.
 - **When a check fails:** record the mismatch and go back to a permitted source for the fix. If no permitted source shows the answer, record it as unknown.
 
-**Gap to settle before stage 3.** CSDI licence records give the building, floor and unit, but not where the shop sits along the frontage, how wide it is, or anything about its signs. Those carry the most points for storefronts and signs. They need another permitted source, such as our own street photos, or an accepted rule-based layout.
+**Gap to settle before stage 3.** CSDI licence records give the building, floor and unit, but not where the shop sits along the frontage, how wide it is, or anything about its signs. Those carry the most points for storefronts and signs. They need another source.
+
+- **No own photos:** the owner has nobody to walk the streets (2026-12-21).
+- **Owner's proposal (2026-12-21), not settled:** estimate shopfront position and size from Street View, then replace every shop with a scripted one. The reasoning was that the terms protect privacy. Clause 3.2.3 does not mention privacy: it restricts creating content from Google's, so replacing the shops does not clearly solve it. Waiting for the owner to decide with that in mind.
+- **Mapillary (checked 2026-12-21):** its terms (effective 2024-02-15) allow developing commercial products; photos are CC BY-SA and need attribution. The map shows tracks on most main streets from Sai Ying Pun to Wan Chai, with gaps in side streets. After 2022 there is very little in the part of Central checked. The one photo opened (Hennessy Road, 2017-04-08) is a forward-facing dashcam view with trees hiding much of the frontage.
+- **Rule-based layout:** shop units fitted to the building's own columns, with sizes typical of the street.
 
 **Google's terms still limit validation** (our reading, not legal advice; terms modified 2026-08-25, service-specific terms 2026-12-15):
 
@@ -198,7 +203,7 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
 4. **Frontage census.** For every bay of every socket, record what the permitted sources show (section 3), never what Street View shows:
    - **Use:** shop, building entrance or lobby, car park entrance, blank wall, or unknown (not recorded). Leave unknown as unknown. A closed shutter in a photo is still a shop: the photo only shows the hour it was taken.
    - **Position and size** of each shop unit: which bays it spans, its left and right edges, and its height. These matter most.
-   - **`shop_kind`** (from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)): taken from the licence data where it matches, otherwise from another permitted source.
+   - **`shop_kind`** (from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)): any trade that suits the street, using the licence data as a guide. It does not have to match the real shop and is not scored.
    - **Brand:** the fictional brand for chains ([BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md)), or a fictional local name from [hk_brands.json](../tools/source/city/facades/hk_brands.json).
    - **Awning, sidewalk spillover and roll-up shutter:** only if a permitted source shows them.
    - **Evidence:** the dataset record or photo it came from.
@@ -281,10 +286,10 @@ The licence records are kept as references (dataset, floor, street and number), 
 
 ## 7. Decisions for the owner
 
-1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most and type counts least.
+1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most. Shop type was removed from the score later the same day.
 2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the 20 landmarks in section 1.
 3. ~~Approve the layer split~~ **Agreed 2026-12-21:** separate layers, starting from an empty city (section 2). Nothing is migrated.
-4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Still open: the permitted source for shop and sign positions.
+4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Still open: the source for shop and sign positions (section 3).
 5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
 6. The evidence-first rule for comic treatments (section 5).
 7. Order of work:
