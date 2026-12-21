@@ -12,7 +12,7 @@ tile is used, and smoothing sees the margin. The legacy CLI below (no --tile) st
 per-block OBJ outputs for the previews.
 
 Inputs
-  * HyD CSDI pavement polygons (LVL 0; FEAT_TYPE 1 carriageway, 2 footway, 6 lane / stair)
+  * HyD CSDI pavement polygons (LVL 0; every FEAT_TYPE: 1, 8, 23 carriageway; 2, 3, 9, 24, 13, 31, 32 footway; 7 run-in; 6 lane / stair)
     tools/source/city/csdi/<block>/hyd_pavement_polygons.geojson
   * The Lands Department survey ground (TERRAIN(TB) TIN), rasterised exactly at 0.25 m by
     survey_surface.py. Not terrain_heights.bin: that 2 m grid averages the survey and is
@@ -70,6 +70,7 @@ MAT_COLORS = {
     "cw_asphalt":         (0.22, 0.24, 0.27),  # matte charcoal asphalt
     "fw_clay_brick":      (0.58, 0.37, 0.32),  # matte muted terracotta
     "fw_stone_slab":      (0.64, 0.63, 0.60),  # matte light grey stone
+    "fw_concrete":        (0.57, 0.56, 0.53),  # matte pale concrete (rigid / concrete islands)
     "lane_concrete":      (0.48, 0.47, 0.45),  # matte mid grey concrete
     "kerb_granite":       (0.38, 0.37, 0.35),  # matte dark granite kerb
     "stairs_granite":     (0.60, 0.58, 0.55),  # matte warm concrete stair treads
@@ -431,7 +432,15 @@ CSDI_DIR = ROOT / "tools/source/city/csdi"
 CITY_GJ = CSDI_DIR / "hyd_pavement_polygons_city.geojson"
 GROUND_DIR = ROOT / "assets/city/ground"
 FACTS_DIR = ROOT / "tools/cache/ground_facts"
-RANK = {1: 0, 2: 1, 6: 2}          # carriageway wins over footway wins over lane
+# Every level-0 type is built, as the surface its code names (PG_FeatType domain; see check_ground.ROLE):
+# ROLE 1 carriageway (1, 8 PTI carriageway, 23 car park carriageway), 2 footway (2, 3 other, 5 cycle track,
+# 9 PTI footway, 24 car park footway, islands 13, 31, 32), 6 lane / stair, 7 run-in (vehicle crossing
+# ramping from the carriageway up to the footway).
+ROLE = {1: 1, 8: 1, 23: 1, 2: 2, 3: 2, 5: 2, 9: 2, 24: 2, 13: 2, 31: 2, 32: 2, 7: 7, 6: 6}
+ISLANDS = (13, 31, 32)
+RUNIN_RAMP = 1.0   # m from the carriageway edge over which a run-in rises by the kerb height
+# overlap priority (lower wins, then earlier in the file): carriageway-like, run-in, footway-like, lane
+RANK = {1: 0, 8: 0, 23: 0, 7: 1, 2: 2, 3: 2, 5: 2, 9: 2, 24: 2, 13: 2, 31: 2, 32: 2, 6: 3}
 CODE_FILES = ("build_csdi_roads.py", "survey_surface.py", "site_features.py")
 FACTS_N, FACTS_RES = 201, 0.5      # nodes per side, metres between nodes
 KERB_DIST_CAP = 150.0              # kerb_dist saturates here (polygons farther than this are not read)
@@ -470,8 +479,8 @@ class PolyStore:
                 g = shapely.transform(shape(f["geometry"]),
                                       lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
                 g = g.buffer(0)
-                self.items.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"),
-                                   "geom": g, "raw": f})
+                self.items.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "sur": int(pr.get("SUR_TYPE_1") or 0),
+                                   "uid": pr.get("PG_UID"), "geom": g, "raw": f})
         self.tree = shapely.STRtree([it["geom"] for it in self.items])
 
     def query(self, geom) -> list[int]:
@@ -496,7 +505,8 @@ class PolyStore:
                 g = g.difference(unary_union(higher)).buffer(0)
             for p in _polys(g):
                 if p.area >= 0.5:
-                    out.append({"ft": it["ft"], "paver": it["paver"], "uid": it["uid"], "poly": p})
+                    out.append({"ft": it["ft"], "role": ROLE[it["ft"]], "paver": it["paver"], "sur": it["sur"],
+                                "uid": it["uid"], "poly": p})
         return out
 
 
@@ -658,17 +668,18 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             if int(pr.get("LVL") or 0) != 0:
                 continue
             ft = int(pr.get("FEAT_TYPE") or 0)
-            if ft not in (1, 2, 6):
+            if ft not in ROLE:
                 continue
             g = shapely.transform(shape(f["geometry"]), lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
             g = g.buffer(0).intersection(area)
             for p in _polys(g):
                 if p.area >= 0.5:
-                    feats.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"), "poly": p})
-        # Overlapping polygons: carriageway wins over footway wins over lane, so each spot has one surface.
+                    feats.append({"ft": ft, "role": ROLE[ft], "paver": str(pr.get("PAVER_TYPE") or ""),
+                                  "sur": int(pr.get("SUR_TYPE_1") or 0), "uid": pr.get("PG_UID"), "poly": p})
+        # Overlapping polygons: carriageway-like wins over run-in over footway-like over lane, so each spot has one surface.
         taken = None
-        for rank in (1, 2, 6):
-            for fe in [f for f in feats if f["ft"] == rank]:
+        for rank in sorted(set(RANK.values())):
+            for fe in [f for f in feats if RANK[f["ft"]] == rank]:
                 if taken is not None:
                     fe["poly"] = fe["poly"].difference(taken).buffer(0)
                 taken = fe["poly"] if taken is None else unary_union([taken, fe["poly"]])
@@ -680,7 +691,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
         # lanes (stairs) are built whole, so only those that reach the tile are built at all
         feats = [f for f in feats if f["ft"] != 6 or f["poly"].intersects(tile_buf)]
         cw_raw = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(KERB_DIST_CAP))
-                              if store.items[i]["ft"] == 1])
+                              if ROLE[store.items[i]["ft"]] == 1])
 
     # ---- survey raster: the build area, plus every lane polygon and site in full ------------
     x0r, z0r, x1r, z1r = rect[0] - 4, rect[1] - 4, rect[2] + 4, rect[3] + 4
@@ -722,12 +733,13 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
         feats = [dict(f, poly=p) for f in feats for p in _polys(f["poly"].difference(site_fp).buffer(0)) if p.area >= 0.05]
         shapely.prepare(site_fp)
 
-    mask = {ft: np.zeros(X.shape, bool) for ft in (1, 2, 6)}
+    mask = {r: np.zeros(X.shape, bool) for r in (1, 2, 6, 7)}
     for fe in feats:
         sl = _slice(R, fe["poly"].bounds)
-        mask[fe["ft"]][sl] |= shapely.contains_xy(fe["poly"], X[sl], Z[sl])
+        mask[fe["role"]][sl] |= shapely.contains_xy(fe["poly"], X[sl], Z[sl])
     cw_field = R.masked_smooth(mask[1], 1.5) if mask[1].any() else R.h
     fw_field = R.masked_smooth(mask[2], 0.75) if mask[2].any() else R.h
+    ru_field = R.masked_smooth(mask[7], 0.75) if mask[7].any() else R.h
     zones = [(s, s.zone_xz.buffer(0.05)) for _, s in sites]
 
     def footway_y(xs, zs):
@@ -757,7 +769,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
         ys = R.sample(mxp + nx * ds, mzp + nz * ds)
         return (nx, nz), min(top_y - 0.25, float(ys.min()) - 0.10)
 
-    def edge_faces(tris3d, ft: int):
+    def edge_faces(tris3d, ft: int, skip=None):
         tris_xz = [[(p[0], p[2]) for p in t] for t in tris3d]
         ymap = {}
         for t in tris3d:
@@ -767,6 +779,8 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             if site_fp is not None and site_fp.boundary.distance(shapely.Point(a)) < 0.02 \
                     and site_fp.boundary.distance(shapely.Point(b)) < 0.02:
                 continue  # closed by the site feature's own wall or riser
+            if skip is not None and skip.distance(shapely.Point(a)) < 0.03 and skip.distance(shapely.Point(b)) < 0.03:
+                continue  # a run-in edge that meets the carriageway or footway it is flush with
             ya = max(ymap[(round(a[0] * 1000), round(a[1] * 1000))])
             yb = max(ymap[(round(b[0] * 1000), round(b[1] * 1000))])
             (nx, nz), floor_y = outside_floor(a, b, c, min(ya, yb))
@@ -780,26 +794,55 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             if mat == "retaining_concrete":
                 stats["retaining_wall_m"] += math.hypot(b[0] - a[0], b[1] - a[1])
 
+    cw_all = unary_union([f["poly"] for f in feats if f["role"] == 1]) if any(f["role"] == 1 for f in feats) else None
+    fw_all = unary_union([f["poly"] for f in feats if f["role"] == 2]) if any(f["role"] == 2 for f in feats) else None
+
+    def runin_y(xs, zs, poly):
+        """Run-in surface: the survey smoothed over the run-in itself, plus the lift, plus the kerb height
+        in proportion to the distance from the carriageway: flush with it at its edge, rising over
+        RUNIN_RAMP m (a dropped kerb) to footway level, which it keeps to the footway. A run-in that does
+        not touch a carriageway (within 1 m) is at footway level throughout."""
+        base = R.bilinear(ru_field, xs, zs) + LIFT
+        if cw_all is None or poly.distance(cw_all) >= 1.0:
+            return base + kerb_height
+        d_cw = shapely.distance(shapely.points(xs, zs), cw_all)
+        return base + kerb_height * np.clip(d_cw / RUNIN_RAMP, 0.0, 1.0)
+
     for fe in feats:
-        ft, poly = fe["ft"], fe["poly"]
+        ft, role, poly = fe["ft"], fe["role"], fe["poly"]
         if win_box is not None and not poly.intersects(win_box):
             continue
-        if ft in (1, 2):
-            field = cw_field if ft == 1 else fw_field
-            lift = LIFT + (kerb_height if ft == 2 else 0.0)
-            mat = "cw_asphalt" if ft == 1 else ("fw_clay_brick" if fe["paver"] == "C" else "fw_stone_slab")
-            mesh.cur = CLS_CARRIAGEWAY if ft == 1 else CLS_FOOTWAY
-            pieces = _grid_pieces(_densify(poly, 1.0), 2.0 if ft == 1 else 1.0, win)
+        if role in (1, 2, 7):
+            carriage = role == 1
+            lift = LIFT
+            if carriage:
+                mat = "cw_asphalt"
+            elif ft in ISLANDS and (fe["paver"] in ("H", "R", "S") or (fe["sur"] in (2, 8) and fe["paver"] not in ("A", "C", "G", "M", "N"))):
+                mat = "fw_concrete"
+            else:
+                mat = "fw_clay_brick" if fe["paver"] == "C" else "fw_stone_slab"
+            mesh.cur = CLS_CARRIAGEWAY if carriage else CLS_FOOTWAY
+            pieces = _grid_pieces(_densify(poly, 1.0), 2.0 if carriage else 1.0, win)
             tris3d = []
             for t in _triangles(pieces):
                 xs = np.array([p[0] for p in t])
                 zs = np.array([p[1] for p in t])
-                ys = footway_y(xs, zs) if ft == 2 else R.bilinear(field, xs, zs) + lift
+                if carriage:
+                    ys = R.bilinear(cw_field, xs, zs) + lift
+                elif role == 7:
+                    ys = runin_y(xs, zs, poly)
+                else:
+                    ys = footway_y(xs, zs)
                 tri = [(float(xs[i]), float(ys[i]), float(zs[i])) for i in range(3)]
                 mesh.tri(mat, *tri)
                 tris3d.append(tri)
-            edge_faces(tris3d, ft)
-            stats["carriageway" if ft == 1 else "footway"] += 1
+            skip = None
+            if role == 7:
+                near = [g for g in (cw_all, fw_all) if g is not None]
+                skip = unary_union(near).boundary if near else None
+            edge_faces(tris3d, 1 if carriage else 2, skip)
+            stats["carriageway" if carriage else "runin" if role == 7 else "footway"] = \
+                stats.get("carriageway" if carriage else "runin" if role == 7 else "footway", 0) + 1
             continue
 
         # ---- lane / stair -----------------------------------------------------------------
@@ -981,14 +1024,14 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
 
     # ---- street-kit kerbs that no CSDI carriageway edge supports (hidden by the preview) ----
     if legacy:
-        cw_edge = unary_union([f["poly"] for f in feats if f["ft"] == 1]).boundary
+        cw_edge = unary_union([f["poly"] for f in feats if f["role"] == 1]).boundary
         rbox = box(*rect)
         kit_kerbs = _kit_kerbs(cw_edge, lambda seg: rbox.contains(seg))
         if kit_kerbs is not None:
             print(f"  street kit: {len(kit_kerbs)} kerbstone segments off every CSDI carriageway edge", flush=True)
     else:
         near = unary_union([store.items[i]["geom"] for i in store.query(tile_box.buffer(5.0))
-                            if store.items[i]["ft"] == 1])
+                            if ROLE[store.items[i]["ft"]] == 1])
         cw_edge = near.boundary
         # a kerb segment belongs to the tile that holds its midpoint (half-open), so none is lost or doubled
         def mine(seg):
