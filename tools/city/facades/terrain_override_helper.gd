@@ -71,6 +71,99 @@ static func apply_survey_ground(world: Node3D, block_name: String) -> int:
 	return lowered
 
 
+# New ground: the focus tile and every tile within `radius` tiles, from assets/city/ground/.
+# Each <tile>.glb holds the "Roads" and "Ground" meshes in world coordinates, clipped to its
+# 100 m tile (tile block_<i>_<j> covers x [100i,100i+100), z [100j,100j+100)). Legacy 2 m grid
+# terrain vertices inside a loaded tile are dropped (inset 0.5 m only on edges with no loaded
+# neighbour, so tiles meet without a legacy sliver), and the street kit's kerbs listed in
+# every loaded tile's meta are hidden (deduplicated). Returns the number of tiles loaded.
+const GROUND_DIR := "res://assets/city/ground"
+
+static func tile_ij(block_name: String) -> Vector2i:
+	var parts := block_name.split("_")  # block, i, j (i or j may be negative: "block_-1_1")
+	if parts.size() != 3:
+		return Vector2i(2147483647, 2147483647)
+	return Vector2i(int(parts[1]), int(parts[2]))
+
+
+static func apply_survey_ground_tiles(world: Node3D, block_name: String, radius: int = 2) -> int:
+	var c := tile_ij(block_name)
+	if c.x == 2147483647:
+		push_warning("Not a tile name: %s" % block_name)
+		return 0
+	var loaded := {}  # Vector2i -> true
+	var segs: Array = []
+	var seen := {}
+	for dj in range(-radius, radius + 1):
+		for di in range(-radius, radius + 1):
+			var ij := Vector2i(c.x + di, c.y + dj)
+			var tname := "block_%d_%d" % [ij.x, ij.y]
+			var glb_p := "%s/%s.glb" % [GROUND_DIR, tname]
+			if not ResourceLoader.exists(glb_p):
+				continue
+			var scene = load(glb_p)
+			if not (scene is PackedScene):
+				push_warning("Ground tile not imported yet: %s" % glb_p)
+				continue
+			var node: Node = scene.instantiate()
+			node.name = "Survey_ground_%s" % tname
+			world.add_child(node)
+			loaded[ij] = true
+			var meta_p := "%s/%s_meta.json" % [GROUND_DIR, tname]
+			if FileAccess.file_exists(meta_p):
+				var meta = JSON.parse_string(FileAccess.get_file_as_string(meta_p))
+				if typeof(meta) == TYPE_DICTIONARY and typeof(meta.get("street_kit_kerbs_hidden_xz")) == TYPE_ARRAY:
+					for sg in meta["street_kit_kerbs_hidden_xz"]:
+						var key := "%.3f,%.3f,%.3f,%.3f" % [float(sg[0]), float(sg[1]), float(sg[2]), float(sg[3])]
+						if not seen.has(key):
+							seen[key] = true
+							segs.append(sg)
+	if loaded.is_empty():
+		push_warning("No ground tiles found around %s" % block_name)
+		return 0
+
+	var lowered := 0
+	for node in world.find_children("Surface_terrain*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if not (mi.mesh is ArrayMesh):
+			continue
+		var src: ArrayMesh = mi.mesh
+		var xf: Transform3D = mi.global_transform
+		var inv: Transform3D = xf.affine_inverse()
+		var out := ArrayMesh.new()
+		var changed := false
+		for s in src.get_surface_count():
+			var arrays: Array = src.surface_get_arrays(s)
+			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			for k in verts.size():
+				var w: Vector3 = xf * verts[k]
+				var ti := Vector2i(int(floor(w.x / 100.0)), int(floor(w.z / 100.0)))
+				if not loaded.has(ti):
+					continue
+				var fx := w.x - 100.0 * ti.x
+				var fz := w.z - 100.0 * ti.y
+				if (fx <= INSET_M and not loaded.has(ti + Vector2i(-1, 0))) \
+						or (fx >= 100.0 - INSET_M and not loaded.has(ti + Vector2i(1, 0))) \
+						or (fz <= INSET_M and not loaded.has(ti + Vector2i(0, -1))) \
+						or (fz >= 100.0 - INSET_M and not loaded.has(ti + Vector2i(0, 1))):
+					continue
+				w.y -= DROP_M
+				verts[k] = inv * w
+				lowered += 1
+				changed = true
+			arrays[Mesh.ARRAY_VERTEX] = verts
+			out.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays)
+			var mat := src.surface_get_material(s)
+			if mat != null:
+				out.surface_set_material(out.get_surface_count() - 1, mat)
+		if changed:
+			mi.mesh = out
+	print("SURVEY_GROUND_TILES focus=%s radius=%d tiles=%d grid_vertices_lowered=%d" % [block_name, radius, loaded.size(), lowered])
+	if not segs.is_empty():
+		hide_street_kit_kerbs(world, segs)
+	return loaded.size()
+
+
 # The street kit's kerbstones follow the old road outline. Where the survey footway now
 # runs over one, it sticks up out of the paving: collapse its granite triangles in place.
 static func hide_street_kit_kerbs(world: Node3D, segs: Array) -> int:
