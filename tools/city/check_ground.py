@@ -43,6 +43,10 @@ COVERAGE_MIN, OVERLAP_MAX, EDGE_ERODE = 0.99, 0.005, 0.3
 # Ground is meshed on a 1 m grid, so it departs from the 0.25 m survey on slopes and walls
 # (block_-1_1 baseline: p95 0.066 m); the median catches a systematic offset.
 SURVEY_GROUND_P95, SURVEY_ROAD_P95, SURVEY_MEDIAN = 0.10, 0.25, 0.02
+# Road tops are the survey smoothed over the carriageway or footway (sigma 1.5 / 0.75 m), which shifts
+# crowned and curving roads by a few cm (city-wide 2-4 cm); 5 cm is a third of the 15 cm kerb.
+# A surface class is judged only on at least 25 m2 of flat survey (block_3_12 had 11 nodes).
+SURVEY_ROAD_MEDIAN, SURVEY_MIN_NODES = 0.05, 400
 SEAM_P99, SEAM_STEP = 0.02, 0.5
 SEAM_FACE_REACH = 0.01      # a vertical face within this of a seam sample may explain a step there
 FACTS_N, FACTS_TOL, FACTS_MIN_FRAC = 2000, 0.02, 0.98
@@ -308,11 +312,11 @@ def check_survey(S, holes, road_top, ground_top, cwf):
             out["status"] = "fail"
     for ft, name, add in ((1, "carriageway", LIFT), (2, "footway", LIFT + KERB)):
         m = cwf[ft] & ~np.isnan(road_top) & flat
-        if m.any():
+        if m.sum() >= SURVEY_MIN_NODES:
             dr = road_top[m] - (S[m] + add)
             p95, med = float(np.percentile(np.abs(dr), 95)), float(np.median(dr))
             out[f"{name}_p95_m"], out[f"{name}_median_m"] = round(p95, 3), round(med, 3)
-            if p95 > SURVEY_ROAD_P95 or abs(med) > SURVEY_MEDIAN:
+            if p95 > SURVEY_ROAD_P95 or abs(med) > SURVEY_ROAD_MEDIAN:
                 out["status"] = "fail"
     return out
 
