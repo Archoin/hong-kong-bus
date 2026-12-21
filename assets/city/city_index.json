@@ -1,6 +1,21 @@
 {
- "version": 2,
+ "version": 3,
  "source": "© Lands Department, HKSAR Government, via DATA.GOV.HK",
- "blocks": [],
- "note": "Old building models removed 2026-12-21 (git tag city-before-building-purge). Stage 2 fills this again."
+ "blocks": [
+  {
+   "name": "block_-7_-3",
+   "path": "res://assets/city/blocks/block_-7_-3.glb",
+   "center": [
+    -650,
+    3.4517815113067627,
+    -250
+   ],
+   "bytes": 1080432,
+   "triangles": 9953,
+   "buildings": 20,
+   "manifest": "res://assets/city/frontage/block_-7_-3_shells.json",
+   "sockets": "res://assets/city/frontage/block_-7_-3_sockets.json",
+   "collision": "res://assets/city/blocks/block_-7_-3_collision.json"
+  }
+ ]
 }

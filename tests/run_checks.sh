@@ -5,7 +5,10 @@ godot_bin="${GODOT_BIN:-/Applications/Godot.app/Contents/MacOS/Godot}"
 if [[ ! -x "$godot_bin" ]]; then godot_bin="$(command -v godot)"; fi
 python3 "$project_dir/tests/test_city_projection.py"
 python3 "$project_dir/tests/test_street_fit.py"
-for suite in test_rules test_gameplay_systems test_gameplay test_city_blocks; do
+# Needs shapely: the city venv sits beside the shared .git folder, also when run from a worktree.
+city_python="${CITY_PYTHON:-$(dirname "$(git -C "$project_dir" rev-parse --path-format=absolute --git-common-dir)")/.venv-city/bin/python}"
+"$city_python" "$project_dir/tests/test_shell_collision.py"
+for suite in test_rules test_gameplay_systems test_gameplay test_city_blocks test_city_collision; do
   test_log="$(mktemp /tmp/hkbus-check.XXXXXX)"
   if ! "$godot_bin" --headless --log-file "$test_log.engine" --path "$project_dir" --script "tests/$suite.gd" -- --test-mode >"$test_log" 2>&1; then
     cat "$test_log"

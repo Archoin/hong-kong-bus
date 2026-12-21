@@ -1,3 +1,11 @@
 [gd_scene format=3]
 
-[node name="DistrictBlocks" type="Node3D"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-3.glb" id="1_ceb52"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-3.scn" id="2_n2la3"]
+
+[node name="DistrictBlocks" type="Node3D" unique_id=642388022]
+
+[node name="block_-7_-3" type="Node3D" parent="." unique_id=1591289286 instance=ExtResource("1_ceb52")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 3.4517815, -250)
+
+[node name="block_-7_-3_collision" type="StaticBody3D" parent="." unique_id=1244182570 instance=ExtResource("2_n2la3")]

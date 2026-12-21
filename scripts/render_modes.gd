@@ -11,6 +11,7 @@ const BUILDING_SHADER := preload("res://assets/shaders/pbr_building.gdshader")
 const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
 const ARCH_WALL_V4_SHADER := preload("res://assets/shaders/arch_wall_v4.gdshader")
 const ARCH_GLASS_V4_SHADER := preload("res://assets/shaders/arch_glass_v4.gdshader")
+const SHELL_SHADER := preload("res://assets/shaders/shell_facade.gdshader")
 const FACADE_KIT_NAMES := [
 	"granite_ashlar",
 	"precast_stone",
@@ -663,6 +664,34 @@ func _get_v4_wall_material(preset: String) -> ShaderMaterial:
 	_v4_walls[preset] = mat
 	return mat
 
+# Stage 2 building shells (tools/city/build_shells.py). Opening = left, right, sill, head as shares of one window cell.
+const SHELL_STYLES := {
+	"tenement": {"opening": Vector4(0.10, 0.90, 0.28, 0.84), "reveal_m": 0.16, "panes": 3.0, "transom": 0.0},
+	"punched":  {"opening": Vector4(0.20, 0.80, 0.24, 0.82), "reveal_m": 0.22, "panes": 2.0, "transom": 0.22},
+	"ribbon":   {"opening": Vector4(0.02, 0.98, 0.30, 0.78), "reveal_m": 0.10, "panes": 3.0, "transom": 0.0},
+	"curtain":  {"opening": Vector4(0.03, 0.97, 0.06, 0.94), "reveal_m": 0.05, "panes": 1.0, "transom": 0.0,
+				 "glass_tint": Color(0.20, 0.28, 0.33), "frame_tint": Color(0.55, 0.57, 0.58)},
+	"podium":   {"opening": Vector4(0.08, 0.92, 0.14, 0.86), "reveal_m": 0.26, "panes": 3.0, "transom": 0.2, "lamp_gain": 0.45},
+}
+var _shell_mats := {}
+
+func _get_shell_material(mname: String) -> ShaderMaterial:
+	if _shell_mats.has(mname):
+		return _shell_mats[mname]
+	var mat := ShaderMaterial.new()
+	mat.shader = SHELL_SHADER
+	var style := mname.trim_prefix("ShellWindow_")
+	# ShellWall, ShellGround and ShellRoof are the same shader with the openings off, so they match the wall around the windows.
+	mat.set_shader_parameter("openings_on", 1.0 if SHELL_STYLES.has(style) else 0.0)
+	if SHELL_STYLES.has(style):
+		for key in SHELL_STYLES[style]:
+			mat.set_shader_parameter(key, SHELL_STYLES[style][key])
+	mat.set_shader_parameter("night", _night)
+	mat.set_shader_parameter("lit_fraction", _lit_fraction(hour))
+	mat.set_shader_parameter("wet", wet)
+	_shell_mats[mname] = mat
+	return mat
+
 func _get_v4_glass_material() -> ShaderMaterial:
 	if _v4_glass != null:
 		return _v4_glass
@@ -684,6 +713,9 @@ func _register_polished_materials(node: MeshInstance3D):
 			continue
 		if mname == "ArchGlassV4":
 			node.set_surface_override_material(i, _get_v4_glass_material())
+			continue
+		if mname.begins_with("ShellWindow_") or mname in ["ShellWall", "ShellGround", "ShellRoof"]:
+			node.set_surface_override_material(i, _get_shell_material(mname))
 			continue
 		if mname.begins_with("FacadeV3_"):
 			var block_name := mname.substr("FacadeV3_".length())
@@ -820,6 +852,10 @@ func _update_time():
 		_v4_glass.set_shader_parameter("night", _night)
 		_v4_glass.set_shader_parameter("lit_fraction", lit)
 		_v4_glass.set_shader_parameter("wet", wet)
+	for sm in _shell_mats.values():
+		sm.set_shader_parameter("night", _night)
+		sm.set_shader_parameter("lit_fraction", lit)
+		sm.set_shader_parameter("wet", wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night

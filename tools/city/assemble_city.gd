@@ -18,10 +18,10 @@ func build():
 		instance.name=block.name
 		instance.owner=city
 		instance.position=D.vector(block.center)
-		var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
+		var shells: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
 		# Tall blocks stay on the skyline across the harbour; low ones drop out sooner.
 		var top:=0.0
-		for building in manifest.buildings:top=maxf(top,float(building.get("built_height",building.get("height",20))))
+		for building in shells.buildings:top=maxf(top,float(building.top)-float(shells.center[1]))
 		for geometry in instance.find_children("*","GeometryInstance3D",true,false):
 			geometry.visibility_range_end=clampf(1400+18*top,1600,7000)
 			geometry.visibility_range_end_margin=120
@@ -30,18 +30,21 @@ func build():
 		solid.name="BuildingCollision"
 		city.add_child(solid)
 		solid.owner=city
-		for building in manifest.buildings:
-			for piece in building.collision_pieces:
-				var vertices:=PackedVector3Array()
-				for p in piece:
-					vertices.append(Vector3(p[0],building.skirt_bottom,p[1]))
-					vertices.append(Vector3(p[0],building.ground+building.built_height,p[1]))
-				var shape:=ConvexPolygonShape3D.new()
-				shape.points=vertices
-				var collider:=CollisionShape3D.new()
-				collider.shape=shape
-				solid.add_child(collider)
-				collider.owner=solid
+		# Convex pieces from build_shells.py, in world metres: the street storeys follow the real cross-section
+		# and stay off the carriageway; the full outline starts 5.1 m above the pavement.
+		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.collision))
+		for piece in pieces.pieces:
+			var vertices:=PackedVector3Array()
+			for p in piece.ring:
+				vertices.append(Vector3(p[0],piece.y0,p[1]))
+				vertices.append(Vector3(p[0],piece.y1,p[1]))
+			var shape:=ConvexPolygonShape3D.new()
+			shape.points=vertices
+			var collider:=CollisionShape3D.new()
+			collider.shape=shape
+			collider.name=String(piece.building).substr(1,10)
+			solid.add_child(collider,true)
+			collider.owner=solid
 
 		var collision_scene:=PackedScene.new()
 		collision_scene.pack(solid)

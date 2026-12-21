@@ -59,7 +59,7 @@ Each block is built as separate layers. A later generator can rebuild one layer 
 | Layer | What | Source of truth | Built by | Output |
 |---|---|---|---|---|
 | L0 Ground | Terrain, carriageway, footway, kerbs, stairs | stage 1 | `build_ground.py` | `assets/city/ground/<tile>.glb` |
-| L1 Building shell | Massing, facades, windows, podium canopies, a flat and clean ground-floor wall | `tools/source/city/facades/<BID>.json` (arch_v4) | `block_pipeline.py build` | `assets/city/blocks/<block>.glb` plus **frontage sockets** |
+| L1 Building shell | Massing, facades, windows, podium canopies, a flat and clean ground-floor wall | the raw survey mesh; optional `tools/source/city/shells/<block>.json` (colour, window style, storeys, with evidence) | `tools/city/build_shells.py`, then `check_shells.py` | `assets/city/blocks/<block>.glb` plus **frontage sockets** |
 | L2 Storefronts | Per-shop open and closed looks, lobbies and entrances, awnings, sidewalk spillover | `tools/source/city/frontage/<block>.json` | storefront generator | `assets/city/frontage/<block>_shops.glb` (or `.tscn`) |
 | L3 Signs | Fascia boards, projecting and vertical blade signs, wall signs, ad panels | same frontage file, `signs` list | sign generator (from the [street_review kit](../tools/city/street_review/README.md) and `build_v3_signboards.py`) | `assets/city/frontage/<block>_signs.glb` |
 | L4 Neon and night light | Neon strokes and lit sign faces, as separate emissive nodes driven by the clock | same `signs` entries, `light` field | same generator, separate nodes | inside the L3 scene, own nodes and materials |
@@ -205,12 +205,20 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
 
 **Stage 2 (buildings, can run city-wide automatically):**
 
-1. **Shells.** Build or rebuild every building's L1 from survey and sheets, seated on the stage 1 ground. Base heights come from the ground facts, not from the old terrain grid. Write the sockets.
+1. **Shells.** `tools/city/build_shells.py <block>` keeps the survey mesh's shape and its own surveyed level, which matches the stage 1 ground within centimetres (pilot, 2026-12-21). It cuts window areas into the walls, leaves the street storey plain and writes the sockets and collision. Then import in Godot and run `assemble_city.gd`. The old `block_pipeline.py` and `build_clean_arch_v4.py` fit boxes and lose the survey's shape; do not use them.
 2. **Checks:**
    - base within 0.1 m of the ground facts all round;
    - no building on carriageway (stage 1 polygons);
    - socket count equals the number of street-facing sides;
    - triangle and atlas budgets.
+
+   All of these are in `tools/city/check_shells.py`. It reports survey geometry under 5.1 m above a carriageway and never cuts it; collision always stays off the carriageway.
+
+   **Pilot findings (block_-7_-3):**
+   - Open: survey walls on the Wilmer Street kerb line, 35.7 m2 below 5.1 m. Two buildings reach at most 0.15 m over the road, which is within the 0.5 m ground grid. B329841657001063C0 reaches 0.64 m, from 2.4 m above the road, so it may be a real canopy.
+   - Wall colours are neutral defaults until photo evidence sets them. Window styles and storey heights are rules, not evidence.
+   - The buildings behind the game stop "Dried Seafood Street" belong to block_-7_-2.
+   - Road markings and tram tracks are not part of the stage 1 ground yet.
 
 **Stage 3 (street level, per block, human-reviewed):**
 

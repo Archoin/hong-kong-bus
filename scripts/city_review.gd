@@ -62,16 +62,6 @@ func capture():
 		shots.append(["harbour",Vector3(0,260,-650),Vector3(0,35,0)])
 		shots.append(["hill",Vector3(0,330,620),Vector3(0,40,0)])
 		for i in D.STOP_POS.size():shots.append(["stop_%02d"%i,D.STOP_POS[i]+Vector3(0,3.5,0),D.STOP_POS[i]+D.STOP_TANGENTS[i]*45+Vector3(0,5,0)])
-		var index:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/city_index.json"))
-		var closeups:=0
-		for block in index.blocks:
-			var manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
-			for building in manifest.buildings:
-				if closeups>=6 or not building.in_bounds or absf(building.built_height-building.surveyed_height)<=1.5:continue
-				var p:Array=building.collision_pieces[0][0]
-				var target:=Vector3(p[0],building.ground+building.built_height*.5,p[1])
-				shots.append(["flag_"+building.id,target+Vector3(35,25,35),target])
-				closeups+=1
 		for sheet in [["7B",-560,-142],["7D",-560,340],["8A",-222,-142],["8B",377,-142],["8C",-222,340],["8D",377,340]]:
 			shots.append(["sheet_"+sheet[0],Vector3(sheet[1],900,sheet[2]),Vector3(sheet[1],0,sheet[2]+.01)])
 	if flags_only:
