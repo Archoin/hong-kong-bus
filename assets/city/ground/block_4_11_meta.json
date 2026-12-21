@@ -1,6 +1,6 @@
 {
   "tile": "block_4_11",
-  "inputs_sha256": "86495d1fb692862ec004979e0a51e99722b7f3123e58a8bcdf9085f2f5c8ea6a",
+  "inputs_sha256": "682e9ee7853f273ccfe11e2a0903b13a10df086b15b93b290bb97585b46d4ec5",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     400.0,
@@ -31,6 +31,8 @@
     "footway": 11,
     "lane": 0
   },
+  "tram_fill_m2": 0,
+  "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
   "stair_polys": 0,
   "flights": 0,
   "risers": 0,
