@@ -154,6 +154,7 @@ Owner request, 2026-12-21: these get their own layers and will be fine-tuned lat
 | **Transport Department stop locations on CSDI** (new) | 291 bus stops, 56 tram stops and 231 green minibus stop points inside the map area, by stop id | L5, L6 | Position only; the shelter type is not recorded. Same CSDI licence question. |
 | **Tree and lamp post records on CSDI** (new) | Position; species for all trees, height and spread for roadside trees | L7, L8 | Same CSDI licence question |
 | OpenStreetMap | No shop tags in our extract | Could add shop hints via Overpass (ODbL) | Coverage unknown; not fetched |
+| **Mapillary** (street photos by volunteers and survey cars) | Shop edges, doors, sign boards, awnings, railings, bins | L2–L4, L8: position and size | CC BY-SA, attribution needed; many photos are from 2016–2017; coverage varies by street. Bulk use needs an access token. |
 | Google Places API | Shop types and coordinates | **Not used** (below) | |
 
 ### Google data: what it may be used for
@@ -166,12 +167,15 @@ How we apply it (working rules, open to the owner's changes):
 - **Validate with Street View:** compare the finished block with the photos and score it (section 1). Do not trace, measure or list shops, signs or trees from the photos to create the layers.
 - **When a check fails:** record the mismatch and go back to a permitted source for the fix. If no permitted source shows the answer, record it as unknown.
 
-**Gap to settle before stage 3.** CSDI licence records give the building, floor and unit, but not where the shop sits along the frontage, how wide it is, or anything about its signs. Those carry the most points for storefronts and signs. They need another source.
+**Shopfront positions and sizes (owner decision, 2026-12-21): the survey plus Mapillary.** CSDI licence records give the building, floor and unit, but not where the shop sits along the frontage, how wide it is, or its signs. For each street, in this order:
 
-- **No own photos:** the owner has nobody to walk the streets (2026-12-21).
-- **Owner's proposal (2026-12-21), not settled:** estimate shopfront position and size from Street View, then replace every shop with a scripted one. The reasoning was that the terms protect privacy. Clause 3.2.3 does not mention privacy: it restricts creating content from Google's, so replacing the shops does not clearly solve it. Waiting for the owner to decide with that in mind.
-- **Mapillary (tested 2026-12-21, recommended):** its terms (effective 2024-02-15) allow developing commercial products; photos are CC BY-SA and need attribution. Results below.
-- **Rule-based layout:** shop units fitted to the building's own columns, with sizes typical of the street.
+1. **Survey edges.** Building and lot edges from the LandsD survey fix the frontage. A narrow tenement lot is usually one shop.
+2. **Mapillary.** Photos lined up to those edges place the shops, doors and signs.
+3. **Rules** where no clear photo exists: shop units fitted to the building's own columns, with sizes typical of the street. Mark these as rule-based in the frontage file.
+
+Street View only checks the result. Its photos are not used to estimate shopfront sizes.
+
+Mapillary's terms (effective 2024-02-15) allow developing commercial products; photos are CC BY-SA and need attribution. Results below.
 
 #### Mapillary test: Des Voeux Road West, Centre Street to Eastern Street
 
@@ -303,7 +307,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most. Shop type was removed from the score later the same day.
 2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the 20 landmarks in section 1.
 3. ~~Approve the layer split~~ **Agreed 2026-12-21:** separate layers, starting from an empty city (section 2). Nothing is migrated.
-4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Still open: the source for shop and sign positions (section 3).
+4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Shopfront positions and sizes come from the survey plus Mapillary, with rules where photos fall short (section 3).
 5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
 6. The evidence-first rule for comic treatments (section 5).
 7. Order of work:
