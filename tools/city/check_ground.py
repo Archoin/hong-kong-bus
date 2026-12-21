@@ -49,6 +49,10 @@ FACTS_N, FACTS_TOL, FACTS_MIN_FRAC = 2000, 0.02, 0.98
 BUDGET_TRIS, BUDGET_BYTES = 80_000, 3_000_000
 LIFT, KERB = 0.03, 0.15       # build_csdi_roads.py: surfaces above the survey; footway kerb
 RES = 0.25                    # raster step for coverage / overlap / survey
+# Pavement tops are compared with the survey only where the survey is not steep: along walls and
+# embankments the survey draws the face a little inside the footway or carriageway outline, so a
+# correct road-level surface reads metres off there (block_17_12).
+FLAT_SLOPE, FLAT_CLEAR_M = 0.5, 1.0
 MIN_UP = 0.3                  # |normal.y| above which a triangle is a walkable top, not a face
 
 
@@ -272,26 +276,30 @@ def _masks(rect, X, Z):
     return m_inner, cwf
 
 
-def check_cov_overlap(rect, road_top, ground_top, m_inner):
+def check_cov_overlap(rect, road_top, ground_top, m_inner, holes):
+    no_survey = int((m_inner & holes).sum())
+    m_inner = m_inner & ~holes  # where the survey has no data, see T4 (sheet and sea edges)
     n = int(m_inner.sum())
     if n == 0:
         skip = {"status": "skip", "reason": "no pavement polygons in tile"}
         return skip, skip
     cov = float((~np.isnan(road_top[m_inner])).mean())
     ovl = float((~np.isnan(ground_top[m_inner])).mean())
-    return ({"status": "pass" if cov >= COVERAGE_MIN else "fail", "covered_fraction": round(cov, 4), "nodes": n},
+    return ({"status": "pass" if cov >= COVERAGE_MIN else "fail", "covered_fraction": round(cov, 4), "nodes": n,
+             "pavement_nodes_without_survey": no_survey},
             {"status": "pass" if ovl <= OVERLAP_MAX else "fail", "ground_on_pavement_fraction": round(ovl, 4)})
 
 
-def check_survey(rect, road_top, ground_top, cwf, X, Z):
-    from survey_surface import SurveyRaster
-    try:
-        R = SurveyRaster(rect, res=RES)
-    except SystemExit as e:
-        return {"status": "fail", "reason": str(e)}
-    S = R.h[: X.shape[0], : X.shape[1]]
-    out = {"status": "pass"}
-    g = ~np.isnan(ground_top) & np.isnan(road_top)
+def check_survey(S, holes, road_top, ground_top, cwf):
+    if S is None:
+        return {"status": "fail", "reason": "no survey covers the tile"}
+    from scipy import ndimage
+    gz, gx = np.gradient(S, RES)
+    steep = np.hypot(gx, gz) > FLAT_SLOPE
+    k = int(round(FLAT_CLEAR_M / RES)) * 2 + 1
+    flat = ~ndimage.maximum_filter(steep, size=k) & ~holes
+    out = {"status": "pass", "flat_fraction": round(float(flat.mean()), 3)}
+    g = ~np.isnan(ground_top) & np.isnan(road_top) & ~holes
     if g.any():
         dg = ground_top[g] - S[g]
         p95, med = float(np.percentile(np.abs(dg), 95)), float(np.median(dg))
@@ -299,7 +307,7 @@ def check_survey(rect, road_top, ground_top, cwf, X, Z):
         if p95 > SURVEY_GROUND_P95 or abs(med) > SURVEY_MEDIAN:
             out["status"] = "fail"
     for ft, name, add in ((1, "carriageway", LIFT), (2, "footway", LIFT + KERB)):
-        m = cwf[ft] & ~np.isnan(road_top)
+        m = cwf[ft] & ~np.isnan(road_top) & flat
         if m.any():
             dr = road_top[m] - (S[m] + add)
             p95, med = float(np.percentile(np.abs(dr), 95)), float(np.median(dr))
@@ -309,7 +317,7 @@ def check_survey(rect, road_top, ground_top, cwf, X, Z):
     return out
 
 
-def check_facts(tile, rect, road_top, ground_top, X, Z):
+def check_facts(tile, rect, road_top, ground_top, holes):
     p = FACTS_DIR / f"{tile}.npz"
     if not p.exists():
         return {"status": "fail", "reason": f"missing {p.relative_to(ROOT)}"}
@@ -338,7 +346,9 @@ def check_facts(tile, rect, road_top, ground_top, X, Z):
     bnd = polys_in(rect, (1, 2, 6)).boundary
     if not bnd.is_empty:
         edge = shapely.dwithin(shapely.points(pts_x, pts_z), bnd, res)
-    agree = (got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8)) | edge
+    hole = holes[jj * step, ii * step]
+    agree = ((got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8))
+             | ((expect == 0) & (got == 255) & hole) | edge)
     frac_c = float(agree.mean())
     ok = frac_h >= FACTS_MIN_FRAC and frac_c >= FACTS_MIN_FRAC
     return {"status": "pass" if ok else "fail", "height_within_tol": round(frac_h, 4), "cls_agree": round(frac_c, 4)}
@@ -373,15 +383,21 @@ def check_tile(tile, checks, legacy):
         road_top = raster_top(mesh["Roads"], rect[0], rect[1], nx, nz, RES)
         ground_top = raster_top(mesh["Ground"], rect[0], rect[1], nx, nz, RES)
         m_inner, cwf = _masks(rect, X, Z)
-        cov, ovl = check_cov_overlap(rect, road_top, ground_top, m_inner)
+        from survey_surface import SurveyRaster
+        try:
+            R = SurveyRaster(rect, res=RES)
+            S, holes = R.h[:nz, :nx], R.holes[:nz, :nx]
+        except SystemExit:
+            S, holes = None, np.ones((nz, nx), bool)
+        cov, ovl = check_cov_overlap(rect, road_top, ground_top, m_inner, holes)
         if "coverage" in checks:
             res["coverage"] = cov
         if "overlap" in checks:
             res["overlap"] = ovl
         if "survey" in checks:
-            res["survey"] = check_survey(rect, road_top, ground_top, cwf, X, Z)
+            res["survey"] = check_survey(S, holes, road_top, ground_top, cwf)
         if "facts" in checks and not legacy:
-            res["facts"] = check_facts(tile, rect, road_top, ground_top, X, Z)
+            res["facts"] = check_facts(tile, rect, road_top, ground_top, holes)
     return tile, res
 
 

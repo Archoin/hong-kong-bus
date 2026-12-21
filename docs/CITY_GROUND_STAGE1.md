@@ -54,9 +54,9 @@ There are about 585 tiles.
 |---|---|
 | `data` | For each tile, ≥ 95 % of the length of its `district.json` road edges (not underpass, not tram-only) lies within 4 m of a level-0 CSDI carriageway polygon. A tile below that is missing data or is a real mismatch; report it. |
 | `clip` | Every vertex lies within the tile square ± 0.01 m. |
-| `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile. |
+| `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile, where the survey has data. Pavement without survey is counted separately for T4. |
 | `overlap` | The ground mesh covers ≤ 0.5 % of that polygon area: the ground never shows through a road. |
-| `survey` | The ground mesh is within 0.10 m of the survey at the 95th percentile (it is meshed on a 1 m grid; block_-1_1 gives 0.066 m). Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile. Every median offset is within 0.02 m. |
+| `survey` | Where the survey has data: the ground mesh is within 0.10 m of the survey at the 95th percentile. Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile, measured only where the survey is not steep (slope ≤ 0.5, 1 m clear of steeper survey): along walls and embankments the survey draws the face slightly inside the pavement outline, so a correct road-level surface reads metres off there. Every median offset is within 0.02 m. |
 | `seams` | Along every edge shared by two built tiles, sampled every 0.5 m on the edge itself: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. A step passes only where a vertical face (riser, wall, kerb) stands on the edge and spans it. |
 | `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway, and site features may stand where no polygon was mapped; nodes within 0.5 m of a polygon edge are not judged). |
 | `budget` | Triangles ≤ 80,000 and file size ≤ 3 MB per tile. This is a warning, not a failure. |
