@@ -18,3 +18,6 @@ tools/source/city/streetview_db/
 # Python city build intermediates
 **/__pycache__/
 .venv-city/
+
+# Stage 1 ground facts and other regenerable tool caches (docs/CITY_GROUND_STAGE1.md)
+tools/cache/

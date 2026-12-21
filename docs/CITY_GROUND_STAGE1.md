@@ -1,0 +1,88 @@
+# Stage 1 spec: the ground for the whole city
+
+This spec turns stage 1 of [hk-city-rebuild](../.agents/skills/hk-city-rebuild/SKILL.md) into tasks with pass/fail checks. Work happens on branch `feat/city-ground`, in the worktree `.worktrees/city-ground`.
+
+The checks are `tools/city/check_ground.py`. A task is done when its checks pass. A task never loosens a check or a tolerance to make it pass: that decision goes back to the reviewer.
+
+## Tiles
+
+Tiles follow the block grid. Tile `block_<i>_<j>` covers x ∈ [100 i, 100 i + 100) and z ∈ [100 j, 100 j + 100) in game metres. For example, block_-1_1 covers x −100…0 and z 100…200.
+
+The tile plan, `tools/source/city/ground_tiles.json`, lists every tile that holds a building block (`tools/source/city/blocks/`) or any part of a `district.json` road edge. Each entry gives:
+- the tile's name and bounds;
+- whether the survey sheets cover it;
+- its CSDI polygon count.
+
+There are about 585 tiles.
+
+## Inputs
+
+| Input | Where | Notes |
+|---|---|---|
+| HyD CSDI Pavement Polygons, whole city | `tools/source/city/csdi/hyd_pavement_polygons_city.geojson` | Fetched from the CSDI FeatureServer (see [hk-csdi-roads](../.agents/skills/hk-csdi-roads/SKILL.md)) over the tile plan's extent plus 200 m. Keep every field and every level; the builder uses level 0 only. |
+| LandsD survey ground | `tools/map_source/landsd/raw/*.zip`, rasterised by `tools/city/survey_surface.py` | Unchanged. |
+| Site features | `tools/source/city/csdi/<block>/site_features.json` | A tile uses every site file whose footprint comes within its build margin, not only its own block's. |
+| Road network | `assets/map_data/district.json` | Read only, for the tile plan and the data check. |
+
+## Outputs
+
+**Ground meshes,** `assets/city/ground/<tile>.glb` (Git LFS):
+- Mesh `Roads` uses the current `build_csdi_roads.py` materials. Mesh `Ground` uses `survey_ground`.
+- Positions are world game coordinates in metres, Y up.
+- Clipped to the tile square: no vertex lies more than 1 cm outside it.
+- Everything is computed over the tile plus a margin, then clipped, so neighbouring tiles agree at their shared edge.
+- Budget per tile: about 80,000 triangles and 3 MB. A tile over budget is reported, not decimated without review.
+
+**Tile record,** `assets/city/ground/<tile>_meta.json`:
+- a hash of each input;
+- triangle counts;
+- lane and stair warnings;
+- site files used;
+- `street_kit_kerbs_hidden_xz`, as the current meta.
+
+**Ground facts,** `tools/cache/ground_facts/<tile>.npz` (gitignored and regenerated on demand). This is the contract for the building generator (stage 2) and for driving heights. Grid nodes are at x0 + 0.5 i and z0 + 0.5 j and cover the tile square edges inclusive (201 × 201). Arrays:
+- `height` (float32): the top walkable surface (carriageway, footway, lane, stair tread, site feature or survey ground) in metres above Principal Datum.
+- `cls` (uint8): `0` ground, `1` carriageway, `2` footway, `6` lane or ramp, `7` stair flight, `8` site feature, `255` no survey.
+- `kerb_dist` (float32): the signed distance in metres to the nearest edge of a level-0 carriageway polygon, negative inside the carriageway. Polygons beyond the tile are included, so values near tile edges are right.
+- `x0`, `z0`, `res`, and `inputs_sha256`.
+
+`tools/city/ground_facts.py` reads these files with numpy only, so it also runs inside Blender. It answers `height`, `cls` and `kerb_dist` at any world point, across tile edges.
+
+## Checks (`tools/city/check_ground.py`)
+
+| Check | What passes |
+|---|---|
+| `data` | For each tile, ≥ 95 % of the length of its `district.json` road edges (not underpass, not tram-only) lies within 4 m of a level-0 CSDI carriageway polygon. A tile below that is missing data or is a real mismatch; report it. |
+| `clip` | Every vertex lies within the tile square ± 0.01 m. |
+| `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile. |
+| `overlap` | The ground mesh covers ≤ 0.5 % of that polygon area: the ground never shows through a road. |
+| `survey` | The ground mesh is within 0.10 m of the survey at the 95th percentile (it is meshed on a 1 m grid; block_-1_1 gives 0.066 m). Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile. Every median offset is within 0.02 m. |
+| `seams` | Along every edge shared by two built tiles, sampled every 0.5 m just inside each: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. |
+| `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway; nodes within 0.5 m of a polygon edge are not judged). |
+| `budget` | Triangles ≤ 80,000 and file size ≤ 3 MB per tile. This is a warning, not a failure. |
+
+Run it with `.venv-city/bin/python tools/city/check_ground.py --tiles all` (or a list of tiles, or `--changed`). It writes `captures/ground_checks/report.json` and exits non-zero on any failure. `--legacy` checks the old per-block OBJ outputs of block_-1_1, for comparison.
+
+## Tasks
+
+Sonnet subagents take the tasks marked **agent**. The reviewer reads each diff, re-runs the checks, and takes over anything escalated.
+
+| # | Task | Who | Done when |
+|---|---|---|---|
+| T1 | `tools/city/fetch_csdi_pavement.py` and `tools/city/ground_tiles.py`: fetch the whole-city polygons (paged, retried, deterministic feature order) and write the tile plan. | agent | Both files are committed; `check_ground.py --check data --tiles all` runs; tiles failing `data` are listed in the task report, not fixed. |
+| T2 | Turn `build_csdi_roads.py` into `build_tile(tile)` writing the outputs above, with a runner `tools/city/build_ground.py --tiles all --jobs N` that skips tiles whose input hashes are unchanged. Keep `build_csdi_roads.py <block>` working as a thin wrapper until the previews move over. | agent | block_-1_1 passes every check, and inside its square its surfaces match the current OBJ output within 0.02 m. |
+| T3 | Build every tile and run all checks. | agent | Every tile is built. Failures are grouped by check and cause in `captures/ground_checks/summary.md`. Nothing in the builder's algorithm is changed to fix them. |
+| T4 | Survey gaps and spikes where LandsD sheets meet; tiles without survey cover. | reviewer | `survey` and `seams` pass at sheet edges, or each exception is recorded. |
+| T5 | Fix the failures from T3 that are algorithm bugs. | reviewer, may hand clear cases back to an agent | All checks pass, or each remaining exception is recorded in `docs/CITY_GROUND_STAGE1_EXCEPTIONS.md` with a reason. |
+| T6 | Point `terrain_override_helper.gd`, `capture_matched_streetview.gd` and `record_focus_orbit.gd` at `assets/city/ground/` (the focus tile and its neighbours). | agent | A matched capture of block_-1_1 is unchanged by eye; its orbit shows the neighbouring tiles. |
+| T7 | Driving heights from the facts file; the street-fit gates. | reviewer | `validate_street_fit.py` gates hold, and a drive along the route feels right. |
+| T8 | Street kit kerbs and furniture sites from the CSDI edges. | reviewer | No kit kerb lies more than 0.3 m from a CSDI carriageway edge. |
+| T9 | Retire the old ground and hacks (see the guide, stage 1 step 6); add the CSDI licence entry after the owner confirms its terms. | agent, after T7 and T8 | `./tests/run_checks.sh` passes. |
+
+## Rules for every task
+
+- Work only in `.worktrees/city-ground`. Use `.venv-city/bin/python`, which is a link to the main checkout's environment.
+- Commit to `feat/city-ground` with a clear message. Never commit `tools/source/minibus.blend`: it shows as modified because of an LFS pointer quirk.
+- Don't touch `assets/map_data/district.json`, `assets/city/collision/`, the street kit, `assets/city/blocks/`, or any building spec.
+- Escalate (stop and report) when a check still fails after two honest attempts, when you would want to loosen a check, or when a choice needs Street View or other judgement.
+- Street View images are never committed. Never print `GOOGLE_MAPS_API_KEY`.
