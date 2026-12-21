@@ -1,4 +1,4 @@
-# Per-block guideline: buildings, storefronts, signs and neon (stages 2 and 3)
+# Per-block guideline: buildings, street-level layers and special items (stages 2 and 3)
 
 **Status:** draft for owner review, 2026-12-21. Items marked **Decision** need the owner before work starts.
 **Builds on:** [stage 1 ground](CITY_GROUND_STAGE1.md) and its [exceptions](CITY_GROUND_STAGE1_EXCEPTIONS.md); the workflow in [hk-city-rebuild](../.agents/skills/hk-city-rebuild/SKILL.md).
@@ -44,7 +44,12 @@ Each block is built as separate layers. A later generator can rebuild one layer 
 | L2 Storefronts | Per-bay treatment (glazing, shutter, lobby, entrance), awnings, sidewalk spillover | `tools/source/city/frontage/<block>.json` | storefront generator | `assets/city/frontage/<block>_shops.glb` (or `.tscn`) |
 | L3 Signs | Fascia boards, projecting and vertical blade signs, wall signs, ad panels | same frontage file, `signs` list | sign generator (from the [street_review kit](../tools/city/street_review/README.md) and `build_v3_signboards.py`) | `assets/city/frontage/<block>_signs.glb` |
 | L4 Neon and night light | Neon strokes and lit sign faces, as separate emissive nodes driven by the clock | same `signs` entries, `light` field | same generator, separate nodes | inside the L3 scene, own nodes and materials |
-| Street furniture | Lamps, railings, bins, shelters | street kit | `build_streets.py` | unchanged |
+| L5 Bus stops (**high priority**) | Shelter or pole, route plate, timetable, queue area, stopping bay and its markings | `tools/source/city/special/bus_stops.json` | bus stop generator | `assets/city/special/bus_stops/<stop_id>.tscn` |
+| L6 Bus stations (**high priority**) | Interchange roofs, islands, bays, entrances and exits; the player's base | `tools/source/city/special/bus_stations.json` | one scene per station, partly hand-made | `assets/city/special/bus_stations/<station_id>.tscn` |
+| L7 Trees (low priority) | Street trees, park trees, wall trees | `tools/source/city/special/trees/<block>.json` | tree scatter from a small set of shared models | `assets/city/special/<block>_trees.tscn` |
+| L8 Street decor (low priority) | Litter bins, railings, bollards, lamp posts, benches, post boxes, road signs | `tools/source/city/special/decor/<block>.json` | decor scatter from shared models | `assets/city/special/<block>_decor.tscn` |
+
+L5–L8 stand on the L0 ground, not on building sockets. Each item stores its position and direction and takes its height from the stage 1 ground facts. None of these files exist yet; the paths are proposals.
 
 ### Interface between L1 and L2–L4: frontage sockets
 
@@ -66,6 +71,40 @@ Today `build_clean_arch_v4.py` bakes shopfront quads, `signboards` and `ad_panel
 2. The `signboards` and `ad_panels` entries move from `<BID>.json` into `frontage/<block>.json`, with their evidence.
 3. The three blocks marked `approved` in `progress.json` (block_5_2, block_5_1, block_0_-2) are migrated first and must look the same afterwards, compared in matched shots.
 
+### Special items (L5–L8)
+
+Owner request, 2026-12-21: these get their own layers and will be fine-tuned later. Today shelters, trees and railings are all built by `tools/city/build_streets.py` into one file, `assets/city/roads/roam_streets.glb`, so none can be changed alone. Each must move out of it, and the old copy must be removed in the same change so nothing is drawn twice.
+
+**L5 Bus stops (high priority, gameplay).**
+
+- The game has 40 stops (`roam_stops` in `district.json`): 37 franchised bus and 3 green minibus. The Transport Department lists 291 bus stops inside the map area. The other stops are not in the game; adding any is a gameplay decision.
+- Gameplay refers to a stop by its place in that list. Keep the order, or give stops stable ids first. The Transport Department stop id (`td_stop.id`) is the natural key.
+- Each stop scene has named anchors that gameplay reads: `bay` (where the bus stops), `curb`, `queue` (where passengers wait), `door`, `sign`, `prompt`. The art can then change without touching gameplay code.
+- The bay must lie on carriageway and the queue on footway in the ground facts, with the curb point at the kerb line. Add this as an automatic check.
+- Shelter or bare pole, and shelter size, come from Street View per stop. Operator logos and shelter adverts are replaced as in section 5.
+
+**L6 Large bus stations (high priority, the player's base).**
+
+- The road polygons mark public transport interchanges (types 8 and 9). Merging those within 6 m of each other gives 52 areas; most are small. The largest, with names read from coordinates and still to be confirmed:
+
+| Area | Game (x, z) | Interchange carriageway |
+|---|---|---|
+| Wan Chai North | (2455, 470) | 7,284 m² |
+| Central, Exchange Square | (646, 185) | 4,772 m² |
+| Admiralty, Drake Street | (1383, 777) | 3,708 m² |
+| Central Ferry Piers, Man Kwong Street | (809, -128) | 3,626 m² |
+| Sheung Wan, Shun Tak Centre side | (-147, -293) | 3,568 m² |
+| Kennedy Town, Victoria Road | (-2880, 363) | 2,502 m² |
+
+- Each station is one scene of its own with named anchors: `entrance`, `exit`, `bay_01`…, `player_bay`, `spawn`, `camera_menu`, `interact_*`. Gameplay features attach to anchors, so the station can be rebuilt without breaking them.
+- Clearance matters more than detail: roof height, column positions and turning room must let the bus through. Check them with a driven recording in and out.
+- Many interchanges sit under a building. The station scene owns the space under the soffit; the building shell (L1) stops at the soffit and leaves the opening.
+- Which station is the base, and what the player does there, is a gameplay design still to be written (**Decision**).
+
+**L7 Trees (low priority).** Public records give position, species and, for roadside trees, height and spread: 4,202 Highways Department trees, 4,879 in leisure venues and 884 in major parks inside the map area. Totals may overlap. Use a few shared models by crown shape, instanced. Keep branches clear of the 6 m bus headroom and off shop signs.
+
+**L8 Street decor (low priority).** Lamp posts are recorded (5,341 inside the map area). We have found no official dataset for litter bins; railings and bollards are only sparsely mapped in OpenStreetMap. Those come from Street View when a block is reviewed, and are left out where nothing shows them. Railings matter most, because they decide where the bus can mount the pavement.
+
 ---
 
 ## 3. Evidence sources per block
@@ -76,6 +115,8 @@ Today `build_clean_arch_v4.py` bakes shopfront quads, `signboards` and `ad_panel
 | Google Street View (Static API, local cache) | Everything visible at street level: bays, shutters, signs, neon, awnings, colours | L1–L4 evidence; matched QA shots | Temporary local inspection only; never committed, shipped or used as textures. The key comes from the environment and is never printed. |
 | **Government licence data on CSDI** (new) | Licensed premises at an address, with floor and shop unit, at the building's address point | Which buildings have street-level shops, and of what kind: restaurant, light refreshment, food factory or bakery, liquor, pharmacy, clinic, market, hawker | Coordinates are the building, not the shop; the bay is picked from Street View. Licence types only cover food, drink, drugs and health: general retail, banks, convenience stores and services are absent. Same CSDI licence question as the road polygons. |
 | Night photos (Wikimedia Commons and similar, with licence noted) | Which signs are neon or lit at night | L4 | Archive photos do not prove a sign exists today |
+| **Transport Department stop locations on CSDI** (new) | 291 bus stops, 56 tram stops and 231 green minibus stop points inside the map area, by stop id | L5, L6 | Position only; the shelter type comes from Street View. Same CSDI licence question. |
+| **Tree and lamp post records on CSDI** (new) | Position; species for all trees, height and spread for roadside trees | L7, L8 | Same CSDI licence question |
 | OpenStreetMap | No shop tags in our extract | Could add shop hints via Overpass (ODbL) | Coverage unknown; not fetched |
 | Google Places API | Shop types and coordinates | **Do not use for placement** (below) | |
 
@@ -134,9 +175,12 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
    - the text's language mix.
 
    Billboards and ads become `placeholder` ad panels. Street-name plates stay real.
-6. **Build L2–L4** with the generators from the frontage file. Treatments follow section 5.
+6. **Build the layers.**
+   - L2–L4 with the generators from the frontage file. Treatments follow section 5.
+   - L5 for every game stop in the block, and L6 if the block holds a chosen station. These come first: the block is not approved without them.
+   - L7 and L8 can be a simple first pass or left empty. They do not hold up approval.
 7. **QA.**
-   - Matched Street View shots, each rendered three ways: all layers, without L2–L4, and ground only.
+   - Matched Street View shots, each rendered three ways: all layers, without L2–L8, and ground only.
    - Day and night.
    - A bus-eye drive past every frontage in both directions (`record_bus_drive.gd` style).
    - Budgets.
@@ -191,6 +235,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 - Storefronts: ≤ 150 triangles per bay on average, hero bays ≤ 220.
 - Signs: about 185 triangles each with fake neon.
 - Building atlas: ≤ 4096 × 4096 per block, at 16 px/m for walls; signs and shopfront art go elsewhere at ≥ 64 px/m.
+- Trees and street decor: shared instanced models only; no unique mesh per item.
 - Per block: report triangles, draw calls and texture memory per layer in the block report, so a generator change shows its cost.
 
 ---
@@ -206,3 +251,4 @@ The licence records are kept as references (dataset, floor, street and number), 
 7. Order of work:
    - Stage 2 city-wide (shells and sockets) first, then stage 3 block by block in priority order (bus route first).
    - Or pilot both stages on one block before going city-wide. A pilot on block_-1_1 is recommended, since its ground and stair are already reviewed.
+8. Bus stations: which one is the player's base, and which others get built in detail. The gameplay design for the base is a separate document.
