@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from landsd_index import SHEETS  # noqa: E402
 from landsd_terrain import affine, projection, read_accessor, sheet_tile, ensure_extracted  # noqa: E402
 
+SPIKE_MAX_EDGE_M = 6.0   # longest triangle edge at a vertex that may take the despiked height
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -51,6 +52,52 @@ def _sheet_triangles(sheet: str, A, rect):
     return tri[keep], H[idx[keep]]
 
 
+def _sheet_polygon(sheet: str, A) -> np.ndarray:
+    """The sheet's nominal rectangle in game xz as a counter-clockwise (x, z) quad. Neighbouring sheets'
+    rectangles share their edges exactly (same corner values), so they tile the plane without overlap."""
+    t = sheet_tile(sheet)
+    q = np.asarray(A(np.array([t[0], t[2], t[2], t[0]], float), np.array([t[1], t[1], t[3], t[3]], float)), float)
+    area2 = (q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]).sum()
+    return q if area2 > 0 else q[::-1].copy()
+
+
+def clip_to_convex(tri, th, poly):
+    """Cut triangles tri (n, 3, 2) with vertex heights th (n, 3) to a convex counter-clockwise polygon
+    (Sutherland-Hodgman per edge, then a fan); heights are interpolated along the cut. Returns (tri, th)."""
+    for k in range(len(poly)):
+        if not len(tri):
+            break
+        a, b = poly[k], poly[(k + 1) % len(poly)]
+        e = b - a
+        d = e[0] * (tri[:, :, 1] - a[1]) - e[1] * (tri[:, :, 0] - a[0])
+        ins = d >= 0
+        cnt = ins.sum(1)
+        keep = cnt == 3
+        out_t, out_h = [tri[keep]], [th[keep]]
+        new_t, new_h = [], []
+        for t in np.nonzero((cnt > 0) & (cnt < 3))[0]:
+            pts = []
+            for i in range(3):
+                j = (i + 1) % 3
+                if d[t, i] >= 0:
+                    pts.append((tri[t, i], th[t, i]))
+                if (d[t, i] >= 0) != (d[t, j] >= 0):
+                    s = d[t, i] / (d[t, i] - d[t, j])
+                    pts.append((tri[t, i] + (tri[t, j] - tri[t, i]) * s, th[t, i] + (th[t, j] - th[t, i]) * s))
+            for q in range(1, len(pts) - 1):
+                new_t.append([pts[0][0], pts[q][0], pts[q + 1][0]])
+                new_h.append([pts[0][1], pts[q][1], pts[q + 1][1]])
+        if new_t:
+            out_t.append(np.array(new_t))
+            out_h.append(np.array(new_h))
+        tri, th = np.concatenate(out_t), np.concatenate(out_h)
+    if len(tri):
+        v0, v1 = tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+        ok = np.abs(v0[:, 0] * v1[:, 1] - v0[:, 1] * v1[:, 0]) > 1e-9
+        tri, th = tri[ok], th[ok]
+    return tri, th
+
+
 class SurveyRaster:
     """Survey ground heights on nodes x0 + i*res, z0 + j*res covering rect = (x0, z0, x1, z1)."""
 
@@ -62,12 +109,14 @@ class SurveyRaster:
         self.h = np.full((self.nz, self.nx), np.nan, dtype=np.float64)
         A = affine(projection())
         n_tris = 0
+        self._sheets = []               # (sheet, tri, th) as read, for owned_triangles()
         for sheet in SHEETS:
             got = _sheet_triangles(sheet, A, rect)
             if got is None or len(got[0]) == 0:
                 continue
             tri, th = got
             n_tris += len(tri)
+            self._sheets.append((sheet, tri, th))
             self._raster(tri, th)
         if np.isnan(self.h).all():
             raise SystemExit(f'No survey terrain covers {rect}')
@@ -77,6 +126,8 @@ class SurveyRaster:
             _, (ji, ii) = ndimage.distance_transform_edt(holes, return_indices=True)
             self.h = self.h[ji, ii]
         self.triangles = n_tris
+        self.despiked = np.zeros(self.h.shape, bool)   # nodes _despike changed
+        self.h_surveyed = self.h.copy()                # heights before _despike
         self.spikes_removed = self._despike()
 
     def _despike(self, size_m: float = 1.25, tol_m: float = 0.4, max_area_m2: float = 2.0) -> int:
@@ -93,6 +144,7 @@ class SurveyRaster:
         small = np.zeros(n + 1, bool)
         small[1:] = sizes <= max_area_m2
         fix = small[lab]
+        self.despiked = fix
         self.h = np.where(fix, med, self.h)
         return int(small.sum())
 
@@ -136,6 +188,54 @@ class SurveyRaster:
             inside = ok & (l0 >= eps) & (l1 >= eps) & (l2 >= eps)
             hv = l0 * th[t_id, 0] + l1 * th[t_id, 1] + l2 * th[t_id, 2]
             self.h[jj[inside], ii[inside]] = hv[inside]
+
+    def owned_triangles(self):
+        """The survey's own triangles, one sheet per spot: each sheet keeps the part of its triangles inside its
+        nominal rectangle (see _sheet_polygon). Adjacent sheets' rectangles share edges exactly, so no spot is
+        covered twice; a spot inside a sheet's rectangle that its data does not reach stays a hole.
+        Vertex heights are the triangles' own, except at vertices on nodes _despike flattened, which take the
+        despiked raster value. Returns (tri (n, 3, 2), height (n, 3))."""
+        A = affine(projection())
+        all_t, all_h = [], []
+        for sheet, tri, th in self._sheets:
+            t, h = clip_to_convex(tri, th, _sheet_polygon(sheet, A))
+            if len(t):
+                all_t.append(t)
+                all_h.append(h)
+        if not all_t:
+            return np.zeros((0, 3, 2)), np.zeros((0, 3))
+        tri, th = np.concatenate(all_t), np.concatenate(all_h)
+        x, z = tri[:, :, 0].ravel(), tri[:, :, 1].ravel()
+        i = np.clip(np.rint((x - self.x0) / self.res).astype(np.int64), 0, self.nx - 1)
+        j = np.clip(np.rint((z - self.z0) / self.res).astype(np.int64), 0, self.nz - 1)
+        inside = (x >= self.x0) & (x <= self.x0 + (self.nx - 1) * self.res) & (z >= self.z0) & (z <= self.z0 + (self.nz - 1) * self.res)
+        flat = self.despiked[j, i] & inside
+        if flat.any():
+            # only where the spike is this vertex's own: its height lies within the surveyed heights of the
+            # nodes around it (a huge triangle's corner on a coast must keep its height)
+            f = np.nonzero(flat)[0]
+            fi = np.clip(np.floor((x[f] - self.x0) / self.res).astype(np.int64), 0, self.nx - 2)
+            fj = np.clip(np.floor((z[f] - self.z0) / self.res).astype(np.int64), 0, self.nz - 2)
+            c = np.stack([self.h_surveyed[fj, fi], self.h_surveyed[fj, fi + 1],
+                          self.h_surveyed[fj + 1, fi], self.h_surveyed[fj + 1, fi + 1]])
+            vh = th.ravel()[f]
+            own = (vh >= c.min(0) - 0.25) & (vh <= c.max(0) + 0.25)
+            # ... and every triangle around the vertex is small: a spike on a post is a small-triangle feature,
+            # while despiking would drag the corner of a coastal or other huge triangle with it
+            edge = np.linalg.norm(tri - np.roll(tri, 1, axis=1), axis=2).max(1)      # longest edge per triangle
+            key = np.round(np.column_stack([x, z]) * 1000).astype(np.int64)
+            _, inv = np.unique(key, axis=0, return_inverse=True)
+            inv = inv.ravel()
+            worst = np.zeros(inv.max() + 1)
+            np.maximum.at(worst, inv, np.repeat(edge, 3))
+            own &= worst[inv[f]] <= SPIKE_MAX_EDGE_M
+            flat = np.zeros_like(flat)
+            flat[f[own]] = True
+        if flat.any():
+            th = th.ravel().copy()
+            th[flat] = self.sample(x[flat], z[flat])
+            th = th.reshape(-1, 3)
+        return tri, th
 
     # -- sampling ---------------------------------------------------------------------------
     def node_xz(self):

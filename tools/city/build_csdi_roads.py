@@ -231,21 +231,25 @@ def _polys(g):
     return []
 
 
-def _triangles(pieces) -> list[list[tuple[float, float]]]:
-    """Constrained Delaunay triangles of each piece (xz), only those inside it."""
-    out = []
-    pieces = [p for p in pieces if p is not None and not p.is_empty and p.area > 1e-4]
-    if not pieces:
-        return out
+def _triangles(pieces, owners=None, min_piece: float = 1e-4):
+    """Constrained Delaunay triangles of each piece (xz), only those inside it. With `owners` (one tag per
+    piece) it returns (triangles, tag of each triangle's piece). Pieces smaller than `min_piece` m2 are dropped."""
+    out, own = [], []
+    keep = [k for k, p in enumerate(pieces) if p is not None and not p.is_empty and p.area > min_piece]
+    if not keep:
+        return (out, own) if owners is not None else out
+    pieces = [pieces[k] for k in keep]
     cdts = shapely.constrained_delaunay_triangles(np.array(pieces, dtype=object))
-    for piece, cdt in zip(pieces, cdts):
+    for k, piece, cdt in zip(keep, pieces, cdts):
         for t in _polys(cdt):
             if t.area < 1e-6:
                 continue
             if not piece.buffer(1e-6).covers(t.representative_point()):
                 continue
             out.append([(float(x), float(z)) for x, z in list(t.exterior.coords)[:3]])
-    return out
+            if owners is not None:
+                own.append(owners[k])
+    return (out, own) if owners is not None else out
 
 
 def _grid_pieces(poly, cell: float, win=None):
@@ -867,27 +871,85 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
         site_stats_list.append({"spec": str(sp.relative_to(ROOT)), **st})
     mesh.cur = CLS_GROUND
 
-    # ---- ground: survey on a 1 m grid, pavement cut out ------------------------------------
+    # ---- ground: the survey's own triangles, pavement cut out; 1 m grid only where the survey has none ----
     ground = Mesh({"survey_ground": GROUND_COLOR})
     ns.ground = ground
     g_rect = rect if legacy else tile_r
-    gbox = box(*g_rect).buffer(1.0)
-    paved_parts = [f["poly"] for f in feats if legacy or f["poly"].intersects(gbox)]
-    if site_fp is not None:
-        paved_parts.append(site_fp)
-    paved = unary_union(paved_parts) if paved_parts else None
+    paved_list = [f["poly"] for f in feats] + ([site_fp] if site_fp is not None else [])
+    ptree = shapely.STRtree(paved_list) if paved_list else None
+    # every survey triangle (one sheet per spot, see SurveyRaster.owned_triangles) that meets the ground area
+    stri, sh = R.owned_triangles()
+    lo, hi = stri.min(1), stri.max(1)
+    meet = (hi[:, 0] >= g_rect[0]) & (lo[:, 0] <= g_rect[2]) & (hi[:, 1] >= g_rect[1]) & (lo[:, 1] <= g_rect[3])
+    stri, sh = stri[meet], sh[meet]
+    ns.survey_tris = len(stri)
+    tpoly = shapely.polygons(stri) if len(stri) else np.zeros(0, object)
+
+    def minus_pavement(geoms):
+        """Each geometry minus the pavement polygons that touch it. The difference is taken against that
+        local union only: GEOS returns the geometry unchanged for some boxes against the tile's whole
+        union (block_3_3 cell 302,372: ground shown on a carriageway), and a fixed 1 micron grid keeps
+        the result robust. Returns (list of results, list of 'touched' flags)."""
+        out = [g for g in geoms]
+        touched = np.zeros(len(geoms), bool)
+        if ptree is None or not len(geoms):
+            return out, touched
+        gi, pi = ptree.query(np.asarray(geoms, dtype=object), predicate="intersects")
+        order = np.argsort(gi, kind="stable")
+        gi, pi = gi[order], pi[order]
+        starts = np.searchsorted(gi, np.arange(len(geoms) + 1))
+        for k in range(len(geoms)):
+            ids = pi[starts[k]:starts[k + 1]]
+            if len(ids):
+                touched[k] = True
+                local = unary_union([paved_list[i] for i in ids])
+                out[k] = shapely.difference(geoms[k], local, grid_size=1e-6)
+        return out, touched
+
+    if len(tpoly):
+        rest, touched = minus_pavement(list(tpoly))
+        for k in np.nonzero(~touched)[0]:    # clear of the pavement: whole
+            ground.tri("survey_ground", *[(stri[k, i, 0], sh[k, i], stri[k, i, 1]) for i in range(3)])
+        pieces, tag = [], []                 # meeting it: the triangle minus the pavement, on the triangle's plane
+        for k in np.nonzero(touched)[0]:
+            for q in _polys(rest[k]):
+                if q.area > 0.02:            # drop hairline slivers along pavement edges
+                    pieces.append(q)
+                    tag.append(int(k))
+        tris_xz, tag = _triangles(pieces, tag)
+        for t, k in zip(tris_xz, tag):
+            a, b, c = stri[k]
+            den = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])
+            if abs(den) < 1e-12:
+                continue
+            P3 = []
+            for x, z in t:
+                l1 = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (z - a[1])) / den
+                l2 = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / den
+                P3.append((x, float((1 - l1 - l2) * sh[k, 0] + l1 * sh[k, 1] + l2 * sh[k, 2]), z))
+            ground.tri("survey_ground", *P3)
+
+    # where the survey has no triangle (sea, beyond the sheets): the hole-filled raster on a 1 m grid,
+    # over the cells' part outside the survey triangles and the pavement
     cell = 1.0
     xs = np.arange(g_rect[0], g_rect[2], cell)
     zs = np.arange(g_rect[1], g_rect[3], cell)
     GX, GZ = np.meshgrid(xs, zs)
     boxes = shapely.box(GX.ravel(), GZ.ravel(), GX.ravel() + cell, GZ.ravel() + cell)
-    if paved is not None:
-        shapely.prepare(paved)
-        hit = shapely.intersects(paved, boxes)
+    survey_fp = shapely.union_all(tpoly) if len(tpoly) else None
+    cover_list = list(tpoly) + paved_list
+    ctree = shapely.STRtree(cover_list) if cover_list else None
+    if ctree is not None:
+        gi, ci = ctree.query(boxes, predicate="intersects")
+        touched = np.zeros(len(boxes), bool)
+        touched[gi] = True
+        inside = np.zeros(len(boxes), bool)
+        if survey_fp is not None:
+            shapely.prepare(survey_fp)
+            inside = shapely.contains(survey_fp, boxes)        # wholly under survey triangles: nothing to add
     else:
-        hit = np.zeros(len(boxes), bool)
-    # full cells: two triangles on the diagonal that best fits the survey at the cell centre
-    full = np.where(~hit)[0]
+        touched = inside = np.zeros(len(boxes), bool)
+    full = np.where(~touched)[0]            # no triangle, no pavement: two grid triangles on the diagonal that best fits the cell centre
     x0, z0 = GX.ravel()[full], GZ.ravel()[full]
     h00, h10 = R.sample(x0, z0), R.sample(x0 + cell, z0)
     h11, h01 = R.sample(x0 + cell, z0 + cell), R.sample(x0, z0 + cell)
@@ -904,15 +966,18 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
         else:
             ground.tri("survey_ground", a, b, d)
             ground.tri("survey_ground", b, c, d)
-    # partial cells: cell minus pavement, triangulated, survey height per vertex
-    part_boxes = boxes[hit]
-    rest = shapely.difference(part_boxes, paved) if paved is not None else part_boxes
-    pieces = []
-    for p in rest:
-        pieces.extend(q for q in _polys(p) if q.area > 0.02)  # drop hairline slivers along pavement edges
-    for t in _triangles(pieces):
-        ys = R.sample(np.array([p[0] for p in t]), np.array([p[1] for p in t]))
-        ground.tri("survey_ground", *[(t[i][0], float(ys[i]), t[i][1]) for i in range(3)])
+    part = np.where(touched & ~inside)[0]   # cells partly covered: the uncovered part, survey height per vertex
+    if len(part):
+        order = np.argsort(gi, kind="stable")
+        sgi, sci = gi[order], ci[order]
+        starts = np.searchsorted(sgi, np.arange(len(boxes) + 1))
+        pieces = []
+        for k in part:
+            local = unary_union([cover_list[i] for i in sci[starts[k]:starts[k + 1]]])
+            pieces.extend(_polys(shapely.difference(boxes[k], local, grid_size=1e-6)))
+        for t in _triangles(pieces, min_piece=1e-6):
+            ys = R.sample(np.array([p[0] for p in t]), np.array([p[1] for p in t]))
+            ground.tri("survey_ground", *[(t[i][0], float(ys[i]), t[i][1]) for i in range(3)])
 
     # ---- street-kit kerbs that no CSDI carriageway edge supports (hidden by the preview) ----
     if legacy:
