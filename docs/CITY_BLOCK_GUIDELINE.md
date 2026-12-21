@@ -38,7 +38,17 @@ Each building is compared with its evidence: the LandsD survey and 4-side sheets
 - **Open or shuttered is not scored.** It depends on the time of day (section 5).
 - Brand names and sign text are never scored.
 
-**Landmarks** (**Decision**: confirm the list). Today's sources name about ten: Western Market, Man Mo Temple, PMQ, Central Market, Sheung Wan Municipal Services Building, Lit Shing Kung, Shun Tak Centre and Macau Ferry Terminal, Hollywood Road Park, and the Dried Seafood Street corner ([city_landmark_audit.json](city_landmark_audit.json)). Five building specs carry `role: hero`. Central towers such as IFC (in game: VicPeak Centre) are in the brand guide but on no landmark list.
+**Landmarks (agreed 2026-12-21).** A building is a landmark if a Hong Kong player would recognise it from the bus and notice if it were wrong. These 20 need 95 points; every other building needs 75.
+
+| Group | Buildings |
+|---|---|
+| Sheung Wan and western Central | Western Market; Shun Tak Centre with the Macau Ferry Terminal; Sheung Wan Municipal Services Building; Man Mo Temple; Lit Shing Kung; PMQ; Central Market |
+| Historic, seen up close | Tai Kwun; Court of Final Appeal; Blue House |
+| Skyline | The Center; IFC (in game: VicPeak Centre); Exchange Square; Jardine House; HSBC; Bank of China Tower; Lippo Centre; Convention Centre; Central Plaza; Hopewell Centre |
+
+- Take their heights from the LandsD survey, not from `buildings[].height` in `district.json`: that says 33 m for Bank of China Tower and 230 m for Two IFC. The survey models are right for both (358 m and 413 m).
+- The main Convention Centre hall falls in block_21_3, which has no building model. In all, 19 ground tiles contain mapped buildings but have no building model, block_10_6 (The Henderson) among them. Stage 2 must build them.
+- Hollywood Road Park (a park) and the Dried Seafood Street corner (a row of shops) are no longer on the list.
 
 ---
 
@@ -74,30 +84,23 @@ The storefront and sign generators place everything relative to sockets, so a bu
 
 ### What changes from today (**Decision**: approve the migration)
 
-Today `build_clean_arch_v4.py` bakes shopfront quads, `signboards` and `ad_panels` from each building spec into the block GLB (`assets/city/blocks/<block>_block_<block>_signs_*`). Under this guideline:
+Shops and signs come from three places today. None can be updated without touching the buildings, and only the newest places signs one by one:
+
+| Where | Blocks | How shops and signs are made |
+|---|---|---|
+| Survey buildings | 489 of 518 | Drawn by the building shader (`pbr_building.gdshader`) in a random repeating pattern. No geometry, and no link to the real shops. |
+| Older atlas buildings | about 20 | Painted into the building texture (`facade_v3.gdshader`), some with separate sign meshes |
+| New buildings (`build_clean_arch_v4.py`) | 8 | Separate shopfront and sign panels, but baked into the building file: 43 signboards and 13 ad panels |
+
+Under this guideline:
 
 1. The building build stops emitting storefront, sign and ad geometry. It emits the flat ground-floor wall and the sockets.
-2. The `signboards` and `ad_panels` entries move from `<BID>.json` into `frontage/<block>.json`, with their evidence.
+2. The 43 `signboards` and 13 `ad_panels` move from the building specs into `frontage/<block>.json`, with their evidence.
 3. The three blocks marked `approved` in `progress.json` (block_5_2, block_5_1, block_0_-2) are migrated first and must look the same afterwards, compared in matched shots.
+4. **No bare streets in between.** The shader's pattern stays as a stand-in on every block that has no L2 and L3 yet, including newly built shells. It is switched off block by block when the real layers arrive. It never counts towards the score.
+5. The older atlas blocks are not migrated. Stage 2 rebuilds them.
 
-### Special items (L5–L8)
-
-Owner request, 2026-12-21: these get their own layers and will be fine-tuned later. Today shelters, trees and railings are all built by `tools/city/build_streets.py` into one file, `assets/city/roads/roam_streets.glb`, so none can be changed alone. Each must move out of it, and the old copy must be removed in the same change so nothing is drawn twice.
-
-**L5 Bus stops (high priority, gameplay).**
-
-- The game has 40 stops (`roam_stops` in `district.json`): 37 franchised bus and 3 green minibus. The Transport Department lists 291 bus stops inside the map area. The other stops are not in the game; adding any is a gameplay decision.
-- Gameplay refers to a stop by its place in that list. Keep the order, or give stops stable ids first. The Transport Department stop id (`td_stop.id`) is the natural key.
-- Each stop scene has named anchors that gameplay reads: `bay` (where the bus stops), `curb`, `queue` (where passengers wait), `door`, `sign`, `prompt`. The art can then change without touching gameplay code.
-- The bay must lie on carriageway and the queue on footway in the ground facts, with the curb point at the kerb line. Add this as an automatic check.
-- Shelter or bare pole, and shelter size, come from Street View per stop. Operator logos and shelter adverts are replaced as in section 5.
-
-**L6 Large bus stations (high priority, the player's base).**
-
-- The road polygons mark public transport interchanges (types 8 and 9). Merging those within 6 m of each other gives 52 areas; most are small. The largest, with names read from coordinates and still to be confirmed:
-
-| Area | Game (x, z) | Interchange carriageway |
-|---|---|---|
+---|---|---|
 | Wan Chai North | (2455, 470) | 7,284 m² |
 | Central, Exchange Square | (646, 185) | 4,772 m² |
 | Admiralty, Drake Street | (1383, 777) | 3,708 m² |
@@ -236,7 +239,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 
 - The census decides where each shop is, its size, its kind, its awning, spillover and signs.
 - The comic treatment is only the rendering style of what the evidence shows. Every shop has an open look (glazing, silhouettes or parallax) and a closed look (a shutter, where the shutter gags go).
-- **The game clock switches between the two looks**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. The clock exists (`render.hour`); shop opening is not built yet.
+- **The game clock switches between the two looks**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. Today `render_modes.gd` gives every shop the same hours (09:30 to 23:30) and only dims the light; shutters are a fixed random pattern that never moves.
 - The variety rules apply only between options the evidence allows.
 - Spillover and kinetic props only go where the photo shows goods or signs outside the shop.
 
@@ -255,7 +258,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 ## 7. Decisions for the owner
 
 1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most and type counts least.
-2. Confirm the landmark list.
+2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the 20 landmarks in section 1.
 3. Approve splitting storefronts, signs and neon out of the building GLB (section 2), and migrating the approved blocks first.
 4. Places API: agree not to use it for placement; remove `--with-places` and delete the existing `places_ref.json`.
 5. Use the CSDI licence datasets (same licence confirmation as the road polygons, T9).
