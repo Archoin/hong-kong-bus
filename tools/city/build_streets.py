@@ -13,6 +13,9 @@ SOURCE = ROOT / 'captures/street_build'
 layout = json.loads((SOURCE/'layout.json').read_text())
 terrain = json.loads((ROOT/'assets/map_data/district.json').read_text())['terrain']
 grid = np.fromfile(ROOT/terrain['file'].removeprefix('res://'), dtype='<f4').reshape(terrain['nz'], terrain['nx'])
+# Furniture sites that Street View shows are empty (see the file for evidence).
+EXCLUDED_SITES = {(row['corridor'], row['site']) for row in json.loads(
+    (ROOT/'tools/source/city/street_prop_exclusions.json').read_text())['sites']}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
@@ -472,7 +475,7 @@ def streets(name, plan, row):
 
     for i,(a,b) in enumerate(plan['sites']):
         p,q = base(a),base(b)
-        if min(p.z,q.z)<2.7 or abs(p.z-q.z)>.28:
+        if min(p.z,q.z)<2.7 or abs(p.z-q.z)>.28 or (name,i) in EXCLUDED_SITES:
             continue
         c = (p+q)*.5
         t = Vector((q.x-p.x,q.y-p.y,0)).normalized()

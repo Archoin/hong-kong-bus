@@ -1,0 +1,27 @@
+{
+  "note": "Street-kit furniture sites (tools/city/build_streets.py, streets() -> plan['sites']) that must not be placed. build_streets.py skips them on a rebuild; tools/city/patch_street_props.py removes them from the committed roam_streets.glb without rebuilding the rest of the kit. Site indices refer to captures/street_build/layout.json as of 2026-12-14.",
+  "sites": [
+    {
+      "corridor": "Hollywood",
+      "site": 17,
+      "kind": "bench",
+      "centre_xz": [-121.60, 124.12],
+      "reason": "Generated slatted bench on the footway edge above the plaza steps. Street View 2024-02 shows no seat at this kerb position; the only bench here is a different wooden bench against the retaining wall at the back of the sitting-out plaza.",
+      "evidence": [
+        "Street View pano t2xe113BSMX5T5d73fmkdQ (2024-02) h145 p8 f70 and h170 p5 f70, tools/source/city/streetview_db/block_-1_1/focus_refs/",
+        "Street View pano L0pYx8sQN9gLBA4XBonQdA (2024-02) h114 p0 and h125 p12 f50"
+      ]
+    },
+    {
+      "corridor": "Hollywood",
+      "site": 18,
+      "kind": "bollards",
+      "centre_xz": [-115.14, 123.69],
+      "reason": "Generated pair of black and yellow bollards at the foot of the plaza steps. Street View 2024-02 shows open footway and steps here with no bollards.",
+      "evidence": [
+        "Street View pano t2xe113BSMX5T5d73fmkdQ (2024-02) h145 p8 f70 and h170 p5 f70",
+        "Street View pano L0pYx8sQN9gLBA4XBonQdA (2024-02) h114 p0"
+      ]
+    }
+  ]
+}
