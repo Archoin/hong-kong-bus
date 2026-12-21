@@ -60,6 +60,7 @@ There are about 585 tiles.
 | `seams` | Along every edge shared by two built tiles, sampled every 0.5 m on the edge itself: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. A step passes only where a vertical face (riser, wall, kerb) stands on the edge and spans it. |
 | `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway, and site features may stand where no polygon was mapped; nodes within 0.5 m of a polygon edge are not judged). |
 | `budget` | Triangles ≤ 80,000 and file size ≤ 3 MB per tile. This is a warning, not a failure. |
+| `tram` | Along the `district.json` tram line, ≥ 99 % of points on both tracks (centreline ± 1.5 m, every 1 m) have a road surface. The HyD polygons leave out the tramway along 57.5 % of the line, so the builder must fill it (T5c). |
 
 Run it with `.venv-city/bin/python tools/city/check_ground.py --tiles all` (or a list of tiles, or `--changed`). It writes `captures/ground_checks/report.json` and exits non-zero on any failure. `--legacy` checks the old per-block OBJ outputs of block_-1_1, for comparison.
 

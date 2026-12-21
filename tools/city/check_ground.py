@@ -34,7 +34,7 @@ LEGACY_DIR = ROOT / "assets/city/csdi_roads"
 FACTS_DIR = ROOT / "tools/cache/ground_facts"
 CITY_GJ = ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson"
 TILES_JSON = ROOT / "tools/source/city/ground_tiles.json"
-CHECKS = ("data", "clip", "coverage", "overlap", "survey", "seams", "facts", "budget")
+CHECKS = ("data", "clip", "coverage", "overlap", "survey", "seams", "facts", "budget", "tram")
 
 # ---- tolerances (spec) --------------------------------------------------------------------------
 DATA_NEAR_M, DATA_MIN_FRAC = 4.0, 0.95
@@ -271,6 +271,40 @@ def check_data(tile, rect):
     return {"status": "pass" if frac >= DATA_MIN_FRAC else "fail", "road_points": len(pts), "near_fraction": round(frac, 4)}
 
 
+# The HyD pavement polygons leave out the tramway along much of the tram line (57.5 % of its
+# centreline lies in no level-0 polygon, e.g. Des Voeux Road West), so terrain showed down the middle
+# of the street. Both tracks (centreline +-TRAM_TRACK_M) must have a road surface.
+TRAM_TRACK_M, TRAM_STEP_M, TRAM_MIN = 1.5, 1.0, 0.99
+_TRAM = None
+
+
+def tram_points():
+    global _TRAM
+    if _TRAM is None:
+        from shapely.geometry import LineString
+        d = json.loads((ROOT / "assets/map_data/district.json").read_text())
+        line = LineString([(p[0], p[2]) for p in d["tram_route"]])
+        pts = []
+        for off in (-TRAM_TRACK_M, 0.0, TRAM_TRACK_M):
+            side = line.offset_curve(off) if off else line
+            for g in getattr(side, "geoms", [side]):
+                for s_ in np.arange(0.0, g.length, TRAM_STEP_M):
+                    q = g.interpolate(s_)
+                    pts.append((q.x, q.y))
+        _TRAM = np.array(pts)
+    return _TRAM
+
+
+def check_tram(rect, mesh):
+    t = tram_points()
+    m = (t[:, 0] >= rect[0]) & (t[:, 0] < rect[2]) & (t[:, 1] >= rect[1]) & (t[:, 1] < rect[3])
+    if not m.any():
+        return {"status": "skip", "reason": "no tram line in tile"}
+    top = sample_top(mesh["Roads"], t[m])
+    frac = float((~np.isnan(top)).mean())
+    return {"status": "pass" if frac >= TRAM_MIN else "fail", "track_points": int(m.sum()), "on_road_fraction": round(frac, 4)}
+
+
 def check_clip(tile, rect, mesh):
     allv = np.concatenate([mesh["Roads"].reshape(-1, 3), mesh["Ground"].reshape(-1, 3)])
     if not len(allv):
@@ -393,6 +427,8 @@ def check_tile(tile, checks, legacy):
         res["clip"] = check_clip(tile, rect, mesh)
     if "budget" in checks and not legacy:
         res["budget"] = check_budget(mesh)
+    if "tram" in checks:
+        res["tram"] = check_tram(rect, mesh)
     if any(c in checks for c in ("coverage", "overlap", "survey", "facts")):
         nx, nz, X, Z = _grid(rect)
         road_top = raster_top(mesh["Roads"], rect[0], rect[1], nx, nz, RES)
