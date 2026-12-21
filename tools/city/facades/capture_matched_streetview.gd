@@ -11,9 +11,15 @@ extends SceneTree
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . \
 #     --script tools/city/facades/capture_matched_streetview.gd -- block_-1_1 \
 #     [--manifest path/to/streetview_shots.json] [--out streetview_matched] [--no-mute]
+#     [--csdi-roads assets/city/csdi_roads/<block>_csdi_roads.obj]
+#     [--hide-target-block]  streets-only: hide legacy road meshes AND the block's buildings
+#     [--survey-streets]     hide legacy road meshes, keep buildings (compare with Street View)
+#     [--hide-block <name>]  also hide another block's buildings (repeatable)
+# Both street modes add the block's survey ground from build_csdi_roads.py.
 
 const D = preload("res://scripts/district.gd")
 const RenderModesScript = preload("res://scripts/render_modes.gd")
+const TerrainOverrideHelper = preload("res://tools/city/facades/terrain_override_helper.gd")
 
 const ORIGIN_LAT := 22.2858
 const ORIGIN_LON := 114.1515
@@ -44,6 +50,8 @@ func run_capture():
 	var out_sub := "streetview_matched"
 	var mute_neighbors := true
 	var hide_target := false
+	var survey_streets := false
+	var extra_hidden: Array[String] = []
 	var csdi_obj_path := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
@@ -59,6 +67,12 @@ func run_capture():
 			i += 2
 		elif args[i] == "--hide-target-block":
 			hide_target = true
+			i += 1
+		elif args[i] == "--hide-block" and i + 1 < args.size():
+			extra_hidden.append(args[i + 1])
+			i += 2
+		elif args[i] == "--survey-streets":
+			survey_streets = true
 			i += 1
 		elif args[i] == "--no-mute":
 			mute_neighbors = false
@@ -128,7 +142,7 @@ func run_capture():
 	ghost_mat.albedo_color = Color(0.32, 0.36, 0.44, 1.0)
 	ghost_mat.roughness = 0.96
 	ghost_mat.metallic = 0.0
-	if hide_target:
+	if hide_target or survey_streets:
 		var terrain_clay := StandardMaterial3D.new()
 		terrain_clay.albedo_color = Color(0.26, 0.28, 0.32, 1.0)
 		terrain_clay.roughness = 0.96
@@ -143,13 +157,22 @@ func run_capture():
 				if mi.name != "CSDI_Roads_Overlay":
 					mi.visible = false
 					hidden_legacy += 1
+		for mmi in world.find_children("*", "MultiMeshInstance3D", true, false):
+			var mnm := str(mmi.name)
+			if mnm.begins_with("Detail_") or mnm.begins_with("Surface_"):
+				mmi.visible = false
+				hidden_legacy += 1
 		# Also hide legacy RetainingWalls container if it's a Node3D
 		var rw := world.get_node_or_null("RetainingWalls")
 		if rw != null:
 			rw.visible = false
+		TerrainOverrideHelper.apply_survey_ground(world, block_name)
 		print("MUTED_TERRAIN_CLAY hidden_legacy=", hidden_legacy)
 	for child in blocks.get_children():
-		if child.name == block_name and hide_target:
+		if str(child.name) in extra_hidden:
+			child.visible = false
+			print("HIDDEN_BLOCK ", child.name)
+		elif child.name == block_name and hide_target:
 			child.visible = false
 			print("HIDDEN_TARGET_BLOCK ", block_name)
 		elif mute_neighbors and child.name.begins_with("block_") and child.name != block_name:
@@ -195,7 +218,8 @@ func run_capture():
 				await process_frame
 
 		var xz := latlon_to_xz(lat, lon, origin_lat, origin_lon)
-		var ground_y := float(D.drive_height(Vector3(xz.x, 0.0, xz.y)))
+		# "ground_y" (survey level) overrides the drive grid, which smears walls and terraces.
+		var ground_y := float(s["ground_y"]) if s.has("ground_y") else float(D.drive_height(Vector3(xz.x, 0.0, xz.y)))
 		var cam_pos := Vector3(xz.x, ground_y + eye_h + extra_h, xz.y)
 		var fwd := heading_pitch_to_dir(heading, pitch)
 		anchor.position = cam_pos

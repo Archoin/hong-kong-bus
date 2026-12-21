@@ -1,0 +1,399 @@
+{
+  "site": "Public stepped lane beside the white building B335541620301063C0, its retaining wall and the sitting-out plaza below it (focus 22.284737, 114.150269)",
+  "note": "Read by tools/city/build_csdi_roads.py via site_features.py. Coordinates are in a frame on the west face of building B335541620301063C0 (the white block with teal balcony fins): t runs along that face toward the south-west, v points out of it (north-west). Heights are Lands Department survey levels (mPD) of the walking surface; the builder adds the same LIFT + kerb height it adds to every footway, so these surfaces meet the CSDI footways around them.",
+  "frame": {
+    "origin_xz": [
+      -100.8,
+      117.2
+    ],
+    "u_xz": [
+      -0.55180277,
+      0.83397464
+    ],
+    "v_is": "u rotated +90 degrees in xz: (-u_z, u_x)"
+  },
+  "references": [
+    {
+      "source": "Street View pano R_tUCTrujd_ubBnzTWggHg, 2024-02, at the road junction north of the stair (-99.9, 107.9)",
+      "files": [
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/R_tUCTrujd_ubBnzTWggHg_h200_p5_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/R_tUCTrujd_ubBnzTWggHg_h212_p8_f40.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/R_tUCTrujd_ubBnzTWggHg_h212_p20_f35.jpg"
+      ],
+      "supports": "The stair is one straight lane between the white building and the wall, full width (about 4.8 m) from the first riser at the footway up: a short bottom flight, a landing, a long flight to a landing at the building's shuttered door and planters, then the flight to the terrace and further flights beyond it. Each flight has one central galvanised handrail; the wall side carries the pipe railing. Nothing turns."
+    },
+    {
+      "source": "Street View panos SGWcGBOGNiPx338DtuiKdA (terrace, -109.8, 131.7), cTrqYmHUykhQr2DzbqeBAQ (-115.8, 139.5) and lcnSFKx-awwuc2lq_CoSyw (-121.8, 148.1), all 2021-11, taken on the stair",
+      "files": [
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/SGWcGBOGNiPx338DtuiKdA_h213_p10_f60.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/SGWcGBOGNiPx338DtuiKdA_h200_p-5_f80.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/SGWcGBOGNiPx338DtuiKdA_h33_p-25_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/cTrqYmHUykhQr2DzbqeBAQ_h213_p12_f60.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/cTrqYmHUykhQr2DzbqeBAQ_h33_p-25_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/lcnSFKx-awwuc2lq_CoSyw_h213_p10_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/lcnSFKx-awwuc2lq_CoSyw_h33_p-25_f60.jpg"
+      ],
+      "supports": "Above the terrace the lane keeps the same line and width: a flight of about 12 risers to a landing with a stall and litter bin, a flight of about 14 to the next landing, then a flight to the top. Central handrail on each flight; mesh fence and trees on the east side, the graffiti-covered side wall of the building on the west; looking down from each pano the flights and landings run straight to the street."
+    },
+    {
+      "source": "Street View pano t2xe113BSMX5T5d73fmkdQ, 2024-02, from the road west of the plaza (-119.1, 118.2)",
+      "files": [
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/t2xe113BSMX5T5d73fmkdQ_h145_p8_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/t2xe113BSMX5T5d73fmkdQ_h170_p5_f70.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/t2xe113BSMX5T5d73fmkdQ_h150_p14_f35.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/t2xe113BSMX5T5d73fmkdQ_h100_p10_f60.jpg"
+      ],
+      "supports": "Side view of the same lane: plain grey concrete retaining wall with water staining, about 3 m high under the terrace; pipe railing on the wall top that steps with the flights and runs level along the landings; four wide steps from the footway up to the plaza at the wall foot. The phone kiosk, bench and white box hide the lower flights, which is why an earlier version misread them as a narrow flight beside a lower area."
+    },
+    {
+      "source": "Street View pano L0pYx8sQN9gLBA4XBonQdA, 2024-02 (-126.8, 118.4)",
+      "files": [
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/L0pYx8sQN9gLBA4XBonQdA_h125_p12_f50.jpg",
+        "tools/source/city/streetview_db/block_-1_1/focus_refs/L0pYx8sQN9gLBA4XBonQdA_h128_p14_f28.jpg"
+      ],
+      "supports": "Landing at the building's shuttered door with planters, about 2.5 m above the plaza forecourt; wall face continuous from the bottom flight to the terrace."
+    },
+    {
+      "source": "Lands Department TERRAIN(TB) survey TIN, sheets 11-SW-8A and 11-SW-8C, rasterised at 0.25 m by tools/city/survey_surface.py",
+      "supports": "Landing levels as medians over each landing: street 5.28, first landing 6.06, door landing 8.67-8.76, terrace 10.92-11.19, top 18.35-18.5; the landing at 15.63 is flat in the survey. The survey has no break between 13.4 and 15.6 (t 28-35.5), so that landing comes from the photos (flight counts) rather than the survey. Plaza 7.70-7.90; plaza steps rising 0.6-0.7 m across t 15.1-16.1."
+    },
+    {
+      "source": "HyD CSDI pavement polygons PG1455176R0312 and PG1455148R0312 (footway); polygon 21 (Queen's Road footway) ends at t -0.2",
+      "supports": "Outer face of the retaining wall from (t 0.23, v 5.61) to (18.83, 5.23) to (24.9, 5.11); the lane itself has no pavement polygon from t -0.2 to the top."
+    },
+    {
+      "source": "Building footprints B335541620301063C0 (white building, t -1.7..15.9, west face v 0), B335521618001063C0 (toilet kiosk, t 21.3..25.5, v <= -0.1), B335151619302063C0 (west side, face at v 5.4 from t 25.8)",
+      "supports": "Lane edges: v 0.15 along the white building, v 0 above the terrace, west edge at the wall then at v 5.4 along the building face."
+    }
+  ],
+  "uncertainties": [
+    "Riser counts are survey rise / 0.165 m, checked against counts on the photos (about 5, 14, 13 below the terrace; 12, 14, 17 above). Individual treads cannot be counted exactly.",
+    "Between t 28 and 35.5 the survey is a uniform slope; the split into a flight to a landing at 13.44 and a flight to 15.63 follows the 2021 photos (stall and bin on a landing between two flights).",
+    "Central handrail height (0.95 m above the nosings) and post spacing are estimated from the photos.",
+    "The plaza steps' plan line follows the survey's mid-rise contour; their exact curvature toward the road is not visible in the photos.",
+    "SGWc, cTrq and lcnS are 2021-11; the 2024-02 panoramas show the same lane, wall and railings."
+  ],
+  "departures": [
+    "The mesh fence on the east side above the terrace is modelled as the same two-rail pipe railing as the wall top.",
+    "Railing mesh infill, wall staining, the phone kiosk, signs, hoarding box, planters, stall, bins, bench and trees are not modelled.",
+    "The lane continues uphill past t 46; only the part up to the top landing is modelled here."
+  ],
+  "levels_survey_m": {
+    "terrace_profile_t": [
+      [
+        17.6,
+        10.95
+      ],
+      [
+        18.83,
+        10.97
+      ],
+      [
+        21.0,
+        11.05
+      ],
+      [
+        23.0,
+        11.22
+      ],
+      [
+        24.9,
+        11.3
+      ],
+      [
+        25.7,
+        11.35
+      ]
+    ]
+  },
+  "wall": {
+    "face_tv": [
+      [
+        0.25,
+        5.61
+      ],
+      [
+        18.83,
+        5.23
+      ],
+      [
+        24.9,
+        5.11
+      ],
+      [
+        25.7,
+        5.1
+      ]
+    ],
+    "thickness_m": 0.25,
+    "upstand_m": 0.12,
+    "railing": {
+      "heights_m": [
+        0.55,
+        1.05
+      ],
+      "post_spacing_m": 1.6,
+      "post_m": 0.05,
+      "rail_m": 0.045
+    }
+  },
+  "stair": {
+    "note": "One straight lane along +t. Segments are contiguous; a flight rises evenly from its bottom level to its top level; 'footway' means the surface of the footway just below the first riser. Each part is clipped to the building side of the wall.",
+    "segments": [
+      {
+        "id": "F1",
+        "kind": "flight",
+        "t": [
+          -0.2,
+          1.4
+        ],
+        "v": [
+          0.15,
+          5.6
+        ],
+        "y_bottom": "footway",
+        "y_top": 6.06
+      },
+      {
+        "id": "L1",
+        "kind": "landing",
+        "t": [
+          1.4,
+          5.2
+        ],
+        "v": [
+          0.15,
+          6.0
+        ],
+        "y": 6.06
+      },
+      {
+        "id": "F2",
+        "kind": "flight",
+        "t": [
+          5.2,
+          9.6
+        ],
+        "v": [
+          0.15,
+          6.0
+        ],
+        "y_bottom": 6.06,
+        "y_top": 8.74
+      },
+      {
+        "id": "L2",
+        "kind": "landing",
+        "t": [
+          9.6,
+          13.2
+        ],
+        "v": [
+          0.15,
+          6.0
+        ],
+        "y": 8.74
+      },
+      {
+        "id": "F3",
+        "kind": "flight",
+        "t": [
+          13.2,
+          17.6
+        ],
+        "v": [
+          0.15,
+          6.0
+        ],
+        "y_bottom": 8.74,
+        "y_top": 10.95
+      },
+      {
+        "id": "L3a",
+        "kind": "landing",
+        "t": [
+          17.6,
+          21.3
+        ],
+        "v": [
+          -0.8,
+          6.0
+        ],
+        "y": "terrace_profile_t"
+      },
+      {
+        "id": "L3b",
+        "kind": "landing",
+        "t": [
+          21.3,
+          24.8
+        ],
+        "v": [
+          -0.05,
+          6.0
+        ],
+        "y": "terrace_profile_t"
+      },
+      {
+        "id": "F4",
+        "kind": "flight",
+        "t": [
+          24.8,
+          28.2
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y_bottom": "terrace_profile_t",
+        "y_top": 13.44
+      },
+      {
+        "id": "L4",
+        "kind": "landing",
+        "t": [
+          28.2,
+          31.3
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y": 13.44
+      },
+      {
+        "id": "F5",
+        "kind": "flight",
+        "t": [
+          31.3,
+          35.5
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y_bottom": 13.44,
+        "y_top": 15.63
+      },
+      {
+        "id": "L5",
+        "kind": "landing",
+        "t": [
+          35.5,
+          39.2
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y": 15.63
+      },
+      {
+        "id": "F6",
+        "kind": "flight",
+        "t": [
+          39.2,
+          43.8
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y_bottom": 15.63,
+        "y_top": 18.42
+      },
+      {
+        "id": "L6",
+        "kind": "landing",
+        "t": [
+          43.8,
+          46.0
+        ],
+        "v": [
+          0.0,
+          5.4
+        ],
+        "y": 18.42
+      }
+    ],
+    "centre_handrail": {
+      "v": 2.75,
+      "height_m": 0.95,
+      "post_spacing_m": 1.6,
+      "post_m": 0.05,
+      "rail_m": 0.05
+    },
+    "east_railing": {
+      "t": [
+        25.6,
+        43.8
+      ],
+      "v": 0.05
+    }
+  },
+  "plaza_steps": {
+    "path_tv": [
+      [
+        15.45,
+        4.6
+      ],
+      [
+        15.6,
+        8.0
+      ],
+      [
+        15.75,
+        11.0
+      ],
+      [
+        16.3,
+        13.4
+      ],
+      [
+        17.2,
+        14.9
+      ],
+      [
+        18.4,
+        16.5
+      ],
+      [
+        19.0,
+        17.6
+      ]
+    ],
+    "run_m": 0.96,
+    "risers": 4,
+    "high_side": "right"
+  },
+  "plaza_zone_tv": [
+    [
+      16.0,
+      5.25
+    ],
+    [
+      24.9,
+      5.11
+    ],
+    [
+      24.9,
+      13.5
+    ],
+    [
+      19.2,
+      16.3
+    ],
+    [
+      17.4,
+      15.4
+    ],
+    [
+      16.6,
+      14.0
+    ],
+    [
+      16.15,
+      11.2
+    ]
+  ]
+}
