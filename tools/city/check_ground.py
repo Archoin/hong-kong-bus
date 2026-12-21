@@ -70,8 +70,16 @@ def _projection():
 _POLYS = None
 
 
+# Every level-0 HyD pavement type, by the surface it is built as (codes from the layer's PG_FeatType
+# domain): carriageway 1, public transport interchange carriageway 8, car park carriageway 23;
+# footway 2, other 3, run-in 7, PTI footway 9, car park footway 24, traffic islands 13, 31, 32;
+# side/back lane 6. Cycle track 5 is not in the city extract.
+ROLE = {1: 1, 8: 1, 23: 1, 2: 2, 3: 2, 7: 2, 9: 2, 24: 2, 13: 2, 31: 2, 32: 2, 5: 2, 6: 6}
+
+
 def pavement_polys():
-    """Level-0 CSDI polygons in game XZ: list of (feat_type, polygon), deduplicated by PG_UID."""
+    """Level-0 CSDI polygons in game XZ: list of (role, polygon), deduplicated by PG_UID. The role is
+    the surface the type is built as (ROLE): 1 carriageway, 2 footway, 6 lane."""
     global _POLYS
     if _POLYS is not None:
         return _POLYS
@@ -87,7 +95,10 @@ def pavement_polys():
             seen.add(uid)
             g = shapely.transform(shape(f["geometry"]),
                                   lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
-            out.append((int(pr.get("FEAT_TYPE") or 0), g.buffer(0)))
+            ft = int(pr.get("FEAT_TYPE") or 0)
+            if ft not in ROLE:
+                raise SystemExit(f"unknown FEAT_TYPE {ft} in {pr.get('PG_UID')}: add it to ROLE")
+            out.append((ROLE[ft], g.buffer(0)))
     _POLYS = out
     return out
 

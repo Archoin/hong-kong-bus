@@ -19,7 +19,7 @@ There are about 585 tiles.
 
 | Input | Where | Notes |
 |---|---|---|
-| HyD CSDI Pavement Polygons, whole city | `tools/source/city/csdi/hyd_pavement_polygons_city.geojson` | Fetched from the CSDI FeatureServer (see [hk-csdi-roads](../.agents/skills/hk-csdi-roads/SKILL.md)) over the tile plan's extent plus 200 m. Keep every field and every level; the builder uses level 0 only. |
+| HyD CSDI Pavement Polygons, whole city | `tools/source/city/csdi/hyd_pavement_polygons_city.geojson` | Fetched from the CSDI FeatureServer (see [hk-csdi-roads](../.agents/skills/hk-csdi-roads/SKILL.md)) over the tile plan's extent plus 200 m. Keep every field and every level; the builder uses level 0 only. Every level-0 type is built, as the surface its code names (the layer's PG_FeatType domain): carriageway for 1 carriageway, 8 public transport interchange (PTI) carriageway and 23 car park carriageway; footway for 2 footway, 3 other, 9 PTI footway, 24 car park footway and the traffic islands 13, 31 and 32; lane for 6 side/back lane; and for 7 run-in, a vehicle crossing that ramps from the carriageway up to the footway. |
 | LandsD survey ground | `tools/map_source/landsd/raw/*.zip`, rasterised by `tools/city/survey_surface.py` | Unchanged. |
 | Site features | `tools/source/city/csdi/<block>/site_features.json` | A tile uses every site file whose footprint comes within its build margin, not only its own block's. |
 | Road network | `assets/map_data/district.json` | Read only, for the tile plan and the data check. |
