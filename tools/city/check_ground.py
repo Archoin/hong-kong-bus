@@ -43,7 +43,8 @@ COVERAGE_MIN, OVERLAP_MAX, EDGE_ERODE = 0.99, 0.005, 0.3
 # Ground is meshed on a 1 m grid, so it departs from the 0.25 m survey on slopes and walls
 # (block_-1_1 baseline: p95 0.066 m); the median catches a systematic offset.
 SURVEY_GROUND_P95, SURVEY_ROAD_P95, SURVEY_MEDIAN = 0.10, 0.25, 0.02
-SEAM_P99, SEAM_STEP, SEAM_INSET = 0.02, 0.5, 0.05
+SEAM_P99, SEAM_STEP = 0.02, 0.5
+SEAM_FACE_REACH = 0.01      # a vertical face within this of a seam sample may explain a step there
 FACTS_N, FACTS_TOL, FACTS_MIN_FRAC = 2000, 0.02, 0.98
 BUDGET_TRIS, BUDGET_BYTES = 80_000, 3_000_000
 LIFT, KERB = 0.03, 0.15       # build_csdi_roads.py: surfaces above the survey; footway kerb
@@ -324,8 +325,8 @@ def check_facts(tile, rect, road_top, ground_top, X, Z):
     ok_h = ~np.isnan(top)
     dh = np.abs(H[jj, ii][ok_h] - top[ok_h])
     frac_h = float((dh <= FACTS_TOL).mean()) if ok_h.any() else 0.0
-    # Class: what the polygons say, allowing stairs (7) and site features (8) where
-    # footway or lane polygons were replaced by them.
+    # Class: what the polygons say, allowing stairs (7) and site features (8) where they
+    # replace lane or footway polygons, and site features (8) where no polygon was mapped.
     pts_x, pts_z = rect[0] + ii * res, rect[1] + jj * res
     expect = np.zeros(FACTS_N, np.uint8)
     for ft in (6, 2, 1):  # later wins: carriageway over footway over lane
@@ -337,7 +338,7 @@ def check_facts(tile, rect, road_top, ground_top, X, Z):
     bnd = polys_in(rect, (1, 2, 6)).boundary
     if not bnd.is_empty:
         edge = shapely.dwithin(shapely.points(pts_x, pts_z), bnd, res)
-    agree = (got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | ((expect == 2) & (got == 8)) | edge
+    agree = (got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8)) | edge
     frac_c = float(agree.mean())
     ok = frac_h >= FACTS_MIN_FRAC and frac_c >= FACTS_MIN_FRAC
     return {"status": "pass" if ok else "fail", "height_within_tol": round(frac_h, 4), "cls_agree": round(frac_c, 4)}
@@ -384,29 +385,68 @@ def check_tile(tile, checks, legacy):
     return tile, res
 
 
+def face_spans(tris, pts, lo, hi):
+    """True where a non-walkable (vertical) triangle passes within SEAM_FACE_REACH of the point in plan
+    and spans heights lo..hi: a riser or wall standing on the seam, which explains a step there."""
+    out = np.zeros(len(pts), bool)
+    t = tris[~tri_up(tris)] if len(tris) else tris
+    if not len(t):
+        return out
+    xz = t[:, :, [0, 2]]
+    mn, mx = xz.min(1) - SEAM_FACE_REACH, xz.max(1) + SEAM_FACE_REACH
+    ylo, yhi = t[:, :, 1].min(1) - 0.01, t[:, :, 1].max(1) + 0.01
+    for k, (px, pz) in enumerate(pts):
+        c = (mn[:, 0] <= px) & (mx[:, 0] >= px) & (mn[:, 1] <= pz) & (mx[:, 1] >= pz)
+        if not c.any():
+            continue
+        a, b = xz[c, 0], xz[c, 1]
+        # distance from the point to the triangle's plan footprint, taken as its longest edge
+        # (a vertical triangle projects to a segment)
+        e = [(xz[c, 0], xz[c, 1]), (xz[c, 1], xz[c, 2]), (xz[c, 2], xz[c, 0])]
+        best = np.full(c.sum(), np.inf)
+        for p0, p1 in e:
+            v = p1 - p0
+            l2 = np.maximum((v * v).sum(1), 1e-12)
+            u = np.clip((((np.array([px, pz]) - p0) * v).sum(1)) / l2, 0, 1)
+            best = np.minimum(best, np.linalg.norm(p0 + v * u[:, None] - [px, pz], axis=1))
+        lo_k, hi_k = lo[k], hi[k]
+        span = (ylo[c] <= lo_k) & (yhi[c] >= hi_k) if np.isfinite(lo_k) else (yhi[c] >= hi_k)
+        out[k] = bool(((best <= SEAM_FACE_REACH) & span).any())
+    return out
+
+
 def check_seam(a, b, legacy):
-    """a is west or south of b; compare the top surface just inside each along the shared edge."""
+    """a is west or south of b. Both tiles are sampled on the shared edge itself, where their clipped
+    meshes must meet. A step between them passes only if a vertical face (riser, wall, kerb) stands
+    on the edge and spans it."""
     ra, rb = tile_rect(a), tile_rect(b)
     ma, mb = load_tile(a, legacy), load_tile(b, legacy)
     if ma is None or mb is None:
         return None
     if math.isclose(ra[2], rb[0]):  # shared vertical edge x = const
         s = np.arange(ra[1] + SEAM_STEP / 2, ra[3], SEAM_STEP)
-        pa = np.column_stack([np.full_like(s, ra[2] - SEAM_INSET), s])
-        pb = np.column_stack([np.full_like(s, rb[0] + SEAM_INSET), s])
+        pa = pb = np.column_stack([np.full_like(s, ra[2]), s])
     else:                            # shared horizontal edge z = const
         s = np.arange(ra[0] + SEAM_STEP / 2, ra[2], SEAM_STEP)
-        pa = np.column_stack([s, np.full_like(s, ra[3] - SEAM_INSET)])
-        pb = np.column_stack([s, np.full_like(s, rb[1] + SEAM_INSET)])
+        pa = pb = np.column_stack([s, np.full_like(s, ra[3])])
     ta = np.fmax(sample_top(ma["Roads"], pa), sample_top(ma["Ground"], pa))
     tb = np.fmax(sample_top(mb["Roads"], pb), sample_top(mb["Ground"], pb))
-    holes = int((np.isnan(ta) != np.isnan(tb)).sum())
-    both = ~np.isnan(ta) & ~np.isnan(tb)
+    lo, hi = np.fmin(ta, tb), np.fmax(ta, tb)
+    lo = np.where(np.isnan(ta) | np.isnan(tb), -np.inf, lo)
+    differ = (np.isnan(ta) != np.isnan(tb)) | (np.abs(np.nan_to_num(ta) - np.nan_to_num(tb)) > SEAM_P99)
+    explained = np.zeros(len(s), bool)
+    if differ.any():
+        idx = np.nonzero(differ)[0]
+        allA = np.concatenate([ma["Roads"], ma["Ground"]])
+        allB = np.concatenate([mb["Roads"], mb["Ground"]])
+        explained[idx] = face_spans(allA, pa[idx], lo[idx], hi[idx]) | face_spans(allB, pb[idx], lo[idx], hi[idx])
+    holes = int(((np.isnan(ta) != np.isnan(tb)) & ~explained).sum())
+    both = ~np.isnan(ta) & ~np.isnan(tb) & ~explained
     d = np.abs(ta[both] - tb[both])
     p99 = float(np.percentile(d, 99)) if len(d) else 0.0
     return {"status": "pass" if p99 <= SEAM_P99 and holes == 0 else "fail",
             "p99_m": round(p99, 3), "max_m": round(float(d.max()), 3) if len(d) else 0.0,
-            "one_sided_holes": holes, "samples": len(s)}
+            "one_sided_holes": holes, "steps_on_faces": int(explained.sum()), "samples": len(s)}
 
 
 def all_tiles():

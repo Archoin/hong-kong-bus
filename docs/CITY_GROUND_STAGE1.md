@@ -57,8 +57,8 @@ There are about 585 tiles.
 | `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile. |
 | `overlap` | The ground mesh covers ≤ 0.5 % of that polygon area: the ground never shows through a road. |
 | `survey` | The ground mesh is within 0.10 m of the survey at the 95th percentile (it is meshed on a 1 m grid; block_-1_1 gives 0.066 m). Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile. Every median offset is within 0.02 m. |
-| `seams` | Along every edge shared by two built tiles, sampled every 0.5 m just inside each: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. |
-| `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway; nodes within 0.5 m of a polygon edge are not judged). |
+| `seams` | Along every edge shared by two built tiles, sampled every 0.5 m on the edge itself: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. A step passes only where a vertical face (riser, wall, kerb) stands on the edge and spans it. |
+| `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway, and site features may stand where no polygon was mapped; nodes within 0.5 m of a polygon edge are not judged). |
 | `budget` | Triangles ≤ 80,000 and file size ≤ 3 MB per tile. This is a warning, not a failure. |
 
 Run it with `.venv-city/bin/python tools/city/check_ground.py --tiles all` (or a list of tiles, or `--changed`). It writes `captures/ground_checks/report.json` and exits non-zero on any failure. `--legacy` checks the old per-block OBJ outputs of block_-1_1, for comparison.

@@ -301,15 +301,21 @@ def _slice(R, bounds):
 # ---------------------------------------------------------------------------------------------
 class LaneModel:
     def __init__(self, poly, R: SurveyRaster, X, Z, lift: float, stair_grade: float):
-        P = np.array(poly.exterior.coords)
+        # The axis runs uphill along the lane, from the ring without its closing duplicate, so the
+        # model does not depend on which vertex the ring starts at, and treads are laid from the
+        # bottom of each flight as a real stair is.
+        P = np.array(poly.exterior.coords)[:-1]
         self.mean = P.mean(0)
         _, _, vt = np.linalg.svd(P - self.mean, full_matrices=False)
-        self.ax = vt[0]
+        ax = vt[0]
         sl = _slice(R, poly.bounds)
         Xs, Zs = X[sl], Z[sl]
         inside = shapely.contains_xy(poly, Xs, Zs)
-        sx = (Xs[inside] - self.mean[0]) * self.ax[0] + (Zs[inside] - self.mean[1]) * self.ax[1]
         hv = R.h[sl][inside]
+        sx = (Xs[inside] - self.mean[0]) * ax[0] + (Zs[inside] - self.mean[1]) * ax[1]
+        if len(hv) >= 2 and np.polyfit(sx, hv, 1)[0] < 0:
+            ax, sx = -ax, -sx
+        self.ax = ax
         s_proj = (P - self.mean) @ self.ax
         self.s0, self.s1 = float(s_proj.min()), float(s_proj.max())
         bins = np.arange(self.s0, self.s1 + 0.25, 0.25)
@@ -460,10 +466,6 @@ class PolyStore:
                 g = shapely.transform(shape(f["geometry"]),
                                       lambda c: np.column_stack([(c[:, 0] - lon0) * mx, -(c[:, 1] - lat0) * mz]))
                 g = g.buffer(0)
-                # Pass the polygon through the same overlay step the per-block builder applied (a clip to a box,
-                # here one that always encloses it) so rings start at the same vertex as the legacy build: the
-                # lane model's axis depends on it, and the result is the same whatever tile reads the polygon.
-                g = g.intersection(box(*(np.array(g.bounds) + [-1.0, -1.0, 1.0, 1.0])))
                 self.items.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "uid": pr.get("PG_UID"),
                                    "geom": g, "raw": f})
         self.tree = shapely.STRtree([it["geom"] for it in self.items])
