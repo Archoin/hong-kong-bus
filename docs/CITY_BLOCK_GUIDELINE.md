@@ -170,8 +170,22 @@ How we apply it (working rules, open to the owner's changes):
 
 - **No own photos:** the owner has nobody to walk the streets (2026-12-21).
 - **Owner's proposal (2026-12-21), not settled:** estimate shopfront position and size from Street View, then replace every shop with a scripted one. The reasoning was that the terms protect privacy. Clause 3.2.3 does not mention privacy: it restricts creating content from Google's, so replacing the shops does not clearly solve it. Waiting for the owner to decide with that in mind.
-- **Mapillary (checked 2026-12-21):** its terms (effective 2024-02-15) allow developing commercial products; photos are CC BY-SA and need attribution. The map shows tracks on most main streets from Sai Ying Pun to Wan Chai, with gaps in side streets. After 2022 there is very little in the part of Central checked. The one photo opened (Hennessy Road, 2017-04-08) is a forward-facing dashcam view with trees hiding much of the frontage.
+- **Mapillary (tested 2026-12-21, recommended):** its terms (effective 2024-02-15) allow developing commercial products; photos are CC BY-SA and need attribution. Results below.
 - **Rule-based layout:** shop units fitted to the building's own columns, with sizes typical of the street.
+
+#### Mapillary test: Des Voeux Road West, Centre Street to Eastern Street
+
+Viewed on mapillary.com on 2026-12-21; nothing was added to the repo. Source: user `kaartcam` for Kaart, 11 April 2017, forward and side-facing cameras. Location about 22.2879, 114.1427 to 114.1437. A night drive by `avikdor`, 28 September 2016, covers the same road.
+
+- **North side, seen side-on:** 26 shops found along about 137 m. Both side edges can be seen for about 24; parked trucks hide part of the other two. Stair doors, sign boards, awnings, railings and a litter bin are visible too.
+- **South side:** only seen at an angle from the forward camera, partly behind the tram stop. No side-on run was found in the tracks opened.
+- **The survey predicts the layout.** Old tenements are surveyed as lots 3.5 to 5 m wide, and most hold one shop. A pair of equal lots is usually two shops with a shared stair door between them. One stretch had one more shop than lots.
+- **Accuracy, from edges read by eye on one stretch of four lots (27 m):**
+  - With photos pinned to the surveyed lot edges, two ways of placing a shop edge inside one lot differed by up to 0.25 m. This is agreement between methods, not a check against a true shop width.
+  - Without nearby surveyed edges the position drifts: held-out edges were wrong by 0.5 to 1.6 m. Wide modern podiums, with few surveyed edges, are therefore the weak spot.
+  - The camera's focal length could not be recovered reliably by hand. Mapillary's published camera data should help; it needs an access token.
+- **Not tested:** sign heights, other streets, and how common side-facing runs are.
+- **Age:** the photos are from 2016 and 2017. Shops and signs may have changed; use them for size and position, not for what is there today.
 
 **Google's terms still limit validation** (our reading, not legal advice; terms modified 2026-08-25, service-specific terms 2026-12-15):
 
