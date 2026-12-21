@@ -10,24 +10,33 @@ The player sees the city from the street, at bus speed. So the ground floor matt
 
 ## 1. Targets and how to measure them
 
-The priorities set **95 %+ for landmarks** and **75 %+ for regular buildings**. No document says how that percentage is measured; [BONHAM_WING_LOK.md](BONHAM_WING_LOK.md) notes its review "cannot establish a percentage". Proposed measure (**Decision**: adopt or change):
+The priorities set **95 %+ for landmarks** and **75 %+ for regular buildings**. The owner agreed on 2026-12-21 to measure them with a score out of 100. A regular building needs 75, a landmark 95.
 
-Each building is scored on a checklist against its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest. Each item passes or fails, and the score is the share of items passed.
+Each building is compared with its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest.
 
-| Item | Regular (needs 75 %) | Landmark (needs 95 %) |
-|---|---|---|
-| Footprint and position | within 1 m of survey | within 0.3 m |
-| Height and roofline | within 1 storey | within 0.5 m, roof features present |
-| Massing: podium, tower, setbacks, tiers | present | present, with the measured offsets |
-| Ground-floor bay rhythm (count and widths) | count right, widths within 25 % | count right, widths within 10 % |
-| Openings: window grid, storey lines | storeys right, rhythm right | each opening type right |
-| Colour and material family | right family | right family and tone |
-| Canopies, balconies, fins and ribs | main ones present | all present |
-| Base sits on the stage 1 ground (no float, no sink) | within 0.1 m | within 0.05 m |
-| Storefront layer: bay kinds (section 4) | 75 % of observed bays | 95 % |
-| Sign layer: sign forms and positions (section 4) | 75 % of observed signs | 95 % |
+| Item | Points | Regular building | Landmark |
+|---|---|---|---|
+| Ground-floor bays: the building's own columns and openings | 15 | right count, widths within 25 % | right count, widths within 10 % |
+| Storefronts: position | 6 | each shop unit within 0.5 m along the wall | within 0.25 m |
+| Storefronts: size | 6 | width and height within 25 % | within 10 % |
+| Storefronts: type (the trade) | 3 | right trade family | right trade |
+| Canopies, balconies, fins | 10 | main ones | all |
+| Signs: position | 4 | within 1 m along the wall and in height | within 0.5 m |
+| Signs: size | 4 | width and height within 25 % | within 10 % |
+| Signs: type (fascia, projecting, vertical, wall) | 2 | right type | right type |
+| Footprint and position | 10 | within 1 m of the survey | within 0.3 m |
+| Height and roofline | 10 | within 1 storey | within 0.5 m, with roof features |
+| Overall shape: podium, tower, setbacks | 10 | present | present, at measured offsets |
+| Windows and storey lines | 10 | right storeys and rhythm | every opening type right |
+| Colour and material | 10 | right family | right family and tone |
 
-The storefront and sign rows use what the photo shows: the form (projecting, fascia, vertical), its position and its size, never the brand or text. Bay counts include closed shutters and blank walls.
+- **Partial credit.** Countable items earn points by share: 8 of 10 signs in the right place earns 80 % of those points. A missing shop or sign scores zero for its position, size and type. So does an invented one, which counts as an extra entry.
+- **Sitting on the ground is pass or fail.** The base must be within 0.1 m of the stage 1 ground (0.05 m for a landmark). A floating or sunken building fails whatever its score.
+- **Not visible means not scored.** Items that no evidence shows are left out and the score is scaled to the rest. The report says what was left out.
+- **Stage 2** scores only the 75 points that need no storefronts or signs, scaled to 100.
+- **Shops are not walls.** A shop unit can span several bays. Lobbies, car park entrances and blank walls are not shops: putting a shop there is a position error.
+- **Open or shuttered is not scored.** It depends on the time of day (section 5).
+- Brand names and sign text are never scored.
 
 **Landmarks** (**Decision**: confirm the list). Today's sources name about ten: Western Market, Man Mo Temple, PMQ, Central Market, Sheung Wan Municipal Services Building, Lit Shing Kung, Shun Tak Centre and Macau Ferry Terminal, Hollywood Road Park, and the Dried Seafood Street corner ([city_landmark_audit.json](city_landmark_audit.json)). Five building specs carry `role: hero`. Central towers such as IFC (in game: VicPeak Centre) are in the brand guide but on no landmark list.
 
@@ -41,7 +50,7 @@ Each block is built as separate layers. A later generator can rebuild one layer 
 |---|---|---|---|---|
 | L0 Ground | Terrain, carriageway, footway, kerbs, stairs | stage 1 | `build_ground.py` | `assets/city/ground/<tile>.glb` |
 | L1 Building shell | Massing, facades, windows, podium canopies, a flat and clean ground-floor wall | `tools/source/city/facades/<BID>.json` (arch_v4) | `block_pipeline.py build` | `assets/city/blocks/<block>.glb` plus **frontage sockets** |
-| L2 Storefronts | Per-bay treatment (glazing, shutter, lobby, entrance), awnings, sidewalk spillover | `tools/source/city/frontage/<block>.json` | storefront generator | `assets/city/frontage/<block>_shops.glb` (or `.tscn`) |
+| L2 Storefronts | Per-shop open and closed looks, lobbies and entrances, awnings, sidewalk spillover | `tools/source/city/frontage/<block>.json` | storefront generator | `assets/city/frontage/<block>_shops.glb` (or `.tscn`) |
 | L3 Signs | Fascia boards, projecting and vertical blade signs, wall signs, ad panels | same frontage file, `signs` list | sign generator (from the [street_review kit](../tools/city/street_review/README.md) and `build_v3_signboards.py`) | `assets/city/frontage/<block>_signs.glb` |
 | L4 Neon and night light | Neon strokes and lit sign faces, as separate emissive nodes driven by the clock | same `signs` entries, `light` field | same generator, separate nodes | inside the L3 scene, own nodes and materials |
 | L5 Bus stops (**high priority**) | Shelter or pole, route plate, timetable, queue area, stopping bay and its markings | `tools/source/city/special/bus_stops.json` | bus stop generator | `assets/city/special/bus_stops/<stop_id>.tscn` |
@@ -161,7 +170,8 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
    - Look for night photos.
    - Record every source with URL or path, location and date, and what it supports. Keep a separate list of uncertainties and creative departures (AGENTS.md rule 3).
 4. **Frontage census.** For every bay of every socket, record what Street View shows:
-   - **State:** open shop, closed shutter, building entrance or lobby, blank wall, car park entrance, or unknown (occluded). Leave unknown as unknown.
+   - **Use:** shop, building entrance or lobby, car park entrance, blank wall, or unknown (occluded). Leave unknown as unknown. A closed shutter in the photo is still a shop: the photo only shows the hour it was taken.
+   - **Position and size** of each shop unit: which bays it spans, its left and right edges, and its height. These matter most.
    - **`shop_kind`** (from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)): taken from the licence data where it matches, otherwise from the photo.
    - **Brand:** the fictional brand for chains ([BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md)), or a fictional local name from [hk_brands.json](../tools/source/city/facades/hk_brands.json).
    - **Awning, sidewalk spillover and roll-up shutter:** only if the photo shows them.
@@ -194,9 +204,10 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
   "block": "block_-1_1",
   "evidence": [{"id": "sv1", "kind": "streetview", "pano": "t2xe113BSMX5T5d73fmkdQ", "date": "2024-02", "heading": 100},
                {"id": "lic1", "kind": "csdi_licence", "dataset": "Restaurant Licences", "floor": "LG/F", "street": "Hillier Street", "number": "33"}],
-  "bays": [{"socket": "B335541620301063C0:N", "bay": 0, "state": "open", "shop_kind": "pharmacy",
+  "bays": [{"socket": "B335541620301063C0:N", "bay": 0, "use": "shop", "x0": 0.2, "x1": 5.6, "height": 3.4,
+            "shop_kind": "pharmacy", "hours": [9, 22],
             "brand": "Wexsons", "awning": false, "spillover": null, "evidence": ["sv1"], "notes": ""}],
-  "signs": [{"socket": "B335541620301063C0:N", "bays": [0, 2], "form": "fascia", "z0": 4.9, "z1": 6.0,
+  "signs": [{"socket": "B335541620301063C0:N", "bays": [0, 2], "form": "fascia", "x0": 0.2, "x1": 11.0, "z0": 4.9, "z1": 6.0,
              "text_zh": "威臣氏藥房", "text_en": "WEXSONS", "bg": "#1a5d62", "fg": "#f4f8f6",
              "light": "lit_box", "evidence": ["sv1"]}],
   "uncertain": ["bay 3 occluded by a truck in every pano"],
@@ -221,10 +232,11 @@ The licence records are kept as references (dataset, floor, street and number), 
 | Sign texture inside the building atlas | Blurry at 16 px/m | Signs and storefront art on their own quads at 64–128 px/m, never in the building atlas. |
 | Street-name plates | Allowed | Real names, official style. |
 
-**How the comic treatments and the evidence rule fit together.** AGENTS.md says evidence decides what belongs, and a comedy preset never adds an unsupported feature. The shopfront skill's mix of 25 % of each treatment per 4 bays conflicts with that wherever the street disagrees, for example a row of six closed shutters. Proposed rule (**Decision**):
+**How the comic treatments and the evidence rule fit together.** AGENTS.md says evidence decides what belongs, and a comedy preset never adds an unsupported feature. The shopfront skill's mix of 25 % of each treatment per 4 bays conflicts with that wherever the street disagrees, for example a run of lobbies and blank walls. Proposed rule (**Decision**):
 
-- The census decides each bay's state, kind, awning, spillover and signs.
-- The comic treatment is only the rendering style of what the evidence shows. A real open shop gets glazing or parallax; a real closed shutter gets a shutter gag.
+- The census decides where each shop is, its size, its kind, its awning, spillover and signs.
+- The comic treatment is only the rendering style of what the evidence shows. Every shop has an open look (glazing, silhouettes or parallax) and a closed look (a shutter, where the shutter gags go).
+- **The game clock switches between the two looks**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. The clock exists (`render.hour`); shop opening is not built yet.
 - The variety rules apply only between options the evidence allows.
 - Spillover and kinetic props only go where the photo shows goods or signs outside the shop.
 
@@ -242,7 +254,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 
 ## 7. Decisions for the owner
 
-1. Adopt the scoring checklist in section 1, or change it.
+1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most and type counts least.
 2. Confirm the landmark list.
 3. Approve splitting storefronts, signs and neon out of the building GLB (section 2), and migrating the approved blocks first.
 4. Places API: agree not to use it for placement; remove `--with-places` and delete the existing `places_ref.json`.
