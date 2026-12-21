@@ -6,11 +6,8 @@ shader_type spatial;
 //   UV  = (seed 0..1, world ground height)   UV2 = (surveyed height, unused)
 render_mode cull_back, depth_draw_opaque;
 
-uniform sampler2D signs : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
-uniform sampler2D sign_glow : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float lit_fraction : hint_range(0.0, 1.0) = 0.5;
-uniform float shop_open : hint_range(0.0, 1.0) = 1.0;
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 uniform float emission_gain = 1.1;
 uniform float detail_fade_distance = 900.0;
@@ -119,52 +116,10 @@ void fragment() {
 			albedo = wall * (0.52 + 0.14 * slats);
 			rough = 0.68;
 		} else if (h < shop_h && style != 0) {
-			// Street level: shopfronts with sign bands and roller shutters.
-			float sbay = 4.2 + r2 * 2.0;
-			float sid = floor(u / sbay);
-			float sx = fract(u / sbay);
-			float sr = h1(vec2(sid, seed * 17.0));
-			// Fascia band; the real signs (pbr_sign) carry the colour, so most bands are
-			// weathered panels and only some keep a muted painted strip.
-			float sign_band = step(shop_h - 1.25, h) * step(h, shop_h - 0.15);
-			vec3 sign_col = pick(sr, vec3(0.55, 0.16, 0.13), vec3(0.62, 0.52, 0.24), vec3(0.18, 0.30, 0.45), vec3(0.18, 0.38, 0.28), vec3(0.62, 0.60, 0.56));
-			sign_col = mix(wall * 0.7, sign_col, step(0.55, h1(vec2(sid, 5.3))) * 0.8);
-			float opening = boxmask(vec2(sx, h), vec2(0.06, 0.05), vec2(0.94, shop_h - 1.35), vec2(aa.x, 0.02));
-			bool shutter = sr > 0.72;
-			vec3 interior = mix(vec3(0.05, 0.05, 0.05), vec3(0.18, 0.16, 0.12), h1(vec2(sid, 3.1)));
-			if (shutter) {
-				float rib = 0.5 + 0.5 * sin(h * 70.0);
-				interior = vec3(0.40, 0.41, 0.42) * (0.85 + 0.15 * rib);
-			}
-			// Recessed display cases, aligned vertical frames and an overhead light rail.
-			float jamb = boxmask(vec2(sx,h),vec2(.105,.20),vec2(.895,shop_h-1.51),vec2(aa.x,.035));
-			float split = smoothstep(.009,.009+aa.x,abs(sx-.5));
-			float display = jamb * split * (shutter ? 0.0 : 1.0);
-			interior = mix(interior, vec3(.046,.085,.115) * (.6+.7*sr),display);
-			albedo = mix(wall * 0.55, interior, opening);
-			rough = mix(0.8, shutter ? 0.45 : 0.12, opening);
-			metal = shutter ? opening * 0.6 : 0.0;
-			albedo = mix(albedo, sign_col, sign_band);
-			rough = mix(rough, 0.35, sign_band);
-			float open_now = shutter ? 0.0 : step(sr, 0.15 + 0.85 * shop_open);
-			vec3 warm = mix(vec3(1.0, 0.74, 0.45), vec3(0.8, 0.9, 1.0), step(0.6, h1(vec2(sid, 9.7))));
-			// Lit interiors: brighter near the ceiling, falling off toward the floor.
-			float glow = mix(0.35, 1.0, smoothstep(0.0, shop_h - 1.4, h));
-			emit += warm * opening * open_now * (0.45 + 0.35 * sr) * glow * 0.75;
-			emit += sign_col * sign_band * 0.35 * step(0.6, sr) * shop_open;
-			emit *= night * (1.0 - opening + display);
-			float lamp_row = boxmask(vec2(sx,h),vec2(.12,shop_h-1.75),vec2(.88,shop_h-1.58),vec2(aa.x,.045));
-			emit += lamp_row * display * warm * (night+.14) * open_now;
-			// Six original bilingual lightboxes from hk_brands.json. Explicit gradients
-			// keep the mip footprint continuous at shop boundaries.
-			float board = boxmask(vec2(sx,h),vec2(.055,shop_h-1.22),vec2(.945,shop_h-.18),vec2(aa.x,.035));
-			board *= step(.24,sr) * (1.0-smoothstep(55.,120.,dist));
-			vec2 st = vec2(u/(sbay*.94*6.),-h/1.11);
-			vec2 tile = vec2((floor(6.*sr)+clamp((sx-.03)/.94,.012,.988))/6.,clamp((shop_h-.15-h)/1.11,.015,.985));
-			vec3 ink = textureGrad(signs,tile,dFdx(st),dFdy(st)).rgb;
-			vec3 tubes = textureGrad(sign_glow,tile,dFdx(st),dFdy(st)).rgb;
-			albedo = mix(albedo,ink,board);
-			emit = mix(emit, tubes*(.22+1.65*night*shop_open),board);
+			// Plain ground floor. Shops and signs come only from their own layers
+			// (docs/CITY_BLOCK_GUIDELINE.md), never from an invented pattern.
+			albedo = wall * (0.80 + 0.18 * fbm(vec2(u * 0.7, h * 0.4 + seed * 9.0)));
+			rough = 0.85;
 		} else {
 			float wx0, wx1, wy0, wy1;
 			if (style == 0) { wx0 = 0.04; wx1 = 0.96; wy0 = 0.03; wy1 = 0.80; }

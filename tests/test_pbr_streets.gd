@@ -63,8 +63,11 @@ func run():
 			names.append(mesh.surface_get_material(i).resource_name)
 		for required in ["Transit_Enamel", "Transit_Pedestrian", "Transit_Tactile"]:
 			check(required in names, "Missing market material " + required)
-	for piece in ["Hollywood_Verge", "Hollywood_Shops", "ManMo_Hall", "DesVoeux_Verge", "DesVoeux_Canopy", "Piers_Verge"]:
+	for piece in ["Hollywood_Verge", "DesVoeux_Verge", "DesVoeux_Canopy", "Piers_Verge"]:
 		check(streets.find_child(piece, true, false) is MeshInstance3D, "Missing " + piece)
+	# Buildings belong to the building layer, not the street kit (docs/CITY_BLOCK_GUIDELINE.md).
+	for piece in ["Hollywood_Shops", "ManMo_Hall"]:
+		check(streets.find_child(piece, true, false) == null, "Building in the street kit: " + piece)
 	var paint := streets.find_children("Paint_*","MeshInstance3D",true,false)
 	check(not paint.is_empty(), "Missing draped paint")
 	for stripe in paint:

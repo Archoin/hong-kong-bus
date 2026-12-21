@@ -193,7 +193,7 @@ def buildings(glb, region, survey, ground_at):
     from shapely.geometry import shape
     from shapely.ops import unary_union
     feet = []
-    for f in sorted((ROOT / 'assets/city/manifests').glob('block_*.json')):
+    for f in sorted((ROOT / 'tools/source/city/blocks').glob('block_*.json')):
         for bld in json.loads(f.read_text()).get('buildings', []):
             g = bld.get('ground_geometry')
             if isinstance(g, dict): feet.append(shape(g).buffer(0))

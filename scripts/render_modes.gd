@@ -35,137 +35,10 @@ const STREET_KIT := preload("res://assets/city/roads/roam_streets.glb")
 const CLASSIC_STOPS := ["44776b", "c5c4aa", "9c6c51", "bbbfa8", "ac483c", "65776a", "397166"]
 var _streets: Node3D
 
-# Prebaked VoxelGI + frozen street-corridor ReflectionProbe definitions per polished block.
-const BLOCK_VOXEL_GI_SPECS := [
-	{
-		"block": "block_-2_1",
-		"pos": Vector3(-157, 48, 162),
-		"size": Vector3(150, 105, 152),
-		"day_res": "res://assets/city/gi/block_-2_1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-2_1_voxelgi_night.res",
-	},
-	{
-		"block": "block_-1_-2",
-		"pos": Vector3(-52.0, 46.0, -150.0),
-		"size": Vector3(168.0, 124.0, 152.0),
-		"day_res": "res://assets/city/gi/block_-1_-2_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-1_-2_voxelgi_night.res",
-	},
-	{
-		"block": "block_-2_-2",
-		"pos": Vector3(-154.0, 56.0, -152.0),
-		"size": Vector3(156.0, 140.0, 156.0),
-		"day_res": "res://assets/city/gi/block_-2_-2_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-2_-2_voxelgi_night.res",
-	},
-	{
-		"block": "block_-1_-1",
-		"pos": Vector3(-50, 43, -48),
-		"size": Vector3(142, 114, 142),
-		"day_res": "res://assets/city/gi/block_-1_-1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-1_-1_voxelgi_night.res",
-	},
-	{
-		"block": "block_-2_-1",
-		"pos": Vector3(-150, 43, -48),
-		"size": Vector3(142, 114, 142),
-		"day_res": "res://assets/city/gi/block_-2_-1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-2_-1_voxelgi_night.res",
-	},
-	{
-		"block": "block_5_1",
-		"pos": Vector3(550, 55, 150),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_5_1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_5_1_voxelgi_night.res",
-	},
-	{
-		"block": "block_5_2",
-		"pos": Vector3(550, 54, 250),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_5_2_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_5_2_voxelgi_night.res",
-	},
-	{
-		"block": "block_6_1",
-		"pos": Vector3(650, 55, 150),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_6_1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_6_1_voxelgi_night.res",
-	},
-	{
-		"block": "block_0_-2",
-		"pos": Vector3(50, 55, -150),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_0_-2_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_0_-2_voxelgi_night.res",
-	},
-	{
-		"block": "block_-1_-3",
-		"pos": Vector3(-50, 55, -250),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_-1_-3_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-1_-3_voxelgi_night.res",
-	},
-	{
-		"block": "block_-2_-3",
-		"pos": Vector3(-150, 54, -250),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_-2_-3_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-2_-3_voxelgi_night.res",
-	},
-	{
-		"block": "block_-1_1",
-		"pos": Vector3(-50, 57, 150),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_-1_1_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-1_1_voxelgi_night.res",
-	},
-	{
-		"block": "block_-2_2",
-		"pos": Vector3(-150, 92, 250),
-		"size": Vector3(128, 128, 128),
-		"subdiv": VoxelGI.SUBDIV_128,
-		"day_res": "res://assets/city/gi/block_-2_2_voxelgi_day.res",
-		"night_res": "res://assets/city/gi/block_-2_2_voxelgi_night.res",
-	},
-]
-const BLOCK_PROBE_SPECS := [
-	["RP_block_5_1", Vector3(549.13, 8.84, 149.26), Vector3(82, 38, 82)],
-	["RP_block_5_2", Vector3(534.37, 8.33, 267.4), Vector3(82, 38, 82)],
-	["RP_block_6_1", Vector3(647.74, 8.89, 140.69), Vector3(82, 38, 82)],
-	["RP_block_0_-2", Vector3(44.22, 8.77, -172.43), Vector3(82, 38, 82)],
-	["RP_block_-1_-3", Vector3(-43.44, 8.82, -199.11), Vector3(82, 38, 82)],
-	["RP_block_-2_-3", Vector3(-165.47, 8.07, -235.29), Vector3(82, 38, 82)],
-	["RP_block_-1_1", Vector3(-50.49, 10.67, 138.73), Vector3(82, 38, 82)],
-	["RP_block_-2_2", Vector3(-206.68, 45.59, 216.24), Vector3(82, 38, 82)],
-	["RP_Hollywood", Vector3(-173, 26.5, 154), Vector3(50, 32, 46)],
-	["RP_ManMo", Vector3(-132, 28, 185.5), Vector3(54, 34, 46)],
-	["RP_ManKwong", Vector3(560, 11, -199), Vector3(100, 32, 70)],
-	["RP_PierChannel", Vector3(572, 10, -275), Vector3(148, 44, 134)],
-	# block_-1_-2 street corridors + open-air tower mid
-	["RP_DesVoeux_W",   Vector3(-76.0, 10.0, -124.0), Vector3(44.0, 34.0, 28.0)],
-	["RP_DesVoeux_E",   Vector3(-34.0, 10.0, -114.0), Vector3(48.0, 36.0, 28.0)],
-	["RP_Connaught_W",  Vector3(-76.0, 12.0, -190.0), Vector3(46.0, 38.0, 32.0)],
-	["RP_Connaught_E",  Vector3(-34.0, 12.0, -182.0), Vector3(48.0, 42.0, 34.0)],
-	["RP_Morrison",     Vector3(-99.0, 10.0, -156.0), Vector3(26.0, 34.0, 62.0)],
-	["RP_Cleverly",     Vector3(-3.0,  10.0, -146.0), Vector3(26.0, 34.0, 60.0)],
-	["RP_TowerMid",     Vector3(-52.0, 58.0, -196.0), Vector3(130.0, 96.0, 120.0)],
-	# block_-2_-2 street corridors + open-air tower mid (Wing Lok / Morrison / Connaught W)
-	["RP_WingLok_W",    Vector3(-176.0, 10.0, -88.0),  Vector3(48.0, 34.0, 30.0)],
-	["RP_WingLok_E",    Vector3(-134.0, 10.0, -78.0),  Vector3(48.0, 36.0, 30.0)],
-	["RP_ConnaughtW_E", Vector3(-132.0, 12.0, -210.0), Vector3(52.0, 40.0, 34.0)],
-	["RP_ConnaughtW_W", Vector3(-178.0, 12.0, -220.0), Vector3(52.0, 40.0, 34.0)],
-	["RP_Morrison_S",   Vector3(-106.0, 10.0, -118.0), Vector3(28.0, 36.0, 54.0)],
-	["RP_B2_TowerMid",  Vector3(-154.0, 60.0, -218.0), Vector3(136.0, 108.0, 128.0)],
-]
+# Prebaked VoxelGI + frozen street-corridor ReflectionProbe definitions per block. Empty since the old
+# buildings were removed (2026-12-21): baked light must match the buildings, so stage 2 adds its own.
+const BLOCK_VOXEL_GI_SPECS := []
+const BLOCK_PROBE_SPECS := []
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
@@ -355,8 +228,6 @@ func _ground_maps(m: ShaderMaterial):
 func _build_materials():
 	_building = ShaderMaterial.new()
 	_building.shader = BUILDING_SHADER
-	_building.set_shader_parameter("signs", preload("res://assets/city/facades/hk_horiz_signs_albedo.png"))
-	_building.set_shader_parameter("sign_glow", preload("res://assets/city/facades/hk_horiz_signs_emit.png"))
 	for key in SURFACES:
 		var spec: Dictionary = SURFACES[key]
 		var m := ShaderMaterial.new()
@@ -937,7 +808,6 @@ func _update_time():
 	var s_open := 1.0 if hour>=9.5 and hour<23.5 else 0.15
 	_building.set_shader_parameter("night",_night)
 	_building.set_shader_parameter("lit_fraction",lit)
-	_building.set_shader_parameter("shop_open",s_open)
 	_building.set_shader_parameter("wet",wet)
 	for v3m in _v3_facades.values():
 		v3m.set_shader_parameter("night", _night)

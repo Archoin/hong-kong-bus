@@ -1,5 +1,4 @@
-"""Offline checks for Blender facade exports and trailer timing. Run in .venv-city."""
-import hashlib
+"""Offline checks for trailer timing. Run in .venv-city."""
 import json
 from pathlib import Path
 import sys
@@ -7,35 +6,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from PIL import Image
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/pv'))
 import render_pv
 
 
 class CityTests(unittest.TestCase):
-    def test_polished_artifacts(self):
-        index = json.loads((ROOT/'assets/city/city_index.json').read_text())
-        reviewed = [b for b in index['blocks'] if b.get('polished')]
-        self.assertGreaterEqual(len(reviewed), 20)
-        for b in reviewed:
-            with self.subTest(block=b['name']):
-                atlas_path = ROOT/'assets/city/facades'/(b['name'] + '_atlas.json')
-                atlas = json.loads(atlas_path.read_text())
-                report = json.loads((ROOT/b['manifest'].removeprefix('res://')).read_text())
-                glb = ROOT/b['path'].removeprefix('res://')
-                self.assertEqual(report['glb_sha256'],hashlib.sha256(glb.read_bytes()).hexdigest())
-                self.assertEqual(set(atlas['buildings']), {r['id'] for r in report['buildings']})
-                for key in ['albedo', 'normal', 'pbr', 'emit_color']:
-                    with Image.open(ROOT/atlas[key]) as im:
-                        self.assertEqual(im.size, (atlas['width'],atlas['height']))
-                placed = []
-                for u,v,x,y in atlas['rects'].values():
-                    self.assertTrue(0 <= u < x <= 1 and 0 <= v < y <= 1)
-                    self.assertFalse(any(a < x and c > u and b < y and d > v for a,b,c,d in placed))
-                    placed.append((u,v,x,y))
-
     def test_storyboard_vehicle_types_and_paths(self):
         sb = json.loads((ROOT/'tools/pv/storyboard.json').read_text())
         for shot in sb['shots']:

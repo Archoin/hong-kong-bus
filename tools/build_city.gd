@@ -40,9 +40,10 @@ const SHOPS = ["永樂海味","好運茶餐廳","德記藥房","陳記燒臘","�
 const ENGLISH = ["WING LOK SEAFOOD","GOOD LUCK CAFE","TAK KEE MEDICINE","CHAN'S ROAST MEAT","WAH CHEONG STORE","SANG KEE CONGEE","TUNG FAT HARDWARE","SUN KEE NOODLES","MONEY EXCHANGE","MEI HEUNG BAKERY","WING ON HERBS","HOP HING TEA"]
 
 func load_survey_footprints():
-	var index:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/city_index.json"))
-	for block in index.blocks:
-		var manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
+	# Survey inventory, not the built models: furniture keeps clear of buildings even before they are built.
+	for file in DirAccess.get_files_at("res://tools/source/city/blocks"):
+		if not file.ends_with(".json"):continue
+		var manifest:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tools/source/city/blocks/"+file))
 		for building in manifest.buildings:
 			for piece in building.collision_pieces:
 				var polygon:=PackedVector2Array()

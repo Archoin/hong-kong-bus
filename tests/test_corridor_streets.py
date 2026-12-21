@@ -5,7 +5,6 @@ import sys
 import unittest
 import xml.etree.ElementTree as ET
 
-from PIL import Image
 from shapely import LineString, Point, Polygon, STRtree, prepare
 from shapely.geometry import shape
 
@@ -24,35 +23,9 @@ class CorridorTests(unittest.TestCase):
                       for p in (ROOT/'tools/source/city/blocks').glob('block_*.json')}
         cls.walls = STRtree([shape(row['ground_geometry']) for b in cls.blocks.values()
                              for row in b['buildings'] if row.get('ground_geometry')])
-        cls.hill = cls.blocks['block_-2_1']['buildings']
 
     def vacant(self, area):
         return not self.roads.intersects(area) and not len(self.walls.query(area, predicate='intersects'))
-
-    def test_shop_displays(self):
-        brands = json.loads((ROOT/'tools/source/city/facades/hk_brands.json').read_text())
-        shops = brands['hollywood_displays']
-        for lang in ('en', 'zh'):
-            self.assertEqual(len({s[lang] for s in shops}), 12)
-        with Image.open(ROOT/'assets/city/roads/roam_streets_hill_shops.png') as atlas:
-            self.assertEqual(atlas.size, (2048, 1536))
-            # The bottom row is reserved for the four upper window strips.
-            signs = set()
-            for i in range(12):
-                x, y = i%4*512, i//4*384
-                signs.add(atlas.crop((x,y,x+512,y+120)).tobytes())
-            self.assertEqual(len(signs), 12)
-
-    def test_terraces_and_neighbouring_survey(self):
-        bases = streets.hillside_bases(self.hill, self.roads)
-        self.assertEqual(len(bases), 8)
-        for bay in bases:
-            foot = Polygon(bay['ring'])
-            self.assertTrue(foot.is_valid and foot.area > 4)
-            self.assertFalse(foot.intersects(self.roads), bay['id'])
-        sites = json.loads((ROOT/'assets/city/facades/block_-2_1_construction.json').read_text())
-        for site in sites['sites']:
-            self.assertTrue(self.vacant(Polygon([(x-150,150-y) for x,y in site['hoarding_ring']])))
 
     def test_main_hall_and_street_furniture(self):
         osm = ET.parse(ROOT/'tools/map_source/osm_raw/north_shore.osm').getroot()

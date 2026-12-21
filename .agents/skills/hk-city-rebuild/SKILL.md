@@ -12,6 +12,8 @@ description: >-
 
 # City rebuild workflow: ground first, then buildings, then block review
 
+> **2026-12-21:** the old building models, specs and approvals were removed (tag `city-before-building-purge`). Follow [the per-block guideline](../../../docs/CITY_BLOCK_GUIDELINE.md) first. Do not restore anything from before that tag.
+
 [AGENTS.md](../../../AGENTS.md) applies first: find and record real Hong Kong references before modelling anything.
 
 The workflow comes from the block_-1_1 pilot (Queen's Road Central / Lok Ku Road, December 2026). That pilot turned up three faults, each with a different cause:

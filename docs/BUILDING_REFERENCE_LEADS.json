@@ -1,0 +1,701 @@
+{
+ "status": "Leads only. Collected from the building specs removed on 2026-12-21 (git tag city-before-building-purge). Nothing here is verified: re-check every link against Street View and the survey before using it.",
+ "buildings": [
+  {
+   "building": "B334561660901063C0",
+   "block": "block_-2_-3",
+   "name": "Tung Hing Lane Footbridge Lift Shaft (HF119A)",
+   "street": "Chung Kong Rd (Footbridge HF119A)",
+   "links": [],
+   "open_question": "Verified orphaned footbridge lift shaft stub (14.3 m2, no bridge deck in build_streets.py); omitted in build."
+  },
+  {
+   "building": "B334571652502063C0",
+   "block": "block_-2_-3",
+   "name": "Connaught West Suites Podium",
+   "street": "Connaught Rd West (16 Connaught Rd West Podium)",
+   "links": [],
+   "open_question": "Dark charcoal granite/curtain-wall podium under North Tower; trademark-safe hotel fascia on Connaught Rd West (E)."
+  },
+  {
+   "building": "B334581652701063C0",
+   "block": "block_-2_-3",
+   "name": "Connaught West Suites North Tower",
+   "street": "Connaught Rd West (16 Connaught Rd West North Tower)",
+   "links": [],
+   "open_question": "Lower core (0..16.7m) inset inside podium B334571652502063C0; setback mechanical crown (85.5..97.17m) in medium grey anodized metal."
+  },
+  {
+   "building": "B334691607701063C0",
+   "block": "block_-2_2",
+   "name": "60 Bridges Street Civic Kindergarten",
+   "street": "60 Bridges Street / Ladder Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify terracotta/yellow school bands and Bridges St street line in Gate 4 QA."
+  },
+  {
+   "building": "B334871609201063C0",
+   "block": "block_-2_2",
+   "name": "39 Bridges Street Residential Tower",
+   "street": "39 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verified in Neon Medium pass: OBB [9.60..27.43] x [2.82..34.14] has clean 0.39m (W) / 0.80m (E) / 31.09m (S) / 6.73m (N) clearance from B33499, ground=42.35m (+0.78m above B33499), W canopy bottom at 46.79m (+0.22m above B33499 terrace roof at 46.57m), and tier2+parapet reaches 104.30m (no stray penthouse). Zero z-fighting."
+  },
+  {
+   "building": "B334891607301063C0",
+   "block": "block_-2_2",
+   "name": "58 Bridges Street School Wall and Gatehouse",
+   "street": "58 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify warm tan-brick base and grey upper gatehouse band against B33501 courtyard."
+  },
+  {
+   "building": "B334991609102063C0",
+   "block": "block_-2_2",
+   "name": "Bridges Street Retaining Wall and Terrace Podium",
+   "street": "Bridges Street / Ladder Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Resolved in Neon Medium pass: capped main terrace podium tier0 to z1=5.0m above ground (world Y=46.57m, matching ~14.5m ref sheet terrace parapet above terrain_min=32.13m and clearing B33487 W canopy at 46.79m). Added compact tier1 (4.42m x 4.14m, z=5.0..5.4m) buried inside B33487 core so build_clean_arch_v4 skips the 13.77m fallback rooftop penthouse box."
+  },
+  {
+   "building": "B335011606701063C0",
+   "block": "block_-2_2",
+   "name": "58 Bridges Street Primary School",
+   "street": "58 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify north cobalt-blue and south mauve-rose classroom spandrel bands."
+  },
+  {
+   "building": "B335051658601063C0",
+   "block": "block_-2_-3",
+   "name": "Macau Ferry Terminus Public Pavilion",
+   "street": "Chung Kong Rd / Macau Ferry Bus Terminus",
+   "links": [],
+   "open_question": "Stepped civic pavilion approximation for pitched tiled roof; check against ref_view_north_street and ref_view_south_street in Gate 4 QA."
+  },
+  {
+   "building": "B335231606701063C0",
+   "block": "block_-2_2",
+   "name": "Bridges Street Memorial Mural Pavilion",
+   "street": "Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Kept as clean mosaic memorial pavilion (verified on ref_sheet)."
+  },
+  {
+   "building": "B335241652401063C0",
+   "block": "block_-2_-3",
+   "name": "Connaught Rd West Footbridge Lift Shaft",
+   "street": "Connaught Rd Central / Connaught Rd West",
+   "links": [],
+   "open_question": "Verified orphaned footbridge lift shaft stub (13.2 m2, no bridge deck in build_streets.py); omitted in build."
+  },
+  {
+   "building": "B335371607801063C0",
+   "block": "block_-2_2",
+   "name": "35 Bridges Street",
+   "street": "35 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify aligned Bridges St south frontage (ne0=6.90) with B33541 & B33547 and setback 3/F."
+  },
+  {
+   "building": "B335411607701063C0",
+   "block": "block_-2_2",
+   "name": "33 Bridges Street Infill Stairwell Core",
+   "street": "33 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Kept as clean infill stairwell core (verified grounded between B33537 & B33547 on ref_sheet; snapped ne0=6.90)."
+  },
+  {
+   "building": "B335471607701063C0",
+   "block": "block_-2_2",
+   "name": "29-31 Bridges Street",
+   "street": "29-31 Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify cohesive 29-35 Bridges St warm cream plaster row with B33537 & B33541."
+  },
+  {
+   "building": "B335481609201063C0",
+   "block": "block_-2_2",
+   "name": "1-3 Ping On Lane Tenement",
+   "street": "1-3 Ping On Lane / Bridges Street",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify warm cream plaster, green awning on Ping On Lane, and terracotta roof edge."
+  },
+  {
+   "building": "B335491611701063C0",
+   "block": "block_-2_2",
+   "name": "122 Hollywood Road",
+   "street": "122 Hollywood Road / Ping On Lane",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg"
+   ],
+   "open_question": "Verify Hollywood Rd frontage, dark G/F gallery fascia, and Ping On Lane punched windows."
+  },
+  {
+   "building": "B335521618001063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 1",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335541620301063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 2",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335581613401063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 3",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335591614701063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 4",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335591619001063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 5",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335601619202063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 6",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335601659901063C0",
+   "block": "block_-1_-3",
+   "name": "Chung Kong Rd Utility Cabinet",
+   "street": "Connaught Rd Central / Chung Kong Rd",
+   "links": [],
+   "open_question": "Clean dark anodized utility box matching surveyed 2.62m height and dark bronze/slate ref_sheet tones."
+  },
+  {
+   "building": "B335641656901063C0",
+   "block": "block_-1_-3",
+   "name": "Connaught Rd West Footbridge Lift Stub",
+   "street": "Connaught Rd Central / Chung Kong Rd",
+   "links": [],
+   "open_question": "Omitted in visual build as orphaned footbridge lift shaft; collision hull remains invariant."
+  },
+  {
+   "building": "B335661613301063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 7",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335681619401063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 8",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335701613001063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 9",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335821618501063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 10",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B335951613501063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 11",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336071657401063C0",
+   "block": "block_-1_-3",
+   "name": "Sheung Wan Ferry Plaza Tower",
+   "street": "Connaught Rd Central / Chung Kong Rd",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_Sheung_Wan_%E4%B8%AD%E6%B8%AF%E9%81%93_Chung_Kong_Road_view_Yardley_Commercial_Building_%E4%BF%A1%E5%BE%B7%E4%B8%AD%E5%BF%83_Shun_Tak_Centre.JPG",
+    "https://commons.wikimedia.org/wiki/File:Shun_Tak_Centre_Pick-up_area_2015.jpg"
+   ],
+   "open_question": "Tier-2 fix: removed 0-21.5m crimson podium tier and ground_floor bays so tower starts cleanly at z0=21.5m flush atop the adjacent surveyed ferry terminal podium roof (landsd_m13=21.46m), eliminating under-deck intersection while preserving the pale precast stone spandrels, dark bronze ribbon glass, and proud crimson belt bands (73-79m, 126.5-133.5m)."
+  },
+  {
+   "building": "B336211614702063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 12",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336211619601063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 13",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336241621201063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 14",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336291622201063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 15",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336371613301063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 16",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336391621002063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 17",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336401621601063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 18",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336461618301063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 19",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336461622301063C0",
+   "block": "block_-1_1",
+   "name": "block_-1_1 Building 20",
+   "street": "Queen's Rd Central / Hollywood Rd / Shing Wong St",
+   "links": [],
+   "open_question": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+  },
+  {
+   "building": "B336461643801063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Morrison Corner House",
+   "street": "Des Voeux Rd Central / Morrison St",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336501643801063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Dispensary Shophouse",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified on ref_sheet as an occupied 2F Des Voeux Rd pharmacy infill between B33646 and B33657; retained with allow_windows=true."
+  },
+  {
+   "building": "B336511646501063C0",
+   "block": "block_0_-2",
+   "name": "Morrison St Electrical Utility Kiosk",
+   "street": "Morrison St",
+   "links": [],
+   "open_question": "Verified on ref_sheet as a tiled utility/meter cabinet abutting Chu Kong Shipping Tower on Morrison St; retained as clean utility box."
+  },
+  {
+   "building": "B336571643901063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Terracotta-Trim Tower",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336611643301063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Narrow Commercial House",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336621647801063C0",
+   "block": "block_0_-2",
+   "name": "Cove Shipping Tower (Connaught Rd)",
+   "street": "Connaught Rd Central / Morrison St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Connaught_Road_Central_Chu_Kong_Shipping_Tower_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Verified against Chu Kong Shipping Tower ref_sheet & Commons photo: green glass + light grey stone horizontal bands, sleek Connaught Rd lobby portal, trademark-safe crown title."
+  },
+  {
+   "building": "B336711643001063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Gladcome Commercial Centre",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336761647101063C0",
+   "block": "block_0_-2",
+   "name": "Connaught White-Stone Office Building",
+   "street": "Connaught Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336891642601063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Faceted Grey Tower",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B336961646102063C0",
+   "block": "block_0_-2",
+   "name": "Connaught Slate Commercial Podium",
+   "street": "Connaught Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B337071642601063C0",
+   "block": "block_0_-2",
+   "name": "Hillier Corner Bronze Tower (Upper)",
+   "street": "Des Voeux Rd Central / Hillier St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Upper tower tier starts at z0=13.45m directly above podium B337071643102063C0 (m13=17.12m) to eliminate overlap."
+  },
+  {
+   "building": "B337071643102063C0",
+   "block": "block_0_-2",
+   "name": "Hillier Corner Green-Bronze Podium",
+   "street": "Des Voeux Rd Central / Hillier St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B337131644901063C0",
+   "block": "block_0_-2",
+   "name": "Connaught 128 Framed Tower (Upper)",
+   "street": "Connaught Rd Central / Hillier St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Upper tower tier starts at z0=15.65m directly above Connaught 128 podium B337141645502063C0 (m13=18.81m)."
+  },
+  {
+   "building": "B337141645502063C0",
+   "block": "block_0_-2",
+   "name": "Connaught 128 Corner Podium",
+   "street": "Connaught Rd Central / Hillier St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B337261643001063C0",
+   "block": "block_0_-2",
+   "name": "Tung Ning Commercial Tower (Upper)",
+   "street": "Des Voeux Rd Central / Hillier St",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Des_Vouex_Road_Central_n_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_June_2026_N13P_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Connaught_Road_Central_%E7%A6%A7%E5%88%A9%E8%A1%97_Hillier_Street_name_sign_n_%E6%9D%B1%E5%AF%A7%E5%A4%A7%E5%BB%88_Tung_Ning_Building_shop_FX_June_2026_N13P_01.jpg"
+   ],
+   "open_question": "Upper tower tier starts at z0=17.70m directly above Tung Ning podium B337301643802063C0 (m13=19.01m)."
+  },
+  {
+   "building": "B337301643802063C0",
+   "block": "block_0_-2",
+   "name": "Tung Ning Building Podium (Hillier St)",
+   "street": "Des Voeux Rd Central / Hillier St / Connaught Rd Central",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Des_Vouex_Road_Central_n_Hillier_Street_Tung_Ning_Building_%E8%93%AE%E9%A6%99%E8%8C%B6%E6%A8%93_Lin_Heung_Restaurant_June_2026_N13P_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_Connaught_Road_Central_%E7%A6%A7%E5%88%A9%E8%A1%97_Hillier_Street_name_sign_n_%E6%9D%B1%E5%AF%A7%E5%A4%A7%E5%BB%88_Tung_Ning_Building_shop_FX_June_2026_N13P_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_SW_%E4%B8%8A%E7%92%B0_Sheung_Wan_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Central_Hillier_Street_facades_March_2026_N13P_01.jpg"
+   ],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B337371641701063C0",
+   "block": "block_0_-2",
+   "name": "Des Voeux Terracotta Rib Tower",
+   "street": "Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B337451645301063C0",
+   "block": "block_0_-2",
+   "name": "Connaught Jade-Grey Commercial Tower",
+   "street": "Connaught Rd Central",
+   "links": [],
+   "open_question": "Verified against LandsD 4-side ref_sheet and block street views."
+  },
+  {
+   "building": "B341451613401063C0",
+   "block": "block_5_1",
+   "name": "Central Curtain-Wall Tower (Connaught / Des Voeux)",
+   "street": "Connaught Rd Central / Des Voeux Rd Central",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_tram_tour_view_Des_Voeux_Road_Central_December_2021_SS2.jpg"
+   ],
+   "open_question": "Dark blue-teal curtain-wall tower with 15m dark podium and stepped upper crown; Connaught Rd return given full glazed curtain-wall bays instead of blank wall."
+  },
+  {
+   "building": "B341531606601063C0",
+   "block": "block_5_2",
+   "name": "Des Voeux Stone Commercial Building",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341551602801063C0",
+   "block": "block_5_2",
+   "name": "Pottinger Corner Walk-Up Commercial",
+   "street": "Pottinger Street",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341631603201063C0",
+   "block": "block_5_2",
+   "name": "Central Tiled Office Building",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341631611201063C0",
+   "block": "block_5_1",
+   "name": "Central Ribbed Commercial House",
+   "street": "Connaught Rd Central / Des Voeux Rd Central",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%BE%B7%E8%BC%94%E9%81%93%E4%B8%AD_Des_Voeux_Road_Wing_On_House_shop_Bank_of_China_February_2019_SSG_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_tram_tour_view_Des_Voeux_Road_Central_December_2021_SS2.jpg"
+   ],
+   "open_question": "Wing On House: pale vertical precast stone ribs (fin_proj_m=0.24), dark recessed office glass, 4-tier stepped massing (43m/75m/87m/92.5m), pale stone Des Voeux bank lobby & canopy."
+  },
+  {
+   "building": "B341681606001063C0",
+   "block": "block_5_2",
+   "name": "Warm Tan Ribbed Commercial Tower",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341791604501063C0",
+   "block": "block_5_2",
+   "name": "Mid-Block Grey Stone Office",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341851603801063C0",
+   "block": "block_5_2",
+   "name": "Des Voeux Granite & Glass Office",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341851608301063C0",
+   "block": "block_5_2",
+   "name": "Central Bronze Corner Tower",
+   "street": "Connaught Road Central / Pottinger Street",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B341941607101063C0",
+   "block": "block_5_2",
+   "name": "Pottinger Mid-Rise Commercial",
+   "street": "Pottinger Street",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342111606801063C0",
+   "block": "block_5_2",
+   "name": "Central Granite-Podium Glass Tower",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342121604701063C0",
+   "block": "block_5_2",
+   "name": "Central White Stepped Bank Tower",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342151611801063C0",
+   "block": "block_5_2",
+   "name": "Connaught Footbridge Lift Shaft",
+   "street": "Connaught Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342201603601063C0",
+   "block": "block_5_2",
+   "name": "Des Voeux Mosaic Commercial Tower",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342201611001063C0",
+   "block": "block_5_2",
+   "name": "Connaught Dark Glass & Silver-Fin Tower",
+   "street": "Connaught Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342231619801063C0",
+   "block": "block_5_1",
+   "name": "Connaught Footbridge Lift Stub (Omitted)",
+   "street": "Connaught Rd Central / Des Voeux Rd Central",
+   "links": [],
+   "open_question": "Verified in ref_sheet_B342231619801063C0.png and ref_view_north_street.png as a detached footbridge lift shaft + walkway stub; omitted in build."
+  },
+  {
+   "building": "B342301609701063C0",
+   "block": "block_5_2",
+   "name": "Connaught Terracotta Ribbon Office",
+   "street": "Connaught Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342341609101063C0",
+   "block": "block_5_2",
+   "name": "Connaught Ribbed Stone Tower",
+   "street": "Connaught Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342351603201063C0",
+   "block": "block_5_2",
+   "name": "Des Voeux Street Kiosk & Entrance",
+   "street": "Des Voeux Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342491618101063C0",
+   "block": "block_5_1",
+   "name": "Central Granite Exchange Tower 3",
+   "street": "Connaught Rd Central / Des Voeux Rd Central",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:Exchange_Square_3_2016.jpg"
+   ],
+   "open_question": "Three Exchange Square clean multi-tier arch_v4 first pass: salmon-pink granite courses + dark horizontal ribbon glazing + granite crown + 6.2m stone lobby colonnade. Flagged for Neon High hero escalation if chamfered/curved corners and full-height vertical glazed bay are needed."
+  },
+  {
+   "building": "B342541606501063C0",
+   "block": "block_5_2",
+   "name": "Stepped Ivory Institutional Office",
+   "street": "Connaught Road Central",
+   "links": [],
+   "open_question": "Compare side-by-side against downloaded real HK street photos in qa_v3_report.html"
+  },
+  {
+   "building": "B342931615201063C0",
+   "block": "block_6_1",
+   "name": "The Forum Pavilion",
+   "street": "Connaught Rd Central / Harbour View St / Exchange Square",
+   "links": [
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_evening_January_2019_SSG_02_Exchange_Square_facades.jpg",
+    "https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_evening_January_2019_SSG_03_Three_Exchange_Square.jpg",
+    "https://www.aedas.com/en/what-we-do/projects/the-forum"
+   ],
+   "open_question": "Neon High fix: Eliminated roof blue Z-fighting by matching tier-1 core_material/core_color (painted_concrete #b4bcc4) to swatches.roof, refined bright silver-white crown/parapet (#e6edf4) and top fascia band (28.4-29.17m) with rooftop skylight enclosure (29.17-31.37m), slimmed silver curtain-wall framing (fin_proj_m=0.07, 2.4m bays, #266298 blue glass, #e6eef5 frames, 0 sub_mullions) for crisp 2:1 alignment with 8 recessed dark-granite bank lobby bays, and removed redundant under-cantilever canopy."
+  },
+  {
+   "building": "B343251620701063C0",
+   "block": "block_6_1",
+   "name": "VicPeak Centre Podium & HKGR Concourse",
+   "street": "Harbour View St / Man Cheung St / Man Yiu St",
+   "links": [
+    "https://www.pcparch.com/project/international-finance-centre",
+    "https://www.rocco.hk/project/ifc"
+   ],
+   "open_question": "Neon High fix: Trimmed arch_v4.obb_override from 99.56x261.67m (which boxed elevated footbridge wings over Man Yiu St, Man Cheung St, and One IFC connector) strictly to main IFC Mall podium massing (43.7x204.8m: ne=[12.3,56.0], nw=[-125.2,79.6]), clear of Harbour View St, Man Cheung St, Man Yiu St, and block_5_0. Added 3-tier terraced podium setbacks (0-12.2m cool grey-blue ashlar base, 12.2-24.8m inset 2.4/3.2m glazed atrium curtain wall with top fascia band for signboard, 24.8-30.43m inset 6.8/9.0m recessed louvre clerestory pavilion + central skylight spine penthouse to 32.63m), and matched all tier core_material/core_color (painted_concrete #88929c) to swatches.roof to eliminate roof/terrace Z-fighting."
+  }
+ ]
+}

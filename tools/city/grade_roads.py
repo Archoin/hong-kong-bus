@@ -36,7 +36,7 @@ def footprints(t, nx, nz):
     from PIL import Image, ImageDraw
     ox, oz = t['origin']; step = t['step']
     img = Image.new('1', (nx, nz)); draw = ImageDraw.Draw(img)
-    for f in sorted((ROOT / 'assets/city/manifests').glob('block_*.json')):
+    for f in sorted((ROOT / 'tools/source/city/blocks').glob('block_*.json')):
         for b in json.loads(f.read_text()).get('buildings', []):
             g = b.get('ground_geometry')
             if not isinstance(g, dict): continue

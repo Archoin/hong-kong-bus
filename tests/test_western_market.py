@@ -10,29 +10,10 @@ from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools/city'))
-from facades.market_bays import openings
 import market_streets
 
 
 class MarketTests(unittest.TestCase):
-    def test_bays_and_atlas(self):
-        atlas = json.loads((ROOT/'assets/city/facades/block_-2_-2_atlas.json').read_text())
-        market = atlas['buildings']['B335321647401063C0']
-        self.assertEqual(market['uv_mode'], 'market')
-        self.assertEqual(market['angle_deg'], -15)
-        for side,count in [('S',24),('N',24),('E',14),('W',10)]:
-            bays = list(openings(side))
-            self.assertEqual(len(bays), count)
-            a,b,c,d = atlas['rects'][market['sides'][side]]
-            width = (c-a)*atlas['width']/48
-            height = (d-b)*atlas['height']/48
-            for bay in bays:
-                self.assertLess(abs(bay.x)+bay.radius,width/2)
-                self.assertLess(bay.spring+bay.rise,height)
-                self.assertLess(bay.bottom,bay.spring)
-            if side in 'EW':
-                self.assertEqual(sum(bay.kind == 'shop' for bay in bays),5)
-
     def test_road_clearance(self):
         data = json.loads((ROOT/'assets/map_data/district.json').read_text())
         osm = ET.parse(ROOT/'tools/map_source/osm_raw/north_shore.osm')

@@ -11,6 +11,8 @@ description: >-
 
 # City Block Architectural Rebuild Workflow (v4 — Parametric 3D + Scalable Tiered Agents)
 
+> **2026-12-21:** the old building models, specs and approvals were removed (tag `city-before-building-purge`). Follow [the per-block guideline](../../../docs/CITY_BLOCK_GUIDELINE.md) first. Do not restore anything from before that tag.
+
 This skill governs scalable, shippable-quality rebuilding of Hong Kong city blocks (`block_X_Z`) from surveyed Lands Department manifests into crisp, dirt-free, bay-aligned 3D architecture for Godot 4.6 Forward+.
 
 ## Why v4 Replaced Photogrammetry Mesh Painting

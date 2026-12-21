@@ -729,8 +729,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
     ns = SimpleNamespace()
     lon0, lat0, mx, mz = _projection()
     if legacy:
-        index = json.loads((ROOT / "assets/city/city_index.json").read_text(encoding="utf-8"))
-        blk = next(b for b in index["blocks"] if b["name"] == name)
+        blk = json.loads((ROOT / "tools/source/city/blocks" / f"{name}.json").read_text(encoding="utf-8"))
         cx, cz = float(blk["center"][0]), float(blk["center"][2])
         half = 50.0 + margin
         rect = (cx - half, cz - half, cx + half, cz + half)

@@ -324,7 +324,6 @@ for i, (zh, en) in enumerate([('文武廟', ''), ('荷李活道', 'Hollywood Roa
         caption(512, y+186, 960, 78, en, ink)
 atlas.save(OUT/'district_plates.png')
 brands = json.loads((ROOT/'tools/source/city/facades/hk_brands.json').read_text())
-corridor_streets.shop_atlas(OUT/'hill_shops.png', brands['hollywood_displays'])
 (OUT/'layout.json').write_text(json.dumps(dict(market=market, corridors=corridors, temple=temple, bases=bases, covers=covers,
                                              stops=stops, markings=markings, arrows=arrows,
                                              walks=walks,rails=rails,trees=trees,gantries=gantries)))

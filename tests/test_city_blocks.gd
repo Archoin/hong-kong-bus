@@ -34,8 +34,14 @@ func run():
 				check(piece.size()>=3,"Invalid convex collision piece")
 	# Physical footprint decomposition is authored in the scene, not convex hulls.
 	var collision_count:=city.find_children("*","CollisionShape3D",true,false).size()
-	check(collision_count>ids.size(),"Missing authored footprint collision")
-	check(ids.size()>1800,"Incomplete city coverage")
+	if index.blocks.is_empty():
+		# The old models were removed on 2026-12-21 (tag city-before-building-purge). Until stage 2 adds
+		# new ones, nothing may be left behind. Stage 2 must restore a minimum building count here.
+		check(city.get_child_count()==0,"Building left in the scene but not in the index")
+		check(collision_count==0,"Invisible walls left from removed buildings")
+		check(not DirAccess.dir_exists_absolute("res://assets/city/blocks"),"Building files left but not in the index")
+	else:
+		check(collision_count>ids.size(),"Missing authored footprint collision")
 	print("CITY_BLOCK_TESTS: %d checks, %d failures; %d buildings; %d collision pieces"%[checks,failures,ids.size(),collision_count])
 	city.queue_free()
 	quit(1 if failures else 0)
