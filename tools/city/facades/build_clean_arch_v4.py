@@ -730,6 +730,12 @@ def _build_ground_floor_3d(
             faces_road = False
 
         sidewalk_d = max(0.0, min(2.6, d_curb - 0.14)) if (faces_road and d_curb < 6.0) else 0.0
+        # "pavement": false marks a face that does not front a road, such as one onto a
+        # surveyed public stair (tools/source/city/csdi/<block>/site_features.json). The
+        # clearance above comes from district.json road lines, which can pass a few metres
+        # from such a face, so without this the face gets a slab and kerb across the stair.
+        if not gf_cfg.get("pavement", True):
+            sidewalk_d = 0.0
         at_street_level = abs(z_base_world - ty_mid) <= 1.8
         bay_u_lo, bay_u_hi = u_lo, u_hi
         pl_bot = min(z_base_world, ty_downhill - 1.20)

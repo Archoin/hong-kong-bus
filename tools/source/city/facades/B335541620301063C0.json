@@ -94,7 +94,8 @@
         "canopy_thick_m": 0.34,
         "canopy_color": "#2b7a7e",
         "shop_kind": "pharmacy",
-        "slope_mode": "flush_plinth"
+        "slope_mode": "flush_plinth",
+        "pavement": false
       }
     }
   },
@@ -122,7 +123,8 @@
     "target": "regular",
     "status": "draft_v4_scaffold",
     "escalation_flags": [],
-    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs."
+    "follow_up": "Match cladding colors, materials, setbacks, billboards, and trademark-safe signboards against ref_sheet and street_refs.",
+    "ground_floor_N_note": "N face fronts the public stair lane modelled in tools/source/city/csdi/block_-1_1/site_features.json (Street View R_tU 2024-02 and on-stair panoramas 2021-11), not Lok Ku Road, so it gets no pavement slab or kerb."
   },
   "sides": {
     "N": {
