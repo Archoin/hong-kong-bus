@@ -16,6 +16,12 @@ Ks 0.02 0.02 0.02
 Ns 6.0
 d 1.0
 
+newmtl fw_concrete
+Kd 0.570 0.560 0.530
+Ks 0.02 0.02 0.02
+Ns 6.0
+d 1.0
+
 newmtl lane_concrete
 Kd 0.480 0.470 0.450
 Ks 0.02 0.02 0.02
