@@ -6,7 +6,7 @@ Known gaps in the stage 1 ground, each with a reason and the task that owns it. 
 
 | Tile | Result | Reason | Owner |
 |---|---|---|---|
-| block_-8_5 | carriageway p95 0.259 m (limit 0.25) | Two neighbouring patches about 4 m across, near x -735, z 566-571, where the smoothed carriageway is 0.22 m above and 0.20 m below the survey. The survey has a short bump and dip that the smoothed road bridges; roads have no 0.4 m steps, so the smoothed road is the more plausible surface. Check with Street View in the block review. | stage 3 |
+| block_-8_5 | carriageway p95 0.259 m (limit 0.25) | Two neighbouring patches about 4 m across, near x -735, z 566-571, where the smoothed carriageway is 0.22 m above and 0.20 m below the survey. The survey has a short bump and dip that the smoothed road bridges; roads have no 0.4 m steps, so the smoothed road is the more plausible surface. Check with Street View (owner agreed 2026-12-21; first look in the stage 1 comparison report). | stage 3 |
 
 ## Data: road lines without a level-0 carriageway
 
@@ -17,7 +17,7 @@ Known gaps in the stage 1 ground, each with a reason and the task that owns it. 
 - 4-30 m from the nearest level-0 carriageway, such as Ka Wai Man Road: an alignment mismatch between the two datasets;
 - more than 30 m from any carriageway, such as Man Cheung Street: roads CSDI does not map (private or reclamation roads).
 
-These do not block the ground build: the ground follows CSDI. They matter for T7 (driving heights): where the bus route follows a road line with no level-0 carriageway under it, its height cannot come from the ground facts. T7 must resolve each tile on a route.
+These do not block the ground build: the ground follows CSDI. They matter for T7 (driving heights). The bus drives on the OpenStreetMap road graph in `district.json` (its topology, names and lanes), with heights today from the old 2 m terrain grid. T7 rebuilds those heights from the stage 1 ground. Where the road line has no level-0 carriageway under it, the height comes from elsewhere: CSDI also maps 86 elevated carriageway polygons (levels 1 and 2) and 25 tunnel polygons (level -1), which stage 1 does not build yet, and OSM's flyover and underpass ways carry their own heights. T7 must resolve each tile on a route.
 
 | Tile | Fraction of road length near a carriageway |
 |---|---|
@@ -88,5 +88,7 @@ These do not block the ground build: the ground follows CSDI. They matter for T7
 ## Tiles the survey covers only partly
 
 59 tiles lie partly outside the LandsD sheets (the sea, and the edges of the map). Where the survey has no data the ground is a 1 m grid on the nearest surveyed height, facts class is 255, and the survey and coverage checks skip those nodes. T4 decides what belongs there (sea level, the backdrop terrain, or nothing).
+
+TODO (owner, 2026-12-21): check Street View at each partly surveyed tile to identify what lies beyond the survey (sea, slope, private land, construction site) before choosing. In the review tours the fill shows as flat grey shelves (block_-1_7).
 
 block_-10_-5, block_-12_-5, block_-13_-5, block_-14_-5, block_-16_-5, block_-1_7, block_-21_7, block_-22_-1, block_-22_0, block_-22_1, block_-23_1, block_-23_7, block_-24_1, block_-24_7, block_-25_1, block_-25_7, block_-2_7, block_-30_4, block_-3_-5, block_-4_-5, block_-5_-5, block_-6_-5, block_-8_-5, block_-9_-5, block_0_-5, block_0_10, block_0_11, block_0_7, block_0_9, block_10_13, block_12_13, block_13_13, block_14_13, block_15_13, block_16_13, block_19_13, block_1_13, block_20_13, block_21_1, block_21_13, block_22_1, block_22_13, block_23_1, block_23_10, block_23_11, block_23_12, block_23_13, block_23_2, block_23_3, block_23_4, block_23_5, block_23_6, block_23_7, block_23_8, block_23_9, block_2_13, block_4_13, block_6_13, block_9_13
