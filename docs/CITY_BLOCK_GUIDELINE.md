@@ -103,7 +103,7 @@ The owner approved the layer split and removing every old building first, becaus
 
 **Rules for stage 2:**
 
-1. Read only the raw survey, the stage 1 ground and Street View evidence. Never restore a spec, texture or approval from before the tag.
+1. Build only from the raw survey, the stage 1 ground and the CSDI records; use Street View only to check the result (section 3). Never restore a spec, texture or approval from before the tag.
 2. The building build emits a flat ground-floor wall and the sockets, never shops, signs or ads.
 3. Restore a minimum building count in `tests/test_city_blocks.gd` and `tests/test_street_fit.py`, and write a new collision sweep test. The old one tested two removed buildings.
 
@@ -117,7 +117,7 @@ Owner request, 2026-12-21: these get their own layers and will be fine-tuned lat
 - Gameplay refers to a stop by its place in that list. Keep the order, or give stops stable ids first. The Transport Department stop id (`td_stop.id`) is the natural key.
 - Each stop scene has named anchors that gameplay reads: `bay` (where the bus stops), `curb`, `queue` (where passengers wait), `door`, `sign`, `prompt`. The art can then change without touching gameplay code.
 - The bay must lie on carriageway and the queue on footway in the ground facts, with the curb point at the kerb line. Add this as an automatic check.
-- Shelter or bare pole, and shelter size, come from Street View per stop. Operator logos and shelter adverts are replaced as in section 5.
+- Shelter or bare pole, and shelter size, are checked against Street View per stop. The source to build them from is still open (section 3). Operator logos and shelter adverts are replaced as in section 5.
 
 **L6 Large bus stations (high priority, the player's base).**
 
@@ -139,7 +139,7 @@ Owner request, 2026-12-21: these get their own layers and will be fine-tuned lat
 
 **L7 Trees (low priority).** Public records give position, species and, for roadside trees, height and spread: 4,202 Highways Department trees, 4,879 in leisure venues and 884 in major parks inside the map area. Totals may overlap. Use a few shared models by crown shape, instanced. Keep branches clear of the 6 m bus headroom and off shop signs.
 
-**L8 Street decor (low priority).** Lamp posts are recorded (5,341 inside the map area). We have found no official dataset for litter bins; railings and bollards are only sparsely mapped in OpenStreetMap. Those come from Street View when a block is reviewed, and are left out where nothing shows them. Railings matter most, because they decide where the bus can mount the pavement.
+**L8 Street decor (low priority).** Lamp posts are recorded (5,341 inside the map area). We have found no official dataset for litter bins; railings and bollards are only sparsely mapped in OpenStreetMap. Street View may only check them, so they are left out until a permitted source shows them (section 3). Railings matter most, because they decide where the bus can mount the pavement.
 
 ---
 
@@ -148,31 +148,31 @@ Owner request, 2026-12-21: these get their own layers and will be fine-tuned lat
 | Source | Gives | Use | Limits |
 |---|---|---|---|
 | LandsD survey mesh and 4-side elevation sheets | Shape, heights, openings | L1 | No shops or signs |
-| Google Street View (Static API, local cache) | Everything visible at street level: bays, shutters, signs, neon, awnings, colours | L1–L4 evidence; matched QA shots | Temporary local inspection only; never committed, shipped or used as textures. The key comes from the environment and is never printed. |
-| **Government licence data on CSDI** (new) | Licensed premises at an address, with floor and shop unit, at the building's address point | Which buildings have street-level shops, and of what kind: restaurant, light refreshment, food factory or bakery, liquor, pharmacy, clinic, market, hawker | Coordinates are the building, not the shop; the bay is picked from Street View. Licence types only cover food, drink, drugs and health: general retail, banks, convenience stores and services are absent. Same CSDI licence question as the road polygons. |
+| Google Street View (Static API, local cache) | Everything visible at street level: bays, shutters, signs, neon, awnings, colours | **Validation only:** matched QA shots and scoring | Never a source to build from (below). Temporary local inspection only; never committed, shipped or used as textures. The key comes from the environment and is never printed. |
+| **Government licence data on CSDI** (new) | Licensed premises at an address, with floor and shop unit, at the building's address point | Which buildings have street-level shops, and of what kind: restaurant, light refreshment, food factory or bakery, liquor, pharmacy, clinic, market, hawker | Coordinates are the building, not the shop; the bay is not recorded (see the gap below). Licence types only cover food, drink, drugs and health: general retail, banks, convenience stores and services are absent. Same CSDI licence question as the road polygons. |
 | Night photos (Wikimedia Commons and similar, with licence noted) | Which signs are neon or lit at night | L4 | Archive photos do not prove a sign exists today |
-| **Transport Department stop locations on CSDI** (new) | 291 bus stops, 56 tram stops and 231 green minibus stop points inside the map area, by stop id | L5, L6 | Position only; the shelter type comes from Street View. Same CSDI licence question. |
+| **Transport Department stop locations on CSDI** (new) | 291 bus stops, 56 tram stops and 231 green minibus stop points inside the map area, by stop id | L5, L6 | Position only; the shelter type is not recorded. Same CSDI licence question. |
 | **Tree and lamp post records on CSDI** (new) | Position; species for all trees, height and spread for roadside trees | L7, L8 | Same CSDI licence question |
 | OpenStreetMap | No shop tags in our extract | Could add shop hints via Overpass (ODbL) | Coverage unknown; not fetched |
-| Google Places API | Shop types and coordinates | **Do not use for placement** (below) | |
+| Google Places API | Shop types and coordinates | **Not used** (below) | |
 
-### Why not Google Places (**Decision**)
+### Google data: what it may be used for
 
-The Places API (New) is enabled and works: a test search around block_-1_1 returned 20 places with type and coordinates. Google's terms look like they prohibit using it this way:
+**Owner decision, 2026-12-21:** rebuild from CSDI data. Street View is for validation only. Google Places is not used at all, and the option is gone from `build_block_streetview_db.py`.
 
-- Terms of Service 3.2.3(c) forbid creating content based on Google Maps Content.
-- 3.2.3(a) forbids storing or bulk-downloading places information.
-- Service Specific Terms B.15.2 forbid using Places content with a non-Google map.
-- B.15.3 allows caching latitude and longitude only, for 30 days.
+How we apply it (working rules, open to the owner's changes):
 
-Choosing storefront positions from Places results is creating content from them, even if no Google name ships. I deleted the test result. Remaining issues:
+- **Build from:** the LandsD survey, the stage 1 ground, and the CSDI licence, stop, tree and lamp records.
+- **Validate with Street View:** compare the finished block with the photos and score it (section 1). Do not trace, measure or list shops, signs or trees from the photos to create the layers.
+- **When a check fails:** record the mismatch and go back to a permitted source for the fix. If no permitted source shows the answer, record it as unknown.
 
-- `build_block_streetview_db.py --with-places` writes `places_ref.json` files.
-- One exists already: `tools/source/city/streetview_db/block_-1_1/places_ref.json`.
-- Recommendation: remove the option and delete that file.
-- At most, a person may look a place up live on Google Maps while reviewing, saving nothing.
+**Gap to settle before stage 3.** CSDI licence records give the building, floor and unit, but not where the shop sits along the frontage, how wide it is, or anything about its signs. Those carry the most points for storefronts and signs. They need another permitted source, such as our own street photos, or an accepted rule-based layout.
 
-The licence data plus Street View covers the same need, with no Google data stored.
+**Google's terms still limit validation** (our reading, not legal advice; terms modified 2026-08-25, service-specific terms 2026-12-15):
+
+- 3.2.3(a) and (b) forbid storing, bulk-downloading or caching content, Street View images included, unless the service-specific terms allow it. We found permission to cache panorama ids, not images. Our tool caches images on disk.
+- 3.2.3(c) forbids creating content based on Google Maps content.
+- 3.2.3(e) forbids showing Street View and a non-Google map on the same screen. Side-by-side reports are a possible problem.
 
 ---
 
@@ -192,18 +192,17 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
 **Stage 3 (street level, per block, human-reviewed):**
 
 3. **Evidence pack.**
-   - Fetch the Street View database for the block (`build_block_streetview_db.py`, without `--with-places`).
    - Fetch the CSDI licence records inside the block, keeping G/F and LG/F only.
    - Look for night photos.
    - Record every source with URL or path, location and date, and what it supports. Keep a separate list of uncertainties and creative departures (AGENTS.md rule 3).
-4. **Frontage census.** For every bay of every socket, record what Street View shows:
-   - **Use:** shop, building entrance or lobby, car park entrance, blank wall, or unknown (occluded). Leave unknown as unknown. A closed shutter in the photo is still a shop: the photo only shows the hour it was taken.
+4. **Frontage census.** For every bay of every socket, record what the permitted sources show (section 3), never what Street View shows:
+   - **Use:** shop, building entrance or lobby, car park entrance, blank wall, or unknown (not recorded). Leave unknown as unknown. A closed shutter in a photo is still a shop: the photo only shows the hour it was taken.
    - **Position and size** of each shop unit: which bays it spans, its left and right edges, and its height. These matter most.
-   - **`shop_kind`** (from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)): taken from the licence data where it matches, otherwise from the photo.
+   - **`shop_kind`** (from [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md)): taken from the licence data where it matches, otherwise from another permitted source.
    - **Brand:** the fictional brand for chains ([BRAND_ALTERNATIVES.md](BRAND_ALTERNATIVES.md)), or a fictional local name from [hk_brands.json](../tools/source/city/facades/hk_brands.json).
-   - **Awning, sidewalk spillover and roll-up shutter:** only if the photo shows them.
-   - **Evidence:** the pano id and heading.
-5. **Sign census.** For every sign the photos show, record:
+   - **Awning, sidewalk spillover and roll-up shutter:** only if a permitted source shows them.
+   - **Evidence:** the dataset record or photo it came from.
+5. **Sign census.** For every sign a permitted source shows, record:
    - its form: fascia board, projecting blade, vertical blade, wall sign, rooftop sign or billboard;
    - the socket and bay it belongs to;
    - its size and height;
@@ -217,7 +216,8 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
    - L5 for every game stop in the block, and L6 if the block holds a chosen station. These come first: the block is not approved without them.
    - L7 and L8 can be a simple first pass or left empty. They do not hold up approval.
 7. **QA.**
-   - Matched Street View shots, each rendered three ways: all layers, without L2–L8, and ground only.
+   - Validate against Street View: fetch the block's views (`build_block_streetview_db.py`), match the game camera to them and score the result.
+   - Matched shots, each rendered three ways: all layers, without L2–L8, and ground only.
    - Day and night.
    - A bus-eye drive past every frontage in both directions (`record_bus_drive.gd` style).
    - Budgets.
@@ -229,15 +229,15 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
 ```json
 {
   "block": "block_-1_1",
-  "evidence": [{"id": "sv1", "kind": "streetview", "pano": "t2xe113BSMX5T5d73fmkdQ", "date": "2024-02", "heading": 100},
+  "evidence": [{"id": "ph1", "kind": "own_photo", "path": "<local path>", "date": "<date>", "location": "<street and number>"},
                {"id": "lic1", "kind": "csdi_licence", "dataset": "Restaurant Licences", "floor": "LG/F", "street": "Hillier Street", "number": "33"}],
   "bays": [{"socket": "B335541620301063C0:N", "bay": 0, "use": "shop", "x0": 0.2, "x1": 5.6, "height": 3.4,
             "shop_kind": "pharmacy", "hours": [9, 22],
-            "brand": "Wexsons", "awning": false, "spillover": null, "evidence": ["sv1"], "notes": ""}],
+            "brand": "Wexsons", "awning": false, "spillover": null, "evidence": ["ph1"], "notes": ""}],
   "signs": [{"socket": "B335541620301063C0:N", "bays": [0, 2], "form": "fascia", "x0": 0.2, "x1": 11.0, "z0": 4.9, "z1": 6.0,
              "text_zh": "威臣氏藥房", "text_en": "WEXSONS", "bg": "#1a5d62", "fg": "#f4f8f6",
-             "light": "lit_box", "evidence": ["sv1"]}],
-  "uncertain": ["bay 3 occluded by a truck in every pano"],
+             "light": "lit_box", "evidence": ["ph1"]}],
+  "uncertain": ["bay 3 occluded by a truck in every photo"],
   "departures": []
 }
 ```
@@ -265,7 +265,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 - The comic treatment is only the rendering style of what the evidence shows. Every shop has an open look (glazing, silhouettes or parallax) and a closed look (a shutter, where the shutter gags go).
 - **The game clock switches between the two looks**, using opening hours by trade with a small random offset per shop. A 24-hour convenience store never closes. Opening hours per shop are not built yet; the old shader only dimmed every shop at once.
 - The variety rules apply only between options the evidence allows.
-- Spillover and kinetic props only go where the photo shows goods or signs outside the shop.
+- Spillover and kinetic props only go where a permitted source shows goods or signs outside the shop.
 
 ---
 
@@ -284,8 +284,8 @@ The licence records are kept as references (dataset, floor, street and number), 
 1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most and type counts least.
 2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the 20 landmarks in section 1.
 3. ~~Approve the layer split~~ **Agreed 2026-12-21:** separate layers, starting from an empty city (section 2). Nothing is migrated.
-4. Places API: agree not to use it for placement; remove `--with-places` and delete the existing `places_ref.json`.
-5. Use the CSDI licence datasets (same licence confirmation as the road polygons, T9).
+4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Still open: the permitted source for shop and sign positions.
+5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
 6. The evidence-first rule for comic treatments (section 5).
 7. Order of work:
    - Stage 2 city-wide (shells and sockets) first, then stage 3 block by block in priority order (bus route first).

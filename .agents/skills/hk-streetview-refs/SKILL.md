@@ -20,8 +20,8 @@ python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 
 # Download 120 official outdoor carriageway images + auto-export 6 matched QA shots:
 python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --export-shots-json 6
 
-# Optional: enrich with Geocoding street addresses & Places API (New) trade categories (ref only):
-python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --with-geocode --with-places --export-shots-json 6
+# Optional: enrich with Geocoding street addresses (ref only):
+python3 tools/city/facades/build_block_streetview_db.py <block> --target-images 120 --with-geocode --export-shots-json 6
 ```
 
 Each image is saved with full metadata in `tools/source/city/streetview_db/<block>/manifest.json`:
@@ -37,7 +37,7 @@ python3 tools/city/facades/streetview_annotations.py validate <block>
 
 For each visible frontage feature, record approximate `est_width_m`, `est_height_m`, `est_z0_m`, sidewalk width/paving (`grey_stone_slab` / `red_brick` / `concrete`), kerb railing presence, and slope mode — and map replacements strictly to:
 - **Storefronts:** `shop_kind` in `.agents/skills/hk-comical-shopfronts/SKILL.md`
-- **Signs:** fictional brands from `docs/BRAND_ALTERNATIVES.md` (never ship real trademarks from Street View or Places API!)
+- **Signs:** fictional brands from `docs/BRAND_ALTERNATIVES.md` (never ship real trademarks from Street View!)
 - **Ad panels / billboards:** `kind: "placeholder"` (`hk_ads_placeholder_albedo.png`, `"Ads to be added / 廣告位招租"`)
 
 ### Step 3: Rebuild `<block>` using the annotations

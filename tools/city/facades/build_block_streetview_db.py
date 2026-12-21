@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a local, quota-aware Google Street View (+ optional Places/Geocoding) DB for a city block.
+"""Build a local, quota-aware Google Street View (+ optional Geocoding) DB for a city block.
 
 Design goals:
   - Target 100-200 carriageway images per block (default: 120) around named vehicle roads
@@ -8,7 +8,7 @@ Design goals:
     blocks NEVER re-download the same (pano_id, heading, pitch, hfov, size) image.
   - Monthly download quota tracking (default cap: 10,000 / month) inside cache.sqlite.
   - Full metadata persisted per image (coordinates, Godot XZ, heading, pitch, vfov/hfov,
-    capture_date, pano_id, road_name, eye_height_m, optional address & place categories).
+    capture_date, pano_id, road_name, eye_height_m, optional address).
   - Reference-only: all real commercial marks/names remain in local cache only and MUST be
     replaced with fictionalized brands (docs/BRAND_ALTERNATIVES.md) when rebuilding.
 
@@ -19,8 +19,8 @@ Usage:
   # Download ~120 images and auto-export matched comparison manifest:
   python3 tools/city/facades/build_block_streetview_db.py block_-1_1 --target-images 120 --export-shots-json
 
-  # Enrich with optional Geocoding + Places API (New) categories (reference only):
-  python3 tools/city/facades/build_block_streetview_db.py block_-1_1 --target-images 120 --with-geocode --with-places
+  # Enrich with optional Geocoding street addresses (reference only):
+  python3 tools/city/facades/build_block_streetview_db.py block_-1_1 --target-images 120 --with-geocode
 """
 from __future__ import annotations
 
@@ -42,7 +42,6 @@ CACHE_DB = DB_ROOT / "cache.sqlite"
 META_URL = "https://maps.googleapis.com/maps/api/streetview/metadata"
 IMG_URL = "https://maps.googleapis.com/maps/api/streetview"
 GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode/json"
-PLACES_NEARBY_URL = "https://places.googleapis.com/v1/places:searchNearby"
 
 
 def _vertical_to_horiz_fov(vfov_deg: float, aspect: float = 16.0 / 9.0) -> int:
@@ -132,49 +131,6 @@ def _reverse_geocode(lat: float, lon: float, api_key: str) -> str:
     return ""
 
 
-def _fetch_nearby_places(lat: float, lon: float, radius_m: float, api_key: str) -> list[dict]:
-    """Fetch nearby shop/trade categories via Places API (New) — reference only, never ship real names."""
-    body = json.dumps({
-        "maxResultCount": 20,
-        "locationRestriction": {
-            "circle": {
-                "center": {"latitude": lat, "longitude": lon},
-                "radius": float(min(150.0, max(20.0, radius_m))),
-            }
-        },
-    }).encode("utf-8")
-    req = urllib.request.Request(
-        PLACES_NEARBY_URL,
-        data=body,
-        method="POST",
-        headers={
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": api_key,
-            "X-Goog-FieldMask": "places.displayName,places.primaryType,places.types,places.location,places.formattedAddress",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=20) as r:
-            data = json.loads(r.read().decode("utf-8"))
-        out = []
-        for p in data.get("places", []):
-            loc = p.get("location", {})
-            out.append({
-                "ref_name_do_not_ship": (p.get("displayName") or {}).get("text", ""),
-                "primary_type": p.get("primaryType", ""),
-                "types": p.get("types", []),
-                "address": p.get("formattedAddress", ""),
-                "lat": loc.get("latitude"),
-                "lon": loc.get("longitude"),
-            })
-        return out
-    except urllib.error.HTTPError as e:
-        print(f"WARN Places API skipped (HTTP {e.code}): enable Places API (New) if desired.")
-    except Exception as e:
-        print(f"WARN Places API skipped ({e})")
-    return []
-
-
 def _sample_carriageway_points(block_name: str, radius_m: float, spacing_m: float) -> tuple[list[float], list[dict], dict]:
     blk = json.loads((ROOT / "tools/source/city/blocks" / f"{block_name}.json").read_text(encoding="utf-8"))
     cx, _cy, cz = [float(v) for v in blk["center"]]
@@ -239,7 +195,6 @@ def main() -> int:
     ap.add_argument("--views-per-pano", type=int, default=3, choices=[1, 2, 3, 4],
                     help="Headings per pano: 1=inward, 2=inward+along, 3=inward+both along, 4=inward+both along+outward (default: 3)")
     ap.add_argument("--with-geocode", action="store_true", help="Call Geocoding API for street address labels")
-    ap.add_argument("--with-places", action="store_true", help="Call Places API (New) for nearby shop/trade categories (ref only)")
     ap.add_argument("--export-shots-json", type=int, nargs="?", const=6, default=0,
                     help="Also export N representative carriageway views to captures/facade_review/<block>/streetview_shots.json")
     ap.add_argument("--dry-run", action="store_true", help="Metadata API only; preview counts & quota without downloading images")
@@ -418,20 +373,6 @@ def main() -> int:
             "address": p["address"],
             "source": "outdoor",
         })
-
-    # 5) Optional Places API (New) reference lookup
-    places: list[dict] = []
-    if args.with_places:
-        blk = json.loads((ROOT / "tools/source/city/blocks" / f"{args.block}.json").read_text(encoding="utf-8"))
-        dist_data = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
-        proj = dist_data["projection"]
-        clat = float(proj["origin"][1]) - float(blk["center"][2]) / float(proj["z_m_per_deg"])
-        clon = float(proj["origin"][0]) + float(blk["center"][0]) / float(proj["x_m_per_deg"])
-        places = _fetch_nearby_places(clat, clon, args.radius_m, api_key)
-        _log_quota(con, "places_nearby", args.block)
-        con.commit()
-        (block_dir / "places_ref.json").write_text(json.dumps({"block": args.block, "reference_only": True, "places": places}, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"WROTE places_ref.json ({len(places)} nearby places, reference only)")
 
     used_after = _quota_used(con, month, "streetview_static")
     manifest = {
