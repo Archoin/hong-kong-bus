@@ -1,6 +1,6 @@
 {
   "tile": "block_5_8",
-  "inputs_sha256": "001a76cdf74ccd905a0da7dc50f7f47dd2f00c98ee851735fb4a0155273114af",
+  "inputs_sha256": "d45b645c6f7cd452dabb832a6cec39989aa4d6bbdd2e81a9f54c70aeda51d1c0",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     500.0,
@@ -42,9 +42,9 @@
     "kerb_granite": 3820,
     "retaining_concrete": 648
   },
-  "ground_triangles": 15364,
-  "total_triangles": 24571,
-  "glb_bytes": 734272,
+  "ground_triangles": 3303,
+  "total_triangles": 12510,
+  "glb_bytes": 456744,
   "lanes": [],
   "lane_warnings": [],
   "site_files_used": [],

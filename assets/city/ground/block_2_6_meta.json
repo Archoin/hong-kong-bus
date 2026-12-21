@@ -1,6 +1,6 @@
 {
   "tile": "block_2_6",
-  "inputs_sha256": "3b5be438ca83329bb3c32d1f5acb17b4df439b8c733cacfe66e309710fa44d5e",
+  "inputs_sha256": "5b8b6aeea17a02caa9abd6aae96086a24cdf1d2d3f70ebbbbe4cc25e208b2d9c",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     200.0,
@@ -46,9 +46,9 @@
     "riser_shadow": 219,
     "retaining_concrete": 652
   },
-  "ground_triangles": 16407,
-  "total_triangles": 28954,
-  "glb_bytes": 950188,
+  "ground_triangles": 4644,
+  "total_triangles": 17188,
+  "glb_bytes": 678228,
   "lanes": [
     {
       "pg_uid": "PG2010019I",
