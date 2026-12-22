@@ -1,0 +1,283 @@
+{
+ "block": "block_6_13",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    641.2,
+    156.6,
+    1363.2
+   ],
+   "uphill": [
+    -0.799,
+    -0.601
+   ],
+   "length_m": 10.7,
+   "width_m": 4.7,
+   "rise_m": 7.9,
+   "grade": 0.74,
+   "uneven_m": 0.28,
+   "outline": [
+    [
+     641.9,
+     1367.6
+    ],
+    [
+     644.6,
+     1367.6
+    ],
+    [
+     644.6,
+     1367.6
+    ],
+    [
+     645.2,
+     1366.2
+    ],
+    [
+     645.2,
+     1364.7
+    ],
+    [
+     644.7,
+     1363.5
+    ],
+    [
+     640.2,
+     1358.8
+    ],
+    [
+     640.1,
+     1357.9
+    ],
+    [
+     639.2,
+     1357.0
+    ],
+    [
+     635.7,
+     1361.6
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "trees, building and wall; no pavement surface visible",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 7.6
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 16.0
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "center": [
+    633.7,
+    162.8,
+    1355.5
+   ],
+   "uphill": [
+    -0.799,
+    -0.601
+   ],
+   "length_m": 10.7,
+   "width_m": 6.2,
+   "rise_m": 5.8,
+   "grade": 0.54,
+   "uneven_m": 0.28,
+   "outline": [
+    [
+     635.7,
+     1361.6
+    ],
+    [
+     639.2,
+     1357.0
+    ],
+    [
+     637.8,
+     1355.8
+    ],
+    [
+     637.7,
+     1355.0
+    ],
+    [
+     635.8,
+     1353.2
+    ],
+    [
+     635.6,
+     1352.4
+    ],
+    [
+     632.0,
+     1348.8
+    ],
+    [
+     628.0,
+     1354.0
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "trees and overhanging wall hide any walkway",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 8.9
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 16.6
+    }
+   ]
+  },
+  {
+   "id": "S01c",
+   "center": [
+    625.5,
+    167.9,
+    1348.6
+   ],
+   "uphill": [
+    -0.799,
+    -0.601
+   ],
+   "length_m": 10.7,
+   "width_m": 5.7,
+   "rise_m": 4.9,
+   "grade": 0.46,
+   "uneven_m": 0.28,
+   "outline": [
+    [
+     624.2,
+     1351.2
+    ],
+    [
+     625.0,
+     1352.2
+    ],
+    [
+     625.8,
+     1352.2
+    ],
+    [
+     627.0,
+     1353.7
+    ],
+    [
+     627.8,
+     1353.8
+    ],
+    [
+     628.0,
+     1354.0
+    ],
+    [
+     632.0,
+     1348.8
+    ],
+    [
+     631.6,
+     1348.4
+    ],
+    [
+     623.9,
+     1344.3
+    ],
+    [
+     622.2,
+     1344.3
+    ],
+    [
+     621.3,
+     1345.2
+    ],
+    [
+     621.3,
+     1345.2
+    ],
+    [
+     621.2,
+     1349.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "trees and curved wall; no pavement surface visible",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 10.5
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 18.0
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    607.3,
+    172.0,
+    1345.5
+   ],
+   "uphill": [
+    -0.999,
+    0.049
+   ],
+   "length_m": 5.2,
+   "width_m": 3.7,
+   "rise_m": 1.1,
+   "grade": 0.24,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     604.8,
+     1343.2
+    ],
+    [
+     604.3,
+     1343.7
+    ],
+    [
+     604.4,
+     1348.1
+    ],
+    [
+     610.1,
+     1347.6
+    ],
+    [
+     610.1,
+     1342.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping concrete pavement beside tiled wall",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 11.2
+    },
+    {
+     "date": "2024-01",
+     "from": "beside",
+     "metres": 5.3
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

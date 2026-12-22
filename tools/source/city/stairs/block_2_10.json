@@ -1,0 +1,133 @@
+{
+ "block": "block_2_10",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    259.1,
+    133.2,
+    1093.9
+   ],
+   "uphill": [
+    -0.411,
+    0.911
+   ],
+   "length_m": 7.2,
+   "width_m": 0.8,
+   "rise_m": 1.7,
+   "grade": 0.27,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     259.4,
+     1090.4
+    ],
+    [
+     256.8,
+     1096.6
+    ],
+    [
+     257.1,
+     1097.7
+    ],
+    [
+     258.7,
+     1097.5
+    ],
+    [
+     259.2,
+     1095.2
+    ],
+    [
+     261.2,
+     1091.9
+    ],
+    [
+     261.1,
+     1090.4
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping concrete pavement with cones",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.8
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 14.7
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    252.1,
+    132.5,
+    1089.7
+   ],
+   "uphill": [
+    -0.407,
+    0.914
+   ],
+   "length_m": 5.2,
+   "width_m": 0.8,
+   "rise_m": 1.4,
+   "grade": 0.3,
+   "uneven_m": 0.09,
+   "outline": [
+    [
+     251.9,
+     1087.4
+    ],
+    [
+     250.8,
+     1089.6
+    ],
+    [
+     250.3,
+     1091.8
+    ],
+    [
+     251.0,
+     1092.7
+    ],
+    [
+     251.8,
+     1092.7
+    ],
+    [
+     253.7,
+     1088.9
+    ],
+    [
+     253.6,
+     1086.9
+    ],
+    [
+     252.6,
+     1086.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "road and guardrail below stone wall; no steps",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.1
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 13.7
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

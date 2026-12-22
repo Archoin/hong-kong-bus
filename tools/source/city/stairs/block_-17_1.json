@@ -1,0 +1,233 @@
+{
+ "block": "block_-17_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -1685.5,
+    57.5,
+    176.2
+   ],
+   "uphill": [
+    -0.836,
+    -0.548
+   ],
+   "length_m": 4.7,
+   "width_m": 1.8,
+   "rise_m": 1.9,
+   "grade": 0.51,
+   "uneven_m": 0.11,
+   "outline": [
+    [
+     -1686.9,
+     173.8
+    ],
+    [
+     -1687.7,
+     174.7
+    ],
+    [
+     -1687.6,
+     177.1
+    ],
+    [
+     -1684.4,
+     178.7
+    ],
+    [
+     -1683.4,
+     178.6
+    ],
+    [
+     -1683.4,
+     175.4
+    ],
+    [
+     -1684.2,
+     175.2
+    ],
+    [
+     -1686.1,
+     173.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth brick pavement in front of a fenced compound",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 16.5
+    },
+    {
+     "date": "2024-02",
+     "from": "beside",
+     "metres": 7.3
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1627.8,
+    32.0,
+    135.4
+   ],
+   "uphill": [
+    -0.145,
+    0.989
+   ],
+   "length_m": 4.5,
+   "width_m": 1.5,
+   "rise_m": 0.7,
+   "grade": 0.19,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -1629.2,
+     136.8
+    ],
+    [
+     -1628.3,
+     138.2
+    ],
+    [
+     -1627.5,
+     138.2
+    ],
+    [
+     -1626.3,
+     137.0
+    ],
+    [
+     -1626.3,
+     134.2
+    ],
+    [
+     -1627.0,
+     132.8
+    ],
+    [
+     -1627.9,
+     132.8
+    ],
+    [
+     -1629.2,
+     133.5
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement behind a crash barrier",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.3
+    },
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 12.7
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    -1610.3,
+    33.1,
+    145.4
+   ],
+   "uphill": [
+    0.164,
+    0.986
+   ],
+   "length_m": 4.2,
+   "width_m": 8.2,
+   "rise_m": 1.4,
+   "grade": 0.4,
+   "uneven_m": 0.07,
+   "outline": [
+    [
+     -1615.2,
+     144.2
+    ],
+    [
+     -1616.7,
+     145.2
+    ],
+    [
+     -1616.7,
+     146.9
+    ],
+    [
+     -1615.9,
+     147.7
+    ],
+    [
+     -1607.7,
+     147.7
+    ],
+    [
+     -1607.2,
+     147.2
+    ],
+    [
+     -1605.3,
+     147.0
+    ],
+    [
+     -1604.8,
+     142.7
+    ],
+    [
+     -1605.2,
+     142.3
+    ],
+    [
+     -1606.8,
+     142.3
+    ],
+    [
+     -1607.2,
+     142.8
+    ],
+    [
+     -1609.3,
+     142.8
+    ],
+    [
+     -1609.8,
+     143.2
+    ],
+    [
+     -1611.8,
+     143.3
+    ],
+    [
+     -1612.2,
+     143.8
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "wide concrete steps with a railing up to a sitting area",
+   "photo": [
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 7.4
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.1
+    }
+   ],
+   "rails": [
+    "centre"
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

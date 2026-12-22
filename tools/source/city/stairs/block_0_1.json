@@ -1,0 +1,189 @@
+{
+ "block": "block_0_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    9.0,
+    26.2,
+    175.0
+   ],
+   "uphill": [
+    -0.332,
+    0.943
+   ],
+   "length_m": 11.3,
+   "width_m": 0.8,
+   "rise_m": 2.2,
+   "grade": 0.21,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     8.2,
+     174.8
+    ],
+    [
+     7.8,
+     175.1
+    ],
+    [
+     7.2,
+     177.8
+    ],
+    [
+     6.3,
+     179.1
+    ],
+    [
+     6.6,
+     180.7
+    ],
+    [
+     8.2,
+     180.4
+    ],
+    [
+     8.2,
+     179.2
+    ],
+    [
+     9.2,
+     177.9
+    ],
+    [
+     11.2,
+     170.8
+    ],
+    [
+     11.7,
+     170.4
+    ],
+    [
+     11.5,
+     169.3
+    ],
+    [
+     9.8,
+     169.5
+    ],
+    [
+     8.8,
+     173.2
+    ],
+    [
+     8.3,
+     173.6
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement past garage entrance",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 6.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.3
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    9.9,
+    29.9,
+    194.7
+   ],
+   "uphill": [
+    -0.173,
+    0.985
+   ],
+   "length_m": 9.9,
+   "width_m": 0.5,
+   "rise_m": 2.7,
+   "grade": 0.31,
+   "uneven_m": 0.05,
+   "outline": [
+    [
+     8.8,
+     196.2
+    ],
+    [
+     7.8,
+     197.7
+    ],
+    [
+     7.8,
+     199.3
+    ],
+    [
+     8.2,
+     199.7
+    ],
+    [
+     9.1,
+     199.6
+    ],
+    [
+     9.7,
+     198.4
+    ],
+    [
+     9.8,
+     197.2
+    ],
+    [
+     10.2,
+     196.9
+    ],
+    [
+     10.2,
+     195.8
+    ],
+    [
+     10.7,
+     195.4
+    ],
+    [
+     10.8,
+     194.2
+    ],
+    [
+     12.2,
+     190.8
+    ],
+    [
+     11.9,
+     189.3
+    ],
+    [
+     10.9,
+     189.4
+    ],
+    [
+     10.3,
+     190.6
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "narrow sloping pavement behind railing, no steps visible",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 12.8
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

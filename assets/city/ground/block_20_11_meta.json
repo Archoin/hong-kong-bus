@@ -1,6 +1,6 @@
 {
   "tile": "block_20_11",
-  "inputs_sha256": "4752177e2ffea97ca4e2747ca4146179930a60efa6aaa883e383482f62ff941a",
+  "inputs_sha256": "81f1aec50d6a3281cfb31f7a2ff7dd3445791d1c8fa3ea6029e2b39d4d185b6f",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     2000.0,
@@ -21,8 +21,8 @@
     1244.0
   ],
   "margin_m": 40.0,
-  "survey_triangles": 14909,
-  "survey_spikes_flattened": 104,
+  "survey_triangles": 15089,
+  "survey_spikes_flattened": 83,
   "survey_no_data_nodes": 0,
   "kerb_height_m": 0.15,
   "stair_grade_threshold": 0.2,
@@ -34,89 +34,61 @@
   "tram_fill_m2": 0,
   "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
   "stair_polys": 2,
-  "flights": 3,
-  "risers": 11,
-  "retaining_wall_m": 122.0,
-  "triangles": 18111,
+  "flights": 2,
+  "risers": 10,
+  "retaining_wall_m": 84.2,
+  "triangles": 18084,
   "triangles_by_material": {
     "cw_asphalt": 2790,
     "fw_clay_brick": 1427,
     "fw_stone_slab": 3532,
-    "lane_concrete": 608,
-    "kerb_granite": 9082,
-    "stairs_granite": 44,
-    "riser_shadow": 22,
-    "retaining_concrete": 606
+    "lane_concrete": 619,
+    "kerb_granite": 9262,
+    "stairs_granite": 26,
+    "riser_shadow": 16,
+    "retaining_concrete": 412
   },
-  "ground_triangles": 3754,
-  "total_triangles": 21865,
-  "glb_bytes": 816616,
+  "ground_triangles": 3858,
+  "total_triangles": 21940,
+  "glb_bytes": 821036,
   "lanes": [
     {
       "pg_uid": "PG2760040I",
       "area_m2": 51.9,
       "walk_range_m": [
-        5.15,
-        5.92
+        5.34,
+        6.03
       ],
-      "cross_spread_m": 1.03,
-      "flights": [
-        {
-          "s_a": -8.049,
-          "s_b": -6.799,
-          "y_a": 5.84,
-          "y_b": 5.279,
-          "risers": 3,
-          "riser_m": 0.187,
-          "riser_s": [
-            -7.853,
-            -7.603,
-            -7.353
-          ],
-          "min_going_m": 0.25,
-          "too_steep": false
-        },
-        {
-          "s_a": 12.701,
-          "s_b": 13.701,
-          "y_a": 5.581,
-          "y_b": 5.924,
-          "risers": 2,
-          "riser_m": 0.172,
-          "riser_s": [
-            12.852,
-            13.33
-          ],
-          "min_going_m": 0.478,
-          "too_steep": false
-        }
-      ]
+      "cross_spread_m": 1.21,
+      "flights": []
     },
     {
       "pg_uid": "PG2760038I",
       "area_m2": 248.9,
       "walk_range_m": [
         4.18,
-        6.2
+        6.18
       ],
       "cross_spread_m": 0.07,
       "flights": [
         {
-          "s_a": 21.303,
-          "s_b": 24.053,
-          "y_a": 4.671,
-          "y_b": 5.663,
-          "risers": 6,
-          "riser_m": 0.165,
+          "s_a": 20.553,
+          "s_b": 24.303,
+          "y_a": 4.778,
+          "y_b": 6.132,
+          "risers": 8,
+          "riser_m": 0.169,
           "riser_s": [
-            21.614,
-            22.009,
-            22.413,
-            22.871,
-            23.312,
-            23.634
+            20.932,
+            21.267,
+            21.673,
+            22.138,
+            22.492,
+            22.988,
+            23.401,
+            23.872
           ],
-          "min_going_m": 0.322,
+          "min_going_m": 0.335,
           "too_steep": false
         }
       ]
@@ -125,8 +97,8 @@
       "pg_uid": "PG2760024I",
       "area_m2": 18.4,
       "walk_range_m": [
-        6.03,
-        6.22
+        6.06,
+        6.25
       ],
       "cross_spread_m": 0.0,
       "flights": []
@@ -136,17 +108,32 @@
       "area_m2": 181.8,
       "walk_range_m": [
         3.94,
-        4.52
+        4.49
       ],
       "cross_spread_m": 0.08,
-      "flights": []
+      "flights": [
+        {
+          "s_a": -26.26,
+          "s_b": -25.51,
+          "y_a": 4.28,
+          "y_b": 3.974,
+          "risers": 2,
+          "riser_m": 0.153,
+          "riser_s": [
+            -26.193,
+            -25.943
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        }
+      ]
     },
     {
       "pg_uid": "PG2760025I",
       "area_m2": 34.4,
       "walk_range_m": [
         6.07,
-        6.08
+        6.07
       ],
       "cross_spread_m": 0.0,
       "flights": []
@@ -155,17 +142,17 @@
       "pg_uid": "PG2760039I",
       "area_m2": 41.2,
       "walk_range_m": [
-        4.42,
-        4.69
+        4.45,
+        4.72
       ],
-      "cross_spread_m": 0.14,
+      "cross_spread_m": 0.18,
       "flights": []
     },
     {
       "pg_uid": "PG2760054I",
       "area_m2": 59.7,
       "walk_range_m": [
-        5.0,
+        4.95,
         5.02
       ],
       "cross_spread_m": 0.0,

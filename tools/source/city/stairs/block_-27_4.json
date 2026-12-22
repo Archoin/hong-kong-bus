@@ -1,0 +1,145 @@
+{
+ "block": "block_-27_4",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -2678.8,
+    7.0,
+    411.1
+   ],
+   "uphill": [
+    -0.608,
+    0.794
+   ],
+   "length_m": 5.5,
+   "width_m": 0.9,
+   "rise_m": 1.7,
+   "grade": 0.36,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     -2679.7,
+     410.0
+    ],
+    [
+     -2680.7,
+     412.2
+    ],
+    [
+     -2680.7,
+     413.8
+    ],
+    [
+     -2680.3,
+     414.2
+    ],
+    [
+     -2678.9,
+     413.6
+    ],
+    [
+     -2678.8,
+     412.2
+    ],
+    [
+     -2676.4,
+     410.1
+    ],
+    [
+     -2676.3,
+     409.0
+    ],
+    [
+     -2678.5,
+     408.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth pavement behind railing turning up side road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.7
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 16.2
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -2692.0,
+    7.2,
+    416.0
+   ],
+   "uphill": [
+    0.199,
+    0.98
+   ],
+   "length_m": 4.6,
+   "width_m": 1.8,
+   "rise_m": 1.2,
+   "grade": 0.3,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -2693.8,
+     415.8
+    ],
+    [
+     -2693.2,
+     416.2
+    ],
+    [
+     -2693.0,
+     418.7
+    ],
+    [
+     -2691.2,
+     418.7
+    ],
+    [
+     -2690.3,
+     418.0
+    ],
+    [
+     -2690.3,
+     415.2
+    ],
+    [
+     -2691.5,
+     413.3
+    ],
+    [
+     -2692.9,
+     413.3
+    ],
+    [
+     -2693.6,
+     413.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement at road junction corner",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 8.7
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 13.4
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

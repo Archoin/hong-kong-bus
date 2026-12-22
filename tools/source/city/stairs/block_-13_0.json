@@ -1,0 +1,164 @@
+{
+ "block": "block_-13_0",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -1273.1,
+    27.8,
+    53.8
+   ],
+   "uphill": [
+    0.069,
+    0.998
+   ],
+   "length_m": 7.0,
+   "width_m": 4.5,
+   "rise_m": 1.7,
+   "grade": 0.35,
+   "uneven_m": 0.12,
+   "outline": [
+    [
+     -1277.2,
+     52.2
+    ],
+    [
+     -1276.9,
+     58.2
+    ],
+    [
+     -1276.1,
+     58.2
+    ],
+    [
+     -1275.2,
+     56.8
+    ],
+    [
+     -1268.9,
+     55.6
+    ],
+    [
+     -1268.9,
+     49.9
+    ],
+    [
+     -1270.0,
+     49.8
+    ],
+    [
+     -1271.2,
+     51.2
+    ],
+    [
+     -1272.4,
+     51.3
+    ],
+    [
+     -1272.8,
+     51.8
+    ],
+    [
+     -1275.2,
+     51.2
+    ],
+    [
+     -1275.7,
+     50.8
+    ],
+    [
+     -1276.6,
+     50.9
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "wide tiled stair with metal handrails straight ahead",
+   "photo": [
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 4.9
+    },
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 9.5
+    }
+   ],
+   "rails": [
+    "left",
+    "centre"
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1274.8,
+    32.9,
+    84.3
+   ],
+   "uphill": [
+    0.095,
+    0.995
+   ],
+   "length_m": 3.5,
+   "width_m": 1.5,
+   "rise_m": 1.0,
+   "grade": 0.35,
+   "uneven_m": 0.04,
+   "outline": [
+    [
+     -1275.8,
+     83.8
+    ],
+    [
+     -1276.7,
+     84.5
+    ],
+    [
+     -1276.6,
+     85.6
+    ],
+    [
+     -1275.8,
+     86.2
+    ],
+    [
+     -1273.9,
+     86.1
+    ],
+    [
+     -1273.2,
+     85.2
+    ],
+    [
+     -1273.9,
+     81.9
+    ],
+    [
+     -1275.6,
+     81.9
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "short railed steps at the pavement corner beyond sloping paving",
+   "photo": [
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 6.3
+    },
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 14.6
+    }
+   ],
+   "rails": [
+    "left"
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

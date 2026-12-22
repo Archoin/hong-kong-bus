@@ -1,6 +1,6 @@
 {
   "tile": "block_5_4",
-  "inputs_sha256": "6e642a6a46d6469c6297a44ecc3d3fd3ae1a58879590c85e39899d8e9330fe3a",
+  "inputs_sha256": "64fccecf906f09b81a1646ae8e9641ca31bbce19d6985209b85df2d9e8d73c96",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     500.0,
@@ -21,8 +21,8 @@
     544.0
   ],
   "margin_m": 40.0,
-  "survey_triangles": 9177,
-  "survey_spikes_flattened": 30,
+  "survey_triangles": 9238,
+  "survey_spikes_flattened": 33,
   "survey_no_data_nodes": 0,
   "kerb_height_m": 0.15,
   "stair_grade_threshold": 0.2,
@@ -34,45 +34,59 @@
   "tram_fill_m2": 0,
   "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
   "stair_polys": 1,
-  "flights": 1,
-  "risers": 2,
-  "retaining_wall_m": 147.8,
-  "triangles": 16776,
+  "flights": 2,
+  "risers": 4,
+  "retaining_wall_m": 127.4,
+  "triangles": 16804,
   "triangles_by_material": {
     "cw_asphalt": 2254,
     "fw_clay_brick": 2021,
     "fw_stone_slab": 4016,
-    "lane_concrete": 210,
-    "kerb_granite": 7618,
-    "stairs_granite": 9,
-    "riser_shadow": 4,
-    "retaining_concrete": 644
+    "lane_concrete": 211,
+    "kerb_granite": 7764,
+    "stairs_granite": 16,
+    "riser_shadow": 8,
+    "retaining_concrete": 514
   },
-  "ground_triangles": 1986,
-  "total_triangles": 18762,
-  "glb_bytes": 712624,
+  "ground_triangles": 1998,
+  "total_triangles": 18801,
+  "glb_bytes": 714280,
   "lanes": [
     {
       "pg_uid": "PG2030002I",
       "area_m2": 231.3,
       "walk_range_m": [
-        4.45,
-        5.6
+        4.53,
+        5.64
       ],
-      "cross_spread_m": 0.61,
+      "cross_spread_m": 0.67,
       "flights": [
         {
-          "s_a": 10.231,
-          "s_b": 11.481,
-          "y_a": 5.105,
-          "y_b": 5.484,
+          "s_a": 9.731,
+          "s_b": 10.481,
+          "y_a": 5.246,
+          "y_b": 5.518,
           "risers": 2,
-          "riser_m": 0.189,
+          "riser_m": 0.136,
           "riser_s": [
-            10.474,
-            10.881
+            9.933,
+            10.287
           ],
-          "min_going_m": 0.407,
+          "min_going_m": 0.354,
+          "too_steep": false
+        },
+        {
+          "s_a": 22.481,
+          "s_b": 23.481,
+          "y_a": 5.42,
+          "y_b": 5.108,
+          "risers": 2,
+          "riser_m": 0.156,
+          "riser_s": [
+            22.662,
+            23.144
+          ],
+          "min_going_m": 0.482,
           "too_steep": false
         }
       ]

@@ -1,0 +1,275 @@
+{
+ "block": "block_-8_3",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    -775.3,
+    104.6,
+    337.1
+   ],
+   "uphill": [
+    -0.561,
+    0.828
+   ],
+   "length_m": 9.7,
+   "width_m": 2.0,
+   "rise_m": 2.5,
+   "grade": 0.26,
+   "uneven_m": 0.11,
+   "outline": [
+    [
+     -779.6,
+     340.1
+    ],
+    [
+     -777.4,
+     341.6
+    ],
+    [
+     -776.9,
+     341.1
+    ],
+    [
+     -776.8,
+     340.2
+    ],
+    [
+     -775.3,
+     339.0
+    ],
+    [
+     -775.2,
+     338.2
+    ],
+    [
+     -774.3,
+     337.5
+    ],
+    [
+     -772.8,
+     334.5
+    ],
+    [
+     -772.9,
+     332.9
+    ],
+    [
+     -774.1,
+     332.9
+    ],
+    [
+     -775.2,
+     335.2
+    ],
+    [
+     -776.2,
+     336.0
+    ],
+    [
+     -776.2,
+     336.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement along hoarding and planters",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.8
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 17.7
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "center": [
+    -781.8,
+    107.4,
+    344.5
+   ],
+   "uphill": [
+    -0.561,
+    0.828
+   ],
+   "length_m": 9.7,
+   "width_m": 2.5,
+   "rise_m": 3.0,
+   "grade": 0.31,
+   "uneven_m": 0.11,
+   "outline": [
+    [
+     -784.6,
+     344.9
+    ],
+    [
+     -785.2,
+     346.1
+    ],
+    [
+     -784.9,
+     348.2
+    ],
+    [
+     -783.9,
+     348.1
+    ],
+    [
+     -777.4,
+     341.6
+    ],
+    [
+     -779.6,
+     340.1
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth pavement before cabinet and planting, no steps",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.4
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.9
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -787.2,
+    105.6,
+    336.4
+   ],
+   "uphill": [
+    -0.658,
+    0.753
+   ],
+   "length_m": 7.9,
+   "width_m": 0.6,
+   "rise_m": 1.9,
+   "grade": 0.29,
+   "uneven_m": 0.07,
+   "outline": [
+    [
+     -785.1,
+     332.9
+    ],
+    [
+     -790.2,
+     338.0
+    ],
+    [
+     -790.0,
+     339.7
+    ],
+    [
+     -788.9,
+     339.6
+    ],
+    [
+     -784.9,
+     335.6
+    ],
+    [
+     -784.8,
+     334.8
+    ],
+    [
+     -783.8,
+     333.9
+    ],
+    [
+     -783.9,
+     332.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement beside metal railing and planting",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 17.6
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    -800.0,
+    109.9,
+    361.6
+   ],
+   "uphill": [
+    -0.828,
+    0.56
+   ],
+   "length_m": 4.4,
+   "width_m": 0.9,
+   "rise_m": 1.0,
+   "grade": 0.27,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -798.9,
+     359.3
+    ],
+    [
+     -802.2,
+     362.2
+    ],
+    [
+     -802.2,
+     363.0
+    ],
+    [
+     -801.3,
+     363.7
+    ],
+    [
+     -800.4,
+     363.6
+    ],
+    [
+     -797.9,
+     361.1
+    ],
+    [
+     -797.8,
+     359.6
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement beside fenced grass",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.0
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.6
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

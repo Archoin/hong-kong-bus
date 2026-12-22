@@ -1,0 +1,250 @@
+{
+ "block": "block_4_6",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    401.9,
+    38.3,
+    672.2
+   ],
+   "uphill": [
+    -0.547,
+    0.837
+   ],
+   "length_m": 5.9,
+   "width_m": 0.8,
+   "rise_m": 1.2,
+   "grade": 0.25,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     401.2,
+     671.8
+    ],
+    [
+     399.3,
+     674.2
+    ],
+    [
+     399.5,
+     675.2
+    ],
+    [
+     401.6,
+     674.6
+    ],
+    [
+     403.2,
+     672.5
+    ],
+    [
+     403.2,
+     671.8
+    ],
+    [
+     404.2,
+     671.0
+    ],
+    [
+     404.1,
+     669.9
+    ],
+    [
+     403.4,
+     669.3
+    ],
+    [
+     402.4,
+     669.4
+    ],
+    [
+     402.2,
+     670.2
+    ],
+    [
+     401.3,
+     671.0
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "brick ramp then railed steps climbing a walkway above road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.2
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 14.0
+    }
+   ],
+   "rails": [
+    "right"
+   ],
+   "landing": true
+  },
+  {
+   "id": "S02",
+   "center": [
+    413.4,
+    31.3,
+    617.4
+   ],
+   "uphill": [
+    -0.956,
+    0.293
+   ],
+   "length_m": 5.5,
+   "width_m": 0.8,
+   "rise_m": 1.1,
+   "grade": 0.24,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     415.1,
+     614.8
+    ],
+    [
+     410.8,
+     618.1
+    ],
+    [
+     410.8,
+     619.0
+    ],
+    [
+     411.6,
+     619.7
+    ],
+    [
+     412.4,
+     619.7
+    ],
+    [
+     413.8,
+     618.2
+    ],
+    [
+     414.6,
+     618.1
+    ],
+    [
+     415.2,
+     616.8
+    ],
+    [
+     416.6,
+     616.6
+    ],
+    [
+     416.7,
+     615.6
+    ],
+    [
+     415.9,
+     614.8
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "railed stepped pavement with flats, held above the road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.7
+    },
+    {
+     "date": "2024-02",
+     "from": "beside",
+     "metres": 4.7
+    }
+   ],
+   "rails": [
+    "left"
+   ],
+   "landing": true
+  },
+  {
+   "id": "S03",
+   "center": [
+    401.2,
+    35.8,
+    655.8
+   ],
+   "uphill": [
+    -0.548,
+    0.836
+   ],
+   "length_m": 5.2,
+   "width_m": 1.8,
+   "rise_m": 0.8,
+   "grade": 0.19,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     400.0,
+     653.8
+    ],
+    [
+     398.3,
+     656.7
+    ],
+    [
+     398.4,
+     657.6
+    ],
+    [
+     399.8,
+     657.8
+    ],
+    [
+     400.6,
+     658.7
+    ],
+    [
+     401.5,
+     658.7
+    ],
+    [
+     403.7,
+     654.9
+    ],
+    [
+     403.7,
+     653.5
+    ],
+    [
+     402.2,
+     653.3
+    ],
+    [
+     401.8,
+     653.8
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "flights of steps and flats along the railed pavement",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.7
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 18.2
+    }
+   ],
+   "rails": [
+    "left"
+   ],
+   "landing": true
+  }
+ ],
+ "grid": "pavement"
+}

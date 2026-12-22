@@ -51,6 +51,10 @@ def up_to_date(tile: str, digest: str) -> bool:
         return False
 
 
+def _fresh(tile: str) -> bool:
+    return up_to_date(tile, B.inputs_hash(tile))
+
+
 def _job(tile: str):
     t0 = time.time()
     try:
@@ -69,11 +73,12 @@ def main() -> int:
     tiles = all_tiles() if args.tiles == ["all"] else args.tiles
 
     todo, skipped = [], []
-    for t in tiles:
-        if not args.force and up_to_date(t, B.inputs_hash(t)):
-            skipped.append(t)
-        else:
-            todo.append(t)
+    if args.force:
+        todo = list(tiles)
+    else:                                                   # about 1.4 s a tile, so shared between the processes
+        with ProcessPoolExecutor(max(1, args.jobs)) as ex:
+            for t, fresh in zip(tiles, ex.map(_fresh, tiles, chunksize=4)):
+                (skipped if fresh else todo).append(t)
     print(f"{len(tiles)} tiles: {len(skipped)} up to date, {len(todo)} to build", flush=True)
     results = []
     t_all = time.time()

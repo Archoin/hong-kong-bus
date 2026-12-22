@@ -1,6 +1,6 @@
 {
   "tile": "block_-24_7",
-  "inputs_sha256": "567215705ec134152f8cfbcd319e0928920fe05a47f25f183a28ec2366e1b51c",
+  "inputs_sha256": "bf6316e99267fec762ff32d9bd96d21b670dfe8da3f6274881dc221777d1a285",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     -2400.0,
@@ -21,9 +21,9 @@
     844.0
   ],
   "margin_m": 40.0,
-  "survey_triangles": 14780,
-  "survey_spikes_flattened": 155,
-  "survey_no_data_nodes": 349025,
+  "survey_triangles": 14991,
+  "survey_spikes_flattened": 165,
+  "survey_no_data_nodes": 348566,
   "kerb_height_m": 0.15,
   "stair_grade_threshold": 0.2,
   "polygons": {
@@ -36,17 +36,17 @@
   "stair_polys": 0,
   "flights": 0,
   "risers": 0,
-  "retaining_wall_m": 37.4,
+  "retaining_wall_m": 21.5,
   "triangles": 6781,
   "triangles_by_material": {
     "cw_asphalt": 1061,
     "fw_stone_slab": 2126,
-    "kerb_granite": 3404,
-    "retaining_concrete": 190
+    "kerb_granite": 3498,
+    "retaining_concrete": 96
   },
-  "ground_triangles": 15719,
-  "total_triangles": 22500,
-  "glb_bytes": 697692,
+  "ground_triangles": 15410,
+  "total_triangles": 22191,
+  "glb_bytes": 683836,
   "lanes": [],
   "lane_warnings": [],
   "site_files_used": [],

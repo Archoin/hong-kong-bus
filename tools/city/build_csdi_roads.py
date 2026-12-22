@@ -29,6 +29,10 @@ Surfaces
     percentile of the survey across its width, so a lane on a wall top ignores the wall
     foot). Where the profile is steeper than --stair-grade over a real rise it becomes a
     flight of equal risers; elsewhere it stays a ramp or landing that follows the survey.
+  * Stair pavement: a stretch of footway that tools/source/city/stairs/<block>.json marks "stairs"
+    (stair_pavements.py: steep in the survey, seen as steps in Street View) is cut out of the footway
+    and built like a lane by StairPavement: flights of standard steps with landings between them,
+    square to the pavement, on the surveyed slope. An unanswered or "no stairs" stretch stays smooth.
   * Every pedestrian edge gets a face down to the lowest survey just outside it: a kerb
     next to the road, a retaining wall where the path sits on a wall top.
   * Ground: the same survey on a 1 m grid over the block plus --margin, with the pavement
@@ -56,12 +60,14 @@ from types import SimpleNamespace
 import numpy as np
 import shapely
 from scipy import ndimage
+from scipy.optimize import isotonic_regression
 from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from survey_surface import SurveyRaster  # noqa: E402
+from survey_surface import DATUM, SurveyRaster  # noqa: E402
 from site_features import MATERIALS as SITE_MATERIALS, SiteFeatures  # noqa: E402
+from gap_fills import gap_fills  # noqa: E402
 from ground_facts import tile_rect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -273,7 +279,14 @@ def _grid_pieces(poly, cell: float, win=None):
 
 
 def _densify(poly, step: float):
-    return shapely.segmentize(poly, step)
+    """Extra points along the edges. In a hair-thin spike the rounded points can cross, and the polygon then loses
+    most of its area without an error (block_-16_1: 291 m2 of pavement), so such a polygon is snapped to 0.1 mm first."""
+    d = shapely.segmentize(poly, step)
+    if not d.is_valid or abs(d.area - poly.area) > 1e-3:
+        d = shapely.segmentize(shapely.set_precision(poly, 1e-4), step)
+        if not d.is_valid or abs(d.area - poly.area) > 0.05:
+            raise GroundBuildError(f"polygon at {poly.centroid.x:.1f}, {poly.centroid.y:.1f} breaks when its edges are divided")
+    return d
 
 
 def _boundary_edges(tris_xz) -> list[tuple[tuple[float, float], tuple[float, float], tuple[float, float]]]:
@@ -425,6 +438,268 @@ class LaneModel:
         return sorted(c for c in cs if self.s0 < c < self.s1)
 
 
+STAIRS_DIR = ROOT / "tools/source/city/stairs"
+STEP_GOING = 0.30        # m, tread depth of a standard public stair
+STEP_GOING_MIN = 0.27    # a flight drawn shorter than this by the survey is lengthened into its landings
+LANDING_SLOPE = 0.05     # landings fall 1 in 20
+LANDING_MIN = 1.0        # m, shortest mean landing before flights are made longer instead
+FLIGHT_RISERS = (5, 8, 12, 16)   # risers per flight, the first that leaves room for landings
+STEP_GOING_SHORT, RISER_MAX = 0.25, 0.18   # steepest steps built, for a raised stair the survey leaves little room
+RAIL_H, RAIL_POST, RAIL_BAR = 1.0, 1.5, 0.15   # m, railing height above the steps, spacing of posts and bars
+STAIR_RUN_GRADE = 0.12   # inside a confirmed stretch, slope from which the surface is stepped
+DIP_MAX, RISER_LOW = 0.05, 0.13   # m, survey dip between two flights that is taken for noise; lowest step worth building
+STAIR_END = 1.5          # m of smooth pavement kept in the stretch at each end
+
+
+class StairPavement(LaneModel):
+    """A stretch of footway that is a stair. The survey gives its slope but blurs steps and landings into
+    one even climb, so the climb is divided into equal rises, each a flight of standard steps between two
+    half landings. How many steps a flight has is a rule (FLIGHT_RISERS), not a measurement.
+
+    The record can say more: `steps`, a flight mapped with its number of steps, is built as that one flight;
+    `landing`, the photo shows a landing part-way up;
+    `raised`, a stair up to a walkway held by a wall above the road, takes its level from the crest across the
+    width, because the survey blurs the wall's face into the outer part of the pavement."""
+
+    def __init__(self, poly, axis, R: SurveyRaster, X, Z, lift: float, rec=None):
+        rec = rec or {}
+        self.mean = np.array([poly.centroid.x, poly.centroid.y])
+        self.ax = np.asarray(axis, float) / np.hypot(*axis)
+        sl = _slice(R, poly.bounds)
+        Xs, Zs = X[sl], Z[sl]
+        inside = shapely.contains_xy(poly, Xs, Zs)
+        hv, sx = R.h[sl][inside], self.s_of(Xs[inside], Zs[inside])
+        sp = self.s_of(*np.array(poly.exterior.coords).T)
+        self.s0, self.s1 = float(sp.min()), float(sp.max())
+        bins = np.arange(self.s0, self.s1 + 0.25, 0.25)
+        b_id = np.clip(np.round((sx - self.s0) / 0.25).astype(int), 0, len(bins) - 1)
+        prof, spread = np.full(len(bins), np.nan), []
+        low, high = prof.copy(), prof.copy()
+        for k in np.unique(b_id):
+            v = hv[b_id == k]
+            prof[k] = np.percentile(v, 85) if rec.get("raised") else np.median(v)
+            low[k], high[k] = np.percentile(v, 15), np.percentile(v, 85)
+            spread.append(np.percentile(v, 90) - np.percentile(v, 10))
+        ok = np.isfinite(prof)
+        if ok.sum() < 4:
+            raise GroundBuildError(f"stair pavement at {self.mean.round(1).tolist()}: too small for a profile")
+        prof = ndimage.uniform_filter1d(ndimage.median_filter(np.interp(bins, bins[ok], prof[ok]), 5, mode="nearest"), 3, mode="nearest") + lift
+        if rec.get("raised"):                               # level once it is up, until the road reaches it
+            prof = np.maximum.accumulate(prof)
+        self.cross_spread = float(np.median(spread))
+        grade = np.gradient(ndimage.uniform_filter1d(prof, 5, mode="nearest"), 0.25)
+        lab, n = ndimage.label(ndimage.binary_closing(np.pad(grade > STAIR_RUN_GRADE, 4), iterations=2)[4:-4])
+        p = lambda s: float(np.interp(s, bins, prof))
+        spans = [np.nonzero(lab == k)[0] for k in range(1, n + 1)]
+        # the survey may dip between two flights (a planter, a doorway); a stair that only climbs has a landing there
+        if len(spans) > 1 and any(prof[b[0]] < prof[min(a[-1] + 1, len(prof) - 1)] - DIP_MAX for a, b in zip(spans[:-1], spans[1:])):
+            a, b = spans[0][0], min(spans[-1][-1] + 2, len(prof))
+            prof[a:b] = isotonic_regression(prof[a:b]).x
+            grade = np.gradient(ndimage.uniform_filter1d(prof, 5, mode="nearest"), 0.25)
+            lab, n = ndimage.label(ndimage.binary_closing(np.pad(grade > STAIR_RUN_GRADE, 4), iterations=2)[4:-4])
+            spans = [np.nonzero(lab == k)[0] for k in range(1, n + 1)]
+        runs = []
+        for i in spans:
+            sa, sb = float(bins[i[0]]), float(bins[min(i[-1] + 1, len(bins) - 1)])
+            short = (p(sb) - p(sa)) / (RISER_MAX if rec.get("raised") else RISER_TARGET) * (STEP_GOING_SHORT if rec.get("raised") else STEP_GOING_MIN) - (sb - sa)
+            if rec.get("landing"):                          # a landing the photo shows needs its own metre
+                short += LANDING_MIN + 0.2
+            if short > 0:                                   # too steep to walk as surveyed: use part of the landings
+                sa, sb = max(sa - short / 2, self.s0 + 0.1), min(sb + short / 2, self.s1 - 0.1)
+            if p(sb) - p(sa) >= 1.5 * RISER_TARGET:
+                if runs and sa < runs[-1][1]:
+                    sa = runs[-1][1]
+                runs.append((sa, sb))
+        if rec.get("steps"):
+            runs = []
+        final = []
+        self.flights, knots = [], []                        # knots: the landings' own levels, replacing the profile inside a run
+        for sa, sb in runs:
+            first = len(self.flights), len(knots)
+            self._fill(sa, sb, p, bins, prof, rec, knots)
+            tight = min(q["min_going_m"] for q in self.flights[first[0]:])
+            if tight < STEP_GOING_SHORT:                    # the survey bunches the climb: more room for the flights that lack it
+                need = sum(q["risers"] for q in self.flights[first[0]:]) * STEP_GOING_MIN + (LANDING_MIN if len(self.flights) - first[0] > 1 else 0)
+                more = max(0.0, need - (sb - sa)) / 2
+                lo, hi = (max([r[1] for r in runs if r[1] <= sa] + [self.s0 + 0.1]), min([r[0] for r in runs if r[0] >= sb] + [self.s1 - 0.1]))
+                sa, sb = max(sa - more, lo), min(sb + more, hi)
+                sa, sb = max(lo, min(sa, sb - need)), min(hi, max(sb, sa + need))   # room left over at one end only
+                del self.flights[first[0]:], knots[first[1]:]
+                self._fill(sa, sb, p, bins, prof, rec, knots, fit=True)
+            final.append((sa, sb))
+        runs = final
+        if rec.get("steps"):
+            # one mapped flight: from the lower pavement's level to the upper one's, centred on the mapped line
+            low, high = (np.interp(bins, bins[ok], v[ok]) + lift for v in (low, high))
+            mid = float(np.mean(self.s_of(*np.array(rec["line"], float).T)))
+            half = rec["steps"] * STEP_GOING / 2
+            ya, yb = (float(np.median(v[(bins >= s - 0.4) & (bins <= s + 0.4)])) for v, s in ((low, mid - half - 0.2), (high, mid + half + 0.2)))
+            m = max(rec["steps"], int(math.ceil((yb - ya) / RISER_MAX - 1e-6)))
+            half, go = m * STEP_GOING / 2, STEP_GOING
+            sa, sb = mid - half, mid + half
+            self.flights.append({"s_a": sa, "s_b": sb, "y_a": ya, "y_b": yb, "risers": m, "riser_m": (yb - ya) / m,
+                                 "riser_s": [float(sa + (q + 0.5) * go) for q in range(m)], "min_going_m": go, "too_steep": False})
+            prof = np.where(bins < mid, np.minimum(low, ya), np.maximum(high, yb) if rec.get("raised") else high)
+            runs, knots = [(sa, sb)], [(sa, ya), (sb, yb)]
+        s_all, y_all = bins, prof
+        for sa, sb in runs:
+            keep = (s_all <= sa) | (s_all >= sb)
+            s_all, y_all = s_all[keep], y_all[keep]
+        if knots:
+            ks, ky = np.array(knots).T
+            order = np.argsort(np.r_[s_all, ks], kind="stable")
+            s_all, y_all = np.r_[s_all, ks][order], np.r_[y_all, ky][order]
+        self.ss, self.prof = s_all, y_all
+        self.joints = [round(float(s), 4) for s, _ in knots]
+        # over the last metre at each end the stair turns into the ordinary footway surface, so no lip is left
+        first, last = (self.flights[0]["s_a"], self.flights[-1]["s_b"]) if self.flights else (self.s1, self.s0)
+        self.blend = (min(1.0, max(0.05, first - self.s0)), min(1.0, max(0.05, self.s1 - last)))
+        self.joints += [self.s0 + self.blend[0], self.s1 - self.blend[1]]
+
+    def _fill(self, sa, sb, p, bins, prof, rec, knots, fit=False):
+        """Flights and landings for one run, sa to sb."""
+        rise, length = p(sb) - p(sa), sb - sa
+        for per in FLIGHT_RISERS:
+            K = max(1, int(round(rise / (per * RISER_TARGET))))
+            if length / K - rise / K / RISER_TARGET * STEP_GOING >= LANDING_MIN:
+                break
+        if rec.get("landing") and rise >= 4 * RISER_LOW:   # lower climbs have no room for two flights
+            K = max(K, 2)
+        s_fine = np.arange(sa, sb, 0.05)
+        h_fine = np.maximum.accumulate(np.interp(s_fine, bins, prof)) + np.arange(len(s_fine)) * 1e-7
+        at = np.interp(p(sa) + rise * np.arange(1, K) / K, h_fine, s_fine)
+        ends = [sa, *at.tolist(), sb]
+        if fit:                                             # flights too short for their steps take length from the others
+            part = np.diff(ends)
+            least = min(rise / K / RISER_TARGET * STEP_GOING_MIN, length / K)
+            spare = np.maximum(part - least, 0.0)
+            part = np.maximum(part, least) - spare * (np.maximum(least - part, 0.0).sum() / max(spare.sum(), 1e-9))
+            ends = [sa, *(sa + np.cumsum(part)[:-1]).tolist(), sb]
+        for k, (a, b) in enumerate(zip(ends[:-1], ends[1:])):
+            r = rise / K
+            # steps higher than the standard only where a raised stair has no room for more of them
+            target = RISER_MAX if rec.get("raised") and (b - a) < r / RISER_TARGET * STEP_GOING_MIN else RISER_TARGET
+            m = max(2, int(round(r / target)))
+            for _ in range(2):                          # the landings climb a little too, which can save a step
+                f = min(m * STEP_GOING, b - a)
+                if b - a - f < 0.6:                     # no room for a landing worth the name
+                    f = b - a
+                m = max(2, int(round((r - LANDING_SLOPE * (b - a - f)) / target)))
+            f = f if f == b - a else m * STEP_GOING
+            half = (b - a - f) / 2
+            y0 = p(sa) + k * r
+            ya, yb = y0 + LANDING_SLOPE * half, y0 + r - LANDING_SLOPE * half
+            m = max(2, int(round((yb - ya) / target)))
+            go = f / m
+            self.flights.append({"s_a": a + half, "s_b": b - half, "y_a": ya, "y_b": yb, "risers": m, "riser_m": (yb - ya) / m,
+                                 "riser_s": [float(a + half + (q + 0.5) * go) for q in range(m)], "min_going_m": float(go), "too_steep": bool(go < 0.22)})
+            knots += [(a + 1e-6, y0), (a + half, ya), (b - half, yb), (b - 1e-6, y0 + r)]
+
+    def footway_share(self, s):
+        """1 at the very ends, 0 from the blend length inward."""
+        return float(np.clip(max(1 - (s - self.s0) / self.blend[0], 1 - (self.s1 - s) / self.blend[1]), 0.0, 1.0))
+
+    def cuts(self):
+        """Also cut where one landing ends and the next begins, so each stays flat."""
+        return sorted(set(super().cuts()) | {s for s in self.joints if self.s0 < s < self.s1})
+
+
+def stair_stretches():
+    """[(file, record)] of every pavement stretch answered "stairs"."""
+    out = []
+    for p in sorted(STAIRS_DIR.glob("block_*.json")):
+        prev = None
+        for r in json.loads(p.read_text(encoding="utf-8"))["stretches"]:
+            if r.get("answer") == "stairs":                 # S01a, S01b, ... are pieces of one stretch: neighbours are one stair
+                if prev and len(r["id"]) == 4 and prev["id"][:3] == r["id"][:3] and ord(r["id"][3]) - ord(prev["id"][-1]) == 1:
+                    whole = unary_union([Polygon(prev["outline"]).buffer(0.1), Polygon(r["outline"]).buffer(0.1)])
+                    out.pop()
+                    r = dict(r, id=prev["id"] + "-" + r["id"][3], rail_spans=prev.get("rail_spans", []) + _rail_spans(r), outline=[list(c) for c in max(_polys(whole), key=lambda q: q.area).exterior.coords[:-1]])
+                r.setdefault("rail_spans", _rail_spans(r))
+                out.append((p, r))
+                prev = r
+            else:
+                prev = None
+    return out
+
+
+def _rail_spans(r):
+    """[[side, [the section's two ends in xz]]]: a joined stretch has railings only on the sections whose photo shows them."""
+    u = np.array(r["uphill"], float) / np.hypot(*r["uphill"])
+    c, h = np.array([r["center"][0], r["center"][2]]), r["length_m"] / 2
+    return [[side, [(c - u * h).tolist(), (c + u * (h + r.get("walkway_m", 0))).tolist()]] for side in r.get("rails", [])]
+
+
+def stair_need(r):
+    """Length in m that standard steps need for the climb, with the landing the photo shows."""
+    return r["rise_m"] / RISER_TARGET * STEP_GOING_MIN + (LANDING_MIN + 0.2 if r.get("landing") else 0.0)
+
+
+def stair_rect(r):
+    """The stretch's oriented rectangle, with room for its ends and the half metre the finder leaves out at each side."""
+    u = np.array(r["uphill"], float) / np.hypot(*r["uphill"])
+    t = np.array([-u[1], u[0]])
+    if r.get("line"):                                       # placed by a mapped step path instead of the steep patch
+        q, w = np.array(r["line"], float), r["line_width_m"] / 2
+        s, a, e = q @ u, np.array([-w, w]) + (q @ t).mean(), STAIR_END
+    else:
+        q = np.array(r["outline"], float)
+        s, a, e = q @ u, (q @ t) + 0.0, STAIR_END - 0.5
+        e = max(e, (stair_need(r) - r["length_m"]) / 2 + 0.3)   # the survey draws a steep stair shorter than its steps need
+        side = 3.0 if r.get("raised") else 1.0              # a raised walkway is level over its whole width
+        a = np.array([a.min() - side, a.max() + side])
+        s = np.r_[s, s.max() + r.get("walkway_m", 0)]
+    return Polygon([u * i + t * j for i, j in ((s.min() - e, a.min()), (s.max() + e, a.min()), (s.max() + e, a.max()), (s.min() - e, a.max()))]), u
+
+
+def own_strip(g, r, u):
+    """The band across which the stair itself runs: the pavement's usual width along the middle of the stretch. Where the shape
+    opens out at an end (a lane meeting the street's pavement) the steps keep that width."""
+    t, q = np.array([-u[1], u[0]]), np.array(r["outline"], float)
+    s = q @ u
+    lo, hi, mid = [], [], (q @ t).min() / 2 + (q @ t).max() / 2
+    for v in np.linspace(s.min() + 0.2 * np.ptp(s), s.max() - 0.2 * np.ptp(s), 9):
+        c = u * v
+        cut = [k for k in shapely.get_parts(g.intersection(LineString([c + t * (mid - 40), c + t * (mid + 40)]))) if k.length > 0.2]
+        if cut:
+            k = shapely.get_coordinates(min(cut, key=lambda k: abs(shapely.get_coordinates(k).mean(0) @ t - mid))) @ t
+            lo.append(k.min())
+            hi.append(k.max())
+    if not lo:
+        return g
+    a, b, s0, s1 = np.median(lo) - 0.3, np.median(hi) + 0.3, s.min() - 20, s.max() + 20
+    return Polygon([u * i + t * j for i, j in ((s0, a), (s1, a), (s1, b), (s0, b))])
+
+
+def paving_fixes():
+    """{official shape id: PAVER_TYPE} where the photo shows the shape paved like its neighbour although the map says otherwise."""
+    return {k: v for p in sorted(STAIRS_DIR.glob("block_*.json")) for k, v in json.loads(p.read_text(encoding="utf-8")).get("paving", {}).items()}
+
+
+def stair_regions(near):
+    """[{poly, axis, rec, file}] for the stretches that reach `near`. Taken from the whole-city polygons, so every
+    tile that shares a stretch builds the same stair. Where two overlap, the smaller one keeps the ground."""
+    out, store, reach = [], polystore(), near.buffer(60)
+    for p, r in stair_stretches():
+        rect, u = stair_rect(r)
+        if not rect.intersects(reach):
+            continue
+        g = unary_union([f["poly"] for f in store.resolve(store.query(rect)) if f["role"] == 2]).buffer(0.01).buffer(-0.01).intersection(rect)
+        aim = LineString(r["line"]) if r.get("line") else Polygon(r["outline"])
+        if not r.get("line") and not r.get("raised"):
+            g = g.intersection(own_strip(g, r, u))
+        parts = [q for q in _polys(g) if q.intersects(aim)]
+        if not parts:
+            raise GroundBuildError(f"{p.name} {r['id']}: no footway polygon under this stair")
+        out.append({"poly": max(parts, key=lambda q: q.intersection(aim.buffer(0.1)).area), "axis": u, "rec": r, "file": p})
+    whole = [s["poly"] for s in out]
+    for s, g in zip(out, whole):
+        smaller = [q for q in whole if q is not g and q.area < g.area and q.intersection(g).area > 0.01]
+        if smaller:
+            s["poly"] = max(_polys(g.difference(unary_union(smaller))) or [g], key=lambda q: q.area)
+    return [s for s in out if s["poly"].intersects(near)]
+
+
 # ---------------------------------------------------------------------------------------------
 # Inputs: whole-city polygons, site files, hashes
 # ---------------------------------------------------------------------------------------------
@@ -437,6 +712,7 @@ FACTS_DIR = ROOT / "tools/cache/ground_facts"
 # 9 PTI footway, 24 car park footway, islands 13, 31, 32), 6 lane / stair, 7 run-in (vehicle crossing
 # ramping from the carriageway up to the footway).
 ROLE = {1: 1, 8: 1, 23: 1, 2: 2, 3: 2, 5: 2, 9: 2, 24: 2, 13: 2, 31: 2, 32: 2, 7: 7, 6: 6}
+ROLE_STAIR = 60    # a stretch of footway built as a stair (StairPavement)
 ISLANDS = (13, 31, 32)
 RUNIN_RAMP = 1.0   # m from the carriageway edge over which a run-in rises by the kerb height
 # overlap priority (lower wins, then earlier in the file): carriageway-like, run-in, footway-like, lane
@@ -481,6 +757,9 @@ class PolyStore:
                 g = g.buffer(0)
                 self.items.append({"ft": ft, "paver": str(pr.get("PAVER_TYPE") or ""), "sur": int(pr.get("SUR_TYPE_1") or 0),
                                    "uid": pr.get("PG_UID"), "geom": g, "raw": f})
+        for g in gap_fills():      # pavement the map leaves out, last in the file so every mapped polygon keeps its ground
+            self.items.append({"ft": g["ft"], "paver": g["paver"], "sur": 0, "uid": g["uid"], "geom": g["geom"],
+                               "raw": {"properties": {"uid": g["uid"], "ft": g["ft"], "paver": g["paver"]}, "geometry": g["geom"].wkt}})
         self.tree = shapely.STRtree([it["geom"] for it in self.items])
 
     def query(self, geom) -> list[int]:
@@ -685,12 +964,16 @@ def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stai
     for fn in CODE_FILES:
         h.update(fn.encode() + (here / fn).read_bytes())
     h.update(json.dumps({"margin": margin, "kerb_height": kerb_height, "stair_grade": stair_grade,
-                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity()}, sort_keys=True).encode())
+                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity(), "datum": DATUM}, sort_keys=True).encode())
     window = unary_union([area.buffer(KERB_DIST_CAP)] + [b for _, b in sites])
     for i in store.query(window):
         h.update(store.raw_json(i))
     for p, _ in sites:
         h.update(str(p.relative_to(ROOT)).encode() + p.read_bytes())
+    here = {store.items[i]["uid"] for i in store.query(area)}
+    h.update(json.dumps(sorted((k, v) for k, v in paving_fixes().items() if k in here)).encode())
+    for s in stair_regions(box(*tile_rect(name)).buffer(0.5)):
+        h.update(json.dumps([s["file"].name, s["rec"]], sort_keys=True).encode() + s["poly"].wkb)
     d = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
     h.update(json.dumps(d["tram_route"], sort_keys=True).encode())   # the tram fill follows this line
     if STREET_LAYOUT.exists():
@@ -799,13 +1082,17 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             x1r, z1r = max(x1r, b[2] + 4), max(z1r, b[3] + 4)
         x0r, z0r = math.floor(x0r / 0.25) * 0.25, math.floor(z0r / 0.25) * 0.25
         x1r, z1r = math.ceil(x1r / 0.25) * 0.25, math.ceil(z1r / 0.25) * 0.25
+        stairs = stair_regions(tile_buf)
+        for b in [s["poly"].bounds for s in stairs]:
+            x0r, z0r = min(x0r, math.floor(b[0] - 4)), min(z0r, math.floor(b[1] - 4))
+            x1r, z1r = max(x1r, math.ceil(b[2] + 4)), max(z1r, math.ceil(b[3] + 4))
         if max(x1r - x0r, z1r - z0r) > 400.0:
             raise GroundBuildError(f"{name}: survey raster {x1r - x0r:.0f} x {z1r - z0r:.0f} m needed to hold "
                                    f"every lane polygon and site in full exceeds the 400 m cap")
     ns.raster_rect = (x0r, z0r, x1r, z1r)
     print(f"survey raster for {ns.raster_rect} ...", flush=True)
     try:
-        R = SurveyRaster(ns.raster_rect, res=0.25)
+        R = SurveyRaster(ns.raster_rect, res=0.25, **({"datum": (0.0, 0.0)} if legacy else {}))
     except SystemExit as e:
         raise GroundBuildError(f"{name}: {e}") from None
     X, Z = R.node_xz()
@@ -847,6 +1134,30 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             inz = shapely.contains_xy(zone, xs, zs)
             ys = np.where(inz, s.zone_y(xs, zs) + LIFT + kerb_height, ys)
         return ys
+
+    if not legacy:
+        fixes = paving_fixes()
+        feats = [dict(f, paver=fixes[f["uid"]]) if f["uid"] in fixes else f for f in feats]
+    # ---- stair pavements: cut out of the footway after it was smoothed, so the rest is unchanged ----
+    if not legacy and stairs:
+        cut = unary_union([s["poly"] for s in stairs])
+        kept = [dict(f, poly=p) for f in feats if f["role"] == 2 and f["poly"].intersects(cut) for p in _polys(f["poly"].difference(cut).buffer(0)) if p.area >= 0.05]
+        parts, taken = [], []
+        for s in sorted(stairs, key=lambda s: s["poly"].area):  # a short mapped flight wins over the longer stretch round it
+            if taken:
+                rest = _polys(s["poly"].difference(unary_union(taken)))
+                if not rest:
+                    continue
+                s["poly"] = max(rest, key=lambda q: q.area)
+            taken.append(s["poly"])
+            # paving of the footway it lies in; site features and roads keep their own ground
+            under = [f for f in feats if f["role"] == 2 and f["poly"].intersects(s["poly"])]
+            own = unary_union([f["poly"] for f in under]).buffer(0.01).buffer(-0.01).intersection(s["poly"]) if under else None
+            for p in _polys(own) if own is not None else []:
+                if p.area >= 0.05:
+                    host = max(under, key=lambda f: f["poly"].intersection(p).area)
+                    parts.append(dict(host, poly=p, role=ROLE_STAIR, stair=s))
+        feats = [f for f in feats if not (f["role"] == 2 and f["poly"].intersects(cut))] + kept + parts
 
     mesh = Mesh(MAT_COLORS)
     ns.mesh = mesh
@@ -891,6 +1202,72 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             if mat == "retaining_concrete":
                 stats["retaining_wall_m"] += math.hypot(b[0] - a[0], b[1] - a[1])
 
+    def side_walls(tris3d):
+        """A stair's treads and landings can lie below the natural ground beside them, which has no edge faces of
+        its own: close that gap up to the ground."""
+        tris_xz = [[(p[0], p[2]) for p in t] for t in tris3d]
+        ykey = lambda *t: frozenset((round(p[0] * 1000), round(p[1] * 1000)) for p in t)
+        level = {ykey(*[(p[0], p[2]) for p in t]): {ykey((p[0], p[2])): p[1] for p in t} for t in tris3d}
+        for a, b, c in _boundary_edges(tris_xz):
+            y = level[ykey(a, b, c)]                          # the triangle's own heights: a tread, not the riser above it
+            ya, yb = y[ykey(a)], y[ykey(b)]
+            L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+            nx, nz = -(b[1] - a[1]) / L, (b[0] - a[0]) / L
+            if (c[0] - a[0]) * nx + (c[1] - a[1]) * nz < 0:   # n points into the stair
+                nx, nz = -nx, -nz
+            if paved_all.contains(shapely.Point((a[0] + b[0]) / 2 - 0.05 * nx, (a[1] + b[1]) / 2 - 0.05 * nz)):
+                continue                                      # another pavement: it brings its own edge face
+            ga, gb = (float(np.nanmax(R.sample(q[0] - nx * np.array([0, 0.15]), q[1] - nz * np.array([0, 0.15])))) + 0.03 for q in (a, b))
+            if max(ga - ya, gb - yb) > 0.03:
+                mesh.wall("retaining_concrete", a, b, max(ga, ya), max(gb, yb), ya, yb, nx, nz)
+
+    def stair_rails(lm, stair, part):
+        """Galvanised railings with upright bars on the sides the photo shows them: "left" and "right" looking uphill, along
+        the stair and the raised walkway it leads to; "centre" on the flights only. Their form is a rule, not a measurement."""
+        from site_features import SiteFeatures
+        poly, u, t = stair["poly"], lm.ax, np.array([-lm.ax[1], lm.ax[0]])
+
+        def across(s):
+            c = lm.mean + u * s
+            g = poly.intersection(LineString([c - t * 30, c + t * 30]))
+            v = [(np.array(q) - lm.mean) @ t for q in shapely.get_coordinates(g)]
+            return (min(v), max(v)) if v else None
+
+        def level(s):                                          # the line through the nosings, not each tread
+            f = lm.flight_at(s)
+            return f["y_a"] + (f["y_b"] - f["y_a"]) * (s - f["s_a"]) / (f["s_b"] - f["s_a"]) if f else float(lm.ramp_y(s))
+        cls, mesh.cur = mesh.cur, CLS_SITE
+        for side, ends in stair["rec"].get("rail_spans", []):
+            lo, hi = np.clip(sorted(float(lm.s_of(*e)) for e in ends), lm.s0 + 0.1, lm.s1 - 0.1)
+            spans = [(max(lo, f["s_a"] - 0.3), min(hi, f["s_b"] + 0.3)) for f in lm.flights] if side == "centre" else [(lo, hi)]
+            for a, b in spans:
+                if b - a < 0.6:
+                    continue
+                knots = sorted({a, b} | {float(v) for f in lm.flights for v in (f["s_a"], f["s_b"]) if a + 0.2 < v < b - 0.2})
+                pts = [v for k0, k1 in zip(knots[:-1], knots[1:]) for v in np.linspace(k0, k1, max(1, math.ceil((k1 - k0) / RAIL_POST)) + 1)[:-1]] + [b]
+                at = {}
+                for s in pts:
+                    w = across(s)
+                    if w:
+                        c = lm.mean + u * s + t * (sum(w) / 2 if side == "centre" else w[0] + 0.1 if side == "left" else w[1] - 0.1)
+                        at[s] = (float(c[0]), level(s), float(c[1]))
+                bar = lambda p, q, w: SiteFeatures._box(mesh, "rail_galvanised", p, q, w)
+                up = lambda p, h: (p[0], p[1] + h, p[2])
+                for s, p in at.items():
+                    if part.buffer(0.3).contains(shapely.Point(p[0], p[2])) and (win_box is None or win_box.contains(shapely.Point(p[0], p[2]))):
+                        bar(up(p, -0.18), up(p, RAIL_H), 0.05)
+                for (s0, p), (s1, q) in zip(list(at.items())[:-1], list(at.items())[1:]):
+                    mid = shapely.Point((p[0] + q[0]) / 2, (p[2] + q[2]) / 2)
+                    if s1 - s0 > RAIL_POST + 0.1 or not part.buffer(0.3).contains(mid) or (win_box is not None and not win_box.contains(mid)):
+                        continue
+                    bar(up(p, RAIL_H), up(q, RAIL_H), 0.05)
+                    bar(up(p, 0.12), up(q, 0.12), 0.035)
+                    for k in range(1, int((s1 - s0) / RAIL_BAR)):
+                        m = [p[i] + (q[i] - p[i]) * k * RAIL_BAR / (s1 - s0) for i in range(3)]
+                        bar(up(m, 0.12), up(m, RAIL_H), 0.018)
+        mesh.cur = cls
+
+    paved_all = unary_union([f["poly"] for f in feats] + ([site_fp] if site_fp is not None else [])) if not legacy and stairs else None
     cw_all = unary_union([f["poly"] for f in feats if f["role"] == 1]) if any(f["role"] == 1 for f in feats) else None
     fw_all = unary_union([f["poly"] for f in feats if f["role"] == 2]) if any(f["role"] == 2 for f in feats) else None
 
@@ -951,14 +1328,19 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
                 stats.get("carriageway" if carriage else "runin" if role == 7 else "footway", 0) + 1
             continue
 
-        # ---- lane / stair -----------------------------------------------------------------
-        lm = LaneModel(poly, R, X, Z, LIFT + kerb_height, stair_grade)
+        # ---- lane / stair / stair pavement ------------------------------------------------
+        ramp_mat, ramp_cls = "lane_concrete", CLS_LANE
+        if role == ROLE_STAIR:
+            lm = StairPavement(fe["stair"]["poly"], fe["stair"]["axis"], R, X, Z, LIFT + kerb_height, fe["stair"]["rec"])
+            ramp_mat, ramp_cls = "fw_clay_brick" if fe["paver"] == "C" else "fw_stone_slab", CLS_FOOTWAY
+        else:
+            lm = LaneModel(poly, R, X, Z, LIFT + kerb_height, stair_grade)
         stats["lane"] += 1
         if lm.flights:
             stats["stair_polys"] += 1
             stats["flights"] += len(lm.flights)
             stats["risers"] += sum(f["risers"] for f in lm.flights)
-        lanes_meta.append({"pg_uid": fe["uid"], "area_m2": round(poly.area, 1),
+        lanes_meta.append({"pg_uid": fe["uid"], **({"stair_pavement": f"{fe['stair']['file'].stem} {fe['stair']['rec']['id']}"} if role == ROLE_STAIR else {}), "area_m2": round(poly.area, 1),
                            "walk_range_m": [round(float(lm.prof.min()), 2), round(float(lm.prof.max()), 2)],
                            "cross_spread_m": round(lm.cross_spread, 2),
                            "flights": [{k: (round(v, 3) if isinstance(v, float) else [round(r, 3) for r in v] if isinstance(v, list) else v)
@@ -988,11 +1370,16 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
                         mesh.tri("stairs_granite", *tri)
                     else:
                         tri = [(p[0], float(lm.ramp_y(lm.s_of(*p))), p[1]) for p in t]
-                        mesh.cur = CLS_LANE
-                        mesh.tri("lane_concrete", *tri)
+                        if role == ROLE_STAIR:
+                            w = [lm.footway_share(float(lm.s_of(*p))) for p in t]
+                            if max(w) > 0:
+                                fy = footway_y([p[0] for p in t], [p[1] for p in t])
+                                tri = [(q[0], q[1] + k * (float(y) - q[1]), q[2]) for q, k, y in zip(tri, w, fy)]
+                        mesh.cur = ramp_cls
+                        mesh.tri(ramp_mat, *tri)
                     tris3d.append(tri)
         # risers / level changes at each cut, across the polygon's width
-        mesh.cur = CLS_LANE
+        mesh.cur = ramp_cls
         for s in cuts:
             y_lo, y_hi = lm.y_at(s - 1e-3), lm.y_at(s + 1e-3)
             if abs(y_hi - y_lo) < 0.01:
@@ -1011,6 +1398,9 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
                 if len(cs) >= 2:
                     mesh.wall("riser_shadow", cs[0], cs[-1], top, top, bot, bot, ox, oz)
         edge_faces(tris3d, 6)
+        if role == ROLE_STAIR:
+            side_walls(tris3d)
+            stair_rails(lm, fe["stair"], poly)
 
     site_stats_list = []
     mesh.cur = CLS_SITE

@@ -22,8 +22,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from landsd_index import SHEETS  # noqa: E402
 from landsd_terrain import affine, projection, read_accessor, sheet_tile, ensure_extracted  # noqa: E402
 
+from placements import DATUM  # noqa: E402
+
 SPIKE_MAX_EDGE_M = 6.0   # longest triangle edge at a vertex that may take the despiked height
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def survey_affine(datum=DATUM):
+    """Survey grid (E, N) -> game (x, z) on the same grid as the pavements, road markings and buildings. landsd_index.py uses a
+    rounded map conversion that puts the survey DATUM too far west and north; every reader of the survey ground goes through here."""
+    A = affine(projection())
+    return lambda e, n: np.asarray(A(e, n), float) + np.asarray(datum, float)
 
 
 def _sheet_triangles(sheet: str, A, rect):
@@ -101,13 +110,15 @@ def clip_to_convex(tri, th, poly):
 class SurveyRaster:
     """Survey ground heights on nodes x0 + i*res, z0 + j*res covering rect = (x0, z0, x1, z1)."""
 
-    def __init__(self, rect, res: float = 0.25):
+    def __init__(self, rect, res: float = 0.25, datum=DATUM):
+        """`datum`: (0, 0) only for the old block_-1_1 files (--legacy), which were built before the correction."""
+        self.A = survey_affine(datum)
         self.x0, self.z0 = float(rect[0]), float(rect[1])
         self.res = res
         self.nx = int(np.ceil((rect[2] - rect[0]) / res)) + 1
         self.nz = int(np.ceil((rect[3] - rect[1]) / res)) + 1
         self.h = np.full((self.nz, self.nx), np.nan, dtype=np.float64)
-        A = affine(projection())
+        A = self.A
         n_tris = 0
         self._sheets = []               # (sheet, tri, th) as read, for owned_triangles()
         for sheet in SHEETS:
@@ -195,7 +206,7 @@ class SurveyRaster:
         covered twice; a spot inside a sheet's rectangle that its data does not reach stays a hole.
         Vertex heights are the triangles' own, except at vertices on nodes _despike flattened, which take the
         despiked raster value. Returns (tri (n, 3, 2), height (n, 3))."""
-        A = affine(projection())
+        A = self.A
         all_t, all_h = [], []
         for sheet, tri, th in self._sheets:
             t, h = clip_to_convex(tri, th, _sheet_polygon(sheet, A))

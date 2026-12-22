@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pass/fail checks for the stage 1 city ground (docs/CITY_GROUND_STAGE1.md).
 
-Checks: data, clip, coverage, overlap, survey, seams, facts, budget. Tolerances are part of
+Checks: data, clip, coverage, overlap, survey, seams, facts, budget, tram, stairs. Tolerances are part of
 the spec: do not change them to make a tile pass; report the tile instead.
 
 Usage:
@@ -26,6 +26,7 @@ from shapely.geometry import box, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gap_fills import gap_fills  # noqa: E402
 from ground_facts import CLS, TILE, tile_rect  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,11 +35,14 @@ LEGACY_DIR = ROOT / "assets/city/csdi_roads"
 FACTS_DIR = ROOT / "tools/cache/ground_facts"
 CITY_GJ = ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson"
 TILES_JSON = ROOT / "tools/source/city/ground_tiles.json"
-CHECKS = ("data", "clip", "coverage", "overlap", "survey", "seams", "facts", "budget", "tram")
+CHECKS = ("data", "clip", "coverage", "overlap", "survey", "seams", "facts", "budget", "tram", "stairs")
 
 # ---- tolerances (spec) --------------------------------------------------------------------------
 DATA_NEAR_M, DATA_MIN_FRAC = 4.0, 0.95
 CLIP_TOL = 0.01
+STAIR_REACH = 1.3              # m a stair may reach past the recorded steep patch (its ends and sides)
+STEP_RISER, STEP_GOING = (0.10, 0.20), 0.25   # m, steps a person can walk
+HOLE_MAX = 1.0                 # m2, largest patch of pavement without a surface
 COVERAGE_MIN, OVERLAP_MAX, EDGE_ERODE = 0.99, 0.005, 0.3
 # Ground is meshed on a 1 m grid, so it departs from the 0.25 m survey on slopes and walls
 # (block_-1_1 baseline: p95 0.066 m); the median catches a systematic offset.
@@ -99,6 +103,7 @@ def pavement_polys():
             if ft not in ROLE:
                 raise SystemExit(f"unknown FEAT_TYPE {ft} in {pr.get('PG_UID')}: add it to ROLE")
             out.append((ROLE[ft], g.buffer(0)))
+    out += [(ROLE[g["ft"]], g["geom"]) for g in gap_fills()]
     _POLYS = out
     return out
 
@@ -115,10 +120,11 @@ def tri_up(tris):
     return np.abs(n[:, 1]) > MIN_UP * np.maximum(ln, 1e-12)
 
 
-def raster_top(tris, x0, z0, nx, nz, res):
-    """Highest walkable (up-facing) triangle surface at nodes x0 + i*res, z0 + j*res; NaN where none."""
+def raster_top(tris, x0, z0, nx, nz, res, steep=False):
+    """Highest walkable (up-facing) triangle surface at nodes x0 + i*res, z0 + j*res; NaN where none.
+    `steep` also counts surfaces too steep to walk on."""
     h = np.full(nz * nx, -np.inf)
-    t = tris[tri_up(tris)] if len(tris) else tris
+    t = tris[tri_up(tris)] if len(tris) and not steep else tris
     if len(t):
         xz = t[:, :, [0, 2]]
         lo = np.maximum(np.floor((xz.min(1) - [x0, z0]) / res).astype(np.int64), 0)
@@ -335,7 +341,7 @@ def _masks(rect, X, Z):
     return m_inner, cwf
 
 
-def check_cov_overlap(rect, road_top, ground_top, m_inner, holes):
+def check_cov_overlap(rect, road_top, ground_top, m_inner, holes, roads):
     no_survey = int((m_inner & holes).sum())
     m_inner = m_inner & ~holes  # where the survey has no data, see T4 (sheet and sea edges)
     n = int(m_inner.sum())
@@ -344,7 +350,18 @@ def check_cov_overlap(rect, road_top, ground_top, m_inner, holes):
         return skip, skip
     cov = float((~np.isnan(road_top[m_inner])).mean())
     ovl = float((~np.isnan(ground_top[m_inner])).mean())
-    return ({"status": "pass" if cov >= COVERAGE_MIN else "fail", "covered_fraction": round(cov, 4), "nodes": n,
+    # a share of the tile hides a single hole, so the largest bare patch counts on its own
+    # (`steep`: pavement is there, but the survey drops through it like a wall)
+    from scipy import ndimage
+
+    def largest(m):
+        lab, k = ndimage.label(m)
+        return float(np.bincount(lab.ravel())[1:].max() * RES * RES) if k else 0.0
+    bare = m_inner & np.isnan(road_top)
+    big = steep = largest(bare)
+    if big >= HOLE_MAX:
+        big = largest(bare & np.isnan(raster_top(roads, rect[0], rect[1], road_top.shape[1], road_top.shape[0], RES, steep=True)))
+    return ({"status": "pass" if cov >= COVERAGE_MIN and big < HOLE_MAX else "fail", "covered_fraction": round(cov, 4), "largest_hole_m2": round(big, 2), "largest_steep_patch_m2": round(steep, 2) if steep > big else 0.0, "nodes": n,
              "pavement_nodes_without_survey": no_survey},
             {"status": "pass" if ovl <= OVERLAP_MAX else "fail", "ground_on_pavement_fraction": round(ovl, 4)})
 
@@ -406,13 +423,84 @@ def check_facts(tile, rect, road_top, ground_top, holes):
     if not bnd.is_empty:
         edge = shapely.dwithin(shapely.points(pts_x, pts_z), bnd, res)
     hole = holes[jj * step, ii * step]
-    agree = ((got == expect) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8))
+    on_stair = shapely.contains_xy(stair_area(rect)[0], pts_x, pts_z)  # footway recorded as a stair
+    agree = ((got == expect) | ((expect == 2) & (got == 7) & on_stair) | ((expect == 6) & np.isin(got, (7, 8))) | (np.isin(expect, (0, 2)) & (got == 8))
              | ((expect == 0) & (got == 255) & hole) | edge
              # tramway fill (T5c): carriageway where no polygon was mapped, only along the tram line
              | ((expect == 0) & (got == 1) & near_tram(pts_x, pts_z)))
     frac_c = float(agree.mean())
     ok = frac_h >= FACTS_MIN_FRAC and frac_c >= FACTS_MIN_FRAC
     return {"status": "pass" if ok else "fail", "height_within_tol": round(frac_h, 4), "cls_agree": round(frac_c, 4)}
+
+
+def stair_area(rect):
+    """(area where a pavement may be a stair, [(block, record)] of the answered stretches that reach the tile)."""
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
+    tile_box, ok, recs = shapely.box(*rect), [], []
+    for p in sorted((ROOT / "tools/source/city/stairs").glob("block_*.json")):
+        for r in json.loads(p.read_text(encoding="utf-8"))["stretches"]:
+            g = LineString(r["line"]).buffer(r["line_width_m"] / 2) if r.get("line") else Polygon(r["outline"])
+            if g.distance(tile_box) > 5:
+                continue
+            recs.append((p.stem, r, g))
+            if r.get("answer") == "stairs":                  # a stair is straight: its rectangle square to the climb
+                u = np.array(r["uphill"], float) / np.hypot(*r["uphill"])
+                t, q = np.array([-u[1], u[0]]), np.array(g.exterior.coords)
+                s, a = q @ u, q @ t
+                # room for its steps where the survey draws it too short, and for the recorded walkway above a raised stair
+                e = max(STAIR_REACH, (r["rise_m"] / 0.15 * 0.30 + 1.2 - r["length_m"]) / 2 + 1.0)
+                w, on = (3.5 if r.get("raised") else STAIR_REACH), r.get("walkway_m", 0)
+                ok.append(Polygon([u * i + t * j for i, j in ((s.min() - e, a.min() - w), (s.max() + e + on, a.min() - w), (s.max() + e + on, a.max() + w), (s.min() - e, a.max() + w))]))
+    return unary_union(ok) if ok else Polygon(), recs
+
+
+def check_stairs(tile, rect):
+    """Pavement stairs stand where the record says "stairs" and nowhere else, climb what the survey climbs, and
+    have steps a person can walk."""
+    allowed, recs = stair_area(rect)
+    p, m = FACTS_DIR / f"{tile}.npz", GROUND_DIR / f"{tile}_meta.json"
+    if not p.exists() or not m.exists():
+        return {"status": "fail", "reason": "tile not built"}
+    f = np.load(p)
+    H, C = f["height"], f["cls"]
+    X, Z = np.meshgrid(rect[0] + np.arange(H.shape[1]) * float(f["res"]), rect[1] + np.arange(H.shape[0]) * float(f["res"]))
+    st, bad, seen = C == 7, [], 0
+    foot = polys_in(rect, (2,)).buffer(-0.3).difference(polys_in(rect, (6,)).buffer(0.3))
+    stray = st & shapely.contains_xy(foot, X, Z) & ~shapely.contains_xy(allowed, X, Z)
+    if stray.sum() * float(f["res"]) ** 2 > 1.0:
+        bad.append(f"{stray.sum() * float(f['res']) ** 2:.1f} m2 of steps on pavement that is not recorded as a stair")
+    tile_box = shapely.box(*rect)
+    for block, r, g in recs:
+        inside = shapely.contains_xy(g.buffer(0.25), X, Z)
+        if r.get("answer") != "stairs" or g.intersection(tile_box).area < 0.6 * g.area or inside.sum() < 4:
+            continue
+        seen += 1
+        if not (st & inside).any():
+            bad.append(f"{block} {r['id']}: recorded as a stair, but no steps are built")
+            continue
+        h = H[inside]
+        climb = float(np.nanpercentile(h, 98) - np.nanpercentile(h, 2))
+        if climb < 0.6 * r["rise_m"]:
+            bad.append(f"{block} {r['id']}: climbs {climb:.1f} m, the survey {r['rise_m']:.1f} m")
+    by_id = {f"{b} {r['id']}": r for b, r, _ in recs}
+    for lane in json.loads(m.read_text(encoding="utf-8")).get("lanes", []):
+        if "stair_pavement" in lane:
+            name, fl = lane["stair_pavement"], lane["flights"]
+            r = by_id.get(name, {})
+            for q0, q1 in zip(fl[:-1], fl[1:]):
+                if q1["y_a"] < q0["y_b"] - 0.05:
+                    bad.append(f"{name}: drops {q0['y_b'] - q1['y_a']:.2f} m between two flights")
+            if r.get("steps") and not (len(fl) == 1 and r["steps"] <= fl[0]["risers"] <= r["steps"] + 2):
+                bad.append(f"{name}: mapped as one flight of {r['steps']} steps, built as {[q['risers'] for q in fl]}")
+            if r.get("landing") and len(fl) < 2:
+                bad.append(f"{name}: the photo shows a landing, none is built")
+            for q in lane["flights"]:
+                if not (STEP_RISER[0] <= q["riser_m"] <= STEP_RISER[1] and q["min_going_m"] >= STEP_GOING):
+                    bad.append(f"{lane['stair_pavement']}: steps of {q['riser_m']:.2f} x {q['min_going_m']:.2f} m")
+    if not seen and not bad and not any("stair_pavement" in q for q in json.loads(m.read_text(encoding="utf-8")).get("lanes", [])):
+        return {"status": "skip", "reason": "no pavement stairs recorded here"}
+    return {"status": "fail" if bad else "pass", "stairs": seen, **({"reason": "; ".join(bad)} if bad else {})}
 
 
 def check_budget(mesh):
@@ -439,6 +527,8 @@ def check_tile(tile, checks, legacy):
         res["clip"] = check_clip(tile, rect, mesh)
     if "budget" in checks and not legacy:
         res["budget"] = check_budget(mesh)
+    if "stairs" in checks and not legacy:
+        res["stairs"] = check_stairs(tile, rect)
     if "tram" in checks:
         res["tram"] = check_tram(rect, mesh)
     if any(c in checks for c in ("coverage", "overlap", "survey", "facts")):
@@ -448,11 +538,11 @@ def check_tile(tile, checks, legacy):
         m_inner, cwf = _masks(rect, X, Z)
         from survey_surface import SurveyRaster
         try:
-            R = SurveyRaster(rect, res=RES)
+            R = SurveyRaster(rect, res=RES, **({"datum": (0.0, 0.0)} if legacy else {}))
             S, holes = R.h[:nz, :nx], R.holes[:nz, :nx]
         except SystemExit:
             S, holes = None, np.ones((nz, nx), bool)
-        cov, ovl = check_cov_overlap(rect, road_top, ground_top, m_inner, holes)
+        cov, ovl = check_cov_overlap(rect, road_top, ground_top, m_inner, holes, mesh["Roads"])
         if "coverage" in checks:
             res["coverage"] = cov
         if "overlap" in checks:

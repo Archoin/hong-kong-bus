@@ -1,0 +1,153 @@
+{
+ "block": "block_15_3",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    1520.0,
+    6.3,
+    392.2
+   ],
+   "uphill": [
+    -0.084,
+    -0.996
+   ],
+   "length_m": 5.5,
+   "width_m": 1.6,
+   "rise_m": 2.6,
+   "grade": 0.61,
+   "uneven_m": 0.2,
+   "outline": [
+    [
+     1520.2,
+     388.8
+    ],
+    [
+     1518.8,
+     390.2
+    ],
+    [
+     1518.8,
+     393.2
+    ],
+    [
+     1518.3,
+     393.6
+    ],
+    [
+     1518.3,
+     394.9
+    ],
+    [
+     1520.9,
+     395.2
+    ],
+    [
+     1521.7,
+     389.6
+    ],
+    [
+     1521.0,
+     388.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "underpass ceiling and planter wall hide the stretch",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 4.0
+    },
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 9.8
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    1521.5,
+    6.6,
+    399.8
+   ],
+   "uphill": [
+    0.236,
+    0.972
+   ],
+   "length_m": 5.2,
+   "width_m": 2.0,
+   "rise_m": 3.2,
+   "grade": 0.81,
+   "uneven_m": 0.24,
+   "outline": [
+    [
+     1518.8,
+     398.4
+    ],
+    [
+     1519.8,
+     399.5
+    ],
+    [
+     1520.0,
+     401.7
+    ],
+    [
+     1521.2,
+     402.2
+    ],
+    [
+     1524.2,
+     402.0
+    ],
+    [
+     1524.2,
+     400.6
+    ],
+    [
+     1523.2,
+     399.8
+    ],
+    [
+     1523.2,
+     398.5
+    ],
+    [
+     1522.2,
+     398.2
+    ],
+    [
+     1521.0,
+     396.8
+    ],
+    [
+     1519.6,
+     396.8
+    ],
+    [
+     1518.9,
+     397.4
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "wall panels in one view, level upper paving in other",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 6.2
+    },
+    {
+     "date": "2025-12",
+     "from": "uphill",
+     "metres": 5.6
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

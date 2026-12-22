@@ -54,7 +54,8 @@ There are about 585 tiles.
 |---|---|
 | `data` | For each tile, ≥ 95 % of the length of its `district.json` road edges (not underpass, not tram-only) lies within 4 m of a level-0 CSDI carriageway polygon. A tile below that is missing data or is a real mismatch; report it. |
 | `clip` | Every vertex lies within the tile square ± 0.01 m. |
-| `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile, where the survey has data. Pavement without survey is counted separately for T4. |
+| `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile, where the survey has data. Pavement without survey is counted separately for T4. No bare patch of 1 m² or more; patches that are only too steep to walk are listed as `largest_steep_patch_m2`. |
+| `stairs` | Steps on pavements stand only where `tools/source/city/stairs/` says "stairs", every recorded stair is there and climbs at least 60 % of the surveyed rise, steps are 0.10 to 0.20 m high and at least 0.25 m deep, no stair drops between two flights, and a mapped flight or a landing seen in the photo is built as recorded. |
 | `overlap` | The ground mesh covers ≤ 0.5 % of that polygon area: the ground never shows through a road. |
 | `survey` | Where the survey has data: the ground mesh is within 0.10 m of the survey at the 95th percentile. Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile, measured only where the survey is not steep (slope ≤ 0.5, 1 m clear of steeper survey): along walls and embankments the survey draws the face slightly inside the pavement outline, so a correct road-level surface reads metres off there. The ground's median offset is within 0.02 m and each road surface's within 0.05 m (smoothing shifts crowned and curving roads by a few cm). A road surface is judged only on at least 25 m² of flat survey. |
 | `seams` | Along every edge shared by two built tiles, sampled every 0.5 m on the edge itself: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. A step passes only where a vertical face (riser, wall, kerb) stands on the edge and spans it. |
@@ -63,6 +64,12 @@ There are about 585 tiles.
 | `tram` | Along the `district.json` tram line, ≥ 99 % of points on both tracks (centreline ± 1.5 m, every 1 m) have a road surface. The HyD polygons leave out the tramway along 57.5 % of the line, so the builder must fill it (T5c). |
 
 Run it with `.venv-city/bin/python tools/city/check_ground.py --tiles all` (or a list of tiles, or `--changed`). It writes `captures/ground_checks/report.json` and exits non-zero on any failure. `--legacy` checks the old per-block OBJ outputs of block_-1_1, for comparison.
+
+## Known gap: pavements (2026-12-22)
+
+A pavement (`FEAT_TYPE` 2, 3, 9, 24) is built as a stair only where `tools/source/city/stairs/<block>.json` says so; the whole city has been answered (2026-12-23), see [hk-stair-pavements](../.agents/skills/hk-stair-pavements/SKILL.md). Where the official map leaves a pavement open, `tools/source/city/pavement_gaps.json` says what a photo shows there; the builder fills only `pavement` (as `FEAT_TYPE` 2) and `car entrance` (as 7), and `check_ground.py` judges the same shapes ([pavement_gaps.py](../tools/city/pavement_gaps.py)). 26 gaps are answered, 226 are not. Some pavements are still too narrow. See the [TODO list](../TODO.md#pavements).
+
+The survey ground, the pavements, the road markings and the buildings lie on one grid since 2026-12-22. The map conversion in `landsd_index.py` is rounded and puts survey data 0.91 m west and 0.19 m north of the exact place; `DATUM` in `tools/city/placements.py` holds the difference, `survey_affine` in `tools/city/survey_surface.py` corrects the ground and `placements.manifest` the buildings. Never read the survey ground another way. The old `--legacy` files of block_-1_1 keep the old grid.
 
 ## Tasks
 

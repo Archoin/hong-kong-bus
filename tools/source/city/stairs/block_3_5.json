@@ -1,0 +1,191 @@
+{
+ "block": "block_3_5",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    398.1,
+    24.9,
+    585.1
+   ],
+   "uphill": [
+    -0.705,
+    0.709
+   ],
+   "length_m": 15.0,
+   "width_m": 0.5,
+   "rise_m": 4.9,
+   "grade": 0.32,
+   "uneven_m": 0.31,
+   "outline": [
+    [
+     393.9,
+     586.9
+    ],
+    [
+     391.8,
+     589.2
+    ],
+    [
+     392.2,
+     590.2
+    ],
+    [
+     394.5,
+     589.2
+    ],
+    [
+     398.2,
+     585.8
+    ],
+    [
+     399.0,
+     585.7
+    ],
+    [
+     400.2,
+     584.2
+    ],
+    [
+     401.0,
+     584.2
+    ],
+    [
+     402.2,
+     582.8
+    ],
+    [
+     403.1,
+     582.6
+    ],
+    [
+     404.7,
+     581.0
+    ],
+    [
+     404.7,
+     580.0
+    ],
+    [
+     403.6,
+     579.8
+    ],
+    [
+     402.8,
+     580.8
+    ],
+    [
+     402.0,
+     580.8
+    ],
+    [
+     396.8,
+     585.2
+    ],
+    [
+     395.9,
+     585.4
+    ],
+    [
+     394.8,
+     586.8
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "side pavement of steep lane stepped in repeated short flights",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 18.2
+    }
+   ],
+   "landing": true
+  },
+  {
+   "id": "S02",
+   "center": [
+    371.1,
+    23.8,
+    563.4
+   ],
+   "uphill": [
+    0.043,
+    0.999
+   ],
+   "length_m": 6.1,
+   "width_m": 1.0,
+   "rise_m": 1.4,
+   "grade": 0.27,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     370.8,
+     560.2
+    ],
+    [
+     369.8,
+     561.7
+    ],
+    [
+     369.8,
+     565.4
+    ],
+    [
+     370.8,
+     565.8
+    ],
+    [
+     372.0,
+     567.2
+    ],
+    [
+     372.9,
+     567.2
+    ],
+    [
+     373.2,
+     566.1
+    ],
+    [
+     371.8,
+     564.2
+    ],
+    [
+     371.8,
+     563.2
+    ],
+    [
+     372.2,
+     562.8
+    ],
+    [
+     372.2,
+     560.6
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "curved corner pavement with short flights and flats between",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 3.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.0
+    }
+   ],
+   "landing": true
+  }
+ ],
+ "grid": "pavement"
+}

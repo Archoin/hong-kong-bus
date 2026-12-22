@@ -1,6 +1,6 @@
 {
   "tile": "block_19_8",
-  "inputs_sha256": "a49b22f8b7e434753ff05426a0e7a861817bd68c67924393c11d12e01c6feed2",
+  "inputs_sha256": "2872f91779a84c152d112eff697664c74a43d08d799a5b9cc4b93cc79ac1ebd2",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     1900.0,
@@ -21,7 +21,7 @@
     944.0
   ],
   "margin_m": 40.0,
-  "survey_triangles": 10624,
+  "survey_triangles": 10631,
   "survey_spikes_flattened": 0,
   "survey_no_data_nodes": 0,
   "kerb_height_m": 0.15,
@@ -36,7 +36,7 @@
   "stair_polys": 0,
   "flights": 0,
   "risers": 0,
-  "retaining_wall_m": 0.8,
+  "retaining_wall_m": 0.0,
   "triangles": 16663,
   "triangles_by_material": {
     "cw_asphalt": 3144,
@@ -44,19 +44,18 @@
     "fw_stone_slab": 583,
     "fw_concrete": 243,
     "lane_concrete": 433,
-    "kerb_granite": 8334,
-    "retaining_concrete": 2
+    "kerb_granite": 8336
   },
-  "ground_triangles": 2810,
-  "total_triangles": 19473,
-  "glb_bytes": 710320,
+  "ground_triangles": 2808,
+  "total_triangles": 19471,
+  "glb_bytes": 710084,
   "lanes": [
     {
       "pg_uid": "PG2760002I",
       "area_m2": 17.3,
       "walk_range_m": [
-        3.91,
-        3.91
+        3.9,
+        3.9
       ],
       "cross_spread_m": 0.09,
       "flights": []
@@ -65,17 +64,17 @@
       "pg_uid": "PG2760044I",
       "area_m2": 25.5,
       "walk_range_m": [
-        3.25,
-        3.36
+        3.18,
+        3.37
       ],
-      "cross_spread_m": 0.12,
+      "cross_spread_m": 0.11,
       "flights": []
     },
     {
       "pg_uid": "PG2760045I",
       "area_m2": 55.5,
       "walk_range_m": [
-        3.25,
+        3.27,
         3.5
       ],
       "cross_spread_m": 0.07,
@@ -85,8 +84,8 @@
       "pg_uid": "PG2760004I",
       "area_m2": 218.4,
       "walk_range_m": [
-        3.65,
-        4.05
+        3.64,
+        4.09
       ],
       "cross_spread_m": 0.03,
       "flights": []
@@ -95,7 +94,7 @@
       "pg_uid": "PG2760063I",
       "area_m2": 267.4,
       "walk_range_m": [
-        3.76,
+        3.75,
         3.76
       ],
       "cross_spread_m": 0.0,

@@ -1,10 +1,10 @@
 {
   "site": "Public stepped lane beside the white building B335541620301063C0, its retaining wall and the sitting-out plaza below it (focus 22.284737, 114.150269)",
-  "note": "Read by tools/city/build_csdi_roads.py via site_features.py. Coordinates are in a frame on the west face of building B335541620301063C0 (the white block with teal balcony fins): t runs along that face toward the south-west, v points out of it (north-west). Heights are Lands Department survey levels (mPD) of the walking surface; the builder adds the same LIFT + kerb height it adds to every footway, so these surfaces meet the CSDI footways around them.",
+  "note": "Read by tools/city/build_csdi_roads.py via site_features.py. Coordinates are in a frame on the west face of building B335541620301063C0 (the white block with teal balcony fins): t runs along that face toward the south-west, v points out of it (north-west). Heights are Lands Department survey levels (mPD) of the walking surface; the builder adds the same LIFT + kerb height it adds to every footway, so these surfaces meet the CSDI footways around them. The frame, the walking levels, the plaza steps and the buildings lie on the corrected survey grid (placements.DATUM, 2026-12-22); the wall face follows the edge of the official pavement shape PG1455176R0312 / PG1455148R0312, which was never off.",
   "frame": {
     "origin_xz": [
-      -100.8,
-      117.2
+      -99.89,
+      117.39
     ],
     "u_xz": [
       -0.55180277,
@@ -71,7 +71,8 @@
     "Between t 28 and 35.5 the survey is a uniform slope; the split into a flight to a landing at 13.44 and a flight to 15.63 follows the 2021 photos (stall and bin on a landing between two flights).",
     "Central handrail height (0.95 m above the nosings) and post spacing are estimated from the photos.",
     "The plaza steps' plan line follows the survey's mid-rise contour; their exact curvature toward the road is not visible in the photos.",
-    "SGWc, cTrq and lcnS are 2021-11; the 2024-02 panoramas show the same lane, wall and railings."
+    "SGWc, cTrq and lcnS are 2021-11; the 2024-02 panoramas show the same lane, wall and railings.",
+    "The central handrail stands in the middle of the lane between the building and the wall; its offset is estimated from the photos."
   ],
   "departures": [
     "The mesh fence on the east side above the terrace is modelled as the same two-rail pipe railing as the wall top.",
@@ -110,19 +111,19 @@
     "face_tv": [
       [
         0.25,
-        5.61
+        6.48
       ],
       [
         18.83,
-        5.23
+        6.1
       ],
       [
         24.9,
-        5.11
+        5.98
       ],
       [
         25.7,
-        5.1
+        5.97
       ]
     ],
     "thickness_m": 0.25,
@@ -149,7 +150,7 @@
         ],
         "v": [
           0.15,
-          5.6
+          7.0
         ],
         "y_bottom": "footway",
         "y_top": 6.06
@@ -163,7 +164,7 @@
         ],
         "v": [
           0.15,
-          6.0
+          7.0
         ],
         "y": 6.06
       },
@@ -176,7 +177,7 @@
         ],
         "v": [
           0.15,
-          6.0
+          7.0
         ],
         "y_bottom": 6.06,
         "y_top": 8.74
@@ -190,7 +191,7 @@
         ],
         "v": [
           0.15,
-          6.0
+          7.0
         ],
         "y": 8.74
       },
@@ -203,7 +204,7 @@
         ],
         "v": [
           0.15,
-          6.0
+          7.0
         ],
         "y_bottom": 8.74,
         "y_top": 10.95
@@ -217,7 +218,7 @@
         ],
         "v": [
           -0.8,
-          6.0
+          7.0
         ],
         "y": "terrace_profile_t"
       },
@@ -230,7 +231,7 @@
         ],
         "v": [
           -0.05,
-          6.0
+          7.0
         ],
         "y": "terrace_profile_t"
       },
@@ -243,7 +244,7 @@
         ],
         "v": [
           0.0,
-          5.4
+          7.0
         ],
         "y_bottom": "terrace_profile_t",
         "y_top": 13.44
@@ -317,7 +318,7 @@
       }
     ],
     "centre_handrail": {
-      "v": 2.75,
+      "v": 3.2,
       "height_m": 0.95,
       "post_spacing_m": 1.6,
       "post_m": 0.05,
@@ -369,11 +370,11 @@
   "plaza_zone_tv": [
     [
       16.0,
-      5.25
+      6.12
     ],
     [
       24.9,
-      5.11
+      5.98
     ],
     [
       24.9,

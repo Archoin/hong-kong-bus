@@ -1,0 +1,152 @@
+{
+ "block": "block_-15_0",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -1436.3,
+    33.7,
+    16.5
+   ],
+   "uphill": [
+    -0.232,
+    0.973
+   ],
+   "length_m": 5.6,
+   "width_m": 1.1,
+   "rise_m": 1.1,
+   "grade": 0.22,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -1437.2,
+     15.8
+    ],
+    [
+     -1437.7,
+     16.2
+    ],
+    [
+     -1437.7,
+     19.0
+    ],
+    [
+     -1435.5,
+     19.2
+    ],
+    [
+     -1435.3,
+     15.5
+    ],
+    [
+     -1434.8,
+     14.8
+    ],
+    [
+     -1434.8,
+     13.6
+    ],
+    [
+     -1435.5,
+     12.8
+    ],
+    [
+     -1436.7,
+     13.0
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "sloping pavement along tiled wall with one single step",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 6.0
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.6
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1442.0,
+    41.7,
+    66.5
+   ],
+   "uphill": [
+    -0.055,
+    0.998
+   ],
+   "length_m": 3.5,
+   "width_m": 1.6,
+   "rise_m": 0.8,
+   "grade": 0.26,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -1443.2,
+     65.2
+    ],
+    [
+     -1443.7,
+     65.7
+    ],
+    [
+     -1443.7,
+     67.3
+    ],
+    [
+     -1443.0,
+     68.2
+    ],
+    [
+     -1440.7,
+     68.2
+    ],
+    [
+     -1439.8,
+     67.5
+    ],
+    [
+     -1439.8,
+     66.5
+    ],
+    [
+     -1441.8,
+     64.8
+    ],
+    [
+     -1442.0,
+     63.8
+    ],
+    [
+     -1443.1,
+     63.9
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "several steps beside glass block wall, behind a railing",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.9
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.7
+    }
+   ],
+   "rails": [
+    "right"
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

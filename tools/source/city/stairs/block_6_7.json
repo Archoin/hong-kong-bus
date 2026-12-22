@@ -1,0 +1,148 @@
+{
+ "block": "block_6_7",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    687.3,
+    39.4,
+    744.2
+   ],
+   "uphill": [
+    -0.893,
+    0.449
+   ],
+   "length_m": 3.4,
+   "width_m": 4.6,
+   "rise_m": 0.9,
+   "grade": 0.32,
+   "uneven_m": 0.08,
+   "outline": [
+    [
+     683.8,
+     737.2
+    ],
+    [
+     684.8,
+     739.2
+    ],
+    [
+     684.8,
+     740.4
+    ],
+    [
+     685.2,
+     740.8
+    ],
+    [
+     685.3,
+     741.9
+    ],
+    [
+     685.8,
+     742.2
+    ],
+    [
+     685.8,
+     743.4
+    ],
+    [
+     686.2,
+     743.8
+    ],
+    [
+     686.3,
+     745.4
+    ],
+    [
+     687.2,
+     746.8
+    ],
+    [
+     687.3,
+     748.3
+    ],
+    [
+     688.2,
+     750.2
+    ],
+    [
+     688.3,
+     751.4
+    ],
+    [
+     690.4,
+     751.7
+    ],
+    [
+     690.7,
+     750.1
+    ],
+    [
+     689.2,
+     747.2
+    ],
+    [
+     688.7,
+     744.6
+    ],
+    [
+     687.8,
+     743.2
+    ],
+    [
+     687.7,
+     742.1
+    ],
+    [
+     687.2,
+     741.8
+    ],
+    [
+     687.2,
+     740.6
+    ],
+    [
+     686.8,
+     740.2
+    ],
+    [
+     686.7,
+     739.1
+    ],
+    [
+     686.2,
+     738.8
+    ],
+    [
+     686.2,
+     737.6
+    ],
+    [
+     685.0,
+     734.8
+    ],
+    [
+     683.8,
+     735.0
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth concrete road and sloping pavement behind parked cars",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 4.2
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 9.1
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

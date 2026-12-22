@@ -1,0 +1,169 @@
+{
+ "block": "block_-17_2",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -1639.2,
+    52.3,
+    204.5
+   ],
+   "uphill": [
+    -0.997,
+    0.08
+   ],
+   "length_m": 8.1,
+   "width_m": 1.6,
+   "rise_m": 3.2,
+   "grade": 0.47,
+   "uneven_m": 0.06,
+   "outline": [
+    [
+     -1643.2,
+     205.8
+    ],
+    [
+     -1642.8,
+     206.2
+    ],
+    [
+     -1639.8,
+     206.2
+    ],
+    [
+     -1639.2,
+     205.8
+    ],
+    [
+     -1636.7,
+     205.7
+    ],
+    [
+     -1636.2,
+     205.2
+    ],
+    [
+     -1634.9,
+     205.1
+    ],
+    [
+     -1634.3,
+     203.7
+    ],
+    [
+     -1635.2,
+     202.8
+    ],
+    [
+     -1636.2,
+     203.2
+    ],
+    [
+     -1638.8,
+     202.8
+    ],
+    [
+     -1639.2,
+     203.2
+    ],
+    [
+     -1642.3,
+     203.3
+    ],
+    [
+     -1643.2,
+     204.1
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "path and stairs mostly hidden behind road barrier and trees",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.2
+    },
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 15.1
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1679.3,
+    57.6,
+    200.4
+   ],
+   "uphill": [
+    0.463,
+    -0.886
+   ],
+   "length_m": 3.1,
+   "width_m": 2.7,
+   "rise_m": 4.1,
+   "grade": 1.06,
+   "uneven_m": 1.22,
+   "outline": [
+    [
+     -1681.2,
+     197.3
+    ],
+    [
+     -1682.7,
+     198.1
+    ],
+    [
+     -1682.7,
+     199.0
+    ],
+    [
+     -1678.8,
+     202.2
+    ],
+    [
+     -1678.1,
+     203.6
+    ],
+    [
+     -1677.1,
+     203.7
+    ],
+    [
+     -1676.4,
+     203.1
+    ],
+    [
+     -1676.3,
+     201.5
+    ],
+    [
+     -1679.4,
+     198.4
+    ],
+    [
+     -1680.2,
+     198.2
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "flyover parapet and carriageway; no pavement to judge there",
+   "photo": [
+    {
+     "date": "2022-05",
+     "from": "downhill",
+     "metres": 6.6
+    },
+    {
+     "date": "2022-05",
+     "from": "downhill",
+     "metres": 11.3
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

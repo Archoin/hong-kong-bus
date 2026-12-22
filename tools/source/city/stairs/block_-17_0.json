@@ -1,0 +1,331 @@
+{
+ "block": "block_-17_0",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    -1637.4,
+    14.3,
+    38.3
+   ],
+   "uphill": [
+    0.931,
+    0.366
+   ],
+   "length_m": 12.4,
+   "width_m": 4.2,
+   "rise_m": 3.3,
+   "grade": 0.26,
+   "uneven_m": 0.26,
+   "outline": [
+    [
+     -1643.2,
+     36.1
+    ],
+    [
+     -1643.2,
+     37.0
+    ],
+    [
+     -1638.4,
+     42.7
+    ],
+    [
+     -1636.6,
+     42.7
+    ],
+    [
+     -1635.2,
+     41.8
+    ],
+    [
+     -1633.2,
+     41.8
+    ],
+    [
+     -1632.8,
+     42.2
+    ],
+    [
+     -1632.3,
+     42.2
+    ],
+    [
+     -1631.1,
+     39.3
+    ],
+    [
+     -1637.1,
+     36.3
+    ],
+    [
+     -1638.2,
+     36.2
+    ],
+    [
+     -1639.6,
+     35.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "railed stair beside a concrete ramp; outline covers both",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.2
+    },
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 12.2
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "center": [
+    -1625.7,
+    16.9,
+    42.5
+   ],
+   "uphill": [
+    0.931,
+    0.366
+   ],
+   "length_m": 12.4,
+   "width_m": 2.8,
+   "rise_m": 2.2,
+   "grade": 0.17,
+   "uneven_m": 0.26,
+   "outline": [
+    [
+     -1629.8,
+     42.2
+    ],
+    [
+     -1629.0,
+     43.2
+    ],
+    [
+     -1624.8,
+     45.2
+    ],
+    [
+     -1620.7,
+     45.2
+    ],
+    [
+     -1619.8,
+     44.4
+    ],
+    [
+     -1620.1,
+     42.8
+    ],
+    [
+     -1621.2,
+     42.8
+    ],
+    [
+     -1622.6,
+     41.8
+    ],
+    [
+     -1625.8,
+     41.2
+    ],
+    [
+     -1626.2,
+     40.8
+    ],
+    [
+     -1628.8,
+     41.2
+    ],
+    [
+     -1630.0,
+     39.8
+    ],
+    [
+     -1631.1,
+     39.3
+    ],
+    [
+     -1632.3,
+     42.2
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping concrete ramp beside a retaining wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.3
+    },
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 3.7
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1619.6,
+    21.1,
+    70.3
+   ],
+   "uphill": [
+    0.174,
+    0.985
+   ],
+   "length_m": 6.7,
+   "width_m": 2.1,
+   "rise_m": 1.3,
+   "grade": 0.22,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     -1622.2,
+     68.3
+    ],
+    [
+     -1620.8,
+     70.8
+    ],
+    [
+     -1620.6,
+     74.1
+    ],
+    [
+     -1617.4,
+     73.6
+    ],
+    [
+     -1617.3,
+     71.2
+    ],
+    [
+     -1617.8,
+     70.8
+    ],
+    [
+     -1617.8,
+     69.6
+    ],
+    [
+     -1618.2,
+     69.2
+    ],
+    [
+     -1618.9,
+     66.9
+    ],
+    [
+     -1622.1,
+     66.9
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "stepped pavement with several flights beside the climbing road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.4
+    }
+   ],
+   "rails": [
+    "left"
+   ],
+   "landing": true
+  },
+  {
+   "id": "S03",
+   "center": [
+    -1663.4,
+    10.3,
+    30.6
+   ],
+   "uphill": [
+    0.77,
+    0.638
+   ],
+   "length_m": 4.8,
+   "width_m": 2.9,
+   "rise_m": 0.9,
+   "grade": 0.23,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -1664.8,
+     28.3
+    ],
+    [
+     -1666.7,
+     30.6
+    ],
+    [
+     -1666.6,
+     31.6
+    ],
+    [
+     -1664.2,
+     32.2
+    ],
+    [
+     -1662.9,
+     33.7
+    ],
+    [
+     -1661.9,
+     33.6
+    ],
+    [
+     -1661.3,
+     32.9
+    ],
+    [
+     -1661.2,
+     31.2
+    ],
+    [
+     -1660.8,
+     30.8
+    ],
+    [
+     -1660.9,
+     28.9
+    ],
+    [
+     -1661.7,
+     28.3
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping brick pavement behind a guardrail",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.4
+    },
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 8.5
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

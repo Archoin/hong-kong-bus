@@ -1,0 +1,144 @@
+{
+ "block": "block_-18_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -1712.0,
+    57.0,
+    153.1
+   ],
+   "uphill": [
+    -0.999,
+    0.051
+   ],
+   "length_m": 5.6,
+   "width_m": 1.2,
+   "rise_m": 2.4,
+   "grade": 0.45,
+   "uneven_m": 0.07,
+   "outline": [
+    [
+     -1715.2,
+     154.2
+    ],
+    [
+     -1714.8,
+     154.7
+    ],
+    [
+     -1712.8,
+     154.2
+    ],
+    [
+     -1712.3,
+     154.7
+    ],
+    [
+     -1710.8,
+     154.8
+    ],
+    [
+     -1709.5,
+     154.2
+    ],
+    [
+     -1709.2,
+     152.8
+    ],
+    [
+     -1708.8,
+     152.3
+    ],
+    [
+     -1708.8,
+     150.5
+    ],
+    [
+     -1710.1,
+     150.4
+    ],
+    [
+     -1711.2,
+     152.8
+    ],
+    [
+     -1712.2,
+     152.8
+    ],
+    [
+     -1713.6,
+     151.8
+    ],
+    [
+     -1715.0,
+     151.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "view over a parapet to a station; stretch not visible",
+   "photo": [
+    {
+     "date": "2022-05",
+     "from": "downhill",
+     "metres": 6.5
+    },
+    {
+     "date": "2022-05",
+     "from": "downhill",
+     "metres": 11.6
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -1747.2,
+    56.1,
+    125.0
+   ],
+   "uphill": [
+    -0.113,
+    0.994
+   ],
+   "length_m": 3.8,
+   "width_m": 2.8,
+   "rise_m": 2.2,
+   "grade": 0.78,
+   "uneven_m": 0.11,
+   "outline": [
+    [
+     -1749.2,
+     126.8
+    ],
+    [
+     -1748.8,
+     127.2
+    ],
+    [
+     -1745.4,
+     127.1
+    ],
+    [
+     -1745.4,
+     122.9
+    ],
+    [
+     -1749.1,
+     122.9
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "carriageway and concrete parapet; no pavement in view",
+   "photo": [
+    {
+     "date": "2022-05",
+     "from": "uphill",
+     "metres": 4.9
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

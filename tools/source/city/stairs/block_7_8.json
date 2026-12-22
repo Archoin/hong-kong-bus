@@ -1,0 +1,210 @@
+{
+ "block": "block_7_8",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    772.6,
+    33.9,
+    881.3
+   ],
+   "uphill": [
+    -0.879,
+    0.477
+   ],
+   "length_m": 7.4,
+   "width_m": 1.2,
+   "rise_m": 1.8,
+   "grade": 0.27,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     774.7,
+     878.8
+    ],
+    [
+     768.8,
+     882.0
+    ],
+    [
+     768.8,
+     882.9
+    ],
+    [
+     769.5,
+     883.7
+    ],
+    [
+     770.9,
+     883.7
+    ],
+    [
+     774.0,
+     882.2
+    ],
+    [
+     774.8,
+     881.2
+    ],
+    [
+     776.6,
+     880.6
+    ],
+    [
+     776.7,
+     879.7
+    ],
+    [
+     775.9,
+     878.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "Smooth narrow ramp between concrete barrier and stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.9
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.9
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    782.8,
+    32.2,
+    875.9
+   ],
+   "uphill": [
+    -0.879,
+    0.477
+   ],
+   "length_m": 4.8,
+   "width_m": 1.0,
+   "rise_m": 0.9,
+   "grade": 0.23,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     784.1,
+     873.8
+    ],
+    [
+     780.3,
+     876.2
+    ],
+    [
+     780.7,
+     877.7
+    ],
+    [
+     781.9,
+     877.7
+    ],
+    [
+     785.1,
+     876.1
+    ],
+    [
+     785.2,
+     874.1
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "Smooth sloping pavement between concrete barrier and stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.8
+    },
+    {
+     "date": "2023-01",
+     "from": "downhill",
+     "metres": 13.5
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    703.8,
+    41.8,
+    898.3
+   ],
+   "uphill": [
+    -0.983,
+    0.184
+   ],
+   "length_m": 4.8,
+   "width_m": 5.7,
+   "rise_m": 1.5,
+   "grade": 0.34,
+   "uneven_m": 0.08,
+   "outline": [
+    [
+     702.8,
+     893.8
+    ],
+    [
+     701.3,
+     894.7
+    ],
+    [
+     701.8,
+     902.3
+    ],
+    [
+     702.2,
+     902.7
+    ],
+    [
+     704.3,
+     902.7
+    ],
+    [
+     706.2,
+     901.9
+    ],
+    [
+     706.2,
+     898.8
+    ],
+    [
+     706.7,
+     898.4
+    ],
+    [
+     706.7,
+     897.2
+    ],
+    [
+     705.6,
+     894.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "Smooth sloping paved driveway with cones beside stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 13.1
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 12.5
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

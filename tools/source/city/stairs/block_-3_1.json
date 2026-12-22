@@ -1,0 +1,84 @@
+{
+ "block": "block_-3_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -284.7,
+    31.2,
+    149.0
+   ],
+   "uphill": [
+    -0.379,
+    0.925
+   ],
+   "length_m": 3.6,
+   "width_m": 3.7,
+   "rise_m": 1.8,
+   "grade": 0.52,
+   "uneven_m": 0.29,
+   "outline": [
+    [
+     -286.8,
+     146.3
+    ],
+    [
+     -287.7,
+     147.1
+    ],
+    [
+     -287.7,
+     148.4
+    ],
+    [
+     -286.1,
+     150.6
+    ],
+    [
+     -285.2,
+     150.8
+    ],
+    [
+     -284.3,
+     151.7
+    ],
+    [
+     -281.9,
+     151.6
+    ],
+    [
+     -281.8,
+     149.1
+    ],
+    [
+     -283.4,
+     147.4
+    ],
+    [
+     -284.2,
+     147.2
+    ],
+    [
+     -285.2,
+     146.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "a wide stone stair in the photo, but the survey has a 5 m wall in the stretch",
+   "photo": [
+    {
+     "date": "2025-11",
+     "from": "downhill",
+     "metres": 3.2
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.7
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

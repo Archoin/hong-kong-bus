@@ -1,0 +1,292 @@
+{
+ "block": "block_5_6",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    511.6,
+    25.3,
+    667.1
+   ],
+   "uphill": [
+    -0.052,
+    0.999
+   ],
+   "length_m": 14.6,
+   "width_m": 2.4,
+   "rise_m": 2.8,
+   "grade": 0.19,
+   "uneven_m": 0.45,
+   "outline": [
+    [
+     510.3,
+     665.2
+    ],
+    [
+     510.2,
+     671.2
+    ],
+    [
+     509.8,
+     671.8
+    ],
+    [
+     509.8,
+     674.3
+    ],
+    [
+     512.2,
+     674.4
+    ],
+    [
+     512.2,
+     673.8
+    ],
+    [
+     512.7,
+     673.3
+    ],
+    [
+     512.8,
+     667.2
+    ],
+    [
+     513.2,
+     666.8
+    ],
+    [
+     512.4,
+     659.8
+    ],
+    [
+     511.5,
+     659.8
+    ],
+    [
+     510.8,
+     660.6
+    ],
+    [
+     510.8,
+     664.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "side stair climbs beside stone wall from a sloping pavement",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.2
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "center": [
+    510.9,
+    29.3,
+    681.6
+   ],
+   "uphill": [
+    -0.052,
+    0.999
+   ],
+   "length_m": 14.6,
+   "width_m": 2.8,
+   "rise_m": 5.3,
+   "grade": 0.36,
+   "uneven_m": 0.45,
+   "outline": [
+    [
+     509.8,
+     686.2
+    ],
+    [
+     509.2,
+     686.8
+    ],
+    [
+     506.4,
+     686.9
+    ],
+    [
+     506.3,
+     688.3
+    ],
+    [
+     506.7,
+     688.7
+    ],
+    [
+     510.8,
+     688.7
+    ],
+    [
+     512.2,
+     687.8
+    ],
+    [
+     512.2,
+     674.4
+    ],
+    [
+     509.8,
+     674.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "one view shows smooth far pavement, other only wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.4
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.5
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    525.6,
+    23.1,
+    690.7
+   ],
+   "uphill": [
+    -0.769,
+    -0.64
+   ],
+   "length_m": 7.2,
+   "width_m": 0.7,
+   "rise_m": 2.5,
+   "grade": 0.41,
+   "uneven_m": 0.36,
+   "outline": [
+    [
+     522.8,
+     689.8
+    ],
+    [
+     527.0,
+     693.2
+    ],
+    [
+     528.2,
+     693.7
+    ],
+    [
+     529.2,
+     693.5
+    ],
+    [
+     529.1,
+     692.4
+    ],
+    [
+     528.0,
+     691.3
+    ],
+    [
+     527.2,
+     691.2
+    ],
+    [
+     524.0,
+     687.8
+    ],
+    [
+     522.8,
+     688.0
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement with hoop barriers below stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.6
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.2
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    542.3,
+    14.3,
+    678.6
+   ],
+   "uphill": [
+    0.675,
+    0.738
+   ],
+   "length_m": 3.6,
+   "width_m": 3.0,
+   "rise_m": 3.2,
+   "grade": 0.89,
+   "uneven_m": 0.0,
+   "outline": [
+    [
+     541.2,
+     680.4
+    ],
+    [
+     544.4,
+     677.9
+    ],
+    [
+     542.6,
+     675.9
+    ],
+    [
+     539.6,
+     678.6
+    ]
+   ],
+   "osm_way": "995500352",
+   "line": [
+    [
+     541.1,
+     677.3
+    ],
+    [
+     543.5,
+     680.0
+    ]
+   ],
+   "line_width_m": 3.0,
+   "note": "position and length from OpenStreetMap; width is our choice, no source gives it",
+   "answer": "unclear",
+   "seen": "part of a long granite stair with stone balustrades: a landmark, to be built on its own",
+   "photo": [
+    {
+     "date": "2016-03",
+     "from": "downhill",
+     "metres": 5.0
+    },
+    {
+     "date": "2025-12",
+     "from": "beside",
+     "metres": 6.9
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

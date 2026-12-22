@@ -1,0 +1,283 @@
+{
+ "block": "block_-1_4",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -54.1,
+    77.5,
+    402.9
+   ],
+   "uphill": [
+    -0.558,
+    0.83
+   ],
+   "length_m": 5.3,
+   "width_m": 6.2,
+   "rise_m": 3.3,
+   "grade": 0.59,
+   "uneven_m": 0.42,
+   "outline": [
+    [
+     -59.7,
+     397.9
+    ],
+    [
+     -57.2,
+     400.2
+    ],
+    [
+     -57.2,
+     404.3
+    ],
+    [
+     -56.6,
+     405.1
+    ],
+    [
+     -51.8,
+     407.2
+    ],
+    [
+     -49.7,
+     407.2
+    ],
+    [
+     -48.9,
+     406.6
+    ],
+    [
+     -48.9,
+     404.9
+    ],
+    [
+     -58.0,
+     396.3
+    ],
+    [
+     -58.9,
+     396.3
+    ],
+    [
+     -59.7,
+     397.0
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "a narrow stair climbs along the retaining wall, the outline is the whole wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.1
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.1
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -41.9,
+    76.5,
+    413.9
+   ],
+   "uphill": [
+    -0.706,
+    -0.709
+   ],
+   "length_m": 4.7,
+   "width_m": 1.4,
+   "rise_m": 1.4,
+   "grade": 0.35,
+   "uneven_m": 0.06,
+   "outline": [
+    [
+     -43.4,
+     411.3
+    ],
+    [
+     -44.2,
+     412.2
+    ],
+    [
+     -44.1,
+     413.6
+    ],
+    [
+     -41.5,
+     416.2
+    ],
+    [
+     -39.9,
+     416.1
+    ],
+    [
+     -39.3,
+     415.4
+    ],
+    [
+     -39.4,
+     414.4
+    ],
+    [
+     -42.5,
+     411.3
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping footway between guardrail and fence",
+   "photo": [
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 8.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.4
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    -72.4,
+    81.3,
+    409.6
+   ],
+   "uphill": [
+    -0.996,
+    0.092
+   ],
+   "length_m": 4.5,
+   "width_m": 1.1,
+   "rise_m": 0.8,
+   "grade": 0.22,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -74.2,
+     409.2
+    ],
+    [
+     -75.2,
+     409.5
+    ],
+    [
+     -75.0,
+     410.7
+    ],
+    [
+     -70.2,
+     410.7
+    ],
+    [
+     -69.8,
+     410.3
+    ],
+    [
+     -69.8,
+     409.5
+    ],
+    [
+     -71.2,
+     408.3
+    ],
+    [
+     -73.4,
+     408.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "photos are indoors, pavement not shown",
+   "photo": [
+    {
+     "date": "2015-11",
+     "from": "downhill",
+     "metres": 5.5
+    },
+    {
+     "date": "2015-11",
+     "from": "downhill",
+     "metres": 7.3
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "center": [
+    -22.0,
+    74.3,
+    442.8
+   ],
+   "uphill": [
+    -0.727,
+    -0.687
+   ],
+   "length_m": 4.0,
+   "width_m": 3.4,
+   "rise_m": 1.3,
+   "grade": 0.39,
+   "uneven_m": 0.12,
+   "outline": [
+    [
+     -23.4,
+     440.3
+    ],
+    [
+     -24.7,
+     442.6
+    ],
+    [
+     -24.7,
+     444.0
+    ],
+    [
+     -23.0,
+     445.7
+    ],
+    [
+     -21.5,
+     445.7
+    ],
+    [
+     -19.8,
+     444.0
+    ],
+    [
+     -19.3,
+     442.8
+    ],
+    [
+     -19.3,
+     441.5
+    ],
+    [
+     -20.7,
+     440.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "a few curved steps with smooth paving beside them",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.3
+    },
+    {
+     "date": "2024-02",
+     "from": "beside",
+     "metres": 5.0
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

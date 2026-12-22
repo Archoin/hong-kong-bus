@@ -1,0 +1,32 @@
+{
+  "service": "https://portal.csdi.gov.hk/server/rest/services/common/td_rcd_1638928986276_39755/FeatureServer",
+  "layers": {
+    "36": "restriction",
+    "19": "yellow_box",
+    "21": "crossing",
+    "24": "line",
+    "25": "line_pattern",
+    "26": "symbol_line",
+    "27": "symbol_point",
+    "18": "railing"
+  },
+  "fetch_date": "2026-12-22",
+  "extent_wgs84": {
+    "east": 114.17674153930534,
+    "north": 22.292088178224937,
+    "south": 22.271427021200143,
+    "west": 114.12043349008573
+  },
+  "counts": {
+    "restriction": 5417,
+    "yellow_box": 311,
+    "crossing": 532,
+    "line": 4742,
+    "line_pattern": 4274,
+    "symbol_line": 462,
+    "symbol_point": 4372,
+    "railing": 5780
+  },
+  "publisher": "Transport Department, Traffic Aids Drawings (2nd generation), via CSDI",
+  "licence_note": "Terms are not confirmed; the owner must confirm them with the other CSDI data (spec task T9)."
+}

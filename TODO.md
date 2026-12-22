@@ -31,6 +31,35 @@ Survey the **entire street-item inventory** by district and function. For each f
 - [ ] **P2 — Redesign street plants, trees and planters.** Verify species appearance, size, planting method and placement against local photographs. Keep the rejected pocket garden out.
 - [ ] **P2 — Redesign the remaining street furniture.** Include railings, bollards, bins, lamps, barriers and any other items found in the inventory. Review the complete set together on a real Hong Kong street before rollout.
 
+## Pavements
+
+- [ ] **P1 — Fix the pavements: too narrow, broken off, stairs missing.** Reported by the owner on 2026-12-22 from the Street View pairs. Order agreed: stairs, then the unmapped gaps, then narrow pavements.
+
+  - **Stairs: the method works on three hillside blocks (2026-12-22).** 13 stairs are built, with railings where the photo shows them, on Aberdeen Street, Chung Wo Lane, Wa In Fong East, Eastern Street, and Po Tuck Street with the road below it. The steps are in [hk-stair-pavements](.agents/skills/hk-stair-pavements/SKILL.md); the builder extends the other agent's staircase slicer (`StairPavement` on `LaneModel` in [build_csdi_roads.py](tools/city/build_csdi_roads.py)).
+  - [x] **Run across the city (2026-12-23).** 419 more steep sections answered: 77 stairs, 246 plain slopes, 94 unclear, 2 recorded twice. All sections answered `stairs` are built.
+  - [ ] **Unclear sections, left smooth.** Each has its reason under `seen` in `tools/source/city/stairs/`. Look again when better photos exist. Six have no Street View photo nearby: `block_-24_3` S01, `block_-25_4` S01, `block_13_11` S01, `block_2_13` S01b, `block_5_10` S01, `block_8_10` S01.
+  - [ ] **Stairs the photo shows but the survey does not support.** `block_-3_1` S01 (wide stone stair, the survey has a 5 m wall there) and the walkway `block_17_10` S02 with `block_17_11` S01. They need a height source other than the survey.
+  - [ ] **Granite landmark stair** (`block_5_6` S03): needs its own model, with balustrades.
+  - [ ] **Single steps spread along a slope** (`block_-14_-1` S02 and S04): the photo has one step every metre or two; the builder bunches them into a short flight.
+  - [ ] **Survey banks and walls under level pavements.** Many "no stairs" answers are level pavements in the photo with a steep bank or wall in the survey below them, for example `block_17_12`, `block_16_11`, `block_5_8`, `block_20_13`, `block_-1_7`.
+  - [ ] **Eastern Street, top stair** (`block_-9_1` S05): the official shape covers stair, planter and slope as one, so the place comes from OpenStreetMap. From the same camera the photo shows it further left. Needs a decision on the position.
+  - [ ] **Po Tuck Street, south side** (`block_-16_1` S01a to S01g): OpenStreetMap says steps for 100 m, the photos show a raised, nearly level pavement with single steps. Left smooth.
+  - **The survey ground is on the pavement grid everywhere (2026-12-22).** All 591 tiles are rebuilt with the 0.91 m east, 0.19 m south correction (`survey_affine` in [survey_surface.py](tools/city/survey_surface.py)).
+  - [ ] **Banks and walls under hillside pavements.** At six places the correction puts part of a bank or wall under a pavement: `block_20_12` (2016, 1279), `block_14_12` (1484, 1225), `block_-11_2` (-1093, 298), `block_-23_3` (-2203, 362), `block_-3_0` (-243, 37), and `block_6_9` (608, 921), which was steep before. Look at each in Street View before changing anything.
+  - [ ] **Eastern Street, school** (`block_-9_1`, beside S07): the gate, the school wall, and the low wall with railing that goes on uphill past the steps.
+  - [ ] **Eastern Street, garden wall** behind the narrow stair (`block_-9_1` S04).
+  - [ ] **Upper path beside the flyover** (`block_-16_1` S08): the handrail slopes, but a parapet hides the surface. Left smooth.
+  - [ ] **12 places where the survey drops through a pavement like a wall** (1.5 to 6 m² each): `check_ground.py --check coverage` lists them as `largest_steep_patch_m2`.
+  - **Too narrow.** One cause is fixed: buildings stood 0.9 m west and 0.2 m north of the pavements because two map conversions were mixed ([placements.py](tools/city/placements.py)). Building outlines still cover about 41,800 of 372,700 m² of mapped pavement. Part of that is real (upper floors over the pavement), part is misplaced models.
+  - **Broken off.** Measured along the road edges of the 76 test blocks: 72 gaps of 2 to 15 m between two stretches of pavement. At 26 the other side is mapped as road, at 17 as a car entrance, at 3 a building stands there, and at 26 the official map shows nothing. The last 26 are answered from Street View (2026-12-23, [pavement_gaps.json](tools/source/city/pavement_gaps.json)): 8 are filled, 3 show pavement but stay open for the reason in `note`, and 15 are something else.
+  - [ ] **The other 226 unmapped gaps in the city** (252 in all). `tools/city/pavement_gaps.py find | photos`, then answer each one. Expect about a third to need filling.
+  - [ ] **Mouths of roads the map leaves out.** At 9 of the 26 gaps the photo shows a side road, a car park ramp or an access yard, and the game has bare ground. They need a shape from another official source; the photo must not be measured.
+  - [ ] **Stair at the end of the street, `block_-4_0` (-355, 96):** a wide stair that no official shape covers.
+  - [ ] **Garage entrance `block_20_13` (2036, 1338):** brick pavement crosses it in the photo, but the survey has a building wall there.
+  - [ ] **Pavement mapped as a 0.2 m strip:** `block_-10_5` (-951, 587) and `block_-14_-1` (-1381, -63). The photos show normal pavement. Part of the narrow pavement work.
+  - **Width, same 76 blocks.** 22 % of the pavement along roads is under 1.5 m wide on the official map; 39 % once building outlines are laid over it.
+  - The question `stair_pavement` in [hk-identify-parts](.agents/skills/hk-identify-parts/SKILL.md) finds stair pavements block by block.
+
 ## Time-dependent shopfronts
 
 - [ ] **P1 — Make retail opening states follow game time.** Start on Bonham Strand and Wing Lok Street. Use [address-specific observations](docs/BONHAM_WING_LOK.md#shop-opening-hours-and-reference-limitations) and verified weekday, weekend and holiday hours. Label estimates. Separate trading premises from gates, lobbies, utility vents and permanently vacant units. Keep each shop's fictional identity fixed.

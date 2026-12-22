@@ -1,0 +1,96 @@
+{
+ "block": "block_8_8",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    816.0,
+    27.7,
+    875.9
+   ],
+   "uphill": [
+    -0.811,
+    0.585
+   ],
+   "length_m": 7.2,
+   "width_m": 2.2,
+   "rise_m": 1.5,
+   "grade": 0.23,
+   "uneven_m": 0.19,
+   "outline": [
+    [
+     814.5,
+     874.3
+    ],
+    [
+     812.8,
+     876.1
+    ],
+    [
+     812.8,
+     877.4
+    ],
+    [
+     813.2,
+     877.8
+    ],
+    [
+     813.4,
+     879.1
+    ],
+    [
+     814.9,
+     879.2
+    ],
+    [
+     816.1,
+     878.6
+    ],
+    [
+     817.2,
+     877.2
+    ],
+    [
+     818.1,
+     877.1
+    ],
+    [
+     818.2,
+     876.2
+    ],
+    [
+     819.7,
+     874.4
+    ],
+    [
+     819.7,
+     873.6
+    ],
+    [
+     818.9,
+     872.8
+    ],
+    [
+     817.6,
+     872.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "Smooth brick pavement; steps beside fountain lead off it",
+   "photo": [
+    {
+     "date": "2013-03",
+     "from": "downhill",
+     "metres": 6.8
+    },
+    {
+     "date": "2013-03",
+     "from": "downhill",
+     "metres": 4.2
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

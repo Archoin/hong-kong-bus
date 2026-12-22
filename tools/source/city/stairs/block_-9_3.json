@@ -1,0 +1,194 @@
+{
+ "block": "block_-9_3",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -823.4,
+    112.6,
+    370.4
+   ],
+   "uphill": [
+    -0.653,
+    0.757
+   ],
+   "length_m": 6.8,
+   "width_m": 0.6,
+   "rise_m": 1.9,
+   "grade": 0.33,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -822.2,
+     368.2
+    ],
+    [
+     -826.8,
+     372.2
+    ],
+    [
+     -826.3,
+     373.2
+    ],
+    [
+     -823.4,
+     372.1
+    ],
+    [
+     -821.3,
+     370.0
+    ],
+    [
+     -820.8,
+     368.8
+    ],
+    [
+     -820.9,
+     367.4
+    ],
+    [
+     -822.1,
+     367.4
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "curved pavement is smooth; outline falls on planted slope",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 13.5
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -873.8,
+    106.9,
+    345.0
+   ],
+   "uphill": [
+    -0.901,
+    0.434
+   ],
+   "length_m": 5.6,
+   "width_m": 1.5,
+   "rise_m": 2.8,
+   "grade": 0.64,
+   "uneven_m": 0.22,
+   "outline": [
+    [
+     -872.4,
+     342.3
+    ],
+    [
+     -876.7,
+     345.5
+    ],
+    [
+     -876.5,
+     347.2
+    ],
+    [
+     -874.6,
+     347.2
+    ],
+    [
+     -871.3,
+     345.5
+    ],
+    [
+     -871.4,
+     342.4
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping brick pavement beside low stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 12.0
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 6.2
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    -874.8,
+    117.6,
+    377.6
+   ],
+   "uphill": [
+    -0.942,
+    0.334
+   ],
+   "length_m": 5.2,
+   "width_m": 1.1,
+   "rise_m": 1.1,
+   "grade": 0.25,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     -872.6,
+     375.8
+    ],
+    [
+     -877.6,
+     377.4
+    ],
+    [
+     -877.6,
+     379.1
+    ],
+    [
+     -875.6,
+     379.2
+    ],
+    [
+     -875.2,
+     378.8
+    ],
+    [
+     -872.6,
+     378.2
+    ],
+    [
+     -871.8,
+     377.4
+    ],
+    [
+     -871.8,
+     376.6
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement; side stair goes into building",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 6.7
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 15.2
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

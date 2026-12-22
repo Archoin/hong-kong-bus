@@ -1,0 +1,133 @@
+{
+ "block": "block_2_2",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    249.0,
+    12.5,
+    205.6
+   ],
+   "uphill": [
+    -0.807,
+    0.59
+   ],
+   "length_m": 11.3,
+   "width_m": 1.2,
+   "rise_m": 2.3,
+   "grade": 0.21,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     251.9,
+     200.9
+    ],
+    [
+     244.8,
+     208.1
+    ],
+    [
+     245.1,
+     210.2
+    ],
+    [
+     246.5,
+     210.2
+    ],
+    [
+     249.2,
+     206.8
+    ],
+    [
+     250.1,
+     206.6
+    ],
+    [
+     250.2,
+     205.8
+    ],
+    [
+     253.7,
+     202.5
+    ],
+    [
+     253.6,
+     200.9
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "stalls hide most of it; small steps at the side",
+   "photo": [
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 8.6
+    },
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 19.0
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    258.2,
+    11.3,
+    204.8
+   ],
+   "uphill": [
+    -0.681,
+    0.732
+   ],
+   "length_m": 5.8,
+   "width_m": 1.0,
+   "rise_m": 2.8,
+   "grade": 0.63,
+   "uneven_m": 0.14,
+   "outline": [
+    [
+     259.0,
+     202.3
+    ],
+    [
+     255.8,
+     205.6
+    ],
+    [
+     256.1,
+     207.7
+    ],
+    [
+     257.1,
+     207.6
+    ],
+    [
+     260.6,
+     204.1
+    ],
+    [
+     260.7,
+     202.5
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "stall shutter and lane; side stair leads away",
+   "photo": [
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 11.9
+    },
+    {
+     "date": "2021-11",
+     "from": "uphill",
+     "metres": 9.1
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

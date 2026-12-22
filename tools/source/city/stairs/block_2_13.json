@@ -1,0 +1,234 @@
+{
+ "block": "block_2_13",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    219.0,
+    157.3,
+    1341.3
+   ],
+   "uphill": [
+    0.873,
+    -0.488
+   ],
+   "length_m": 9.7,
+   "width_m": 1.7,
+   "rise_m": 3.7,
+   "grade": 0.38,
+   "uneven_m": 0.18,
+   "outline": [
+    [
+     215.1,
+     1344.2
+    ],
+    [
+     215.9,
+     1344.2
+    ],
+    [
+     216.8,
+     1343.2
+    ],
+    [
+     220.5,
+     1341.7
+    ],
+    [
+     221.2,
+     1340.8
+    ],
+    [
+     223.8,
+     1339.7
+    ],
+    [
+     222.9,
+     1338.1
+    ],
+    [
+     222.8,
+     1338.2
+    ],
+    [
+     220.9,
+     1338.9
+    ],
+    [
+     220.2,
+     1339.8
+    ],
+    [
+     218.5,
+     1340.3
+    ],
+    [
+     217.8,
+     1341.2
+    ],
+    [
+     216.0,
+     1341.8
+    ],
+    [
+     214.8,
+     1343.0
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement beside stone parapet wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 14.9
+    }
+   ]
+  },
+  {
+   "id": "S01b",
+   "center": [
+    227.4,
+    160.5,
+    1336.3
+   ],
+   "uphill": [
+    0.873,
+    -0.488
+   ],
+   "length_m": 9.7,
+   "width_m": 1.8,
+   "rise_m": 2.7,
+   "grade": 0.28,
+   "uneven_m": 0.18,
+   "outline": [
+    [
+     225.0,
+     1339.2
+    ],
+    [
+     227.2,
+     1337.2
+    ],
+    [
+     231.6,
+     1335.1
+    ],
+    [
+     231.7,
+     1334.0
+    ],
+    [
+     230.1,
+     1333.8
+    ],
+    [
+     227.0,
+     1335.3
+    ],
+    [
+     226.2,
+     1336.2
+    ],
+    [
+     223.5,
+     1337.3
+    ],
+    [
+     222.9,
+     1338.1
+    ],
+    [
+     223.8,
+     1339.7
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "no Street View photo near it",
+   "photo": null
+  },
+  {
+   "id": "S02",
+   "center": [
+    201.0,
+    159.7,
+    1349.1
+   ],
+   "uphill": [
+    -0.999,
+    0.04
+   ],
+   "length_m": 9.0,
+   "width_m": 0.9,
+   "rise_m": 3.4,
+   "grade": 0.41,
+   "uneven_m": 0.17,
+   "outline": [
+    [
+     197.8,
+     1347.8
+    ],
+    [
+     196.8,
+     1348.7
+    ],
+    [
+     197.2,
+     1350.2
+    ],
+    [
+     203.3,
+     1350.2
+    ],
+    [
+     203.8,
+     1349.8
+    ],
+    [
+     205.4,
+     1349.7
+    ],
+    [
+     206.7,
+     1348.8
+    ],
+    [
+     206.3,
+     1347.8
+    ],
+    [
+     204.7,
+     1347.8
+    ],
+    [
+     204.2,
+     1348.2
+    ],
+    [
+     199.8,
+     1348.2
+    ],
+    [
+     199.3,
+     1347.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping concrete pavement with hoop rails",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.3
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 14.9
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

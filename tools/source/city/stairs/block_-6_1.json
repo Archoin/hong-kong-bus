@@ -1,0 +1,124 @@
+{
+ "block": "block_-6_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -557.1,
+    55.2,
+    127.1
+   ],
+   "uphill": [
+    -0.993,
+    0.117
+   ],
+   "length_m": 6.1,
+   "width_m": 3.6,
+   "rise_m": 2.8,
+   "grade": 0.52,
+   "uneven_m": 0.16,
+   "outline": [
+    [
+     -558.2,
+     126.8
+    ],
+    [
+     -558.7,
+     127.1
+    ],
+    [
+     -558.8,
+     128.8
+    ],
+    [
+     -559.2,
+     129.1
+    ],
+    [
+     -559.2,
+     130.8
+    ],
+    [
+     -559.7,
+     131.2
+    ],
+    [
+     -559.7,
+     133.9
+    ],
+    [
+     -558.8,
+     134.7
+    ],
+    [
+     -558.0,
+     134.7
+    ],
+    [
+     -557.3,
+     133.9
+    ],
+    [
+     -556.2,
+     128.2
+    ],
+    [
+     -555.8,
+     127.8
+    ],
+    [
+     -555.8,
+     126.2
+    ],
+    [
+     -555.3,
+     125.8
+    ],
+    [
+     -555.2,
+     124.2
+    ],
+    [
+     -554.8,
+     123.8
+    ],
+    [
+     -554.8,
+     120.2
+    ],
+    [
+     -554.2,
+     119.8
+    ],
+    [
+     -554.6,
+     118.8
+    ],
+    [
+     -555.6,
+     118.9
+    ],
+    [
+     -557.2,
+     121.1
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth narrow pavement below tall stone retaining wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.4
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.0
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

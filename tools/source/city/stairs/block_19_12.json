@@ -1,0 +1,164 @@
+{
+ "block": "block_19_12",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    2000.0,
+    55.7,
+    1264.9
+   ],
+   "uphill": [
+    -0.723,
+    0.691
+   ],
+   "length_m": 3.9,
+   "width_m": 5.7,
+   "rise_m": 1.1,
+   "grade": 0.33,
+   "uneven_m": 0.08,
+   "outline": [
+    [
+     1998.0,
+     1261.3
+    ],
+    [
+     1996.8,
+     1260.8
+    ],
+    [
+     1995.4,
+     1260.9
+    ],
+    [
+     1994.8,
+     1261.6
+    ],
+    [
+     1994.9,
+     1263.1
+    ],
+    [
+     1998.0,
+     1266.2
+    ],
+    [
+     2000.8,
+     1266.8
+    ],
+    [
+     2003.1,
+     1269.2
+    ],
+    [
+     2004.6,
+     1269.1
+    ],
+    [
+     2005.2,
+     1268.2
+    ],
+    [
+     2004.6,
+     1265.9
+    ],
+    [
+     2002.2,
+     1264.8
+    ],
+    [
+     2001.0,
+     1263.3
+    ],
+    [
+     1999.2,
+     1262.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "works site under a flyover, stair behind the wall",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 9.0
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 10.9
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    1985.5,
+    56.2,
+    1241.3
+   ],
+   "uphill": [
+    -0.592,
+    0.806
+   ],
+   "length_m": 3.3,
+   "width_m": 3.3,
+   "rise_m": 1.0,
+   "grade": 0.36,
+   "uneven_m": 0.12,
+   "outline": [
+    [
+     1981.3,
+     1240.9
+    ],
+    [
+     1982.7,
+     1241.7
+    ],
+    [
+     1984.2,
+     1241.8
+    ],
+    [
+     1987.6,
+     1243.7
+    ],
+    [
+     1990.2,
+     1243.4
+    ],
+    [
+     1990.0,
+     1241.8
+    ],
+    [
+     1987.9,
+     1240.8
+    ],
+    [
+     1986.8,
+     1240.8
+    ],
+    [
+     1983.4,
+     1238.8
+    ],
+    [
+     1981.3,
+     1239.1
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth paved footway behind crash barrier beside tree",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "uphill",
+     "metres": 3.8
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

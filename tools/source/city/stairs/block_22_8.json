@@ -1,0 +1,153 @@
+{
+ "block": "block_22_8",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    2224.9,
+    3.0,
+    856.6
+   ],
+   "uphill": [
+    0.081,
+    -0.997
+   ],
+   "length_m": 3.9,
+   "width_m": 7.3,
+   "rise_m": 1.1,
+   "grade": 0.32,
+   "uneven_m": 0.17,
+   "outline": [
+    [
+     2218.8,
+     855.2
+    ],
+    [
+     2217.3,
+     856.0
+    ],
+    [
+     2217.3,
+     857.4
+    ],
+    [
+     2218.0,
+     858.2
+    ],
+    [
+     2219.2,
+     858.2
+    ],
+    [
+     2219.7,
+     858.7
+    ],
+    [
+     2225.8,
+     858.2
+    ],
+    [
+     2226.2,
+     857.8
+    ],
+    [
+     2232.3,
+     857.7
+    ],
+    [
+     2232.7,
+     857.3
+    ],
+    [
+     2232.7,
+     855.6
+    ],
+    [
+     2231.8,
+     854.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "level paved footway with railing; steps enter building",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "uphill",
+     "metres": 7.0
+    },
+    {
+     "date": "2009-07",
+     "from": "uphill",
+     "metres": 3.6
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    2207.8,
+    3.2,
+    858.6
+   ],
+   "uphill": [
+    -0.994,
+    0.11
+   ],
+   "length_m": 3.6,
+   "width_m": 2.4,
+   "rise_m": 1.0,
+   "grade": 0.34,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     2205.8,
+     860.2
+    ],
+    [
+     2206.1,
+     860.7
+    ],
+    [
+     2207.2,
+     860.8
+    ],
+    [
+     2207.8,
+     860.2
+    ],
+    [
+     2210.1,
+     860.1
+    ],
+    [
+     2210.2,
+     858.2
+    ],
+    [
+     2209.6,
+     856.9
+    ],
+    [
+     2205.9,
+     856.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "level brick pavement in front of shops",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 4.2
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 11.8
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

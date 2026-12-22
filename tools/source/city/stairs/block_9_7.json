@@ -1,0 +1,207 @@
+{
+ "block": "block_9_7",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    912.4,
+    16.0,
+    786.8
+   ],
+   "uphill": [
+    -0.7,
+    0.715
+   ],
+   "length_m": 7.2,
+   "width_m": 1.7,
+   "rise_m": 1.5,
+   "grade": 0.25,
+   "uneven_m": 0.08,
+   "outline": [
+    [
+     912.5,
+     784.3
+    ],
+    [
+     909.3,
+     787.6
+    ],
+    [
+     909.3,
+     789.0
+    ],
+    [
+     910.2,
+     789.7
+    ],
+    [
+     912.0,
+     789.7
+    ],
+    [
+     914.7,
+     787.0
+    ],
+    [
+     915.7,
+     784.9
+    ],
+    [
+     915.7,
+     783.5
+    ],
+    [
+     914.6,
+     783.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "Elevated view and wall; outlined pavement distant or hidden",
+   "photo": [
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 10.3
+    },
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 10.4
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    921.5,
+    13.3,
+    750.0
+   ],
+   "uphill": [
+    -0.707,
+    0.707
+   ],
+   "length_m": 5.8,
+   "width_m": 1.5,
+   "rise_m": 0.9,
+   "grade": 0.2,
+   "uneven_m": 0.06,
+   "outline": [
+    [
+     922.5,
+     746.8
+    ],
+    [
+     918.8,
+     750.5
+    ],
+    [
+     919.0,
+     752.2
+    ],
+    [
+     921.4,
+     752.2
+    ],
+    [
+     923.6,
+     750.6
+    ],
+    [
+     923.7,
+     748.7
+    ],
+    [
+     923.2,
+     748.2
+    ],
+    [
+     923.7,
+     747.9
+    ],
+    [
+     923.7,
+     747.0
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "Smooth pavement with railing beside paved vehicle entrance",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.6
+    },
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 9.8
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    946.5,
+    10.2,
+    725.8
+   ],
+   "uphill": [
+    -0.587,
+    0.809
+   ],
+   "length_m": 4.8,
+   "width_m": 3.1,
+   "rise_m": 1.0,
+   "grade": 0.2,
+   "uneven_m": 0.0,
+   "outline": [
+    [
+     943.1,
+     726.4
+    ],
+    [
+     945.6,
+     728.1
+    ],
+    [
+     949.0,
+     724.6
+    ],
+    [
+     946.5,
+     722.8
+    ]
+   ],
+   "osm_way": "862975969",
+   "line": [
+    [
+     947.9,
+     723.8
+    ],
+    [
+     945.1,
+     727.8
+    ]
+   ],
+   "line_width_m": 4.1,
+   "note": "a short mapped flight inside a longer steep stretch",
+   "answer": "no stairs",
+   "seen": "Smooth sloping pavement behind metal railing, planters alongside",
+   "photo": [
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 8.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.1
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

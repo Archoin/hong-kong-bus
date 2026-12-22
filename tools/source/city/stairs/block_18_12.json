@@ -1,0 +1,193 @@
+{
+ "block": "block_18_12",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    1817.9,
+    56.0,
+    1237.8
+   ],
+   "uphill": [
+    0.897,
+    0.442
+   ],
+   "length_m": 8.1,
+   "width_m": 2.5,
+   "rise_m": 3.5,
+   "grade": 0.48,
+   "uneven_m": 0.22,
+   "outline": [
+    [
+     1814.8,
+     1234.8
+    ],
+    [
+     1813.3,
+     1236.7
+    ],
+    [
+     1813.3,
+     1237.4
+    ],
+    [
+     1814.0,
+     1238.2
+    ],
+    [
+     1816.1,
+     1239.2
+    ],
+    [
+     1817.2,
+     1239.2
+    ],
+    [
+     1819.2,
+     1240.7
+    ],
+    [
+     1820.9,
+     1240.7
+    ],
+    [
+     1822.2,
+     1239.5
+    ],
+    [
+     1822.0,
+     1237.3
+    ],
+    [
+     1819.9,
+     1236.3
+    ],
+    [
+     1818.8,
+     1236.2
+    ],
+    [
+     1816.4,
+     1234.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "level brick pavement behind roadside railing",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 14.6
+    },
+    {
+     "date": "2024-01",
+     "from": "beside",
+     "metres": 5.0
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    1828.3,
+    59.7,
+    1242.7
+   ],
+   "uphill": [
+    0.899,
+    0.438
+   ],
+   "length_m": 7.0,
+   "width_m": 2.0,
+   "rise_m": 5.2,
+   "grade": 0.98,
+   "uneven_m": 0.4,
+   "outline": [
+    [
+     1825.8,
+     1240.2
+    ],
+    [
+     1824.3,
+     1242.1
+    ],
+    [
+     1824.5,
+     1243.2
+    ],
+    [
+     1826.6,
+     1244.2
+    ],
+    [
+     1827.8,
+     1244.2
+    ],
+    [
+     1829.7,
+     1245.7
+    ],
+    [
+     1830.5,
+     1245.7
+    ],
+    [
+     1831.2,
+     1244.8
+    ],
+    [
+     1832.2,
+     1244.5
+    ],
+    [
+     1832.7,
+     1243.3
+    ],
+    [
+     1832.5,
+     1242.3
+    ],
+    [
+     1830.2,
+     1241.8
+    ],
+    [
+     1829.8,
+     1242.8
+    ],
+    [
+     1828.8,
+     1243.2
+    ],
+    [
+     1829.2,
+     1242.3
+    ],
+    [
+     1829.1,
+     1240.9
+    ],
+    [
+     1827.3,
+     1239.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth brick pavement; building steps lead sideways",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 6.3
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 12.9
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

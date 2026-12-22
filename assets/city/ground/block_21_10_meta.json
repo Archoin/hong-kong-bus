@@ -1,6 +1,6 @@
 {
   "tile": "block_21_10",
-  "inputs_sha256": "ef49e636aa3b4b31fa22afafcd7e46dbd7406512db97f17da542dc5b7fe0fbfc",
+  "inputs_sha256": "2e878b0f4bb994eb217de641df9ddf6d5547ed5e4b393d4596a3cd960289de58",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     2100.0,
@@ -21,7 +21,7 @@
     1144.0
   ],
   "margin_m": 40.0,
-  "survey_triangles": 10974,
+  "survey_triangles": 10978,
   "survey_spikes_flattened": 0,
   "survey_no_data_nodes": 0,
   "kerb_height_m": 0.15,
@@ -33,32 +33,49 @@
   },
   "tram_fill_m2": 301.5,
   "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
-  "stair_polys": 0,
-  "flights": 0,
-  "risers": 0,
-  "retaining_wall_m": 37.5,
-  "triangles": 15333,
+  "stair_polys": 1,
+  "flights": 1,
+  "risers": 2,
+  "retaining_wall_m": 3.5,
+  "triangles": 15349,
   "triangles_by_material": {
     "cw_asphalt": 3229,
     "fw_clay_brick": 1055,
     "fw_stone_slab": 2995,
-    "lane_concrete": 274,
-    "kerb_granite": 7620,
-    "retaining_concrete": 160
+    "lane_concrete": 263,
+    "kerb_granite": 7770,
+    "stairs_granite": 15,
+    "riser_shadow": 4,
+    "retaining_concrete": 18
   },
-  "ground_triangles": 2563,
-  "total_triangles": 17892,
-  "glb_bytes": 644536,
+  "ground_triangles": 2551,
+  "total_triangles": 17895,
+  "glb_bytes": 646020,
   "lanes": [
     {
       "pg_uid": "PG2760037I",
       "area_m2": 181.8,
       "walk_range_m": [
         3.94,
-        4.52
+        4.49
       ],
       "cross_spread_m": 0.08,
-      "flights": []
+      "flights": [
+        {
+          "s_a": -26.26,
+          "s_b": -25.51,
+          "y_a": 4.28,
+          "y_b": 3.974,
+          "risers": 2,
+          "riser_m": 0.153,
+          "riser_s": [
+            -26.193,
+            -25.943
+          ],
+          "min_going_m": 0.25,
+          "too_steep": false
+        }
+      ]
     },
     {
       "pg_uid": "PG2760033I",

@@ -1,0 +1,126 @@
+{
+ "block": "block_-25_4",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -2449.2,
+    9.6,
+    496.6
+   ],
+   "uphill": [
+    -0.983,
+    0.184
+   ],
+   "length_m": 3.1,
+   "width_m": 1.4,
+   "rise_m": 0.8,
+   "grade": 0.28,
+   "uneven_m": 0.03,
+   "outline": [
+    [
+     -2449.8,
+     495.2
+    ],
+    [
+     -2451.2,
+     496.1
+    ],
+    [
+     -2451.2,
+     497.4
+    ],
+    [
+     -2450.6,
+     498.1
+    ],
+    [
+     -2447.4,
+     497.6
+    ],
+    [
+     -2447.4,
+     495.4
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "no Street View photo near it",
+   "photo": null
+  },
+  {
+   "id": "S02",
+   "center": [
+    -2428.5,
+    9.8,
+    492.2
+   ],
+   "uphill": [
+    0.359,
+    0.933
+   ],
+   "length_m": 3.0,
+   "width_m": 5.7,
+   "rise_m": 0.8,
+   "grade": 0.33,
+   "uneven_m": 0.08,
+   "outline": [
+    [
+     -2429.3,
+     490.3
+    ],
+    [
+     -2432.0,
+     491.3
+    ],
+    [
+     -2433.2,
+     492.5
+    ],
+    [
+     -2433.0,
+     494.2
+    ],
+    [
+     -2429.2,
+     494.2
+    ],
+    [
+     -2428.8,
+     493.8
+    ],
+    [
+     -2425.6,
+     493.2
+    ],
+    [
+     -2423.3,
+     491.8
+    ],
+    [
+     -2423.3,
+     491.0
+    ],
+    [
+     -2424.2,
+     490.3
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "level brick pavement at bus stop beside stone wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.2
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 10.0
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

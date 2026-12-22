@@ -1,0 +1,196 @@
+{
+ "block": "block_3_2",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    313.3,
+    14.7,
+    281.2
+   ],
+   "uphill": [
+    0.446,
+    0.895
+   ],
+   "length_m": 10.8,
+   "width_m": 8.3,
+   "rise_m": 3.1,
+   "grade": 0.33,
+   "uneven_m": 0.34,
+   "outline": [
+    [
+     310.9,
+     279.9
+    ],
+    [
+     302.8,
+     288.0
+    ],
+    [
+     302.8,
+     289.3
+    ],
+    [
+     304.1,
+     290.7
+    ],
+    [
+     306.8,
+     291.2
+    ],
+    [
+     309.6,
+     289.1
+    ],
+    [
+     309.7,
+     288.1
+    ],
+    [
+     309.2,
+     287.8
+    ],
+    [
+     310.2,
+     286.8
+    ],
+    [
+     311.0,
+     286.7
+    ],
+    [
+     311.8,
+     285.8
+    ],
+    [
+     314.1,
+     284.6
+    ],
+    [
+     315.2,
+     282.2
+    ],
+    [
+     322.2,
+     275.2
+    ],
+    [
+     323.0,
+     275.2
+    ],
+    [
+     324.1,
+     274.1
+    ],
+    [
+     324.2,
+     272.7
+    ],
+    [
+     323.8,
+     272.2
+    ],
+    [
+     324.2,
+     271.9
+    ],
+    [
+     324.1,
+     270.9
+    ],
+    [
+     320.9,
+     270.9
+    ],
+    [
+     319.2,
+     272.8
+    ],
+    [
+     318.4,
+     272.9
+    ],
+    [
+     311.8,
+     279.8
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "the covered escalator walkway above the street, not the pavement",
+   "photo": [
+    {
+     "date": "2017-10",
+     "from": "downhill",
+     "metres": 4.7
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    331.1,
+    11.9,
+    262.2
+   ],
+   "uphill": [
+    -0.705,
+    0.709
+   ],
+   "length_m": 10.0,
+   "width_m": 3.7,
+   "rise_m": 2.2,
+   "grade": 0.26,
+   "uneven_m": 0.05,
+   "outline": [
+    [
+     331.1,
+     258.3
+    ],
+    [
+     326.3,
+     263.1
+    ],
+    [
+     326.4,
+     265.1
+    ],
+    [
+     328.2,
+     266.2
+    ],
+    [
+     331.4,
+     266.2
+    ],
+    [
+     335.2,
+     262.0
+    ],
+    [
+     335.7,
+     260.8
+    ],
+    [
+     335.7,
+     258.6
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth road and pavement at street level; the steps are on the covered walkway above",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.7
+    },
+    {
+     "date": "2017-10",
+     "from": "downhill",
+     "metres": 14.1
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

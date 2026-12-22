@@ -1,0 +1,507 @@
+{
+ "block": "block_-9_1",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -819.19,
+    53.4,
+    138.09
+   ],
+   "uphill": [
+    -0.046,
+    0.999
+   ],
+   "length_m": 17.1,
+   "width_m": 1.2,
+   "rise_m": 3.9,
+   "grade": 0.25,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -820.29,
+     143.99
+    ],
+    [
+     -820.79,
+     144.39
+    ],
+    [
+     -820.79,
+     146.69
+    ],
+    [
+     -818.59,
+     146.89
+    ],
+    [
+     -818.29,
+     139.99
+    ],
+    [
+     -817.89,
+     139.39
+    ],
+    [
+     -817.89,
+     129.39
+    ],
+    [
+     -818.29,
+     128.99
+    ],
+    [
+     -819.49,
+     128.99
+    ],
+    [
+     -819.79,
+     129.39
+    ],
+    [
+     -819.89,
+     133.39
+    ],
+    [
+     -820.29,
+     133.99
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth paving along the wall",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 14.6
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -809.59,
+    48.4,
+    114.59
+   ],
+   "uphill": [
+    -0.066,
+    0.998
+   ],
+   "length_m": 9.1,
+   "width_m": 1.6,
+   "rise_m": 2.2,
+   "grade": 0.26,
+   "uneven_m": 0.04,
+   "outline": [
+    [
+     -810.89,
+     116.99
+    ],
+    [
+     -811.29,
+     117.39
+    ],
+    [
+     -811.29,
+     119.69
+    ],
+    [
+     -809.09,
+     119.89
+    ],
+    [
+     -808.89,
+     116.39
+    ],
+    [
+     -808.39,
+     116.09
+    ],
+    [
+     -808.29,
+     114.39
+    ],
+    [
+     -807.89,
+     113.99
+    ],
+    [
+     -807.89,
+     110.89
+    ],
+    [
+     -808.69,
+     109.99
+    ],
+    [
+     -810.79,
+     110.29
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "brick paving, smooth",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 8.9
+    },
+    {
+     "date": "2023-07",
+     "from": "uphill",
+     "metres": 11.3
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    -811.29,
+    54.2,
+    142.39
+   ],
+   "uphill": [
+    -0.053,
+    0.999
+   ],
+   "length_m": 8.5,
+   "width_m": 1.6,
+   "rise_m": 1.9,
+   "grade": 0.25,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     -812.29,
+     140.99
+    ],
+    [
+     -812.79,
+     141.39
+    ],
+    [
+     -812.79,
+     146.59
+    ],
+    [
+     -810.69,
+     146.89
+    ],
+    [
+     -810.29,
+     144.99
+    ],
+    [
+     -809.89,
+     144.39
+    ],
+    [
+     -809.89,
+     138.39
+    ],
+    [
+     -810.59,
+     137.49
+    ],
+    [
+     -811.49,
+     137.49
+    ],
+    [
+     -812.29,
+     138.19
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "raised pavement behind railings, smooth",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 7.0
+    },
+    {
+     "date": "2021-11",
+     "from": "uphill",
+     "metres": 11.5
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "center": [
+    -817.49,
+    48.5,
+    111.39
+   ],
+   "uphill": [
+    -0.064,
+    0.998
+   ],
+   "length_m": 7.6,
+   "width_m": 0.6,
+   "rise_m": 2.6,
+   "grade": 0.43,
+   "uneven_m": 0.2,
+   "outline": [
+    [
+     -818.79,
+     112.69
+    ],
+    [
+     -819.29,
+     113.79
+    ],
+    [
+     -819.29,
+     115.09
+    ],
+    [
+     -818.29,
+     115.39
+    ],
+    [
+     -816.39,
+     113.09
+    ],
+    [
+     -816.39,
+     107.39
+    ],
+    [
+     -816.69,
+     106.99
+    ],
+    [
+     -817.79,
+     107.29
+    ],
+    [
+     -817.89,
+     111.99
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "narrow stair against the wall, up to a raised pavement",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 9.1
+    },
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 17.3
+    }
+   ],
+   "raised": true,
+   "rails": [
+    "left"
+   ],
+   "walkway_m": 1.5
+  },
+  {
+   "id": "S05",
+   "center": [
+    -817.0,
+    58.6,
+    157.0
+   ],
+   "uphill": [
+    -0.053,
+    0.999
+   ],
+   "length_m": 5.8,
+   "width_m": 2.5,
+   "rise_m": 2.7,
+   "grade": 0.47,
+   "uneven_m": 0.0,
+   "outline": [
+    [
+     -818.3,
+     158.6
+    ],
+    [
+     -818.4,
+     159.9
+    ],
+    [
+     -815.2,
+     160.1
+    ],
+    [
+     -814.9,
+     154.2
+    ],
+    [
+     -818.9,
+     154.0
+    ],
+    [
+     -819.1,
+     158.6
+    ]
+   ],
+   "osm_way": "23396891",
+   "line": [
+    [
+     -816.9,
+     154.1
+    ],
+    [
+     -817.2,
+     159.9
+    ]
+   ],
+   "line_width_m": 2.5,
+   "note": "position and length from OpenStreetMap, width from the 2.5 m notch in the official shape at its top end. UNCERTAIN: from the same camera the photo shows the stair further left (east); the official shape does not separate stair, planter and slope",
+   "answer": "stairs",
+   "seen": "long straight flight to the upper road, centre handrail; transformer and planting beside it",
+   "photo": [
+    {
+     "date": "2021-11",
+     "from": "downhill",
+     "metres": 6.7
+    },
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 12.8
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "center": [
+    -810.99,
+    52.5,
+    134.79
+   ],
+   "uphill": [
+    -0.052,
+    0.999
+   ],
+   "length_m": 5.0,
+   "width_m": 1.4,
+   "rise_m": 0.9,
+   "grade": 0.2,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -812.29,
+     136.99
+    ],
+    [
+     -811.49,
+     137.89
+    ],
+    [
+     -809.89,
+     137.69
+    ],
+    [
+     -809.89,
+     135.89
+    ],
+    [
+     -810.29,
+     135.39
+    ],
+    [
+     -809.39,
+     134.49
+    ],
+    [
+     -809.59,
+     131.99
+    ],
+    [
+     -810.99,
+     131.99
+    ],
+    [
+     -812.29,
+     132.69
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "raised pavement behind railings, smooth",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 9.1
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "center": [
+    -810.59,
+    51.0,
+    127.59
+   ],
+   "uphill": [
+    -0.053,
+    0.999
+   ],
+   "length_m": 4.0,
+   "width_m": 1.4,
+   "rise_m": 1.6,
+   "grade": 0.5,
+   "uneven_m": 0.06,
+   "outline": [
+    [
+     -811.89,
+     129.39
+    ],
+    [
+     -811.39,
+     129.89
+    ],
+    [
+     -809.39,
+     129.69
+    ],
+    [
+     -809.59,
+     124.99
+    ],
+    [
+     -810.49,
+     124.99
+    ],
+    [
+     -811.79,
+     125.69
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "steps by the school gate up to the raised pavement",
+   "photo": [
+    {
+     "date": "2023-07",
+     "from": "downhill",
+     "metres": 12.3
+    },
+    {
+     "date": "2023-07",
+     "from": "uphill",
+     "metres": 7.9
+    }
+   ],
+   "raised": true,
+   "rails": [
+    "right"
+   ],
+   "walkway_m": 1.5
+  }
+ ],
+ "checked": "2026-12-22, Claude Opus 5.6",
+ "grid": "pavement",
+ "paving": {
+  "PG1452681R0312": "C"
+ }
+}

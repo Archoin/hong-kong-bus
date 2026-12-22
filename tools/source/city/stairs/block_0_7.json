@@ -1,0 +1,123 @@
+{
+ "block": "block_0_7",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    82.2,
+    106.4,
+    710.7
+   ],
+   "uphill": [
+    0.734,
+    0.679
+   ],
+   "length_m": 7.3,
+   "width_m": 2.0,
+   "rise_m": 3.3,
+   "grade": 0.45,
+   "uneven_m": 0.0,
+   "outline": [
+    [
+     78.8,
+     708.9
+    ],
+    [
+     84.1,
+     713.6
+    ],
+    [
+     85.4,
+     712.0
+    ],
+    [
+     80.2,
+     707.4
+    ]
+   ],
+   "osm_way": "1459714975",
+   "answer": "stairs",
+   "seen": "long flight of steps with railing above the road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.9
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.6
+    }
+   ],
+   "rails": [
+    "left"
+   ],
+   "raised": true,
+   "walkway_m": 3.0
+  },
+  {
+   "id": "S02",
+   "center": [
+    83.8,
+    104.9,
+    704.2
+   ],
+   "uphill": [
+    0.734,
+    0.679
+   ],
+   "length_m": 6.9,
+   "width_m": 0.9,
+   "rise_m": 1.6,
+   "grade": 0.24,
+   "uneven_m": 0.05,
+   "outline": [
+    [
+     80.8,
+     702.2
+    ],
+    [
+     85.0,
+     707.2
+    ],
+    [
+     85.9,
+     707.2
+    ],
+    [
+     86.7,
+     706.5
+    ],
+    [
+     86.6,
+     705.4
+    ],
+    [
+     82.0,
+     700.8
+    ],
+    [
+     80.9,
+     700.9
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth road and narrow sloping pavement behind railing",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.0
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 17.7
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

@@ -1,0 +1,323 @@
+{
+ "block": "block_-6_2",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    -575.5,
+    82.2,
+    270.5
+   ],
+   "uphill": [
+    -1.0,
+    0.017
+   ],
+   "length_m": 8.5,
+   "width_m": 1.5,
+   "rise_m": 2.0,
+   "grade": 0.25,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -580.2,
+     269.2
+    ],
+    [
+     -580.7,
+     269.7
+    ],
+    [
+     -580.5,
+     271.2
+    ],
+    [
+     -578.2,
+     271.2
+    ],
+    [
+     -577.9,
+     271.7
+    ],
+    [
+     -576.2,
+     271.8
+    ],
+    [
+     -575.8,
+     272.2
+    ],
+    [
+     -573.6,
+     272.2
+    ],
+    [
+     -573.2,
+     271.8
+    ],
+    [
+     -572.0,
+     271.7
+    ],
+    [
+     -571.3,
+     270.8
+    ],
+    [
+     -571.3,
+     269.6
+    ],
+    [
+     -572.2,
+     268.8
+    ],
+    [
+     -573.8,
+     268.8
+    ],
+    [
+     -574.2,
+     269.2
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "sloping concrete strip behind crash barrier, no steps",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 11.5
+    },
+    {
+     "date": "2024-02",
+     "from": "beside",
+     "metres": 3.4
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    -567.1,
+    80.0,
+    270.0
+   ],
+   "uphill": [
+    -0.998,
+    0.07
+   ],
+   "length_m": 8.1,
+   "width_m": 1.8,
+   "rise_m": 2.1,
+   "grade": 0.32,
+   "uneven_m": 0.09,
+   "outline": [
+    [
+     -571.7,
+     269.7
+    ],
+    [
+     -570.3,
+     271.7
+    ],
+    [
+     -563.7,
+     271.2
+    ],
+    [
+     -562.8,
+     269.9
+    ],
+    [
+     -562.8,
+     268.7
+    ],
+    [
+     -563.2,
+     268.3
+    ],
+    [
+     -566.8,
+     268.2
+    ],
+    [
+     -567.2,
+     268.8
+    ],
+    [
+     -570.8,
+     268.8
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "flights with handrails behind barrier, climbing along the road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 3.6
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 12.8
+    }
+   ],
+   "rails": [
+    "left",
+    "right"
+   ],
+   "landing": true
+  },
+  {
+   "id": "S03",
+   "center": [
+    -545.8,
+    76.1,
+    270.3
+   ],
+   "uphill": [
+    -0.862,
+    0.507
+   ],
+   "length_m": 5.3,
+   "width_m": 1.1,
+   "rise_m": 1.0,
+   "grade": 0.22,
+   "uneven_m": 0.01,
+   "outline": [
+    [
+     -547.7,
+     271.0
+    ],
+    [
+     -548.2,
+     271.6
+    ],
+    [
+     -548.2,
+     272.5
+    ],
+    [
+     -547.4,
+     273.2
+    ],
+    [
+     -546.5,
+     273.2
+    ],
+    [
+     -546.2,
+     272.2
+    ],
+    [
+     -543.3,
+     269.5
+    ],
+    [
+     -543.3,
+     268.0
+    ],
+    [
+     -544.3,
+     267.8
+    ],
+    [
+     -544.8,
+     268.2
+    ],
+    [
+     -546.0,
+     268.3
+    ],
+    [
+     -547.7,
+     270.0
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "steps along brick wall behind barrier, climbing beside road",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.3
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 12.2
+    }
+   ],
+   "rails": [
+    "right"
+   ]
+  },
+  {
+   "id": "S04",
+   "center": [
+    -516.7,
+    70.2,
+    262.5
+   ],
+   "uphill": [
+    -0.871,
+    0.492
+   ],
+   "length_m": 4.8,
+   "width_m": 1.0,
+   "rise_m": 1.1,
+   "grade": 0.28,
+   "uneven_m": 0.04,
+   "outline": [
+    [
+     -515.4,
+     260.3
+    ],
+    [
+     -519.1,
+     262.4
+    ],
+    [
+     -519.1,
+     264.1
+    ],
+    [
+     -517.1,
+     264.2
+    ],
+    [
+     -514.9,
+     263.1
+    ],
+    [
+     -514.3,
+     261.8
+    ],
+    [
+     -514.4,
+     260.4
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "railed steps behind barrier climbing to upper walkway",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 5.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 14.2
+    }
+   ],
+   "rails": [
+    "left",
+    "right"
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

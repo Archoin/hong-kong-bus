@@ -1,0 +1,169 @@
+{
+ "block": "block_1_8",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    183.4,
+    104.3,
+    805.9
+   ],
+   "uphill": [
+    -0.126,
+    0.992
+   ],
+   "length_m": 6.6,
+   "width_m": 1.1,
+   "rise_m": 3.8,
+   "grade": 0.66,
+   "uneven_m": 0.3,
+   "outline": [
+    [
+     182.2,
+     809.8
+    ],
+    [
+     182.6,
+     810.2
+    ],
+    [
+     183.5,
+     810.2
+    ],
+    [
+     183.8,
+     808.8
+    ],
+    [
+     184.2,
+     808.4
+    ],
+    [
+     184.2,
+     806.2
+    ],
+    [
+     184.8,
+     805.8
+    ],
+    [
+     184.4,
+     802.8
+    ],
+    [
+     182.3,
+     803.1
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "outline on smooth road surface, no steps seen",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 12.4
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 11.9
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    120.1,
+    105.6,
+    893.5
+   ],
+   "uphill": [
+    -0.921,
+    0.389
+   ],
+   "length_m": 3.8,
+   "width_m": 5.9,
+   "rise_m": 2.8,
+   "grade": 0.36,
+   "uneven_m": 0.87,
+   "outline": [
+    [
+     118.7,
+     888.8
+    ],
+    [
+     117.3,
+     889.7
+    ],
+    [
+     117.3,
+     891.3
+    ],
+    [
+     117.8,
+     891.8
+    ],
+    [
+     117.8,
+     893.5
+    ],
+    [
+     118.8,
+     894.2
+    ],
+    [
+     118.8,
+     896.0
+    ],
+    [
+     120.2,
+     897.8
+    ],
+    [
+     120.4,
+     899.1
+    ],
+    [
+     122.5,
+     899.2
+    ],
+    [
+     122.7,
+     896.7
+    ],
+    [
+     121.7,
+     894.0
+    ],
+    [
+     121.7,
+     891.2
+    ],
+    [
+     121.2,
+     890.8
+    ],
+    [
+     121.2,
+     889.0
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping brick pavement along tall retaining wall",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.4
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 9.5
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

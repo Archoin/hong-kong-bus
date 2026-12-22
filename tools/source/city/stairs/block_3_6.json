@@ -1,0 +1,374 @@
+{
+ "block": "block_3_6",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01a",
+   "center": [
+    379.8,
+    42.6,
+    688.3
+   ],
+   "uphill": [
+    -0.555,
+    0.832
+   ],
+   "length_m": 10.7,
+   "width_m": 3.2,
+   "rise_m": 2.2,
+   "grade": 0.21,
+   "uneven_m": 0.12,
+   "outline": [
+    [
+     378.7,
+     693.0
+    ],
+    [
+     378.8,
+     692.2
+    ],
+    [
+     379.7,
+     691.5
+    ],
+    [
+     379.8,
+     690.8
+    ],
+    [
+     380.6,
+     690.1
+    ],
+    [
+     381.8,
+     687.8
+    ],
+    [
+     382.7,
+     687.0
+    ],
+    [
+     382.8,
+     686.2
+    ],
+    [
+     383.7,
+     685.5
+    ],
+    [
+     383.6,
+     684.4
+    ],
+    [
+     382.2,
+     684.2
+    ],
+    [
+     381.8,
+     683.8
+    ],
+    [
+     380.6,
+     683.8
+    ],
+    [
+     379.9,
+     684.4
+    ],
+    [
+     379.2,
+     686.2
+    ],
+    [
+     377.3,
+     688.5
+    ],
+    [
+     377.2,
+     689.8
+    ],
+    [
+     375.3,
+     691.5
+    ],
+    [
+     375.3,
+     691.7
+    ],
+    [
+     378.1,
+     693.6
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "brick pavement climbing in short flights beside road barriers",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 7.5
+    },
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 10.2
+    }
+   ],
+   "rails": [
+    "left"
+   ],
+   "landing": true
+  },
+  {
+   "id": "S01b",
+   "center": [
+    373.7,
+    44.7,
+    697.1
+   ],
+   "uphill": [
+    -0.555,
+    0.832
+   ],
+   "length_m": 10.7,
+   "width_m": 2.9,
+   "rise_m": 1.9,
+   "grade": 0.18,
+   "uneven_m": 0.12,
+   "outline": [
+    [
+     370.3,
+     699.2
+    ],
+    [
+     370.8,
+     701.4
+    ],
+    [
+     371.7,
+     702.2
+    ],
+    [
+     372.7,
+     702.0
+    ],
+    [
+     372.8,
+     701.2
+    ],
+    [
+     374.7,
+     698.9
+    ],
+    [
+     374.8,
+     697.2
+    ],
+    [
+     377.7,
+     694.5
+    ],
+    [
+     377.8,
+     693.8
+    ],
+    [
+     378.1,
+     693.6
+    ],
+    [
+     375.3,
+     691.7
+    ],
+    [
+     375.2,
+     692.2
+    ],
+    [
+     374.3,
+     693.1
+    ],
+    [
+     374.2,
+     694.2
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "covered walkway hidden behind plastic road barriers and hoarding",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 8.5
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 16.6
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    329.3,
+    54.0,
+    691.6
+   ],
+   "uphill": [
+    -0.856,
+    0.517
+   ],
+   "length_m": 5.7,
+   "width_m": 4.7,
+   "rise_m": 1.8,
+   "grade": 0.35,
+   "uneven_m": 0.21,
+   "outline": [
+    [
+     329.2,
+     686.8
+    ],
+    [
+     326.8,
+     688.7
+    ],
+    [
+     326.8,
+     693.9
+    ],
+    [
+     328.5,
+     695.7
+    ],
+    [
+     330.9,
+     696.2
+    ],
+    [
+     332.2,
+     694.8
+    ],
+    [
+     331.8,
+     693.8
+    ],
+    [
+     331.7,
+     690.2
+    ],
+    [
+     331.2,
+     689.8
+    ],
+    [
+     331.2,
+     688.1
+    ],
+    [
+     330.5,
+     686.8
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth corner pavement; separate narrow stair drops away sideways",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 6.6
+    },
+    {
+     "date": "2024-02",
+     "from": "uphill",
+     "metres": 8.8
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "center": [
+    388.5,
+    42.4,
+    693.5
+   ],
+   "uphill": [
+    -0.542,
+    0.84
+   ],
+   "length_m": 4.4,
+   "width_m": 1.4,
+   "rise_m": 0.9,
+   "grade": 0.24,
+   "uneven_m": 0.02,
+   "outline": [
+    [
+     387.2,
+     693.2
+    ],
+    [
+     386.3,
+     694.0
+    ],
+    [
+     386.3,
+     694.9
+    ],
+    [
+     387.5,
+     696.2
+    ],
+    [
+     388.4,
+     696.2
+    ],
+    [
+     389.7,
+     694.5
+    ],
+    [
+     389.8,
+     693.8
+    ],
+    [
+     390.7,
+     693.0
+    ],
+    [
+     390.7,
+     692.1
+    ],
+    [
+     389.5,
+     690.8
+    ],
+    [
+     388.6,
+     690.8
+    ],
+    [
+     387.3,
+     692.5
+    ]
+   ],
+   "answer": "stairs",
+   "seen": "short flight on brick pavement behind roadside railing",
+   "photo": [
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 6.1
+    },
+    {
+     "date": "2024-02",
+     "from": "downhill",
+     "metres": 16.0
+    }
+   ],
+   "rails": [
+    "right"
+   ]
+  }
+ ],
+ "grid": "pavement"
+}

@@ -27,7 +27,8 @@ from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from landsd_index import SHEETS  # noqa: E402
-from landsd_terrain import affine, projection, sheet_tile  # noqa: E402
+from landsd_terrain import sheet_tile  # noqa: E402
+from survey_surface import survey_affine  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 TILE = 100
@@ -52,7 +53,7 @@ def road_tiles():
 
 
 def survey_union():
-    A = affine(projection())
+    A = survey_affine()
     polys = []
     for s in SHEETS:
         e0, n0, e1, n1 = sheet_tile(s)

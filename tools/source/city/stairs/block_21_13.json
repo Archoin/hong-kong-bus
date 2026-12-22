@@ -1,0 +1,125 @@
+{
+ "block": "block_21_13",
+ "source": "steep footway in the stage 1 ground (Lands Department terrain on Highways Department pavement polygons); answers from Street View, yes or no only",
+ "stretches": [
+  {
+   "id": "S01",
+   "center": [
+    2146.5,
+    38.4,
+    1343.4
+   ],
+   "uphill": [
+    0.997,
+    -0.079
+   ],
+   "length_m": 4.7,
+   "width_m": 2.0,
+   "rise_m": 1.4,
+   "grade": 0.38,
+   "uneven_m": 0.1,
+   "outline": [
+    [
+     2145.2,
+     1341.8
+    ],
+    [
+     2143.8,
+     1342.6
+    ],
+    [
+     2144.0,
+     1345.2
+    ],
+    [
+     2146.3,
+     1345.2
+    ],
+    [
+     2146.8,
+     1344.8
+    ],
+    [
+     2149.2,
+     1344.5
+    ],
+    [
+     2149.0,
+     1341.3
+    ]
+   ],
+   "answer": "unclear",
+   "seen": "planter and hoarding hide stretch; night view differs",
+   "photo": [
+    {
+     "date": "2025-12",
+     "from": "downhill",
+     "metres": 10.9
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 11.7
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "center": [
+    2146.4,
+    38.4,
+    1356.7
+   ],
+   "uphill": [
+    0.971,
+    -0.24
+   ],
+   "length_m": 4.7,
+   "width_m": 1.1,
+   "rise_m": 1.4,
+   "grade": 0.39,
+   "uneven_m": 0.11,
+   "outline": [
+    [
+     2144.8,
+     1355.8
+    ],
+    [
+     2143.8,
+     1356.6
+    ],
+    [
+     2144.1,
+     1358.2
+    ],
+    [
+     2147.9,
+     1357.7
+    ],
+    [
+     2149.2,
+     1356.8
+    ],
+    [
+     2148.8,
+     1355.3
+    ]
+   ],
+   "answer": "no stairs",
+   "seen": "smooth sloping pavement beside planting strip and wall",
+   "photo": [
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 7.2
+    },
+    {
+     "date": "2024-01",
+     "from": "downhill",
+     "metres": 15.3
+    }
+   ]
+  }
+ ],
+ "grid": "pavement"
+}
