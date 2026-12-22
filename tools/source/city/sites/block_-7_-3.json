@@ -1,0 +1,15 @@
+{
+ "block": "block_-7_-3",
+ "evidence": {
+  "O1": {"source": "OpenStreetMap way 540326064, landuse=construction", "covers": "78 % of the lot", "licence": "ODbL"},
+  "S1": {"source": "Lands Department 3D survey and Highways Department pavement polygons (CSDI)", "supports": "the lot outline: no building, road or pavement here"},
+  "M1": {"source": "Mapillary, kaartcam (Kaart), side and forward cameras, Des Voeux Road West", "date": "2017-04-11", "licence": "CC BY-SA 4.0", "frames": "fwd_05, north_07, north_08", "supports": "look and colours of a covered walkway on this street: red-brown steel, dark green corrugated sheet with odd pale panels, concrete plinths, strip light under the deck. It is the neighbouring lot (now a hotel), not this one."},
+  "B1": {"source": "Buildings Department PNAP APP-23, Appendix A (4) (6) and Appendix C Annex 1 page 3, rev. 04/2025", "url": "https://www.bd.gov.hk/doc/en/resources/codes-and-references/practice-notes-and-circular-letters/pnap/APP/APP023.pdf", "supports": "2.3 m clear walkway, 1.1 m screen on the catch platform, posts at most 2.4 m apart, plinths at most 1.0 m high and 0.25 m thick with 1.1 m between them, 0.5 m clear of the carriageway"},
+  "V1": {"source": "Google Street View, six views from both roads", "date": "2024-02", "use": "yes/no only: is it still a site (yes), does a building stand above the hoarding (no), is there a tower crane (yes), are there lorry gates (two on Connaught Road West, one on Des Voeux Road West). Nothing measured or coloured from it."}
+ },
+ "lots": [
+  {"lot": "L-638_-268", "decision": "construction", "stage": "hoarded", "gates": {"N": 2, "S": 1}, "evidence": ["O1", "S1", "M1", "B1", "V1"]}
+ ],
+ "uncertain": ["Gate positions follow a rule (evenly along the frontage)", "The site may have moved on since February 2024", "The survey polygons and the 2018 paint disagree on the east side of Wilmer Street: the yellow line curves round a pavement bulge that our ground does not have, up to 2.6 m from the kerb"],
+ "departures": ["No tower crane, although the real site had one in February 2024: owner decision, 2026-12-22", "No contractor's name or printed gate panels: signs belong to the shopfront and sign pass"]
+}

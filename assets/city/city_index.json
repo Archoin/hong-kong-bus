@@ -3,6 +3,23 @@
  "source": "© Lands Department, HKSAR Government, via DATA.GOV.HK",
  "blocks": [
   {
+   "name": "block_-7_-2",
+   "path": "res://assets/city/blocks/block_-7_-2.glb",
+   "center": [
+    -650,
+    5.013027667999268,
+    -150
+   ],
+   "bytes": 2202436,
+   "triangles": 19722,
+   "buildings": 35,
+   "manifest": "res://assets/city/frontage/block_-7_-2_shells.json",
+   "sockets": "res://assets/city/frontage/block_-7_-2_sockets.json",
+   "collision": "res://assets/city/blocks/block_-7_-2_collision.json",
+   "shops": "res://assets/city/frontage/block_-7_-2_shops.glb",
+   "signs": "res://assets/city/frontage/block_-7_-2_signs.glb"
+  },
+  {
    "name": "block_-7_-3",
    "path": "res://assets/city/blocks/block_-7_-3.glb",
    "center": [
@@ -10,12 +27,14 @@
     3.4517815113067627,
     -250
    ],
-   "bytes": 1080432,
-   "triangles": 9953,
+   "bytes": 1081888,
+   "triangles": 9943,
    "buildings": 20,
    "manifest": "res://assets/city/frontage/block_-7_-3_shells.json",
    "sockets": "res://assets/city/frontage/block_-7_-3_sockets.json",
-   "collision": "res://assets/city/blocks/block_-7_-3_collision.json"
+   "collision": "res://assets/city/blocks/block_-7_-3_collision.json",
+   "shops": "res://assets/city/frontage/block_-7_-3_shops.glb",
+   "signs": "res://assets/city/frontage/block_-7_-3_signs.glb"
   }
  ]
 }

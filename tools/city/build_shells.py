@@ -25,16 +25,17 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from shapely.geometry import MultiLineString, Point, Polygon, box, shape
-from shapely.affinity import translate
+from shapely.geometry import LineString, MultiLineString, Point, Polygon, box, shape
+from shapely.affinity import scale, translate
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/city"))
+import placements
 from ground_facts import GroundFacts  # noqa: E402
-from landsd_to_blender import read_mesh  # noqa: E402
+from landsd_to_blender import read_arrays  # noqa: E402
 
 BLOCKS = ROOT / "tools/source/city/blocks"
 RULES = ROOT / "tools/source/city/shells"
@@ -46,6 +47,8 @@ STYLES = {
     "tenement": {"floor": 3.1, "bay": 2.6},     # wide steel windows between slab bands
     "punched": {"floor": 3.0, "bay": 2.7},      # separate windows in a flat wall
     "ribbon": {"floor": 3.5, "bay": 3.0},       # near-continuous strips
+    "ribbon_green": {"floor": 3.5, "bay": 3.0},    # the same with sea-green glass (1980s and 90s offices)
+    "tenement_green": {"floor": 3.1, "bay": 2.6},  # dark green panels under the windows
     "curtain": {"floor": 3.6, "bay": 1.5},      # all glass
     "podium": {"floor": 4.2, "bay": 3.6},       # large panes
 }
@@ -53,14 +56,23 @@ PALETTE = {  # neutral defaults; a building with photo evidence gets its colour 
     "tenement": ["#b9b2a4", "#a9a69c", "#c4bba9", "#b3aca6"],
     "punched": ["#c9c5bb", "#bfc2c1", "#cbbfb0", "#b7b9b4"],
     "ribbon": ["#b8b3a8", "#a7a9a8", "#c0b8aa"],
+    "ribbon_green": ["#94816f"],
+    "tenement_green": ["#a3a39d"],
     "curtain": ["#6f7c80", "#7a8486"],
     "podium": ["#a8a39a", "#9a9c9b"],
 }
 MIN_WALL_W = 1.9
 MIN_STOREY, MAX_STOREY = 2.6, 5.5   # m; no storey outside this range
 MIN_BAND = 1.8       # a one-storey wall strip between slabs may be this low, m
-STEP = 0.04          # a window cell may bridge a survey step this small, m
+STEP = 0.02          # a window cell may bridge a survey step this small, m
 EDGE = 0.35          # plain wall kept at each end of a wall, m
+STAND = 1.5          # a street-storey wall whose lower edge is this near the highest ground in front stands on it (survey base vs ground differ on slopes), m
+CARRY = 6.0          # a wall is carried down to the ground at most this far, m (more is left open, as surveyed)
+PLINTH = 1.0         # a wall no higher than this holds no shop, m
+OPEN_FOOT = 0.6      # a wall foot this far above the pavement, with a wall of the building behind it, is an overhang, m
+WALK_UNDER = 2.2     # an overhang this high can be walked under: an arcade, whose shop wall may stand further back, m
+ARCADE = 6.0         # depth behind such an overhang within which that wall is looked for, m
+SIDE_LINE = 3.0       # walls facing one way within this depth of each other are one street side (a stepped front), m
 STREET_REACH = 4.0   # a wall faces the street if pavement or road lies this close in front, m
 
 
@@ -75,7 +87,7 @@ def seed_of(bid: str) -> int:
 
 def load(row):
     """World-space triangles (x east, y up, z south), wound outward, plus the surveyed base level."""
-    raw, idx = read_mesh(row)
+    raw, idx = read_arrays(row)
     base = float(json.loads((ROOT / row["file"]).read_text())["nodes"][0]["matrix"][13])
     v = np.array(raw, float)
     V = np.c_[row["x"] + v[:, 0], base + v[:, 2] - v[:, 2].min(), row["z"] - v[:, 1]]
@@ -113,9 +125,34 @@ def main_roof(T, base, top):
     return float(lv[o][np.searchsorted(c, 0.34 * c[-1])])
 
 
+def tidy(g):
+    """Drop the cm-sized jags of the survey. Some outlines touch themselves, which the snapping step refuses."""
+    try:
+        return shapely.set_precision(g, 0.002).simplify(0.008)
+    except shapely.errors.GEOSException:
+        return shapely.make_valid(g.simplify(0.008)).buffer(0)
+
+
+def unsnap(poly, corners):
+    """The 2 mm snap of tidy() moves a nearly level sloping edge far along any level cut through it (1 mm of height is 0.2 m of
+    outline at 1 in 200). Where that shift passes 4 cm, put the edge's end back on the surveyed corner."""
+    def ring(r):
+        q = np.array(r.coords)[:-1]
+        d = np.roll(q, -1, 0) - q
+        for i in np.where((np.abs(d[:, 0]) > 1) & (np.abs(d[:, 1]) > 1e-9))[0]:
+            slope = abs(d[i, 1] / d[i, 0])
+            for j in (i, (i + 1) % len(q)):
+                c = corners[np.argmin(((corners - q[j]) ** 2).sum(1))]
+                if np.abs(c - q[j]).max() <= 0.0015 and abs(c[1] - q[j, 1]) > 0.04 * slope:
+                    q[j] = c
+        return q
+    out = Polygon(ring(poly.exterior), [ring(r) for r in poly.interiors])
+    return out if out.is_valid else poly
+
+
 def facets(T):
     """Walls as flat pieces in their own (along, up) metres, each with its plane (u, m, d, s, n). A piece grows from its largest triangle over touching
-    triangles whose corners all lie within 2.5 cm of that triangle's plane, so a wall is never bent, however far it runs."""
+    triangles whose corners all lie within 2 cm of that triangle's plane, so a wall is never bent, however far it runs."""
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     area = np.linalg.norm(n, axis=1) / 2
     n /= np.linalg.norm(n, axis=1, keepdims=True)
@@ -130,7 +167,7 @@ def facets(T):
         for i in ks:
             near[i].update(j for j in ks if j != i)
     label = np.full(len(W), -1)
-    out = []
+    out, lost = [], []
     for seed in np.argsort(-aw):
         if label[seed] >= 0:
             continue
@@ -139,7 +176,7 @@ def facets(T):
         while todo:
             for j in near[todo.pop()]:
                 if label[j] < 0 and nw[j] @ nw[seed] > math.cos(math.radians(0.5)) \
-                        and np.abs((W[j] - W[seed][0]) @ nw[seed]).max() < 0.025:
+                        and np.abs((W[j] - W[seed][0]) @ nw[seed]).max() < 0.02:
                     label[j] = seed
                     region.append(j)
                     todo.append(j)
@@ -151,9 +188,41 @@ def facets(T):
         P = W[region].reshape(-1, 3)
         d = float(np.mean(P[:, [0, 2]] @ m[[0, 2]] - s_ * P[:, 1]))
         g = unary_union([Polygon(np.c_[t @ u, t[:, 1]]).buffer(0.004, join_style="mitre") for t in W[region]]).buffer(-0.004, join_style="mitre")
-        # Drop the cm-sized jags of the survey (they make long sliver triangles); the outline moves under 1.2 cm.
-        out += [(p, (u, m, d, s_, n3)) for p in polys(shapely.set_precision(g, 0.002).simplify(0.01)) if p.area > 0.02]
-    return out, T[~wall]
+        if g.area < 0.9 * aw[region].sum():                  # GEOS' mitre erosion collapses some acute outlines; a bevel does not
+            g = unary_union([Polygon(np.c_[t @ u, t[:, 1]]).buffer(0.004, join_style="mitre") for t in W[region]]).buffer(-0.004, join_style="bevel")
+        # Drop the cm-sized jags of the survey (they make long sliver triangles); the outline moves under 1 cm.
+        corners = np.c_[P @ u, P[:, 1]]
+        kept = [unsnap(p, corners) for p in polys(tidy(g)) if p.area > 0.002]
+        out += [(p, (u, m, d, s_, n3)) for p in kept]
+        if not kept:                                         # a survey sliver too thin to be a wall: keep its triangles as surveyed
+            lost.append(W[region])
+    return out, np.concatenate([T[~wall]] + lost)
+
+
+def outward(walls, T):
+    """Turn round the walls the survey wound inside out; seen from the street they would be missing. The building's own section
+    at three heights on the wall decides: solid in front and open air behind. A height where the mesh is open says nothing; at
+    least two must say so and none anything else. (The footprint cannot tell: a ground storey set back under an overhang lies
+    inside it on both sides.)"""
+    cuts, out = {}, []
+    for poly, pl in walls:
+        u, m, d, s_, n = pl
+        u0, v0, u1, v1 = poly.bounds
+        votes = []
+        for f in (0.25, 0.5, 0.75) if poly.area > 0.05 else ():
+            y = round(v0 + f * (v1 - v0), 1)
+            line = max(shapely.get_parts(poly.intersection(LineString([(u0 - 1, y), (u1 + 1, y)]))), key=lambda g: g.length, default=None)
+            if line is None or line.length < 0.05:
+                continue
+            a = (line.bounds[0] + line.bounds[2]) / 2
+            if y not in cuts:
+                cuts[y] = slice_at(T, y)
+            votes.append(tuple(bool(cuts[y].contains(Point(*((d + s_ * y + o) * m[[0, 2]] + a * u[[0, 2]])))) for o in (0.15, -0.15)))
+        said = [v for v in votes if any(v)]
+        if len(said) >= 2 and set(said) == {(True, False)}:
+            poly, pl = scale(poly, -1, 1, origin=(0, 0)), (-u, -m, -d, -s_, -n)
+        out.append((poly, pl))
+    return out
 
 
 def chains(walls):
@@ -165,13 +234,16 @@ def chains(walls):
         u0, v0, u1, v1 = poly.bounds
         ends.append([(d + s_ * (v0 + v1) / 2) * m[[0, 2]] + a * u[[0, 2]] for a in (u0, u1)])
     nxt, prev = {}, {}
-    for i, (pi, a) in enumerate(walls):
-        best = 0.0
-        for j, (pj, b) in enumerate(walls):
-            hi = min(pi.bounds[3], pj.bounds[3]) - max(pi.bounds[1], pj.bounds[1])
-            if i != j and j not in prev and np.linalg.norm(ends[i][1] - ends[j][0]) < 0.05 and a[1] @ b[1] > math.cos(math.radians(25)) \
-                    and hi > max(best, 2.0):
-                nxt[i], best = j, hi
+    if walls:
+        E, bnd, M_ = np.array(ends), np.array([p.bounds for p, _ in walls]), np.array([pl[1] for _, pl in walls])
+        free = np.ones(len(walls), bool)       # not yet the continuation of another wall
+    for i in range(len(walls)):
+        hi = np.minimum(bnd[i, 3], bnd[:, 3]) - np.maximum(bnd[i, 1], bnd[:, 1])
+        ok = free & (hi > 2.0) & (np.linalg.norm(E[i, 1] - E[:, 0], axis=1) < 0.05) & (M_ @ M_[i] > math.cos(math.radians(25)))
+        ok[i] = False
+        if ok.any():
+            nxt[i] = int(np.argmax(np.where(ok, hi, -np.inf)))
+            free[nxt[i]] = False
         if i in nxt:
             prev[nxt[i]] = i
     out, seen = [], set()
@@ -194,6 +266,15 @@ class Mesh:
         self.p, self.n, self.uv, self.uv2, self.c = ([] for _ in range(5))
 
     def add(self, P, N, uv, uv2, rgba):
+        # A needle thinner than the file's precision can turn over when stored; it covers nothing, so leave it out.
+        Q = np.round(np.asarray(P, np.float32), 5).astype(float).reshape(-1, 3, 3)
+        qn = np.cross(Q[:, 1] - Q[:, 0], Q[:, 2] - Q[:, 0])
+        L = np.linalg.norm(qn, axis=1)
+        N = np.broadcast_to(N, (len(P), 3))
+        keep = (L <= 1e-9) | (np.einsum("ij,ij->i", qn, N.reshape(-1, 3, 3).mean(1)) >= 0.99 * L)
+        if not keep.all():
+            k3 = np.repeat(keep, 3)
+            P, N, uv = P[k3], N[k3], uv[k3]
         k = len(P)
         self.p.append(P); self.n.append(np.broadcast_to(N, (k, 3))); self.uv.append(uv)
         self.uv2.append(np.broadcast_to(uv2, (k, 2))); self.c.append(np.broadcast_to(rgba, (k, 4)))
@@ -235,16 +316,23 @@ class Neighbours:
 
     def __init__(self, block):
         _, i, j = block.split("_")
-        self.items = []
+        self.items, low = [], {}
         for di in (-1, 0, 1):
             for dj in (-1, 0, 1):
                 f = BLOCKS / f"block_{int(i) + di}_{int(j) + dj}.json"
                 if not f.exists():
                     continue
-                for r in json.loads(f.read_text())["buildings"]:
+                for r in placements.manifest(f.stem)["buildings"]:
                     T, base = load(r)
                     top = T[:, :, 1].max()
                     self.items.append((r["id"], shape(r["footprint_geometry"]).buffer(0), base, main_roof(T, base, top)))
+                    if top - base < 6:
+                        low[len(self.items) - 1] = top
+        # A low shed with a sloping roof hides what is behind it up to its top; a podium with a tower on it only up to its roof.
+        for k, top in low.items():
+            bid, g, base, roof = self.items[k]
+            if not any(b > base + 1 and abs(b - roof) < 1.5 and h.intersects(g) for n, h, b, _ in self.items if n != bid):
+                self.items[k] = (bid, g, base, top)
         self.tree = STRtree([g for _, g, _, _ in self.items])
 
     def cover(self, bid, x, z, y):
@@ -268,20 +356,38 @@ def cut(a, b, y):
 
 
 def slice_at(T, y):
-    """Cross-section of the closed survey mesh at height y: a polygon (even-odd, so courtyards stay open)."""
+    """Cross-section of the closed survey mesh at height y. Of the areas the walls enclose, one is solid if most of the wall
+    round it (by length) faces outwards and open (a courtyard, a roof behind its parapet) if most of it faces inwards, so a
+    few walls wound inside out do no harm."""
     d = T[:, :, 1] - y
-    segs = []
-    for t, s in zip(T[(d.min(1) < 0) & (d.max(1) >= 0)], d[(d.min(1) < 0) & (d.max(1) >= 0)]):
+    sel = (d.min(1) < 0) & (d.max(1) >= 0)
+    segs, normals = [], []
+    for t, s in zip(T[sel], d[sel]):
         # Cut each edge from its lower-sorted end, so two triangles sharing it give the very same point.
         pts = [cut(t[i], t[j], y) for i, j in ((0, 1), (1, 2), (2, 0)) if (s[i] < 0) != (s[j] < 0)]
         if len(pts) == 2:
             segs.append(pts)
-    out = Polygon()
-    if segs:
-        lines = shapely.get_parts(shapely.node(shapely.set_precision(MultiLineString(segs), 0.02)))   # snap the survey's mm gaps shut
-        for p in shapely.get_parts(shapely.polygonize(lines)):
-            out = out.symmetric_difference(p)
-    return out
+            normals.append(np.cross(t[1] - t[0], t[2] - t[0])[[0, 2]])
+    if not segs:
+        return Polygon()
+    raw = shapely.set_precision(MultiLineString(segs), 0.02)                   # snap the survey's mm gaps shut
+    try:
+        lines = shapely.node(raw)
+    except shapely.errors.GEOSException:                                       # noding by snap rounding always ends
+        lines = shapely.unary_union(raw, grid_size=0.02)
+    faces = shapely.get_parts(shapely.polygonize(shapely.get_parts(lines)))
+    P = np.array(segs, float)
+    mid, length = P.mean(1), np.linalg.norm(P[:, 1] - P[:, 0], axis=1)
+    N = np.array(normals)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    tree, solid = STRtree(shapely.points(mid)), []
+    for f in faces:
+        rim = shapely.LineString(f.exterior.coords)
+        k = tree.query(rim, predicate="dwithin", distance=0.03)
+        inwards = shapely.contains(Polygon(f.exterior), shapely.points(mid[k] + 0.05 * N[k]))
+        if not len(k) or length[k][~inwards].sum() >= length[k][inwards].sum():
+            solid.append(f)
+    return unary_union(solid)
 
 
 def convex_pieces(g, min_area=0.05):
@@ -312,17 +418,39 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
     if on_podium:
         return [(p, base, top) for p in convex_pieces(fp)]
     x0, z0, x1, z1 = fp.bounds
-    X, Z = np.meshgrid(np.arange(x0 - 1, x1 + 1, 0.5), np.arange(z0 - 1, z1 + 1, 0.5))
+    # The ground facts are nodes every 0.5 m at multiples of 0.5; each node's cell reaches 0.25 m, cleared here with 2 cm to spare.
+    X, Z = np.meshgrid(np.arange(math.floor((x0 - 1) / 0.5) * 0.5, x1 + 1, 0.5), np.arange(math.floor((z0 - 1) / 0.5) * 0.5, z1 + 1, 0.5))
     X, Z = X.ravel(), Z.ravel()
     road = gf.cls(X, Z) == 1
-    cw = unary_union(list(shapely.box(X[road] - 0.25, Z[road] - 0.25, X[road] + 0.25, Z[road] + 0.25))) if road.any() else Polygon()
+    cw = unary_union(list(shapely.box(X[road] - 0.27, Z[road] - 0.27, X[road] + 0.27, Z[road] + 0.27))) if road.any() else Polygon()
     under = np.asarray(gf.height(X[road], Z[road]), float)[fp.buffer(0).intersects(shapely.points(X[road], Z[road])) if road.any() else []]
-    y_full = max(gmax, float(np.nanmax(under)) if len(under) and not np.isnan(under).all() else gmax) + 5.1
+    y_full = max(gmax, float(np.nanmax(under)) if len(under) and not np.isnan(under).all() else gmax) + 5.1 + 0.05
     body = unary_union([slice_at(T, y) for y in np.arange(gmin + 0.513, y_full - 0.1, 1.0)]).intersection(fp)
     if body.area < 0.6 * fp.area:                  # the survey mesh is open at street level here: use the outline
         body = fp
     body = body.difference(cw)
-    return [(p, gmin - 0.3, y_full - 0.1) for p in convex_pieces(body)] + [(p, y_full, top) for p in convex_pieces(fp)]
+    low = [(p, gmin - 0.3, min(y_full - 0.1, top)) for p in convex_pieces(body)]
+    return low + ([(p, y_full, top) for p in convex_pieces(fp)] if top > y_full + 0.1 else [])   # a building under 5.1 m has no upper part
+
+
+def skirt(piece, al, gz, base, road, under):
+    """The wall carried from the lower edge of a street-storey piece down to 0.5 m below the ground, column by column,
+    so a sloping edge or sloping street leaves no gap and no wall the survey does not have. Never more than CARRY m,
+    never over a carriageway (road[i]: the wall stands more than 0.3 m inside it: that overhang is as surveyed), and
+    not where another wall of the building already stands below the piece (under(i, y))."""
+    def top(a):
+        hit = piece.intersection(LineString([(a, -1e3), (a, 1e3)]))
+        return hit.bounds[1] if not hit.is_empty else np.nan
+
+    gz = np.where(np.isnan(gz), base, gz)
+    quads = []
+    for i in range(len(al) - 1):
+        t0, t1 = top(al[i] + 1e-4), top(al[i + 1] - 1e-4)      # just inside the column: the edge may step at a door jamb
+        if np.isnan(t0) or np.isnan(t1) or min(t0 - gz[i], t1 - gz[i + 1]) > CARRY or road[i] or road[i + 1] or under(i, min(t0, t1) - 0.3):
+            continue
+        b0, b1 = min(gz[i], t0) - 0.5, min(gz[i + 1], t1) - 0.5
+        quads.append(Polygon([(al[i], b0), (al[i + 1], b1), (al[i + 1], t1 + 0.02), (al[i], t0 + 0.02)]).buffer(0))
+    return unary_union(quads).simplify(0.03) if quads else Polygon()
 
 
 def storeys(roof, ground, st, ground_h):
@@ -339,7 +467,7 @@ def storeys(roof, ground, st, ground_h):
 
 
 def build(block: str, out_dir: Path):
-    man = json.loads((BLOCKS / f"{block}.json").read_text())
+    man = placements.manifest(block)
     rf = RULES / f"{block}.json"
     rules = json.loads(rf.read_text())["buildings"] if rf.exists() else {}
     centre = np.array(man["center"], float)
@@ -357,7 +485,8 @@ def build(block: str, out_dir: Path):
         pts = [ring.interpolate(t, normalized=True) for t in np.linspace(0, 1, max(24, int(ring.length)), endpoint=False)]
         gh = np.asarray(gf.height([p.x for p in pts], [p.y for p in pts]), float)
         gmin, gmax = float(np.nanmin(gh)), float(np.nanmax(gh))
-        on_podium = base > gmax + 2.5
+        on_podium = base > gmax + 2.5 or (base > gmax + 1.5 and any(       # or above head height, standing on a roof that holds it
+            i != bid and b < base - 1 and abs(h - base) < 0.3 and g.intersection(fp[bid]).area > 0.9 * fp[bid].area for i, g, b, h in nb.items))
         carries = [i for i, g, b, _ in nb.items if i != bid and b > base + 5 and g.intersection(fp[bid]).area > 0.5 * g.area]
         roof = float(ov.get("roof", main_roof(T, base, top)))
         style = ov.get("style") or style_for(top - base, bool(carries), on_podium)
@@ -374,7 +503,31 @@ def build(block: str, out_dir: Path):
             floors = int(ov["floors"])
         fh = (roof - g_top) / floors if floors else roof - g_top
         walls, rest = facets(T)
+        walls = outward(walls, T)
         nwin = 0
+
+        def below(k, xz, y):
+            """Another wall of this building stands at plan point xz at height y (within 15 cm of its plane)."""
+            for j, (pj, (uj, mj, dj, sj, _)) in enumerate(walls):
+                a = xz[0] * uj[0] + xz[1] * uj[2]
+                b = pj.bounds
+                if j != k and b[0] - 0.05 <= a <= b[2] + 0.05 and b[1] - 0.05 <= y <= b[3] + 0.05 \
+                        and abs(xz[0] * mj[0] + xz[1] * mj[2] - (dj + sj * y)) < 0.15 and pj.buffer(0.05).contains(Point(a, y)):
+                    return True
+            return False
+
+        def behind(k, xz, m, y, reach=SIDE_LINE):
+            """Another wall of this building, facing the same way, stands 0.3 m to reach behind plan point xz at height y."""
+            for j, (pj, (uj, mj, dj, sj, _)) in enumerate(walls):
+                c = mj @ m
+                b = pj.bounds
+                if j == k or c < 0.7 or not b[1] <= y <= b[3]:
+                    continue
+                o = (xz[0] * mj[0] + xz[1] * mj[2] - (dj + sj * y)) / c        # along the look back from xz to the wall's plane
+                a = (xz[0] - o * m[0]) * uj[0] + (xz[1] - o * m[2]) * uj[2]
+                if 0.3 <= o <= reach and b[0] - 0.05 <= a <= b[2] + 0.05 and pj.buffer(0.05).contains(Point(a, y)):
+                    return True
+            return False
 
         def emit(mat, tri2, pl, uvf, uv2, rgba):
             if not len(tri2):
@@ -449,17 +602,46 @@ def build(block: str, out_dir: Path):
                 for q in polys(g):
                     a0, b0, a1, _ = q.bounds
                     # Ground beside this piece, 0.5 m out: where the street storey stands.
-                    al = np.linspace(a0, a1, max(2, int((a1 - a0) / 0.5)))
+                    al = np.linspace(a0 + 1e-3, a1 - 1e-3, max(2, int((a1 - a0) / 0.5)))
+                    jambs = [x for x, _ in shapely.get_coordinates(q) if a0 + 0.02 < x < a1 - 0.02]     # columns end where the lower edge turns
+                    al = np.unique(np.round(np.r_[al, jambs], 3))
+                    al = al[np.r_[True, np.diff(al) > 0.005]]
                     gz = np.asarray(gf.height(*np.array([at(a, 0.5) for a in al]).T), float)
                     if np.isnan(gz).all():
-                        gz = np.array([base])
-                    if b0 < np.nanmax(gz) + 0.4:   # the wall stands on the ground: carry it below the pavement
-                        sk = box(a0, min(np.nanmin(gz), base) - 0.5, a1, b0 + 0.02)
-                        emit("ShellGround", triangulate(sk), pl, metric, [0, 0], ground_c)
-                        if q.area >= 2 and a1 - a0 >= 1.5:
-                            sockets.append(socket(gf, nb, bid, pl, a0, a1, b0, g_top))
+                        gz = np.full(len(al), base)
+                    if q.area >= 1.0 and a1 - a0 >= 0.3:     # narrow facets of a curved front merge into one side; merge_sockets drops sides under 1 m
+                        # A shop front stands where the street within reach in front is no more than STAND below its foot (a ramp or steps
+                        # may rise towards it beyond the 0.5 m the skirt looks at).
+                        far = [float(np.ravel(gf.height(*at(a, o)))[0]) for a in al for o in np.arange(0.5, STREET_REACH + 0.1, 0.5)
+                               if int(gf.cls(*at(a, o))[0]) in (1, 2, 6, 7)]
+                        if b0 < np.nanmax(gz) + STAND or (far and b0 < max(far) + STAND - 0.1):
+                            # A plinth or kerb wall (nowhere 1 m above the ground at its foot) is a side only where a wall stands behind it.
+                            plinth = poly.bounds[3] <= np.nanmax(gz) + PLINTH
+                            for x in socket(gf, nb, bid, pl, a0, a1, b0, g_top, top):
+                                sockets += backed(x, below) if plinth else [x]
+                    if b0 < np.nanmax(gz) + STAND and q.area >= 1.0:   # the wall stands on the ground (not a survey sliver): carry it below the pavement
+                        wp = np.array([at(a, 0) for a in al])
+                        road = np.nan_to_num(np.asarray(gf.kerb_dist(wp[:, 0], wp[:, 1]), float)) < -0.3
+
+                        def under(i, y, k=k, m=m, at=at, al=al, gz=gz, wp=wp):
+                            # On a leaning wall the plane at height y is not where it is at g_top: another wall that stands there
+                            # and reaches the ground, at both ends of the column, also makes a skirt needless.
+                            def carried(j):
+                                c = at(al[j], 0, y)
+                                return below(k, c, y) and below(k, c, gz[j])
+                            if below(k, (wp[i] + wp[i + 1]) / 2, y) or (carried(i) and carried(i + 1)):
+                                return True
+                            # An overhang: the wall's foot is clear of the pavement and the building's own wall stands behind it on the
+                            # ground (a recessed entrance, an arcade). Leave it open as surveyed; a wall here would hide the entrance.
+                            foot, g_hi = y + 0.3, max(gz[i], gz[i + 1])
+                            mid = (at(al[i], 0, foot) + at(al[i + 1], 0, foot)) / 2
+                            if foot - g_hi > WALK_UNDER and any(behind(k, mid, m, g_hi + h, ARCADE) for h in (0.3, 1.0)):
+                                return True
+                            return foot - g_hi > OPEN_FOOT and behind(k, mid, m, g_hi + 0.3)
+
+                        emit("ShellGround", triangulate(skirt(q, al, gz, base, road, under)), pl, metric, [0, 0], ground_c)
         for ring, y0, y1 in collision(gf, bid, T, fp[bid], base, gmin, gmax, on_podium):
-            solids.append({"building": bid, "y0": round(y0, 2), "y1": round(y1, 2),
+            solids.append({"building": bid, "y0": math.ceil(y0 * 100) / 100, "y1": math.floor(y1 * 100) / 100,   # rounded inwards: never nearer the road
                            "ring": [[round(x, 2), round(z, 2)] for x, z in ring.exterior.coords[:-1]]})
         rn = np.cross(rest[:, 1] - rest[:, 0], rest[:, 2] - rest[:, 0])
         rn /= np.linalg.norm(rn, axis=1, keepdims=True)
@@ -471,14 +653,15 @@ def build(block: str, out_dir: Path):
                       "on_podium": bool(on_podium), "storeys": floors + (0 if on_podium else 1), "storey_h": round(fh, 2),
                       "windows": nwin, "survey_tris": len(T)})
 
-    socks = merge_sockets([s for s in sockets if s])
+    socks = merge_sockets(sockets)
     for mesh in M.values():
         assert mesh.tris()
     write_glb(out_dir / f"{block}.glb", M)
     (out_dir / f"{block}_collision.json").write_text(json.dumps({"block": block, "pieces": solids}, separators=(",", ":")) + "\n")
-    FRONT.mkdir(parents=True, exist_ok=True)
-    (FRONT / f"{block}_sockets.json").write_text(json.dumps({"block": block, "sockets": socks}, indent=1) + "\n")
-    (FRONT / f"{block}_shells.json").write_text(json.dumps({"block": block, "center": man["center"], "buildings": facts,
+    front = FRONT if out_dir == OUT else out_dir   # a trial build (--out) leaves the game's files alone
+    front.mkdir(parents=True, exist_ok=True)
+    (front / f"{block}_sockets.json").write_text(json.dumps({"block": block, "sockets": socks}, indent=1) + "\n")
+    (front / f"{block}_shells.json").write_text(json.dumps({"block": block, "center": man["center"], "buildings": facts,
         "triangles": {k: m.tris() for k, m in sorted(M.items())}}, indent=1) + "\n")
     if out_dir == OUT:
         update_index(block, man["center"], (out_dir / f"{block}.glb").stat().st_size, sum(m.tris() for m in M.values()), len(facts))
@@ -497,50 +680,146 @@ def update_index(block, centre, size, tris, buildings):
              "manifest": f"res://assets/city/frontage/{block}_shells.json",
              "sockets": f"res://assets/city/frontage/{block}_sockets.json",
              "collision": f"res://assets/city/blocks/{block}_collision.json"}
+    old = next((b for b in idx["blocks"] if b["name"] == block), {})
+    entry.update({k: old[k] for k in ("shops", "signs") if k in old})   # written by build_frontage.py
     idx["blocks"] = sorted([b for b in idx["blocks"] if b["name"] != block] + [entry], key=lambda b: b["name"])
     f.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
 
 
-def socket(gf, nb, bid, pl, a0, a1, y0, g_top):
-    """A street-facing piece of ground-floor wall, or None if it faces a yard or another building."""
+def socket(gf, nb, bid, pl, a0, a1, y0, g_top, top):
+    """The street-facing stretches of a piece of ground-floor wall (pavement or road within STREET_REACH in front, no other
+    building there): a list of raw sockets, empty if it faces a yard or another building."""
     u, m, d, s_, _ = pl
     xy = lambda a, o: (d + s_ * g_top + o) * m[[0, 2]] + a * u[[0, 2]]
     n = max(2, int((a1 - a0) / 0.5))
     al = np.linspace(a0 + 0.2, a1 - 0.2, n)
-    seen = np.zeros(n, bool)
-    for o in np.arange(0.5, STREET_REACH + 0.1, 0.5):
-        q = np.array([xy(a, o) for a in al])
-        seen |= np.isin(gf.cls(q[:, 0], q[:, 1]), (1, 2, 6, 7))
-    open_ = np.array([not nb.cover(bid, *xy(a, 0.9), y0 + 2) for a in al])
-    if (seen & open_).mean() < 0.5:
-        return None
-    return {"bid": bid, "m": m, "p0": xy(a0, 0), "p1": xy(a1, 0), "g_top": g_top, "gf": gf}
+    keep = np.zeros(n, bool)
+    for i, a in enumerate(al):          # walking away from the wall: street before any other building = street-facing
+        for o in np.arange(0.5, STREET_REACH + 0.1, 0.5):
+            q = xy(a, o)
+            if nb.cover(bid, *q, max(y0, float(np.ravel(gf.height(*q))[0])) + 2):
+                break
+            if int(gf.cls(*q)[0]) in (1, 2, 6, 7) and float(np.ravel(gf.height(*q))[0]) > y0 - 2.0:   # not a street far below the wall's foot
+                keep[i] = top - float(np.ravel(gf.height(*q))[0]) > PLINTH    # a building that low above the street holds no shop
+                break
+    if keep.any() and a1 - a0 < 2.0:
+        keep[:] = True                                 # a short return wall is one side, not cut where the street leaves the reach
+    out, i = [], 0
+    while i < n:                                       # runs of street-facing samples; a gap of one metre or less does not split one
+        if not keep[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < n and keep[j + 1:j + 3].any():
+            j += 1 if keep[j + 1] else 2
+        lo, hi = max(a0, al[i] - 0.25), min(a1, al[j] + 0.25)
+        out.append({"bid": bid, "m": m, "p0": xy(lo, 0), "p1": xy(hi, 0), "g_top": g_top, "gf": gf})
+        i = j + 1
+    return out
+
+
+def backed(x, below):
+    """The stretches of raw socket x with a wall of the building PLINTH above the ground, on its line or up to SIDE_LINE behind it."""
+    L = float(np.linalg.norm(x["p1"] - x["p0"]))
+    n = max(1, round(L / 0.5))
+    m, out = x["m"][[0, 2]], []
+    for i in range(n):
+        a, b = (x["p0"] + (x["p1"] - x["p0"]) * j / n for j in (i, i + 1))
+        c = (a + b) / 2
+        y = float(np.ravel(x["gf"].height(*c))[0]) + PLINTH
+        if any(below(None, c - o * m, y) for o in np.arange(0, SIDE_LINE, 0.25)):
+            if out and out[-1]["end"] == i:
+                out[-1]["p1"], out[-1]["end"] = b, i + 1
+            else:
+                out.append({**x, "p0": a, "p1": b, "end": i + 1})
+    return out
 
 
 def merge_sockets(raw):
-    """One socket per street side: pieces of one building facing the same way (within 12 degrees)
-    and lying on one line (within 1.5 m) merge, even if the survey steps the wall."""
-    groups = []
-    for s in sorted(raw, key=lambda s: -np.linalg.norm(s["p1"] - s["p0"])):
+    """One socket per street side: stretches of one building facing the same way (within 12 degrees of the longest), on one
+    line (within SIDE_LINE, so a stepped front is one side) and at most 2 m apart along it merge. A smaller side that then
+    overlaps a bigger one (a curved front cut into facets) is absorbed by it. Sides under 1 m get no socket."""
+    groups, lines = [], []
+    ax_of = lambda m: np.array([m[2], 0, -m[0]])[[0, 2]]
+    for s in sorted(raw, key=lambda s: -np.linalg.norm(s["p1"] - s["p0"])):       # lines: same way, same line
         mid = (s["p0"] + s["p1"]) / 2
-        for g in groups:
-            h = g[0]
-            if h["bid"] == s["bid"] and h["m"] @ s["m"] > math.cos(math.radians(12)) \
-                    and abs((mid - h["p0"]) @ h["m"][[0, 2]]) < 1.5:
-                g.append(s)
+        for ln in lines:
+            h = ln[0]
+            if h["bid"] == s["bid"] and h["m"] @ s["m"] > math.cos(math.radians(12)) and abs((mid - h["p0"]) @ h["m"][[0, 2]]) < SIDE_LINE:
+                ln.append(s)
                 break
         else:
-            groups.append([s])
+            lines.append([s])
+    for ln in lines:                                    # sides: stretches of a line at most 2 m apart (not scattered facets)
+        h = ln[0]
+        span = sorted(((min(t), max(t), s) for s in ln for t in [[(p - h["p0"]) @ ax_of(h["m"]) for p in (s["p0"], s["p1"])]]), key=lambda x: x[0])
+        for lo, hi, s in span:
+            if groups and groups[-1]["line"] is h and lo - groups[-1]["hi"] < 2:
+                groups[-1]["raw"].append(s)
+                groups[-1]["hi"] = max(groups[-1]["hi"], hi)
+            else:
+                groups.append({"line": h, "raw": [s], "lo": lo, "hi": hi})
+    for g in groups:                                    # plan origin, axis and extent of each side, on the plane of its own longest wall
+        h = g["head"] = max(g["raw"], key=lambda s: np.linalg.norm(s["p1"] - s["p0"]))
+        t = [(p - h["p0"]) @ ax_of(h["m"]) for s in g["raw"] for p in (s["p0"], s["p1"])]
+        g["lo"], g["hi"] = min(t), max(t)
+        g["ax"] = ax_of(h["m"])
+        g["o"] = h["p0"] + g["lo"] * g["ax"]
+        g["w"] = g["hi"] - g["lo"]
+    changed = True
+    while changed:                                      # a smaller side that overlaps a bigger one is part of it
+        changed = False
+        groups.sort(key=lambda g: -g["w"])
+        for i, g in enumerate(groups):
+            for h in groups[:i]:
+                if g["head"]["bid"] != h["head"]["bid"] or g["head"]["m"] @ h["head"]["m"] <= math.cos(math.radians(12)):
+                    continue
+                if abs((g["o"] - h["o"]) @ h["head"]["m"][[0, 2]]) > SIDE_LINE:
+                    continue
+                t0 = (g["o"] - h["o"]) @ h["ax"]
+                t1 = t0 + g["w"] * (g["ax"] @ h["ax"])
+                if min(max(t0, t1), h["w"]) - max(min(t0, t1), 0) > 0.1:
+                    lo, hi = min(0.0, t0, t1), max(h["w"], t0, t1)
+                    h["raw"] += g["raw"]
+                    h["o"], h["w"] = h["o"] + lo * h["ax"], hi - lo
+                    groups.pop(i)
+                    changed = True
+                    break
+            if changed:
+                break
+    for i, g in enumerate(groups):                      # two buildings meeting on one front overlap by a few cm: share the overlap
+        for h in groups[i + 1:]:
+            if g["head"]["bid"] == h["head"]["bid"] or g["head"]["m"] @ h["head"]["m"] <= math.cos(math.radians(12)) \
+                    or abs((h["o"] - g["o"]) @ g["head"]["m"][[0, 2]]) > SIDE_LINE or g["ax"] @ h["ax"] <= 0:
+                continue
+            t0 = (h["o"] - g["o"]) @ g["ax"]
+            ov = min(g["w"], t0 + h["w"]) - max(0.0, t0)
+            if 0 < ov < 1.0 and (t0 > 0) == (t0 + h["w"] > g["w"]):
+                if t0 > 0:                                  # h starts inside the end of g
+                    g["w"] -= ov / 2
+                    h["o"], h["w"] = h["o"] + ov / 2 * h["ax"], h["w"] - ov / 2
+                else:                                       # h ends inside the start of g
+                    h["w"] -= ov / 2
+                    g["o"], g["w"] = g["o"] + ov / 2 * g["ax"], g["w"] - ov / 2
+
+    def stub(g):
+        """A side under 1.5 m lying wholly on another building's longer side: that side serves it."""
+        for h in groups:
+            if g["w"] < 1.5 and h["w"] > g["w"] and g["head"]["bid"] != h["head"]["bid"] \
+                    and g["head"]["m"] @ h["head"]["m"] > math.cos(math.radians(12)) and abs((g["o"] - h["o"]) @ h["head"]["m"][[0, 2]]) <= SIDE_LINE:
+                t0, t1 = (g["o"] - h["o"]) @ h["ax"], (g["o"] + g["w"] * g["ax"] - h["o"]) @ h["ax"]
+                if min(t0, t1) >= -0.1 and max(t0, t1) <= h["w"] + 0.1:
+                    return True
+        return False
+
+    groups = [g for g in groups if not stub(g)]
     out, count = [], defaultdict(int)
     for g in groups:
-        h = g[0]
-        ax = np.array([h["m"][2], 0, -h["m"][0]])
-        t = [(p - h["p0"]) @ ax[[0, 2]] for s in g for p in (s["p0"], s["p1"])]
-        a0, a1 = min(t), max(t)
-        W = a1 - a0
-        if W < 1.5:
+        if g["w"] < 0.9:                                # the checker asks for sides of 1.5 m or more; 1 m leaves room for measuring
             continue
-        o = np.array([h["p0"][0], 0, h["p0"][1]]) + a0 * ax
+        h, W = g["head"], g["w"]
+        ax = np.array([h["m"][2], 0, -h["m"][0]])
+        o = np.array([g["o"][0], 0, g["o"][1]])
         side = "ESWN"[round(math.degrees(math.atan2(h["m"][2], h["m"][0])) / 90) % 4]
         count[h["bid"], side] += 1
         k = count[h["bid"], side]
@@ -553,7 +832,7 @@ def merge_sockets(raw):
                     "axis": [round(float(v), 5) for v in ax], "normal": [round(float(v), 5) for v in h["m"]],
                     "width": round(float(W), 3), "bays": [round(float(i * W / nb), 3) for i in range(nb + 1)],
                     "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
-                    "z_base": [round(float(v), 3) for v in zb], "shop_top": round(float(max(s["g_top"] for s in g)), 3),
+                    "z_base": [round(float(v), 3) for v in zb], "shop_top": round(float(max(s["g_top"] for s in g["raw"])), 3),
                     "kerb_dist": [round(float(v) + 0.5, 2) for v in kd]})
     return sorted(out, key=lambda s: s["socket_id"])
 

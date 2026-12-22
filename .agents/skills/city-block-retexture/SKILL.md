@@ -1,17 +1,14 @@
 ---
 name: city-block-retexture
 description: >-
-  Rebuild and polish Hong Kong city blocks using the v4 Clean Parametric 3D
-  Architectural Pipeline (build_clean_arch_v4.py + arch_wall_v4/arch_glass_v4
-  shaders + block_pipeline.py 5-gate CLI) and scalable tiered multi-agent
-  production (parallel Helium first pass -> batch human review -> Neon Medium
-  or Neon High escalation). Use when scaffolding, polishing, reviewing, or
-  scaling Hong Kong city blocks into Godot.
+  Retired record of the old v4 parametric building pipeline
+  (build_clean_arch_v4.py, block_pipeline.py). Do not use it to build blocks;
+  use hk-block-build instead.
 ---
 
 # City Block Architectural Rebuild Workflow (v4 — Parametric 3D + Scalable Tiered Agents)
 
-> **2026-12-21:** the old building models, specs and approvals were removed (tag `city-before-building-purge`). Follow [the per-block guideline](../../../docs/CITY_BLOCK_GUIDELINE.md) first. Do not restore anything from before that tag.
+> **Out of date since 2026-12-21. To build a block, use [hk-block-build](../hk-block-build/SKILL.md).** The boxes this pipeline made replaced the surveyed shapes, so its models, specs and approvals were removed (tag `city-before-building-purge`). Don't run `build_clean_arch_v4.py` or `block_pipeline.py`, and don't restore anything from before that tag. The text below is kept as a record.
 
 This skill governs scalable, shippable-quality rebuilding of Hong Kong city blocks (`block_X_Z`) from surveyed Lands Department manifests into crisp, dirt-free, bay-aligned 3D architecture for Godot 4.6 Forward+.
 

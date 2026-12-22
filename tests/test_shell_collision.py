@@ -28,14 +28,20 @@ class ShellTests(unittest.TestCase):
 
     def test_index_matches_files(self):
         idx = json.loads((ROOT / "assets/city/city_index.json").read_text())
-        e = [b for b in idx["blocks"] if b["name"] == BLOCK][0]
-        self.assertEqual(e["bytes"], (ROOT / f"assets/city/blocks/{BLOCK}.glb").stat().st_size)
-        shells = json.loads((ROOT / f"assets/city/frontage/{BLOCK}_shells.json").read_text())
-        self.assertEqual(e["buildings"], len(shells["buildings"]))
-        self.assertEqual(e["triangles"], sum(shells["triangles"].values()))
-        ids = {b["id"] for b in shells["buildings"]}
-        col = json.loads((ROOT / f"assets/city/blocks/{BLOCK}_collision.json").read_text())["pieces"]
-        self.assertEqual({p["building"] for p in col}, ids)
+        self.assertTrue(idx["blocks"])
+        for e in idx["blocks"]:                              # every block in the index, not only the pilot
+            name = e["name"]
+            with self.subTest(block=name):
+                self.assertEqual(e["bytes"], (ROOT / f"assets/city/blocks/{name}.glb").stat().st_size)
+                shells = json.loads((ROOT / f"assets/city/frontage/{name}_shells.json").read_text())
+                self.assertEqual(e["buildings"], len(shells["buildings"]))
+                self.assertEqual(e["triangles"], sum(shells["triangles"].values()))
+                ids = {b["id"] for b in shells["buildings"]}
+                col = json.loads((ROOT / f"assets/city/blocks/{name}_collision.json").read_text())["pieces"]
+                self.assertEqual({p["building"] for p in col}, ids)
+                cap = 1.3 * sum(b["survey_tris"] for b in shells["buildings"]) + 150 * len(ids)   # the budget check_shells uses
+                self.assertLessEqual(e["triangles"], cap)
+                self.assertLessEqual(e["bytes"], 170 * cap)
 
     def test_build_is_repeatable(self):
         files = [f"assets/city/blocks/{BLOCK}.glb", f"assets/city/blocks/{BLOCK}_collision.json",

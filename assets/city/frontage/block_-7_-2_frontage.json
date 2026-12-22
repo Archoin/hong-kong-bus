@@ -1,0 +1,11229 @@
+{
+ "bays": [
+  {
+   "awning_depth": 1.0,
+   "canopy": {
+    "v0": 2.32,
+    "v1": 3.28,
+    "w": 0.149
+   },
+   "fascia": {
+    "board": "#ece9e4",
+    "px_per_m": 200.0,
+    "text": "#b3282c",
+    "tile_px": [
+     800,
+     184
+    ],
+    "u": [
+     0,
+     4.0
+    ],
+    "v": [
+     2.34,
+     3.26
+    ],
+    "w": 0.199
+   },
+   "fascia_depth": 0.199,
+   "from": 0,
+   "gag": null,
+   "ground": 7.403,
+   "hours": [
+    9.62,
+    21.25
+   ],
+   "id": "B329551645701063C0_N_00",
+   "index": 0,
+   "kerb": 2.75,
+   "kind": "shop",
+   "name_en": "WING SHUN SEAFOOD",
+   "name_zh": "永順海味",
+   "nodes": {
+    "front": "B329551645701063C0_N_00_shop",
+    "sign": "B329551645701063C0_N_00_sign",
+    "survey": "B329551645701063C0_N_00_survey"
+   },
+   "notes": [
+    "awning sits on top of the surveyed canopy",
+    "fascia mounted on the surveyed canopy face (0.15 m from the wall, v 2.32 to 3.28); board cut to 0.92 m; kerb room 2.75 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     3,
+     3041
+    ],
+    "tile_px": [
+     425,
+     224
+    ],
+    "u": [
+     0.07,
+     3.93
+    ],
+    "v": [
+     0.3,
+     2.34
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329551645701063C0:N",
+   "sign_invented": false,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "kind": "large",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "shallow ledge or canopy slab",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.23
+     ],
+     "u": [
+      0.05,
+      0.1
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.235
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       0.08,
+       0.17
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.412
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.39
+     ],
+     "u": [
+      0.1,
+      0.15
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.392
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       0.13,
+       0.22
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.569
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.55
+     ],
+     "u": [
+      0.15,
+      0.2
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.549
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       0.18,
+       0.27
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.726
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.71
+     ],
+     "u": [
+      0.2,
+      0.25
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.706
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       0.23,
+       0.32
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.883
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.86
+     ],
+     "u": [
+      0.25,
+      0.3
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.863
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       0.28,
+       0.37
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       1.04
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      1.02
+     ],
+     "u": [
+      0.3,
+      0.35
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      1.02
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1960,
+     "kind": "large",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      2.72,
+      1.15,
+      1.2
+     ],
+     "u": [
+      0.385,
+      3.101
+     ],
+     "v": [
+      4.341,
+      5.487
+     ],
+     "w": [
+      -0.0,
+      1.2
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.13,
+       3.22
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.598
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.58
+     ],
+     "u": [
+      3.15,
+      3.2
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.578
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.18,
+       3.27
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.756
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.74
+     ],
+     "u": [
+      3.2,
+      3.25
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.736
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.23,
+       3.32
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       0.913
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      0.89
+     ],
+     "u": [
+      3.25,
+      3.3
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      0.893
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.28,
+       3.37
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       1.07
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      1.05
+     ],
+     "u": [
+      3.3,
+      3.35
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      1.05
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.33,
+       3.42
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       1.228
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      1.21
+     ],
+     "u": [
+      3.35,
+      3.4
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      1.208
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.38,
+       3.47
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       1.385
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      1.36
+     ],
+     "u": [
+      3.4,
+      3.45
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      1.365
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 35,
+     "cover_box": {
+      "u": [
+       3.43,
+       3.52
+      ],
+      "v": [
+       4.315,
+       6.105
+      ],
+      "w": [
+       -0.01,
+       1.542
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.05,
+      1.75,
+      1.52
+     ],
+     "u": [
+      3.45,
+      3.5
+     ],
+     "v": [
+      4.335,
+      6.085
+     ],
+     "w": [
+      -0.0,
+      1.522
+     ]
+    }
+   ],
+   "to": 4.0,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 40,
+    "goods": 0,
+    "sign": 130
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 4.0,
+   "ground": 7.338,
+   "id": "B329551645701063C0_N_01",
+   "index": 1,
+   "kerb": 2.75,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329551645701063C0_N_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2319,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.07,
+     4.93
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.045
+   },
+   "side": "B329551645701063C0:N",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 1540,
+     "kind": "large",
+     "owner": "B329551645701063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      2.2,
+      1.15,
+      1.66
+     ],
+     "u": [
+      3.52,
+      5.723
+     ],
+     "v": [
+      4.406,
+      5.552
+     ],
+     "w": [
+      -0.0,
+      1.662
+     ]
+    }
+   ],
+   "to": 5.0,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "canopy": {
+    "v0": 1.96,
+    "v1": 3.52,
+    "w": 0.409
+   },
+   "fascia": {
+    "board": "#f0d11e",
+    "px_per_m": 200.0,
+    "text": "#1f262d",
+    "tile_px": [
+     974,
+     240
+    ],
+    "u": [
+     5.0,
+     9.87
+    ],
+    "v": [
+     1.98,
+     3.18
+    ],
+    "w": 0.459
+   },
+   "fascia_depth": 0.196,
+   "from": 5.0,
+   "gag": null,
+   "ground": 7.338,
+   "hours": [
+    7.5,
+    22.0
+   ],
+   "id": "B329551645701063C0_N_02",
+   "index": 2,
+   "kerb": 3.3,
+   "kind": "shop",
+   "name_en": "HOI CHUN GROCERY",
+   "name_zh": "海珍雜貨",
+   "nodes": {
+    "front": "B329551645701063C0_N_02_shop",
+    "sign": "B329551645701063C0_N_02_sign"
+   },
+   "notes": [
+    "fascia mounted on the surveyed canopy face (0.41 m from the wall, v 1.96 to 3.52); board cut to 1.20 m; kerb room 3.04 m"
+   ],
+   "panel": {
+    "px_per_m": 109.9,
+    "sheet_xy": [
+     1697,
+     3498
+    ],
+    "tile_px": [
+     520,
+     185
+    ],
+    "u": [
+     5.07,
+     9.8
+    ],
+    "v": [
+     0.3,
+     1.98
+    ],
+    "w": 0.308
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329551645701063C0:N",
+   "sign_invented": false,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_N_02",
+     "bay_kind": "shop",
+     "cells": 50,
+     "kind": "large",
+     "owner": "B329551645701063C0_N_02",
+     "reason": "shallow ledge or canopy slab",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      0.1,
+      1.25,
+      0.16
+     ],
+     "u": [
+      9.75,
+      9.85
+     ],
+     "v": [
+      2.2,
+      3.45
+     ],
+     "w": [
+      0.263,
+      0.419
+     ]
+    }
+   ],
+   "to": 9.87,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.263
+  },
+  {
+   "from": 0,
+   "ground": 7.385,
+   "id": "B329551645701063C0_N2_00",
+   "index": 0,
+   "kerb": 3.29,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329551645701063C0_N2_00_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2117,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     0.07,
+     0.93
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.037
+   },
+   "side": "B329551645701063C0:N2",
+   "to": 1.0,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.008
+  },
+  {
+   "fascia": {
+    "board": "#5a3c2e",
+    "px_per_m": 200.0,
+    "text": "#d9b45a",
+    "tile_px": [
+     892,
+     220
+    ],
+    "u": [
+     1.0,
+     5.46
+    ],
+    "v": [
+     2.7,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 1.0,
+   "gag": null,
+   "ground": 7.385,
+   "hours": [
+    9.5,
+    21.0
+   ],
+   "id": "B329551645701063C0_N2_01",
+   "index": 1,
+   "kerb": 3.29,
+   "kind": "shop",
+   "name_en": "TIN CHEUNG SEAFOOD",
+   "name_zh": "天祥海味",
+   "nodes": {
+    "front": "B329551645701063C0_N2_01_shop",
+    "sign": "B329551645701063C0_N2_01_sign"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     3,
+     2512
+    ],
+    "tile_px": [
+     475,
+     264
+    ],
+    "u": [
+     1.07,
+     5.39
+    ],
+    "v": [
+     0.3,
+     2.7
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329551645701063C0:N2",
+   "sign_invented": false,
+   "style": "display",
+   "to": 5.46,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.354,
+   "id": "B329551645701063C0_N3_00",
+   "index": 0,
+   "kerb": 3.45,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329551645701063C0_N3_00_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2218,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     0.07,
+     0.93
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.045
+   },
+   "side": "B329551645701063C0:N3",
+   "to": 1.0,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "awning_depth": 1.0,
+   "canopy": {
+    "v0": 2.56,
+    "v1": 3.4,
+    "w": 0.157
+   },
+   "fascia": {
+    "board": "#c0272b",
+    "px_per_m": 200.0,
+    "text": "#f2e8c8",
+    "tile_px": [
+     782,
+     160
+    ],
+    "u": [
+     1.0,
+     4.91
+    ],
+    "v": [
+     2.58,
+     3.38
+    ],
+    "w": 0.207
+   },
+   "fascia_depth": 0.207,
+   "from": 1.0,
+   "gag": null,
+   "ground": 7.354,
+   "hours": [
+    10.0,
+    20.0
+   ],
+   "id": "B329551645701063C0_N3_01",
+   "index": 1,
+   "kerb": 3.45,
+   "kind": "shop",
+   "name_en": "TAI FUNG STATIONERY",
+   "name_zh": "大豐文具",
+   "nodes": {
+    "front": "B329551645701063C0_N3_01_shop",
+    "sign": "B329551645701063C0_N3_01_sign"
+   },
+   "notes": [
+    "awning sits on top of the surveyed canopy",
+    "fascia mounted on the surveyed canopy face (0.16 m from the wall, v 2.56 to 3.40); board cut to 0.80 m; kerb room 3.45 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     655,
+     2782
+    ],
+    "tile_px": [
+     415,
+     251
+    ],
+    "u": [
+     1.07,
+     4.84
+    ],
+    "v": [
+     0.3,
+     2.58
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329551645701063C0:N3",
+   "sign_invented": false,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_N3_01",
+     "bay_kind": "shop",
+     "cells": 1088,
+     "kind": "large",
+     "owner": "B329551645701063C0_N3_01",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N3",
+     "size_m": [
+      3.43,
+      0.84,
+      0.16
+     ],
+     "u": [
+      -0.0,
+      3.425
+     ],
+     "v": [
+      2.528,
+      3.367
+     ],
+     "w": [
+      0.0,
+      0.157
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N3_01",
+     "bay_kind": "shop",
+     "cells": 3465,
+     "kind": "large",
+     "owner": "B329551645701063C0_N3_01",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N3",
+     "size_m": [
+      4.91,
+      1.15,
+      0.66
+     ],
+     "u": [
+      -0.001,
+      4.908
+     ],
+     "v": [
+      4.39,
+      5.536
+     ],
+     "w": [
+      0.0,
+      0.664
+     ]
+    }
+   ],
+   "to": 4.91,
+   "trade": "stationery",
+   "tris": {
+    "front": 40,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#1c1c1c",
+    "px_per_m": 200.0,
+    "text": "#7ac943",
+    "tile_px": [
+     610,
+     240
+    ],
+    "u": [
+     0.1,
+     3.15
+    ],
+    "v": [
+     2.6,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.1,
+   "gag": null,
+   "ground": 7.317,
+   "hours": [
+    7.75,
+    21.0
+   ],
+   "id": "B329551645701063C0_N4_00",
+   "index": 0,
+   "kerb": 3.57,
+   "kind": "shop",
+   "name_en": "SHEUNG LUNG LAUNDRY",
+   "name_zh": "雙龍洗衣",
+   "nodes": {
+    "front": "B329551645701063C0_N4_00_shop",
+    "sign": "B329551645701063C0_N4_00_sign"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     3,
+     2782
+    ],
+    "tile_px": [
+     320,
+     253
+    ],
+    "u": [
+     0.17,
+     3.08
+    ],
+    "v": [
+     0.3,
+     2.6
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329551645701063C0:N4",
+   "sign_invented": false,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_N4_00",
+     "bay_kind": "shop",
+     "cells": 2074,
+     "kind": "large",
+     "owner": "B329551645701063C0_N4_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N4",
+     "size_m": [
+      1.91,
+      1.15,
+      1.35
+     ],
+     "u": [
+      0.651,
+      2.561
+     ],
+     "v": [
+      4.427,
+      5.573
+     ],
+     "w": [
+      0.0,
+      1.349
+     ]
+    }
+   ],
+   "to": 3.15,
+   "trade": "laundry",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.386,
+   "id": "B329551645701063C0_W_00",
+   "index": 0,
+   "kerb": 3.4,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329551645701063C0:W",
+   "survey": [
+    {
+     "bay": "B329551645701063C0_W_00",
+     "bay_kind": "wall",
+     "cells": 735,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B329551645701063C0:W",
+     "size_m": [
+      1.05,
+      1.75,
+      0.73
+     ],
+     "u": [
+      0.0,
+      1.05
+     ],
+     "v": [
+      4.35,
+      6.1
+     ],
+     "w": [
+      -0.0,
+      0.734
+     ]
+    }
+   ],
+   "to": 1.03,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "awning_depth": 1.0,
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#d9b44a",
+    "tile_px": [
+     640,
+     220
+    ],
+    "u": [
+     0,
+     3.2
+    ],
+    "v": [
+     2.5,
+     3.6
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0,
+   "gag": null,
+   "goods": [
+    "cartons"
+   ],
+   "goods_depth": 0.75,
+   "ground": 7.25,
+   "hours": [
+    9.5,
+    19.0
+   ],
+   "id": "B329671645501063C0_N_00",
+   "index": 0,
+   "kerb": 3.04,
+   "kind": "shop",
+   "name_en": "KAM SHING STATIONERY",
+   "name_zh": "金城文具",
+   "nodes": {
+    "front": "B329671645501063C0_N_00_shop",
+    "goods": "B329671645501063C0_N_00_goods",
+    "sign": "B329671645501063C0_N_00_sign"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     2852,
+     461
+    ],
+    "tile_px": [
+     337,
+     242
+    ],
+    "u": [
+     0.07,
+     3.13
+    ],
+    "v": [
+     0.3,
+     2.5
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329671645501063C0:N",
+   "sign_invented": false,
+   "style": "parallax",
+   "to": 3.2,
+   "trade": "stationery",
+   "tris": {
+    "front": 96,
+    "goods": 40,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#e8e6e0",
+    "px_per_m": 200.0,
+    "text": "#a8262a",
+    "tile_px": [
+     600,
+     220
+    ],
+    "u": [
+     3.2,
+     6.2
+    ],
+    "v": [
+     2.7,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 3.2,
+   "gag": null,
+   "goods": [
+    "ladders"
+   ],
+   "goods_depth": 0.75,
+   "ground": 7.246,
+   "hours": [
+    8.75,
+    18.0
+   ],
+   "id": "B329671645501063C0_N_01",
+   "index": 1,
+   "kerb": 3.04,
+   "kind": "shop",
+   "name_en": "TAK CHEUNG HARDWARE",
+   "name_zh": "德昌五金",
+   "nodes": {
+    "front": "B329671645501063C0_N_01_shop",
+    "goods": "B329671645501063C0_N_01_goods",
+    "sign": "B329671645501063C0_N_01_sign"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     965,
+     2512
+    ],
+    "tile_px": [
+     315,
+     264
+    ],
+    "u": [
+     3.27,
+     6.13
+    ],
+    "v": [
+     0.3,
+     2.7
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329671645501063C0:N",
+   "sign_invented": false,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B329671645501063C0_N_01",
+     "bay_kind": "shop",
+     "cells": 12880,
+     "kind": "large",
+     "owner": "B329671645501063C0_N_01",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329671645501063C0:N",
+     "size_m": [
+      9.24,
+      3.19,
+      1.12
+     ],
+     "u": [
+      -0.015,
+      9.223
+     ],
+     "v": [
+      4.797,
+      7.988
+     ],
+     "w": [
+      0.0,
+      1.115
+     ]
+    }
+   ],
+   "to": 6.2,
+   "trade": "hardware",
+   "tris": {
+    "front": 30,
+    "goods": 144,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "canopy": {
+    "v0": 2.32,
+    "v1": 3.28,
+    "w": 0.195
+   },
+   "fascia": {
+    "board": "#1b2a5e",
+    "px_per_m": 200.0,
+    "text": "#d9c24a",
+    "tile_px": [
+     604,
+     184
+    ],
+    "u": [
+     6.2,
+     9.22
+    ],
+    "v": [
+     2.34,
+     3.26
+    ],
+    "w": 0.245
+   },
+   "fascia_depth": 0.245,
+   "from": 6.2,
+   "gag": 3,
+   "ground": 7.246,
+   "hours": [
+    8.12,
+    23.25
+   ],
+   "id": "B329671645501063C0_N_02",
+   "index": 2,
+   "kerb": 3.07,
+   "kind": "shop",
+   "name_en": "WING SHUN GROCERY",
+   "name_zh": "永順雜貨",
+   "nodes": {
+    "front": "B329671645501063C0_N_02_shop",
+    "sign": "B329671645501063C0_N_02_sign"
+   },
+   "notes": [
+    "fascia mounted on the surveyed canopy face (0.20 m from the wall, v 2.32 to 3.28); board cut to 0.92 m; kerb room 3.07 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     865,
+     3041
+    ],
+    "tile_px": [
+     317,
+     224
+    ],
+    "u": [
+     6.27,
+     9.15
+    ],
+    "v": [
+     0.3,
+     2.34
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329671645501063C0:N",
+   "sign_invented": false,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B329671645501063C0_N_02",
+     "bay_kind": "shop",
+     "cells": 1444,
+     "kind": "large",
+     "owner": "B329671645501063C0_N_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329671645501063C0:N",
+     "size_m": [
+      3.81,
+      0.98,
+      0.19
+     ],
+     "u": [
+      5.403,
+      9.215
+     ],
+     "v": [
+      2.331,
+      3.312
+     ],
+     "w": [
+      0.0,
+      0.195
+     ]
+    }
+   ],
+   "to": 9.22,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.305,
+   "id": "B329671645501063C0_W_00",
+   "index": 0,
+   "kerb": 2.77,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329671645501063C0:W",
+   "to": 1.48,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "canopy": {
+    "v0": 2.32,
+    "v1": 3.64,
+    "w": 0.101
+   },
+   "fascia": {
+    "board": "#6a2b57",
+    "px_per_m": 200.0,
+    "text": "#efe9e0",
+    "tile_px": [
+     896,
+     220
+    ],
+    "u": [
+     0,
+     4.48
+    ],
+    "v": [
+     2.34,
+     3.44
+    ],
+    "w": 0.151
+   },
+   "fascia_depth": 0.151,
+   "from": 0,
+   "gag": 1,
+   "ground": 7.255,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B329731644901063C0_N_00",
+   "index": 0,
+   "kerb": 3.01,
+   "kind": "shop",
+   "name_en": "KAM SHING TONG HERBS",
+   "name_zh": "金城堂藥行",
+   "nodes": {
+    "front": "B329731644901063C0_N_00_shop",
+    "sign": "B329731644901063C0_N_00_sign"
+   },
+   "notes": [
+    "fascia mounted on the surveyed canopy face (0.10 m from the wall, v 2.32 to 3.64); board cut to 1.10 m; kerb room 3.01 m"
+   ],
+   "panel": {
+    "px_per_m": 109.9,
+    "sheet_xy": [
+     1511,
+     3041
+    ],
+    "tile_px": [
+     477,
+     224
+    ],
+    "u": [
+     0.07,
+     4.41
+    ],
+    "v": [
+     0.3,
+     2.34
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": true,
+   "side": "B329731644901063C0:N",
+   "sign_invented": false,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B329731644901063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1080,
+     "kind": "large",
+     "owner": "B329731644901063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329731644901063C0:N",
+     "size_m": [
+      4.5,
+      0.01,
+      1.13
+     ],
+     "u": [
+      -0.013,
+      4.484
+     ],
+     "v": [
+      4.788,
+      4.795
+     ],
+     "w": [
+      0.0,
+      1.133
+     ]
+    }
+   ],
+   "to": 4.48,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": -0.43,
+   "ground": 7.273,
+   "id": "B329771644501063C0_E_00",
+   "index": 0,
+   "kerb": 3.09,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329771644501063C0:E",
+   "to": 0.53,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "awning_depth": 1.0,
+   "canopy": {
+    "v0": 2.2,
+    "v1": 3.88,
+    "w": 0.177
+   },
+   "fascia": {
+    "board": "#8b2a22",
+    "px_per_m": 200.0,
+    "text": "#d9b44a",
+    "tile_px": [
+     740,
+     220
+    ],
+    "u": [
+     0,
+     3.7
+    ],
+    "v": [
+     2.22,
+     3.32
+    ],
+    "w": 0.227
+   },
+   "fascia_depth": 0.227,
+   "from": 0,
+   "gag": 3,
+   "ground": 7.251,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B329771644501063C0_N_00",
+   "index": 0,
+   "kerb": 2.99,
+   "kind": "shop",
+   "name_en": "TUNG FAT SEAFOOD",
+   "name_zh": "同發海味",
+   "nodes": {
+    "front": "B329771644501063C0_N_00_shop",
+    "sign": "B329771644501063C0_N_00_sign"
+   },
+   "notes": [
+    "awning sits on top of the surveyed canopy",
+    "fascia mounted on the surveyed canopy face (0.18 m from the wall, v 2.20 to 3.88); board cut to 1.10 m; kerb room 2.99 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     1048,
+     804
+    ],
+    "tile_px": [
+     392,
+     211
+    ],
+    "u": [
+     0.07,
+     3.63
+    ],
+    "v": [
+     0.3,
+     2.22
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": true,
+   "side": "B329771644501063C0:N",
+   "sign_invented": false,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B329771644501063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 2656,
+     "kind": "large",
+     "owner": "B329771644501063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329771644501063C0:N",
+     "size_m": [
+      4.17,
+      1.64,
+      0.18
+     ],
+     "u": [
+      0.0,
+      4.166
+     ],
+     "v": [
+      2.236,
+      3.873
+     ],
+     "w": [
+      0.0,
+      0.177
+     ]
+    },
+    {
+     "bay": "B329771644501063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1176,
+     "kind": "large",
+     "owner": "B329771644501063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329771644501063C0:N",
+     "size_m": [
+      4.93,
+      0.01,
+      1.12
+     ],
+     "u": [
+      -0.009,
+      4.925
+     ],
+     "v": [
+      4.792,
+      4.799
+     ],
+     "w": [
+      0.0,
+      1.116
+     ]
+    }
+   ],
+   "to": 3.7,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 40,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 3.7,
+   "ground": 7.251,
+   "id": "B329771644501063C0_N_01",
+   "index": 1,
+   "kerb": 2.99,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329771644501063C0_N_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.2,
+    "sheet_xy": [
+     2420,
+     2231
+    ],
+    "tile_px": [
+     119,
+     267
+    ],
+    "u": [
+     3.77,
+     4.85
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.045
+   },
+   "side": "B329771644501063C0:N",
+   "to": 4.92,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 6.311,
+   "id": "B329821646801063C0_E_00",
+   "index": 0,
+   "kerb": -0.78,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329821646801063C0:E",
+   "to": 10.23,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.059
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     968,
+     200
+    ],
+    "u": [
+     0.15,
+     4.99
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.238
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.305,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B329821646801063C0_S_00",
+   "index": 0,
+   "kerb": 2.26,
+   "kind": "shop",
+   "name_en": "SAN FUNG SEAFOOD",
+   "name_zh": "新豐海味",
+   "nodes": {
+    "front": "B329821646801063C0_S_00_shop",
+    "sign": "B329821646801063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     2076,
+     1333
+    ],
+    "tile_px": [
+     517,
+     275
+    ],
+    "u": [
+     0.22,
+     4.92
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.033
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329821646801063C0:S",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B329821646801063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 485,
+     "kind": "large",
+     "owner": "B329821646801063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329821646801063C0:S",
+     "size_m": [
+      4.85,
+      0.25,
+      1.91
+     ],
+     "u": [
+      0.15,
+      5.0
+     ],
+     "v": [
+      5.3,
+      5.55
+     ],
+     "w": [
+      -0.012,
+      1.896
+     ]
+    }
+   ],
+   "to": 4.99,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.012
+  },
+  {
+   "from": 0,
+   "ground": 7.389,
+   "id": "B329881642902063C0_N_00",
+   "index": 0,
+   "kerb": 3.57,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329881642902063C0:N",
+   "to": 11.9,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 11.9,
+   "ground": 7.5,
+   "id": "B329881642902063C0_N_01",
+   "index": 1,
+   "kerb": 3.52,
+   "kind": "lobby",
+   "nodes": {
+    "front": "B329881642902063C0_N_01_lobby"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     803,
+     1333
+    ],
+    "tile_px": [
+     425,
+     328
+    ],
+    "u": [
+     11.97,
+     15.83
+    ],
+    "v": [
+     0.12,
+     3.1
+    ],
+    "w": 0.045
+   },
+   "side": "B329881642902063C0:N",
+   "to": 15.9,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 15.9,
+   "ground": 7.429,
+   "id": "B329881642902063C0_N_02",
+   "index": 2,
+   "kerb": 3.44,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329881642902063C0:N",
+   "to": 27.7,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#3a2a22",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     738,
+     200
+    ],
+    "u": [
+     0.15,
+     3.84
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.356,
+   "hours": [
+    10.25,
+    22.0
+   ],
+   "id": "B329891646001063C0_S_00",
+   "index": 0,
+   "kerb": 3.1,
+   "kind": "shop",
+   "name_en": "KO SHING TEAS",
+   "name_zh": "高陞茶莊",
+   "nodes": {
+    "front": "B329891646001063C0_S_00_shop",
+    "sign": "B329891646001063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 109.9,
+    "sheet_xy": [
+     1000,
+     34
+    ],
+    "tile_px": [
+     390,
+     275
+    ],
+    "u": [
+     0.22,
+     3.77
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329891646001063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B329891646001063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 2294,
+     "kind": "large",
+     "owner": "B329891646001063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329891646001063C0:S",
+     "size_m": [
+      3.7,
+      1.55,
+      1.56
+     ],
+     "u": [
+      0.15,
+      3.85
+     ],
+     "v": [
+      4.0,
+      5.55
+     ],
+     "w": [
+      0.0,
+      1.559
+     ]
+    }
+   ],
+   "to": 3.84,
+   "trade": "tea",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 5.892,
+   "id": "B329891646001063C0_W_00",
+   "index": 0,
+   "kerb": 0.28,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329891646001063C0:W",
+   "to": 13.63,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.007
+  },
+  {
+   "from": 0,
+   "ground": 3.749,
+   "id": "B329891649402063C0_E_00",
+   "index": 0,
+   "kerb": 2.18,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329891649402063C0:E",
+   "survey": [
+    {
+     "bay": "B329891649402063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 31647,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329891649402063C0:E",
+     "size_m": [
+      11.55,
+      6.85,
+      1.1
+     ],
+     "u": [
+      14.25,
+      25.8
+     ],
+     "v": [
+      2.2,
+      9.05
+     ],
+     "w": [
+      -0.0,
+      1.097
+     ]
+    }
+   ],
+   "to": 25.81,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.712,
+   "id": "B329891649402063C0_N_00",
+   "index": 0,
+   "kerb": 21.15,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329891649402063C0:N",
+   "to": 26.62,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.86,
+   "id": "B329891649402063C0_N2_00",
+   "index": 0,
+   "kerb": 3.84,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329891649402063C0:N2",
+   "to": 17.15,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     714,
+     200
+    ],
+    "u": [
+     0.15,
+     3.72
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.249
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.27,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B329891649402063C0_S_00",
+   "index": 0,
+   "kerb": 3.05,
+   "kind": "shop",
+   "name_en": "TAK CHEUNG SEAFOOD",
+   "name_zh": "德昌海味",
+   "nodes": {
+    "front": "B329891649402063C0_S_00_shop",
+    "sign": "B329891649402063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 109.9,
+    "sheet_xy": [
+     1916,
+     34
+    ],
+    "tile_px": [
+     377,
+     275
+    ],
+    "u": [
+     0.22,
+     3.65
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.044
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329891649402063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "to": 3.72,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "from": 3.72,
+   "ground": 7.27,
+   "id": "B329891649402063C0_S_01",
+   "index": 1,
+   "kerb": 3.05,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329891649402063C0_S_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2545,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     3.79,
+     4.65
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.044
+   },
+   "side": "B329891649402063C0:S",
+   "to": 4.72,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "fascia": {
+    "board": "#5d4034",
+    "px_per_m": 200.0,
+    "text": "#c9a24a",
+    "tile_px": [
+     746,
+     200
+    ],
+    "u": [
+     4.72,
+     8.45
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.249
+   },
+   "fascia_depth": 0.25,
+   "from": 4.72,
+   "gag": null,
+   "ground": 7.276,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B329891649402063C0_S_02",
+   "index": 2,
+   "kerb": 3.7,
+   "kind": "shop",
+   "name_en": "WAH CHEUNG TONG HERBS",
+   "name_zh": "華昌堂藥行",
+   "nodes": {
+    "front": "B329891649402063C0_S_02_shop",
+    "sign": "B329891649402063C0_S_02_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     3122,
+     1333
+    ],
+    "tile_px": [
+     395,
+     275
+    ],
+    "u": [
+     4.79,
+     8.38
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.044
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329891649402063C0:S",
+   "sign_invented": true,
+   "style": "shadow",
+   "to": 8.45,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "fascia": {
+    "board": "#e8b318",
+    "px_per_m": 200.0,
+    "text": "#a81818",
+    "tile_px": [
+     744,
+     200
+    ],
+    "u": [
+     8.45,
+     12.17
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.249
+   },
+   "fascia_depth": 0.25,
+   "from": 8.45,
+   "gag": 1,
+   "ground": 7.287,
+   "hours": [
+    7.75,
+    22.5
+   ],
+   "id": "B329891649402063C0_S_03",
+   "index": 3,
+   "kerb": 3.7,
+   "kind": "shop",
+   "name_en": "TIN CHEUNG GROCERY",
+   "name_zh": "天祥雜貨",
+   "nodes": {
+    "front": "B329891649402063C0_S_03_shop",
+    "sign": "B329891649402063C0_S_03_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     3,
+     1669
+    ],
+    "tile_px": [
+     394,
+     275
+    ],
+    "u": [
+     8.52,
+     12.1
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.044
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329891649402063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B329891649402063C0_S_03",
+     "bay_kind": "shop",
+     "cells": 2520,
+     "kind": "large",
+     "owner": "B329891649402063C0_S_03",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329891649402063C0:S",
+     "size_m": [
+      13.62,
+      0.47,
+      1.31
+     ],
+     "u": [
+      2.766,
+      16.39
+     ],
+     "v": [
+      4.959,
+      5.425
+     ],
+     "w": [
+      -0.001,
+      1.31
+     ]
+    }
+   ],
+   "to": 12.17,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "from": 12.17,
+   "ground": 7.287,
+   "id": "B329891649402063C0_S_04",
+   "index": 4,
+   "kerb": 3.7,
+   "kind": "stair",
+   "nodes": {
+    "front": "B329891649402063C0_S_04_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2646,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     12.24,
+     13.1
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.044
+   },
+   "side": "B329891649402063C0:S",
+   "to": 13.17,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "fascia": {
+    "board": "#24382f",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     716,
+     200
+    ],
+    "u": [
+     13.17,
+     16.75
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.249
+   },
+   "fascia_depth": 0.25,
+   "from": 13.17,
+   "gag": 1,
+   "ground": 7.42,
+   "hours": [
+    10.25,
+    20.5
+   ],
+   "id": "B329891649402063C0_S_05",
+   "index": 5,
+   "kerb": 3.7,
+   "kind": "shop",
+   "name_en": "WAH CHEUNG STATIONERY",
+   "name_zh": "華昌文具",
+   "nodes": {
+    "front": "B329891649402063C0_S_05_shop",
+    "sign": "B329891649402063C0_S_05_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 109.9,
+    "sheet_xy": [
+     2806,
+     34
+    ],
+    "tile_px": [
+     378,
+     275
+    ],
+    "u": [
+     13.24,
+     16.68
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.044
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329891649402063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "to": 16.75,
+   "trade": "stationery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "from": 0,
+   "ground": 4.149,
+   "id": "B329891649402063C0_W_00",
+   "index": 0,
+   "kerb": 1.82,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B329891649402063C0:W",
+   "to": 34.35,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     960,
+     200
+    ],
+    "u": [
+     0.15,
+     4.95
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.304,
+   "hours": [
+    9.0,
+    18.5
+   ],
+   "id": "B329921645701063C0_S_00",
+   "index": 0,
+   "kerb": 3.25,
+   "kind": "shop",
+   "name_en": "MAN SHING HARDWARE",
+   "name_zh": "萬成五金",
+   "nodes": {
+    "front": "B329921645701063C0_S_00_shop",
+    "sign": "B329921645701063C0_S_00_sign",
+    "survey": "B329921645701063C0_S_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     803,
+     1669
+    ],
+    "tile_px": [
+     513,
+     275
+    ],
+    "u": [
+     0.22,
+     4.88
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329921645701063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B329921645701063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 2688,
+     "kind": "large",
+     "owner": "B329921645701063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329921645701063C0:S",
+     "size_m": [
+      4.8,
+      1.4,
+      1.56
+     ],
+     "u": [
+      0.15,
+      4.95
+     ],
+     "v": [
+      4.05,
+      5.45
+     ],
+     "w": [
+      0.0,
+      1.56
+     ]
+    },
+    {
+     "bay": "B329921645701063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 36,
+     "cover_box": {
+      "u": [
+       4.827,
+       4.868
+      ],
+      "v": [
+       2.498,
+       3.406
+      ],
+      "w": [
+       -0.01,
+       1.579
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B329921645701063C0_S_00",
+     "reason": "",
+     "side": "B329921645701063C0:S",
+     "size_m": [
+      0.0,
+      0.87,
+      1.56
+     ],
+     "u": [
+      4.847,
+      4.848
+     ],
+     "v": [
+      2.518,
+      3.386
+     ],
+     "w": [
+      0.0,
+      1.559
+     ]
+    }
+   ],
+   "to": 4.95,
+   "trade": "hardware",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#0b6e4f",
+    "px_per_m": 200.0,
+    "text": "#fff3c4",
+    "tile_px": [
+     840,
+     200
+    ],
+    "u": [
+     0.15,
+     4.35
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.251
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": 0,
+   "ground": 7.318,
+   "hours": [
+    9.75,
+    21.5
+   ],
+   "id": "B329961645401063C0_S_00",
+   "index": 0,
+   "kerb": 3.23,
+   "kind": "shop",
+   "name_en": "PAK FUK TONG HERBS",
+   "name_zh": "百福堂藥行",
+   "nodes": {
+    "front": "B329961645401063C0_S_00_shop",
+    "sign": "B329961645401063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     1841,
+     1669
+    ],
+    "tile_px": [
+     447,
+     275
+    ],
+    "u": [
+     0.22,
+     4.28
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.046
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B329961645401063C0:S",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B329961645401063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1428,
+     "kind": "large",
+     "owner": "B329961645401063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329961645401063C0:S",
+     "size_m": [
+      4.2,
+      0.85,
+      1.8
+     ],
+     "u": [
+      0.15,
+      4.35
+     ],
+     "v": [
+      4.55,
+      5.4
+     ],
+     "w": [
+      0.001,
+      1.799
+     ]
+    }
+   ],
+   "to": 4.35,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "fascia": {
+    "board": "#7d2226",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     912,
+     200
+    ],
+    "u": [
+     0.15,
+     4.71
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.33,
+   "hours": [
+    9.75,
+    21.5
+   ],
+   "id": "B330001645101063C0_S_00",
+   "index": 0,
+   "kerb": 3.29,
+   "kind": "shop",
+   "name_en": "MAN SHING SEAFOOD",
+   "name_zh": "萬成海味",
+   "nodes": {
+    "front": "B330001645101063C0_S_00_shop",
+    "sign": "B330001645101063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     2747,
+     1669
+    ],
+    "tile_px": [
+     486,
+     275
+    ],
+    "u": [
+     0.22,
+     4.64
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330001645101063C0:S",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B330001645101063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1564,
+     "kind": "large",
+     "owner": "B330001645101063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330001645101063C0:S",
+     "size_m": [
+      4.6,
+      0.85,
+      1.8
+     ],
+     "u": [
+      0.15,
+      4.75
+     ],
+     "v": [
+      4.55,
+      5.4
+     ],
+     "w": [
+      0.0,
+      1.799
+     ]
+    }
+   ],
+   "to": 4.71,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 4.21,
+   "id": "B330031644801063C0_N_00",
+   "index": 0,
+   "kerb": 11.85,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330031644801063C0:N",
+   "to": 9.14,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#1c5c9a",
+    "tile_px": [
+     784,
+     200
+    ],
+    "u": [
+     0.15,
+     4.07
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.227,
+   "hours": [
+    7.75,
+    22.5
+   ],
+   "id": "B330031644801063C0_S_00",
+   "index": 0,
+   "kerb": 3.29,
+   "kind": "shop",
+   "name_en": "TUNG FAT GROCERY",
+   "name_zh": "同發雜貨",
+   "nodes": {
+    "front": "B330031644801063C0_S_00_shop",
+    "sign": "B330031644801063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     3,
+     1950
+    ],
+    "tile_px": [
+     416,
+     275
+    ],
+    "u": [
+     0.22,
+     4.0
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330031644801063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "to": 4.07,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 4.07,
+   "ground": 7.207,
+   "id": "B330031644801063C0_S_01",
+   "index": 1,
+   "kerb": 3.29,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330031644801063C0_S_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2747,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.14,
+     5.0
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": -0.356
+   },
+   "side": "B330031644801063C0:S",
+   "survey": [
+    {
+     "bay": "B330031644801063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 1020,
+     "kind": "large",
+     "owner": "B330031644801063C0_S_00",
+     "reason": "taller than a sign",
+     "side": "B330031644801063C0:S",
+     "size_m": [
+      1.0,
+      2.55,
+      0.4
+     ],
+     "u": [
+      4.05,
+      5.05
+     ],
+     "v": [
+      2.75,
+      5.3
+     ],
+     "w": [
+      -0.401,
+      -0.0
+     ]
+    }
+   ],
+   "to": 5.07,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.401
+  },
+  {
+   "fascia": {
+    "board": "#7d2226",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     784,
+     200
+    ],
+    "u": [
+     5.07,
+     8.99
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 5.07,
+   "gag": null,
+   "ground": 7.207,
+   "hours": [
+    9.62,
+    21.25
+   ],
+   "id": "B330031644801063C0_S_02",
+   "index": 2,
+   "kerb": 3.35,
+   "kind": "shop",
+   "name_en": "SANG LEE SEAFOOD",
+   "name_zh": "生利海味",
+   "nodes": {
+    "front": "B330031644801063C0_S_02_shop",
+    "sign": "B330031644801063C0_S_02_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     847,
+     1950
+    ],
+    "tile_px": [
+     416,
+     275
+    ],
+    "u": [
+     5.14,
+     8.92
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330031644801063C0:S",
+   "sign_invented": true,
+   "style": "display",
+   "to": 8.99,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "canopy": {
+    "v0": 3.28,
+    "v1": 3.88,
+    "w": 1.282
+   },
+   "fascia": {
+    "board": "#5d4034",
+    "px_per_m": 200.0,
+    "text": "#c9a24a",
+    "tile_px": [
+     744,
+     120
+    ],
+    "u": [
+     0.15,
+     3.87
+    ],
+    "v": [
+     3.3,
+     3.9
+    ],
+    "w": 1.332
+   },
+   "fascia_depth": 1.328,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.181,
+   "hours": [
+    9.75,
+    21.5
+   ],
+   "id": "B330101644201063C0_S_00",
+   "index": 0,
+   "kerb": 3.34,
+   "kind": "shop",
+   "name_en": "CHEUNG HING TONG HERBS",
+   "name_zh": "長興堂藥行",
+   "nodes": {
+    "front": "B330101644201063C0_S_00_shop",
+    "sign": "B330101644201063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (1.28 m from the wall, v 3.28 to 3.88); board cut to 0.60 m; kerb room 3.34 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     3,
+     1333
+    ],
+    "tile_px": [
+     394,
+     330
+    ],
+    "u": [
+     0.22,
+     3.8
+    ],
+    "v": [
+     0.3,
+     3.3
+    ],
+    "w": 0.049
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330101644201063C0:S",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B330101644201063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 750,
+     "kind": "large",
+     "owner": "B330101644201063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330101644201063C0:S",
+     "size_m": [
+      3.75,
+      0.5,
+      1.28
+     ],
+     "u": [
+      0.15,
+      3.9
+     ],
+     "v": [
+      3.3,
+      3.8
+     ],
+     "w": [
+      0.004,
+      1.282
+     ]
+    }
+   ],
+   "to": 3.87,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.004
+  },
+  {
+   "from": 0,
+   "ground": 5.343,
+   "id": "B330141643901063C0_E_00",
+   "index": 0,
+   "kerb": -0.54,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330141643901063C0:E",
+   "survey": [
+    {
+     "bay": "B330141643901063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 1100,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330141643901063C0:E",
+     "size_m": [
+      2.15,
+      1.24,
+      0.35
+     ],
+     "u": [
+      0.044,
+      2.19
+     ],
+     "v": [
+      4.347,
+      5.587
+     ],
+     "w": [
+      0.0,
+      0.353
+     ]
+    }
+   ],
+   "to": 13.59,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 4.524,
+   "id": "B330141643901063C0_N_00",
+   "index": 0,
+   "kerb": 2.44,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330141643901063C0:N",
+   "to": 5.0,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "canopy": {
+    "v0": 2.56,
+    "v1": 3.88,
+    "w": 0.687
+   },
+   "fascia": {
+    "board": "#e8b318",
+    "px_per_m": 200.0,
+    "text": "#a81818",
+    "tile_px": [
+     862,
+     200
+    ],
+    "u": [
+     0.15,
+     4.46
+    ],
+    "v": [
+     2.58,
+     3.58
+    ],
+    "w": 0.737
+   },
+   "fascia_depth": 0.319,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.094,
+   "hours": [
+    7.75,
+    22.5
+   ],
+   "id": "B330141643901063C0_S_00",
+   "index": 0,
+   "kerb": 2.78,
+   "kind": "shop",
+   "name_en": "SAN FUNG GROCERY",
+   "name_zh": "新豐雜貨",
+   "nodes": {
+    "front": "B330141643901063C0_S_00_shop",
+    "sign": "B330141643901063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.69 m from the wall, v 2.56 to 3.88); board cut to 1.00 m; kerb room 2.36 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     1497,
+     2782
+    ],
+    "tile_px": [
+     459,
+     251
+    ],
+    "u": [
+     0.22,
+     4.39
+    ],
+    "v": [
+     0.3,
+     2.58
+    ],
+    "w": 0.463
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330141643901063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B330141643901063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 2175,
+     "kind": "large",
+     "owner": "B330141643901063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330141643901063C0:S",
+     "size_m": [
+      4.35,
+      1.25,
+      0.27
+     ],
+     "u": [
+      0.15,
+      4.5
+     ],
+     "v": [
+      2.6,
+      3.85
+     ],
+     "w": [
+      0.418,
+      0.687
+     ]
+    },
+    {
+     "bay": "B330141643901063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 87,
+     "kind": "large",
+     "owner": "B330141643901063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330141643901063C0:S",
+     "size_m": [
+      4.35,
+      0.05,
+      1.28
+     ],
+     "u": [
+      0.15,
+      4.5
+     ],
+     "v": [
+      5.25,
+      5.3
+     ],
+     "w": [
+      0.418,
+      1.697
+     ]
+    }
+   ],
+   "to": 4.46,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.418
+  },
+  {
+   "from": 0,
+   "ground": 4.938,
+   "id": "B330201643301063C0_N_00",
+   "index": 0,
+   "kerb": 3.08,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330201643301063C0:N",
+   "to": 4.24,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#b3282c",
+    "tile_px": [
+     870,
+     192
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     2.15,
+     3.11
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.391,
+   "hours": [
+    10.12,
+    20.25
+   ],
+   "id": "B330201643301063C0_S_00",
+   "index": 0,
+   "kerb": 3.36,
+   "kind": "shop",
+   "name_en": "PAK FUK STATIONERY",
+   "name_zh": "百福文具",
+   "nodes": {
+    "front": "B330201643301063C0_S_00_shop",
+    "sign": "B330201643301063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1968,
+     804
+    ],
+    "tile_px": [
+     463,
+     203
+    ],
+    "u": [
+     0.22,
+     4.43
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330201643301063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330201643301063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 3567,
+     "kind": "large",
+     "owner": "B330201643301063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330201643301063C0:S",
+     "size_m": [
+      4.35,
+      2.05,
+      1.97
+     ],
+     "u": [
+      0.15,
+      4.5
+     ],
+     "v": [
+      3.15,
+      5.2
+     ],
+     "w": [
+      -0.0,
+      1.975
+     ]
+    }
+   ],
+   "to": 4.5,
+   "trade": "stationery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 5.614,
+   "id": "B330201643301063C0_W_00",
+   "index": 0,
+   "kerb": 0.48,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330201643301063C0:W",
+   "to": 11.0,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.029
+  },
+  {
+   "from": 0,
+   "ground": 7.245,
+   "id": "B330241643001063C0_E_00",
+   "index": 0,
+   "kerb": 4.74,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330241643001063C0:E",
+   "survey": [
+    {
+     "bay": "B330241643001063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 1472,
+     "kind": "large",
+     "owner": null,
+     "reason": "taller than a sign",
+     "side": "B330241643001063C0:E",
+     "size_m": [
+      1.15,
+      3.2,
+      0.5
+     ],
+     "u": [
+      0.0,
+      1.15
+     ],
+     "v": [
+      2.2,
+      5.4
+     ],
+     "w": [
+      0.974,
+      1.478
+     ]
+    }
+   ],
+   "to": 1.15,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.974
+  },
+  {
+   "from": 0,
+   "ground": 4.935,
+   "id": "B330241643001063C0_N_00",
+   "index": 0,
+   "kerb": 8.03,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330241643001063C0:N",
+   "survey": [
+    {
+     "bay": "B330241643001063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 110,
+     "kind": "large",
+     "owner": null,
+     "reason": "taller than a sign",
+     "side": "B330241643001063C0:N",
+     "size_m": [
+      0.05,
+      5.5,
+      0.63
+     ],
+     "u": [
+      2.35,
+      2.4
+     ],
+     "v": [
+      2.2,
+      7.7
+     ],
+     "w": [
+      -0.0,
+      0.635
+     ]
+    }
+   ],
+   "to": 4.71,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.32,
+   "id": "B330241643001063C0_N2_00",
+   "index": 0,
+   "kerb": 4.54,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330241643001063C0:N2",
+   "survey": [
+    {
+     "bay": "B330241643001063C0_N2_00",
+     "bay_kind": "wall",
+     "cells": 25,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330241643001063C0:N2",
+     "size_m": [
+      0.25,
+      0.25,
+      0.31
+     ],
+     "u": [
+      1.05,
+      1.3
+     ],
+     "v": [
+      2.2,
+      2.45
+     ],
+     "w": [
+      0.957,
+      1.265
+     ]
+    }
+   ],
+   "to": 1.29,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.957
+  },
+  {
+   "canopy": {
+    "v0": 2.32,
+    "v1": 3.76,
+    "w": 0.588
+   },
+   "fascia": {
+    "board": "#24382f",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     878,
+     200
+    ],
+    "u": [
+     0.15,
+     4.54
+    ],
+    "v": [
+     2.34,
+     3.34
+    ],
+    "w": 0.638
+   },
+   "fascia_depth": 0.273,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.453,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330241643001063C0_S_00",
+   "index": 0,
+   "kerb": 3.75,
+   "kind": "shop",
+   "name_en": "FU CHEUNG SEAFOOD",
+   "name_zh": "富昌海味",
+   "nodes": {
+    "front": "B330241643001063C0_S_00_shop",
+    "sign": "B330241643001063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.59 m from the wall, v 2.32 to 3.76); board cut to 1.00 m; kerb room 3.38 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     2477,
+     3041
+    ],
+    "tile_px": [
+     468,
+     224
+    ],
+    "u": [
+     0.22,
+     4.47
+    ],
+    "v": [
+     0.3,
+     2.34
+    ],
+    "w": 0.41
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330241643001063C0:S",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B330241643001063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1833,
+     "kind": "large",
+     "owner": "B330241643001063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330241643001063C0:S",
+     "size_m": [
+      2.57,
+      1.46,
+      0.22
+     ],
+     "u": [
+      0.664,
+      3.233
+     ],
+     "v": [
+      2.295,
+      3.751
+     ],
+     "w": [
+      0.365,
+      0.588
+     ]
+    },
+    {
+     "bay": "B330241643001063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 2552,
+     "kind": "large",
+     "owner": "B330241643001063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330241643001063C0:S",
+     "size_m": [
+      4.4,
+      1.45,
+      1.97
+     ],
+     "u": [
+      0.15,
+      4.55
+     ],
+     "v": [
+      3.75,
+      5.2
+     ],
+     "w": [
+      0.365,
+      2.338
+     ]
+    }
+   ],
+   "to": 4.54,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.365
+  },
+  {
+   "fascia": {
+    "board": "#24382f",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     1026,
+     200
+    ],
+    "u": [
+     0.15,
+     5.28
+    ],
+    "v": [
+     2.66,
+     3.66
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.504,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B330271652902063C0_N_00",
+   "index": 0,
+   "kerb": 3.8,
+   "kind": "shop",
+   "name_en": "TAI FUNG SEAFOOD",
+   "name_zh": "大豐海味",
+   "nodes": {
+    "front": "B330271652902063C0_N_00_shop",
+    "sign": "B330271652902063C0_N_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1618,
+     461
+    ],
+    "tile_px": [
+     549,
+     260
+    ],
+    "u": [
+     0.22,
+     5.21
+    ],
+    "v": [
+     0.3,
+     2.66
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:N",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330271652902063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 721,
+     "kind": "large",
+     "owner": "B330271652902063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330271652902063C0:N",
+     "size_m": [
+      5.15,
+      0.35,
+      1.79
+     ],
+     "u": [
+      0.15,
+      5.3
+     ],
+     "v": [
+      3.7,
+      4.05
+     ],
+     "w": [
+      0.0,
+      1.793
+     ]
+    }
+   ],
+   "to": 5.28,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 5.28,
+   "ground": 3.515,
+   "id": "B330271652902063C0_N_01",
+   "index": 1,
+   "kerb": 3.81,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330271652902063C0_N_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2848,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     5.35,
+     6.21
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": -0.404
+   },
+   "side": "B330271652902063C0:N",
+   "survey": [
+    {
+     "bay": "B330271652902063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 360,
+     "kind": "large",
+     "owner": "B330271652902063C0_N_02",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330271652902063C0:N",
+     "size_m": [
+      1.0,
+      0.9,
+      0.45
+     ],
+     "u": [
+      5.3,
+      6.3
+     ],
+     "v": [
+      2.789,
+      3.689
+     ],
+     "w": [
+      -0.449,
+      0.001
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 600,
+     "kind": "large",
+     "owner": "B330271652902063C0_N_02",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330271652902063C0:N",
+     "size_m": [
+      1.0,
+      1.5,
+      0.45
+     ],
+     "u": [
+      5.3,
+      6.3
+     ],
+     "v": [
+      4.039,
+      5.539
+     ],
+     "w": [
+      -0.449,
+      0.0
+     ]
+    }
+   ],
+   "to": 6.28,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.449
+  },
+  {
+   "fascia": {
+    "board": "#0b6e4f",
+    "px_per_m": 200.0,
+    "text": "#fff3c4",
+    "tile_px": [
+     1026,
+     200
+    ],
+    "u": [
+     6.28,
+     11.41
+    ],
+    "v": [
+     2.66,
+     3.66
+    ],
+    "w": 0.251
+   },
+   "fascia_depth": 0.25,
+   "from": 6.28,
+   "gag": null,
+   "ground": 3.515,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B330271652902063C0_N_02",
+   "index": 2,
+   "kerb": 3.81,
+   "kind": "shop",
+   "name_en": "KO SHING TONG HERBS",
+   "name_zh": "高陞堂藥行",
+   "nodes": {
+    "front": "B330271652902063C0_N_02_shop",
+    "sign": "B330271652902063C0_N_02_sign",
+    "survey": "B330271652902063C0_N_02_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     2435,
+     2512
+    ],
+    "tile_px": [
+     549,
+     260
+    ],
+    "u": [
+     6.35,
+     11.34
+    ],
+    "v": [
+     0.3,
+     2.66
+    ],
+    "w": 0.046
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:N",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B330271652902063C0_N_02",
+     "bay_kind": "shop",
+     "cells": 406,
+     "cover_box": {
+      "u": [
+       9.17,
+       9.223
+      ],
+      "v": [
+       3.683,
+       4.081
+      ],
+      "w": [
+       -0.009,
+       1.803
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330271652902063C0_N_02",
+     "reason": "",
+     "side": "B330271652902063C0:N",
+     "size_m": [
+      0.01,
+      0.36,
+      1.78
+     ],
+     "u": [
+      9.19,
+      9.203
+     ],
+     "v": [
+      3.703,
+      4.061
+     ],
+     "w": [
+      0.001,
+      1.783
+     ]
+    }
+   ],
+   "to": 11.41,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "fascia": {
+    "board": "#3a2a22",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     1344,
+     200
+    ],
+    "u": [
+     0.15,
+     6.87
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.251
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.806,
+   "hours": [
+    9.5,
+    20.5
+   ],
+   "id": "B330271652902063C0_S_00",
+   "index": 0,
+   "kerb": 1.41,
+   "kind": "shop",
+   "name_en": "SHEUNG LUNG TEAS",
+   "name_zh": "雙龍茶莊",
+   "nodes": {
+    "front": "B330271652902063C0_S_00_shop",
+    "sign": "B330271652902063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     34,
+     461
+    ],
+    "tile_px": [
+     724,
+     275
+    ],
+    "u": [
+     0.22,
+     6.8
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.046
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "to": 6.87,
+   "trade": "tea",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#8a2a2a",
+    "tile_px": [
+     868,
+     200
+    ],
+    "u": [
+     0.15,
+     4.49
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.796,
+   "hours": [
+    9.62,
+    21.25
+   ],
+   "id": "B330271652902063C0_S2_00",
+   "index": 0,
+   "kerb": 1.32,
+   "kind": "shop",
+   "name_en": "SHEUNG LUNG TONG HERBS",
+   "name_zh": "雙龍堂藥行",
+   "nodes": {
+    "front": "B330271652902063C0_S2_00_shop",
+    "sign": "B330271652902063C0_S2_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1691,
+     1950
+    ],
+    "tile_px": [
+     462,
+     275
+    ],
+    "u": [
+     0.22,
+     4.42
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:S2",
+   "sign_invented": true,
+   "style": "shadow",
+   "to": 4.49,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.495,
+   "id": "B330271652902063C0_S3_00",
+   "index": 0,
+   "kerb": 2.72,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330271652902063C0:S3",
+   "survey": [
+    {
+     "bay": "B330271652902063C0_S3_00",
+     "bay_kind": "wall",
+     "cells": 2703,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330271652902063C0:S3",
+     "size_m": [
+      2.55,
+      3.35,
+      1.15
+     ],
+     "u": [
+      0.0,
+      2.55
+     ],
+     "v": [
+      2.2,
+      5.55
+     ],
+     "w": [
+      0.536,
+      1.69
+     ]
+    }
+   ],
+   "to": 2.54,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.536
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#b3282c",
+    "tile_px": [
+     948,
+     200
+    ],
+    "u": [
+     0.15,
+     4.89
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.452,
+   "hours": [
+    9.75,
+    21.5
+   ],
+   "id": "B330271652902063C0_W_00",
+   "index": 0,
+   "kerb": 5.11,
+   "kind": "shop",
+   "name_en": "KAM SHING SEAFOOD",
+   "name_zh": "金城海味",
+   "nodes": {
+    "front": "B330271652902063C0_W_00_shop",
+    "sign": "B330271652902063C0_W_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     2627,
+     1950
+    ],
+    "tile_px": [
+     506,
+     275
+    ],
+    "u": [
+     0.22,
+     4.82
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:W",
+   "sign_invented": true,
+   "style": "display",
+   "to": 4.89,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 4.89,
+   "ground": 3.452,
+   "id": "B330271652902063C0_W_01",
+   "index": 1,
+   "kerb": 3.39,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330271652902063C0_W_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     2949,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.96,
+     5.82
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.045
+   },
+   "side": "B330271652902063C0:W",
+   "to": 5.89,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#8a2a2a",
+    "tile_px": [
+     950,
+     200
+    ],
+    "u": [
+     5.89,
+     10.64
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.634
+   },
+   "fascia_depth": 0.25,
+   "from": 5.89,
+   "gag": null,
+   "ground": 3.452,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B330271652902063C0_W_02",
+   "index": 2,
+   "kerb": 3.39,
+   "kind": "shop",
+   "name_en": "HOI CHUN TONG HERBS",
+   "name_zh": "海珍堂藥行",
+   "nodes": {
+    "front": "B330271652902063C0_W_02_shop",
+    "sign": "B330271652902063C0_W_02_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     3,
+     2231
+    ],
+    "tile_px": [
+     507,
+     275
+    ],
+    "u": [
+     5.96,
+     10.57
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.429
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330271652902063C0:W",
+   "sign_invented": true,
+   "style": "shadow",
+   "to": 10.64,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.384
+  },
+  {
+   "from": 0,
+   "ground": 3.49,
+   "id": "B330271652902063C0_W2_00",
+   "index": 0,
+   "kerb": 2.74,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330271652902063C0:W2",
+   "survey": [
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "large",
+     "owner": null,
+     "reason": "shallow ledge or canopy slab",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      0.27
+     ],
+     "u": [
+      0.2,
+      0.25
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      0.813
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      0.45
+     ],
+     "u": [
+      0.25,
+      0.3
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      0.993
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      0.63
+     ],
+     "u": [
+      0.3,
+      0.35
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      1.174
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      0.81
+     ],
+     "u": [
+      0.35,
+      0.4
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      1.355
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      0.99
+     ],
+     "u": [
+      0.4,
+      0.45
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      1.535
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      1.17
+     ],
+     "u": [
+      0.45,
+      0.5
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      1.716
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      1.35
+     ],
+     "u": [
+      0.5,
+      0.55
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      1.897
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      1.54
+     ],
+     "u": [
+      0.55,
+      0.6
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      2.077
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 17,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.05,
+      0.85,
+      1.72
+     ],
+     "u": [
+      0.6,
+      0.65
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      2.258
+     ]
+    },
+    {
+     "bay": "B330271652902063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 306,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330271652902063C0:W2",
+     "size_m": [
+      0.9,
+      0.85,
+      1.9
+     ],
+     "u": [
+      0.65,
+      1.55
+     ],
+     "v": [
+      2.2,
+      3.05
+     ],
+     "w": [
+      0.542,
+      2.446
+     ]
+    }
+   ],
+   "to": 1.62,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.542
+  },
+  {
+   "from": 0,
+   "ground": 5.1,
+   "id": "B330281642701063C0_N_00",
+   "index": 0,
+   "kerb": 12.71,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330281642701063C0:N",
+   "to": 8.98,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "canopy": {
+    "v0": 3.88,
+    "v1": 4.24,
+    "w": 0.197
+   },
+   "fascia": {
+    "board": "#79312a",
+    "px_per_m": 200.0,
+    "text": "#f0e0b8",
+    "tile_px": [
+     782,
+     120
+    ],
+    "u": [
+     0.15,
+     4.06
+    ],
+    "v": [
+     3.56,
+     4.16
+    ],
+    "w": 0.247
+   },
+   "fascia_depth": 0.247,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.284,
+   "hours": [
+    10.0,
+    21.5
+   ],
+   "id": "B330281642701063C0_S_00",
+   "index": 0,
+   "kerb": 3.33,
+   "kind": "shop",
+   "name_en": "HOI CHUN TEAS",
+   "name_zh": "海珍茶莊",
+   "nodes": {
+    "front": "B330281642701063C0_S_00_shop",
+    "sign": "B330281642701063C0_S_00_sign",
+    "survey": "B330281642701063C0_S_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.20 m from the wall, v 3.88 to 4.24); board cut to 0.60 m; kerb room 3.33 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     34,
+     34
+    ],
+    "tile_px": [
+     415,
+     359
+    ],
+    "u": [
+     0.22,
+     3.99
+    ],
+    "v": [
+     0.3,
+     3.56
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330281642701063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330281642701063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1560,
+     "kind": "large",
+     "owner": "B330281642701063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      3.9,
+      1.0,
+      1.51
+     ],
+     "u": [
+      0.15,
+      4.05
+     ],
+     "v": [
+      4.249,
+      5.249
+     ],
+     "w": [
+      0.0,
+      1.511
+     ]
+    },
+    {
+     "bay": "B330281642701063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 14,
+     "cover_box": {
+      "u": [
+       3.42,
+       3.526
+      ],
+      "v": [
+       2.126,
+       2.914
+      ],
+      "w": [
+       -0.01,
+       0.923
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330281642701063C0_S_00",
+     "reason": "",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      0.07,
+      0.75,
+      0.9
+     ],
+     "u": [
+      3.44,
+      3.506
+     ],
+     "v": [
+      2.146,
+      2.894
+     ],
+     "w": [
+      0.0,
+      0.903
+     ]
+    }
+   ],
+   "to": 4.06,
+   "trade": "tea",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 4.06,
+   "ground": 7.083,
+   "id": "B330281642701063C0_S_01",
+   "index": 1,
+   "kerb": 3.28,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330281642701063C0_S_01_stair"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     3050,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.13,
+     4.99
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": -0.546
+   },
+   "side": "B330281642701063C0:S",
+   "survey": [
+    {
+     "bay": "B330281642701063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 2989,
+     "kind": "large",
+     "owner": "B330281642701063C0_S_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      1.61,
+      1.27,
+      0.81
+     ],
+     "u": [
+      3.87,
+      5.484
+     ],
+     "v": [
+      2.837,
+      4.11
+     ],
+     "w": [
+      -0.591,
+      0.221
+     ]
+    },
+    {
+     "bay": "B330281642701063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 589,
+     "kind": "large",
+     "owner": "B330281642701063C0_S_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      1.0,
+      1.9,
+      0.59
+     ],
+     "u": [
+      4.05,
+      5.05
+     ],
+     "v": [
+      2.2,
+      4.1
+     ],
+     "w": [
+      -0.591,
+      0.0
+     ]
+    },
+    {
+     "bay": "B330281642701063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 40,
+     "kind": "large",
+     "owner": "B330281642701063C0_S_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      1.0,
+      0.1,
+      0.59
+     ],
+     "u": [
+      4.05,
+      5.05
+     ],
+     "v": [
+      5.45,
+      5.55
+     ],
+     "w": [
+      -0.591,
+      0.004
+     ]
+    }
+   ],
+   "to": 5.06,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.591
+  },
+  {
+   "canopy": {
+    "v0": 2.8,
+    "v1": 4.24,
+    "w": 0.221
+   },
+   "fascia": {
+    "board": "#24382f",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     782,
+     200
+    ],
+    "u": [
+     5.06,
+     8.97
+    ],
+    "v": [
+     2.82,
+     3.82
+    ],
+    "w": 0.271
+   },
+   "fascia_depth": 0.271,
+   "from": 5.06,
+   "gag": null,
+   "ground": 7.083,
+   "hours": [
+    9.25,
+    19.0
+   ],
+   "id": "B330281642701063C0_S_02",
+   "index": 2,
+   "kerb": 3.28,
+   "kind": "shop",
+   "name_en": "SANG LEE HARDWARE",
+   "name_zh": "生利五金",
+   "nodes": {
+    "front": "B330281642701063C0_S_02_shop",
+    "sign": "B330281642701063C0_S_02_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.22 m from the wall, v 2.80 to 4.24); board cut to 1.00 m; kerb room 3.28 m"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     1234,
+     1333
+    ],
+    "tile_px": [
+     415,
+     277
+    ],
+    "u": [
+     5.13,
+     8.9
+    ],
+    "v": [
+     0.3,
+     2.82
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330281642701063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B330281642701063C0_S_02",
+     "bay_kind": "shop",
+     "cells": 1580,
+     "kind": "large",
+     "owner": "B330281642701063C0_S_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330281642701063C0:S",
+     "size_m": [
+      3.95,
+      1.0,
+      1.51
+     ],
+     "u": [
+      5.05,
+      9.0
+     ],
+     "v": [
+      4.45,
+      5.45
+     ],
+     "w": [
+      0.0,
+      1.512
+     ]
+    }
+   ],
+   "to": 8.97,
+   "trade": "hardware",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 5.052,
+   "id": "B330281642701063C0_W_00",
+   "index": 0,
+   "kerb": 10.09,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330281642701063C0:W",
+   "to": 1.47,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 5.057,
+   "id": "B330341642101063C0_E_00",
+   "index": 0,
+   "kerb": 18.56,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330341642101063C0:E",
+   "to": 1.04,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.003
+  },
+  {
+   "from": 0,
+   "ground": 5.022,
+   "id": "B330341642101063C0_N_00",
+   "index": 0,
+   "kerb": 18.57,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330341642101063C0:N",
+   "survey": [
+    {
+     "bay": "B330341642101063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 144,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330341642101063C0:N",
+     "size_m": [
+      3.6,
+      0.1,
+      0.46
+     ],
+     "u": [
+      0.0,
+      3.6
+     ],
+     "v": [
+      2.2,
+      2.3
+     ],
+     "w": [
+      0.576,
+      1.041
+     ]
+    },
+    {
+     "bay": "B330341642101063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 72,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330341642101063C0:N",
+     "size_m": [
+      3.6,
+      0.05,
+      0.3
+     ],
+     "u": [
+      0.0,
+      3.6
+     ],
+     "v": [
+      2.3,
+      2.35
+     ],
+     "w": [
+      0.576,
+      0.874
+     ]
+    }
+   ],
+   "to": 9.07,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.576
+  },
+  {
+   "canopy": {
+    "v0": 2.68,
+    "v1": 3.64,
+    "w": 0.255
+   },
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#8a2a2a",
+    "tile_px": [
+     770,
+     184
+    ],
+    "u": [
+     0.15,
+     4.0
+    ],
+    "v": [
+     2.7,
+     3.62
+    ],
+    "w": 0.305
+   },
+   "fascia_depth": 0.305,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.337,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B330341642101063C0_S_00",
+   "index": 0,
+   "kerb": 3.25,
+   "kind": "shop",
+   "name_en": "WING SHUN TONG HERBS",
+   "name_zh": "永順堂藥行",
+   "nodes": {
+    "front": "B330341642101063C0_S_00_shop",
+    "sign": "B330341642101063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.26 m from the wall, v 2.68 to 3.64); board cut to 0.92 m; kerb room 3.25 m"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1607,
+     2512
+    ],
+    "tile_px": [
+     408,
+     264
+    ],
+    "u": [
+     0.22,
+     3.93
+    ],
+    "v": [
+     0.3,
+     2.7
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330341642101063C0:S",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B330341642101063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1650,
+     "kind": "large",
+     "owner": "B330341642101063C0_S_00",
+     "reason": "shallow ledge or canopy slab",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      0.21,
+      1.08,
+      0.25
+     ],
+     "u": [
+      3.678,
+      3.885
+     ],
+     "v": [
+      2.621,
+      3.697
+     ],
+     "w": [
+      0.0,
+      0.255
+     ]
+    }
+   ],
+   "to": 4.0,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 4.0,
+   "ground": 7.337,
+   "id": "B330341642101063C0_S_01",
+   "index": 1,
+   "kerb": 3.24,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330341642101063C0_S_01_stair",
+    "survey": "B330341642101063C0_S_01_survey"
+   },
+   "notes": [],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     3151,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.07,
+     4.93
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": -0.463
+   },
+   "side": "B330341642101063C0:S",
+   "survey": [
+    {
+     "bay": "B330341642101063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 1566,
+     "kind": "large",
+     "owner": "B330341642101063C0_S_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      8.7,
+      0.45,
+      1.91
+     ],
+     "u": [
+      0.15,
+      8.85
+     ],
+     "v": [
+      4.95,
+      5.4
+     ],
+     "w": [
+      -0.508,
+      1.4
+     ]
+    },
+    {
+     "bay": "B330341642101063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 105,
+     "cover_box": {
+      "u": [
+       4.364,
+       4.576
+      ],
+      "v": [
+       2.795,
+       4.583
+      ],
+      "w": [
+       -0.518,
+       1.508
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330341642101063C0_S_00",
+     "reason": "",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      0.17,
+      1.75,
+      2.0
+     ],
+     "u": [
+      4.384,
+      4.556
+     ],
+     "v": [
+      2.815,
+      4.563
+     ],
+     "w": [
+      -0.508,
+      1.488
+     ]
+    }
+   ],
+   "to": 5.0,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.508
+  },
+  {
+   "canopy": {
+    "v0": 2.56,
+    "v1": 4.24,
+    "w": 0.0
+   },
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     768,
+     200
+    ],
+    "u": [
+     5.0,
+     8.84
+    ],
+    "v": [
+     2.51,
+     3.51
+    ],
+    "w": 0.05
+   },
+   "fascia_depth": 0.558,
+   "from": 5.0,
+   "gag": null,
+   "ground": 7.433,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330341642101063C0_S_02",
+   "index": 2,
+   "kerb": 3.24,
+   "kind": "shop",
+   "name_en": "WAH CHEUNG SEAFOOD",
+   "name_zh": "華昌海味",
+   "nodes": {
+    "front": "B330341642101063C0_S_02_shop",
+    "sign": "B330341642101063C0_S_02_sign",
+    "survey": "B330341642101063C0_S_02_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented",
+    "fascia mounted on the surveyed canopy face (0.00 m from the wall, v 2.56 to 4.24); board cut to 1.00 m; kerb room 3.75 m"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     2427,
+     2782
+    ],
+    "tile_px": [
+     407,
+     243
+    ],
+    "u": [
+     5.07,
+     8.77
+    ],
+    "v": [
+     0.3,
+     2.51
+    ],
+    "w": -0.463
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330341642101063C0:S",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B330341642101063C0_S_02",
+     "bay_kind": "shop",
+     "cells": 4469,
+     "kind": "large",
+     "owner": "B330341642101063C0_S_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      4.65,
+      0.0,
+      0.51
+     ],
+     "u": [
+      4.088,
+      8.739
+     ],
+     "v": [
+      2.526,
+      2.526
+     ],
+     "w": [
+      -0.508,
+      0.0
+     ]
+    },
+    {
+     "bay": "B330341642101063C0_S_02",
+     "bay_kind": "shop",
+     "cells": 85,
+     "cover_box": {
+      "u": [
+       8.586,
+       8.85
+      ],
+      "v": [
+       3.569,
+       4.483
+      ],
+      "w": [
+       -0.518,
+       1.463
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330341642101063C0_S_02",
+     "reason": "",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      0.22,
+      0.87,
+      1.95
+     ],
+     "u": [
+      8.606,
+      8.83
+     ],
+     "v": [
+      3.589,
+      4.463
+     ],
+     "w": [
+      -0.508,
+      1.443
+     ]
+    }
+   ],
+   "to": 8.84,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": -0.508
+  },
+  {
+   "from": 0,
+   "ground": 5.084,
+   "id": "B330341642101063C0_W_00",
+   "index": 0,
+   "kerb": 18.62,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330341642101063C0:W",
+   "to": 1.04,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.976
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     842,
+     132
+    ],
+    "u": [
+     0.15,
+     4.36
+    ],
+    "v": [
+     2.15,
+     2.81
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    9.5,
+    21.0
+   ],
+   "id": "B330341652801063C0_N_00",
+   "index": 0,
+   "kerb": 6.55,
+   "kind": "shop",
+   "name_en": "PAK FUK SEAFOOD",
+   "name_zh": "百福海味",
+   "nodes": {
+    "front": "B330341652801063C0_N_00_shop",
+    "sign": "B330341652801063C0_N_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     893,
+     3271
+    ],
+    "tile_px": [
+     448,
+     203
+    ],
+    "u": [
+     0.22,
+     4.29
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330341652801063C0:N",
+   "sign_invented": true,
+   "style": "display",
+   "to": 4.36,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     1128,
+     182
+    ],
+    "u": [
+     0.15,
+     5.79
+    ],
+    "v": [
+     2.15,
+     3.06
+    ],
+    "w": 0.251
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.776,
+   "hours": [
+    9.62,
+    21.25
+   ],
+   "id": "B330341652801063C0_S_00",
+   "index": 0,
+   "kerb": 0.79,
+   "kind": "shop",
+   "name_en": "CHEUNG HING SEAFOOD",
+   "name_zh": "長興海味",
+   "nodes": {
+    "front": "B330341652801063C0_S_00_shop",
+    "sign": "B330341652801063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     34,
+     1093
+    ],
+    "tile_px": [
+     605,
+     203
+    ],
+    "u": [
+     0.22,
+     5.72
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.046
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330341652801063C0:S",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330341652801063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 408,
+     "kind": "large",
+     "owner": "B330341652801063C0_S_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330341652801063C0:S",
+     "size_m": [
+      0.0,
+      0.2,
+      0.34
+     ],
+     "u": [
+      0.704,
+      0.704
+     ],
+     "v": [
+      3.11,
+      3.31
+     ],
+     "w": [
+      0.001,
+      0.345
+     ]
+    }
+   ],
+   "to": 5.79,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "from": 0,
+   "ground": 3.875,
+   "id": "B330351649402063C0_N_00",
+   "index": 0,
+   "kerb": 1.28,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330351649402063C0:N",
+   "survey": [
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 12,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.07,
+      0.6,
+      0.53
+     ],
+     "u": [
+      7.491,
+      7.563
+     ],
+     "v": [
+      3.165,
+      3.769
+     ],
+     "w": [
+      0.001,
+      0.528
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 297,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.5,
+      0.93,
+      0.46
+     ],
+     "u": [
+      11.193,
+      11.694
+     ],
+     "v": [
+      4.455,
+      5.388
+     ],
+     "w": [
+      0.001,
+      0.464
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 217,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.35,
+      0.93,
+      0.46
+     ],
+     "u": [
+      13.009,
+      13.357
+     ],
+     "v": [
+      4.455,
+      5.388
+     ],
+     "w": [
+      0.001,
+      0.463
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 217,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.34,
+      0.93,
+      0.46
+     ],
+     "u": [
+      14.619,
+      14.962
+     ],
+     "v": [
+      4.455,
+      5.388
+     ],
+     "w": [
+      0.001,
+      0.463
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 124,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.24,
+      0.93,
+      0.37
+     ],
+     "u": [
+      16.139,
+      16.374
+     ],
+     "v": [
+      4.455,
+      5.388
+     ],
+     "w": [
+      0.001,
+      0.374
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 76,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.23,
+      0.94,
+      0.57
+     ],
+     "u": [
+      21.117,
+      21.346
+     ],
+     "v": [
+      3.165,
+      4.106
+     ],
+     "w": [
+      0.001,
+      0.573
+     ]
+    },
+    {
+     "bay": "B330351649402063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 19,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330351649402063C0:N",
+     "size_m": [
+      0.05,
+      0.95,
+      0.43
+     ],
+     "u": [
+      21.3,
+      21.35
+     ],
+     "v": [
+      3.15,
+      4.1
+     ],
+     "w": [
+      0.001,
+      0.432
+     ]
+    }
+   ],
+   "to": 26.53,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "from": 0,
+   "ground": 4.165,
+   "id": "B330351649402063C0_S_00",
+   "index": 0,
+   "kerb": 3.21,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330351649402063C0:S",
+   "to": 26.09,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.984,
+   "id": "B330351649402063C0_W_00",
+   "index": 0,
+   "kerb": 0.27,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330351649402063C0:W",
+   "to": 10.55,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.05
+  },
+  {
+   "fascia": {
+    "board": "#e8b318",
+    "px_per_m": 200.0,
+    "text": "#a81818",
+    "tile_px": [
+     748,
+     132
+    ],
+    "u": [
+     0.15,
+     3.89
+    ],
+    "v": [
+     2.15,
+     2.81
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    8.25,
+    23.5
+   ],
+   "id": "B330381653201063C0_N_00",
+   "index": 0,
+   "kerb": 6.58,
+   "kind": "shop",
+   "name_en": "TAK CHEUNG GROCERY",
+   "name_zh": "德昌雜貨",
+   "nodes": {
+    "front": "B330381653201063C0_N_00_shop",
+    "sign": "B330381653201063C0_N_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1801,
+     3271
+    ],
+    "tile_px": [
+     396,
+     203
+    ],
+    "u": [
+     0.22,
+     3.82
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330381653201063C0:N",
+   "sign_invented": true,
+   "style": "sticker",
+   "to": 3.89,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#0b6e4f",
+    "px_per_m": 200.0,
+    "text": "#fff3c4",
+    "tile_px": [
+     744,
+     162
+    ],
+    "u": [
+     0.15,
+     3.87
+    ],
+    "v": [
+     2.15,
+     2.96
+    ],
+    "w": 0.22
+   },
+   "fascia_depth": 0.221,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.843,
+   "hours": [
+    9.0,
+    20.0
+   ],
+   "id": "B330381653201063C0_S_00",
+   "index": 0,
+   "kerb": 0.72,
+   "kind": "shop",
+   "name_en": "TIN CHEUNG TONG HERBS",
+   "name_zh": "天祥堂藥行",
+   "nodes": {
+    "front": "B330381653201063C0_S_00_shop",
+    "sign": "B330381653201063C0_S_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     2605,
+     3271
+    ],
+    "tile_px": [
+     394,
+     203
+    ],
+    "u": [
+     0.22,
+     3.8
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.044
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330381653201063C0:S",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B330381653201063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 300,
+     "kind": "large",
+     "owner": "B330381653201063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330381653201063C0:S",
+     "size_m": [
+      3.75,
+      0.2,
+      0.34
+     ],
+     "u": [
+      0.15,
+      3.9
+     ],
+     "v": [
+      3.05,
+      3.25
+     ],
+     "w": [
+      -0.001,
+      0.344
+     ]
+    }
+   ],
+   "to": 3.87,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.001
+  },
+  {
+   "from": 0,
+   "ground": 3.493,
+   "id": "B330381653201063C0_S2_00",
+   "index": 0,
+   "kerb": 1.95,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330381653201063C0:S2",
+   "to": 1.45,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.94
+  },
+  {
+   "from": 0,
+   "ground": 7.447,
+   "id": "B330411641501063C0_E_00",
+   "index": 0,
+   "kerb": 2.65,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:E",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 207,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:E",
+     "size_m": [
+      1.16,
+      0.0,
+      1.95
+     ],
+     "u": [
+      3.161,
+      4.316
+     ],
+     "v": [
+      2.631,
+      2.631
+     ],
+     "w": [
+      0.72,
+      2.666
+     ]
+    }
+   ],
+   "to": 4.32,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.72
+  },
+  {
+   "from": 0,
+   "ground": 7.423,
+   "id": "B330411641501063C0_E2_00",
+   "index": 0,
+   "kerb": 2.36,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:E2",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_E2_00",
+     "bay_kind": "wall",
+     "cells": 646,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330411641501063C0:E2",
+     "size_m": [
+      1.89,
+      0.87,
+      0.15
+     ],
+     "u": [
+      -0.0,
+      1.889
+     ],
+     "v": [
+      3.599,
+      4.473
+     ],
+     "w": [
+      0.005,
+      0.158
+     ]
+    }
+   ],
+   "to": 3.91,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.005
+  },
+  {
+   "from": 0,
+   "ground": 4.989,
+   "id": "B330411641501063C0_N_00",
+   "index": 0,
+   "kerb": 18.49,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:N",
+   "to": 4.58,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.129,
+   "id": "B330411641501063C0_N2_00",
+   "index": 0,
+   "kerb": 1.28,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:N2",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_N2_00",
+     "bay_kind": "wall",
+     "cells": 416,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:N2",
+     "size_m": [
+      0.98,
+      1.22,
+      1.54
+     ],
+     "u": [
+      0.0,
+      0.977
+     ],
+     "v": [
+      2.669,
+      3.893
+     ],
+     "w": [
+      0.0,
+      1.538
+     ]
+    }
+   ],
+   "to": 0.93,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#e8b318",
+    "px_per_m": 200.0,
+    "text": "#a81818",
+    "tile_px": [
+     1006,
+     200
+    ],
+    "u": [
+     0.15,
+     5.18
+    ],
+    "v": [
+     2.8,
+     3.8
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 7.458,
+   "hours": [
+    7.5,
+    22.0
+   ],
+   "id": "B330411641501063C0_S_00",
+   "index": 0,
+   "kerb": 3.12,
+   "kind": "shop",
+   "name_en": "MAN SHING GROCERY",
+   "name_zh": "萬成雜貨",
+   "nodes": {
+    "front": "B330411641501063C0_S_00_shop",
+    "sign": "B330411641501063C0_S_00_sign",
+    "survey": "B330411641501063C0_S_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1029,
+     2231
+    ],
+    "tile_px": [
+     538,
+     275
+    ],
+    "u": [
+     0.22,
+     5.11
+    ],
+    "v": [
+     0.3,
+     2.8
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330411641501063C0:S",
+   "sign_invented": true,
+   "style": "sticker",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 42,
+     "kind": "large",
+     "owner": "B330411641501063C0_S_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:S",
+     "size_m": [
+      0.7,
+      0.15,
+      1.52
+     ],
+     "u": [
+      0.15,
+      0.85
+     ],
+     "v": [
+      2.2,
+      2.35
+     ],
+     "w": [
+      0.0,
+      1.52
+     ]
+    },
+    {
+     "bay": "B330411641501063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 120,
+     "cover_box": {
+      "u": [
+       0.835,
+       1.095
+      ],
+      "v": [
+       2.32,
+       3.584
+      ],
+      "w": [
+       -0.01,
+       1.105
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330411641501063C0_S_00",
+     "reason": "",
+     "side": "B330411641501063C0:S",
+     "size_m": [
+      0.22,
+      1.22,
+      1.09
+     ],
+     "u": [
+      0.855,
+      1.075
+     ],
+     "v": [
+      2.34,
+      3.564
+     ],
+     "w": [
+      0.0,
+      1.085
+     ]
+    },
+    {
+     "bay": "B330411641501063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 42,
+     "kind": "large",
+     "owner": "B330411641501063C0_S_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:S",
+     "size_m": [
+      0.7,
+      0.15,
+      1.5
+     ],
+     "u": [
+      4.5,
+      5.2
+     ],
+     "v": [
+      2.2,
+      2.35
+     ],
+     "w": [
+      0.0,
+      1.499
+     ]
+    },
+    {
+     "bay": "B330411641501063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 580,
+     "kind": "large",
+     "owner": "B330411641501063C0_S_00",
+     "reason": "taller than a sign",
+     "side": "B330411641501063C0:S",
+     "size_m": [
+      0.5,
+      2.9,
+      1.27
+     ],
+     "u": [
+      4.7,
+      5.2
+     ],
+     "v": [
+      2.35,
+      5.25
+     ],
+     "w": [
+      0.0,
+      1.272
+     ]
+    }
+   ],
+   "to": 5.18,
+   "trade": "grocery",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 6.596,
+   "id": "B330411641501063C0_S2_00",
+   "index": 0,
+   "kerb": 0.01,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:S2",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_S2_00",
+     "bay_kind": "wall",
+     "cells": 323,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:S2",
+     "size_m": [
+      0.95,
+      0.85,
+      0.39
+     ],
+     "u": [
+      0.0,
+      0.95
+     ],
+     "v": [
+      4.45,
+      5.3
+     ],
+     "w": [
+      0.0,
+      0.389
+     ]
+    }
+   ],
+   "to": 0.93,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 6.722,
+   "id": "B330411641501063C0_S3_00",
+   "index": 0,
+   "kerb": -0.09,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:S3",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_S3_00",
+     "bay_kind": "wall",
+     "cells": 306,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:S3",
+     "size_m": [
+      0.9,
+      0.85,
+      0.32
+     ],
+     "u": [
+      0.0,
+      0.9
+     ],
+     "v": [
+      4.3,
+      5.15
+     ],
+     "w": [
+      0.0,
+      0.322
+     ]
+    }
+   ],
+   "to": 0.9,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 7.427,
+   "id": "B330411641501063C0_W_00",
+   "index": 0,
+   "kerb": 2.58,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:W",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_W_00",
+     "bay_kind": "wall",
+     "cells": 207,
+     "kind": "large",
+     "owner": null,
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330411641501063C0:W",
+     "size_m": [
+      1.15,
+      0.0,
+      1.95
+     ],
+     "u": [
+      -0.001,
+      1.154
+     ],
+     "v": [
+      2.651,
+      2.651
+     ],
+     "w": [
+      0.959,
+      2.905
+     ]
+    }
+   ],
+   "to": 4.32,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.959
+  },
+  {
+   "from": 0,
+   "ground": 7.124,
+   "id": "B330411641501063C0_W2_00",
+   "index": 0,
+   "kerb": 1.4,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330411641501063C0:W2",
+   "survey": [
+    {
+     "bay": "B330411641501063C0_W2_00",
+     "bay_kind": "wall",
+     "cells": 612,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330411641501063C0:W2",
+     "size_m": [
+      1.86,
+      0.87,
+      0.23
+     ],
+     "u": [
+      0.001,
+      1.857
+     ],
+     "v": [
+      3.898,
+      4.772
+     ],
+     "w": [
+      0.0,
+      0.229
+     ]
+    }
+   ],
+   "to": 1.77,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#e6e4e0",
+    "px_per_m": 200.0,
+    "text": "#b3282c",
+    "tile_px": [
+     704,
+     182
+    ],
+    "u": [
+     0.15,
+     3.67
+    ],
+    "v": [
+     2.15,
+     3.06
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330441652701063C0_N_00",
+   "index": 0,
+   "kerb": 5.01,
+   "kind": "shop",
+   "name_en": "KO SHING SEAFOOD",
+   "name_zh": "高陞海味",
+   "nodes": {
+    "front": "B330441652701063C0_N_00_shop",
+    "sign": "B330441652701063C0_N_00_sign"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.1,
+    "sheet_xy": [
+     3,
+     3498
+    ],
+    "tile_px": [
+     372,
+     203
+    ],
+    "u": [
+     0.22,
+     3.6
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330441652701063C0:N",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B330441652701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1917,
+     "kind": "large",
+     "owner": "B330441652701063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330441652701063C0:N",
+     "size_m": [
+      3.55,
+      1.35,
+      1.71
+     ],
+     "u": [
+      0.15,
+      3.7
+     ],
+     "v": [
+      3.15,
+      4.5
+     ],
+     "w": [
+      -0.0,
+      1.706
+     ]
+    },
+    {
+     "bay": "B330441652701063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1491,
+     "kind": "large",
+     "owner": "B330441652701063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330441652701063C0:N",
+     "size_m": [
+      3.55,
+      1.05,
+      1.23
+     ],
+     "u": [
+      0.15,
+      3.7
+     ],
+     "v": [
+      4.5,
+      5.55
+     ],
+     "w": [
+      -0.0,
+      1.225
+     ]
+    }
+   ],
+   "to": 3.67,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.64,
+   "id": "B330441652701063C0_S_00",
+   "index": 0,
+   "kerb": 2.96,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330441652701063C0:S",
+   "survey": [
+    {
+     "bay": "B330441652701063C0_S_00",
+     "bay_kind": "wall",
+     "cells": 441,
+     "kind": "large",
+     "owner": null,
+     "reason": "taller than a sign",
+     "side": "B330441652701063C0:S",
+     "size_m": [
+      0.35,
+      3.15,
+      1.97
+     ],
+     "u": [
+      1.6,
+      1.95
+     ],
+     "v": [
+      2.2,
+      5.35
+     ],
+     "w": [
+      0.0,
+      1.969
+     ]
+    },
+    {
+     "bay": "B330441652701063C0_S_00",
+     "bay_kind": "wall",
+     "cells": 2583,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330441652701063C0:S",
+     "size_m": [
+      2.05,
+      3.15,
+      1.71
+     ],
+     "u": [
+      2.25,
+      4.3
+     ],
+     "v": [
+      2.2,
+      5.35
+     ],
+     "w": [
+      0.0,
+      1.712
+     ]
+    }
+   ],
+   "to": 4.3,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#0b6e4f",
+    "px_per_m": 200.0,
+    "text": "#fff3c4",
+    "tile_px": [
+     870,
+     142
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     2.15,
+     2.86
+    ],
+    "w": 0.252
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330471653101063C0_N_00",
+   "index": 0,
+   "kerb": 5.05,
+   "kind": "shop",
+   "name_en": "TUNG FAT TONG HERBS",
+   "name_zh": "同發堂藥行",
+   "nodes": {
+    "front": "B330471653101063C0_N_00_shop",
+    "sign": "B330471653101063C0_N_00_sign",
+    "survey": "B330471653101063C0_N_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     759,
+     3498
+    ],
+    "tile_px": [
+     463,
+     203
+    ],
+    "u": [
+     0.22,
+     4.43
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.047
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330471653101063C0:N",
+   "sign_invented": true,
+   "style": "shadow",
+   "survey": [
+    {
+     "bay": "B330471653101063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1998,
+     "cover_box": {
+      "u": [
+       3.715,
+       3.87
+      ],
+      "v": [
+       3.106,
+       4.507
+      ],
+      "w": [
+       -0.008,
+       1.726
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330471653101063C0_N_00",
+     "reason": "",
+     "side": "B330471653101063C0:N",
+     "size_m": [
+      0.12,
+      1.36,
+      1.7
+     ],
+     "u": [
+      3.735,
+      3.85
+     ],
+     "v": [
+      3.126,
+      4.487
+     ],
+     "w": [
+      0.002,
+      1.706
+     ]
+    },
+    {
+     "bay": "B330471653101063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 2107,
+     "kind": "large",
+     "owner": "B330471653101063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330471653101063C0:N",
+     "size_m": [
+      4.35,
+      3.25,
+      1.22
+     ],
+     "u": [
+      0.15,
+      4.5
+     ],
+     "v": [
+      2.2,
+      5.45
+     ],
+     "w": [
+      0.002,
+      1.227
+     ]
+    }
+   ],
+   "to": 4.5,
+   "trade": "herbs",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": 0.002
+  },
+  {
+   "from": 0,
+   "ground": 3.643,
+   "id": "B330471653101063C0_S_00",
+   "index": 0,
+   "kerb": 5.67,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330471653101063C0:S",
+   "survey": [
+    {
+     "bay": "B330471653101063C0_S_00",
+     "bay_kind": "wall",
+     "cells": 5820,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330471653101063C0:S",
+     "size_m": [
+      4.85,
+      3.0,
+      1.67
+     ],
+     "u": [
+      0.0,
+      4.85
+     ],
+     "v": [
+      2.2,
+      5.2
+     ],
+     "w": [
+      0.0,
+      1.667
+     ]
+    }
+   ],
+   "to": 4.81,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.696,
+   "id": "B330491648202063C0_E_00",
+   "index": 0,
+   "kerb": 0.01,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330491648202063C0:E",
+   "survey": [
+    {
+     "bay": "B330491648202063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 8325,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330491648202063C0:E",
+     "size_m": [
+      16.35,
+      1.58,
+      0.18
+     ],
+     "u": [
+      -0.001,
+      16.35
+     ],
+     "v": [
+      3.344,
+      4.924
+     ],
+     "w": [
+      0.001,
+      0.186
+     ]
+    }
+   ],
+   "to": 16.35,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "from": 0,
+   "ground": 3.858,
+   "id": "B330491648202063C0_N_00",
+   "index": 0,
+   "kerb": 1.04,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330491648202063C0:N",
+   "to": 11.3,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "from": 0,
+   "ground": 4.16,
+   "id": "B330491648202063C0_S_00",
+   "index": 0,
+   "kerb": 2.37,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330491648202063C0:S",
+   "to": 11.4,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#79312a",
+    "px_per_m": 200.0,
+    "text": "#f0e0b8",
+    "tile_px": [
+     790,
+     182
+    ],
+    "u": [
+     0.15,
+     4.1
+    ],
+    "v": [
+     2.15,
+     3.06
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    10.12,
+    21.75
+   ],
+   "id": "B330531652601063C0_N_00",
+   "index": 0,
+   "kerb": 5.07,
+   "kind": "shop",
+   "name_en": "WING SHUN TEAS",
+   "name_zh": "永順茶莊",
+   "nodes": {
+    "front": "B330531652601063C0_N_00_shop",
+    "sign": "B330531652601063C0_N_00_sign",
+    "survey": "B330531652601063C0_N_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     1380,
+     1093
+    ],
+    "tile_px": [
+     419,
+     203
+    ],
+    "u": [
+     0.22,
+     4.03
+    ],
+    "v": [
+     0.3,
+     2.15
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330531652601063C0:N",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330531652601063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1701,
+     "cover_box": {
+      "u": [
+       3.063,
+       3.311
+      ],
+      "v": [
+       3.106,
+       4.507
+      ],
+      "w": [
+       -0.01,
+       1.723
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330531652601063C0_N_00",
+     "reason": "",
+     "side": "B330531652601063C0:N",
+     "size_m": [
+      0.21,
+      1.36,
+      1.7
+     ],
+     "u": [
+      3.083,
+      3.291
+     ],
+     "v": [
+      3.126,
+      4.487
+     ],
+     "w": [
+      -0.0,
+      1.703
+     ]
+    },
+    {
+     "bay": "B330531652601063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 1775,
+     "kind": "large",
+     "owner": "B330531652601063C0_N_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330531652601063C0:N",
+     "size_m": [
+      3.95,
+      2.2,
+      1.2
+     ],
+     "u": [
+      0.15,
+      4.1
+     ],
+     "v": [
+      3.15,
+      5.35
+     ],
+     "w": [
+      -0.0,
+      1.199
+     ]
+    },
+    {
+     "bay": "B330531652601063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 76,
+     "cover_box": {
+      "u": [
+       3.08,
+       3.32
+      ],
+      "v": [
+       2.18,
+       3.17
+      ],
+      "w": [
+       -0.01,
+       1.219
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330531652601063C0_N_00",
+     "reason": "",
+     "side": "B330531652601063C0:N",
+     "size_m": [
+      0.2,
+      0.95,
+      1.2
+     ],
+     "u": [
+      3.1,
+      3.3
+     ],
+     "v": [
+      2.2,
+      3.15
+     ],
+     "w": [
+      -0.0,
+      1.199
+     ]
+    }
+   ],
+   "to": 4.1,
+   "trade": "tea",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 30
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.637,
+   "id": "B330551650302063C0_E_00",
+   "index": 0,
+   "kerb": 0.82,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330551650302063C0:E",
+   "to": 12.3,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.047
+  },
+  {
+   "from": 0,
+   "ground": 3.524,
+   "id": "B330551650302063C0_N_00",
+   "index": 0,
+   "kerb": 3.14,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330551650302063C0:N",
+   "survey": [
+    {
+     "bay": "B330551650302063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 1350,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330551650302063C0:N",
+     "size_m": [
+      4.5,
+      0.75,
+      1.67
+     ],
+     "u": [
+      0.0,
+      4.5
+     ],
+     "v": [
+      2.2,
+      2.95
+     ],
+     "w": [
+      0.001,
+      1.667
+     ]
+    },
+    {
+     "bay": "B330551650302063C0_N_00",
+     "bay_kind": "wall",
+     "cells": 825,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330551650302063C0:N",
+     "size_m": [
+      2.75,
+      0.75,
+      1.72
+     ],
+     "u": [
+      4.55,
+      7.3
+     ],
+     "v": [
+      2.2,
+      2.95
+     ],
+     "w": [
+      0.001,
+      1.72
+     ]
+    }
+   ],
+   "to": 7.27,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": 0.001
+  },
+  {
+   "from": 0,
+   "ground": 3.825,
+   "id": "B330551650302063C0_S_00",
+   "index": 0,
+   "kerb": 1.15,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330551650302063C0:S",
+   "survey": [
+    {
+     "bay": "B330551650302063C0_S_00",
+     "bay_kind": "wall",
+     "cells": 13872,
+     "kind": "large",
+     "owner": null,
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330551650302063C0:S",
+     "size_m": [
+      20.35,
+      1.72,
+      0.39
+     ],
+     "u": [
+      3.371,
+      23.717
+     ],
+     "v": [
+      3.076,
+      4.792
+     ],
+     "w": [
+      -0.0,
+      0.393
+     ]
+    }
+   ],
+   "to": 23.72,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.595,
+   "id": "B330551650302063C0_S2_00",
+   "index": 0,
+   "kerb": 2.26,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330551650302063C0:S2",
+   "to": 3.05,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 0,
+   "ground": 3.252,
+   "id": "B330571653001063C0_E_00",
+   "index": 0,
+   "kerb": 0.68,
+   "kind": "wall",
+   "nodes": {},
+   "notes": [],
+   "side": "B330571653001063C0:E",
+   "to": 22.57,
+   "tris": {
+    "front": 0,
+    "goods": 0,
+    "sign": 0
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "fascia": {
+    "board": "#7d2226",
+    "px_per_m": 200.0,
+    "text": "#d8b04a",
+    "tile_px": [
+     826,
+     200
+    ],
+    "u": [
+     0.15,
+     4.28
+    ],
+    "v": [
+     2.31,
+     3.31
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 0.15,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330571653001063C0_N_00",
+   "index": 0,
+   "kerb": 3.56,
+   "kind": "shop",
+   "name_en": "SHEUNG LUNG SEAFOOD",
+   "name_zh": "雙龍海味",
+   "nodes": {
+    "front": "B330571653001063C0_N_00_shop",
+    "sign": "B330571653001063C0_N_00_sign",
+    "survey": "B330571653001063C0_N_00_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     3,
+     3271
+    ],
+    "tile_px": [
+     439,
+     221
+    ],
+    "u": [
+     0.22,
+     4.21
+    ],
+    "v": [
+     0.3,
+     2.31
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330571653001063C0:N",
+   "sign_invented": true,
+   "style": "display",
+   "survey": [
+    {
+     "bay": "B330571653001063C0_N_00",
+     "bay_kind": "shop",
+     "cells": 138,
+     "cover_box": {
+      "u": [
+       0.13,
+       0.47
+      ],
+      "v": [
+       2.18,
+       3.37
+      ],
+      "w": [
+       -0.01,
+       1.276
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330571653001063C0_N_00",
+     "reason": "",
+     "side": "B330571653001063C0:N",
+     "size_m": [
+      0.3,
+      1.15,
+      1.26
+     ],
+     "u": [
+      0.15,
+      0.45
+     ],
+     "v": [
+      2.2,
+      3.35
+     ],
+     "w": [
+      -0.0,
+      1.256
+     ]
+    }
+   ],
+   "to": 4.28,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": -0.0
+  },
+  {
+   "from": 4.28,
+   "ground": 3.419,
+   "id": "B330571653001063C0_N_01",
+   "index": 1,
+   "kerb": 3.56,
+   "kind": "stair",
+   "nodes": {
+    "front": "B330571653001063C0_N_01_stair",
+    "survey": "B330571653001063C0_N_01_survey"
+   },
+   "notes": [
+    "no shell wall found behind the bay: front stands on the socket plane"
+   ],
+   "panel": {
+    "px_per_m": 110.5,
+    "sheet_xy": [
+     3252,
+     2231
+    ],
+    "tile_px": [
+     95,
+     267
+    ],
+    "u": [
+     4.35,
+     5.21
+    ],
+    "v": [
+     0.12,
+     2.55
+    ],
+    "w": 0.045
+   },
+   "side": "B330571653001063C0:N",
+   "survey": [
+    {
+     "bay": "B330571653001063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 5215,
+     "cover_box": {
+      "u": [
+       4.818,
+       4.946
+      ],
+      "v": [
+       2.995,
+       3.385
+      ],
+      "w": [
+       -0.01,
+       1.741
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330571653001063C0_N_02",
+     "reason": "",
+     "side": "B330571653001063C0:N",
+     "size_m": [
+      0.09,
+      0.35,
+      1.72
+     ],
+     "u": [
+      4.838,
+      4.926
+     ],
+     "v": [
+      3.015,
+      3.365
+     ],
+     "w": [
+      0.0,
+      1.721
+     ]
+    },
+    {
+     "bay": "B330571653001063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 2418,
+     "kind": "large",
+     "owner": "B330571653001063C0_N_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330571653001063C0:N",
+     "size_m": [
+      9.3,
+      0.65,
+      1.26
+     ],
+     "u": [
+      0.15,
+      9.45
+     ],
+     "v": [
+      4.75,
+      5.4
+     ],
+     "w": [
+      0.0,
+      1.256
+     ]
+    },
+    {
+     "bay": "B330571653001063C0_N_01",
+     "bay_kind": "stair",
+     "cells": 377,
+     "kind": "large",
+     "owner": "B330571653001063C0_N_00",
+     "reason": "not a sign or an air conditioner by shape",
+     "side": "B330571653001063C0:N",
+     "size_m": [
+      0.85,
+      1.15,
+      1.26
+     ],
+     "u": [
+      4.35,
+      5.2
+     ],
+     "v": [
+      2.2,
+      3.35
+     ],
+     "w": [
+      0.0,
+      1.256
+     ]
+    }
+   ],
+   "to": 5.28,
+   "tris": {
+    "front": 34,
+    "goods": 0,
+    "sign": 10
+   },
+   "wall_offset": 0.0
+  },
+  {
+   "fascia": {
+    "board": "#b3282c",
+    "px_per_m": 200.0,
+    "text": "#f4ead2",
+    "tile_px": [
+     826,
+     200
+    ],
+    "u": [
+     5.28,
+     9.41
+    ],
+    "v": [
+     2.31,
+     3.31
+    ],
+    "w": 0.25
+   },
+   "fascia_depth": 0.25,
+   "from": 5.28,
+   "gag": null,
+   "ground": 3.419,
+   "hours": [
+    9.25,
+    20.5
+   ],
+   "id": "B330571653001063C0_N_02",
+   "index": 2,
+   "kerb": 5.05,
+   "kind": "shop",
+   "name_en": "HOI CHUN SEAFOOD",
+   "name_zh": "海珍海味",
+   "nodes": {
+    "front": "B330571653001063C0_N_02_shop",
+    "sign": "B330571653001063C0_N_02_sign",
+    "survey": "B330571653001063C0_N_02_survey"
+   },
+   "notes": [
+    "census has no sign: fascia colours invented"
+   ],
+   "panel": {
+    "px_per_m": 110.0,
+    "sheet_xy": [
+     34,
+     804
+    ],
+    "tile_px": [
+     439,
+     221
+    ],
+    "u": [
+     5.35,
+     9.34
+    ],
+    "v": [
+     0.3,
+     2.31
+    ],
+    "w": 0.045
+   },
+   "same_as": null,
+   "shutter_census": false,
+   "side": "B330571653001063C0:N",
+   "sign_invented": true,
+   "style": "parallax",
+   "survey": [
+    {
+     "bay": "B330571653001063C0_N_02",
+     "bay_kind": "shop",
+     "cells": 161,
+     "cover_box": {
+      "u": [
+       9.08,
+       9.47
+      ],
+      "v": [
+       2.18,
+       3.37
+      ],
+      "w": [
+       -0.01,
+       1.276
+      ]
+     },
+     "cover_tris": 10,
+     "kind": "blade",
+     "owner": "B330571653001063C0_N_02",
+     "reason": "",
+     "side": "B330571653001063C0:N",
+     "size_m": [
+      0.35,
+      1.15,
+      1.26
+     ],
+     "u": [
+      9.1,
+      9.45
+     ],
+     "v": [
+      2.2,
+      3.35
+     ],
+     "w": [
+      -0.0,
+      1.256
+     ]
+    }
+   ],
+   "to": 9.41,
+   "trade": "dried_seafood",
+   "tris": {
+    "front": 30,
+    "goods": 0,
+    "sign": 20
+   },
+   "wall_offset": -0.0
+  }
+ ],
+ "block": "block_-7_-2",
+ "center": [
+  -650.0,
+  5.013027667999268,
+  -150.0
+ ],
+ "sheets": {
+  "deep": [
+   4096,
+   1332
+  ],
+  "shops": [
+   4096,
+   3704
+  ],
+  "signs": [
+   4096,
+   2628
+  ]
+ },
+ "shops_glb": "block_-7_-2_shops.glb",
+ "signs_glb": "block_-7_-2_signs.glb",
+ "style_counts": {
+  "display": 12,
+  "parallax": 12,
+  "shadow": 11,
+  "sticker": 10
+ },
+ "survey": {
+  "air_conditioners": [],
+  "blades": [
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#1",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.39
+    ],
+    "u": [
+     0.1,
+     0.15
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.392
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#2",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.55
+    ],
+    "u": [
+     0.15,
+     0.2
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.549
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#3",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.71
+    ],
+    "u": [
+     0.2,
+     0.25
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.706
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#4",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.86
+    ],
+    "u": [
+     0.25,
+     0.3
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.863
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#5",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     1.02
+    ],
+    "u": [
+     0.3,
+     0.35
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     1.02
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#7",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.58
+    ],
+    "u": [
+     3.15,
+     3.2
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.578
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#8",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.74
+    ],
+    "u": [
+     3.2,
+     3.25
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.736
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#9",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.89
+    ],
+    "u": [
+     3.25,
+     3.3
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.893
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#10",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     1.05
+    ],
+    "u": [
+     3.3,
+     3.35
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     1.05
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#11",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     1.21
+    ],
+    "u": [
+     3.35,
+     3.4
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     1.208
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#12",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     1.36
+    ],
+    "u": [
+     3.4,
+     3.45
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     1.365
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#13",
+    "kind": "blade",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     1.52
+    ],
+    "u": [
+     3.45,
+     3.5
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     1.522
+    ]
+   },
+   {
+    "bay": "B329921645701063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 36,
+    "id": "B329921645701063C0:S#30",
+    "kind": "blade",
+    "owner": "B329921645701063C0_S_00",
+    "reason": "",
+    "side": "B329921645701063C0:S",
+    "size_m": [
+     0.0,
+     0.87,
+     1.56
+    ],
+    "u": [
+     4.847,
+     4.848
+    ],
+    "v": [
+     2.518,
+     3.386
+    ],
+    "w": [
+     0.0,
+     1.559
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_N_02",
+    "bay_kind": "shop",
+    "cells": 406,
+    "id": "B330271652902063C0:N#47",
+    "kind": "blade",
+    "owner": "B330271652902063C0_N_02",
+    "reason": "",
+    "side": "B330271652902063C0:N",
+    "size_m": [
+     0.01,
+     0.36,
+     1.78
+    ],
+    "u": [
+     9.19,
+     9.203
+    ],
+    "v": [
+     3.703,
+     4.061
+    ],
+    "w": [
+     0.001,
+     1.783
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#50",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     0.45
+    ],
+    "u": [
+     0.25,
+     0.3
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     0.993
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#51",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     0.63
+    ],
+    "u": [
+     0.3,
+     0.35
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     1.174
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#52",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     0.81
+    ],
+    "u": [
+     0.35,
+     0.4
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     1.355
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#53",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     0.99
+    ],
+    "u": [
+     0.4,
+     0.45
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     1.535
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#54",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     1.17
+    ],
+    "u": [
+     0.45,
+     0.5
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     1.716
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#55",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     1.35
+    ],
+    "u": [
+     0.5,
+     0.55
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     1.897
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#56",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     1.54
+    ],
+    "u": [
+     0.55,
+     0.6
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     2.077
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#57",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     1.72
+    ],
+    "u": [
+     0.6,
+     0.65
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     2.258
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 14,
+    "id": "B330281642701063C0:S#60",
+    "kind": "blade",
+    "owner": "B330281642701063C0_S_00",
+    "reason": "",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     0.07,
+     0.75,
+     0.9
+    ],
+    "u": [
+     3.44,
+     3.506
+    ],
+    "v": [
+     2.146,
+     2.894
+    ],
+    "w": [
+     0.0,
+     0.903
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 105,
+    "id": "B330341642101063C0:S#69",
+    "kind": "blade",
+    "owner": "B330341642101063C0_S_00",
+    "reason": "",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     0.17,
+     1.75,
+     2.0
+    ],
+    "u": [
+     4.384,
+     4.556
+    ],
+    "v": [
+     2.815,
+     4.563
+    ],
+    "w": [
+     -0.508,
+     1.488
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_02",
+    "bay_kind": "shop",
+    "cells": 85,
+    "id": "B330341642101063C0:S#71",
+    "kind": "blade",
+    "owner": "B330341642101063C0_S_02",
+    "reason": "",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     0.22,
+     0.87,
+     1.95
+    ],
+    "u": [
+     8.606,
+     8.83
+    ],
+    "v": [
+     3.589,
+     4.463
+    ],
+    "w": [
+     -0.508,
+     1.443
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 12,
+    "id": "B330351649402063C0:N#73",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.07,
+     0.6,
+     0.53
+    ],
+    "u": [
+     7.491,
+     7.563
+    ],
+    "v": [
+     3.165,
+     3.769
+    ],
+    "w": [
+     0.001,
+     0.528
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 217,
+    "id": "B330351649402063C0:N#75",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.35,
+     0.93,
+     0.46
+    ],
+    "u": [
+     13.009,
+     13.357
+    ],
+    "v": [
+     4.455,
+     5.388
+    ],
+    "w": [
+     0.001,
+     0.463
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 217,
+    "id": "B330351649402063C0:N#76",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.34,
+     0.93,
+     0.46
+    ],
+    "u": [
+     14.619,
+     14.962
+    ],
+    "v": [
+     4.455,
+     5.388
+    ],
+    "w": [
+     0.001,
+     0.463
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 124,
+    "id": "B330351649402063C0:N#77",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.24,
+     0.93,
+     0.37
+    ],
+    "u": [
+     16.139,
+     16.374
+    ],
+    "v": [
+     4.455,
+     5.388
+    ],
+    "w": [
+     0.001,
+     0.374
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 76,
+    "id": "B330351649402063C0:N#78",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.23,
+     0.94,
+     0.57
+    ],
+    "u": [
+     21.117,
+     21.346
+    ],
+    "v": [
+     3.165,
+     4.106
+    ],
+    "w": [
+     0.001,
+     0.573
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 19,
+    "id": "B330351649402063C0:N#79",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.05,
+     0.95,
+     0.43
+    ],
+    "u": [
+     21.3,
+     21.35
+    ],
+    "v": [
+     3.15,
+     4.1
+    ],
+    "w": [
+     0.001,
+     0.432
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 120,
+    "id": "B330411641501063C0:S#85",
+    "kind": "blade",
+    "owner": "B330411641501063C0_S_00",
+    "reason": "",
+    "side": "B330411641501063C0:S",
+    "size_m": [
+     0.22,
+     1.22,
+     1.09
+    ],
+    "u": [
+     0.855,
+     1.075
+    ],
+    "v": [
+     2.34,
+     3.564
+    ],
+    "w": [
+     0.0,
+     1.085
+    ]
+   },
+   {
+    "bay": "B330471653101063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1998,
+    "id": "B330471653101063C0:N#96",
+    "kind": "blade",
+    "owner": "B330471653101063C0_N_00",
+    "reason": "",
+    "side": "B330471653101063C0:N",
+    "size_m": [
+     0.12,
+     1.36,
+     1.7
+    ],
+    "u": [
+     3.735,
+     3.85
+    ],
+    "v": [
+     3.126,
+     4.487
+    ],
+    "w": [
+     0.002,
+     1.706
+    ]
+   },
+   {
+    "bay": "B330531652601063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1701,
+    "id": "B330531652601063C0:N#100",
+    "kind": "blade",
+    "owner": "B330531652601063C0_N_00",
+    "reason": "",
+    "side": "B330531652601063C0:N",
+    "size_m": [
+     0.21,
+     1.36,
+     1.7
+    ],
+    "u": [
+     3.083,
+     3.291
+    ],
+    "v": [
+     3.126,
+     4.487
+    ],
+    "w": [
+     -0.0,
+     1.703
+    ]
+   },
+   {
+    "bay": "B330531652601063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 76,
+    "id": "B330531652601063C0:N#102",
+    "kind": "blade",
+    "owner": "B330531652601063C0_N_00",
+    "reason": "",
+    "side": "B330531652601063C0:N",
+    "size_m": [
+     0.2,
+     0.95,
+     1.2
+    ],
+    "u": [
+     3.1,
+     3.3
+    ],
+    "v": [
+     2.2,
+     3.15
+    ],
+    "w": [
+     -0.0,
+     1.199
+    ]
+   },
+   {
+    "bay": "B330571653001063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 138,
+    "id": "B330571653001063C0:N#106",
+    "kind": "blade",
+    "owner": "B330571653001063C0_N_00",
+    "reason": "",
+    "side": "B330571653001063C0:N",
+    "size_m": [
+     0.3,
+     1.15,
+     1.26
+    ],
+    "u": [
+     0.15,
+     0.45
+    ],
+    "v": [
+     2.2,
+     3.35
+    ],
+    "w": [
+     -0.0,
+     1.256
+    ]
+   },
+   {
+    "bay": "B330571653001063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 5215,
+    "id": "B330571653001063C0:N#107",
+    "kind": "blade",
+    "owner": "B330571653001063C0_N_02",
+    "reason": "",
+    "side": "B330571653001063C0:N",
+    "size_m": [
+     0.09,
+     0.35,
+     1.72
+    ],
+    "u": [
+     4.838,
+     4.926
+    ],
+    "v": [
+     3.015,
+     3.365
+    ],
+    "w": [
+     0.0,
+     1.721
+    ]
+   },
+   {
+    "bay": "B330571653001063C0_N_02",
+    "bay_kind": "shop",
+    "cells": 161,
+    "id": "B330571653001063C0:N#110",
+    "kind": "blade",
+    "owner": "B330571653001063C0_N_02",
+    "reason": "",
+    "side": "B330571653001063C0:N",
+    "size_m": [
+     0.35,
+     1.15,
+     1.26
+    ],
+    "u": [
+     9.1,
+     9.45
+    ],
+    "v": [
+     2.2,
+     3.35
+    ],
+    "w": [
+     -0.0,
+     1.256
+    ]
+   }
+  ],
+  "listed_not_covered": [
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 35,
+    "id": "B329551645701063C0:N#0",
+    "kind": "large",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "shallow ledge or canopy slab",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.05,
+     1.75,
+     0.23
+    ],
+    "u": [
+     0.05,
+     0.1
+    ],
+    "v": [
+     4.335,
+     6.085
+    ],
+    "w": [
+     -0.0,
+     0.235
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1960,
+    "id": "B329551645701063C0:N#6",
+    "kind": "large",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     2.72,
+     1.15,
+     1.2
+    ],
+    "u": [
+     0.385,
+     3.101
+    ],
+    "v": [
+     4.341,
+     5.487
+    ],
+    "w": [
+     -0.0,
+     1.2
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 1540,
+    "id": "B329551645701063C0:N#14",
+    "kind": "large",
+    "owner": "B329551645701063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     2.2,
+     1.15,
+     1.66
+    ],
+    "u": [
+     3.52,
+     5.723
+    ],
+    "v": [
+     4.406,
+     5.552
+    ],
+    "w": [
+     -0.0,
+     1.662
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_02",
+    "bay_kind": "shop",
+    "cells": 50,
+    "id": "B329551645701063C0:N#15",
+    "kind": "large",
+    "owner": "B329551645701063C0_N_02",
+    "reason": "shallow ledge or canopy slab",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     0.1,
+     1.25,
+     0.16
+    ],
+    "u": [
+     9.75,
+     9.85
+    ],
+    "v": [
+     2.2,
+     3.45
+    ],
+    "w": [
+     0.263,
+     0.419
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N3_01",
+    "bay_kind": "shop",
+    "cells": 1088,
+    "id": "B329551645701063C0:N3#16",
+    "kind": "large",
+    "owner": "B329551645701063C0_N3_01",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N3",
+    "size_m": [
+     3.43,
+     0.84,
+     0.16
+    ],
+    "u": [
+     -0.0,
+     3.425
+    ],
+    "v": [
+     2.528,
+     3.367
+    ],
+    "w": [
+     0.0,
+     0.157
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N3_01",
+    "bay_kind": "shop",
+    "cells": 3465,
+    "id": "B329551645701063C0:N3#17",
+    "kind": "large",
+    "owner": "B329551645701063C0_N3_01",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N3",
+    "size_m": [
+     4.91,
+     1.15,
+     0.66
+    ],
+    "u": [
+     -0.001,
+     4.908
+    ],
+    "v": [
+     4.39,
+     5.536
+    ],
+    "w": [
+     0.0,
+     0.664
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N4_00",
+    "bay_kind": "shop",
+    "cells": 2074,
+    "id": "B329551645701063C0:N4#18",
+    "kind": "large",
+    "owner": "B329551645701063C0_N4_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N4",
+    "size_m": [
+     1.91,
+     1.15,
+     1.35
+    ],
+    "u": [
+     0.651,
+     2.561
+    ],
+    "v": [
+     4.427,
+     5.573
+    ],
+    "w": [
+     0.0,
+     1.349
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_W_00",
+    "bay_kind": "wall",
+    "cells": 735,
+    "id": "B329551645701063C0:W#19",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B329551645701063C0:W",
+    "size_m": [
+     1.05,
+     1.75,
+     0.73
+    ],
+    "u": [
+     0.0,
+     1.05
+    ],
+    "v": [
+     4.35,
+     6.1
+    ],
+    "w": [
+     -0.0,
+     0.734
+    ]
+   },
+   {
+    "bay": "B329671645501063C0_N_01",
+    "bay_kind": "shop",
+    "cells": 12880,
+    "id": "B329671645501063C0:N#20",
+    "kind": "large",
+    "owner": "B329671645501063C0_N_01",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329671645501063C0:N",
+    "size_m": [
+     9.24,
+     3.19,
+     1.12
+    ],
+    "u": [
+     -0.015,
+     9.223
+    ],
+    "v": [
+     4.797,
+     7.988
+    ],
+    "w": [
+     0.0,
+     1.115
+    ]
+   },
+   {
+    "bay": "B329671645501063C0_N_02",
+    "bay_kind": "shop",
+    "cells": 1444,
+    "id": "B329671645501063C0:N#21",
+    "kind": "large",
+    "owner": "B329671645501063C0_N_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329671645501063C0:N",
+    "size_m": [
+     3.81,
+     0.98,
+     0.19
+    ],
+    "u": [
+     5.403,
+     9.215
+    ],
+    "v": [
+     2.331,
+     3.312
+    ],
+    "w": [
+     0.0,
+     0.195
+    ]
+   },
+   {
+    "bay": "B329731644901063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1080,
+    "id": "B329731644901063C0:N#22",
+    "kind": "large",
+    "owner": "B329731644901063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329731644901063C0:N",
+    "size_m": [
+     4.5,
+     0.01,
+     1.13
+    ],
+    "u": [
+     -0.013,
+     4.484
+    ],
+    "v": [
+     4.788,
+     4.795
+    ],
+    "w": [
+     0.0,
+     1.133
+    ]
+   },
+   {
+    "bay": "B329771644501063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 2656,
+    "id": "B329771644501063C0:N#23",
+    "kind": "large",
+    "owner": "B329771644501063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329771644501063C0:N",
+    "size_m": [
+     4.17,
+     1.64,
+     0.18
+    ],
+    "u": [
+     0.0,
+     4.166
+    ],
+    "v": [
+     2.236,
+     3.873
+    ],
+    "w": [
+     0.0,
+     0.177
+    ]
+   },
+   {
+    "bay": "B329771644501063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1176,
+    "id": "B329771644501063C0:N#24",
+    "kind": "large",
+    "owner": "B329771644501063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329771644501063C0:N",
+    "size_m": [
+     4.93,
+     0.01,
+     1.12
+    ],
+    "u": [
+     -0.009,
+     4.925
+    ],
+    "v": [
+     4.792,
+     4.799
+    ],
+    "w": [
+     0.0,
+     1.116
+    ]
+   },
+   {
+    "bay": "B329821646801063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 485,
+    "id": "B329821646801063C0:S#25",
+    "kind": "large",
+    "owner": "B329821646801063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329821646801063C0:S",
+    "size_m": [
+     4.85,
+     0.25,
+     1.91
+    ],
+    "u": [
+     0.15,
+     5.0
+    ],
+    "v": [
+     5.3,
+     5.55
+    ],
+    "w": [
+     -0.012,
+     1.896
+    ]
+   },
+   {
+    "bay": "B329891646001063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 2294,
+    "id": "B329891646001063C0:S#26",
+    "kind": "large",
+    "owner": "B329891646001063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329891646001063C0:S",
+    "size_m": [
+     3.7,
+     1.55,
+     1.56
+    ],
+    "u": [
+     0.15,
+     3.85
+    ],
+    "v": [
+     4.0,
+     5.55
+    ],
+    "w": [
+     0.0,
+     1.559
+    ]
+   },
+   {
+    "bay": "B329891649402063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 31647,
+    "id": "B329891649402063C0:E#27",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329891649402063C0:E",
+    "size_m": [
+     11.55,
+     6.85,
+     1.1
+    ],
+    "u": [
+     14.25,
+     25.8
+    ],
+    "v": [
+     2.2,
+     9.05
+    ],
+    "w": [
+     -0.0,
+     1.097
+    ]
+   },
+   {
+    "bay": "B329891649402063C0_S_03",
+    "bay_kind": "shop",
+    "cells": 2520,
+    "id": "B329891649402063C0:S#28",
+    "kind": "large",
+    "owner": "B329891649402063C0_S_03",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329891649402063C0:S",
+    "size_m": [
+     13.62,
+     0.47,
+     1.31
+    ],
+    "u": [
+     2.766,
+     16.39
+    ],
+    "v": [
+     4.959,
+     5.425
+    ],
+    "w": [
+     -0.001,
+     1.31
+    ]
+   },
+   {
+    "bay": "B329921645701063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 2688,
+    "id": "B329921645701063C0:S#29",
+    "kind": "large",
+    "owner": "B329921645701063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329921645701063C0:S",
+    "size_m": [
+     4.8,
+     1.4,
+     1.56
+    ],
+    "u": [
+     0.15,
+     4.95
+    ],
+    "v": [
+     4.05,
+     5.45
+    ],
+    "w": [
+     0.0,
+     1.56
+    ]
+   },
+   {
+    "bay": "B329961645401063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1428,
+    "id": "B329961645401063C0:S#31",
+    "kind": "large",
+    "owner": "B329961645401063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329961645401063C0:S",
+    "size_m": [
+     4.2,
+     0.85,
+     1.8
+    ],
+    "u": [
+     0.15,
+     4.35
+    ],
+    "v": [
+     4.55,
+     5.4
+    ],
+    "w": [
+     0.001,
+     1.799
+    ]
+   },
+   {
+    "bay": "B330001645101063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1564,
+    "id": "B330001645101063C0:S#32",
+    "kind": "large",
+    "owner": "B330001645101063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330001645101063C0:S",
+    "size_m": [
+     4.6,
+     0.85,
+     1.8
+    ],
+    "u": [
+     0.15,
+     4.75
+    ],
+    "v": [
+     4.55,
+     5.4
+    ],
+    "w": [
+     0.0,
+     1.799
+    ]
+   },
+   {
+    "bay": "B330031644801063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 1020,
+    "id": "B330031644801063C0:S#33",
+    "kind": "large",
+    "owner": "B330031644801063C0_S_00",
+    "reason": "taller than a sign",
+    "side": "B330031644801063C0:S",
+    "size_m": [
+     1.0,
+     2.55,
+     0.4
+    ],
+    "u": [
+     4.05,
+     5.05
+    ],
+    "v": [
+     2.75,
+     5.3
+    ],
+    "w": [
+     -0.401,
+     -0.0
+    ]
+   },
+   {
+    "bay": "B330101644201063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 750,
+    "id": "B330101644201063C0:S#34",
+    "kind": "large",
+    "owner": "B330101644201063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330101644201063C0:S",
+    "size_m": [
+     3.75,
+     0.5,
+     1.28
+    ],
+    "u": [
+     0.15,
+     3.9
+    ],
+    "v": [
+     3.3,
+     3.8
+    ],
+    "w": [
+     0.004,
+     1.282
+    ]
+   },
+   {
+    "bay": "B330141643901063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 1100,
+    "id": "B330141643901063C0:E#35",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330141643901063C0:E",
+    "size_m": [
+     2.15,
+     1.24,
+     0.35
+    ],
+    "u": [
+     0.044,
+     2.19
+    ],
+    "v": [
+     4.347,
+     5.587
+    ],
+    "w": [
+     0.0,
+     0.353
+    ]
+   },
+   {
+    "bay": "B330141643901063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 2175,
+    "id": "B330141643901063C0:S#36",
+    "kind": "large",
+    "owner": "B330141643901063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330141643901063C0:S",
+    "size_m": [
+     4.35,
+     1.25,
+     0.27
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     2.6,
+     3.85
+    ],
+    "w": [
+     0.418,
+     0.687
+    ]
+   },
+   {
+    "bay": "B330141643901063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 87,
+    "id": "B330141643901063C0:S#37",
+    "kind": "large",
+    "owner": "B330141643901063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330141643901063C0:S",
+    "size_m": [
+     4.35,
+     0.05,
+     1.28
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     5.25,
+     5.3
+    ],
+    "w": [
+     0.418,
+     1.697
+    ]
+   },
+   {
+    "bay": "B330201643301063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 3567,
+    "id": "B330201643301063C0:S#38",
+    "kind": "large",
+    "owner": "B330201643301063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330201643301063C0:S",
+    "size_m": [
+     4.35,
+     2.05,
+     1.97
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     3.15,
+     5.2
+    ],
+    "w": [
+     -0.0,
+     1.975
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 1472,
+    "id": "B330241643001063C0:E#39",
+    "kind": "large",
+    "owner": null,
+    "reason": "taller than a sign",
+    "side": "B330241643001063C0:E",
+    "size_m": [
+     1.15,
+     3.2,
+     0.5
+    ],
+    "u": [
+     0.0,
+     1.15
+    ],
+    "v": [
+     2.2,
+     5.4
+    ],
+    "w": [
+     0.974,
+     1.478
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 110,
+    "id": "B330241643001063C0:N#40",
+    "kind": "large",
+    "owner": null,
+    "reason": "taller than a sign",
+    "side": "B330241643001063C0:N",
+    "size_m": [
+     0.05,
+     5.5,
+     0.63
+    ],
+    "u": [
+     2.35,
+     2.4
+    ],
+    "v": [
+     2.2,
+     7.7
+    ],
+    "w": [
+     -0.0,
+     0.635
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_N2_00",
+    "bay_kind": "wall",
+    "cells": 25,
+    "id": "B330241643001063C0:N2#41",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330241643001063C0:N2",
+    "size_m": [
+     0.25,
+     0.25,
+     0.31
+    ],
+    "u": [
+     1.05,
+     1.3
+    ],
+    "v": [
+     2.2,
+     2.45
+    ],
+    "w": [
+     0.957,
+     1.265
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1833,
+    "id": "B330241643001063C0:S#42",
+    "kind": "large",
+    "owner": "B330241643001063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330241643001063C0:S",
+    "size_m": [
+     2.57,
+     1.46,
+     0.22
+    ],
+    "u": [
+     0.664,
+     3.233
+    ],
+    "v": [
+     2.295,
+     3.751
+    ],
+    "w": [
+     0.365,
+     0.588
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 2552,
+    "id": "B330241643001063C0:S#43",
+    "kind": "large",
+    "owner": "B330241643001063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330241643001063C0:S",
+    "size_m": [
+     4.4,
+     1.45,
+     1.97
+    ],
+    "u": [
+     0.15,
+     4.55
+    ],
+    "v": [
+     3.75,
+     5.2
+    ],
+    "w": [
+     0.365,
+     2.338
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 721,
+    "id": "B330271652902063C0:N#44",
+    "kind": "large",
+    "owner": "B330271652902063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330271652902063C0:N",
+    "size_m": [
+     5.15,
+     0.35,
+     1.79
+    ],
+    "u": [
+     0.15,
+     5.3
+    ],
+    "v": [
+     3.7,
+     4.05
+    ],
+    "w": [
+     0.0,
+     1.793
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 360,
+    "id": "B330271652902063C0:N#45",
+    "kind": "large",
+    "owner": "B330271652902063C0_N_02",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330271652902063C0:N",
+    "size_m": [
+     1.0,
+     0.9,
+     0.45
+    ],
+    "u": [
+     5.3,
+     6.3
+    ],
+    "v": [
+     2.789,
+     3.689
+    ],
+    "w": [
+     -0.449,
+     0.001
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 600,
+    "id": "B330271652902063C0:N#46",
+    "kind": "large",
+    "owner": "B330271652902063C0_N_02",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330271652902063C0:N",
+    "size_m": [
+     1.0,
+     1.5,
+     0.45
+    ],
+    "u": [
+     5.3,
+     6.3
+    ],
+    "v": [
+     4.039,
+     5.539
+    ],
+    "w": [
+     -0.449,
+     0.0
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_S3_00",
+    "bay_kind": "wall",
+    "cells": 2703,
+    "id": "B330271652902063C0:S3#48",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330271652902063C0:S3",
+    "size_m": [
+     2.55,
+     3.35,
+     1.15
+    ],
+    "u": [
+     0.0,
+     2.55
+    ],
+    "v": [
+     2.2,
+     5.55
+    ],
+    "w": [
+     0.536,
+     1.69
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 17,
+    "id": "B330271652902063C0:W2#49",
+    "kind": "large",
+    "owner": null,
+    "reason": "shallow ledge or canopy slab",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.05,
+     0.85,
+     0.27
+    ],
+    "u": [
+     0.2,
+     0.25
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     0.813
+    ]
+   },
+   {
+    "bay": "B330271652902063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 306,
+    "id": "B330271652902063C0:W2#58",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330271652902063C0:W2",
+    "size_m": [
+     0.9,
+     0.85,
+     1.9
+    ],
+    "u": [
+     0.65,
+     1.55
+    ],
+    "v": [
+     2.2,
+     3.05
+    ],
+    "w": [
+     0.542,
+     2.446
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1560,
+    "id": "B330281642701063C0:S#59",
+    "kind": "large",
+    "owner": "B330281642701063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     3.9,
+     1.0,
+     1.51
+    ],
+    "u": [
+     0.15,
+     4.05
+    ],
+    "v": [
+     4.249,
+     5.249
+    ],
+    "w": [
+     0.0,
+     1.511
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 2989,
+    "id": "B330281642701063C0:S#61",
+    "kind": "large",
+    "owner": "B330281642701063C0_S_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     1.61,
+     1.27,
+     0.81
+    ],
+    "u": [
+     3.87,
+     5.484
+    ],
+    "v": [
+     2.837,
+     4.11
+    ],
+    "w": [
+     -0.591,
+     0.221
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 589,
+    "id": "B330281642701063C0:S#62",
+    "kind": "large",
+    "owner": "B330281642701063C0_S_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     1.0,
+     1.9,
+     0.59
+    ],
+    "u": [
+     4.05,
+     5.05
+    ],
+    "v": [
+     2.2,
+     4.1
+    ],
+    "w": [
+     -0.591,
+     0.0
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 40,
+    "id": "B330281642701063C0:S#63",
+    "kind": "large",
+    "owner": "B330281642701063C0_S_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     1.0,
+     0.1,
+     0.59
+    ],
+    "u": [
+     4.05,
+     5.05
+    ],
+    "v": [
+     5.45,
+     5.55
+    ],
+    "w": [
+     -0.591,
+     0.004
+    ]
+   },
+   {
+    "bay": "B330281642701063C0_S_02",
+    "bay_kind": "shop",
+    "cells": 1580,
+    "id": "B330281642701063C0:S#64",
+    "kind": "large",
+    "owner": "B330281642701063C0_S_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330281642701063C0:S",
+    "size_m": [
+     3.95,
+     1.0,
+     1.51
+    ],
+    "u": [
+     5.05,
+     9.0
+    ],
+    "v": [
+     4.45,
+     5.45
+    ],
+    "w": [
+     0.0,
+     1.512
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 144,
+    "id": "B330341642101063C0:N#65",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330341642101063C0:N",
+    "size_m": [
+     3.6,
+     0.1,
+     0.46
+    ],
+    "u": [
+     0.0,
+     3.6
+    ],
+    "v": [
+     2.2,
+     2.3
+    ],
+    "w": [
+     0.576,
+     1.041
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 72,
+    "id": "B330341642101063C0:N#66",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330341642101063C0:N",
+    "size_m": [
+     3.6,
+     0.05,
+     0.3
+    ],
+    "u": [
+     0.0,
+     3.6
+    ],
+    "v": [
+     2.3,
+     2.35
+    ],
+    "w": [
+     0.576,
+     0.874
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1650,
+    "id": "B330341642101063C0:S#67",
+    "kind": "large",
+    "owner": "B330341642101063C0_S_00",
+    "reason": "shallow ledge or canopy slab",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     0.21,
+     1.08,
+     0.25
+    ],
+    "u": [
+     3.678,
+     3.885
+    ],
+    "v": [
+     2.621,
+     3.697
+    ],
+    "w": [
+     0.0,
+     0.255
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 1566,
+    "id": "B330341642101063C0:S#68",
+    "kind": "large",
+    "owner": "B330341642101063C0_S_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     8.7,
+     0.45,
+     1.91
+    ],
+    "u": [
+     0.15,
+     8.85
+    ],
+    "v": [
+     4.95,
+     5.4
+    ],
+    "w": [
+     -0.508,
+     1.4
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_02",
+    "bay_kind": "shop",
+    "cells": 4469,
+    "id": "B330341642101063C0:S#70",
+    "kind": "large",
+    "owner": "B330341642101063C0_S_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     4.65,
+     0.0,
+     0.51
+    ],
+    "u": [
+     4.088,
+     8.739
+    ],
+    "v": [
+     2.526,
+     2.526
+    ],
+    "w": [
+     -0.508,
+     0.0
+    ]
+   },
+   {
+    "bay": "B330341652801063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 408,
+    "id": "B330341652801063C0:S#72",
+    "kind": "large",
+    "owner": "B330341652801063C0_S_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330341652801063C0:S",
+    "size_m": [
+     0.0,
+     0.2,
+     0.34
+    ],
+    "u": [
+     0.704,
+     0.704
+    ],
+    "v": [
+     3.11,
+     3.31
+    ],
+    "w": [
+     0.001,
+     0.345
+    ]
+   },
+   {
+    "bay": "B330351649402063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 297,
+    "id": "B330351649402063C0:N#74",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330351649402063C0:N",
+    "size_m": [
+     0.5,
+     0.93,
+     0.46
+    ],
+    "u": [
+     11.193,
+     11.694
+    ],
+    "v": [
+     4.455,
+     5.388
+    ],
+    "w": [
+     0.001,
+     0.464
+    ]
+   },
+   {
+    "bay": "B330381653201063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 300,
+    "id": "B330381653201063C0:S#80",
+    "kind": "large",
+    "owner": "B330381653201063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330381653201063C0:S",
+    "size_m": [
+     3.75,
+     0.2,
+     0.34
+    ],
+    "u": [
+     0.15,
+     3.9
+    ],
+    "v": [
+     3.05,
+     3.25
+    ],
+    "w": [
+     -0.001,
+     0.344
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 207,
+    "id": "B330411641501063C0:E#81",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:E",
+    "size_m": [
+     1.16,
+     0.0,
+     1.95
+    ],
+    "u": [
+     3.161,
+     4.316
+    ],
+    "v": [
+     2.631,
+     2.631
+    ],
+    "w": [
+     0.72,
+     2.666
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_E2_00",
+    "bay_kind": "wall",
+    "cells": 646,
+    "id": "B330411641501063C0:E2#82",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330411641501063C0:E2",
+    "size_m": [
+     1.89,
+     0.87,
+     0.15
+    ],
+    "u": [
+     -0.0,
+     1.889
+    ],
+    "v": [
+     3.599,
+     4.473
+    ],
+    "w": [
+     0.005,
+     0.158
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_N2_00",
+    "bay_kind": "wall",
+    "cells": 416,
+    "id": "B330411641501063C0:N2#83",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:N2",
+    "size_m": [
+     0.98,
+     1.22,
+     1.54
+    ],
+    "u": [
+     0.0,
+     0.977
+    ],
+    "v": [
+     2.669,
+     3.893
+    ],
+    "w": [
+     0.0,
+     1.538
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 42,
+    "id": "B330411641501063C0:S#84",
+    "kind": "large",
+    "owner": "B330411641501063C0_S_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:S",
+    "size_m": [
+     0.7,
+     0.15,
+     1.52
+    ],
+    "u": [
+     0.15,
+     0.85
+    ],
+    "v": [
+     2.2,
+     2.35
+    ],
+    "w": [
+     0.0,
+     1.52
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 42,
+    "id": "B330411641501063C0:S#86",
+    "kind": "large",
+    "owner": "B330411641501063C0_S_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:S",
+    "size_m": [
+     0.7,
+     0.15,
+     1.5
+    ],
+    "u": [
+     4.5,
+     5.2
+    ],
+    "v": [
+     2.2,
+     2.35
+    ],
+    "w": [
+     0.0,
+     1.499
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 580,
+    "id": "B330411641501063C0:S#87",
+    "kind": "large",
+    "owner": "B330411641501063C0_S_00",
+    "reason": "taller than a sign",
+    "side": "B330411641501063C0:S",
+    "size_m": [
+     0.5,
+     2.9,
+     1.27
+    ],
+    "u": [
+     4.7,
+     5.2
+    ],
+    "v": [
+     2.35,
+     5.25
+    ],
+    "w": [
+     0.0,
+     1.272
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S2_00",
+    "bay_kind": "wall",
+    "cells": 323,
+    "id": "B330411641501063C0:S2#88",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:S2",
+    "size_m": [
+     0.95,
+     0.85,
+     0.39
+    ],
+    "u": [
+     0.0,
+     0.95
+    ],
+    "v": [
+     4.45,
+     5.3
+    ],
+    "w": [
+     0.0,
+     0.389
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_S3_00",
+    "bay_kind": "wall",
+    "cells": 306,
+    "id": "B330411641501063C0:S3#89",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:S3",
+    "size_m": [
+     0.9,
+     0.85,
+     0.32
+    ],
+    "u": [
+     0.0,
+     0.9
+    ],
+    "v": [
+     4.3,
+     5.15
+    ],
+    "w": [
+     0.0,
+     0.322
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_W_00",
+    "bay_kind": "wall",
+    "cells": 207,
+    "id": "B330411641501063C0:W#90",
+    "kind": "large",
+    "owner": null,
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330411641501063C0:W",
+    "size_m": [
+     1.15,
+     0.0,
+     1.95
+    ],
+    "u": [
+     -0.001,
+     1.154
+    ],
+    "v": [
+     2.651,
+     2.651
+    ],
+    "w": [
+     0.959,
+     2.905
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_W2_00",
+    "bay_kind": "wall",
+    "cells": 612,
+    "id": "B330411641501063C0:W2#91",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330411641501063C0:W2",
+    "size_m": [
+     1.86,
+     0.87,
+     0.23
+    ],
+    "u": [
+     0.001,
+     1.857
+    ],
+    "v": [
+     3.898,
+     4.772
+    ],
+    "w": [
+     0.0,
+     0.229
+    ]
+   },
+   {
+    "bay": "B330441652701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1917,
+    "id": "B330441652701063C0:N#92",
+    "kind": "large",
+    "owner": "B330441652701063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330441652701063C0:N",
+    "size_m": [
+     3.55,
+     1.35,
+     1.71
+    ],
+    "u": [
+     0.15,
+     3.7
+    ],
+    "v": [
+     3.15,
+     4.5
+    ],
+    "w": [
+     -0.0,
+     1.706
+    ]
+   },
+   {
+    "bay": "B330441652701063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1491,
+    "id": "B330441652701063C0:N#93",
+    "kind": "large",
+    "owner": "B330441652701063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330441652701063C0:N",
+    "size_m": [
+     3.55,
+     1.05,
+     1.23
+    ],
+    "u": [
+     0.15,
+     3.7
+    ],
+    "v": [
+     4.5,
+     5.55
+    ],
+    "w": [
+     -0.0,
+     1.225
+    ]
+   },
+   {
+    "bay": "B330441652701063C0_S_00",
+    "bay_kind": "wall",
+    "cells": 441,
+    "id": "B330441652701063C0:S#94",
+    "kind": "large",
+    "owner": null,
+    "reason": "taller than a sign",
+    "side": "B330441652701063C0:S",
+    "size_m": [
+     0.35,
+     3.15,
+     1.97
+    ],
+    "u": [
+     1.6,
+     1.95
+    ],
+    "v": [
+     2.2,
+     5.35
+    ],
+    "w": [
+     0.0,
+     1.969
+    ]
+   },
+   {
+    "bay": "B330441652701063C0_S_00",
+    "bay_kind": "wall",
+    "cells": 2583,
+    "id": "B330441652701063C0:S#95",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330441652701063C0:S",
+    "size_m": [
+     2.05,
+     3.15,
+     1.71
+    ],
+    "u": [
+     2.25,
+     4.3
+    ],
+    "v": [
+     2.2,
+     5.35
+    ],
+    "w": [
+     0.0,
+     1.712
+    ]
+   },
+   {
+    "bay": "B330471653101063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 2107,
+    "id": "B330471653101063C0:N#97",
+    "kind": "large",
+    "owner": "B330471653101063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330471653101063C0:N",
+    "size_m": [
+     4.35,
+     3.25,
+     1.22
+    ],
+    "u": [
+     0.15,
+     4.5
+    ],
+    "v": [
+     2.2,
+     5.45
+    ],
+    "w": [
+     0.002,
+     1.227
+    ]
+   },
+   {
+    "bay": "B330471653101063C0_S_00",
+    "bay_kind": "wall",
+    "cells": 5820,
+    "id": "B330471653101063C0:S#98",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330471653101063C0:S",
+    "size_m": [
+     4.85,
+     3.0,
+     1.67
+    ],
+    "u": [
+     0.0,
+     4.85
+    ],
+    "v": [
+     2.2,
+     5.2
+    ],
+    "w": [
+     0.0,
+     1.667
+    ]
+   },
+   {
+    "bay": "B330491648202063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 8325,
+    "id": "B330491648202063C0:E#99",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330491648202063C0:E",
+    "size_m": [
+     16.35,
+     1.58,
+     0.18
+    ],
+    "u": [
+     -0.001,
+     16.35
+    ],
+    "v": [
+     3.344,
+     4.924
+    ],
+    "w": [
+     0.001,
+     0.186
+    ]
+   },
+   {
+    "bay": "B330531652601063C0_N_00",
+    "bay_kind": "shop",
+    "cells": 1775,
+    "id": "B330531652601063C0:N#101",
+    "kind": "large",
+    "owner": "B330531652601063C0_N_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330531652601063C0:N",
+    "size_m": [
+     3.95,
+     2.2,
+     1.2
+    ],
+    "u": [
+     0.15,
+     4.1
+    ],
+    "v": [
+     3.15,
+     5.35
+    ],
+    "w": [
+     -0.0,
+     1.199
+    ]
+   },
+   {
+    "bay": "B330551650302063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 1350,
+    "id": "B330551650302063C0:N#103",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330551650302063C0:N",
+    "size_m": [
+     4.5,
+     0.75,
+     1.67
+    ],
+    "u": [
+     0.0,
+     4.5
+    ],
+    "v": [
+     2.2,
+     2.95
+    ],
+    "w": [
+     0.001,
+     1.667
+    ]
+   },
+   {
+    "bay": "B330551650302063C0_N_00",
+    "bay_kind": "wall",
+    "cells": 825,
+    "id": "B330551650302063C0:N#104",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330551650302063C0:N",
+    "size_m": [
+     2.75,
+     0.75,
+     1.72
+    ],
+    "u": [
+     4.55,
+     7.3
+    ],
+    "v": [
+     2.2,
+     2.95
+    ],
+    "w": [
+     0.001,
+     1.72
+    ]
+   },
+   {
+    "bay": "B330551650302063C0_S_00",
+    "bay_kind": "wall",
+    "cells": 13872,
+    "id": "B330551650302063C0:S#105",
+    "kind": "large",
+    "owner": null,
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330551650302063C0:S",
+    "size_m": [
+     20.35,
+     1.72,
+     0.39
+    ],
+    "u": [
+     3.371,
+     23.717
+    ],
+    "v": [
+     3.076,
+     4.792
+    ],
+    "w": [
+     -0.0,
+     0.393
+    ]
+   },
+   {
+    "bay": "B330571653001063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 2418,
+    "id": "B330571653001063C0:N#108",
+    "kind": "large",
+    "owner": "B330571653001063C0_N_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330571653001063C0:N",
+    "size_m": [
+     9.3,
+     0.65,
+     1.26
+    ],
+    "u": [
+     0.15,
+     9.45
+    ],
+    "v": [
+     4.75,
+     5.4
+    ],
+    "w": [
+     0.0,
+     1.256
+    ]
+   },
+   {
+    "bay": "B330571653001063C0_N_01",
+    "bay_kind": "stair",
+    "cells": 377,
+    "id": "B330571653001063C0:N#109",
+    "kind": "large",
+    "owner": "B330571653001063C0_N_00",
+    "reason": "not a sign or an air conditioner by shape",
+    "side": "B330571653001063C0:N",
+    "size_m": [
+     0.85,
+     1.15,
+     1.26
+    ],
+    "u": [
+     4.35,
+     5.2
+    ],
+    "v": [
+     2.2,
+     3.35
+    ],
+    "w": [
+     0.0,
+     1.256
+    ]
+   }
+  ]
+ },
+ "triangles": {
+  "shops": 2072,
+  "signs": 690
+ }
+}

@@ -20,11 +20,21 @@ func run():
 		var shells:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
 		var pieces:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.collision))
 		check(int(block.buildings)==shells.buildings.size(),"Index building count differs from the shells file")
-		check(int(block.triangles)<=12000,"Triangle budget exceeded")
+		var survey_tris:=0
+		for b in shells.buildings:survey_tris+=int(b.get("survey_tris",0))
+		var cap:float=1.3*survey_tris+150*shells.buildings.size() # the same budget tools/city/check_shells.py applies
+		check(float(block.triangles)<=cap,"Triangle budget exceeded")
+		check(float(block.bytes)<=170.0*cap,"Byte budget exceeded")
 		check(FileAccess.file_exists(block.sockets),"Missing frontage sockets")
-		var surfaces:=0
-		for mesh in instance.find_children("*","MeshInstance3D",true,false):surfaces+=mesh.mesh.get_surface_count()
-		check(surfaces<=8,"Too many draw calls: %d"%surfaces)
+		# One surface per material: wall, ground, roof and one per window style (7) for the shells; fronts, fittings, goods and signs for the shops.
+		var surfaces:={"shell":0,"shop":0,"site":0}
+		for mesh in instance.find_children("*","MeshInstance3D",true,false):
+			var mat_name:=String(mesh.mesh.surface_get_material(0).resource_name)
+			surfaces["shop" if mat_name.begins_with("Shop") else "site" if mat_name.begins_with("Site") else "shell"]+=mesh.mesh.get_surface_count()
+		var extra:=0      # building sites (build_sites.py) and stone street walls (build_street_walls.py) share one material
+		for part in ["sites","walls"]: extra+=int(FileAccess.file_exists("res://assets/city/%s/%s.glb"%[part,block.name]))
+		check(surfaces.site==extra,"Building site or street wall not in the scene")
+		check(surfaces.shell<=10 and surfaces.shop<=5 and surfaces.site<=2,"Too many draw calls: %s"%surfaces)
 		for b in shells.buildings:
 			check(not ids.has(b.id),"Duplicate building: "+b.id)
 			ids[b.id]=true

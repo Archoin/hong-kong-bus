@@ -16,6 +16,8 @@ uniform float band = 0.0;        // floor slab band darkness; keep 0 unless the 
 uniform float openings_on = 1.0; // 0 = plain wall, UV is ignored
 uniform vec3 glass_tint : source_color = vec3(0.17, 0.23, 0.26);
 uniform vec3 frame_tint : source_color = vec3(0.42, 0.43, 0.42);
+uniform float panel_h = 0.0;     // coloured panel under the opening, as a share of the cell; 0 = none
+uniform vec3 panel_tint : source_color = vec3(0.13, 0.27, 0.23);
 uniform float lamp_gain = 1.0;   // brightness of lit rooms
 uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float lit_fraction : hint_range(0.0, 1.0) = 0.55;
@@ -55,6 +57,8 @@ void fragment() {
 	vec3 wall = COLOR.rgb * dirt;
 	float under = openings_on * step(f.y, lo.y) * smoothstep(lo.y - 0.22, lo.y, f.y) * step(lo.x, f.x) * step(f.x, hi.x);
 	wall *= 1.0 - 0.13 * under;
+	float panel = openings_on * step(lo.x, f.x) * step(f.x, hi.x) * step(f.y, lo.y - 0.02) * step(lo.y - panel_h, f.y) * step(0.001, panel_h);
+	wall = mix(wall, panel_tint * dirt, panel);
 	wall *= 1.0 - openings_on * band * (1.0 - smoothstep(0.06, 0.09, f.y));
 
 	vec2 fw = max(fwidth(UV), vec2(1e-5));

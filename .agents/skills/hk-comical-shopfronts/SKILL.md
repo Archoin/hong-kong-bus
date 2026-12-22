@@ -13,7 +13,7 @@ description: >-
 
 > **2026-12-21:** the old building models, specs and approvals were removed (tag `city-before-building-purge`). Follow [the per-block guideline](../../../docs/CITY_BLOCK_GUIDELINE.md) first. Do not restore anything from before that tag.
 
-This skill governs how ground-floor Hong Kong storefronts are authored for **Neon Bus** (companion to `.agents/skills/city-block-retexture/SKILL.md`, `docs/BRAND_ALTERNATIVES.md`, and `docs/CITY_REBUILD_PRIORITIES.md`).
+This skill governs how ground-floor Hong Kong storefronts are authored for **Neon Bus** (companion to `.agents/skills/hk-block-build/SKILL.md`, `docs/BRAND_ALTERNATIVES.md`, and `docs/CITY_REBUILD_PRIORITIES.md`).
 
 Visual benchmark & interactive 3D Day/Night comparison: `docs/SHOPFRONT_IDEAS.html`.
 

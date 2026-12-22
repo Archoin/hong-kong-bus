@@ -1,0 +1,162 @@
+{
+ "block": "block_-7_-3",
+ "evidence": {
+  "M1": {
+   "source": "Mapillary, user kaartcam (Kaart), side camera facing north",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "Des Voeux Road West between Wilmer Street and Sutherland Street; the recorded points sit about 55 m too far west, so frames were matched by the two street junctions",
+   "supports": "north side: shop order, widths, fascias, awnings, stair doors, goods on the pavement, wall colours"
+  },
+  "M2": {
+   "source": "Mapillary, user kaartcam (Kaart), forward camera facing east",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "same drive",
+   "supports": "both sides at an angle: wall colours, window forms, awnings and signs on the south side, Wilmer Street corner"
+  },
+  "M3": {
+   "source": "Mapillary, user avikdor",
+   "date": "2016-09-17",
+   "licence": "CC BY-SA 4.0, credit 'avikdor / Mapillary'",
+   "where": "Connaught Road West flyover, facing west",
+   "supports": "north faces of the towers on Connaught Road West: colours"
+  },
+  "S1": {
+   "source": "LandsD building survey (block manifest and sockets)",
+   "date": "see manifest",
+   "licence": "CSDI terms, owner to confirm",
+   "where": "whole block",
+   "supports": "building edges, side lengths; a narrow tenement of 4 to 5 m holds one shop"
+  },
+  "V1": {
+   "source": "Google Street View, looked at only",
+   "date": "2026 imagery",
+   "where": "tools/source/city/streetview_db (ignored, temporary)",
+   "supports": "checks only: the lot between B329841657001063C0 and B330061656201063C0 is a hoarded building site; Ko Shing Street is lined with herbal and dried goods shops. No colour, size or position was taken from it"
+  }
+ },
+ "note": "Street photos were taken in shade: hue is from the photo, brightness is lifted to daylight by eye. Entries with evidence null have no licensed photo; their colour is invented.",
+ "buildings": {
+  "B329841657001063C0": {
+   "style": "ribbon_green",
+   "wall": "#94816f",
+   "ground": "#8c7a6e",
+   "evidence": "M1 M2: brown stone bands, sea-green ribbon glass"
+  },
+  "B330061656201063C0": {
+   "style": "tenement",
+   "wall": "#a6a6a2",
+   "ground": "#8d8a84",
+   "evidence": "M1 M2: weathered pale grey, air conditioners"
+  },
+  "B330361655801063C0": {
+   "style": "tenement",
+   "wall": "#86746a",
+   "ground": "#a89a63",
+   "evidence": "M1 M2: brown-grey concrete fins; yellow stone at street level"
+  },
+  "B330521655701063C0": {
+   "style": "tenement",
+   "wall": "#9c7f74",
+   "ground": "#d5d8d8",
+   "evidence": "M1 M2: terracotta front, cream side wall; white panels at street level"
+  },
+  "B329911653201063C0": {
+   "style": "tenement",
+   "wall": "#918e88",
+   "ground": "#6d6a66",
+   "evidence": "M2: weathered grey concrete"
+  },
+  "B329951652901063C0": {
+   "style": "tenement",
+   "wall": "#918e88",
+   "ground": "#6d6a66",
+   "evidence": "M2: weathered grey concrete, one front with B329911653201063C0"
+  },
+  "B330011653501063C0": {
+   "style": "tenement_green",
+   "wall": "#a3a39d",
+   "ground": "#77756f",
+   "evidence": "M2: grey frame, dark green panels under the windows"
+  },
+  "B330061653201063C0": {
+   "style": "tenement_green",
+   "wall": "#a3a39d",
+   "ground": "#77756f",
+   "evidence": "M2: grey frame, dark green panels, one front with B330011653501063C0"
+  },
+  "B330091653501063C0": {
+   "style": "tenement",
+   "wall": "#a8a592",
+   "ground": "#77756f",
+   "evidence": "M2: grey-cream corner building"
+  },
+  "B329821652802063C0": {
+   "style": "podium",
+   "wall": "#dedbd5",
+   "ground": "#8b8884",
+   "evidence": "M2: white frame seen above scaffolding"
+  },
+  "B329821653001063C0": {
+   "style": "punched",
+   "wall": "#dedbd5",
+   "ground": "#8b8884",
+   "evidence": "M2: white tower with red ribs (ribs left out)"
+  },
+  "B329711653601063C0": {
+   "style": "tenement",
+   "wall": "#a9a8ae",
+   "ground": "#7c7a78",
+   "evidence": "M2: pale grey, wide dark windows"
+  },
+  "B329811659602063C0": {
+   "style": "podium",
+   "wall": "#c8c4d0",
+   "ground": "#8f8b90",
+   "evidence": "M3: lower part of the lavender tower"
+  },
+  "B329811659501063C0": {
+   "style": "punched",
+   "wall": "#cfcbd8",
+   "ground": "#8f8b90",
+   "evidence": "M3: white and lavender tower"
+  },
+  "B330571659601063C0": {
+   "style": "curtain",
+   "wall": "#7d6a5d",
+   "ground": "#4a4a4c",
+   "evidence": "M3: dark blue glass with bronze strips"
+  },
+  "B330581659002063C0": {
+   "style": "podium",
+   "wall": "#6a6460",
+   "ground": "#4a4a4c",
+   "evidence": "M3: dark base of the same tower"
+  },
+  "B330281656902063C0": {
+   "style": "podium",
+   "wall": "#6b625b",
+   "ground": "#4b4541",
+   "evidence": null
+  },
+  "B330271656401063C0": {
+   "style": "punched",
+   "wall": "#8b8580",
+   "ground": "#4b4541",
+   "evidence": null
+  },
+  "B330121652401063C0": {
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "ground": "#8a8680",
+   "evidence": null
+  },
+  "B330191651701063C0": {
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "ground": "#8a8680",
+   "evidence": null
+  }
+ }
+}

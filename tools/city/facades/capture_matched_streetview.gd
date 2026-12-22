@@ -16,6 +16,7 @@ extends SceneTree
 #     [--ground-radius N]    ground tiles around the focus tile, in tiles (default 2 = 5 x 5)
 #     [--hide-target-block]  streets-only: hide legacy road meshes AND the block's buildings
 #     [--survey-streets]     hide legacy road meshes, keep buildings (compare with Street View)
+#     [--extra-shells DIR]   also show the trial shells in DIR (build_shells.py --out), blocks the game does not have yet
 #     [--hide-block <name>]  also hide another block's buildings (repeatable)
 # Both street modes add the focus tile and its neighbours from assets/city/ground/*.glb.
 
@@ -41,6 +42,25 @@ static func heading_pitch_to_dir(heading_deg: float, pitch_deg: float) -> Vector
 	var p := deg_to_rad(pitch_deg)
 	return Vector3(sin(h) * cos(p), sin(p), -cos(h) * cos(p)).normalized()
 
+# Trial shells straight from their GLB files: nothing is imported and the game scene is not changed.
+static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
+	for file in DirAccess.get_files_at(dir):
+		var name := file.get_basename()
+		if file.get_extension() != "glb" or blocks.has_node(name):
+			continue
+		var doc := GLTFDocument.new()
+		var state := GLTFState.new()
+		var facts = JSON.parse_string(FileAccess.get_file_as_string("%s/%s_shells.json" % [dir, name]))
+		if doc.append_from_file("%s/%s" % [dir, file], state) != OK or typeof(facts) != TYPE_DICTIONARY:
+			push_error("Cannot read trial shells " + file)
+			return false
+		var node := doc.generate_scene(state)
+		node.name = name
+		node.position = D.vector(facts["center"])
+		blocks.add_child(node)
+		print("EXTRA_SHELLS ", name)
+	return true
+
 func run_capture():
 	if DisplayServer.get_name() == "headless":
 		push_error("capture_matched_streetview.gd requires rendering (do not pass --headless)")
@@ -57,6 +77,7 @@ func run_capture():
 	var csdi_obj_path := ""
 	var ground_radius := 2
 	var legacy_ground := false
+	var extra_shells := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():
@@ -78,6 +99,9 @@ func run_capture():
 		elif args[i] == "--hide-target-block":
 			hide_target = true
 			i += 1
+		elif args[i] == "--extra-shells" and i + 1 < args.size():
+			extra_shells = args[i + 1]
+			i += 2
 		elif args[i] == "--hide-block" and i + 1 < args.size():
 			extra_hidden.append(args[i + 1])
 			i += 2
@@ -120,14 +144,19 @@ func run_capture():
 		origin_lon = float(manifest["origin_latlon"][1])
 
 	var root_win := root
+	# The project's 16:10 stretch would shrink a 16:9 picture to 1152 x 720 and cut 10 % off its width: the lens would not match Street View.
+	root_win.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	root_win.size = Vector2i(1280, 720)
 
-	var out_dir := ProjectSettings.globalize_path("res://captures/facade_review/%s/%s" % [block_name, out_sub])
+	var out_dir := ProjectSettings.globalize_path(("res://captures/facade_review/%s/%s" % [block_name, out_sub]).simplify_path())
 	DirAccess.make_dir_recursive_absolute(out_dir)
 
 	var world: Node3D = load("res://scenes/district.tscn").instantiate()
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	world.add_child(blocks)
+	if not extra_shells.is_empty() and not add_extra_shells(blocks, extra_shells):
+		quit(1)
+		return
 	if not csdi_obj_path.is_empty():
 		var res_p := csdi_obj_path if csdi_obj_path.begins_with("res://") else ("res://" + csdi_obj_path)
 		var mesh_res = load(res_p)
@@ -239,13 +268,25 @@ func run_capture():
 		cam.fov = fov
 		cam.position = cam_pos
 		cam.look_at(cam_pos + fwd * 25.0, Vector3.UP)
-
+		# physics interpolation is on in project.godot: without a reset and a few physics ticks the
+		# picture is drawn from between the previous shot's camera and this one
+		cam.reset_physics_interpolation()
+		anchor.reset_physics_interpolation()
+		for _w in 4:
+			await physics_frame
 		for _w in 12:
 			await process_frame
 		RenderingServer.force_draw(false)
 		var img := root_win.get_texture().get_image()
+		if img.get_width() * 9 != img.get_height() * 16:
+			push_error("Picture is %d x %d, not 16:9: the lens would not match" % [img.get_width(), img.get_height()])
+			quit(1)
+			return
 		var out_p := "%s/%s_game.png" % [out_dir, sid]
-		img.save_png(out_p)
+		if img.save_png(out_p) != OK:   # a missing folder used to pass unnoticed and leave old pictures behind
+			push_error("Could not write " + out_p)
+			quit(1)
+			return
 		print("MATCHED_SV_SAVED %s | xz=(%.2f, %.2f) y=%.2f heading=%.1f pitch=%.1f fov=%.1f -> %s" % [sid, xz.x, xz.y, cam_pos.y, heading, pitch, fov, out_p])
 
 		var ref_rel := ref_img

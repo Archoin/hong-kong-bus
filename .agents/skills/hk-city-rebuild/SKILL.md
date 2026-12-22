@@ -30,7 +30,7 @@ The ground does not stop at block boundaries, and buildings depend on the ground
 |---|---|---|
 | Ground heights | LandsD 3D Visualisation Map `TERRAIN(TB)` triangles, rasterised at 0.25 m | `tools/city/survey_surface.py` |
 | Carriageway, footway, lane and stair outlines | HyD CSDI Pavement Polygons, level 0 (`FEAT_TYPE` 1 carriageway, 2 footway, 6 lane or stair) | [hk-csdi-roads](../hk-csdi-roads/SKILL.md) to fetch, `tools/city/build_csdi_roads.py` to build |
-| Building footprints, heights, collision | LandsD building meshes, via the block manifests | `tools/city/build_blocks.py` |
+| Building footprints, heights, collision | LandsD building meshes, via the block manifests | `tools/city/build_shells.py` |
 | Stairs, retaining walls, plazas the polygons leave out | Street View and the survey, recorded per site | `tools/source/city/csdi/<block>/site_features.json`, built by `tools/city/site_features.py` |
 | Road network, bus routes, stops | `assets/map_data/district.json` edges and stops | unchanged by this workflow |
 
@@ -56,15 +56,13 @@ Until step 6, the new ground appears only in previews: `capture_matched_streetvi
 
 ## Stage 2: rebuild every building against the new ground
 
-Without this stage, every building still stands on the old grid and doors float or sink until its block is reviewed.
+Every old building was removed on 21 December 2026. New ones are built from the raw survey mesh by `tools/city/build_shells.py` and checked by `tools/city/check_shells.py`. The method, the commands and the known traps are in [hk-block-build](../hk-block-build/SKILL.md), step 1.
 
-1. Change `tools/city/facades/build_clean_arch_v4.py` to read the ground facts file. Buildings stop at the building face: remove the generator's own pavement slab, kerb and terrace code (the "Option A / C" and `stepped_terrace` branches). The ground pass owns pavements. Until then, `"pavement": false` on a ground-floor side turns the slab off for one face.
-2. Rebuild all blocks with `build_blocks.py`. Collision comes from survey footprints and should not change: restore `assets/city/collision/` if only its resource ids changed.
-3. Run `./tests/run_checks.sh`.
-
-No visual review is needed here. Stage 3 reviews each block.
+No visual review is needed for plain shells. Stage 3 reviews each block.
 
 ## Stage 3: review block by block
+
+**Colours, windows, shopfronts and signs:** follow [hk-block-build](../hk-block-build/SKILL.md) steps 2 to 7. The list below is for faults in the ground, stairs and street furniture.
 
 For each block, in route priority order:
 
@@ -72,10 +70,11 @@ For each block, in route priority order:
 2. **Compare.** Render camera-matched views with `capture_matched_streetview.gd --survey-streets --csdi-roads assets/city/csdi_roads/<block>_csdi_roads.obj`, set beside the photos.
 3. **Sort each mismatch by owner:**
    - The ground surface is wrong where polygons exist: fix `build_csdi_roads.py` or the CSDI data, which is a stage 1 bug.
+   - A steep pavement that is a stair in the photo: [hk-stair-pavements](../hk-stair-pavements/SKILL.md).
    - A stair, wall or plaza that the polygons don't describe: add a site feature (below).
-   - A building is wrong: fix its spec in `tools/source/city/facades/<BID>.json`.
+   - A building is wrong: fix its rules in `tools/source/city/shells/<block>.json`, or the shell builder.
    - Street furniture that isn't there: add the site to `tools/source/city/street_prop_exclusions.json` with its evidence, then run `tools/city/patch_street_props.py`.
-4. **Rebuild only this block:** `build_csdi_roads.py <block>`, then `Blender --background --python tools/city/build_blocks.py -- --block <block> --force`. Check that the building model changed only where you meant: compare triangles before and after.
+4. **Rebuild only this block:** `build_csdi_roads.py <block>`, then `build_shells.py <block>` and `build_frontage.py <block>`, and run both checkers.
 5. **Record and review.** Make an orbit video (`record_focus_orbit.gd`), write an HTML report with the photo pairs, and get a human to sign off. Agents never approve a block themselves.
 
 ### Site features

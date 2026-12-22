@@ -1,0 +1,1085 @@
+{
+ "block": "block_-7_-3",
+ "units": "metres along the socket's axis from its origin",
+ "evidence": {
+  "M1": {
+   "source": "Mapillary, user kaartcam (Kaart), side camera facing north",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "Des Voeux Road West between Wilmer Street and Sutherland Street; the recorded points sit about 55 m too far west, so frames were matched by the two street junctions",
+   "supports": "north side: shop order, widths, fascias, awnings, stair doors, goods on the pavement, wall colours"
+  },
+  "M2": {
+   "source": "Mapillary, user kaartcam (Kaart), forward camera facing east",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "same drive",
+   "supports": "both sides at an angle: wall colours, window forms, awnings and signs on the south side, Wilmer Street corner"
+  },
+  "M3": {
+   "source": "Mapillary, user avikdor",
+   "date": "2016-09-17",
+   "licence": "CC BY-SA 4.0, credit 'avikdor / Mapillary'",
+   "where": "Connaught Road West flyover, facing west",
+   "supports": "north faces of the towers on Connaught Road West: colours"
+  },
+  "S1": {
+   "source": "LandsD building survey (block manifest and sockets)",
+   "date": "see manifest",
+   "licence": "CSDI terms, owner to confirm",
+   "where": "whole block",
+   "supports": "building edges, side lengths; a narrow tenement of 4 to 5 m holds one shop"
+  },
+  "V1": {
+   "source": "Google Street View, looked at only",
+   "date": "2026 imagery",
+   "where": "tools/source/city/streetview_db (ignored, temporary)",
+   "supports": "checks only: the lot between B329841657001063C0 and B330061656201063C0 is a hoarded building site; Ko Shing Street is lined with herbal and dried goods shops. No colour, size or position was taken from it"
+  }
+ },
+ "confidence": {
+  "photo": "read from a photo that faces the shops; edges within about 0.4 m",
+  "photo_angle": "read from a photo taken at an angle: number and order are known, edges within about 1.5 m",
+  "rule": "no usable photo: even bays, shops confirmed to line this street",
+  "none": "no evidence of shops: kept plain, doors are invented"
+ },
+ "sides": {
+  "B329841657001063C0:S": {
+   "origin": [
+    -679.725,
+    -238.226
+   ],
+   "confidence": "photo",
+   "evidence": [
+    "M1",
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 4.1,
+     "kind": "shop",
+     "trade": "exchange",
+     "sign": {
+      "form": "fascia",
+      "board": "#b3282c",
+      "text": "#f4ead2",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 4.1,
+     "to": 6.2,
+     "kind": "shop",
+     "trade": "clocks",
+     "sign": {
+      "form": "fascia",
+      "board": "#e9e6de",
+      "text": "#a8262a",
+      "height": 1.1
+     },
+     "blade": {
+      "board": "#8f8c88",
+      "text": "#e9e6de",
+      "at": 6.1
+     }
+    },
+    {
+     "from": 6.2,
+     "to": 8.5,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#d9d4c8",
+      "text": "#a8262a",
+      "height": 1.1
+     },
+     "awning": {
+      "colour": "#c8342e",
+      "stripe": "#e8c64a",
+      "depth": 1.0
+     },
+     "goods": [
+      "sacks",
+      "jars"
+     ]
+    },
+    {
+     "from": 8.5,
+     "to": 10.5,
+     "kind": "shop",
+     "trade": "hardware",
+     "sign": {
+      "form": "fascia",
+      "board": "#d8d5d0",
+      "text": "#a8262a",
+      "height": 1.1
+     },
+     "blade": {
+      "board": "#d8d5d0",
+      "text": "#7a2a6a",
+      "at": 8.6
+     },
+     "goods": [
+      "ladders"
+     ]
+    },
+    {
+     "from": 10.5,
+     "to": 12.4,
+     "kind": "shop",
+     "trade": "laundry",
+     "sign": {
+      "form": "fascia",
+      "board": "#e6dc35",
+      "text": "#b3282c",
+      "height": 1.1
+     },
+     "blade": {
+      "board": "#e6dc35",
+      "text": "#2a7a3a",
+      "at": 12.3
+     }
+    },
+    {
+     "from": 12.4,
+     "to": 14.7,
+     "kind": "shop",
+     "trade": "stationery",
+     "sign": {
+      "form": "fascia",
+      "board": "#b9b4b4",
+      "text": "#6a2a5a",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 14.7,
+     "to": 17.2,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#e6e4e0",
+      "text": "#b3282c",
+      "height": 1.1
+     },
+     "goods": [
+      "cartons"
+     ]
+    },
+    {
+     "from": 17.2,
+     "to": 19.7,
+     "kind": "shop",
+     "trade": "herbs",
+     "sign": {
+      "form": "fascia",
+      "board": "#5d4034",
+      "text": "#c9a24a",
+      "height": 1.1
+     },
+     "blade": {
+      "board": "#d8d5d0",
+      "text": "#a8262a",
+      "at": 17.3
+     },
+     "shutter": true
+    }
+   ]
+  },
+  "B330061656201063C0:S": {
+   "origin": [
+    -650.321,
+    -237.682
+   ],
+   "confidence": "photo",
+   "evidence": [
+    "M1",
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 4.2,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#7d2226",
+      "text": "#d8b04a",
+      "height": 1.2
+     },
+     "awning": {
+      "colour": "#3f8a5a",
+      "stripe": "#dfe6d8",
+      "depth": 1.0
+     },
+     "blade": {
+      "board": "#e3dfd8",
+      "text": "#a8262a",
+      "at": 4.2
+     },
+     "goods": [
+      "cartons",
+      "sacks"
+     ]
+    },
+    {
+     "from": 4.2,
+     "to": 7.15,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#24382f",
+      "text": "#d8b04a",
+      "height": 1.0
+     },
+     "awning": {
+      "colour": "#d9b25a",
+      "stripe": null,
+      "depth": 1.0
+     }
+    },
+    {
+     "from": 7.15,
+     "to": 8.6,
+     "kind": "stair"
+    },
+    {
+     "from": 8.6,
+     "to": 11.7,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#b79a4a",
+      "text": "#3b3020",
+      "height": 1.1
+     },
+     "awning": {
+      "colour": "#d9b25a",
+      "stripe": null,
+      "depth": 1.0
+     },
+     "goods": [
+      "cartons",
+      "trolley"
+     ]
+    },
+    {
+     "from": 11.7,
+     "to": 14.5,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#b3282c",
+      "text": "#f4ead2",
+      "height": 1.2
+     },
+     "awning": {
+      "colour": "#d9b25a",
+      "stripe": null,
+      "depth": 1.0
+     },
+     "goods": [
+      "sacks",
+      "trolley"
+     ]
+    }
+   ]
+  },
+  "B330281656902063C0:S": {
+   "origin": [
+    -630.97,
+    -236.111
+   ],
+   "confidence": "none",
+   "evidence": [
+    "V1"
+   ],
+   "bays": [
+    {
+     "from": 0.6,
+     "to": 8.8,
+     "kind": "lobby"
+    }
+   ]
+  },
+  "B330361655801063C0:S": {
+   "origin": [
+    -621.79,
+    -234.217
+   ],
+   "confidence": "photo",
+   "evidence": [
+    "M1",
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 1.8,
+     "kind": "wall",
+     "detail": "cash_machine"
+    },
+    {
+     "from": 1.8,
+     "to": 8.6,
+     "kind": "shop",
+     "trade": "bank",
+     "sign": {
+      "form": "fascia",
+      "board": "#565866",
+      "text": "#e8d9a0",
+      "height": 0.8
+     }
+    },
+    {
+     "from": 8.6,
+     "to": 11.0,
+     "kind": "lobby"
+    },
+    {
+     "from": 11.0,
+     "to": 14.2,
+     "kind": "wall",
+     "detail": "stone_plaque",
+     "name": [
+      "霓虹大廈",
+      "NEON HOUSE"
+     ]
+    }
+   ]
+  },
+  "B330521655701063C0:S": {
+   "origin": [
+    -607.622,
+    -232.886
+   ],
+   "confidence": "photo",
+   "evidence": [
+    "M1",
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0.6,
+     "to": 4.4,
+     "kind": "shop",
+     "trade": "bank",
+     "sign": {
+      "form": "fascia",
+      "board": "#24407e",
+      "text": "#e9ecef",
+      "height": 1.0
+     }
+    },
+    {
+     "from": 4.4,
+     "to": 9.4,
+     "kind": "wall",
+     "detail": "poster",
+     "sign": {
+      "form": "fascia",
+      "board": "#24407e",
+      "text": "#e9ecef",
+      "height": 1.0
+     }
+    },
+    {
+     "from": 9.4,
+     "to": 13.6,
+     "kind": "shop",
+     "trade": "bank",
+     "sign": {
+      "form": "fascia",
+      "board": "#d5dbe2",
+      "text": "#24407e",
+      "height": 1.0
+     },
+     "same_as": "B330521655701063C0:S/0"
+    },
+    {
+     "from": 13.6,
+     "to": 17.3,
+     "kind": "shop",
+     "trade": "bank",
+     "same_as": "B330521655701063C0:S/0"
+    },
+    {
+     "from": 17.4,
+     "to": 18.9,
+     "kind": "stair"
+    }
+   ]
+  },
+  "B330521655701063C0:E": {
+   "origin": [
+    -588.338,
+    -230.478
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M1"
+   ],
+   "bays": [
+    {
+     "from": 0.6,
+     "to": 8.0,
+     "kind": "wall",
+     "detail": "poster"
+    },
+    {
+     "from": 8.0,
+     "to": 14.0,
+     "kind": "wall"
+    },
+    {
+     "from": 14.0,
+     "to": 15.4,
+     "kind": "stair"
+    },
+    {
+     "from": 15.4,
+     "to": 21.0,
+     "kind": "wall"
+    }
+   ]
+  },
+  "B329841657001063C0:W": {
+   "origin": [
+    -679.019,
+    -256.632
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M1",
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 3.2,
+     "kind": "shop",
+     "trade": "tea",
+     "awning": {
+      "colour": "#a8262a",
+      "stripe": null,
+      "depth": 1.0
+     }
+    },
+    {
+     "from": 3.2,
+     "to": 6.6,
+     "kind": "lobby"
+    },
+    {
+     "from": 6.6,
+     "to": 9.2,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#e6e4e0",
+      "text": "#a8262a",
+      "height": 1.1
+     },
+     "shutter": true
+    },
+    {
+     "from": 9.2,
+     "to": 11.6,
+     "kind": "shop",
+     "trade": "grocery",
+     "sign": {
+      "form": "fascia",
+      "board": "#d8c22e",
+      "text": "#a8262a",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 11.6,
+     "to": 14.4,
+     "kind": "shop",
+     "trade": "property",
+     "sign": {
+      "form": "fascia",
+      "board": "#c0282c",
+      "text": "#f4ead2",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 14.4,
+     "to": 18.4,
+     "kind": "shop",
+     "trade": "exchange",
+     "sign": {
+      "form": "fascia",
+      "board": "#b3282c",
+      "text": "#f4ead2",
+      "height": 1.1
+     },
+     "same_as": "B329841657001063C0:S/0"
+    }
+   ]
+  },
+  "B329811659602063C0:W": {
+   "origin": [
+    -677.938,
+    -288.315
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 12,
+     "kind": "wall"
+    },
+    {
+     "from": 12,
+     "to": 13.4,
+     "kind": "stair"
+    },
+    {
+     "from": 13.4,
+     "to": 27,
+     "kind": "wall"
+    }
+   ]
+  },
+  "B329811659602063C0:N": {
+   "origin": [
+    -662.903,
+    -287.792
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0.5,
+     "to": 4.5,
+     "kind": "wall"
+    },
+    {
+     "from": 5.2,
+     "to": 9.4,
+     "kind": "lobby"
+    },
+    {
+     "from": 9.6,
+     "to": 14.5,
+     "kind": "wall"
+    }
+   ]
+  },
+  "B330581659002063C0:N": {
+   "origin": [
+    -585.044,
+    -278.603
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0.5,
+     "to": 9,
+     "kind": "wall"
+    },
+    {
+     "from": 10.5,
+     "to": 15.5,
+     "kind": "lobby"
+    }
+   ]
+  },
+  "B330581659002063C0:E": {
+   "origin": [
+    -587.319,
+    -254.772
+   ],
+   "confidence": "none",
+   "evidence": [
+    "V1"
+   ],
+   "bays": [
+    {
+     "from": 1.5,
+     "to": 7.5,
+     "kind": "garage"
+    },
+    {
+     "from": 8,
+     "to": 25,
+     "kind": "wall"
+    }
+   ]
+  },
+  "B329711653601063C0:N": {
+   "origin": [
+    -677.016,
+    -215.581
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 5.1,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#e6e2d8",
+      "text": "#a8262a",
+      "height": 0.9
+     },
+     "awning": {
+      "colour": "#e2a93a",
+      "stripe": null,
+      "depth": 1.0
+     },
+     "goods": [
+      "cartons",
+      "jars"
+     ]
+    }
+   ]
+  },
+  "B329821652802063C0:N": {
+   "origin": [
+    -663.083,
+    -215.075
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0.2,
+     "to": 4.6,
+     "kind": "shop",
+     "trade": "herbs",
+     "sign": {
+      "form": "fascia",
+      "board": "#a8262a",
+      "text": "#f4ead2",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 4.8,
+     "to": 9.0,
+     "kind": "lobby"
+    },
+    {
+     "from": 9.2,
+     "to": 13.8,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#a8262a",
+      "text": "#f4ead2",
+      "height": 1.1
+     }
+    }
+   ]
+  },
+  "B329911653201063C0:N": {
+   "origin": [
+    -658.236,
+    -214.963
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2",
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 1.1,
+     "kind": "stair"
+    },
+    {
+     "from": 1.1,
+     "to": 4.9,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#c0282c",
+      "text": "#f4ead2",
+      "height": 1.1
+     }
+    }
+   ]
+  },
+  "B329951652901063C0:N": {
+   "origin": [
+    -653.54,
+    -214.78
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2",
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 4.7,
+     "kind": "shop",
+     "trade": "herbs",
+     "sign": {
+      "form": "fascia",
+      "board": "#2c2a26",
+      "text": "#c9a24a",
+      "height": 1.1
+     },
+     "shutter": true
+    }
+   ]
+  },
+  "B330011653501063C0:N": {
+   "origin": [
+    -648.93,
+    -214.394
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2",
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 1.1,
+     "kind": "stair"
+    },
+    {
+     "from": 1.1,
+     "to": 4.6,
+     "kind": "shop",
+     "trade": "herbs",
+     "sign": {
+      "form": "fascia",
+      "board": "#2c2a26",
+      "text": "#c9a24a",
+      "height": 1.1
+     }
+    }
+   ]
+  },
+  "B330061653201063C0:N": {
+   "origin": [
+    -644.342,
+    -213.985
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2",
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 4.7,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "sign": {
+      "form": "fascia",
+      "board": "#7d2226",
+      "text": "#d8b04a",
+      "height": 1.1
+     },
+     "shutter": true
+    }
+   ]
+  },
+  "B330091653501063C0:N": {
+   "origin": [
+    -640.046,
+    -213.625
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 4.3,
+     "kind": "shop",
+     "trade": "fruit",
+     "sign": {
+      "form": "fascia",
+      "board": "#a8262a",
+      "text": "#f4ead2",
+      "height": 0.8
+     },
+     "awning": {
+      "colour": "#8c8480",
+      "stripe": null,
+      "depth": 1.0
+     },
+     "goods": [
+      "cartons"
+     ]
+    }
+   ]
+  },
+  "B330091653501063C0:E": {
+   "origin": [
+    -640.845,
+    -204.477
+   ],
+   "confidence": "photo_angle",
+   "evidence": [
+    "M2"
+   ],
+   "bays": [
+    {
+     "from": 0.3,
+     "to": 4.4,
+     "kind": "shop",
+     "trade": "herbs",
+     "sign": {
+      "form": "fascia",
+      "board": "#5d4034",
+      "text": "#c9a24a",
+      "height": 1.1
+     }
+    },
+    {
+     "from": 4.8,
+     "to": 9.2,
+     "kind": "shop",
+     "trade": "fruit",
+     "awning": {
+      "colour": "#8c8480",
+      "stripe": null,
+      "depth": 1.0
+     },
+     "goods": [
+      "cartons"
+     ]
+    }
+   ]
+  },
+  "B330121652401063C0:E": {
+   "origin": [
+    -634.928,
+    -196.452
+   ],
+   "confidence": "rule",
+   "evidence": [
+    "S1",
+    "V1"
+   ],
+   "bays": [
+    {
+     "from": 0.2,
+     "to": 4.6,
+     "kind": "shop",
+     "trade": "herbs",
+     "awning": {
+      "colour": "#3f8a5a",
+      "stripe": "#dfe6d8",
+      "depth": 1.0
+     }
+    },
+    {
+     "from": 5.0,
+     "to": 9.5,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "goods": [
+      "jars"
+     ]
+    }
+   ]
+  },
+  "B330191651701063C0:N": {
+   "origin": [
+    -627.032,
+    -190.454
+   ],
+   "confidence": "rule",
+   "evidence": [
+    "S1",
+    "V1"
+   ],
+   "bays": [
+    {
+     "from": 0.2,
+     "to": 4.6,
+     "kind": "shop",
+     "trade": "herbs",
+     "awning": {
+      "colour": "#3f8a5a",
+      "stripe": "#dfe6d8",
+      "depth": 1.0
+     }
+    },
+    {
+     "from": 5.0,
+     "to": 9.5,
+     "kind": "shop",
+     "trade": "dried_seafood"
+    }
+   ]
+  },
+  "B330191651701063C0:E": {
+   "origin": [
+    -637.543,
+    -177.91
+   ],
+   "confidence": "rule",
+   "evidence": [
+    "S1",
+    "V1"
+   ],
+   "bays": [
+    {
+     "from": 0.2,
+     "to": 4.6,
+     "kind": "shop",
+     "trade": "herbs"
+    },
+    {
+     "from": 5.0,
+     "to": 6.2,
+     "kind": "stair"
+    },
+    {
+     "from": 6.6,
+     "to": 11.2,
+     "kind": "shop",
+     "trade": "tea",
+     "awning": {
+      "colour": "#3f8a5a",
+      "stripe": "#dfe6d8",
+      "depth": 1.0
+     }
+    },
+    {
+     "from": 11.6,
+     "to": 16.2,
+     "kind": "shop",
+     "trade": "dried_seafood",
+     "goods": [
+      "cartons"
+     ]
+    }
+   ]
+  },
+  "B330191651701063C0:S": {
+   "origin": [
+    -644.396,
+    -184.047
+   ],
+   "confidence": "rule",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0.3,
+     "to": 5.0,
+     "kind": "wall"
+    },
+    {
+     "from": 5.2,
+     "to": 8.9,
+     "kind": "shop",
+     "trade": "grocery"
+    }
+   ]
+  },
+  "B330121652401063C0:S": {
+   "origin": [
+    -651.367,
+    -190.249
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0.3,
+     "to": 9.0,
+     "kind": "wall"
+    }
+   ]
+  },
+  "B329711653601063C0:S": {
+   "origin": [
+    -683.473,
+    -195.88
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0,
+     "to": 3.6,
+     "kind": "wall"
+    },
+    {
+     "from": 3.8,
+     "to": 4.9,
+     "kind": "stair"
+    }
+   ]
+  },
+  "B329821652802063C0:S": {
+   "origin": [
+    -678.417,
+    -195.512
+   ],
+   "confidence": "none",
+   "evidence": [
+    "S1"
+   ],
+   "bays": [
+    {
+     "from": 0.3,
+     "to": 13.6,
+     "kind": "wall"
+    }
+   ]
+  }
+ },
+ "uncertain": [
+  "B330281656902063C0 was a building site in 2017 and has no licensed photo since: shown as an entrance lobby",
+  "Goods and hand trolleys are placed only outside shops where M1 or M2 shows goods, sacks or trolleys",
+  "Shops may have changed trade since 2017"
+ ],
+ "departures": [
+  "All names, artwork and the look behind the glass are invented (decision 6)",
+  "The two real banks become the project's fictional bank names",
+  "Trades follow the 2017 photos where readable, so the street keeps its dried seafood and herbal character",
+  "B330361655801063C0:S bank board darkened from the photographed silver (#8e8f9c) so that the gold letters can be read from the bus."
+ ],
+ "origin_note": "Origins include the 2026-12-22 grid correction of the buildings (tools/city/placements.py, DATUM): shops moved with their walls."
+}

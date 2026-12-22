@@ -12,6 +12,7 @@ const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
 const ARCH_WALL_V4_SHADER := preload("res://assets/shaders/arch_wall_v4.gdshader")
 const ARCH_GLASS_V4_SHADER := preload("res://assets/shaders/arch_glass_v4.gdshader")
 const SHELL_SHADER := preload("res://assets/shaders/shell_facade.gdshader")
+const SHOP_SHADER := preload("res://assets/shaders/shopfront.gdshader")
 const FACADE_KIT_NAMES := [
 	"granite_ashlar",
 	"precast_stone",
@@ -669,11 +670,34 @@ const SHELL_STYLES := {
 	"tenement": {"opening": Vector4(0.10, 0.90, 0.28, 0.84), "reveal_m": 0.16, "panes": 3.0, "transom": 0.0},
 	"punched":  {"opening": Vector4(0.20, 0.80, 0.24, 0.82), "reveal_m": 0.22, "panes": 2.0, "transom": 0.22},
 	"ribbon":   {"opening": Vector4(0.02, 0.98, 0.30, 0.78), "reveal_m": 0.10, "panes": 3.0, "transom": 0.0},
+	"ribbon_green": {"opening": Vector4(0.02, 0.98, 0.30, 0.78), "reveal_m": 0.10, "panes": 3.0, "transom": 0.0,
+				 "glass_tint": Color(0.10, 0.42, 0.38), "frame_tint": Color(0.30, 0.38, 0.36)},
+	"tenement_green": {"opening": Vector4(0.08, 0.92, 0.42, 0.90), "reveal_m": 0.12, "panes": 3.0, "transom": 0.0,
+				 "panel_h": 0.34, "panel_tint": Color(0.13, 0.27, 0.23)},
 	"curtain":  {"opening": Vector4(0.03, 0.97, 0.06, 0.94), "reveal_m": 0.05, "panes": 1.0, "transom": 0.0,
 				 "glass_tint": Color(0.20, 0.28, 0.33), "frame_tint": Color(0.55, 0.57, 0.58)},
 	"podium":   {"opening": Vector4(0.08, 0.92, 0.14, 0.86), "reveal_m": 0.26, "panes": 3.0, "transom": 0.2, "lamp_gain": 0.45},
 }
 var _shell_mats := {}
+var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture
+
+func _get_shop_material(mname: String, src: Material) -> ShaderMaterial:
+	var base := src as BaseMaterial3D
+	var sheet: Texture2D = base.albedo_texture if base else null
+	var deep: Texture2D = base.emission_texture if base else null
+	var key := "%s:%d:%d" % [mname, sheet.get_rid().get_id() if sheet else 0, deep.get_rid().get_id() if deep else 0]
+	if _shop_mats.has(key):
+		return _shop_mats[key]
+	var mat := ShaderMaterial.new()
+	mat.shader = SHOP_SHADER
+	mat.set_shader_parameter("kind", ["ShopFront", "ShopProp", "ShopSign"].find(mname))
+	if sheet: mat.set_shader_parameter("sheet", sheet)
+	mat.set_shader_parameter("deep", deep if deep else sheet)
+	mat.set_shader_parameter("hour", hour)
+	mat.set_shader_parameter("night", _night)
+	mat.set_shader_parameter("wet", wet)
+	_shop_mats[key] = mat
+	return mat
 
 func _get_shell_material(mname: String) -> ShaderMaterial:
 	if _shell_mats.has(mname):
@@ -713,6 +737,9 @@ func _register_polished_materials(node: MeshInstance3D):
 			continue
 		if mname == "ArchGlassV4":
 			node.set_surface_override_material(i, _get_v4_glass_material())
+			continue
+		if mname in ["ShopFront", "ShopProp", "ShopSign"]:
+			node.set_surface_override_material(i, _get_shop_material(mname, mat))
 			continue
 		if mname.begins_with("ShellWindow_") or mname in ["ShellWall", "ShellGround", "ShellRoof"]:
 			node.set_surface_override_material(i, _get_shell_material(mname))
@@ -856,6 +883,10 @@ func _update_time():
 		sm.set_shader_parameter("night", _night)
 		sm.set_shader_parameter("lit_fraction", lit)
 		sm.set_shader_parameter("wet", wet)
+	for shm in _shop_mats.values():
+		shm.set_shader_parameter("hour", hour)
+		shm.set_shader_parameter("night", _night)
+		shm.set_shader_parameter("wet", wet)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night

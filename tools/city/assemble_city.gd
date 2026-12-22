@@ -26,6 +26,34 @@ func build():
 			geometry.visibility_range_end=clampf(1400+18*top,1600,7000)
 			geometry.visibility_range_end_margin=120
 			geometry.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		# Shopfront and sign layers (tools/city/build_frontage.py). The index entry may be rewritten by build_shells.py
+		# without these keys, so the files beside the shells count too. They hide sooner than the shells: shops beyond
+		# 350 m, street goods beyond 170 m, measured from the middle of the block (up to 70 m from its corners).
+		for layer in ["shops", "signs"]:
+			var layer_path: String = String(block.get(layer, ""))
+			if layer_path == "":
+				layer_path = "res://assets/city/frontage/%s_%s.glb" % [block.name, layer]
+			if not ResourceLoader.exists(layer_path):
+				continue
+			var layer_scene: PackedScene = load(layer_path)
+			var layer_node := layer_scene.instantiate()
+			instance.add_child(layer_node)
+			layer_node.name = layer.capitalize()
+			layer_node.owner = city
+			for geometry in layer_node.find_children("*", "GeometryInstance3D", true, false):
+				var is_goods := String(geometry.name) == "Goods"
+				geometry.visibility_range_end = 170.0 if is_goods else 350.0
+				geometry.visibility_range_end_margin = 20.0
+				geometry.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+				geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Building sites on empty lots (tools/city/build_sites.py) and stone walls along streets (tools/city/build_street_walls.py).
+		for part in ["sites", "walls"]:
+			var part_path: String = "res://assets/city/%s/%s.glb" % [part, block.name]
+			if ResourceLoader.exists(part_path):
+				var part_node: Node = load(part_path).instantiate()
+				instance.add_child(part_node)
+				part_node.name = part.capitalize()
+				part_node.owner = city
 		var solid:=StaticBody3D.new()
 		solid.name="BuildingCollision"
 		city.add_child(solid)
@@ -33,6 +61,10 @@ func build():
 		# Convex pieces from build_shells.py, in world metres: the street storeys follow the real cross-section
 		# and stay off the carriageway; the full outline starts 5.1 m above the pavement.
 		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.collision))
+		for part in ["sites", "walls"]:
+			var part_pieces := "res://assets/city/%s/%s_collision.json" % [part, block.name]
+			if FileAccess.file_exists(part_pieces):
+				pieces.pieces.append_array(JSON.parse_string(FileAccess.get_file_as_string(part_pieces)).pieces)
 		for piece in pieces.pieces:
 			var vertices:=PackedVector3Array()
 			for p in piece.ring:

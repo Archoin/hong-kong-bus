@@ -1,0 +1,9 @@
+{
+ "walls": [
+  {"id": "mosque_street_north", "from": [3.1, 632.8], "to": [33.9, 658.4], "side": [0.64, -0.77], "parapet": 1.2,
+   "place": "Mosque Street, north side, below Jamia Mosque",
+   "reason": "The survey has the road 1 to 3 m above the ground behind it, but no wall above the road. The photos show an old rough stone wall there, with sheds behind it and no pavement on that side.",
+   "photo_check": "Street View 2024-02, 5 views: is there a rough stone wall along the road? yes, in all 5. Is there a pavement on that side? no.",
+   "not_known": "The exact height. 1.2 m above the road is our choice: about a normal parapet, and level with the surveyed shed roofs (98.5 m) where the road is at 97.2 m. Both ends go on past the photos checked."}
+ ]
+}

@@ -161,7 +161,63 @@ static func apply_survey_ground_tiles(world: Node3D, block_name: String, radius:
 	print("SURVEY_GROUND_TILES focus=%s radius=%d tiles=%d grid_vertices_lowered=%d" % [block_name, radius, loaded.size(), lowered])
 	if not segs.is_empty():
 		hide_street_kit_kerbs(world, segs)
+	apply_road_paint(world, loaded)
 	return loaded.size()
+
+
+# Yellow lines from the Transport Department's surveyed markings (tools/city/build_road_paint.py). The street kit's own
+# yellow paint was offset from OpenStreetMap kerbs and breaks up on the survey ground, so it goes in every tile the new
+# paint covers. paint/index.json also lists the tiles that have no yellow lines at all.
+static func apply_road_paint(world: Node3D, tiles: Dictionary) -> int:
+	var index_p := GROUND_DIR + "/paint/index.json"
+	if not FileAccess.file_exists(index_p):
+		return 0
+	var built: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(index_p))
+	var covered := {}
+	for ij in tiles:
+		var tname := "block_%d_%d" % [ij.x, ij.y]
+		if not built.tiles.has(tname):
+			continue
+		if int(built.tiles[tname]) > 0:
+			var scene = load("%s/paint/%s_paint.glb" % [GROUND_DIR, tname])
+			if not (scene is PackedScene):
+				push_warning("Road paint not imported yet: %s" % tname)
+				continue
+			var node: Node = scene.instantiate()
+			node.name = "Road_paint_%s" % tname
+			for mi in node.find_children("*", "MeshInstance3D", true, false):
+				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			world.add_child(node)
+		covered[ij] = true
+	var removed := 0
+	for node in world.find_children("Paint_*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		if not (mi.mesh is ArrayMesh):
+			continue
+		var src: ArrayMesh = mi.mesh
+		var out := ArrayMesh.new()
+		var changed := false
+		for s in src.get_surface_count():
+			var arrays: Array = src.surface_get_arrays(s)
+			var mat := src.surface_get_material(s)
+			if mat != null and "yellow" in mat.resource_name.to_lower() and arrays[Mesh.ARRAY_INDEX] != null:
+				var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+				var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+				for k in range(0, idx.size(), 3):
+					var w: Vector3 = mi.global_transform * ((verts[idx[k]] + verts[idx[k + 1]] + verts[idx[k + 2]]) / 3.0)
+					if covered.has(Vector2i(int(floor(w.x / 100.0)), int(floor(w.z / 100.0)))):
+						idx[k + 1] = idx[k]
+						idx[k + 2] = idx[k]
+						removed += 1
+						changed = true
+				arrays[Mesh.ARRAY_INDEX] = idx
+			out.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays)
+			if mat != null:
+				out.surface_set_material(s, mat)
+		if changed:
+			mi.mesh = out
+	print("ROAD_PAINT tiles=%d old_yellow_triangles_removed=%d" % [covered.size(), removed])
+	return covered.size()
 
 
 # The street kit's kerbstones follow the old road outline. Where the survey footway now

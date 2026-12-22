@@ -1,0 +1,812 @@
+{
+ "block": "block_18_8",
+ "questions": {
+  "building_there": "Does a building stand on this side, roughly as tall as 'height' says?",
+  "glass": "Is most of the wall above the street storey glass (a curtain wall), not separate windows in a solid wall?",
+  "podium": "Is there a lower part that looks clearly different from the tower above it (other material, few or no windows, or it sticks out)?",
+  "columns": "Do free-standing columns stand in front of the ground-floor wall, so that people can walk behind them?",
+  "canopy": "Does a fixed slab or canopy of the building itself (not a cloth awning or a sign) stick out over the pavement?",
+  "steps": "Are there steps or a ramp between the pavement and a door or shop on this side?",
+  "vehicle_opening": "Is there an opening for cars or lorries (garage door, car park, loading bay)?",
+  "wide_entrance": "Is there a wide main entrance (mall, office, hotel or residential lobby), clearly more than a shop door?",
+  "stair_pavement": "Is any of the pavement on this side itself a flight of steps?"
+ },
+ "answers_allowed": [
+  "yes",
+  "no",
+  "unclear"
+ ],
+ "rule": "Street View answers yes, no or unclear only. Never write a size, position, colour, count or shop name taken from it.",
+ "buildings": [
+  {
+   "id": "B354931547802063C0",
+   "survey": {
+    "height": 20.0,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 3.8,
+    "overhang_m2": {
+     "pavement": 0.0,
+     "other_ground": 2.5
+    },
+    "columns_in_survey": [],
+    "podium": null,
+    "towers_standing_on_it": [
+     "B354921545701063C0"
+    ]
+   },
+   "sides": [
+    {
+     "side": "W",
+     "width": 37.036,
+     "mid": [
+      1822.53,
+      861.97
+     ],
+     "normal": [
+      -0.9963,
+      -0.0856
+     ],
+     "pavement_falls_m": 0.08,
+     "photo": null,
+     "answers": {
+      "building_there": "unclear",
+      "glass": "unclear",
+      "podium": "unclear",
+      "columns": "unclear",
+      "canopy": "unclear",
+      "steps": "unclear",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "unclear",
+      "stair_pavement": "unclear"
+     },
+     "note": "no picture for this side"
+    },
+    {
+     "side": "N",
+     "width": 36.029,
+     "mid": [
+      1842.05,
+      845.21
+     ],
+     "normal": [
+      0.0941,
+      -0.9956
+     ],
+     "pavement_falls_m": 0.15,
+     "photo": {
+      "nr": 2,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 8.1
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "no",
+      "steps": "no",
+      "vehicle_opening": "yes",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "S",
+     "width": 35.94,
+     "mid": [
+      1838.85,
+      881.94
+     ],
+     "normal": [
+      -0.0847,
+      0.9964
+     ],
+     "pavement_falls_m": 0.06,
+     "photo": {
+      "nr": 3,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 11.7
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "no",
+      "steps": "yes",
+      "vehicle_opening": "no",
+      "wide_entrance": "yes",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "B355181544501063C0",
+   "survey": {
+    "height": 54.7,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 0.2,
+    "overhang_m2": {
+     "pavement": 4.0,
+     "other_ground": 23.5
+    },
+    "columns_in_survey": [],
+    "podium": {
+     "top_between_m": [
+      13,
+      16
+     ],
+     "tower_share_of_podium_area": 0.7
+    },
+    "towers_standing_on_it": []
+   },
+   "sides": [
+    {
+     "side": "E",
+     "width": 36.916,
+     "mid": [
+      1875.89,
+      866.66
+     ],
+     "normal": [
+      0.9961,
+      0.0879
+     ],
+     "pavement_falls_m": 0.11,
+     "photo": {
+      "nr": 4,
+      "source": "Google Street View",
+      "date": "2025-12",
+      "metres_from_wall": 8.9
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "unclear",
+      "podium": "unclear",
+      "columns": "unclear",
+      "canopy": "unclear",
+      "steps": "unclear",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "unclear",
+      "stair_pavement": "unclear"
+     },
+     "note": "taken inside a narrow lane, cannot tell which wall is meant"
+    },
+    {
+     "side": "S",
+     "width": 17.578,
+     "mid": [
+      1865.51,
+      884.27
+     ],
+     "normal": [
+      -0.0879,
+      0.9961
+     ],
+     "pavement_falls_m": 0.06,
+     "photo": {
+      "nr": 5,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 13.3
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "unclear",
+      "steps": "yes",
+      "vehicle_opening": "no",
+      "wide_entrance": "unclear",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "N",
+     "width": 17.577,
+     "mid": [
+      1868.76,
+      847.5
+     ],
+     "normal": [
+      0.0879,
+      -0.9961
+     ],
+     "pavement_falls_m": 0.01,
+     "photo": {
+      "nr": 6,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 8.8
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "no",
+      "steps": "no",
+      "vehicle_opening": "yes",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "B354641553902063C0",
+   "survey": {
+    "height": 17.5,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 3.5,
+    "overhang_m2": {
+     "pavement": 2.2,
+     "other_ground": 22.0
+    },
+    "columns_in_survey": [],
+    "podium": null,
+    "towers_standing_on_it": [
+     "B354641551001063C0"
+    ]
+   },
+   "sides": [
+    {
+     "side": "S",
+     "width": 21.914,
+     "mid": [
+      1813.4,
+      817.96
+     ],
+     "normal": [
+      -0.0885,
+      0.9961
+     ],
+     "pavement_falls_m": 0.04,
+     "photo": {
+      "nr": 7,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 9.1
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "yes",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "N",
+     "width": 21.886,
+     "mid": [
+      1816.4,
+      783.95
+     ],
+     "normal": [
+      0.0895,
+      -0.996
+     ],
+     "pavement_falls_m": 0.03,
+     "photo": {
+      "nr": 8,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 8.1
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "no",
+      "steps": "no",
+      "vehicle_opening": "yes",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "B355431547602063C0",
+   "survey": {
+    "height": 18.5,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 8.5,
+    "overhang_m2": {
+     "pavement": 20.2,
+     "other_ground": 0.0
+    },
+    "columns_in_survey": [],
+    "podium": null,
+    "towers_standing_on_it": []
+   },
+   "sides": [
+    {
+     "side": "N",
+     "width": 21.104,
+     "mid": [
+      1889.17,
+      849.23
+     ],
+     "normal": [
+      0.077,
+      -0.997
+     ],
+     "pavement_falls_m": 0.14,
+     "photo": {
+      "nr": 9,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 8.6
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "yes",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "unclear",
+      "vehicle_opening": "no",
+      "wide_entrance": "yes",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "S",
+     "width": 21.001,
+     "mid": [
+      1887.76,
+      868.11
+     ],
+     "normal": [
+      -0.0721,
+      0.9974
+     ],
+     "pavement_falls_m": 0.08,
+     "photo": {
+      "nr": 10,
+      "source": "Google Street View",
+      "date": "2025-12",
+      "metres_from_wall": 20.7
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "unclear",
+      "columns": "no",
+      "canopy": "unclear",
+      "steps": "no",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "W",
+     "width": 20.042,
+     "mid": [
+      1878.01,
+      857.34
+     ],
+     "normal": [
+      -0.9974,
+      -0.0722
+     ],
+     "pavement_falls_m": 0.04,
+     "photo": null,
+     "answers": {
+      "building_there": "unclear",
+      "glass": "unclear",
+      "podium": "unclear",
+      "columns": "unclear",
+      "canopy": "unclear",
+      "steps": "unclear",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "unclear",
+      "stair_pavement": "unclear"
+     },
+     "note": "no picture for this side"
+    }
+   ]
+  },
+  {
+   "id": "B354471552701063C0",
+   "survey": {
+    "height": 83.0,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 2.0,
+    "overhang_m2": {
+     "pavement": 3.5,
+     "other_ground": 229.8
+    },
+    "columns_in_survey": [
+     [
+      1790.1,
+      801.6,
+      0.6,
+      1.2
+     ],
+     [
+      1787.3,
+      807.9,
+      0.6,
+      1.2
+     ],
+     [
+      1792.7,
+      795.4,
+      0.6,
+      1.1
+     ],
+     [
+      1784.9,
+      813.6,
+      0.8,
+      0.8
+     ]
+    ],
+    "podium": {
+     "top_between_m": [
+      13,
+      16
+     ],
+     "tower_share_of_podium_area": 0.57
+    },
+    "towers_standing_on_it": []
+   },
+   "sides": [
+    {
+     "side": "W",
+     "width": 20.739,
+     "mid": [
+      1788.52,
+      804.31
+     ],
+     "normal": [
+      -0.9159,
+      -0.4015
+     ],
+     "pavement_falls_m": 0.05,
+     "photo": {
+      "nr": 12,
+      "source": "Google Street View",
+      "date": "2024-02",
+      "metres_from_wall": 12.2
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "yes",
+      "canopy": "yes",
+      "steps": "no",
+      "vehicle_opening": "yes",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "S",
+     "width": 8.88,
+     "mid": [
+      1797.94,
+      817.91
+     ],
+     "normal": [
+      -0.1045,
+      0.9945
+     ],
+     "pavement_falls_m": 0.04,
+     "photo": {
+      "nr": 13,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 6.1
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "yes",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "W2",
+     "width": 7.53,
+     "mid": [
+      1796.64,
+      785.76
+     ],
+     "normal": [
+      -0.9161,
+      -0.401
+     ],
+     "pavement_falls_m": 0.0,
+     "photo": {
+      "nr": 14,
+      "source": "Google Street View",
+      "date": "2023-03",
+      "metres_from_wall": 7.5
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "N",
+     "width": 7.37,
+     "mid": [
+      1801.82,
+      782.65
+     ],
+     "normal": [
+      0.0896,
+      -0.996
+     ],
+     "pavement_falls_m": 0.01,
+     "photo": {
+      "nr": 15,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 7.4
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "unclear",
+      "vehicle_opening": "no",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "B355511544401063C2",
+   "survey": {
+    "height": 55.4,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 2.5,
+    "overhang_m2": {
+     "pavement": 0.0,
+     "other_ground": 0.0
+    },
+    "columns_in_survey": [],
+    "podium": null,
+    "towers_standing_on_it": []
+   },
+   "sides": [
+    {
+     "side": "S",
+     "width": 18.166,
+     "mid": [
+      1895.43,
+      888.34
+     ],
+     "normal": [
+      -0.0859,
+      0.9963
+     ],
+     "pavement_falls_m": 0.14,
+     "photo": {
+      "nr": 16,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 11.8
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "yes",
+      "columns": "no",
+      "canopy": "yes",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "E",
+     "width": 12.857,
+     "mid": [
+      1903.51,
+      881.46
+     ],
+     "normal": [
+      0.9957,
+      0.0923
+     ],
+     "pavement_falls_m": 0.18,
+     "photo": null,
+     "answers": {
+      "building_there": "unclear",
+      "glass": "unclear",
+      "podium": "unclear",
+      "columns": "unclear",
+      "canopy": "unclear",
+      "steps": "unclear",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "unclear",
+      "stair_pavement": "unclear"
+     },
+     "note": "no picture for this side"
+    }
+   ]
+  },
+  {
+   "id": "B355351544402063C0",
+   "survey": {
+    "height": 15.9,
+    "survey_moved": [
+     0.0,
+     0.0
+    ],
+    "road_m2": 0.0,
+    "pavement_m2": 2.8,
+    "overhang_m2": {
+     "pavement": 0.0,
+     "other_ground": 0.0
+    },
+    "columns_in_survey": [],
+    "podium": null,
+    "towers_standing_on_it": [
+     "B355361545101063C0"
+    ]
+   },
+   "sides": [
+    {
+     "side": "W",
+     "width": 17.936,
+     "mid": [
+      1877.81,
+      878.05
+     ],
+     "normal": [
+      -0.9965,
+      -0.0838
+     ],
+     "pavement_falls_m": 0.14,
+     "photo": null,
+     "answers": {
+      "building_there": "unclear",
+      "glass": "unclear",
+      "podium": "unclear",
+      "columns": "unclear",
+      "canopy": "unclear",
+      "steps": "unclear",
+      "vehicle_opening": "unclear",
+      "wide_entrance": "unclear",
+      "stair_pavement": "unclear"
+     },
+     "note": "no picture for this side"
+    },
+    {
+     "side": "S",
+     "width": 9.329,
+     "mid": [
+      1881.71,
+      887.37
+     ],
+     "normal": [
+      -0.082,
+      0.9966
+     ],
+     "pavement_falls_m": 0.01,
+     "photo": {
+      "nr": 19,
+      "source": "Google Street View",
+      "date": "2024-01",
+      "metres_from_wall": 10.6
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "unclear",
+      "podium": "no",
+      "columns": "no",
+      "canopy": "unclear",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": ""
+    },
+    {
+     "side": "N",
+     "width": 9.248,
+     "mid": [
+      1883.17,
+      869.5
+     ],
+     "normal": [
+      0.084,
+      -0.9965
+     ],
+     "pavement_falls_m": 0.04,
+     "photo": {
+      "nr": 20,
+      "source": "Google Street View",
+      "date": "2025-12",
+      "metres_from_wall": 10.4
+     },
+     "answers": {
+      "building_there": "yes",
+      "glass": "no",
+      "podium": "unclear",
+      "columns": "no",
+      "canopy": "no",
+      "steps": "no",
+      "vehicle_opening": "no",
+      "wide_entrance": "no",
+      "stair_pavement": "no"
+     },
+     "note": "blank wall on a narrow lane"
+    }
+   ]
+  }
+ ]
+}

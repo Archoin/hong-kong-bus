@@ -2,7 +2,7 @@
 
 **Status:** draft for owner review, 2026-12-21. Items marked **Decision** need the owner before work starts.
 **Builds on:** [stage 1 ground](CITY_GROUND_STAGE1.md) and its [exceptions](CITY_GROUND_STAGE1_EXCEPTIONS.md); the workflow in [hk-city-rebuild](../.agents/skills/hk-city-rebuild/SKILL.md).
-**Rules it applies:** [AGENTS.md](../AGENTS.md) (references first; evidence decides), [priorities](CITY_REBUILD_PRIORITIES.md), [art style](ART_STYLE_GUIDE.md), [brand alternatives](BRAND_ALTERNATIVES.md), and the skills [city-block-retexture](../.agents/skills/city-block-retexture/SKILL.md), [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md) and [hk-streetview-refs](../.agents/skills/hk-streetview-refs/SKILL.md).
+**Rules it applies:** [AGENTS.md](../AGENTS.md) (references first; evidence decides), [priorities](CITY_REBUILD_PRIORITIES.md), [art style](ART_STYLE_GUIDE.md), [brand alternatives](BRAND_ALTERNATIVES.md), and the skills [hk-block-build](../.agents/skills/hk-block-build/SKILL.md), [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md) and [hk-streetview-refs](../.agents/skills/hk-streetview-refs/SKILL.md).
 
 The player sees the city from the street, at bus speed. So the ground floor matters most: storefronts, signs and neon are P1 together with the buildings. We cannot reconstruct them exactly. Real brands are trademarks, interiors cost too much and the photos are not ours to ship, so each has a fixed replacement (section 5). They will be iterated after the buildings, so they live in their own layers, built by their own generators from their own data (section 2).
 
@@ -59,7 +59,9 @@ Each block is built as separate layers. A later generator can rebuild one layer 
 | Layer | What | Source of truth | Built by | Output |
 |---|---|---|---|---|
 | L0 Ground | Terrain, carriageway, footway, kerbs, stairs | stage 1 | `build_ground.py` | `assets/city/ground/<tile>.glb` |
+| L0b Road paint | Yellow lines, boxes and crossings; white lines and lettering later | Transport Department Traffic Aids Drawings on CSDI (`fetch_road_markings.py`) | `tools/city/build_road_paint.py` | `assets/city/ground/paint/<tile>_paint.glb` |
 | L1 Building shell | Massing, facades, windows, podium canopies, a flat and clean ground-floor wall | the raw survey mesh; optional `tools/source/city/shells/<block>.json` (colour, window style, storeys, with evidence) | `tools/city/build_shells.py`, then `check_shells.py` | `assets/city/blocks/<block>.glb` plus **frontage sockets** |
+| L1b Building sites | Hoarding, covered walkway and gates, no tower crane; a netted frame if the building is going up | `tools/source/city/sites/<block>.json`, one decision per empty lot | `find_empty_lots.py`, then `build_sites.py` | `assets/city/sites/<block>.glb` |
 | L2 Storefronts | Per-shop open and closed looks, lobbies and entrances, awnings, sidewalk spillover | `tools/source/city/frontage/<block>.json` | storefront generator | `assets/city/frontage/<block>_shops.glb` (or `.tscn`) |
 | L3 Signs | Fascia boards, projecting and vertical blade signs, wall signs, ad panels | same frontage file, `signs` list | sign generator (from the [street_review kit](../tools/city/street_review/README.md) and `build_v3_signboards.py`) | `assets/city/frontage/<block>_signs.glb` |
 | L4 Neon and night light | Neon strokes and lit sign faces, as separate emissive nodes driven by the clock | same `signs` entries, `light` field | same generator, separate nodes | inside the L3 scene, own nodes and materials |
@@ -139,7 +141,7 @@ Owner request, 2026-12-21: these get their own layers and will be fine-tuned lat
 
 **L7 Trees (low priority).** Public records give position, species and, for roadside trees, height and spread: 4,202 Highways Department trees, 4,879 in leisure venues and 884 in major parks inside the map area. Totals may overlap. Use a few shared models by crown shape, instanced. Keep branches clear of the 6 m bus headroom and off shop signs.
 
-**L8 Street decor (low priority).** Lamp posts are recorded (5,341 inside the map area). We have found no official dataset for litter bins; railings and bollards are only sparsely mapped in OpenStreetMap. Street View may only check them, so they are left out until a permitted source shows them (section 3). Railings matter most, because they decide where the bus can mount the pavement.
+**L8 Street decor (low priority).** Lamp posts are recorded (5,341 inside the map area). We have found no official dataset for litter bins; the Transport Department's Traffic Aids Drawings on CSDI hold 5,780 surveyed railing lines (found 2026-12-22, in `td_road_markings_city.json`), dated 2018 in the samples we checked. Bollards are only sparsely mapped in OpenStreetMap. Street View may only check them, so they are left out until a permitted source shows them (section 3). Railings matter most, because they decide where the bus can mount the pavement.
 
 ---
 
@@ -201,7 +203,22 @@ Viewed on mapillary.com on 2026-12-21; nothing was added to the repo. Source: us
 
 ## 4. Per-block procedure
 
-Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agents/skills/city-block-retexture/SKILL.md) describes (first pass by a cheaper agent, human review, then escalation). A block starts only when its tile passes stage 1 (or has its exceptions recorded).
+**Two passes (proposed by the owner 2026-12-22).** Pass 1 is the ground, road paint, building shells and building sites, for the whole city. Pass 2 is the shopfronts, signs, awnings, goods and neon, and starts on a block only when its pass 1 is approved. While pass 1 runs, don't change `build_frontage.py` or the frontage files; write sign and shop faults down for pass 2. The two finished blocks keep their shops as the test bed.
+
+Pass 1 for one block: shells, empty lots, road paint, checks, Street View pairs, review. In the 100-point score it is judged on the building rows only.
+
+**Empty lots ("under construction" protocol).** A hole in a street row is never left bare and never filled with an invented building.
+
+1. `find_empty_lots.py <block>` lists land inside a street block with no road, pavement or surveyed building.
+2. Decide each lot and record the evidence in `tools/source/city/sites/<block>.json`: `construction`, or `leave` for a yard, slope, garden or park. OpenStreetMap construction areas and Mapillary photos count as evidence; Street View answers yes or no only.
+3. No evidence either way: leave it open and list it for the owner. Most unknown lots are podium gardens, yards and slopes.
+4. `build_sites.py <block> --check` builds the site to the Buildings Department's covered-walkway sizes (PNAP APP-23) and checks it.
+
+All empty land in the map area, with what stands there and room for game ideas, is listed in [EMPTY_LAND.md](EMPTY_LAND.md) (`tools/city/list_empty_land.py`).
+
+This replaces `facades/prepare_block_extras.py`, which only filled lots where OpenStreetMap still had a building.
+
+Run one block at a time, or 3–6 in parallel as [hk-block-build](../.agents/skills/hk-block-build/SKILL.md) describes (first pass by a cheaper agent, human review, then escalation). A block starts only when its tile passes stage 1 (or has its exceptions recorded).
 
 **Stage 2 (buildings, can run city-wide automatically):**
 
@@ -218,7 +235,7 @@ Run one block at a time, or 3–6 in parallel as [city-block-retexture](../.agen
    - Open: survey walls on the Wilmer Street kerb line, 35.7 m2 below 5.1 m. Two buildings reach at most 0.15 m over the road, which is within the 0.5 m ground grid. B329841657001063C0 reaches 0.64 m, from 2.4 m above the road, so it may be a real canopy.
    - Wall colours are neutral defaults until photo evidence sets them. Window styles and storey heights are rules, not evidence.
    - The buildings behind the game stop "Dried Seafood Street" belong to block_-7_-2.
-   - Road markings and tram tracks are not part of the stage 1 ground yet.
+   - Yellow lines, boxes and crossings are now their own layer (L0b, 2026-12-22). White lines, lettering and tram tracks are still missing.
 
 **Stage 3 (street level, per block, human-reviewed):**
 
@@ -277,6 +294,14 @@ The licence records are kept as references (dataset, floor, street and number), 
 
 ---
 
+### Position, columns and street walls (2026-12-22)
+
+- **One grid.** The Lands Department buildings and the Highways and Transport Department shapes had been converted in two ways, 0.93 m apart. `placements.manifest(block)` puts the buildings on the pavements' grid. All tools read buildings through it.
+- **Misplaced models.** `tools/source/city/placements.json` holds the agreed moves with their evidence. `check_shells.py` lists them as findings.
+- **Columns** are kept from the survey, which holds most real ones. A column the survey lacks is built only where a photo shows it and the survey gives its place. An overhang alone is no evidence.
+- **Street walls** (layer L1c, `build_street_walls.py`): rough stone walls that hold up a street, where a photo shows one.
+- **Parts list.** `part_census.py` and the skill `hk-identify-parts` list each building's big parts before anyone builds them.
+
 ## 5. What we cannot reconstruct, and the replacement
 
 | Real thing | Why not | Replacement (source) |
@@ -329,3 +354,4 @@ The licence records are kept as references (dataset, floor, street and number), 
 6. ~~Comic treatments~~ **Agreed 2026-12-21:** evidence sets the shops, signs and awnings; the look is scripted; real street props first, jokes as accents (section 5).
 7. ~~Order of work~~ **Agreed 2026-12-21:** pilot block_-7_-3 (Des Voeux Road West by Ko Shing Street; 20 buildings, game stop "Dried Seafood Street") from start to finish. Then fix the method, test Western Market against the landmark standard, build plain shells city-wide, and add shopfronts and signs block by block from the bus route.
 8. Bus stations: which one is the player's base, and which others get built in detail. The gameplay design for the base is a separate document.
+9. **Two passes, proposed by the owner 2026-12-22:** ground and buildings first, shopfronts, signs and neon second (section 4). Sign rules for pass 2 are in [the shopfront spec](SHOPFRONT_LAYER_SPEC.md).

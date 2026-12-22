@@ -1,0 +1,246 @@
+{
+ "block": "block_-7_-2",
+ "evidence": {
+  "P1": {
+   "source": "Mapillary, user kaartcam (Kaart), side camera looking south-west",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "Queen's Road West, travelling north-west from near the Bird Bridge to the corner by Wilmer Street. Recorded points were not used: frames were placed by the corner shop at the north-west end and by order and count.",
+   "supports": "south-west side of Queen's Road West (the sockets facing north-east): shop order, widths, fascia colours, awnings, stair doors, closed shutters, the hoarded site, the chamfered corner shop"
+  },
+  "P2": {
+   "source": "Mapillary, user kaartcam (Kaart), forward camera facing east",
+   "date": "2017-04-11",
+   "licence": "CC BY-SA 4.0, credit 'kaartcam / Mapillary'",
+   "where": "Des Voeux Road West between Wilmer Street and Sutherland Street, frames seen at an angle across the tram tracks",
+   "supports": "south side of Des Voeux Road West: wall colours of the two tall buildings near Sutherland Street, and that the south side carries shops; no shop edges could be read"
+  },
+  "P3": {
+   "source": "Mapillary, user avikdor, forward camera facing west (night)",
+   "date": "2016-09-28",
+   "licence": "CC BY-SA 4.0, credit 'avikdor / Mapillary'",
+   "where": "Des Voeux Road West, Sutherland Street to Ko Shing Street, then into Ko Shing Street",
+   "supports": "night look of the south side of Des Voeux Road West: awnings and lit signs on both sides; too blurred to read any edge"
+  },
+  "S1": {
+   "source": "LandsD building survey (block manifest and sockets)",
+   "date": "see manifest",
+   "licence": "CSDI terms, owner to confirm",
+   "where": "whole block",
+   "supports": "building edges, side lengths; a narrow tenement of 4 to 5 m holds one shop"
+  }
+ },
+ "note": "Street photos were taken in shade: hue is from the photo, brightness is lifted to daylight by eye. Entries with evidence null have no licensed photo; their colour and style are the builder's neutral defaults (invented).",
+ "buildings": {
+  "B329551645701063C0": {
+   "style": "tenement",
+   "wall": "#aaa69d",
+   "ground": "#9a948a",
+   "evidence": "P1: pale grey upper wall above the corner shop, seen at an angle; ground floor is hidden behind shopfronts"
+  },
+  "B329671645501063C0": {
+   "style": "tenement",
+   "wall": "#aaa69d",
+   "ground": "#9a948a",
+   "evidence": "P1: pale grey upper wall, seen at an angle"
+  },
+  "B329731644901063C0": {
+   "style": "tenement",
+   "wall": "#aaa69d",
+   "ground": "#9a948a",
+   "evidence": "P1: pale grey upper wall, seen at an angle"
+  },
+  "B329771644501063C0": {
+   "style": "tenement",
+   "wall": "#aaa69d",
+   "ground": "#9a948a",
+   "evidence": "P1: pale grey upper wall, seen at an angle"
+  },
+  "B329821646801063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B329881642902063C0": {
+   "style": "podium",
+   "wall": "#a8a39a",
+   "ground": "#9c978f",
+   "evidence": null
+  },
+  "B329891642901063C0": {
+   "style": "punched",
+   "wall": "#bfc2c1",
+   "ground": "#b1b4b3",
+   "evidence": null
+  },
+  "B329891646001063C0": {
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "ground": "#a69f9a",
+   "evidence": null
+  },
+  "B329891649402063C0": {
+   "style": "podium",
+   "wall": "#a8a39a",
+   "ground": "#9c978f",
+   "evidence": null
+  },
+  "B329921645701063C0": {
+   "style": "tenement",
+   "wall": "#b9b2a4",
+   "ground": "#aca598",
+   "evidence": null
+  },
+  "B329921648201063C0": {
+   "style": "punched",
+   "wall": "#b7b9b4",
+   "ground": "#aaaca7",
+   "evidence": null
+  },
+  "B329961645401063C0": {
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "ground": "#9d9a91",
+   "evidence": null
+  },
+  "B330001645101063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B330031644801063C0": {
+   "style": "tenement",
+   "wall": "#b9b2a4",
+   "ground": "#aca598",
+   "evidence": null
+  },
+  "B330101644201063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B330141643901063C0": {
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "ground": "#a69f9a",
+   "evidence": null
+  },
+  "B330201643301063C0": {
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "ground": "#9d9a91",
+   "evidence": null
+  },
+  "B330241643001063C0": {
+   "style": "tenement",
+   "wall": "#b9b2a4",
+   "ground": "#aca598",
+   "evidence": null
+  },
+  "B330261645301063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B330271652902063C0": {
+   "style": "podium",
+   "wall": "#a8a39a",
+   "ground": "#9c978f",
+   "evidence": null
+  },
+  "B330271653301063C0": {
+   "style": "punched",
+   "wall": "#bfc2c1",
+   "ground": "#b1b4b3",
+   "evidence": null
+  },
+  "B330281642701063C0": {
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "ground": "#9d9a91",
+   "evidence": null
+  },
+  "B330341642101063C0": {
+   "style": "tenement",
+   "wall": "#b9b2a4",
+   "ground": "#aca598",
+   "evidence": null
+  },
+  "B330341649301063C0": {
+   "style": "punched",
+   "wall": "#c9c5bb",
+   "ground": "#bab7ad",
+   "evidence": null
+  },
+  "B330341652801063C0": {
+   "style": "tenement_green",
+   "wall": "#8e9194",
+   "ground": "#8a8782",
+   "evidence": "P2: grey concrete with dark green panel bands; matched by height (9 storeys) and order east of the Ko Shing corner only, so uncertain"
+  },
+  "B330351649402063C0": {
+   "style": "podium",
+   "wall": "#9a9c9b",
+   "ground": "#8f9190",
+   "evidence": null
+  },
+  "B330381653201063C0": {
+   "style": "tenement_green",
+   "wall": "#8e9194",
+   "ground": "#8a8782",
+   "evidence": "P2: grey concrete with dark green panel bands; matched by height (9 storeys) and order east of the Ko Shing corner only, so uncertain"
+  },
+  "B330411641501063C0": {
+   "style": "tenement",
+   "wall": "#b9b2a4",
+   "ground": "#aca598",
+   "evidence": null
+  },
+  "B330441652701063C0": {
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "ground": "#a69f9a",
+   "evidence": null
+  },
+  "B330471653101063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B330491648202063C0": {
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "ground": "#a69f9a",
+   "evidence": null
+  },
+  "B330531652601063C0": {
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "ground": "#b6ad9d",
+   "evidence": null
+  },
+  "B330551650302063C0": {
+   "style": "podium",
+   "wall": "#9a9c9b",
+   "ground": "#8f9190",
+   "evidence": null
+  },
+  "B330571653001063C0": {
+   "style": "punched",
+   "wall": "#cbc48e",
+   "ground": "#b4bc7c",
+   "evidence": "P2: pale yellow upper wall, lime-green street level; matched to this building as the tall yellow block at the Sutherland Street corner"
+  },
+  "B330581650501063C0": {
+   "style": "punched",
+   "wall": "#b7b9b4",
+   "ground": "#aaaca7",
+   "evidence": null
+  }
+ }
+}

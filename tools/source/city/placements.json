@@ -1,0 +1,44 @@
+{
+ "about": "Buildings whose survey model stands in the wrong place. move = [x east, z south] in metres, added to the surveyed position after the grid correction (tools/city/placements.py). Street View answers only yes/no questions; every distance is measured on CSDI data.",
+ "buildings": {
+  "B339601636301063C0": {
+   "block": "block_3_-1",
+   "move": [
+    1.25,
+    -5.5
+   ],
+   "place": "Des Voeux Road Central / Wing Wo Street",
+   "reason": "The model stands across the whole pavement and up to 2 m into the road, and cuts into two neighbours.",
+   "measured": "road 61.5 -> 0 m2, pavement 98.2 -> 2.5 m2, overlap with neighbours 58.5 -> 2.0 m2",
+   "photo_check": "Street View 2024-02: is there an open pavement in front of the building? yes. Are there columns at the kerb? no.",
+   "checked": "2026-12-22",
+   "agreed": "owner, 2026-12-22"
+  },
+  "B336751568301063C0": {
+   "block": "block_0_6",
+   "move": [
+    0.77,
+    -0.93
+   ],
+   "place": "Mosque Street",
+   "reason": "A covered shed behind the stone retaining wall; its model reaches over the road edge.",
+   "measured": "4.0 m2 on the road before; now clear of the road and of the 0.45 m wall in tools/source/city/walls/block_0_6.json",
+   "photo_check": "Street View 2024-02: is there a stone wall between the road and the shed? yes. Is there a pavement on that side? no.",
+   "checked": "2026-12-22",
+   "agreed": "owner, 2026-12-22"
+  },
+  "B336701568701063C0": {
+   "block": "block_0_6",
+   "move": [
+    0.77,
+    -0.93
+   ],
+   "place": "Mosque Street",
+   "reason": "The adjoining shed; moved with it.",
+   "measured": "1 to 3 m2 on the road before",
+   "photo_check": "As for B336751568301063C0.",
+   "checked": "2026-12-22",
+   "agreed": "owner, 2026-12-22"
+  }
+ }
+}
