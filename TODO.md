@@ -15,22 +15,22 @@ The PV sets the order of work: what its cameras see comes first (owner, 2026-12-
   - Allow a different value per street, so Lockhart Road can be denser than Hollywood Road.
   - Mark the added signs as invented in the data. They use the fictional brands, and must not block or cut into other signs, awnings, windows or the bus.
   - Test at least three levels on Lockhart Road, day and night, and record the frame rate of each. The owner picks the level. A [2006 photo of Johnston Road](https://commons.wikimedia.org/wiki/File:WC_Johnston_Road_nite2.jpg) is the proposed starting target for mood only; it is too old to show what stands there now.
+- [ ] **Design phase first: lamps, bus stop signs and station structures, storefronts, signs and neon.** Owner decision, 2026-12-23. They need one consistent art style. Agree the design with the owner before any more work on these, small fixes included. This also holds back the neon amount setting above and the lamp posts below. Bus stop locations and bays may be reworked now.
 - **P1 — Bring the city back into the PV and the game.**
   - [x] **New ground and 53 trial blocks connected (2026-12-23).** 682 ground tiles (91 added for hillsides and the harbour front), 1,357 buildings, collision for both, road heights from the new ground. The old land, streets, paint, kerbs and walls are deleted; tag `city-before-ground-purge` has them.
-  - [ ] **Buildings for the Central and Wan Chai shots.** The bank, neon, rain and title shots are outside the 53 blocks and still show open land. 101 more trial blocks were made for the PV cameras on 2026-12-23; they need their fronts answered first, or the owner's yes to go in as they are.
-  - [ ] **White road markings.** Lane lines, crossings and arrows are not drawn anywhere now. The old ones followed the old roads. Look up the official dash lengths first.
-  - [ ] **Lamp posts and old stop bays on the new streets.** Some lamps stand on the carriageway, and the bay asphalt still uses the old scan and overlaps the kerb slightly.
-  - [ ] **Free-roam lanes.** `tests/test_drive_route.gd` covers the twelve race stops. On the 40 free-roam legs the bus still sticks or falls at 13 places: Kennedy Road (1240, 1115), (1138, 980), (1142, 986), (1127, 987), (1130, 993); Caine Road (-36, 414); Staunton Street (37, 326); near Raimondi College (308, 910); Wyndham Street (337, 514); Hill Road (-1491, 147); Garden Road (371, 1085); Upper Albert Road (610, 906); Praya, Kennedy Town (-2153, 130).
+  - [x] **Buildings for the Central and Wan Chai shots (2026-12-23).** 60 more blocks with 547 buildings are in the game, and three more let in by the owner on 2026-12-24: 118 blocks, 1,911 buildings.
+  - [ ] **Six blocks left out,** and 91 buildings in 30 new blocks whose ground floors still need a photo check (owner said yes to the photos on 2026-12-24): see the [night plan](docs/WORK_PLAN_2026-12-23.md#escalations).
+  - [ ] **Tram rails** lie a few metres off the new road, for example on Des Voeux Road West.
+  - [x] **White road markings (2026-12-23).** Sizes from Cap. 374G: [ROAD_MARKINGS.md](docs/ROAD_MARKINGS.md).
+  - [ ] **Markings still missing:** parking bays, striped areas, white zebra crossings, LOOK LEFT and LOOK RIGHT.
+  - [x] **Bus stop locations (2026-12-23).** 38 of 40 stops stand at the surveyed kerb. Waterfront Park and Pacific Place are at their old places.
+  - [ ] **Lamp posts on the new streets.** Some stand on the carriageway. Waits for the design phase.
+  - [ ] **Free-roam lanes.** The bus still sticks on 3 of the 40 trips: Upper Albert Road (608, 903), where the route has no surveyed road; Wyndham Street (340, 499), where it picks the wrong level; Staunton Street (37, 326), a tight turn after a drop.
   - [ ] **Survey edge in the harbour opening shot:** a jagged green edge in the foreground of the last seconds.
 
 ## Road and land textures
 
-- [ ] **P1 — Remake the road, pavement and land textures so that they are clean.** Requested by the owner on 2026-12-23. The [style guide](docs/ART_STYLE_GUIDE.md) already rules out grime, stains and noisy photo textures; the ground still has them. Replace at the source:
-  - [ground_albedo.jpg](assets/city/materials/ground_albedo.jpg) with its normal and roughness maps: eight photo scans, with stains, cracks, dead leaves and moss.
-  - [pbr_surface.gdshader](assets/shaders/pbr_surface.gdshader): random dark road patches, puddles, "rain streaks and staining", blotchy concrete on open land, and brick colour painted into two fixed areas.
-  - The aerial photos in `assets/city/ortho/`, which colour the open land. `tools/city/list_empty_land.py` also reads them, so keep them as a data source.
-
-  Make a small clean set: asphalt, concrete paving, red brick paving, kerb stone, stair concrete, retaining wall stone, grass and hillside green. Find Hong Kong references first. Use it on the new ground tiles, not on the old roads. Compare day, night and wet views from the same cameras before the wider roll-out.
+- [x] **P1 — Clean road, pavement and land textures (2026-12-23).** Requested by the owner. The scans are deleted; sources and uncertainties are in [GROUND_MATERIALS.md](docs/GROUND_MATERIALS.md). Still open: the real colour of each pavement, which the map does not give.
 
 ## Building materials
 

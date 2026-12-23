@@ -25,9 +25,10 @@ const FACADE_KIT_NAMES := [
 ]
 const CityGround := preload("res://scripts/city_ground.gd")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
-const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
-const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
-const GROUND_ROUGH := preload("res://assets/city/materials/ground_roughness.jpg")
+# Which material each road and pavement has, and its paving direction (tools/city/surface_map.py).
+const SURFACE_CODE := preload("res://assets/city/ground/surface_code.png")
+const PAVING_ANGLE := preload("res://assets/city/ground/paving_angle.png")
+const GROUND_MIX := preload("res://assets/city/ground/ground_mix.png")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
 const TILT_SHIFT_SHADER := preload("res://assets/shaders/tilt_shift.gdshader")
 const LATITUDE := 22.28
@@ -45,21 +46,17 @@ const BLOCK_PROBE_SPECS := []
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
-	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"475659": {"albedo": Color(0.235, 0.245, 0.26), "rough": 0.9, "pattern": 1},
-	"4d6260": {"albedo": Color(0.20, 0.215, 0.225), "rough": 0.9, "pattern": 1},
-	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
-	"b4ab95": {"albedo": Color(0.52, 0.47, 0.42), "rough": 0.88, "pattern": 2},
-	"c1c0aa": {"albedo": Color(0.56, 0.55, 0.52), "rough": 0.85, "pattern": 2},
-	"dbd5b8": {"albedo": Color(0.80, 0.80, 0.78), "rough": 0.6, "pattern": 4},
-	"d5b261": {"albedo": Color(0.86, 0.66, 0.16), "rough": 0.6, "pattern": 4},
-	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 4},
+	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 8},
+	"475659": {"albedo": Color(0.29, 0.30, 0.31), "rough": 0.9, "pattern": 1},
+	"4d6260": {"albedo": Color(0.29, 0.30, 0.31), "rough": 0.9, "pattern": 1},
+	"bdb7a5": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.88, "pattern": 0},
+	"b4ab95": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.88, "pattern": 0},
+	"c1c0aa": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.85, "pattern": 0},
+	"dbd5b8": {"albedo": Color(0.80, 0.80, 0.78), "rough": 0.6, "pattern": 0},
+	"d5b261": {"albedo": Color(0.86, 0.66, 0.16), "rough": 0.6, "pattern": 0},
+	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 0},
 	"a1aba4": {"albedo": Color(0.62, 0.62, 0.62), "rough": 0.3, "pattern": 0, "metal": 1.0},
-	"8b9993": {"albedo": Color(0.50, 0.50, 0.48), "rough": 0.9, "pattern": 5},
-	# Retaining walls (build_city.gd walls()): Mid-Levels rubble granite, Central cut-and-cover concrete.
-	"6b675f": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.9, "pattern": 6},
-	"9a978f": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
+	"8b9993": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.9, "pattern": 0},
 	"d6d2c4": {"albedo": Color(0.60, 0.58, 0.53), "rough": 0.3, "pattern": 0},  # underpass wall tiles
 }
 
@@ -224,9 +221,10 @@ func update_tilt_shift(focus_dist_m: float, diorama := false):
 # --- materials --------------------------------------------------------------
 
 func _ground_maps(m: ShaderMaterial):
-	m.set_shader_parameter("mat_albedo", GROUND_ALBEDO)
-	m.set_shader_parameter("mat_normal", GROUND_NORMAL)
-	m.set_shader_parameter("mat_rough", GROUND_ROUGH)
+	m.set_shader_parameter("use_map", true)
+	m.set_shader_parameter("surface_code", SURFACE_CODE)
+	m.set_shader_parameter("paving_angle", PAVING_ANGLE)
+	m.set_shader_parameter("ground_mix", GROUND_MIX)
 
 func _build_materials():
 	_building = ShaderMaterial.new()
@@ -239,7 +237,6 @@ func _build_materials():
 		m.set_shader_parameter("roughness", spec.rough)
 		m.set_shader_parameter("metallic", spec.get("metal", 0.0))
 		m.set_shader_parameter("pattern", spec.pattern)
-		_ground_maps(m)
 		_surfaces[key] = m
 	_water = ShaderMaterial.new()
 	_water.shader = WATER_SHADER
@@ -537,7 +534,7 @@ func _convert(node: GeometryInstance3D):
 		if changed: _converted[node.get_instance_id()] = {"surfaces":saved}
 
 # Ground tiles: the same plain colours as the classic look, in the shader that takes rain and night light.
-# No scanned textures and no aerial photo; the clean materials will replace these (TODO.md).
+# Roads and pavements take their material from the official map; nothing here uses a photo or a scan.
 func _ground_material(key: String) -> Material:
 	if _surfaces.has("ground:"+key): return _surfaces["ground:"+key]
 	var spec: Array = CityGround.SURFACES.get(key, CityGround.SURFACES["survey_ground"])
@@ -547,7 +544,8 @@ func _ground_material(key: String) -> Material:
 	m.set_shader_parameter("albedo", spec[0])
 	m.set_shader_parameter("roughness", spec[1])
 	m.set_shader_parameter("metallic", 1.0 if key == "rail_galvanised" else 0.0)
-	m.set_shader_parameter("pattern", 8 if key == "survey_ground" else 0)
+	m.set_shader_parameter("pattern", CityGround.PATTERNS.get(key,0))
+	if CityGround.PATTERNS.has(key): _ground_maps(m)
 	_surfaces["ground:"+key] = m # receives wet updates with the other surfaces
 	return m
 

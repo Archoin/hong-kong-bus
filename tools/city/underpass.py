@@ -123,7 +123,6 @@ def plan():
     junction_nodes = sorted(rem_nodes & used_keep)
     free = sorted(rem_nodes - used_keep)
     assert len(junction_nodes) == 4, junction_nodes
-    d['junctions'] = [j for j in d.get('junctions', []) if j['node'] not in free]
 
     def nearest_junction(p):
         return min(junction_nodes, key=lambda n: math.hypot(nodes[n][0] - p[0], nodes[n][2] - p[1]))

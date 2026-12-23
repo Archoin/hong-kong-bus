@@ -372,7 +372,7 @@
     3.4517815113067627,
     -250
    ],
-   "bytes": 1078768,
+   "bytes": 883832,
    "triangles": 9912,
    "buildings": 20,
    "manifest": "res://assets/city/frontage/block_-7_-3_shells.json",
@@ -502,6 +502,381 @@
    "collision": "res://assets/city/blocks/block_0_3_collision.json"
   },
   {
+   "name": "block_10_4",
+   "path": "res://assets/city/blocks/block_10_4.glb",
+   "center": [
+    1050,
+    2.8614401817321777,
+    450
+   ],
+   "bytes": 1077384,
+   "triangles": 11314,
+   "buildings": 5,
+   "manifest": "res://assets/city/frontage/block_10_4_shells.json",
+   "sockets": "res://assets/city/frontage/block_10_4_sockets.json",
+   "collision": "res://assets/city/blocks/block_10_4_collision.json"
+  },
+  {
+   "name": "block_10_5",
+   "path": "res://assets/city/blocks/block_10_5.glb",
+   "center": [
+    1050,
+    4.934362888336182,
+    550
+   ],
+   "bytes": 33904,
+   "triangles": 324,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_10_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_10_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_10_5_collision.json"
+  },
+  {
+   "name": "block_10_7",
+   "path": "res://assets/city/blocks/block_10_7.glb",
+   "center": [
+    1050,
+    13.623924255371094,
+    750
+   ],
+   "bytes": 4975088,
+   "triangles": 36511,
+   "buildings": 1,
+   "manifest": "res://assets/city/frontage/block_10_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_10_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_10_7_collision.json"
+  },
+  {
+   "name": "block_10_8",
+   "path": "res://assets/city/blocks/block_10_8.glb",
+   "center": [
+    1050,
+    21.375486373901367,
+    850
+   ],
+   "bytes": 48860,
+   "triangles": 510,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_10_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_10_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_10_8_collision.json"
+  },
+  {
+   "name": "block_11_5",
+   "path": "res://assets/city/blocks/block_11_5.glb",
+   "center": [
+    1150,
+    4.38964319229126,
+    550
+   ],
+   "bytes": 322120,
+   "triangles": 3681,
+   "buildings": 5,
+   "manifest": "res://assets/city/frontage/block_11_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_11_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_11_5_collision.json"
+  },
+  {
+   "name": "block_11_6",
+   "path": "res://assets/city/blocks/block_11_6.glb",
+   "center": [
+    1150,
+    4.589777946472168,
+    650
+   ],
+   "bytes": 201272,
+   "triangles": 2166,
+   "buildings": 1,
+   "manifest": "res://assets/city/frontage/block_11_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_11_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_11_6_collision.json"
+  },
+  {
+   "name": "block_11_8",
+   "path": "res://assets/city/blocks/block_11_8.glb",
+   "center": [
+    1150,
+    27.775100708007812,
+    850
+   ],
+   "bytes": 240832,
+   "triangles": 2450,
+   "buildings": 6,
+   "manifest": "res://assets/city/frontage/block_11_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_11_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_11_8_collision.json"
+  },
+  {
+   "name": "block_12_6",
+   "path": "res://assets/city/blocks/block_12_6.glb",
+   "center": [
+    1250,
+    4.884685039520264,
+    650
+   ],
+   "bytes": 623436,
+   "triangles": 6839,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_12_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_12_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_12_6_collision.json"
+  },
+  {
+   "name": "block_12_7",
+   "path": "res://assets/city/blocks/block_12_7.glb",
+   "center": [
+    1250,
+    5.980737686157227,
+    750
+   ],
+   "bytes": 1517248,
+   "triangles": 17687,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_12_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_12_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_12_7_collision.json"
+  },
+  {
+   "name": "block_12_8",
+   "path": "res://assets/city/blocks/block_12_8.glb",
+   "center": [
+    1250,
+    30.153947830200195,
+    850
+   ],
+   "bytes": 2254240,
+   "triangles": 21931,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_12_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_12_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_12_8_collision.json"
+  },
+  {
+   "name": "block_13_7",
+   "path": "res://assets/city/blocks/block_13_7.glb",
+   "center": [
+    1350,
+    5.845800399780273,
+    750
+   ],
+   "bytes": 623484,
+   "triangles": 6761,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_13_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_13_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_13_7_collision.json"
+  },
+  {
+   "name": "block_16_7",
+   "path": "res://assets/city/blocks/block_16_7.glb",
+   "center": [
+    1650,
+    5.153095722198486,
+    750
+   ],
+   "bytes": 35780,
+   "triangles": 327,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_16_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_16_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_16_7_collision.json"
+  },
+  {
+   "name": "block_16_8",
+   "path": "res://assets/city/blocks/block_16_8.glb",
+   "center": [
+    1650,
+    4.193474292755127,
+    850
+   ],
+   "bytes": 249560,
+   "triangles": 2970,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_16_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_16_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_16_8_collision.json"
+  },
+  {
+   "name": "block_16_9",
+   "path": "res://assets/city/blocks/block_16_9.glb",
+   "center": [
+    1650,
+    25.137989044189453,
+    950
+   ],
+   "bytes": 30584,
+   "triangles": 277,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_16_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_16_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_16_9_collision.json"
+  },
+  {
+   "name": "block_17_10",
+   "path": "res://assets/city/blocks/block_17_10.glb",
+   "center": [
+    1750,
+    15.80398941040039,
+    1050
+   ],
+   "bytes": 892268,
+   "triangles": 10387,
+   "buildings": 33,
+   "manifest": "res://assets/city/frontage/block_17_10_shells.json",
+   "sockets": "res://assets/city/frontage/block_17_10_sockets.json",
+   "collision": "res://assets/city/blocks/block_17_10_collision.json"
+  },
+  {
+   "name": "block_17_7",
+   "path": "res://assets/city/blocks/block_17_7.glb",
+   "center": [
+    1750,
+    3.7009894847869873,
+    750
+   ],
+   "bytes": 672820,
+   "triangles": 7574,
+   "buildings": 10,
+   "manifest": "res://assets/city/frontage/block_17_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_17_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_17_7_collision.json"
+  },
+  {
+   "name": "block_17_8",
+   "path": "res://assets/city/blocks/block_17_8.glb",
+   "center": [
+    1750,
+    4.384115219116211,
+    850
+   ],
+   "bytes": 148184,
+   "triangles": 1795,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_17_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_17_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_17_8_collision.json"
+  },
+  {
+   "name": "block_17_9",
+   "path": "res://assets/city/blocks/block_17_9.glb",
+   "center": [
+    1750,
+    6.110620498657227,
+    950
+   ],
+   "bytes": 975296,
+   "triangles": 11044,
+   "buildings": 20,
+   "manifest": "res://assets/city/frontage/block_17_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_17_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_17_9_collision.json"
+  },
+  {
+   "name": "block_18_6",
+   "path": "res://assets/city/blocks/block_18_6.glb",
+   "center": [
+    1850,
+    3.844684600830078,
+    650
+   ],
+   "bytes": 2585072,
+   "triangles": 21362,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_18_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_18_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_18_6_collision.json"
+  },
+  {
+   "name": "block_18_7",
+   "path": "res://assets/city/blocks/block_18_7.glb",
+   "center": [
+    1850,
+    3.6819894313812256,
+    750
+   ],
+   "bytes": 280036,
+   "triangles": 2894,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_18_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_18_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_18_7_collision.json"
+  },
+  {
+   "name": "block_18_8",
+   "path": "res://assets/city/blocks/block_18_8.glb",
+   "center": [
+    1850,
+    4.162989616394043,
+    850
+   ],
+   "bytes": 380372,
+   "triangles": 4221,
+   "buildings": 10,
+   "manifest": "res://assets/city/frontage/block_18_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_18_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_18_8_collision.json"
+  },
+  {
+   "name": "block_18_9",
+   "path": "res://assets/city/blocks/block_18_9.glb",
+   "center": [
+    1850,
+    4.730989456176758,
+    950
+   ],
+   "bytes": 1205084,
+   "triangles": 13889,
+   "buildings": 26,
+   "manifest": "res://assets/city/frontage/block_18_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_18_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_18_9_collision.json"
+  },
+  {
+   "name": "block_19_6",
+   "path": "res://assets/city/blocks/block_19_6.glb",
+   "center": [
+    1950,
+    3.581526279449463,
+    650
+   ],
+   "bytes": 600664,
+   "triangles": 6057,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_19_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_19_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_19_6_collision.json"
+  },
+  {
+   "name": "block_19_7",
+   "path": "res://assets/city/blocks/block_19_7.glb",
+   "center": [
+    1950,
+    3.290735960006714,
+    750
+   ],
+   "bytes": 344116,
+   "triangles": 3885,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_19_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_19_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_19_7_collision.json"
+  },
+  {
+   "name": "block_19_8",
+   "path": "res://assets/city/blocks/block_19_8.glb",
+   "center": [
+    1950,
+    3.704462766647339,
+    850
+   ],
+   "bytes": 746248,
+   "triangles": 8366,
+   "buildings": 16,
+   "manifest": "res://assets/city/frontage/block_19_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_19_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_19_8_collision.json"
+  },
+  {
    "name": "block_1_-1",
    "path": "res://assets/city/blocks/block_1_-1.glb",
    "center": [
@@ -575,6 +950,291 @@
    "manifest": "res://assets/city/frontage/block_1_4_shells.json",
    "sockets": "res://assets/city/frontage/block_1_4_sockets.json",
    "collision": "res://assets/city/blocks/block_1_4_collision.json"
+  },
+  {
+   "name": "block_20_6",
+   "path": "res://assets/city/blocks/block_20_6.glb",
+   "center": [
+    2050,
+    3.9189999103546143,
+    650
+   ],
+   "bytes": 992504,
+   "triangles": 10726,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_20_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_20_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_20_6_collision.json"
+  },
+  {
+   "name": "block_20_7",
+   "path": "res://assets/city/blocks/block_20_7.glb",
+   "center": [
+    2050,
+    3.878139019012451,
+    750
+   ],
+   "bytes": 475764,
+   "triangles": 4506,
+   "buildings": 6,
+   "manifest": "res://assets/city/frontage/block_20_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_20_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_20_7_collision.json"
+  },
+  {
+   "name": "block_20_8",
+   "path": "res://assets/city/blocks/block_20_8.glb",
+   "center": [
+    2050,
+    3.466965913772583,
+    850
+   ],
+   "bytes": 695668,
+   "triangles": 8230,
+   "buildings": 20,
+   "manifest": "res://assets/city/frontage/block_20_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_20_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_20_8_collision.json"
+  },
+  {
+   "name": "block_20_9",
+   "path": "res://assets/city/blocks/block_20_9.glb",
+   "center": [
+    2050,
+    2.920762062072754,
+    950
+   ],
+   "bytes": 1144584,
+   "triangles": 12669,
+   "buildings": 28,
+   "manifest": "res://assets/city/frontage/block_20_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_20_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_20_9_collision.json"
+  },
+  {
+   "name": "block_21_10",
+   "path": "res://assets/city/blocks/block_21_10.glb",
+   "center": [
+    2150,
+    4.0288987159729,
+    1050
+   ],
+   "bytes": 495332,
+   "triangles": 5640,
+   "buildings": 11,
+   "manifest": "res://assets/city/frontage/block_21_10_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_10_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_10_collision.json"
+  },
+  {
+   "name": "block_21_11",
+   "path": "res://assets/city/blocks/block_21_11.glb",
+   "center": [
+    2150,
+    5.177987575531006,
+    1150
+   ],
+   "bytes": 1287856,
+   "triangles": 15364,
+   "buildings": 14,
+   "manifest": "res://assets/city/frontage/block_21_11_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_11_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_11_collision.json"
+  },
+  {
+   "name": "block_21_5",
+   "path": "res://assets/city/blocks/block_21_5.glb",
+   "center": [
+    2150,
+    3.9090001583099365,
+    550
+   ],
+   "bytes": 515848,
+   "triangles": 5031,
+   "buildings": 1,
+   "manifest": "res://assets/city/frontage/block_21_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_5_collision.json"
+  },
+  {
+   "name": "block_21_6",
+   "path": "res://assets/city/blocks/block_21_6.glb",
+   "center": [
+    2150,
+    4.374600887298584,
+    650
+   ],
+   "bytes": 239720,
+   "triangles": 2641,
+   "buildings": 8,
+   "manifest": "res://assets/city/frontage/block_21_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_6_collision.json"
+  },
+  {
+   "name": "block_21_8",
+   "path": "res://assets/city/blocks/block_21_8.glb",
+   "center": [
+    2150,
+    3.652738332748413,
+    850
+   ],
+   "bytes": 947992,
+   "triangles": 11440,
+   "buildings": 28,
+   "manifest": "res://assets/city/frontage/block_21_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_8_collision.json"
+  },
+  {
+   "name": "block_21_9",
+   "path": "res://assets/city/blocks/block_21_9.glb",
+   "center": [
+    2150,
+    3.8096461296081543,
+    950
+   ],
+   "bytes": 74744,
+   "triangles": 831,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_21_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_21_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_21_9_collision.json"
+  },
+  {
+   "name": "block_22_10",
+   "path": "res://assets/city/blocks/block_22_10.glb",
+   "center": [
+    2250,
+    3.913989543914795,
+    1050
+   ],
+   "bytes": 961180,
+   "triangles": 11464,
+   "buildings": 44,
+   "manifest": "res://assets/city/frontage/block_22_10_shells.json",
+   "sockets": "res://assets/city/frontage/block_22_10_sockets.json",
+   "collision": "res://assets/city/blocks/block_22_10_collision.json"
+  },
+  {
+   "name": "block_22_6",
+   "path": "res://assets/city/blocks/block_22_6.glb",
+   "center": [
+    2250,
+    3.772601366043091,
+    650
+   ],
+   "bytes": 1765784,
+   "triangles": 15899,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_22_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_22_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_22_6_collision.json"
+  },
+  {
+   "name": "block_22_7",
+   "path": "res://assets/city/blocks/block_22_7.glb",
+   "center": [
+    2250,
+    3.5839896202087402,
+    750
+   ],
+   "bytes": 493464,
+   "triangles": 5548,
+   "buildings": 10,
+   "manifest": "res://assets/city/frontage/block_22_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_22_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_22_7_collision.json"
+  },
+  {
+   "name": "block_22_8",
+   "path": "res://assets/city/blocks/block_22_8.glb",
+   "center": [
+    2250,
+    3.8706281185150146,
+    850
+   ],
+   "bytes": 1078052,
+   "triangles": 12446,
+   "buildings": 34,
+   "manifest": "res://assets/city/frontage/block_22_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_22_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_22_8_collision.json"
+  },
+  {
+   "name": "block_22_9",
+   "path": "res://assets/city/blocks/block_22_9.glb",
+   "center": [
+    2250,
+    4.221639156341553,
+    950
+   ],
+   "bytes": 1363648,
+   "triangles": 15150,
+   "buildings": 21,
+   "manifest": "res://assets/city/frontage/block_22_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_22_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_22_9_collision.json"
+  },
+  {
+   "name": "block_23_10",
+   "path": "res://assets/city/blocks/block_23_10.glb",
+   "center": [
+    2350,
+    1.2999999523162842,
+    1050
+   ],
+   "bytes": 726560,
+   "triangles": 8212,
+   "buildings": 24,
+   "manifest": "res://assets/city/frontage/block_23_10_shells.json",
+   "sockets": "res://assets/city/frontage/block_23_10_sockets.json",
+   "collision": "res://assets/city/blocks/block_23_10_collision.json"
+  },
+  {
+   "name": "block_23_7",
+   "path": "res://assets/city/blocks/block_23_7.glb",
+   "center": [
+    2350,
+    1.2999999523162842,
+    750
+   ],
+   "bytes": 67980,
+   "triangles": 722,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_23_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_23_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_23_7_collision.json"
+  },
+  {
+   "name": "block_23_8",
+   "path": "res://assets/city/blocks/block_23_8.glb",
+   "center": [
+    2350,
+    1.2999999523162842,
+    850
+   ],
+   "bytes": 163412,
+   "triangles": 1821,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_23_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_23_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_23_8_collision.json"
+  },
+  {
+   "name": "block_23_9",
+   "path": "res://assets/city/blocks/block_23_9.glb",
+   "center": [
+    2350,
+    1.2999999523162842,
+    950
+   ],
+   "bytes": 476848,
+   "triangles": 5619,
+   "buildings": 16,
+   "manifest": "res://assets/city/frontage/block_23_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_23_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_23_9_collision.json"
   },
   {
    "name": "block_2_0",
@@ -830,6 +1490,291 @@
    "manifest": "res://assets/city/frontage/block_5_2_shells.json",
    "sockets": "res://assets/city/frontage/block_5_2_sockets.json",
    "collision": "res://assets/city/blocks/block_5_2_collision.json"
+  },
+  {
+   "name": "block_5_6",
+   "path": "res://assets/city/blocks/block_5_6.glb",
+   "center": [
+    550,
+    15.861212730407715,
+    650
+   ],
+   "bytes": 870652,
+   "triangles": 9924,
+   "buildings": 12,
+   "manifest": "res://assets/city/frontage/block_5_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_5_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_5_6_collision.json"
+  },
+  {
+   "name": "block_5_7",
+   "path": "res://assets/city/blocks/block_5_7.glb",
+   "center": [
+    550,
+    46.11683654785156,
+    750
+   ],
+   "bytes": 109736,
+   "triangles": 1105,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_5_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_5_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_5_7_collision.json"
+  },
+  {
+   "name": "block_5_8",
+   "path": "res://assets/city/blocks/block_5_8.glb",
+   "center": [
+    550,
+    59.56010437011719,
+    850
+   ],
+   "bytes": 120484,
+   "triangles": 1278,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_5_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_5_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_5_8_collision.json"
+  },
+  {
+   "name": "block_6_5",
+   "path": "res://assets/city/blocks/block_6_5.glb",
+   "center": [
+    650,
+    4.606313228607178,
+    550
+   ],
+   "bytes": 320752,
+   "triangles": 3577,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_6_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_6_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_6_5_collision.json"
+  },
+  {
+   "name": "block_6_6",
+   "path": "res://assets/city/blocks/block_6_6.glb",
+   "center": [
+    650,
+    10.364911079406738,
+    650
+   ],
+   "bytes": 405080,
+   "triangles": 4422,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_6_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_6_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_6_6_collision.json"
+  },
+  {
+   "name": "block_6_7",
+   "path": "res://assets/city/blocks/block_6_7.glb",
+   "center": [
+    650,
+    46.73543930053711,
+    750
+   ],
+   "bytes": 5912,
+   "triangles": 26,
+   "buildings": 1,
+   "manifest": "res://assets/city/frontage/block_6_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_6_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_6_7_collision.json"
+  },
+  {
+   "name": "block_6_8",
+   "path": "res://assets/city/blocks/block_6_8.glb",
+   "center": [
+    650,
+    55.28300476074219,
+    850
+   ],
+   "bytes": 474752,
+   "triangles": 5050,
+   "buildings": 8,
+   "manifest": "res://assets/city/frontage/block_6_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_6_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_6_8_collision.json"
+  },
+  {
+   "name": "block_7_5",
+   "path": "res://assets/city/blocks/block_7_5.glb",
+   "center": [
+    750,
+    5.100235462188721,
+    550
+   ],
+   "bytes": 1220984,
+   "triangles": 12628,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_7_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_7_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_7_5_collision.json"
+  },
+  {
+   "name": "block_7_6",
+   "path": "res://assets/city/blocks/block_7_6.glb",
+   "center": [
+    750,
+    6.031476974487305,
+    650
+   ],
+   "bytes": 1077964,
+   "triangles": 9123,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_7_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_7_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_7_6_collision.json"
+  },
+  {
+   "name": "block_7_7",
+   "path": "res://assets/city/blocks/block_7_7.glb",
+   "center": [
+    750,
+    30.9427433013916,
+    750
+   ],
+   "bytes": 260608,
+   "triangles": 2736,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_7_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_7_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_7_7_collision.json"
+  },
+  {
+   "name": "block_7_8",
+   "path": "res://assets/city/blocks/block_7_8.glb",
+   "center": [
+    750,
+    35.105003356933594,
+    850
+   ],
+   "bytes": 160932,
+   "triangles": 1768,
+   "buildings": 5,
+   "manifest": "res://assets/city/frontage/block_7_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_7_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_7_8_collision.json"
+  },
+  {
+   "name": "block_8_5",
+   "path": "res://assets/city/blocks/block_8_5.glb",
+   "center": [
+    850,
+    3.190138578414917,
+    550
+   ],
+   "bytes": 39112,
+   "triangles": 416,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_8_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_8_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_8_5_collision.json"
+  },
+  {
+   "name": "block_8_6",
+   "path": "res://assets/city/blocks/block_8_6.glb",
+   "center": [
+    850,
+    5.955575942993164,
+    650
+   ],
+   "bytes": 24341572,
+   "triangles": 185363,
+   "buildings": 5,
+   "manifest": "res://assets/city/frontage/block_8_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_8_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_8_6_collision.json"
+  },
+  {
+   "name": "block_8_7",
+   "path": "res://assets/city/blocks/block_8_7.glb",
+   "center": [
+    850,
+    21.650842666625977,
+    750
+   ],
+   "bytes": 2880896,
+   "triangles": 25713,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_8_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_8_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_8_7_collision.json"
+  },
+  {
+   "name": "block_8_8",
+   "path": "res://assets/city/blocks/block_8_8.glb",
+   "center": [
+    850,
+    23.75804328918457,
+    850
+   ],
+   "bytes": 2462728,
+   "triangles": 24455,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_8_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_8_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_8_8_collision.json"
+  },
+  {
+   "name": "block_9_4",
+   "path": "res://assets/city/blocks/block_9_4.glb",
+   "center": [
+    950,
+    3.1301567554473877,
+    450
+   ],
+   "bytes": 791812,
+   "triangles": 9243,
+   "buildings": 3,
+   "manifest": "res://assets/city/frontage/block_9_4_shells.json",
+   "sockets": "res://assets/city/frontage/block_9_4_sockets.json",
+   "collision": "res://assets/city/blocks/block_9_4_collision.json"
+  },
+  {
+   "name": "block_9_5",
+   "path": "res://assets/city/blocks/block_9_5.glb",
+   "center": [
+    950,
+    4.753956317901611,
+    550
+   ],
+   "bytes": 3619640,
+   "triangles": 32395,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_9_5_shells.json",
+   "sockets": "res://assets/city/frontage/block_9_5_sockets.json",
+   "collision": "res://assets/city/blocks/block_9_5_collision.json"
+  },
+  {
+   "name": "block_9_6",
+   "path": "res://assets/city/blocks/block_9_6.glb",
+   "center": [
+    950,
+    5.638453960418701,
+    650
+   ],
+   "bytes": 146056,
+   "triangles": 1651,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_9_6_shells.json",
+   "sockets": "res://assets/city/frontage/block_9_6_sockets.json",
+   "collision": "res://assets/city/blocks/block_9_6_collision.json"
+  },
+  {
+   "name": "block_9_8",
+   "path": "res://assets/city/blocks/block_9_8.glb",
+   "center": [
+    950,
+    17.195419311523438,
+    850
+   ],
+   "bytes": 1813432,
+   "triangles": 19443,
+   "buildings": 5,
+   "manifest": "res://assets/city/frontage/block_9_8_shells.json",
+   "sockets": "res://assets/city/frontage/block_9_8_sockets.json",
+   "collision": "res://assets/city/blocks/block_9_8_collision.json"
   }
  ]
 }

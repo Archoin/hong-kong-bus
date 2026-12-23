@@ -394,7 +394,7 @@ spawn=[ax+left[0]*offset,0,az+left[1]*offset]
 spawn[1]=terrain(spawn[0],spawn[2])
 output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'origin':[_TX0,_TZ0],'step':_TS,'nx':_TNX,'nz':_TNZ,'file':'res://assets/map_data/terrain_heights.bin','water_level':WATER_LEVEL,'attribution':'Lands Department 3D Visualisation Map terrain (surveyed), via DATA.GOV.HK'},'region':[list(c) for c in REGION.exterior.coords],'roam_stops':roam_stops}
 (ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
-if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
+if street_fit:output['carriageway']=street_fit['carriageway'] # the junction shapes stay in street_fit.json: 56 MB that nothing reads from here
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
 (ROOT/'assets/map_data/terrain_heights.bin').write_bytes(_TH.astype('<f4').tobytes())
 # Ungraded survey; tools/city/road_heights.py puts the surveyed roads in.

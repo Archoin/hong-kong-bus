@@ -1,0 +1,31 @@
+{
+ "block": "block_6_7",
+ "center": [
+  650,
+  46.73543930053711,
+  750
+ ],
+ "buildings": [
+  {
+   "id": "B343101556901063C0",
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "colour_evidence": null,
+   "base": 46.954,
+   "top": 48.96,
+   "main_roof": 48.96,
+   "ground_min": 46.878,
+   "ground_max": 47.322,
+   "on_podium": false,
+   "storeys": 1,
+   "storey_h": 0.0,
+   "windows": 0,
+   "survey_tris": 10
+  }
+ ],
+ "triangles": {
+  "ShellGround": 16,
+  "ShellRoof": 2,
+  "ShellWall": 8
+ }
+}

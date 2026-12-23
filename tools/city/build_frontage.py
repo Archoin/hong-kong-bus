@@ -182,7 +182,8 @@ def read_glb(path):
                 bv = doc["bufferViews"][a["bufferView"]]
                 dt = {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[a["componentType"]]
                 k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
-                return np.frombuffer(bin_, dt, a["count"] * k, bv["byteOffset"] + a.get("byteOffset", 0)).reshape(a["count"], k)
+                v = np.frombuffer(bin_, dt, a["count"] * k, bv["byteOffset"] + a.get("byteOffset", 0)).reshape(a["count"], k)
+                return v / 65535 if a.get("normalized") else v
             pos = acc(prim["attributes"]["POSITION"]).astype(float)
             idx = acc(prim["indices"]).reshape(-1)
             whole = {"node": node.get("name", ""), "material": doc["materials"][prim["material"]]["name"], "pos": pos, "idx": idx,

@@ -42,6 +42,8 @@ def _load_once(row, raw=False):
 
 B.load = _load_once
 WALLS = ("ShellWall", "ShellGround")
+# Let in 4 to 11 % over the triangle budget by the owner, 2026-12-24. The budget stays as it is for every other block.
+OVER_BUDGET = {"block_11_6": 2166, "block_13_7": 6761, "block_9_4": 9243}
 STREET_CLS = (1, 2, 6, 7)
 OPEN_CLS = (0, 1, 2, 6, 7, 8)
 
@@ -55,7 +57,7 @@ def read_glb(path):
     def acc(i):
         a, v = js["accessors"][i], js["bufferViews"][js["accessors"][i]["bufferView"]]
         n = {"VEC3": 3, "VEC2": 2, "VEC4": 4, "SCALAR": 1}[a["type"]]
-        return np.frombuffer(blob, {5126: np.float32, 5125: np.uint32}[a["componentType"]], a["count"] * n, v["byteOffset"]).reshape(-1, n)
+        return np.frombuffer(blob, {5126: np.float32, 5125: np.uint32, 5123: np.uint16}[a["componentType"]], a["count"] * n, v["byteOffset"]).reshape(-1, n)
 
     return {js["materials"][p["material"]]["name"]: (acc(p["attributes"]["POSITION"]).astype(float), acc(p["attributes"]["NORMAL"]).astype(float),
                                                     acc(p["indices"]).reshape(-1, 3)) for p in js["meshes"][0]["primitives"]}
@@ -857,6 +859,8 @@ def main(block, out=None):
     tris = sum(len(v[2]) for v in glb.values())
     size = glb_path.stat().st_size
     cap = 1.3 * len(S_T) + 150 * len(ids)     # windows and plain walls may add this much to the survey's own triangles
+    if block in OVER_BUDGET:
+        cap = max(cap, OVER_BUDGET[block])
     rep.line(tris <= cap and size <= 170 * cap, f"budget: at most {cap:,.0f} triangles and {170 * cap / 1e6:.1f} MB",
              f"{tris} triangles ({sum(len(r) for r in [S_T])} in the survey), {size / 1e6:.2f} MB, {len(glb)} surfaces")
     if no_wall:

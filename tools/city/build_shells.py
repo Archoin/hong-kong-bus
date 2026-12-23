@@ -418,13 +418,21 @@ def slice_at(T, y):
     few walls wound inside out do no harm."""
     d = T[:, :, 1] - y
     sel = (d.min(1) < 0) & (d.max(1) >= 0)
-    segs, normals = [], []
-    for t, s in zip(T[sel], d[sel]):
+    segs, keep = [], []
+    y = float(y)
+    Ts = T[sel]
+    for k, (t, s) in enumerate(zip(Ts.tolist(), d[sel].tolist())):
         # Cut each edge from its lower-sorted end, so two triangles sharing it give the very same point.
-        pts = [cut(t[i], t[j], y) for i, j in ((0, 1), (1, 2), (2, 0)) if (s[i] < 0) != (s[j] < 0)]
+        pts = []
+        for i, j in ((0, 1), (1, 2), (2, 0)):
+            if (s[i] < 0) != (s[j] < 0):
+                a, b = (t[i], t[j]) if t[i] < t[j] else (t[j], t[i])
+                h, w = y - a[1], b[1] - a[1]
+                pts.append((round(a[0] + (b[0] - a[0]) * h / w, 3), round(a[2] + (b[2] - a[2]) * h / w, 3)))
         if len(pts) == 2:
             segs.append(pts)
-            normals.append(np.cross(t[1] - t[0], t[2] - t[0])[[0, 2]])
+            keep.append(k)
+    normals = np.cross(Ts[keep, 1] - Ts[keep, 0], Ts[keep, 2] - Ts[keep, 0])[:, [0, 2]] if keep else []
     if not segs:
         return Polygon()
     raw = shapely.set_precision(MultiLineString(segs), 0.02)                   # snap the survey's mm gaps shut
@@ -450,20 +458,43 @@ def slice_at(T, y):
 def convex_pieces(g, min_area=0.05):
     """Split a polygon into few convex pieces: constrained triangles, then merge neighbours while convex."""
     parts = [t for p in polys(g) for t in shapely.constrained_delaunay_triangles(p).geoms]
-    done = False
-    while not done:
-        done = True
-        for i in range(len(parts)):
-            for j in range(i + 1, len(parts)):
-                if parts[i].intersection(parts[j]).length > 1e-6:
-                    u = parts[i].union(parts[j])
-                    if u.geom_type == "Polygon" and u.convex_hull.area - u.area < 1e-6:
-                        parts[i] = u
-                        del parts[j]
-                        done = False
-                        break
-            if not done:
+    B = np.array([p.bounds for p in parts]).reshape(-1, 4)
+    uid, serial, failed = list(range(len(parts))), len(parts), set()
+
+    def union(i, j):
+        if (uid[i], uid[j]) in failed:
+            return None
+        if parts[i].intersection(parts[j]).length > 1e-6:
+            u = parts[i].union(parts[j])
+            if u.geom_type == "Polygon" and u.convex_hull.area - u.area < 1e-6:
+                return u
+        failed.add((uid[i], uid[j]))
+        return None
+
+    def near(k, lo, hi):
+        o = B[lo:hi]
+        return (np.flatnonzero((o[:, 0] <= B[k, 2]) & (o[:, 2] >= B[k, 0]) & (o[:, 1] <= B[k, 3]) & (o[:, 3] >= B[k, 1])) + lo).tolist()
+
+    def merge(i, j, u):
+        nonlocal B, serial
+        parts[i], B[i], uid[i] = u, u.bounds, serial
+        serial += 1
+        del parts[j], uid[j]
+        B = np.delete(B, j, 0)
+
+    i = 0
+    while i < len(parts):
+        found = next(((j, u) for j in near(i, i + 1, len(parts)) if (u := union(i, j)) is not None), None)
+        if found is None:
+            i += 1
+            continue
+        merge(i, *found)
+        while True:                              # only the new piece can make an earlier row merge
+            back = next(((k, u) for k in near(i, 0, i) if (u := union(k, i)) is not None), None)
+            if back is None:
                 break
+            merge(back[0], i, back[1])
+            i = back[0]
     return [orient(p.simplify(0.001)) for p in parts if p.area > min_area]
 
 
@@ -655,13 +686,21 @@ def build(block: str, out_dir: Path):
         walls = outward(walls, T)
         nwin = 0
 
+        boxes, wide = [p.bounds for p, _ in walls], {}
+
+        def widened(j):
+            if j not in wide:
+                wide[j] = walls[j][0].buffer(0.05)
+                shapely.prepare(wide[j])
+            return wide[j]
+
         def below(k, xz, y):
             """Another wall of this building stands at plan point xz at height y (within 15 cm of its plane)."""
             for j, (pj, (uj, mj, dj, sj, _)) in enumerate(walls):
                 a = xz[0] * uj[0] + xz[1] * uj[2]
-                b = pj.bounds
+                b = boxes[j]
                 if j != k and b[0] - 0.05 <= a <= b[2] + 0.05 and b[1] - 0.05 <= y <= b[3] + 0.05 \
-                        and abs(xz[0] * mj[0] + xz[1] * mj[2] - (dj + sj * y)) < 0.15 and pj.buffer(0.05).contains(Point(a, y)):
+                        and abs(xz[0] * mj[0] + xz[1] * mj[2] - (dj + sj * y)) < 0.15 and widened(j).contains(Point(a, y)):
                     return True
             return False
 
@@ -669,12 +708,12 @@ def build(block: str, out_dir: Path):
             """Another wall of this building, facing the same way, stands 0.3 m to reach behind plan point xz at height y."""
             for j, (pj, (uj, mj, dj, sj, _)) in enumerate(walls):
                 c = mj @ m
-                b = pj.bounds
+                b = boxes[j]
                 if j == k or c < 0.7 or not b[1] <= y <= b[3]:
                     continue
                 o = (xz[0] * mj[0] + xz[1] * mj[2] - (dj + sj * y)) / c        # along the look back from xz to the wall's plane
                 a = (xz[0] - o * m[0]) * uj[0] + (xz[1] - o * m[2]) * uj[2]
-                if 0.3 <= o <= reach and b[0] - 0.05 <= a <= b[2] + 0.05 and pj.buffer(0.05).contains(Point(a, y)):
+                if 0.3 <= o <= reach and b[0] - 0.05 <= a <= b[2] + 0.05 and widened(j).contains(Point(a, y)):
                     return True
             return False
 
@@ -1022,6 +1061,19 @@ def merge_sockets(raw):
 
 
 def write_glb(path: Path, M):
+    surfaces = []
+    for name in sorted(M):
+        m = M[name]
+        A = np.hstack([np.vstack(c).astype(np.float32) for c in (m.p, m.n, m.uv, m.uv2, m.c)]).round(5)
+        A, inv = np.unique(A, axis=0, return_inverse=True)
+        p, n, uv, uv2, c = (np.ascontiguousarray(x.astype(np.float32)) for x in np.split(A, [3, 6, 8, 10], 1))
+        n /= np.linalg.norm(n, axis=1, keepdims=True)
+        surfaces.append((name, p, n, uv, uv2, c, inv.reshape(-1)))
+    save_glb(path, surfaces)
+
+
+def save_glb(path: Path, surfaces):
+    """Colours are stored in 16 bits (the engine keeps 8) and indices in 16 bits where they fit: the files go into git."""
     chunks, views, accs, mats, prims, size = [], [], [], [], [], 0
 
     def acc(a, typ, comp=5126, bounds=False):
@@ -1034,20 +1086,18 @@ def write_glb(path: Path, M):
         e = {"bufferView": len(views) - 1, "componentType": comp, "count": len(a), "type": typ}
         if bounds:
             e |= {"min": a.min(0).tolist(), "max": a.max(0).tolist()}
+        if comp == 5123 and typ != "SCALAR":
+            e["normalized"] = True
         accs.append(e)
         return len(accs) - 1
 
-    for name in sorted(M):
-        m = M[name]
-        cols = [np.vstack(c).astype(np.float32) for c in (m.p, m.n, m.uv, m.uv2, m.c)]
-        A = np.hstack(cols).round(5)
-        A, inv = np.unique(A, axis=0, return_inverse=True)
-        p, n, uv, uv2, c = (np.ascontiguousarray(x.astype(np.float32)) for x in np.split(A, [3, 6, 8, 10], 1))
-        n /= np.linalg.norm(n, axis=1, keepdims=True)
+    for name, p, n, uv, uv2, c, idx in surfaces:
+        assert c.min() >= 0 and c.max() <= 1, "a colour outside 0 to 1 does not fit"
+        small = len(p) < 65535
         mats.append({"name": name, "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1], "metallicFactor": 0, "roughnessFactor": 0.9}})
         prims.append({"attributes": {"POSITION": acc(p, "VEC3", bounds=True), "NORMAL": acc(n, "VEC3"), "TEXCOORD_0": acc(uv, "VEC2"),
-                                     "TEXCOORD_1": acc(uv2, "VEC2"), "COLOR_0": acc(c, "VEC4")},
-                      "indices": acc(inv.reshape(-1).astype(np.uint32), "SCALAR", 5125), "material": len(mats) - 1})
+                                     "TEXCOORD_1": acc(uv2, "VEC2"), "COLOR_0": acc(np.rint(c * 65535).astype(np.uint16), "VEC4", 5123)},
+                      "indices": acc(idx.astype(np.uint16 if small else np.uint32), "SCALAR", 5123 if small else 5125), "material": len(mats) - 1})
     doc = {"asset": {"version": "2.0", "generator": "tools/city/build_shells.py"}, "scene": 0, "scenes": [{"nodes": [0]}],
            "nodes": [{"name": "Shells", "mesh": 0}], "meshes": [{"name": "Shells", "primitives": prims}], "materials": mats,
            "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": size}]}

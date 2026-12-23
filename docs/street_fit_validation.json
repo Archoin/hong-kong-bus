@@ -1,5 +1,5 @@
 {
-  "district_sha256": "8d96f805bd378d36621e13bf486addeea7ad8370223281591422c0ca48d99fac",
+  "district_sha256": "b40176f908479989587ab5f981970fd85618188efac8f8fbc600c25ad4490f7b",
   "topology_identical": true,
   "max_node_move": 5.000061404622952,
   "widened_edges": [],
@@ -10,13 +10,13 @@
       "name": "Western Market",
       "td_id": "3024",
       "street": "Connaught Road West",
-      "bay_distance_m": 0.12
+      "bay_distance_m": 1.71
     },
     {
       "name": "Macau Ferry Terminal",
       "td_id": "1499",
       "street": "Connaught Road Central",
-      "bay_distance_m": 0.81
+      "bay_distance_m": 1.29
     },
     {
       "name": "Waterfront Park",
@@ -28,58 +28,58 @@
       "name": "Dried Seafood Street",
       "td_id": "624",
       "street": "Des Voeux Road West",
-      "bay_distance_m": 0.72
+      "bay_distance_m": 1.51
     },
     {
       "name": "Bonham Strand",
       "td_id": "323",
       "street": "Queen's Road Central",
-      "bay_distance_m": 4.01
+      "bay_distance_m": 4.38
     },
     {
       "name": "Hollywood Road Park",
       "td_id": "1507",
       "street": "Hollywood Road",
-      "bay_distance_m": 2.55
+      "bay_distance_m": 1.92
     },
     {
       "name": "Cat Street / Lok Ku",
       "td_id": "1508",
       "street": "Hollywood Road",
-      "bay_distance_m": 1.06
+      "bay_distance_m": 2.65
     },
     {
       "name": "Man Mo Temple",
       "td_id": "1509",
       "street": "Hollywood Road",
-      "bay_distance_m": 1.63
+      "bay_distance_m": 2.01
     },
     {
       "name": "PMQ / Aberdeen St",
       "td_id": "1511",
       "street": "Hollywood Road",
-      "bay_distance_m": 0.78
+      "bay_distance_m": 0.55
     },
     {
       "name": "Central Market",
       "td_id": "8001",
       "street": "Des Voeux Road Central",
-      "bay_distance_m": 1.57
+      "bay_distance_m": 0.77
     },
     {
       "name": "SoHo / Gage Street",
       "td_id": "20003519",
       "street": "Queen's Road Central",
-      "bay_distance_m": 0.36
+      "bay_distance_m": 4.03
     },
     {
       "name": "Sheung Wan Station",
       "td_id": "8010",
       "street": "Des Voeux Road Central",
-      "bay_distance_m": 0.01
+      "bay_distance_m": 0.96
     }
   ],
-  "td_stop_max_distance": 4.01,
+  "td_stop_max_distance": 4.38,
   "routes": [
     {
       "stops": "1-2",
@@ -113,9 +113,9 @@
     },
     {
       "stops": "1-7",
-      "before": 592.7078150804489,
-      "after": 596.1988370513797,
-      "fraction": 0.00588995434530748
+      "before": 598.9460062445605,
+      "after": 602.0328037233791,
+      "fraction": 0.005153715771765377
     },
     {
       "stops": "1-8",
@@ -137,9 +137,9 @@
     },
     {
       "stops": "1-11",
-      "before": 704.4229340860167,
-      "after": 707.1762048255569,
-      "fraction": 0.003908547842941257
+      "before": 717.7600503035503,
+      "after": 720.6313566604489,
+      "fraction": 0.004000370814291276
     },
     {
       "stops": "1-12",
@@ -173,9 +173,9 @@
     },
     {
       "stops": "2-7",
-      "before": 781.1450835233328,
-      "after": 784.7734069256875,
-      "fraction": 0.004644877729997665
+      "before": 787.3832746874444,
+      "after": 790.6073735976869,
+      "fraction": 0.004094700781550387
     },
     {
       "stops": "2-8",
@@ -197,9 +197,9 @@
     },
     {
       "stops": "2-11",
-      "before": 626.1888099433075,
-      "after": 626.7396315814103,
-      "fraction": 0.0008796414585445778
+      "before": 639.5259261608412,
+      "after": 640.1947834163024,
+      "fraction": 0.0010458641754782505
     },
     {
       "stops": "2-12",
@@ -227,9 +227,9 @@
     },
     {
       "stops": "3-7",
-      "before": 810.3477251439061,
-      "after": 806.8147868597554,
-      "fraction": -0.004359780591132512
+      "before": 816.5859163080178,
+      "after": 812.6487535317548,
+      "fraction": -0.004821492383880299
     },
     {
       "stops": "3-8",
@@ -251,9 +251,9 @@
     },
     {
       "stops": "3-11",
-      "before": 1098.0977107898943,
-      "after": 1101.6135500553028,
-      "fraction": 0.0032017544803726317
+      "before": 1111.434827007428,
+      "after": 1115.068701890195,
+      "fraction": 0.0032695348341307273
     },
     {
       "stops": "3-12",
@@ -275,9 +275,9 @@
     },
     {
       "stops": "4-7",
-      "before": 589.8949672059802,
-      "after": 597.6990088386691,
-      "fraction": 0.013229544353722034
+      "before": 596.1331583700918,
+      "after": 603.5329755106685,
+      "fraction": 0.012413027251845454
     },
     {
       "stops": "4-8",
@@ -299,9 +299,9 @@
     },
     {
       "stops": "4-11",
-      "before": 1042.5240274584066,
-      "after": 1055.5983061344566,
-      "fraction": 0.012540985465749
+      "before": 1055.8611436759404,
+      "after": 1069.0534579693488,
+      "fraction": 0.012494364786907353
     },
     {
       "stops": "4-12",
@@ -317,9 +317,9 @@
     },
     {
       "stops": "5-7",
-      "before": 459.16776441570704,
-      "after": 460.2183602319861,
-      "fraction": 0.0022880434945513617
+      "before": 452.9295732515954,
+      "after": 454.3843935599867,
+      "fraction": 0.003212023224597793
     },
     {
       "stops": "5-8",
@@ -341,9 +341,9 @@
     },
     {
       "stops": "5-11",
-      "before": 639.44480748883,
-      "after": 643.0403290964065,
-      "fraction": 0.005622880294698929
+      "before": 652.7819237063636,
+      "after": 656.4954809312985,
+      "fraction": 0.00568881749030381
     },
     {
       "stops": "5-12",
@@ -353,9 +353,9 @@
     },
     {
       "stops": "6-7",
-      "before": 110.00895796710493,
-      "after": 109.12682752568303,
-      "fraction": -0.008018714636726987
+      "before": 116.24714913121656,
+      "after": 114.96079419768246,
+      "fraction": -0.01106569015367509
     },
     {
       "stops": "6-8",
@@ -377,9 +377,9 @@
     },
     {
       "stops": "6-11",
-      "before": 823.8821064454474,
-      "after": 830.2562667638466,
-      "fraction": 0.0077367383859079375
+      "before": 837.2192226629811,
+      "after": 843.7114185987386,
+      "fraction": 0.007754475482666834
     },
     {
       "stops": "6-12",
@@ -389,33 +389,33 @@
     },
     {
       "stops": "7-8",
-      "before": 222.85810066506636,
-      "after": 226.72308698450266,
-      "fraction": 0.017342812793890605
+      "before": 216.61990950095475,
+      "after": 220.8891203125032,
+      "fraction": 0.019708302996634952
     },
     {
       "stops": "7-9",
-      "before": 530.4951715127679,
-      "after": 535.701064227218,
-      "fraction": 0.00981327068369886
+      "before": 524.2569803486563,
+      "after": 529.8670975552185,
+      "fraction": 0.010701082516500149
     },
     {
       "stops": "7-10",
-      "before": 954.0066764221185,
-      "after": 961.7154942975812,
-      "fraction": 0.008080465332143794
+      "before": 947.7684852580069,
+      "after": 955.8815276255818,
+      "fraction": 0.008560152076977356
     },
     {
       "stops": "7-11",
-      "before": 717.4597853088381,
-      "after": 725.1650554238181,
-      "fraction": 0.010739654364966489
+      "before": 724.5587103622602,
+      "after": 732.7862405867107,
+      "fraction": 0.011355229199214278
     },
     {
       "stops": "7-12",
-      "before": 765.5454952907609,
-      "after": 775.8758098210754,
-      "fraction": 0.013494056974877822
+      "before": 771.7836864548725,
+      "after": 781.7097764930749,
+      "fraction": 0.012861233286488583
     },
     {
       "stops": "8-9",
@@ -431,9 +431,9 @@
     },
     {
       "stops": "8-11",
-      "before": 657.9061277007062,
-      "after": 670.698463807586,
-      "fraction": 0.019444014226752016
+      "before": 671.2432439182398,
+      "after": 684.153615642478,
+      "fraction": 0.019233522037222617
     },
     {
       "stops": "8-12",
@@ -449,9 +449,9 @@
     },
     {
       "stops": "9-11",
-      "before": 463.3258655151426,
-      "after": 475.12943604971537,
-      "fraction": 0.02547574269666364
+      "before": 476.66298173267626,
+      "after": 488.58458788460746,
+      "fraction": 0.02501055590387158
     },
     {
       "stops": "9-12",
@@ -461,9 +461,9 @@
     },
     {
       "stops": "10-11",
-      "before": 236.54689111328054,
-      "after": 236.55043887376314,
-      "fraction": 1.4998127711107756e-05
+      "before": 223.20977489574688,
+      "after": 223.09528703887105,
+      "fraction": -0.00051291596404901
     },
     {
       "stops": "10-12",
@@ -473,9 +473,9 @@
     },
     {
       "stops": "11-12",
-      "before": 470.7331100947991,
-      "after": 475.08554164969144,
-      "fraction": 0.009246070568555975
+      "before": 457.3959938772654,
+      "after": 461.63038981479934,
+      "fraction": 0.009257614833133365
     }
   ],
   "route_failures": [],
@@ -484,13 +484,13 @@
       "name": "Western Market",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.2959287731764264
+      "distance_to_kerb": 4.1045338451075235
     },
     {
       "name": "Macau Ferry Terminal",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.2986589128630603
+      "distance_to_kerb": 2.7573797349415465
     },
     {
       "name": "Waterfront Park",
@@ -502,55 +502,55 @@
       "name": "Dried Seafood Street",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.1154140740813037
+      "distance_to_kerb": 2.7054579284286953
     },
     {
       "name": "Bonham Strand",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.296769944889503
+      "distance_to_kerb": 2.503381916865124
     },
     {
       "name": "Hollywood Road Park",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.423512795728168
+      "distance_to_kerb": 1.8085485366192984
     },
     {
       "name": "Cat Street / Lok Ku",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.4609507622530766
+      "distance_to_kerb": 2.6155398668694136
     },
     {
       "name": "Man Mo Temple",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 3.0010300723169965
+      "distance_to_kerb": 3.260626194363092
     },
     {
       "name": "PMQ / Aberdeen St",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.2894835495380024
+      "distance_to_kerb": 3.451253024460647
     },
     {
       "name": "Central Market",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.2960154946073823
+      "distance_to_kerb": 4.6307112177245875
     },
     {
       "name": "SoHo / Gage Street",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.293274754891504
+      "distance_to_kerb": 2.2548791000820536
     },
     {
       "name": "Sheung Wan Station",
       "bus_inside_with_kerb_margin": true,
       "center_inside": true,
-      "distance_to_kerb": 2.0081400148780864
+      "distance_to_kerb": 2.774159878407889
     },
     {
       "name": "Spawn",

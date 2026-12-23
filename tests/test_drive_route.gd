@@ -1,9 +1,12 @@
 extends SceneTree
-# The real bus, with its own physics, drives the lane route between all twelve race stops on the scene's collision.
+# The real bus, with its own physics, drives the lane route between all twelve race stops, and three free-roam legs
+# where it used to stick, on the scene's collision.
 # It must never fall through the ground, get stuck, or leave the floor. Run with --fixed-fps 60 (tests/run_checks.sh).
 # Written after the bus sank through the new 0.5 m ground under Godot Physics (2026-12-23); Jolt holds it.
 const D := preload("res://scripts/district.gd")
 const Bus := preload("res://scripts/bus.gd")
+# Free-roam legs, by the stop they start at, where the bus stuck on Hill Road, Garden Road and the Praya until 2026-12-23.
+const ROAM_LEGS := ["HKU West Gate","Garden Terrace","Luen Bong Apartment"]
 var checks := 0
 var failures := 0
 
@@ -30,9 +33,19 @@ func run():
 	var ticks := 0
 	var in_air := 0
 	var km := 0.0
-	var count := D.STOP_POS.size()
-	for leg in count:
-		var path: Array = D.lane_route(D.STOP_POS[leg],D.STOP_POS[(leg+1)%count])
+	var legs := [] # [from, to, name]
+	for roam in [false,true]:
+		D.use_stop_set(roam)
+		var count := D.STOP_POS.size()
+		var found := 0
+		for leg in count:
+			if roam and not D.STOP_NAMES[leg] in ROAM_LEGS: continue
+			found += 1
+			legs.append([D.STOP_POS[leg],D.STOP_POS[(leg+1)%count],"%s -> %s"%[D.STOP_NAMES[leg],D.STOP_NAMES[(leg+1)%count]]])
+		if roam: check(found >= ROAM_LEGS.size(),"every listed free-roam leg exists")
+	D.use_stop_set(false)
+	for leg in legs:
+		var path: Array = D.lane_route(leg[0],leg[1])
 		var heading: Vector3 = (path[1]-path[0]).normalized()
 		bus.reset_at(path[0]+Vector3(0,.6,0),atan2(-heading.x,-heading.z))
 		var k := 1
@@ -59,7 +72,7 @@ func run():
 			if not bus.is_on_floor(): in_air += 1
 			if bus.global_position.y < D.drive_height(bus.global_position)-3.0: trouble = "fell through the ground"
 			elif since > 600: trouble = "got stuck"
-		check(trouble == "","%s -> %s: the bus %s at %s, %s"%[D.STOP_NAMES[leg],D.STOP_NAMES[(leg+1)%count],trouble,bus.global_position.snapped(Vector3.ONE),D.road_name_at(bus.global_position)])
+		check(trouble == "","%s: the bus %s at %s, %s"%[leg[2],trouble,bus.global_position.snapped(Vector3.ONE),D.road_name_at(bus.global_position)])
 	check(float(in_air)/maxf(1.0,ticks) < 0.02,"the bus stays on the floor (%.2f%% in the air)"%(100.0*in_air/maxf(1.0,ticks)))
 	print("DRIVE_ROUTE: %d checks, %d failures; %.1f km, %.2f%% in the air"%[checks,failures,km,100.0*in_air/maxf(1.0,ticks)])
 	quit(1 if failures else 0)

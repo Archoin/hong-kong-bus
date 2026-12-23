@@ -751,25 +751,95 @@
       "route": {
         "waypoints": [
           {
-            "street": "Chater Road",
-            "near": [
-              950,
-              515
-            ]
+            "pos": [
+              950.17,
+              508.25
+            ],
+            "exact": true
           },
           {
-            "street": "Chater Road",
-            "near": [
-              800,
-              460
-            ]
+            "pos": [
+              943.04,
+              504.64
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              935.55,
+              501.84
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              927.89,
+              499.52
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              904.62,
+              493.67
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              896.95,
+              491.4
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              881.82,
+              486.21
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              866.26,
+              482.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              850.84,
+              478.22
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              843.16,
+              475.97
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              827.89,
+              471.21
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              805.51,
+              464.75
+            ],
+            "exact": true
           }
         ],
-        "lane_offset": 1.6,
         "cruise_speed": 10.0,
         "corner_min_speed": 9.0,
         "start_s": 72.0,
-        "start_speed": 10.0
+        "start_speed": 10.0,
+        "direct_spline": true
       },
       "camera_keyframes": [
         {
@@ -845,25 +915,95 @@
       "route": {
         "waypoints": [
           {
-            "street": "Chater Road",
-            "near": [
-              950,
-              515
-            ]
+            "pos": [
+              950.17,
+              508.25
+            ],
+            "exact": true
           },
           {
-            "street": "Chater Road",
-            "near": [
-              800,
-              460
-            ]
+            "pos": [
+              943.04,
+              504.64
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              935.55,
+              501.84
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              927.89,
+              499.52
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              904.62,
+              493.67
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              896.95,
+              491.4
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              881.82,
+              486.21
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              866.26,
+              482.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              850.84,
+              478.22
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              843.16,
+              475.97
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              827.89,
+              471.21
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              805.51,
+              464.75
+            ],
+            "exact": true
           }
         ],
-        "lane_offset": 1.6,
         "cruise_speed": 9.0,
         "corner_min_speed": 8.0,
         "start_s": 38.0,
-        "start_speed": 9.0
+        "start_speed": 9.0,
+        "direct_spline": true
       },
       "camera_keyframes": [
         {
@@ -1055,24 +1195,206 @@
       "route": {
         "waypoints": [
           {
-            "street": "Lockhart Road",
-            "near": [
-              1850,
-              835
-            ]
+            "pos": [
+              1855.73,
+              828.31
+            ],
+            "exact": true
           },
           {
-            "street": "Lockhart Road",
-            "near": [
-              2330,
-              840
-            ]
+            "pos": [
+              1895.55,
+              832.09
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1911.49,
+              833.44
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1919.45,
+              834.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1927.39,
+              835.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1935.34,
+              836.1
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1943.34,
+              836.34
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1951.33,
+              836.74
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1967.2,
+              838.71
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2007.03,
+              842.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2038.89,
+              845.37
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2062.82,
+              847.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2086.78,
+              848.54
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2102.78,
+              848.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2110.78,
+              848.35
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2118.77,
+              848.62
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2126.77,
+              848.72
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2150.77,
+              848.29
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2158.76,
+              848.02
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2166.75,
+              847.52
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2174.72,
+              846.81
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2206.48,
+              842.97
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2230.34,
+              840.33
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2246.23,
+              838.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2270.09,
+              835.92
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2309.81,
+              831.22
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2317.78,
+              830.51
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2323.73,
+              830.26
+            ],
+            "exact": true
           }
         ],
-        "lane_offset": 1.6,
         "cruise_speed": 9.0,
         "start_s": 36.0,
-        "start_speed": 8.0
+        "start_speed": 8.0,
+        "direct_spline": true
       },
       "camera_keyframes": [
         {
@@ -1150,24 +1472,206 @@
       "route": {
         "waypoints": [
           {
-            "street": "Lockhart Road",
-            "near": [
-              1850,
-              835
-            ]
+            "pos": [
+              1855.73,
+              828.31
+            ],
+            "exact": true
           },
           {
-            "street": "Lockhart Road",
-            "near": [
-              2330,
-              840
-            ]
+            "pos": [
+              1895.55,
+              832.09
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1911.49,
+              833.44
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1919.45,
+              834.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1927.39,
+              835.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1935.34,
+              836.1
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1943.34,
+              836.34
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1951.33,
+              836.74
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1967.2,
+              838.71
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2007.03,
+              842.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2038.89,
+              845.37
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2062.82,
+              847.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2086.78,
+              848.54
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2102.78,
+              848.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2110.78,
+              848.35
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2118.77,
+              848.62
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2126.77,
+              848.72
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2150.77,
+              848.29
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2158.76,
+              848.02
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2166.75,
+              847.52
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2174.72,
+              846.81
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2206.48,
+              842.97
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2230.34,
+              840.33
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2246.23,
+              838.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2270.09,
+              835.92
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2309.81,
+              831.22
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2317.78,
+              830.51
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2323.73,
+              830.26
+            ],
+            "exact": true
           }
         ],
-        "lane_offset": 1.6,
         "cruise_speed": 10.0,
         "start_s": 146.0,
-        "start_speed": 10.0
+        "start_speed": 10.0,
+        "direct_spline": true
       },
       "camera_keyframes": [
         {
@@ -1241,24 +1745,206 @@
       "route": {
         "waypoints": [
           {
-            "street": "Lockhart Road",
-            "near": [
-              1850,
-              835
-            ]
+            "pos": [
+              1855.73,
+              828.31
+            ],
+            "exact": true
           },
           {
-            "street": "Lockhart Road",
-            "near": [
-              2330,
-              840
-            ]
+            "pos": [
+              1895.55,
+              832.09
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1911.49,
+              833.44
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1919.45,
+              834.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1927.39,
+              835.26
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1935.34,
+              836.1
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1943.34,
+              836.34
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1951.33,
+              836.74
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              1967.2,
+              838.71
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2007.03,
+              842.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2038.89,
+              845.37
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2062.82,
+              847.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2086.78,
+              848.54
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2102.78,
+              848.27
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2110.78,
+              848.35
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2118.77,
+              848.62
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2126.77,
+              848.72
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2150.77,
+              848.29
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2158.76,
+              848.02
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2166.75,
+              847.52
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2174.72,
+              846.81
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2206.48,
+              842.97
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2230.34,
+              840.33
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2246.23,
+              838.47
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2270.09,
+              835.92
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2309.81,
+              831.22
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2317.78,
+              830.51
+            ],
+            "exact": true
+          },
+          {
+            "pos": [
+              2323.73,
+              830.26
+            ],
+            "exact": true
           }
         ],
-        "lane_offset": 1.6,
         "cruise_speed": 10.0,
         "start_s": 165.0,
-        "start_speed": 10.0
+        "start_speed": 10.0,
+        "direct_spline": true
       },
       "camera_keyframes": [
         {

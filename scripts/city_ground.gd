@@ -7,24 +7,27 @@ extends Node3D
 const DIR := "res://assets/city/ground"
 const TILE := 100.0
 const CELL := 0.5
-# name in the tile files -> colour, roughness. Colours are placeholders until the clean materials are made.
+# name in the tile files -> colour, roughness (docs/GROUND_MATERIALS.md)
 const SURFACES := {
-	"cw_asphalt": [Color("53575a"), 0.92],
-	"fw_clay_brick": [Color("a3a099"), 0.9],
-	"fw_stone_slab": [Color("a3a099"), 0.9],
-	"fw_concrete": [Color("9b9891"), 0.9],
-	"lane_concrete": [Color("85847f"), 0.9],
-	"plaza_concrete": [Color("a3a099"), 0.9],
-	"stairs_granite": [Color("a09d96"), 0.85],
-	"riser_shadow": [Color("7d7a74"), 0.9],
-	"kerb_granite": [Color("b5b2aa"), 0.8],
-	"retaining_concrete": [Color("8f8d86"), 0.9],
-	"wall_stained": [Color("85827a"), 0.92],
+	"cw_asphalt": [Color("4a4d50"), 0.92],
+	"fw_clay_brick": [Color("9c6a5b"), 0.9],
+	"fw_stone_slab": [Color("9e9c97"), 0.9],
+	"fw_concrete": [Color("a19f9a"), 0.9],
+	"lane_concrete": [Color("a19f9a"), 0.9],
+	"plaza_concrete": [Color("a19f9a"), 0.9],
+	"stairs_granite": [Color("aba9a4"), 0.85],
+	"riser_shadow": [Color("8a8782"), 0.9],
+	"kerb_granite": [Color("b9b6af"), 0.8],
+	"retaining_concrete": [Color("9b9993"), 0.9],
+	"wall_stained": [Color("8f8c85"), 0.92],
 	"wall_coping": [Color("a5a29a"), 0.85],
 	"rail_galvanised": [Color("8d9496"), 0.45],
 	"survey_ground": [Color("8b8a80"), 0.95],
 	"YellowPaint": [Color("d9a92c"), 0.75],
+	"WhitePaint": [Color("dcdcd8"), 0.75],
 }
+# Which of them pbr_surface.gdshader draws with a pattern: 1 road, 2 pavement, 8 land and hillside.
+const PATTERNS := {"cw_asphalt": 1, "fw_clay_brick": 2, "fw_stone_slab": 2, "fw_concrete": 2, "survey_ground": 8}
 # Not static: a material that outlives the renderer hangs Godot on exit. Tiles load one after another for the same
 # reason: creating their materials on several threads at once corrupted the renderer's list of them.
 var _materials := {}

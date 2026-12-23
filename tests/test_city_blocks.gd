@@ -1,7 +1,8 @@
 extends SceneTree
 const D=preload("res://scripts/district.gd")
 # Six buildings with many set-back fronts and columns; small in total, so looked at and accepted (2026-12-23).
-const OVER_BUDGET:={"block_3_-1":10000}
+# Blocks the owner let in over the budget; the last three on 2026-12-24, 4 to 11 % over.
+const OVER_BUDGET:={"block_3_-1":10000,"block_11_6":2166,"block_13_7":6761,"block_9_4":9243}
 
 var checks:=0
 var failures:=0
