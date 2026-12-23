@@ -12,6 +12,7 @@ import json
 import math
 import struct
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -206,16 +207,19 @@ def main(block, out=None):
         P = P[(y > 0.3) & (y < 2.5)][:, [0, 2]]
         deep, built_out = {}, {}
         for i, ms in front.items():
-            own = P[shapely.contains_xy(fps[i].buffer(0.05).difference(shapely.union_all([f.buffer(0.05) for j, f in fps.items() if j != i and f.distance(fps[i]) < 1])), P)]
+            own = P[shapely.contains_xy(fps[i].buffer(0.05).difference(shapely.union_all([f.buffer(0.05) for j, f in fps.items() if j != i and f.distance(fps[i]) < 1 and f.intersection(fps[i]).area < 0.5 * fps[i].area])), P)]      # a tower on this podium is no neighbour
             street = B.ground_floors._street(fps[i].buffer(1), (1, 2, 6)).buffer(-B.ground_floors.TOLERANCE)
-            for m in ms:                                     # only the front itself, 1.5 m clear of its ends
+            for m in ms:                                     # only the front itself, clear of its ends: 1.5 m, less on a short front
                 q = (own - np.array(m["o"])) @ np.linalg.inv(np.c_[m["t"], m["g"]]).T
                 k = np.array(m["knots"])
                 k = k[k[:, 2] > 0.02]
-                on = (q[:, 0] > k[0, 0] + 1.5) & (q[:, 0] < k[-1, 0] - 1.5) & (np.abs(e := q[:, 1] - np.interp(q[:, 0], k[:, 0], k[:, 1] + k[:, 2])) < 0.3)
+                end = min(1.5, (k[-1, 0] - k[0, 0]) / 4)
+                on = (q[:, 0] > k[0, 0] + end) & (q[:, 0] < k[-1, 0] - end) & (np.abs(e := q[:, 1] - np.interp(q[:, 0], k[:, 0], k[:, 1] + k[:, 2])) < 0.3)
                 box = (q[:, 0] > k[0, 0]) & (q[:, 0] < k[-1, 0]) & (e < -0.3) & (e > -2)
                 box[box] = shapely.contains_xy(street, own[box])
                 built_out.update({f"{i} {m['side']}": f"about {np.ptp(q[box, 0]):.1f} m long, {-e[box].min():.1f} m deep"} if box.sum() > 20 else {})
+                if not on.any():                             # the wall at street level stands further back than the front line: judge every wall near the front
+                    on = (q[:, 0] > k[0, 0] + end) & (q[:, 0] < k[-1, 0] - end) & (np.abs(e) < 2) if len(k) > 1 else np.abs(q[:, 1]) < 2
                 n = int(shapely.contains_xy(street, own[on]).sum())
                 deep.update({f"{i} {m['side']}": f"{n} of {int(on.sum())}"} if n > 0.05 * on.sum() or not on.any() else {})
         if built_out:
@@ -478,6 +482,54 @@ def main(block, out=None):
     rep.line(not podium_fail, "towers on a podium: base within 0.3 m of the roof below", "; ".join(podium_lines) or "none")
     if podium_findings:
         rep.finding("towers on a podium without a roof below in the survey", "the survey tower stands on no surveyed roof (podium missing from the survey or outside it)", podium_findings)
+
+    # 1b. Nothing we add shuts a pavement that the survey leaves open (owner, 2026-12-23): people walk through between the pillars of an
+    #     arcade and under an overhanging floor. Walls first, then the collision, which would stop them where nothing is seen.
+    street = B.ground_floors._street(shapely.union_all(list(fps.values())).buffer(4), (1, 2, 6))
+    street = shapely.set_precision(street.buffer(-B.ground_floors.TOLERANCE), 0.001)
+    shapely.prepare(street)
+
+    def upright(T):
+        n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+        size = np.linalg.norm(n, axis=1)
+        T = T[(np.abs(n[:, 1]) < 0.3 * size) & (size > 1e-6)]
+        P = surface_samples(T, 0.2) if len(T) else np.zeros((0, 3))
+        return P, P[:, 1] - np.asarray(gf.height(P[:, 0], P[:, 2]), float)
+
+    P, h = upright(allT)
+    P = P[(h > 0.3) & (h < 2.2) & shapely.contains_xy(street, P[:, 0], P[:, 2])]
+    theirs, exact = [], []
+    for r in man["buildings"]:                         # survey walls that come down to walking height, or that end near the survey's own base (carried down a slope)
+        Q, h = upright(B.load(r, "moved")[0])           # before the set-back: its new walls are ours too
+        exact.append(Q[h < 3])                         # what hangs there in the survey is not ours: a sign, a canopy
+        theirs.append(Q[(h > 0) & ((h < 1.4) | (Q[:, 1] < facts[r["id"]]["base"] + B.RAISED))][:, [0, 2]])
+    theirs = cKDTree(np.vstack(theirs))
+    if len(P):
+        P = P[(theirs.query(P[:, [0, 2]])[0] > 0.35) & (cKDTree(np.vstack(exact)).query(P)[0] > 0.35)]
+    shut, near_fp = defaultdict(set), STRtree([fps[r["id"]] for r in man["buildings"]])
+    if len(P):
+        for w, (x, _, z) in zip(near_fp.query_nearest(shapely.points(P[:, [0, 2]]), all_matches=False)[1], P):
+            shut[man["buildings"][w]["id"]].add((round(x * 2), round(z * 2)))
+    shut = {k: f"{len(v) / 2:.1f} m near ({np.mean([x for x, _ in v]) / 2:.1f}, {np.mean([z for _, z in v]) / 2:.1f})" for k, v in shut.items() if len(v) > 1}
+    rep.line(not shut, "no wall of ours crosses a pavement the survey leaves open", f"{shut or 'none'}")
+    unseen_stop, sec = defaultdict(float), {}
+    for piece in json.loads((glb_dir / f"{block}_collision.json").read_text())["pieces"]:
+        q = shapely.set_precision(shapely.Polygon(piece["ring"]).buffer(0), 0.001).intersection(street)
+        if q.area < 0.3:
+            continue
+        x, z = q.representative_point().coords[0]
+        g = float(np.ravel(gf.height([x], [z]))[0])
+        if not (piece["y0"] < g + 2 and piece["y1"] > g + 0.4):
+            continue
+        k = piece["building"], round(g + 1.3, 1)
+        if k not in sec:
+            T = B.load(next(r for r in man["buildings"] if r["id"] == k[0]))[0]
+            sec[k] = shapely.union_all([B.slice_at(T, round(k[1] + v, 1)).buffer(0.1) for v in (-0.7, 0, 0.8)])      # a gap too low to walk through is no walkway
+        free = q.difference(sec[k])
+        if free.area > 0.3:
+            unseen_stop[k[0]] += free.area
+    unseen_stop = {k: f"{v:.1f} m2" for k, v in unseen_stop.items() if v > 1}
+    rep.line(not unseen_stop, "collision leaves the walkways under upper floors free", f"{unseen_stop or 'none'}")
 
     # 2. Nothing below 5.1 m above a level-0 carriageway. Shell parts there that the raw survey has too are FINDINGS (never cut);
     #    parts the survey does not have would be our fault.

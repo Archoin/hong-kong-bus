@@ -43,7 +43,9 @@ MIN_BUILDING = 3.0   # and all fronts of a building together
 OUT = 0.3            # the cut reaches this far outside the wall, to take the unevenness of the survey with it, m
 STOREY = 3.2         # on a sloping street the ceiling over the pavement steps down by a storey
 HEADROOM = 3.6       # wherever at least this much stays free under it, m
+RECESS = 1.5         # a shop door stands back this much at most, m
 SIDE = 0.15          # and this far past its ends, m
+STUB = 1.5           # a piece of old wall this small at the end of a set-back front goes too, m2
 LAP = 0.04           # m the side walls run past the new wall
 WORKED_OUT = ("cut", "soffit", "wall", "pave", "paver", "opened_m2", "ground_floor_left", "left", "move", "moved_m", "freed_m2")
 KEEP = 0.4           # share of the ground floor that has to stay
@@ -289,14 +291,21 @@ def cut_of(row, sides, gf):
                 return v
         return y
 
+    def outer(a, b, n):
+        """How far the front stands out beside the wall a-b, m: over a recessed shop door the lintel and the posts have to go too."""
+        t, l = (b - a) / np.hypot(*(b - a)), np.hypot(*(b - a))
+        near = [(q - a) @ n for c, d, m in segs if m @ n > 0.97 for q in (c, d) if -RECESS < (q - a) @ t < l + RECESS]
+        return min(max([0.0] + near), RECESS)
+
     parts = {}
     for a, b, n in segs:
+        far = outer(a, b, n) + OUT
         back, k = inner(a, b, n) + SET_BACK + 0.02, max(1, math.ceil(np.hypot(*(b - a)) / 3))
         for i in range(k):
             c, d = a + (b - a) * i / k, a + (b - a) * (i + 1) / k
             h = np.asarray(gf.height([c[0], d[0]], [c[1], d[1]]), float)
-            y = round(ceiling(quad(c + 0.35 * n, d + 0.35 * n, n, 0, 0.6, 0), float(np.nanmax(h)) if np.isfinite(h).any() else g_hi), 1)
-            r = quad(c, d, n, back, 0.02, SIDE).intersection(zone).union(quad(c, d, n, 0.05, OUT, SIDE))
+            y = round(ceiling(quad(c + (far + 0.05) * n, d + (far + 0.05) * n, n, 0, 0.6, 0), float(np.nanmax(h)) if np.isfinite(h).any() else g_hi), 1)
+            r = quad(c, d, n, back, 0.02, SIDE).intersection(zone).union(quad(c, d, n, 0.05, far, SIDE))
             parts.setdefault(y, []).append(r)
     for y in sorted(parts):                                  # no steps lower than half a storey
         low = next((v for v in sorted(parts) if v < y and y - v < STOREY / 2), None)
@@ -310,6 +319,20 @@ def cut_of(row, sides, gf):
         done = done.union(r)
         if not r.is_empty:
             out.append((r, y))
+    for p in B.polys(s.difference(done.buffer(0.01)).intersection(zone).buffer(-0.01).buffer(0.01)):       # a wedge or stub left at the end of a front
+        x0, z0, x1, z1 = p.bounds                            # where the side wall runs at a slant: it would stand in the pavement
+        if p.area < STUB and max(x1 - x0, z1 - z0) < 2.5 and p.intersection(street).area > 0.3 * p.area and p.distance(done) < 0.05:
+            i = min(range(len(out)), key=lambda i: (out[i][0].distance(p) > 0.05, -out[i][0].buffer(0.05).intersection(p).area))
+            grown = p.buffer(0.05, join_style="mitre").intersection(s.buffer(OUT, join_style="mitre")).difference(shapely.union_all([q for j, (q, _) in enumerate(out) if j != i] or [Polygon()]))
+            out[i] = (shapely.union_all([out[i][0], grown]).buffer(0.02, join_style="mitre").buffer(-0.02, join_style="mitre"), out[i][1])
+            done = done.union(out[i][0])
+    for i in range(len(out) - 1, -1, -1):                    # a lower ceiling all round inside a higher one is no step: it takes the higher one
+        whole = shapely.union_all([Polygon(p.exterior) for p in B.polys(out[i][0])] or [Polygon()])
+        if whole.area - out[i][0].area > 0.01:
+            out[:i] = [(q.difference(whole).buffer(0), v) for q, v in out[:i]]
+            out[i] = (whole, out[i][1])
+            done = done.union(whole)
+    out = [(q, v) for q, v in out if q.area > 0.05]
     core = s.intersection(done)
     return {"section": s, "parts": out, "ground": g_hi, "core": core, "pave": core.difference(street), "paver": _paver(core), "share": 1 - core.area / s.area, "T": T}
 
@@ -403,7 +426,10 @@ def apply(row, T, cut=True):
         a1, c1 = np.array([x0, t, z0]), np.array([x1, t, z1])
         out += [np.array([a, a1, c1]), np.array([a, c1, c])]
     for plan, top in parts:                                  # the underside of the upper floors, facing down
-        out += [np.array([[x, top, z] for x, z in tri]) for tri in B.triangulate(B.slice_at(T, top + 0.01).intersection(plan))]
+        sec, half = B.slice_at(T, top + 0.01), 0.5 * shape(row["footprint_geometry"]).buffer(0).area
+        if sec.area < half:                                  # a survey mesh that is not closed at this height: its next whole section above
+            sec = next((c for k in range(1, 13) for c in [B.slice_at(T, top + k / 4).buffer(0)] if c.area > half), sec)
+        out += [np.array([[x, top, z] for x, z in tri]) for tri in B.triangulate(sec.intersection(plan))]
     return np.array(out)
 
 
@@ -519,7 +545,7 @@ def _build(job):
         out["move"] = b["move"] = mv
         after = moved(bid, before)
         street = _street(before.buffer(6), (1, 2, 6))
-        core = before.difference(after)
+        core = before.difference(after).buffer(-0.05, join_style="mitre").buffer(0.05, join_style="mitre")      # not the hairlines along walls that stayed
         pave.append(core.difference(street).buffer(-0.02, join_style="mitre").buffer(0.02, join_style="mitre"))
         # The paving runs on under the moved wall: the ground tool lets its edge fall to the ground beneath, which must happen indoors.
         pave.append(core.buffer(UNDER, join_style="mitre").intersection(after).difference(street))

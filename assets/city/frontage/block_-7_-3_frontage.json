@@ -3647,7 +3647,7 @@
    "fascia_depth": 0.06,
    "from": 6.6,
    "gag": null,
-   "ground": 3.98,
+   "ground": 3.981,
    "hours": [
     10.12,
     21.75
@@ -3723,7 +3723,7 @@
    "fascia_depth": 0.06,
    "from": 11.6,
    "gag": 1,
-   "ground": 3.98,
+   "ground": 3.981,
    "hours": [
     9.62,
     21.25
@@ -4136,8 +4136,7 @@
    "kerb": 2.19,
    "kind": "wall",
    "nodes": {
-    "front": "B330361655801063C0_S_00_wall",
-    "survey": "B330361655801063C0_S_00_survey"
+    "front": "B330361655801063C0_S_00_wall"
    },
    "notes": [],
    "panel": {
@@ -4161,54 +4160,11 @@
     "w": 0.045
    },
    "side": "B330361655801063C0:S",
-   "survey": [
-    {
-     "bay": "B330361655801063C0_S_00",
-     "bay_kind": "wall",
-     "cells": 24,
-     "cover_box": {
-      "u": [
-       -0.02,
-       0.07
-      ],
-      "v": [
-       2.18,
-       3.42
-      ],
-      "w": [
-       -0.01,
-       0.96
-      ]
-     },
-     "cover_tris": 10,
-     "kind": "blade",
-     "owner": "B330361655801063C0_S_01",
-     "reason": "",
-     "side": "B330361655801063C0:S",
-     "size_m": [
-      0.05,
-      1.2,
-      0.94
-     ],
-     "u": [
-      0.0,
-      0.05
-     ],
-     "v": [
-      2.2,
-      3.4
-     ],
-     "w": [
-      0.0,
-      0.94
-     ]
-    }
-   ],
    "to": 1.8,
    "tris": {
     "front": 10,
     "goods": 0,
-    "sign": 10
+    "sign": 0
    },
    "wall_offset": 0.0
   },
@@ -4402,11 +4358,11 @@
   },
   {
    "detail": "poster",
-   "from": 0.6,
-   "ground": 3.763,
+   "from": 0.04,
+   "ground": 3.774,
    "id": "B330521655701063C0_E_00",
    "index": 0,
-   "kerb": 1.71,
+   "kerb": 1.72,
    "kind": "wall",
    "nodes": {
     "front": "B330521655701063C0_E_00_wall"
@@ -4423,8 +4379,8 @@
      264
     ],
     "u": [
-     0.8,
-     7.8
+     0.24,
+     7.24
     ],
     "v": [
      0.5,
@@ -4433,7 +4389,7 @@
     "w": 0.278
    },
    "side": "B330521655701063C0:E",
-   "to": 8.0,
+   "to": 7.44,
    "tris": {
     "front": 10,
     "goods": 0,
@@ -4442,8 +4398,8 @@
    "wall_offset": 0.233
   },
   {
-   "from": 8.0,
-   "ground": 3.829,
+   "from": 7.44,
+   "ground": 3.831,
    "id": "B330521655701063C0_E_01",
    "index": 1,
    "kerb": 1.77,
@@ -4451,7 +4407,7 @@
    "nodes": {},
    "notes": [],
    "side": "B330521655701063C0:E",
-   "to": 14.0,
+   "to": 13.44,
    "tris": {
     "front": 0,
     "goods": 0,
@@ -4460,11 +4416,11 @@
    "wall_offset": -0.0
   },
   {
-   "from": 14.0,
+   "from": 13.44,
    "ground": 3.84,
    "id": "B330521655701063C0_E_02",
    "index": 2,
-   "kerb": 1.87,
+   "kerb": 1.88,
    "kind": "stair",
    "nodes": {
     "front": "B330521655701063C0_E_02_stair"
@@ -4481,8 +4437,8 @@
      267
     ],
     "u": [
-     14.07,
-     15.33
+     13.51,
+     14.77
     ],
     "v": [
      0.12,
@@ -4491,7 +4447,7 @@
     "w": 0.045
    },
    "side": "B330521655701063C0:E",
-   "to": 15.4,
+   "to": 14.84,
    "tris": {
     "front": 34,
     "goods": 0,
@@ -4500,16 +4456,16 @@
    "wall_offset": -0.0
   },
   {
-   "from": 15.4,
+   "from": 14.84,
    "ground": 3.837,
    "id": "B330521655701063C0_E_03",
    "index": 3,
-   "kerb": 1.87,
+   "kerb": 1.88,
    "kind": "wall",
    "nodes": {},
    "notes": [],
    "side": "B330521655701063C0:E",
-   "to": 21.0,
+   "to": 20.44,
    "tris": {
     "front": 0,
     "goods": 0,
@@ -5709,33 +5665,6 @@
      0.0,
      0.37
     ]
-   },
-   {
-    "bay": "B330361655801063C0_S_00",
-    "bay_kind": "wall",
-    "cells": 24,
-    "id": "B330361655801063C0:S#23",
-    "kind": "blade",
-    "owner": "B330361655801063C0_S_01",
-    "reason": "",
-    "side": "B330361655801063C0:S",
-    "size_m": [
-     0.05,
-     1.2,
-     0.94
-    ],
-    "u": [
-     0.0,
-     0.05
-    ],
-    "v": [
-     2.2,
-     3.4
-    ],
-    "w": [
-     0.0,
-     0.94
-    ]
    }
   ],
   "listed_not_covered": [
@@ -6067,7 +5996,7 @@
     "bay": "B330361655801063C0_S_01",
     "bay_kind": "shop",
     "cells": 4245,
-    "id": "B330361655801063C0:S#24",
+    "id": "B330361655801063C0:S#23",
     "kind": "large",
     "owner": "B330361655801063C0_S_01",
     "reason": "wider than a sign or an air conditioner",
@@ -6094,7 +6023,7 @@
     "bay": "B330521655701063C0_S_02",
     "bay_kind": "shop",
     "cells": 8784,
-    "id": "B330521655701063C0:S#25",
+    "id": "B330521655701063C0:S#24",
     "kind": "large",
     "owner": "B330521655701063C0_S_02",
     "reason": "wider than a sign or an air conditioner",
@@ -6121,7 +6050,7 @@
     "bay": "B330581659002063C0_E_00",
     "bay_kind": "garage",
     "cells": 6406,
-    "id": "B330581659002063C0:E#26",
+    "id": "B330581659002063C0:E#25",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -6148,7 +6077,7 @@
     "bay": "B330581659002063C0_E_01",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:E#27",
+    "id": "B330581659002063C0:E#26",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6175,7 +6104,7 @@
     "bay": "B330581659002063C0_E_01",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:E#28",
+    "id": "B330581659002063C0:E#27",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6202,7 +6131,7 @@
     "bay": "B330581659002063C0_E_01",
     "bay_kind": "wall",
     "cells": 1914,
-    "id": "B330581659002063C0:E#29",
+    "id": "B330581659002063C0:E#28",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6229,7 +6158,7 @@
     "bay": "B330581659002063C0_E_01",
     "bay_kind": "wall",
     "cells": 2178,
-    "id": "B330581659002063C0:E#30",
+    "id": "B330581659002063C0:E#29",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -6256,7 +6185,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 2046,
-    "id": "B330581659002063C0:N#31",
+    "id": "B330581659002063C0:N#30",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6283,7 +6212,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:N#32",
+    "id": "B330581659002063C0:N#31",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6310,7 +6239,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 1980,
-    "id": "B330581659002063C0:N#33",
+    "id": "B330581659002063C0:N#32",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6337,7 +6266,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:N#34",
+    "id": "B330581659002063C0:N#33",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6364,7 +6293,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:N#35",
+    "id": "B330581659002063C0:N#34",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6391,7 +6320,7 @@
     "bay": "B330581659002063C0_N_00",
     "bay_kind": "wall",
     "cells": 66,
-    "id": "B330581659002063C0:N#36",
+    "id": "B330581659002063C0:N#35",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6418,7 +6347,7 @@
     "bay": "B330581659002063C0_N_01",
     "bay_kind": "lobby",
     "cells": 66,
-    "id": "B330581659002063C0:N#37",
+    "id": "B330581659002063C0:N#36",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6445,7 +6374,7 @@
     "bay": "B330581659002063C0_N_01",
     "bay_kind": "lobby",
     "cells": 66,
-    "id": "B330581659002063C0:N#38",
+    "id": "B330581659002063C0:N#37",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6472,7 +6401,7 @@
     "bay": "B330581659002063C0_N_01",
     "bay_kind": "lobby",
     "cells": 2178,
-    "id": "B330581659002063C0:N#39",
+    "id": "B330581659002063C0:N#38",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -6499,7 +6428,7 @@
     "bay": "B330581659002063C0_N_01",
     "bay_kind": "lobby",
     "cells": 792,
-    "id": "B330581659002063C0:N#40",
+    "id": "B330581659002063C0:N#39",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -6526,6 +6455,6 @@
  },
  "triangles": {
   "shops": 3256,
-  "signs": 574
+  "signs": 564
  }
 }

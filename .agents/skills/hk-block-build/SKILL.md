@@ -27,7 +27,8 @@ The stage 1 ground must exist for the block (`assets/city/ground/`). If it doesn
 6. Never print an API key or token. Test only that it is set: `[ -n "$GOOGLE_MAPS_API_KEY" ]`. Never use `zsh -x` or `set -x`: tracing prints the keys in `~/.zshenv`.
 7. Workers do not commit, push, stash or switch branches, don't delete files they didn't create, and stop only programs they started. At most two Godot programs at once. Keep commands under two minutes; run independent ones in parallel.
 8. Real shop names seen in photos stay out of every committed file, notes and evidence included. Write "red joss-paper shop", not its name.
-9. Put scratch files in a folder of your own (`<scratchpad>/<block>/`). Other agents share the scratchpad and will overwrite `one.sh`.
+9. **Never let a wall cross a pavement**: not between columns, not from a column to the shops, not at the end of an overhang. Columns stay, the space between them stays open, and the player can walk through. See [hk-open-pavements](../hk-open-pavements/SKILL.md).
+10. Put scratch files in a folder of your own (`<scratchpad>/<block>/`). Other agents share the scratchpad and will overwrite `one.sh`.
 
 ## Setup
 
@@ -53,7 +54,7 @@ Times to expect: shells 3 s, check 10 to 40 s, frontage 5 s, import 20 s, assemb
 "$PY" tools/city/check_shells.py block_-7_-2 --dir /some/scratch/folder
 ```
 
-`--out` is a trial: it leaves the game's files alone. Always do a trial first. The builder keeps the survey mesh's exact shape, cuts whole window cells into the flat walls, carries walls down to the pavement, and writes the shell, its collision, one socket per street side and a facts file.
+`--out` is a trial: it leaves the game's files alone. Always do a trial first. The builder keeps the survey mesh's exact shape, cuts whole window cells into the flat walls, carries walls down to the pavement (never across a walkway under a building), and writes the shell, its collision, one socket per street side and a facts file.
 
 Read every line of the check:
 

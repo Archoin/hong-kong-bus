@@ -72,6 +72,7 @@ CARRY = 6.0          # a wall is carried down to the ground at most this far, m 
 PLINTH = 1.0         # a wall no higher than this holds no shop, m
 OPEN_FOOT = 0.6      # a wall foot this far above the pavement, with a wall of the building behind it, is an overhang, m
 WALK_UNDER = 2.2     # an overhang this high can be walked under: an arcade, whose shop wall may stand further back, m
+RAISED = 1.0         # a wall that ends this far above both the ground and the survey's own base is open below, not cut short on a slope, m
 ARCADE = 6.0         # depth behind such an overhang within which that wall is looked for, m
 SIDE_LINE = 3.0       # walls facing one way within this depth of each other are one street side (a stepped front), m
 STREET_REACH = 4.0   # a wall faces the street if pavement or road lies this close in front, m
@@ -486,6 +487,10 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
         body = fp
     body = body.difference(cw)
     low = []
+    for p, y in passages(gf, T, body, ground_floors._street(fp.buffer(1), (1, 2, 6))):       # people walk under here
+        if y < min(y_full - 0.1, top) - 0.1:
+            low += [(c, y, min(y_full - 0.1, top)) for c in convex_pieces(p)]
+        body = body.difference(p)
     for plan, y in ground_floors.ceilings(bid):    # a ground floor set back: open below the ceiling
         if y < min(y_full - 0.1, top) - 0.1:
             low += [(p, y, min(y_full - 0.1, top)) for p in convex_pieces(body.intersection(plan))]
@@ -494,19 +499,100 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
     return low + ([(p, y_full, top) for p in convex_pieces(fp)] if top > y_full + 0.1 else [])   # a building under 5.1 m has no upper part
 
 
+def wall_lines(T, gf, h):
+    """Where the walls T stand h above the ground, as lines in plan."""
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    T = T[np.abs(n[:, 1]) < 0.5 * np.linalg.norm(n, axis=1)]
+    H = T[..., 1] - np.asarray(gf.height(T[..., 0].ravel(), T[..., 2].ravel()), float).reshape(-1, 3) - h
+    out = []
+    for t, v in zip(T, H):
+        q = [(t[i] + v[i] / (v[i] - v[j]) * (t[j] - t[i]))[[0, 2]] for i, j in ((0, 1), (1, 2), (2, 0)) if (v[i] < 0) != (v[j] < 0) and np.isfinite(v[i] + v[j])]
+        if len(q) == 2:
+            out.append(LineString(q))
+    return unary_union(out) if out else LineString()
+
+
+def passages(gf, T, body, street, cell=4.0):
+    """[(plan, height of the ceiling)] of the mapped street under upper floors where the survey is open at walking height."""
+    clean = lambda g: unary_union([p for p in polys(shapely.set_precision(g.buffer(0), 0.001)) if p.area > 1e-4] or [Polygon()])      # sections and the street meet edge on edge
+    body, street = clean(body), clean(street)
+    near = clean(body.intersection(street.buffer(1.0)))
+    if near.area < 0.3:
+        return []
+    cuts, found = {}, []
+
+    def at(y):
+        y = round(float(y), 1)
+        if y not in cuts:
+            cuts[y] = clean(slice_at(T, y))
+        return cuts[y]
+    x0, z0, x1, z1 = near.bounds
+    for x in np.arange(x0, x1, cell):
+        for z in np.arange(z0, z1, cell):
+            part = clean(near.intersection(box(x, z, x + cell, z + cell)))
+            if part.area < 0.05:
+                continue
+            c = shapely.get_coordinates(part)
+            h = np.asarray(gf.height(c[:, 0], c[:, 1]), float)
+            if np.isnan(h).all():
+                continue
+            lo, hi = np.nanmin(h), np.nanmax(h)
+            free = clean(part.difference(unary_union([at(y) for y in np.arange(lo + 0.5, hi + WALK_UNDER, 0.4)]).buffer(0.02)))
+            if free.area > 0.05:
+                over = next((y for y in np.arange(hi + WALK_UNDER, hi + 9, 0.2) if at(y).intersection(free).area > 0.3 * free.area), math.inf)      # or nothing above it
+                found.append((free, round(float(over), 1)))
+    if not found:
+        return []
+    lines, out = wall_lines(T, gf, 1.3).buffer(0.12), []
+    for p in polys(unary_union([f.buffer(0.01) for f, _ in found]).buffer(-0.1, join_style="mitre").buffer(0.1, join_style="mitre")):
+        # Free on some side, or the survey mesh is only broken here and a wall that is seen would not stop anybody.
+        if p.area > 0.3 and p.intersection(street).area > 0.1 and p.buffer(0.05).exterior.difference(lines).length > 0.8:
+            q = clean(p.intersection(body))
+            for f, y in sorted(found, key=lambda v: v[1]):       # each stretch under its own ceiling: a street climbs
+                part = clean(q.intersection(f.buffer(0.02, join_style="mitre")))
+                q = clean(q.difference(part))
+                if part.area > 1e-3:
+                    out.append((part, y))
+            if not q.is_empty:                                   # a hairline left between two stretches
+                out.append((q, max(v for f, v in found if f.distance(p) < 0.1)))
+    return out
+
+
+def foot_at(piece, a):
+    """The lower edge of a wall piece at `a` along it."""
+    hit = piece.intersection(LineString([(a, -1e3), (a, 1e3)]))
+    return hit.bounds[1] if not hit.is_empty else np.nan
+
+
+def walkway(piece, al, gz, base, street, bare):
+    """Which columns of a street-storey piece people walk under: the survey has nothing below it although the building itself goes down
+    further, and somewhere along the opening there is headroom over the mapped street (street[i]). The side of an arcade or of an
+    overhanging floor crosses the pavement; carried down to the ground it would wall the pavement off (owner, 2026-12-23). With less headroom
+    only what hangs free counts (bare[i]: nothing solid beside it at walking height): a sign, a canopy, the side of an outdoor stair."""
+    n = len(al) - 1
+    foot = np.array([min(foot_at(piece, al[i] + 1e-4), foot_at(piece, al[i + 1] - 1e-4)) for i in range(n)])
+    room = foot - np.maximum(gz[:-1], gz[1:])
+    up = np.nan_to_num(np.minimum(room, foot - base), nan=-1.0) > RAISED
+    out = np.zeros(n, bool)
+    i = 0
+    while i < n:
+        j = i
+        while j < n and up[j]:
+            j += 1
+        out[i:j] = any(room[k] > WALK_UNDER and street[k] for k in range(i, j))      # the whole opening, also where a slope leaves less room
+        i = j + 1
+    return out | (np.asarray(street, bool) & np.asarray(bare, bool) & (np.nan_to_num(room, nan=-1.0) > OPEN_FOOT) & (np.nan_to_num(foot, nan=-1e3) - base > RAISED))
+
+
 def skirt(piece, al, gz, base, road, under):
     """The wall carried from the lower edge of a street-storey piece down to 0.5 m below the ground, column by column,
     so a sloping edge or sloping street leaves no gap and no wall the survey does not have. Never more than CARRY m,
     never over a carriageway (road[i]: the wall stands more than 0.3 m inside it: that overhang is as surveyed), and
     not where another wall of the building already stands below the piece (under(i, y))."""
-    def top(a):
-        hit = piece.intersection(LineString([(a, -1e3), (a, 1e3)]))
-        return hit.bounds[1] if not hit.is_empty else np.nan
-
     gz = np.where(np.isnan(gz), base, gz)
     quads = []
     for i in range(len(al) - 1):
-        t0, t1 = top(al[i] + 1e-4), top(al[i + 1] - 1e-4)      # just inside the column: the edge may step at a door jamb
+        t0, t1 = foot_at(piece, al[i] + 1e-4), foot_at(piece, al[i + 1] - 1e-4)      # just inside the column: the edge may step at a door jamb
         if np.isnan(t0) or np.isnan(t1) or min(t0 - gz[i], t1 - gz[i + 1]) > CARRY or road[i] or road[i + 1] or under(i, min(t0, t1) - 0.3):
             continue
         b0, b1 = min(gz[i], t0) - 0.5, min(gz[i + 1], t1) - 0.5
@@ -592,6 +678,15 @@ def build(block: str, out_dir: Path):
                     return True
             return False
 
+        plans = {}
+
+        def hangs(xz, m, y):
+            """Nothing of the building is solid within 0.3 m of plan point xz at walking height over the ground y."""
+            y = round(float(y) + 1.3, 1)
+            if y not in plans:
+                plans[y] = slice_at(T, y).buffer(0)
+            return plans[y].area > 5 and not any(plans[y].contains(Point(*(xz + o * m[[0, 2]]))) for o in (-0.3, 0.3))
+
         def emit(mat, tri2, pl, uvf, uv2, rgba):
             if not len(tri2):
                 return
@@ -642,6 +737,8 @@ def build(block: str, out_dir: Path):
                 if cells:
                     break
 
+        mapped = ground_floors._street(fp[bid].buffer(2), (1, 2, 6))
+        shapely.prepare(mapped)
         opened = [(strip.buffer(-0.06), c) for strip, c in ground_floors.ceilings(bid)]
         for k, (poly, pl) in enumerate(walls):
             u, m, d = pl[:3]
@@ -673,6 +770,9 @@ def build(block: str, out_dir: Path):
                     gz = np.asarray(gf.height(*np.array([at(a, 0.5) for a in al]).T), float)
                     if np.isnan(gz).all():
                         gz = np.full(len(al), base)
+                    mids = np.array([at((a + b) / 2, 0) for a, b in zip(al[:-1], al[1:])]).reshape(-1, 2)
+                    street_at = shapely.contains_xy(mapped, mids[:, 0], mids[:, 1])
+                    walk = walkway(q, al, gz, base, street_at, [s and hangs(xz, m, y) for s, xz, y in zip(street_at, mids, np.maximum(gz[:-1], gz[1:]))])
                     if q.area >= 1.0 and a1 - a0 >= 0.3:     # narrow facets of a curved front merge into one side; merge_sockets drops sides under 1 m
                         # A shop front stands where the street within reach in front is no more than STAND below its foot (a ramp or steps
                         # may rise towards it beyond the 0.5 m the skirt looks at).
@@ -681,13 +781,21 @@ def build(block: str, out_dir: Path):
                         if b0 < np.nanmax(gz) + STAND or (far and b0 < max(far) + STAND - 0.1):
                             # A plinth or kerb wall (nowhere 1 m above the ground at its foot) is a side only where a wall stands behind it.
                             plinth = poly.bounds[3] <= np.nanmax(gz) + PLINTH
-                            for x in socket(gf, nb, bid, pl, a0, a1, b0, g_top, top):
-                                sockets += backed(x, below) if plinth else [x]
+                            # No shop stands across a walkway: only where the shop wall runs behind the opening does the side go on.
+                            across = [walk[i] and not behind(k, at((al[i] + al[i + 1]) / 2, 0), m, max(gz[i], gz[i + 1]) + 1.0, ARCADE) for i in range(len(walk))]
+                            ends = [0] + [i for i in range(1, len(across)) if across[i] != across[i - 1]] + [len(across)]
+                            for e0, e1 in zip(ends[:-1], ends[1:]):
+                                if across[e0]:
+                                    continue
+                                for x in socket(gf, nb, bid, pl, a0 if e0 == 0 else al[e0], a1 if e1 == len(across) else al[e1], b0, g_top, top):
+                                    sockets += backed(x, below) if plinth else [x]
                     if b0 < np.nanmax(gz) + STAND and q.area >= 1.0:   # the wall stands on the ground (not a survey sliver): carry it below the pavement
                         wp = np.array([at(a, 0) for a in al])
                         road = np.nan_to_num(np.asarray(gf.kerb_dist(wp[:, 0], wp[:, 1]), float)) < -0.3
 
-                        def under(i, y, k=k, m=m, at=at, al=al, gz=gz, wp=wp):
+                        def under(i, y, k=k, m=m, at=at, al=al, gz=gz, wp=wp, walk=walk):
+                            if walk[i]:
+                                return True
                             # On a leaning wall the plane at height y is not where it is at g_top: another wall that stands there
                             # and reaches the ground, at both ends of the column, also makes a skirt needless.
                             def carried(j):
