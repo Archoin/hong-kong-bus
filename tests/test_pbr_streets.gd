@@ -68,10 +68,8 @@ func run():
 	# Buildings belong to the building layer, not the street kit (docs/CITY_BLOCK_GUIDELINE.md).
 	for piece in ["Hollywood_Shops", "ManMo_Hall"]:
 		check(streets.find_child(piece, true, false) == null, "Building in the street kit: " + piece)
-	var paint := streets.find_children("Paint_*","MeshInstance3D",true,false)
-	check(not paint.is_empty(), "Missing draped paint")
-	for stripe in paint:
-		check(stripe.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, "Road paint casts shadows")
+	# Kerbs and painted lines belong to the ground tiles (assets/city/ground), not the street kit.
+	check(streets.find_children("Paint_*","MeshInstance3D",true,false).is_empty(), "Road paint in the street kit")
 	check(streets.find_children("*","CollisionObject3D",true,false).is_empty(), "Decoration changed driving collisions")
 	modes.set_mode("classic")
 	check(wires.multimesh == original and original.instance_count == 2, "Lost Classic wires")
@@ -79,7 +77,7 @@ func run():
 	modes.set_mode("pbr")
 	check(wires.multimesh.instance_count == (1 if gpu else 2), "Unexpected wire count on re-entry")
 	check(streets == modes._streets and streets.visible, "Street kit duplicated on mode switch")
-	print("PBR_STREETS: ",bays.size()," stops, ",paint.size()," paint tiles, ",failures," failures")
+	print("PBR_STREETS: ",bays.size()," stops, ",failures," failures")
 	world.queue_free()
 	await process_frame
 	quit(1 if failures else 0)

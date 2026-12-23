@@ -23,6 +23,7 @@ const FACADE_KIT_NAMES := [
 	"curtain_wall_spandrel",
 	"red_brick",
 ]
+const CityGround := preload("res://scripts/city_ground.gd")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
 const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
 const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
@@ -499,9 +500,13 @@ func _convert(node: GeometryInstance3D):
 		else:
 			node.material_override = _pbr_from(node.multimesh.mesh.surface_get_material(0) if node.multimesh and node.multimesh.mesh else null, 0.75)
 		return
-	if node is MeshInstance3D and name.begins_with("Surface_terrain_") and node.has_meta("ortho"):
-		_converted[node.get_instance_id()] = {"override":node.material_override}
-		node.material_override = _ortho_material(String(node.get_meta("ortho")))
+	if node is MeshInstance3D and node.has_meta("ground_surface"): # scripts/city_ground.gd
+		var plain: Array = []
+		for i in node.mesh.get_surface_count():
+			var own: Material = node.get_surface_override_material(i)
+			plain.append(own)
+			node.set_surface_override_material(i,_ground_material(own.resource_name))
+		_converted[node.get_instance_id()] = {"surfaces":plain}
 		return
 	if node is MeshInstance3D and name.begins_with("Surface_"):
 		var key := name.trim_prefix("Surface_")
@@ -531,21 +536,19 @@ func _convert(node: GeometryInstance3D):
 				changed = true
 		if changed: _converted[node.get_instance_id()] = {"surfaces":saved}
 
-# Survey orthophoto (about 18 cm/px) draped on the bare-earth ground: real park
-# lawns, hillside woodland, pitches and plazas wherever roads don't cover it.
-var _orthos := {}
-func _ortho_material(path: String) -> Material:
-	if _orthos.has(path): return _orthos[path]
+# Ground tiles: the same plain colours as the classic look, in the shader that takes rain and night light.
+# No scanned textures and no aerial photo; the clean materials will replace these (TODO.md).
+func _ground_material(key: String) -> Material:
+	if _surfaces.has("ground:"+key): return _surfaces["ground:"+key]
+	var spec: Array = CityGround.SURFACES.get(key, CityGround.SURFACES["survey_ground"])
 	var m := ShaderMaterial.new()
 	m.shader = SURFACE_SHADER
-	m.set_shader_parameter("pattern", 3)
-	m.set_shader_parameter("albedo", Color(0.3, 0.3, 0.28))
-	m.set_shader_parameter("roughness", 0.95)
-	m.set_shader_parameter("use_ortho", true)
-	m.set_shader_parameter("ortho", load(path))
-	_ground_maps(m)
-	_orthos[path] = m
-	_surfaces["ortho:"+path] = m # receives wet updates with the other surfaces
+	m.resource_name = key
+	m.set_shader_parameter("albedo", spec[0])
+	m.set_shader_parameter("roughness", spec[1])
+	m.set_shader_parameter("metallic", 1.0 if key == "rail_galvanised" else 0.0)
+	m.set_shader_parameter("pattern", 8 if key == "survey_ground" else 0)
+	_surfaces["ground:"+key] = m # receives wet updates with the other surfaces
 	return m
 
 func _is_survey_block(node: Node) -> bool:

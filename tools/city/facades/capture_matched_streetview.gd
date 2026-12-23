@@ -12,8 +12,7 @@ extends SceneTree
 #     --script tools/city/facades/capture_matched_streetview.gd -- block_-1_1 \
 #     [--manifest path/to/streetview_shots.json] [--out streetview_matched] [--no-mute]
 #     [--csdi-roads assets/city/csdi_roads/<block>_csdi_roads.obj]  legacy overlay, comparison only
-#     [--legacy-ground]      use the old per-block survey ground OBJ instead of assets/city/ground/
-#     [--ground-radius N]    ground tiles around the focus tile, in tiles (default 2 = 5 x 5)
+#     [--ground-radius N]    ignored since 2026-12-23: the scene holds every ground tile
 #     [--hide-target-block]  streets-only: hide legacy road meshes AND the block's buildings
 #     [--survey-streets]     hide legacy road meshes, keep buildings (compare with Street View)
 #     [--extra-shells DIR]   also show the trial shells in DIR (build_shells.py --out), blocks the game does not have yet
@@ -22,7 +21,6 @@ extends SceneTree
 
 const D = preload("res://scripts/district.gd")
 const RenderModesScript = preload("res://scripts/render_modes.gd")
-const TerrainOverrideHelper = preload("res://tools/city/facades/terrain_override_helper.gd")
 
 const ORIGIN_LAT := 22.2858
 const ORIGIN_LON := 114.1515
@@ -75,8 +73,6 @@ func run_capture():
 	var survey_streets := false
 	var extra_hidden: Array[String] = []
 	var csdi_obj_path := ""
-	var ground_radius := 2
-	var legacy_ground := false
 	var extra_shells := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
@@ -91,11 +87,7 @@ func run_capture():
 			csdi_obj_path = args[i + 1]
 			i += 2
 		elif args[i] == "--ground-radius" and i + 1 < args.size():
-			ground_radius = maxi(0, int(args[i + 1]))
 			i += 2
-		elif args[i] == "--legacy-ground":
-			legacy_ground = true
-			i += 1
 		elif args[i] == "--hide-target-block":
 			hide_target = true
 			i += 1
@@ -201,14 +193,6 @@ func run_capture():
 			if mnm.begins_with("Detail_") or mnm.begins_with("Surface_"):
 				mmi.visible = false
 				hidden_legacy += 1
-		# Also hide legacy RetainingWalls container if it's a Node3D
-		var rw := world.get_node_or_null("RetainingWalls")
-		if rw != null:
-			rw.visible = false
-		if legacy_ground:
-			TerrainOverrideHelper.apply_survey_ground(world, block_name)
-		else:
-			TerrainOverrideHelper.apply_survey_ground_tiles(world, block_name, ground_radius)
 		print("MUTED_TERRAIN_CLAY hidden_legacy=", hidden_legacy)
 	for child in blocks.get_children():
 		if str(child.name) in extra_hidden:

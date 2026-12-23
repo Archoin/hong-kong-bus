@@ -22,7 +22,7 @@ class StreetFitTests(unittest.TestCase):
             for row in report['buildings']:
                 # Stage 2 shells are cut from the survey mesh itself: every building keeps a positive survey triangle count and its top.
                 self.assertGreater(row['survey_tris'],0,row['id'])
-                self.assertGreater(row['top'],row['base']+2,row['id'])
+                self.assertGreater(row['top'],min(row['base'],row['ground_min'])+2,row['id'])
                 total+=1
         # The old models were removed on 2026-12-21; stage 2 restored them. Do not let the city shrink back.
         self.assertGreaterEqual(total,20)

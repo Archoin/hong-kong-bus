@@ -8,7 +8,7 @@ surveyed trench to a metre:
   plan  (run after import_map.py): replaces the OSM ramp edges in district.json
         by two directional carriageways through the tunnel, flagged "underpass",
         and writes the cross-section plan to assets/map_data/underpass.json.
-  finish(graded, d) (called by grade_roads.py once the street surface is graded):
+  finish(graded, d) (called by road_heights.py once the street surface is known):
         fits the floor profile to the graded street at both ends, sets the
         underpass node heights and lists the height-grid posts the collider
         must leave open (build_city.gd builds the structure itself).

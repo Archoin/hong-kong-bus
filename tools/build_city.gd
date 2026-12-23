@@ -1,5 +1,9 @@
 extends SceneTree
-# Authored OSM-derived district builder. Run with a renderer, not --headless.
+# Bakes scenes/district.tscn: harbour, lamps, tram rails, flyovers, underpass, stops and region walls.
+# Run with a renderer, not --headless.
+# The land, roads, pavements, kerbs, road paint and retaining walls are NOT here: they are the surveyed tiles in
+# assets/city/ground/, which scripts/city_ground.gd puts in the scene. This tool writes what that script needs:
+# the tiles' collision, and the tiles the underpass ramps are cut out of. Run tools/city/road_heights.py first.
 const D = preload("res://scripts/district.gd")
 var city: Node3D
 var solid: StaticBody3D
@@ -17,10 +21,8 @@ var grid_nx := 0
 var grid_nz := 0
 var grid_origin := Vector2.ZERO
 var region := PackedVector2Array()
-var terrain_nodes: Array = []
-var wall_cells := {} # grid cells replaced by retaining walls (tools/city/grade_roads.py)
-var wall_faces := PackedVector3Array()
-const WALL_COLOURS := {"rubble":"6b675f","concrete":"9a978f"}
+const CELL := 0.5 # spacing of tools/cache/ground_heights.bin (tools/city/road_heights.py)
+const GROUND := "res://assets/city/ground"
 # Pedder Street Underpass (tools/city/underpass.py): built as its own structure.
 var up := {}
 var up_c:Array[Vector2]=[]
@@ -34,6 +36,9 @@ const UP_CUT_WALL:="9a978f"
 const UP_TILE:="d6d2c4"
 const UP_CEILING:="8b9993"
 const UP_LIGHT:="fff1c8"
+const UP_TRIM:=2.5 # the tiles are trimmed this far beside the ramps; _up_lip() fills the strip at street level
+const UP_TRIM_PORTAL:=4.0 # and this far past each portal (both as RAMP_PAD_M, PORTAL_PAD_M in road_heights.py)
+var up_trim:Array[PackedVector2Array]=[]
 const UP_MEDIAN_IN:=12.0 # median barrier starts this far inside each ramp mouth
 const PALETTE = ["b3b5a7","a9bcae","d2c4a9","b8aba2","95acac","c7b9aa","aeb3a9","c4baa7"]
 const SHOPS = ["永樂海味","好運茶餐廳","德記藥房","陳記燒臘","華昌辦館","生記粥品","同發五金","新記麵家","恆生找換","美香餅家","永安參茸","合興茶莊"]
@@ -130,9 +135,7 @@ func strip(a:Vector3,b:Vector3,width:float,color:String,lift:=.03):
 		for c in corners:poly.append(Vector2(c.x,c.z))
 		drape(color,poly,lift)
 
-# Overlays are cut along the terrain mesh's own 2m cells and diagonals, so every
-# layer lies exactly on the terrain plane plus its lift. Independently triangulated
-# layers drifted up to 0.5m apart on slopes and poked through the road.
+# Rails, stop bays and copings are cut along the 0.5 m height grid, so they lie on the drawn ground.
 func grid_height(i:int,j:int)->float:
 	return heights[clampi(j,0,grid_nz-1)*grid_nx+clampi(i,0,grid_nx-1)]
 
@@ -144,28 +147,26 @@ func drape(bucket:String,poly:PackedVector2Array,lift:float):
 	for q in poly:
 		lo=Vector2(minf(lo.x,q.x),minf(lo.y,q.y))
 		hi=Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
-	for i in range(int(floor((lo.x-x0)/2.0)),int(floor((hi.x-x0)/2.0))+1):
-		for j in range(int(floor((lo.y-z0)/2.0)),int(floor((hi.y-z0)/2.0))+1):
-			if wall_cells.has(Vector2i(i,j)):continue
-			var gx:=x0+i*2.0
-			var gz:=z0+j*2.0
+	for i in range(int(floor((lo.x-x0)/CELL)),int(floor((hi.x-x0)/CELL))+1):
+		for j in range(int(floor((lo.y-z0)/CELL)),int(floor((hi.y-z0)/CELL))+1):
+			var gx:=x0+i*CELL
+			var gz:=z0+j*CELL
 			var ha:=grid_height(i,j)
 			var hb:=grid_height(i+1,j)
 			var hc:=grid_height(i+1,j+1)
 			var hd:=grid_height(i,j+1)
 			var a:=Vector2(gx,gz)
-			var b:=Vector2(gx+2,gz)
-			var c:=Vector2(gx+2,gz+2)
-			var d:=Vector2(gx,gz+2)
-			# Same diagonal as terrain(): triangles (a,b,c) and (a,c,d).
+			var b:=Vector2(gx+CELL,gz)
+			var c:=Vector2(gx+CELL,gz+CELL)
+			var d:=Vector2(gx,gz+CELL)
 			for lower in [true,false]:
 				var tri:=PackedVector2Array([a,b,c]) if lower else PackedVector2Array([a,c,d])
-				for part:PackedVector2Array in cut_away(Geometry2D.intersect_polygons(poly,tri),Rect2(a,Vector2(2,2))):
+				for part:PackedVector2Array in cut_away(Geometry2D.intersect_polygons(poly,tri),Rect2(a,Vector2(CELL,CELL))):
 					if part.size()<3:continue
 					var verts:Array[Vector3]=[]
 					for q in part:
-						var u:=(q.x-gx)/2.0
-						var v:=(q.y-gz)/2.0
+						var u:=(q.x-gx)/CELL
+						var v:=(q.y-gz)/CELL
 						var y: float = ha+(hb-ha)*u+(hc-hb)*v if lower else ha+(hd-ha)*v+(hc-hd)*u
 						verts.append(Vector3(q.x,y+lift,q.y))
 					for k in range(1,verts.size()-1):
@@ -187,113 +188,8 @@ func shore_z(x:float)->float:
 		if x>=coast[i][0] and x<=coast[i+1][0]:return lerpf(coast[i][1],coast[i+1][1],(x-coast[i][0])/(coast[i+1][0]-coast[i][0]))
 	return coast[0][1] if x<coast[0][0] else coast[-1][1]
 
-func terrain():
-	# One ground mesh per survey sheet, cut on the same 2 m grid and diagonal as
-	# drape(), with UVs into that sheet's orthophoto. Sea cells are left open.
+func harbour():
 	var water:float=D.water_level()
-	var apron:=Geometry2D.offset_polygon(region,150)[0]
-	var ortho:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/ortho/ortho_index.json"))
-	for sheet in ortho.sheets:
-		var o:=Vector2(sheet.origin[0],sheet.origin[1])
-		var ua:=Vector2(sheet.u_axis[0],sheet.u_axis[1])
-		var va:=Vector2(sheet.v_axis[0],sheet.v_axis[1])
-		var tile:=PackedVector2Array([o,o+ua,o+ua+va,o+va])
-		var inverse:=Transform2D(ua,va,o).affine_inverse()
-		var lo:=Vector2(INF,INF)
-		var hi:=Vector2(-INF,-INF)
-		for q in tile:
-			lo=Vector2(minf(lo.x,q.x),minf(lo.y,q.y))
-			hi=Vector2(maxf(hi.x,q.x),maxf(hi.y,q.y))
-		var i0:=clampi(int(floor((lo.x-grid_origin.x)/2.0)),0,grid_nx-2)
-		var i1:=clampi(int(ceil((hi.x-grid_origin.x)/2.0)),0,grid_nx-2)
-		var j0:=clampi(int(floor((lo.y-grid_origin.y)/2.0)),0,grid_nz-2)
-		var j1:=clampi(int(ceil((hi.y-grid_origin.y)/2.0)),0,grid_nz-2)
-		var w:=i1-i0+2
-		var index:=PackedInt32Array()
-		index.resize(w*(j1-j0+2))
-		index.fill(-1)
-		var verts:=PackedVector3Array()
-		var normals:=PackedVector3Array()
-		var uvs:=PackedVector2Array()
-		var tris:=PackedInt32Array()
-		for j in range(j0,j1+1):
-			for i in range(i0,i1+1):
-				var centre:=grid_origin+Vector2(i*2+1,j*2+1)
-				if not Geometry2D.is_point_in_polygon(centre,tile):continue
-				if wall_cells.has(Vector2i(i,j)):continue
-				if not Geometry2D.is_point_in_polygon(centre,apron):continue
-				if maxf(maxf(grid_height(i,j),grid_height(i+1,j)),maxf(grid_height(i,j+1),grid_height(i+1,j+1)))<water+1.0:continue # survey sea surface sits a little above datum
-				var cell_rect:=Rect2(grid_origin+Vector2(i*2,j*2),Vector2(2,2))
-				if touches_cut(cell_rect):
-					# The underpass ramps are cut out exactly, not on the 2 m grid.
-					for part in _cell_parts(i,j,cell_rect):
-						for k in range(1,part.size()-1):
-							var tri3:=[part[0],part[k],part[k+1]]
-							var e1:Vector2=tri3[1]-tri3[0]
-							var e2:Vector2=tri3[2]-tri3[0]
-							if e1.x*e2.y-e1.y*e2.x<0:tri3=[part[0],part[k+1],part[k]] # same turn as (a,b,c)
-							for q in tri3:
-								verts.append(Vector3(q.x,ground_y(q.x,q.y),q.y))
-								var ci:=clampi(int(round((q.x-grid_origin.x)/2.0)),1,grid_nx-2)
-								var cj:=clampi(int(round((q.y-grid_origin.y)/2.0)),1,grid_nz-2)
-								normals.append(Vector3(grid_height(ci-1,cj)-grid_height(ci+1,cj),4.0,grid_height(ci,cj-1)-grid_height(ci,cj+1)).normalized())
-								uvs.append(inverse*q)
-								tris.append(verts.size()-1)
-					continue
-				var ids:=[]
-				for corner in [Vector2i(0,0),Vector2i(1,0),Vector2i(1,1),Vector2i(0,1)]:
-					var ci:int=i+corner.x
-					var cj:int=j+corner.y
-					var k:=(cj-j0)*w+(ci-i0)
-					if index[k]<0:
-						index[k]=verts.size()
-						var p:=grid_origin+Vector2(ci*2,cj*2)
-						verts.append(Vector3(p.x,grid_height(ci,cj),p.y))
-						var n:=Vector3(grid_height(ci-1,cj)-grid_height(ci+1,cj),4.0,grid_height(ci,cj-1)-grid_height(ci,cj+1)).normalized()
-						normals.append(n)
-						uvs.append(inverse*p)
-					ids.append(index[k])
-				# Triangles (a,b,c) and (a,c,d): clockwise seen from above, Godot's front face.
-				tris.append_array(PackedInt32Array([ids[0],ids[1],ids[2],ids[0],ids[2],ids[3]]))
-		if tris.is_empty():continue
-		var arrays:=[]
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX]=verts
-		arrays[Mesh.ARRAY_NORMAL]=normals
-		arrays[Mesh.ARRAY_TEX_UV]=uvs
-		arrays[Mesh.ARRAY_INDEX]=tris
-		var mesh:=ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-		var path:="res://assets/city/roads/terrain_%s.res"%sheet.sheet
-		ResourceSaver.save(mesh,path,ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
-		mesh.take_over_path(path)
-		var instance:=MeshInstance3D.new()
-		instance.mesh=mesh
-		instance.name="Surface_terrain_"+sheet.sheet
-		instance.set_meta("ortho",sheet.texture)
-		instance.material_override=material("aca894")
-		instance.position.y=-.18 # Visual ground sits below roads; collision keeps exact survey elevation.
-		terrain_nodes.append(instance)
-	# Exact survey heights as one heightfield collider (uniform scale 2 = 2 m spacing).
-	var field:=HeightMapShape3D.new()
-	field.map_width=grid_nx
-	field.map_depth=grid_nz
-	var halved:=PackedFloat32Array()
-	halved.resize(heights.size())
-	for k in heights.size():halved[k]=heights[k]*.5
-	# Open the collider over the whole underpass; its structure and the street
-	# lip around it (underpass()) collide instead.
-	for h in up.get("holes",[]):halved[int(h[1])*grid_nx+int(h[0])]=NAN
-	field.map_data=halved
-	ResourceSaver.save(field,"res://assets/city/roads/terrain_collision.res",ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
-	field.take_over_path("res://assets/city/roads/terrain_collision.res")
-	var collider:=CollisionShape3D.new()
-	collider.name="TerrainField"
-	collider.shape=field
-	collider.scale=Vector3(2,2,2)
-	collider.position=Vector3(grid_origin.x+(grid_nx-1),0,grid_origin.y+(grid_nz-1))
-	solid.add_child(collider)
-	collider.owner=city
 	# Harbour: classic flat sea and painted swell; the PBR look swaps in real water.
 	var b:Array=data.bounds
 	# Classic sea: one flat slab under the whole map, hidden by the ground, except
@@ -324,7 +220,7 @@ func terrain():
 			var a=pos(line[i][0],line[i][1])
 			var c=pos(line[i+1][0],line[i+1][1])
 			if a.distance_to(c)<.5:continue
-			strip(a,c,3,"c1c0aa",.04)
+			strip(a,c,3,"c1c0aa",.03)
 			beam(a+Vector3(0,.9,0),c+Vector3(0,.9,0),.13,"566d69")
 			box(a+Vector3(0,.5,0),Vector3(.15,1,.15),"566d69")
 			var t:Vector3=c-a
@@ -332,6 +228,7 @@ func terrain():
 			if Vector2(near.point.x-(a.x+c.x)*.5,near.point.z-(a.z+c.z)*.5).length()<float(near.edge.width)*.5+3:continue
 			box((a+c)*.5+Vector3(0,1.2,0),Vector3(.3,2.6,Vector2(t.x,t.z).length()+.3),"718b7e",true,atan2(t.x,t.z))
 
+# Lamp posts, tram rails and wires. The road itself is in the ground tiles.
 func roads():
 	var count:=0
 	for e in D.road_segments():
@@ -341,11 +238,6 @@ func roads():
 		var tangent:=(b-a).normalized()
 		tangent.y=0
 		var left:=Vector3.UP.cross(tangent).normalized()
-		strip(a,b,e.width+3.8,"bdb7a5",.02)
-		strip(a,b,e.width,"475659",.06)
-		# Curbs are painted on the union boundary below, never across junctions.
-		if not e.tram and (b-a).length()>6:
-			strip(a.lerp(b,.25),a.lerp(b,.6),.12,"dbd5b8",.085)
 		if count%6==0 and (b-a).length()>7:
 			# A lamp on one carriageway's verge can sit in the next carriageway or a
 			# junction: try both verges along the segment, else leave it out.
@@ -364,9 +256,6 @@ func roads():
 				box(p-out*2+Vector3(0,7.5,0),Vector3(.6,.17,1.1),"e8ddae")
 
 		count+=1
-	for junction in data.get("junctions",[]):
-		for triangle in junction.triangles:
-			drape("475659",PackedVector2Array([Vector2(triangle[0][0],triangle[0][1]),Vector2(triangle[1][0],triangle[1][1]),Vector2(triangle[2][0],triangle[2][1])]),.06)
 	# Static rails and moving trams share the same actual OSM railway spine.
 	var rail_path:Array=D.tram_routes()[0]
 	var pole_distance:=0.0
@@ -375,24 +264,12 @@ func roads():
 		var b:Vector3=rail_path[i+1]
 		var tangent:=(b-a).normalized()
 		var side:=Vector3.UP.cross(tangent).normalized()
-		for offset in [-2.8,-1.35,1.35,2.8]:strip(a+side*offset,b+side*offset,.12,"a1aba4",.105)
+		for offset in [-2.8,-1.35,1.35,2.8]:strip(a+side*offset,b+side*offset,.12,"a1aba4",.02)
 		for offset in [-2.075,2.075]:beam(a+side*offset+Vector3(0,6.2,0),b+side*offset+Vector3(0,6.2,0),.04,"48575a")
 		pole_distance+=a.distance_to(b)
 		if pole_distance>35:
 			pole_distance=0
 			beam(a-side*10+Vector3(0,6.5,0),a+side*10+Vector3(0,6.5,0),.055,"48575a")
-	for line in data.curb_lines:
-		for i in range(line.size()-1):
-			strip(pos(line[i][0],line[i][1]),pos(line[i+1][0],line[i+1][1]),.12,"d5b261",.095)
-	# Pedestrian streets remain rendered, but absent from the bus routing graph.
-	for way in data.pedestrian:
-		for i in range(way.points.size()-1):
-			var a=pos(way.points[i][0],way.points[i][1])
-			var b=pos(way.points[i+1][0],way.points[i+1][1])
-			strip(a,b,3.6,"b4ab95",.04)
-			# Stairs are no longer painted as flat crossbars: on the draped ground they
-			# read as broken road markings.
-
 
 func flush():
 	for color in batches:
@@ -430,7 +307,7 @@ func flush():
 			m.set_shader_parameter("paint",Color(bucket.trim_prefix("facade_")) if bucket!="glass" else Color("769a9c"))
 			m.set_shader_parameter("glass",bucket=="glass")
 			instance.material_override=m
-		else:instance.material_override=material("aca894" if bucket=="terrain" else bucket)
+		else:instance.material_override=material(bucket)
 		city.add_child(instance)
 		instance.owner=city
 
@@ -450,19 +327,22 @@ func _initialize():
 	solid.owner=city
 	load_survey_footprints()
 	var t:Dictionary=data.terrain
-	heights=FileAccess.get_file_as_bytes(t.file).to_float32_array()
-	grid_nx=int(t.nx)
-	grid_nz=int(t.nz)
+	var per_post:=int(round(float(t.step)/CELL))
+	grid_nx=(int(t.nx)-1)*per_post+1
+	grid_nz=(int(t.nz)-1)*per_post+1
+	heights=FileAccess.get_file_as_bytes("res://tools/cache/ground_heights.bin").to_float32_array()
+	if heights.size()!=grid_nx*grid_nz:
+		push_error("tools/cache/ground_heights.bin is missing or stale: run tools/city/road_heights.py")
+		quit(1)
+		return
 	grid_origin=Vector2(t.origin[0],t.origin[1])
 	for q in data.region:region.append(Vector2(q[0],q[1]))
-	var wall_info:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/walls.json"))
-	for cell in wall_info.cells:wall_cells[Vector2i(int(cell.i),int(cell.j))]=true
 	_up_load()
-	terrain()
+	if not "--scene-only" in OS.get_cmdline_user_args():ground()
+	harbour()
 	filter_furniture=true
 	roads()
 	filter_furniture=false
-	walls()
 	underpass()
 	flyovers()
 	filter_furniture=true
@@ -471,14 +351,16 @@ func _initialize():
 	FileAccess.open("res://docs/city_dropped_furniture.json",FileAccess.WRITE).store_string(JSON.stringify(dropped_furniture,"  "))
 	batches.erase("718b7e") # Boundary volumes are collision-only, never skyline walls.
 	flush()
-	for node in terrain_nodes:
-		city.add_child(node)
-		node.owner=city
+	var tiles:=Node3D.new()
+	tiles.name="CityGround"
+	tiles.set_script(load("res://scripts/city_ground.gd"))
+	city.add_child(tiles)
+	tiles.owner=city
 	lighting()
 	var packed:=PackedScene.new()
 	packed.pack(city)
 	ResourceSaver.save(packed,"res://scenes/district.tscn")
-	print("CITY_BAKED building-free roads, ",batches.size()," instanced batches")
+	print("CITY_BAKED ",batches.size()," instanced batches")
 	city.free()
 	quit()
 
@@ -508,75 +390,6 @@ func lighting():
 func local_box(center:Vector3,offset:Vector3,size:Vector3,color:String,rot:float,collision:=false):
 	box(center+Basis(Vector3.UP,rot)*offset,size,color,collision,rot)
 
-func walls():
-	# Level changes in the road corridor are retaining walls, as on the real
-	# streets: dark rubble granite with railings up the hill (Bonham Road), cast
-	# concrete with a parapet in low Central (the Connaught Road Central cut).
-	# Each cell's stretched triangles were dropped; it is rebuilt as a flat cap at
-	# the upper level, a floor at the lower level and a vertical face between.
-	var info:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/map_data/walls.json"))
-	for cell in info.cells:
-		var upper:=_wall_points(cell.upper)
-		var lower:=_wall_points(cell.lower)
-		var cap:="475659" if cell.upper_road else ("bdb7a5" if cell.upper_walk else "terrain")
-		var floor_bucket:="475659" if cell.lower_road else "bdb7a5"
-		_wall_fan(cap,upper,.06 if cell.upper_road else (.02 if cell.upper_walk else -.18),true)
-		_wall_fan(floor_bucket,lower,.06 if cell.lower_road else .02,false)
-		var w:Array=cell.wall
-		var top_a:=Vector3(w[0][0],w[0][1],w[0][2])
-		var bottom_a:=Vector3(w[1][0],w[1][1]-.3,w[1][2])
-		var top_b:=Vector3(w[2][0],w[2][1],w[2][2])
-		var bottom_b:=Vector3(w[3][0],w[3][1]-.3,w[3][2])
-		var colour:String=WALL_COLOURS[cell.style]
-		# One face, toward the lower level (the side anyone sees it from).
-		var centre:=Vector3.ZERO
-		for q in lower:centre+=q
-		centre/=lower.size()
-		var face:Array=[top_a,top_b,bottom_b,bottom_a]
-		if (top_b-top_a).cross(bottom_a-top_a).dot(centre-(top_a+top_b)*.5)>0:face=[top_a,bottom_a,bottom_b,top_b]
-		add_tri(colour,face[0],face[1],face[2])
-		add_tri(colour,face[0],face[2],face[3])
-		wall_faces.append_array(PackedVector3Array([top_a,top_b,bottom_b,top_a,bottom_b,bottom_a]))
-		if not cell.upper_walk:continue
-		var run:=top_b-top_a
-		var flat:=Vector2(run.x,run.z).length()
-		if flat<.05:continue
-		var mid:=(top_a+top_b)*.5
-		var rot:=atan2(run.x,run.z)
-		if cell.style=="concrete":
-			box(mid+Vector3(0,.5,0),Vector3(.25,1.0,flat+.02),"9a978f",false,rot)
-		else:
-			box(top_a+Vector3(0,.55,0),Vector3(.07,1.1,.07),"566d69")
-			for h in [.55,1.05]:beam(top_a+Vector3(0,h,0),top_b+Vector3(0,h,0),.05,"566d69")
-		var up:=Vector3(0,1.1,0)
-		wall_faces.append_array(PackedVector3Array([top_a,top_b,top_b+up,top_a,top_b+up,top_a+up]))
-	if wall_faces.is_empty():return
-	var shape:=ConcavePolygonShape3D.new()
-	shape.backface_collision=true
-	shape.set_faces(wall_faces)
-	ResourceSaver.save(shape,"res://assets/city/roads/wall_collision.res",ResourceSaver.FLAG_CHANGE_PATH|ResourceSaver.FLAG_COMPRESS)
-	shape.take_over_path("res://assets/city/roads/wall_collision.res")
-	var collider:=CollisionShape3D.new()
-	collider.name="RetainingWalls"
-	collider.shape=shape
-	solid.add_child(collider)
-	collider.owner=city
-	print("WALLS ",info.cells.size()," cells")
-
-func _wall_points(points:Array)->Array[Vector3]:
-	var out:Array[Vector3]=[]
-	for v in points:out.append(Vector3(v[0],v[1],v[2]))
-	return out
-
-func _wall_fan(bucket:String,points:Array[Vector3],lift:float,solid_top:bool):
-	for k in range(1,points.size()-1):
-		var p0:=points[0]+Vector3(0,lift,0)
-		var p1:=points[k]+Vector3(0,lift,0)
-		var p2:=points[k+1]+Vector3(0,lift,0)
-		if (p1-p0).cross(p2-p0).y>0:add_tri(bucket,p0,p2,p1)
-		else:add_tri(bucket,p0,p1,p2)
-		if solid_top:wall_faces.append_array(PackedVector3Array([points[0],points[k],points[k+1]]))
-
 func flyovers():
 	# High Connaught viaduct. Ground roads are separate and remain fully drivable.
 	for way in data.flyovers:
@@ -596,8 +409,8 @@ func stop_furniture(p:Vector3,q:Vector3,t:Vector3,number:String,short:String,str
 	q.y=D.road_height(q)
 	var side:=Vector3.UP.cross(t)
 	var rot:=atan2(t.x,t.z)
-	strip(p-t*7,p+t*7,2.8,"d8b768",.11)
-	strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.12)
+	strip(p-t*7,p+t*7,2.8,"d8b768",.035)
+	strip(p-t*6.7,p+t*6.7,2.5,"4d6260",.045)
 	# Shelter deliberately on the sidewalk, parallel to street.
 	box(q+Vector3(0,2.8,0),Vector3(2.5,.22,6),"44776b",false,rot)
 	for along in [-2.6,2.6]:box(q+t*along+side*.7+Vector3(0,1.4,0),Vector3(.12,2.8,.12),"c5c4aa")
@@ -700,6 +513,16 @@ func _up_load():
 		var rect:=Rect2(left[0],Vector2.ZERO)
 		for q in left:rect=rect.expand(q)
 		up_open_rect.append(rect)
+		# Wider by UP_TRIM at the sides and past the portal, never past the ramp mouth.
+		var mouth:bool=span[0]==float(up.cut[0])
+		var wide_l:=PackedVector2Array()
+		var wide_r:=PackedVector2Array()
+		for s in _up_stations(span[0] if mouth else span[0]-UP_TRIM_PORTAL,span[1]+UP_TRIM_PORTAL if mouth else span[1]):
+			wide_l.append(up_at(s,outer+UP_TRIM))
+			wide_r.append(up_at(s,-outer-UP_TRIM))
+		wide_r.reverse()
+		wide_l.append_array(wide_r)
+		up_trim.append(wide_l)
 
 func _up_stations(a:float,b:float)->Array[float]:
 	var out:Array[float]=[a]
@@ -722,10 +545,10 @@ func up_tangent(s:float)->Vector2:
 	var k:=clampi(int(floor(s/step)),0,up_c.size()-2)
 	return (up_c[k+1]-up_c[k]).normalized()
 
-# Surface height exactly as drape() and terrain() triangulate the 2 m grid.
+# Surface height exactly as drape() triangulates the 0.5 m grid (street level over the ramps).
 func ground_y(x:float,z:float)->float:
-	var fx:=(x-grid_origin.x)/2.0
-	var fz:=(z-grid_origin.y)/2.0
+	var fx:=(x-grid_origin.x)/CELL
+	var fz:=(z-grid_origin.y)/CELL
 	var i:=int(floor(fx))
 	var j:=int(floor(fz))
 	var u:=fx-i
@@ -780,8 +603,8 @@ func cut_away(parts:Array,rect:Rect2)->Array:
 	return parts
 
 func _cell_parts(i:int,j:int,rect:Rect2)->Array:
-	var a:=grid_origin+Vector2(i*2,j*2)
-	var tris:=[PackedVector2Array([a,a+Vector2(2,0),a+Vector2(2,2)]),PackedVector2Array([a,a+Vector2(2,2),a+Vector2(0,2)])]
+	var a:=grid_origin+Vector2(i,j)*CELL
+	var tris:=[PackedVector2Array([a,a+Vector2(CELL,0),a+Vector2(CELL,CELL)]),PackedVector2Array([a,a+Vector2(CELL,CELL),a+Vector2(0,CELL)])]
 	return cut_away(tris,rect)
 
 # Triangle facing `toward` (Godot's front face is clockwise as seen).
@@ -822,13 +645,13 @@ func underpass():
 		var covered:=sm>cov0 and sm<cov1
 		var t0:=up_tangent(s0)
 		var fwd:=Vector3(t0.x,0,t0.y)
-		# Floor (collides exactly; drawn 6 cm up like the draped streets).
+		# Floor (collides exactly; drawn 1 cm up, over the join with the street).
 		for c in cols.size()-1:
 			var o0:float=cols[c]
 			var o1:float=cols[c+1]
 			var q:=[up_p(s0,o0,up_floor(s0,o0)),up_p(s1,o0,up_floor(s1,o0)),up_p(s1,o1,up_floor(s1,o1)),up_p(s0,o1,up_floor(s0,o1))]
 			up_faces.append_array(PackedVector3Array([q[0],q[1],q[2],q[0],q[2],q[3]]))
-			var lift:=Vector3(0,.06,0)
+			var lift:=Vector3(0,.01,0)
 			up_quad(UP_FLOOR,q[0]+lift,q[1]+lift,q[2]+lift,q[3]+lift,Vector3.UP,false)
 		# Paint: solid edge lines, dashed lane lines.
 		for o in [-lane-3.5,-lane+3.5,lane-3.5,lane+3.5]:_up_line(s0,s1,o,.15)
@@ -850,8 +673,8 @@ func underpass():
 				var ph1:=_up_parapet(s1)
 				var g0:=up_p(s0,side*outer,0)
 				var g1:=up_p(s1,side*outer,0)
-				var top0:=ground_y(g0.x,g0.z)+.06+ph0
-				var top1:=ground_y(g1.x,g1.z)+.06+ph1
+				var top0:=ground_y(g0.x,g0.z)+ph0
+				var top1:=ground_y(g1.x,g1.z)+ph1
 				up_quad(UP_CUT_WALL,up_p(s0,side*half,f0),up_p(s1,side*half,f1),up_p(s1,side*half,top1),up_p(s0,side*half,top0),inward)
 				up_quad(UP_CUT_WALL,up_p(s0,side*half,top0),up_p(s1,side*half,top1),up_p(s1,side*outer,top1),up_p(s0,side*outer,top0),Vector3.UP)
 				up_quad(UP_CUT_WALL,up_p(s0,side*outer,top0-ph0-.3),up_p(s1,side*outer,top1-ph1-.3),up_p(s1,side*outer,top1),up_p(s0,side*outer,top0),-inward)
@@ -889,8 +712,8 @@ func underpass():
 			var o:=-outer+2.0*outer*k/20.0
 			var g0:=up_p(s,prev,0)
 			var g1:=up_p(s,o,0)
-			var top0:=ground_y(g0.x,g0.z)+1.16
-			var top1:=ground_y(g1.x,g1.z)+1.16
+			var top0:=ground_y(g0.x,g0.z)+1.1
+			var top1:=ground_y(g1.x,g1.z)+1.1
 			up_quad(UP_CUT_WALL,up_p(s,prev,ceiling),up_p(s,o,ceiling),up_p(s,o,top1),up_p(s,prev,top0),out)
 			up_quad(UP_CUT_WALL,up_p(s,prev,top0),up_p(s,o,top1),up_p(back,o,top1),up_p(back,prev,top0),Vector3.UP)
 			up_quad(UP_CUT_WALL,up_p(back,prev,top0-1.4),up_p(back,o,top1-1.4),up_p(back,o,top1),up_p(back,prev,top0),-out)
@@ -914,19 +737,149 @@ func _up_parapet(s:float)->float:
 	return lerpf(.35,1.1,smoothstep(0.0,8.0,minf(s-a,b-s)))
 
 func _up_line(s0:float,s1:float,o:float,w:float):
-	var y:=Vector3(0,.075,0)
+	var y:=Vector3(0,.025,0)
 	var q:=[up_p(s0,o-w*.5,up_floor(s0,o-w*.5)),up_p(s1,o-w*.5,up_floor(s1,o-w*.5)),up_p(s1,o+w*.5,up_floor(s1,o+w*.5)),up_p(s0,o+w*.5,up_floor(s0,o+w*.5))]
 	up_quad(UP_PAINT,q[0]+y,q[1]+y,q[2]+y,q[3]+y,Vector3.UP,false)
 
-# The street around the hole in the ground collider: every grid cell touching
-# an open post, minus the ramps, at exactly the grid's own triangles.
+# The street around the hole in the ground collider: every grid cell touching an open node, minus the ramps, at
+# exactly the grid's own triangles. It is drawn too, out to where ground_cut() trims the tiles.
 func _up_lip():
-	var cells:={}
-	for h in up.get("holes",[]):
-		for di in [-1,0]:
-			for dj in [-1,0]:cells[Vector2i(int(h[0])+di,int(h[1])+dj)]=true
-	for cell in cells:
-		var rect:=Rect2(grid_origin+Vector2(cell.x*2,cell.y*2),Vector2(2,2))
-		for part in _cell_parts(cell.x,cell.y,rect):
-			for k in range(1,part.size()-1):
-				for q in [part[0],part[k],part[k+1]]:up_faces.append(Vector3(q.x,ground_y(q.x,q.y),q.y))
+	for k in up_open.size():
+		var r:=up_open_rect[k].grow(UP_TRIM_PORTAL+CELL)
+		for i in range(int(floor((r.position.x-grid_origin.x)/CELL)),int(ceil((r.end.x-grid_origin.x)/CELL))):
+			for j in range(int(floor((r.position.y-grid_origin.y)/CELL)),int(ceil((r.end.y-grid_origin.y)/CELL))):
+				var rect:=Rect2(grid_origin+Vector2(i,j)*CELL,Vector2(CELL,CELL))
+				var solid_cell:=false
+				for corner in [Vector2(0,0),Vector2(CELL,0),Vector2(0,CELL),Vector2(CELL,CELL)]:
+					if in_cut(rect.position+corner):solid_cell=true
+				for whole in _cell_parts(i,j,rect):
+					if solid_cell:
+						for n in range(1,whole.size()-1):
+							for q in [whole[0],whole[n],whole[n+1]]:up_faces.append(Vector3(q.x,ground_y(q.x,q.y),q.y))
+					for part in Geometry2D.intersect_polygons(whole,up_trim[k]):
+						for n in range(1,part.size()-1):
+							var v:Array[Vector3]=[]
+							for q in [part[0],part[n],part[n+1]]:v.append(Vector3(q.x,ground_y(q.x,q.y),q.y))
+							up_tri(UP_FLOOR,v[0],v[1],v[2],Vector3.UP,false)
+
+# --- Ground tiles -----------------------------------------------------------
+# For every tile of assets/city/ground: a 0.5 m heightfield to drive on, the railings as solid triangles, and,
+# where an underpass ramp opens, a copy of the tile with the ramp cut out. ground/index.json lists the result.
+
+func ground():
+	DirAccess.make_dir_recursive_absolute(GROUND+"/collision")
+	DirAccess.make_dir_recursive_absolute(GROUND+"/ramps")
+	for dir in ["collision","ramps"]:
+		for file in DirAccess.get_files_at(GROUND+"/"+dir):DirAccess.remove_absolute(GROUND+"/"+dir+"/"+file)
+	var paint:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(GROUND+"/paint/index.json")).tiles
+	var plan:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://tools/source/city/ground_tiles.json"))
+	var index:=[]
+	for tile in plan.tiles:
+		var file:="%s/%s.glb"%[GROUND,tile.name]
+		if not ResourceLoader.exists(file):
+			push_error("Ground tile not built or not imported: "+file)
+			continue
+		var x0:=float(tile.rect[0])
+		var z0:=float(tile.rect[1])
+		_ground_field(tile.name,x0,z0)
+		var row:={"name":tile.name,"origin":[x0,z0],"paint":int(paint.get(tile.name,0))>0}
+		var scene:Node=load(file).instantiate()
+		var rails:=PackedVector3Array()
+		var open:=touches_cut(Rect2(x0,z0,100,100).grow(UP_TRIM_PORTAL))
+		var cut_meshes:=0
+		for node in scene.find_children("*","MeshInstance3D",true,false):
+			var mesh:Mesh=node.mesh
+			for s in mesh.get_surface_count():
+				var m:=mesh.surface_get_material(s)
+				if m and m.resource_name=="rail_galvanised":
+					var arrays:=mesh.surface_get_arrays(s)
+					for k in arrays[Mesh.ARRAY_INDEX]:rails.append(arrays[Mesh.ARRAY_VERTEX][k])
+			if open:
+				var trimmed:=_ground_cut(mesh)
+				if trimmed:
+					ResourceSaver.save(trimmed,"%s/ramps/%s_%s.res"%[GROUND,tile.name,node.name],ResourceSaver.FLAG_COMPRESS)
+					cut_meshes+=1
+		scene.free()
+		if open and cut_meshes>0:row.ramp=true
+		if not rails.is_empty():
+			var shape:=ConcavePolygonShape3D.new()
+			shape.backface_collision=true
+			shape.set_faces(rails)
+			ResourceSaver.save(shape,"%s/collision/%s_rails.res"%[GROUND,tile.name],ResourceSaver.FLAG_COMPRESS)
+			row.rails=true
+		index.append(row)
+	FileAccess.open(GROUND+"/index.json",FileAccess.WRITE).store_string(JSON.stringify({"tiles":index},"",false)+"\n")
+	print("GROUND ",index.size()," tiles")
+
+func _ground_field(tile:String,x0:float,z0:float):
+	var n:=int(100/CELL)+1
+	var i0:=int(round((x0-grid_origin.x)/CELL))
+	var j0:=int(round((z0-grid_origin.y)/CELL))
+	var open:=touches_cut(Rect2(x0,z0,100,100))
+	var values:=PackedFloat32Array()
+	values.resize(n*n)
+	for j in n:
+		for i in n:
+			var gi:=i0+i
+			var gj:=j0+j
+			var y:=NAN # off the map, or over an open underpass ramp: no floor
+			if gi>=0 and gj>=0 and gi<grid_nx and gj<grid_nz and not (open and in_cut(Vector2(x0+i*CELL,z0+j*CELL))):
+				# Uniform scale CELL on the node, so the stored height is divided by it. 2 mm steps compress well.
+				y=snappedf(heights[gj*grid_nx+gi],.001953125)/CELL
+			values[j*n+i]=y
+	var field:=HeightMapShape3D.new()
+	field.map_width=n
+	field.map_depth=n
+	field.map_data=values
+	ResourceSaver.save(field,"%s/collision/%s.res"%[GROUND,tile],ResourceSaver.FLAG_COMPRESS)
+
+# The mesh without what lies in the ramps (and UP_TRIM beside them, where the survey caught the trench walls).
+func _ground_cut(mesh:Mesh)->ArrayMesh:
+	var out:=ArrayMesh.new()
+	for s in mesh.get_surface_count():
+		var arrays:=mesh.surface_get_arrays(s)
+		var v:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		var nrm:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
+		var idx:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+		var st:=SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		st.set_material(mesh.surface_get_material(s))
+		var count:=0
+		for t in range(0,idx.size(),3):
+			var a:=v[idx[t]]
+			var b:=v[idx[t+1]]
+			var c:=v[idx[t+2]]
+			var tri:=PackedVector2Array([Vector2(a.x,a.z),Vector2(b.x,b.z),Vector2(c.x,c.z)])
+			var rect:=Rect2(tri[0],Vector2.ZERO).expand(tri[1]).expand(tri[2])
+			var parts:=[tri]
+			var area:=(tri[1]-tri[0]).cross(tri[2]-tri[0])
+			for k in up_trim.size():
+				if not up_open_rect[k].grow(UP_TRIM_PORTAL).intersects(rect):continue
+				if absf(area)<1e-4: # kerb faces and walls: in or out as a whole
+					if Geometry2D.is_point_in_polygon((tri[0]+tri[1]+tri[2])/3.0,up_trim[k]):parts=[]
+					continue
+				var next:=[]
+				for part in parts:next.append_array(Geometry2D.clip_polygons(part,up_trim[k]))
+				parts=next
+			for part in parts:
+				if part==tri:
+					for k in 3:
+						st.set_normal(nrm[idx[t+k]])
+						st.add_vertex(v[idx[t+k]])
+					count+=1
+					continue
+				for k in range(1,part.size()-1):
+					var q:=[part[0],part[k],part[k+1]]
+					var turn:float=(q[1]-q[0]).cross(q[2]-q[0])
+					if absf(turn)<1e-6:continue
+					if turn*area<0:q=[part[0],part[k+1],part[k]]
+					for p in q:
+						var wb:float=(p-tri[0]).cross(tri[2]-tri[0])/area
+						var wc:float=(tri[1]-tri[0]).cross(p-tri[0])/area
+						st.set_normal((nrm[idx[t]]*(1.0-wb-wc)+nrm[idx[t+1]]*wb+nrm[idx[t+2]]*wc).normalized())
+						st.add_vertex(Vector3(p.x,a.y*(1.0-wb-wc)+b.y*wb+c.y*wc,p.y))
+					count+=1
+		if count>0:
+			st.index()
+			st.commit(out)
+	return out if out.get_surface_count()>0 else null

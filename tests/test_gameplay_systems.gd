@@ -144,10 +144,10 @@ func _initialize():
 	quit(1 if failures else 0)
 
 func road_grade_checks():
-	# Graded roads (tools/city/grade_roads.py): steep where Hong Kong is steep, never washboard.
-	var samples := 0
-	var bumps := 0
-	var big := 0
+	# Surveyed roads (tools/city/road_heights.py): steep where Hong Kong is steep, never washboard.
+	# "on_road" edges run on the real carriageway and keep the strict limits. The other route lines (OpenStreetMap)
+	# run beside it, over islands, kerbs and walls: no bus drives there, so only big jolts count.
+	var counts := {true:[0,0,0],false:[0,0,0]} # samples, over 10 cm, over 30 cm
 	for e in D.road_segments():
 		var a: Vector3 = e.a
 		var b: Vector3 = e.b
@@ -155,14 +155,19 @@ func road_grade_checks():
 		if n < 2: continue
 		var y: Array[float] = []
 		for k in n+1: y.append(D.road_height(a.lerp(b,float(k)/n)))
+		var row: Array = counts[bool(e.get("on_road",false))]
 		for k in range(1,n):
 			var curvature := absf(y[k-1]-2.0*y[k]+y[k+1])
-			samples += 1
-			if curvature > 0.1: bumps += 1
-			if curvature > 0.3: big += 1
-	check(samples > 20000,"road grade check samples the whole network (%d)"%samples)
-	check(float(bumps)/samples < 0.02,"under 2%% of road has a 10 cm bump per 2 m (%.2f%%)"%(100.0*bumps/samples))
-	check(float(big)/samples < 0.005,"under 0.5%% of road has a 30 cm bump per 2 m (%.2f%%)"%(100.0*big/samples))
+			row[0] += 1
+			if curvature > 0.1: row[1] += 1
+			if curvature > 0.3: row[2] += 1
+	var on: Array = counts[true]
+	var off: Array = counts[false]
+	print("ROAD_GRADE on the road: %d samples, %.2f%% over 10 cm, %.2f%% over 30 cm; beside it: %d, %.2f%%, %.2f%%"%[on[0],100.0*on[1]/on[0],100.0*on[2]/on[0],off[0],100.0*off[1]/off[0],100.0*off[2]/off[0]])
+	check(on[0] > 15000 and on[0]+off[0] > 20000,"road grade check samples the whole network (%d + %d)"%[on[0],off[0]])
+	check(float(on[1])/on[0] < 0.02,"under 2%% of road has a 10 cm bump per 2 m (%.2f%%)"%(100.0*on[1]/on[0]))
+	check(float(on[2])/on[0] < 0.005,"under 0.5%% of road has a 30 cm bump per 2 m (%.2f%%)"%(100.0*on[2]/on[0]))
+	check(float(off[2])/off[0] < 0.015,"under 1.5%% of route lines beside the road have a 30 cm bump per 2 m (%.2f%%)"%(100.0*off[2]/off[0]))
 
 func free_roam_checks():
 	# Free roam: the 40-stop tour set, no clock, riders keep arriving.

@@ -8,9 +8,9 @@ python3 "$project_dir/tests/test_street_fit.py"
 # Needs shapely: the city venv sits beside the shared .git folder, also when run from a worktree.
 city_python="${CITY_PYTHON:-$(dirname "$(git -C "$project_dir" rev-parse --path-format=absolute --git-common-dir)")/.venv-city/bin/python}"
 "$city_python" "$project_dir/tests/test_shell_collision.py"
-for suite in test_rules test_gameplay_systems test_gameplay test_city_blocks test_city_collision; do
+for suite in test_rules test_gameplay_systems test_gameplay test_city_blocks test_city_collision test_drive_route; do
   test_log="$(mktemp /tmp/hkbus-check.XXXXXX)"
-  if ! "$godot_bin" --headless --log-file "$test_log.engine" --path "$project_dir" --script "tests/$suite.gd" -- --test-mode >"$test_log" 2>&1; then
+  if ! "$godot_bin" --headless $([[ $suite == test_drive_route ]] && echo "--fixed-fps 60") --log-file "$test_log.engine" --path "$project_dir" --script "tests/$suite.gd" -- --test-mode >"$test_log" 2>&1; then
     cat "$test_log"
     rm -f "$test_log"
     exit 1

@@ -397,7 +397,7 @@ output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap c
 if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
 (ROOT/'assets/map_data/terrain_heights.bin').write_bytes(_TH.astype('<f4').tobytes())
-# Ungraded survey; tools/city/grade_roads.py smooths the road corridors from it.
+# Ungraded survey; tools/city/road_heights.py puts the surveyed roads in.
 (ROOT/'tools/source/city/terrain_raw.bin').write_bytes(_TH.astype('<f4').tobytes())
 # Build-time grid for tools/city (export_blocks, headroom_cuts): same surveyed heights.
 (ROOT/'assets/map_data/height_grid.json').write_text(json.dumps({'origin':[_TX0,_TZ0],'step':_TS,'heights':[[round(float(v),3) for v in row] for row in _TH]},separators=(',',':')))

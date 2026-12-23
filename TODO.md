@@ -15,7 +15,13 @@ The PV sets the order of work: what its cameras see comes first (owner, 2026-12-
   - Allow a different value per street, so Lockhart Road can be denser than Hollywood Road.
   - Mark the added signs as invented in the data. They use the fictional brands, and must not block or cut into other signs, awnings, windows or the bus.
   - Test at least three levels on Lockhart Road, day and night, and record the frame rate of each. The owner picks the level. A [2006 photo of Johnston Road](https://commons.wikimedia.org/wiki/File:WC_Johnston_Road_nite2.jpg) is the proposed starting target for mood only; it is too old to show what stands there now.
-- [ ] **P1 — Bring the city back into the PV and the game.** Connect the new ground tiles and the trial building blocks. Since the old buildings were removed on 2026-12-21, the PV shows almost none, and it still drives on the old roads.
+- **P1 — Bring the city back into the PV and the game.**
+  - [x] **New ground and 53 trial blocks connected (2026-12-23).** 682 ground tiles (91 added for hillsides and the harbour front), 1,357 buildings, collision for both, road heights from the new ground. The old land, streets, paint, kerbs and walls are deleted; tag `city-before-ground-purge` has them.
+  - [ ] **Buildings for the Central and Wan Chai shots.** The bank, neon, rain and title shots are outside the 53 blocks and still show open land. 101 more trial blocks were made for the PV cameras on 2026-12-23; they need their fronts answered first, or the owner's yes to go in as they are.
+  - [ ] **White road markings.** Lane lines, crossings and arrows are not drawn anywhere now. The old ones followed the old roads. Look up the official dash lengths first.
+  - [ ] **Lamp posts and old stop bays on the new streets.** Some lamps stand on the carriageway, and the bay asphalt still uses the old scan and overlaps the kerb slightly.
+  - [ ] **Free-roam lanes.** `tests/test_drive_route.gd` covers the twelve race stops. On the 40 free-roam legs the bus still sticks or falls at 13 places: Kennedy Road (1240, 1115), (1138, 980), (1142, 986), (1127, 987), (1130, 993); Caine Road (-36, 414); Staunton Street (37, 326); near Raimondi College (308, 910); Wyndham Street (337, 514); Hill Road (-1491, 147); Garden Road (371, 1085); Upper Albert Road (610, 906); Praya, Kennedy Town (-2153, 130).
+  - [ ] **Survey edge in the harbour opening shot:** a jagged green edge in the foreground of the last seconds.
 
 ## Road and land textures
 
@@ -68,7 +74,7 @@ Survey the **entire street-item inventory** by district and function. For each f
   - [ ] **Survey banks and walls under level pavements.** Many "no stairs" answers are level pavements in the photo with a steep bank or wall in the survey below them, for example `block_17_12`, `block_16_11`, `block_5_8`, `block_20_13`, `block_-1_7`.
   - [ ] **Eastern Street, top stair** (`block_-9_1` S05): the official shape covers stair, planter and slope as one, so the place comes from OpenStreetMap. From the same camera the photo shows it further left. Needs a decision on the position.
   - [ ] **Po Tuck Street, south side** (`block_-16_1` S01a to S01g): OpenStreetMap says steps for 100 m, the photos show a raised, nearly level pavement with single steps. Left smooth.
-  - **The survey ground is on the pavement grid everywhere (2026-12-22).** All 591 tiles are rebuilt with the 0.91 m east, 0.19 m south correction (`survey_affine` in [survey_surface.py](tools/city/survey_surface.py)).
+  - **The survey ground is on the pavement grid everywhere (2026-12-22).** All 591 tiles of that time were rebuilt with the 0.91 m east, 0.19 m south correction (`survey_affine` in [survey_surface.py](tools/city/survey_surface.py)).
   - [ ] **Banks and walls under hillside pavements.** At six places the correction puts part of a bank or wall under a pavement: `block_20_12` (2016, 1279), `block_14_12` (1484, 1225), `block_-11_2` (-1093, 298), `block_-23_3` (-2203, 362), `block_-3_0` (-243, 37), and `block_6_9` (608, 921), which was steep before. Look at each in Street View before changing anything.
   - [ ] **Eastern Street, school** (`block_-9_1`, beside S07): the gate, the school wall, and the low wall with railing that goes on uphill past the steps.
   - [ ] **Eastern Street, garden wall** behind the narrow stair (`block_-9_1` S04).

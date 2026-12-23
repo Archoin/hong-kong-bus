@@ -36,4 +36,5 @@ environment/defaults/default_clear_color=Color(0.47, 0.73, 0.76, 1)
 
 [physics]
 
+3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true

@@ -4,12 +4,10 @@ extends SceneTree
 # Usage:
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . \
 #     --script tools/city/facades/record_focus_orbit.gd -- block_-1_1 [--out <frames dir name>] [--hide-block block_-2_1]
-#     [--ground-radius N]  ground tiles around the focus tile, in tiles (default 2 = 5 x 5)
-#     [--legacy-ground]    old per-block csdi_roads OBJs instead of assets/city/ground/
+#     [--ground-radius N]  ignored since 2026-12-23: the scene holds every ground tile
 
 const D = preload("res://scripts/district.gd")
 const RenderModesScript = preload("res://scripts/render_modes.gd")
-const TerrainOverrideHelper = preload("res://tools/city/facades/terrain_override_helper.gd")
 
 func _initialize():
 	call_deferred("run_record")
@@ -23,8 +21,6 @@ func run_record():
 	var block_name := "block_-1_1"
 	var out_name := "focus_22_284737_frames"
 	var extra_hidden: Array[String] = []
-	var ground_radius := 2
-	var legacy_ground := false
 	var ua := OS.get_cmdline_user_args()
 	var ai := 0
 	while ai < ua.size():
@@ -35,11 +31,7 @@ func run_record():
 			extra_hidden.append(ua[ai + 1])
 			ai += 2
 		elif ua[ai] == "--ground-radius" and ai + 1 < ua.size():
-			ground_radius = maxi(0, int(ua[ai + 1]))
 			ai += 2
-		elif ua[ai] == "--legacy-ground":
-			legacy_ground = true
-			ai += 1
 		else:
 			if ua[ai].begins_with("block_"):
 				block_name = ua[ai]
@@ -54,18 +46,6 @@ func run_record():
 	var world: Node3D = load("res://scenes/district.tscn").instantiate()
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	world.add_child(blocks)
-
-	if legacy_ground:
-		var csdi_p := "res://assets/city/csdi_roads/%s_csdi_roads.obj" % block_name
-		var mesh_res = load(csdi_p)
-		if mesh_res == null:
-			push_error("Missing CSDI road mesh: %s" % csdi_p)
-			quit(1)
-			return
-		var mi_csdi := MeshInstance3D.new()
-		mi_csdi.name = "CSDI_Roads_Overlay"
-		mi_csdi.mesh = mesh_res
-		world.add_child(mi_csdi)
 
 	root_win.add_child(world)
 
@@ -97,13 +77,6 @@ func run_record():
 		var mnm := str(mmi.name)
 		if mnm.begins_with("Detail_") or mnm.begins_with("Surface_"):
 			mmi.visible = false
-	var rw := world.get_node_or_null("RetainingWalls")
-	if rw != null:
-		rw.visible = false
-	if legacy_ground:
-		TerrainOverrideHelper.apply_survey_ground(world, block_name)
-	else:
-		TerrainOverrideHelper.apply_survey_ground_tiles(world, block_name, ground_radius)
 
 	# Hide target block buildings; mute neighboring blocks
 	var ghost_mat := StandardMaterial3D.new()

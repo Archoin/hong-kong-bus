@@ -1,4 +1,8 @@
-"""Blender, after prepare_streets.py. Non-colliding PBR street furniture and paint."""
+"""Blender, after prepare_streets.py. Non-colliding PBR street furniture.
+
+Kerbstones, gully grates, yellow lines and arrows used to be here too, offset from the OpenStreetMap roads. They went
+with the old ground (2026-12-23): the kerbs are in the survey tiles (assets/city/ground) and the yellow lines in
+assets/city/ground/paint. Furniture stands on assets/map_data/terrain_heights.bin (tools/city/road_heights.py)."""
 import json
 import math
 import random
@@ -163,36 +167,6 @@ for stop in layout['stops']:
     if stop['site']:
         shelter(stop)
 
-# Split each stroke at the terrain grid boundaries and its NW-SE diagonals.
-# Small tile-local meshes keep half-precision position compression off the paint.
-tiles = {}
-for lines,width,mat,lift in [(layout['markings'],.145,yellow,.091),(layout['arrows'],.21,white,.094),
-                             (layout['market']['crossings'],.26,yellow,.099)]:
-    for line in lines:
-        for (x,z),(X,Z) in zip(line,line[1:]):
-            dx,dz = X-x,Z-z
-            length = math.hypot(dx,dz)
-            if length<.001:
-                continue
-            tx,tz = -dz/length*width*.5,dx/length*width*.5
-            splits = {0.,1.}
-            for q,r in ((x,X),(z,Z),(x-z,X-Z)):
-                for i in range(math.floor(min(q,r)/2)+1,math.ceil(max(q,r)/2)):
-                    splits.add((2*i-q)/(r-q))
-            tile = math.floor(x/160), math.floor(z/160)
-            if tile not in tiles:
-                tiles[tile] = Batch('Paint_%s_%s'%tile, Vector((tile[0]*160,-tile[1]*160,0)))
-            cuts = sorted(splits)
-            for a,b in zip(cuts,cuts[1:]):
-                if (b-a)*length<.002:
-                    continue
-                pts = []
-                for f,s in [(a,1),(b,1),(b,-1),(a,-1)]:
-                    px,pz = x+dx*f+tx*s,z+dz*f+tz*s
-                    pts.append(Vector((px,-pz,height(px,pz)+lift)))
-                tiles[tile].quad(mat,pts)
-for batch in tiles.values():
-    batch.finish()
 # Continuous beams use local tangent and up axes so sloping runs meet at
 # exactly the same datum. Site the deck above the highest road grade.
 def bar(batch, mat, p, q, width, depth=None):
@@ -456,23 +430,7 @@ def plaque(batch, centre, front, width, h, row):
 
 
 def streets(name, plan, row):
-    # Individual kerbstones follow the grade. Recessed inlets sit inside
-    # the carriageway alongside the original yellow lines.
     batch = Batch(name+'_Verge', base(plan['curb'][0][0]))
-    for p,q in plan['curb']:
-        a,b = base(p),base(q)
-        pad = (b-a).normalized()*.009
-        bar(batch,stone,a+pad+up*.056,b-pad+up*.056,.19,.17)
-    for p,q in plan['drains']:
-        a,b = base(p),base(q)
-        t = (b-a).normalized()
-        c = (a+b)*.5+up*.087
-        bar(batch,graphite,c-t*.33,c+t*.33,.34,.023)
-        for j in range(-4,5):
-            v = c+t*(j*.071)+up*.014
-            n = t.cross(up).normalized()
-            bar(batch,steel,v-n*.15,v+n*.15,.025,.013)
-
     for i,(a,b) in enumerate(plan['sites']):
         p,q = base(a),base(b)
         if min(p.z,q.z)<2.7 or abs(p.z-q.z)>.28 or (name,i) in EXCLUDED_SITES:

@@ -2,8 +2,9 @@
 """Write the stage 1 tile plan, tools/source/city/ground_tiles.json (docs/CITY_GROUND_STAGE1.md).
 
 A tile block_<i>_<j> covers x in [100i, 100i+100), z in [100j, 100j+100). It is listed when it
-has a building block manifest in tools/source/city/blocks/ or holds a point of a non-underpass
-district.json road edge (sampled every metre).
+has a building block manifest in tools/source/city/blocks/, holds a point of a non-underpass
+district.json road edge (sampled every metre), or holds at least MIN_LAND_M2 of land inside the map
+region: hillsides, parks and the harbour front without a road are part of the ground too.
 
 survey_covered: the tile square lies entirely inside the union of the LandsD sheets in
 landsd_index.SHEETS (sheet rectangles from landsd_terrain.sheet_tile, edges projected to game
@@ -32,6 +33,8 @@ from survey_surface import survey_affine  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 TILE = 100
+MIN_LAND_M2 = 100
+LAND_ABOVE_WATER_M = 1.0  # the survey sea surface sits a little above datum
 OUT = ROOT / "tools/source/city/ground_tiles.json"
 CITY_GJ = ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson"
 
@@ -50,6 +53,20 @@ def road_tiles():
             k = (int(key[0]), int(key[1]))
             counts[k] = counts.get(k, 0) + int(c)
     return counts
+
+
+def land_tiles():
+    """Square metres of land inside the map region per tile, from the raw survey grid (2 m posts)."""
+    from PIL import Image, ImageDraw
+    d = json.loads((ROOT / "assets/map_data/district.json").read_text())
+    t = d["terrain"]; nx, nz, step = t["nx"], t["nz"], t["step"]; ox, oz = t["origin"]
+    raw = np.fromfile(ROOT / "tools/source/city/terrain_raw.bin", "<f4").reshape(nz, nx)
+    img = Image.new("1", (nx, nz))
+    ImageDraw.Draw(img).polygon([((x - ox) / step, (z - oz) / step) for x, z in d["region"]], fill=1)
+    jj, ii = np.where(np.array(img, bool) & (raw > t["water_level"] + LAND_ABOVE_WATER_M))
+    ij = np.stack([np.floor((ox + ii * step) / TILE), np.floor((oz + jj * step) / TILE)], 1).astype(int)
+    keys, counts = np.unique(ij, axis=0, return_counts=True)
+    return {(int(k[0]), int(k[1])): int(c * step * step) for k, c in zip(keys, counts)}
 
 
 def survey_union():
@@ -76,7 +93,8 @@ def main():
         if m:
             blocks[(int(m[1]), int(m[2]))] = p.stem
     roads = road_tiles()
-    keys = sorted(set(blocks) | set(roads))
+    land = land_tiles()
+    keys = sorted(set(blocks) | set(roads) | {k for k, m2 in land.items() if m2 >= MIN_LAND_M2})
     union = survey_union().buffer(0.01)
 
     d = json.loads((ROOT / "assets/map_data/district.json").read_text())["projection"]
@@ -97,7 +115,7 @@ def main():
         b = box(*rect)
         n_poly = len(tree.query(b, predicate="intersects")) if csdi else 0
         tiles.append({"name": f"block_{i}_{j}", "rect": rect, "has_block": (i, j) in blocks,
-                      "road_points": roads.get((i, j), 0), "survey_covered": bool(union.contains(b)),
+                      "road_points": roads.get((i, j), 0), "land_m2": land.get((i, j), 0), "survey_covered": bool(union.contains(b)),
                       "csdi_polygons": int(n_poly)})
     tiles.sort(key=lambda t: t["name"])
     OUT.write_text(json.dumps({"tile_size_m": TILE, "tiles": tiles}, indent=0, separators=(",", ":")) .replace("},{", "},\n{") + "\n")

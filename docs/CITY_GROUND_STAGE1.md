@@ -13,7 +13,7 @@ The tile plan, `tools/source/city/ground_tiles.json`, lists every tile that hold
 - whether the survey sheets cover it;
 - its CSDI polygon count.
 
-There are about 585 tiles.
+There are 682 tiles. Since 2026-12-23 the plan also holds every tile with at least 100 m² of land inside the map (91 tiles more), because the old land under them is gone.
 
 ## Inputs
 
@@ -83,9 +83,9 @@ Sonnet subagents take the tasks marked **agent**. The reviewer reads each diff, 
 | T4 | Survey gaps and spikes where LandsD sheets meet; tiles without survey cover. | reviewer | `survey` and `seams` pass at sheet edges, or each exception is recorded. |
 | T5 | Fix the failures from T3 that are algorithm bugs. | reviewer, may hand clear cases back to an agent | All checks pass, or each remaining exception is recorded in `docs/CITY_GROUND_STAGE1_EXCEPTIONS.md` with a reason. |
 | T6 | Point `terrain_override_helper.gd`, `capture_matched_streetview.gd` and `record_focus_orbit.gd` at `assets/city/ground/` (the focus tile and its neighbours). | agent | A matched capture of block_-1_1 is unchanged by eye; its orbit shows the neighbouring tiles. |
-| T7 | Driving heights from the facts file; the street-fit gates. | reviewer | `validate_street_fit.py` gates hold, and a drive along the route feels right. |
+| T7 | **Done 2026-12-23** (`road_heights.py`, `lane_nudge.py`, `tests/test_drive_route.gd`). Driving heights from the facts file; the street-fit gates. | reviewer | `validate_street_fit.py` gates hold, and a drive along the route feels right. |
 | T8 | Street kit kerbs and furniture sites from the CSDI edges. | reviewer | No kit kerb lies more than 0.3 m from a CSDI carriageway edge. |
-| T9 | Retire the old ground and hacks (see the guide, stage 1 step 6); add the CSDI licence entry after the owner confirms its terms. | agent, after T7 and T8 | `./tests/run_checks.sh` passes. |
+| T9 | **Old ground removed 2026-12-23.** Retire the old ground and hacks (see the guide, stage 1 step 6); add the CSDI licence entry after the owner confirms its terms. | agent, after T7 and T8 | `./tests/run_checks.sh` passes. |
 
 ## Rules for every task
 

@@ -9,7 +9,8 @@ uniform vec3 albedo : source_color = vec3(0.1);
 uniform float roughness = 0.85;
 uniform float metallic = 0.0;
 // 0 plain, 1 asphalt, 2 paving, 3 hillside, 4 paint, 5 concrete,
-// 6 rubble retaining wall, 7 concrete retaining wall
+// 6 rubble retaining wall, 7 concrete retaining wall,
+// 8 plain land: the flat colour, muted green on slopes (placeholder, no textures)
 uniform int pattern = 0;
 uniform float wet : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 emission_color : source_color = vec3(0.0);
@@ -200,6 +201,9 @@ void fragment() {
 		col *= 0.82 + 0.3 * fbm(vec2(dot(wpos.xz, vec2(0.7, 0.7)) * 0.8, wpos.y * 0.08));
 		r = mix(roughness, m.r, 0.7);
 		dn = m.dn; bump = 1.0;
+	}
+	if (pattern == 8) {
+		col = mix(albedo, vec3(0.055, 0.075, 0.035), smoothstep(0.03, 0.12, 1.0 - clamp(n.y, 0.0, 1.0)));
 	}
 	float w = clamp(wet + puddle * wet, 0.0, 1.0);
 	ALBEDO = col * mix(1.0, 0.6, w);
