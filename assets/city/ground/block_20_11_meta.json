@@ -1,6 +1,6 @@
 {
   "tile": "block_20_11",
-  "inputs_sha256": "81f1aec50d6a3281cfb31f7a2ff7dd3445791d1c8fa3ea6029e2b39d4d185b6f",
+  "inputs_sha256": "2a5cf7405030e066808c0861ffcb3a4bfcbf66577fd92e89d7d1f902e595fe7c",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     2000.0,
@@ -28,7 +28,7 @@
   "stair_grade_threshold": 0.2,
   "polygons": {
     "carriageway": 8,
-    "footway": 16,
+    "footway": 18,
     "lane": 7
   },
   "tram_fill_m2": 0,
@@ -36,21 +36,21 @@
   "stair_polys": 2,
   "flights": 2,
   "risers": 10,
-  "retaining_wall_m": 84.2,
-  "triangles": 18084,
+  "retaining_wall_m": 85.1,
+  "triangles": 18457,
   "triangles_by_material": {
     "cw_asphalt": 2790,
     "fw_clay_brick": 1427,
-    "fw_stone_slab": 3532,
-    "lane_concrete": 619,
-    "kerb_granite": 9262,
+    "fw_stone_slab": 3673,
+    "lane_concrete": 621,
+    "kerb_granite": 9484,
     "stairs_granite": 26,
     "riser_shadow": 16,
-    "retaining_concrete": 412
+    "retaining_concrete": 420
   },
-  "ground_triangles": 3858,
-  "total_triangles": 21940,
-  "glb_bytes": 821036,
+  "ground_triangles": 3866,
+  "total_triangles": 22321,
+  "glb_bytes": 835412,
   "lanes": [
     {
       "pg_uid": "PG2760040I",
@@ -72,21 +72,21 @@
       "cross_spread_m": 0.07,
       "flights": [
         {
-          "s_a": 20.553,
-          "s_b": 24.303,
+          "s_a": 17.971,
+          "s_b": 21.721,
           "y_a": 4.778,
-          "y_b": 6.132,
+          "y_b": 6.143,
           "risers": 8,
-          "riser_m": 0.169,
+          "riser_m": 0.171,
           "riser_s": [
-            20.932,
-            21.267,
-            21.673,
-            22.138,
-            22.492,
-            22.988,
-            23.401,
-            23.872
+            18.353,
+            18.688,
+            19.096,
+            19.57,
+            19.921,
+            20.424,
+            20.91,
+            21.326
           ],
           "min_going_m": 0.335,
           "too_steep": false

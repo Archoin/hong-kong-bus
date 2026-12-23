@@ -33,7 +33,8 @@ from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/city"))
-import placements
+import ground_floors  # noqa: E402
+import placements  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
 from landsd_to_blender import read_arrays  # noqa: E402
 
@@ -85,11 +86,12 @@ def seed_of(bid: str) -> int:
     return int(hashlib.sha256(bid.encode()).hexdigest()[:8], 16)
 
 
-def load(row):
-    """World-space triangles (x east, y up, z south), wound outward, plus the surveyed base level."""
-    raw, idx = read_arrays(row)
+def load(row, raw=False):
+    """World-space triangles (x east, y up, z south), wound outward, plus the surveyed base level. The street storey is set back
+    where tools/source/city/setbacks.json says so; raw: exactly as surveyed."""
+    verts, idx = read_arrays(row)
     base = float(json.loads((ROOT / row["file"]).read_text())["nodes"][0]["matrix"][13])
-    v = np.array(raw, float)
+    v = np.array(verts, float)
     V = np.c_[row["x"] + v[:, 0], base + v[:, 2] - v[:, 2].min(), row["z"] - v[:, 1]]
     T = V[np.array(idx).reshape(-1, 3)]
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
@@ -97,7 +99,7 @@ def load(row):
     C = T - T.reshape(-1, 3).mean(0)
     if np.einsum("ij,ij->i", C[:, 0], np.cross(C[:, 1], C[:, 2])).sum() < 0:
         T = T[:, ::-1]
-    return T, base
+    return (T if raw else ground_floors.apply(row, T)), base
 
 
 def polys(g):
@@ -429,7 +431,12 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
     if body.area < 0.6 * fp.area:                  # the survey mesh is open at street level here: use the outline
         body = fp
     body = body.difference(cw)
-    low = [(p, gmin - 0.3, min(y_full - 0.1, top)) for p in convex_pieces(body)]
+    low = []
+    for plan, y in ground_floors.ceilings(bid):    # a ground floor set back: open below the ceiling
+        if y < min(y_full - 0.1, top) - 0.1:
+            low += [(p, y, min(y_full - 0.1, top)) for p in convex_pieces(body.intersection(plan))]
+        body = body.difference(plan)
+    low += [(p, gmin - 0.3, min(y_full - 0.1, top)) for p in convex_pieces(body)]
     return low + ([(p, y_full, top) for p in convex_pieces(fp)] if top > y_full + 0.1 else [])   # a building under 5.1 m has no upper part
 
 
@@ -579,6 +586,7 @@ def build(block: str, out_dir: Path):
                 if cells:
                     break
 
+        opened = [(strip.buffer(-0.06), c) for strip, c in ground_floors.ceilings(bid)]
         for k, (poly, pl) in enumerate(walls):
             u, m, d = pl[:3]
             u0, v0, u1, v1 = poly.bounds
@@ -635,6 +643,9 @@ def build(block: str, out_dir: Path):
                             # ground (a recessed entrance, an arcade). Leave it open as surveyed; a wall here would hide the entrance.
                             foot, g_hi = y + 0.3, max(gz[i], gz[i + 1])
                             mid = (at(al[i], 0, foot) + at(al[i + 1], 0, foot)) / 2
+                            # An upper floor over a ground floor we set back: the strip below it stays open.
+                            if any(foot > c - 0.1 and shapely.contains_xy(strip, *mid) for strip, c in opened):
+                                return True
                             if foot - g_hi > WALK_UNDER and any(behind(k, mid, m, g_hi + h, ARCADE) for h in (0.3, 1.0)):
                                 return True
                             return foot - g_hi > OPEN_FOOT and behind(k, mid, m, g_hi + 0.3)

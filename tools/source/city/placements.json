@@ -1,5 +1,5 @@
 {
- "about": "Buildings whose survey model stands in the wrong place. move = [x east, z south] in metres, added to the surveyed position after the grid correction (tools/city/placements.py). Street View answers only yes/no questions; every distance is measured on CSDI data.",
+ "about": "Buildings whose survey model stands in the wrong place. move = [x east, z south] in metres, added to the surveyed position after the grid correction (tools/city/placements.py). Street View answers only yes/no questions; every distance is measured on CSDI data. duplicate_of = the survey files the same model under two ids; this one is left out.",
  "buildings": {
   "B339601636301063C0": {
    "block": "block_3_-1",
@@ -39,6 +39,18 @@
    "photo_check": "As for B336751568301063C0.",
    "checked": "2026-12-22",
    "agreed": "owner, 2026-12-22"
+  },
+  "B350971567701063C0": {
+   "block": "block_13_6",
+   "duplicate_of": "B350501563901063C0",
+   "reason": "Same mesh at the same place (0.06 m apart). The position in its id lies about 60 m away, where the second lift of the footbridge may stand; the id is not exact enough to put it there.",
+   "checked": "2026-12-23"
+  },
+  "B335341634102063C0": {
+   "block": "block_-2_-1",
+   "duplicate_of": "B335341632701063C0",
+   "reason": "Same mesh at the same place. The position in its id lies 14 m further north.",
+   "checked": "2026-12-23"
   }
  }
 }

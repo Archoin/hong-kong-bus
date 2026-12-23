@@ -183,6 +183,24 @@ def main(block, out=None):
     allT = np.vstack(list(G.values()))
     gf, nb = GroundFacts(), B.Neighbours(block)
     fps = {r["id"]: shape(r["footprint_geometry"]).buffer(0) for r in man["buildings"]}
+    back = [r for r in man["buildings"] if B.ground_floors.ceilings(r["id"])]
+    if back:
+        rep.finding("ground floors set back under the upper floors (tools/source/city/setbacks.json)", f"{len(back)} buildings; everything below is measured against the survey with these cuts",
+                    [f"{r['id']}: {sum(p.area for p, _ in B.ground_floors.ceilings(r['id'])):.0f} m2 opened" for r in back])
+        W = np.vstack([G[k] for k in WALLS if k in G])
+        P = surface_samples(W, 0.25)
+        h, left, above = np.asarray(gf.height(P[:, 0], P[:, 2]), float), {}, {}
+        for r in back:
+            n = 0
+            for plan, y in B.ground_floors.ceilings(r["id"]):       # 0.1 m from the edges: the side walls run 0.04 m past the new wall
+                # A neighbour's own wall on the party line belongs to the neighbour.
+                n += int((shapely.contains_xy(plan.buffer(-0.1).difference(shapely.union_all([f.buffer(0.05) for i, f in fps.items() if i != r["id"] and f.distance(plan) < 1])), P[:, 0], P[:, 2]) & (P[:, 1] > h + 0.3) & (P[:, 1] < y - 0.1)).sum())
+            y = max(y for _, y in B.ground_floors.ceilings(r["id"])) + 0.5
+            a, b = (B.slice_at(B.load(r, raw)[0], y).area for raw in (True, False))
+            left.update({r["id"]: n} if n else {})
+            above.update({r["id"]: round(b - a, 2)} if abs(a - b) > 0.5 else {})
+        rep.line(not left, "opened strips are clear of the building's walls up to the ceiling", f"wall points left inside, by building: {left or 'none'}")
+        rep.line(not above, "upper floors as surveyed", f"section 0.5 m above the ceiling differs by more than 0.5 m2: {above or 'none'}")
     def other(bid, x, z, y):
         """Another surveyed building stands here at height y (a party wall, not a street)."""
         return nb.cover(bid, x, z, y)

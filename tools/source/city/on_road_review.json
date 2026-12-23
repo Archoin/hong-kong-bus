@@ -1,0 +1,577 @@
+{
+ "about": "Every building that covers 1.5 m2 or more of carriageway at street level (tools/city/placements.py propose), answered from Street View on 2026-12-23. None is moved. Answers: road inside = the road really runs into or under the building, it needs an opening; at the road = the photo shows the wall straight on the road edge too; overhang = only the upper floors stick out, the survey model carries them down to the ground; open pavement = the photo shows a pavement that the model covers; lift tower = stands on a pavement that the road map does not have; duplicate; unclear. Photos answer which one it is, never a size. The last 11 were added later the same day: on sloping streets the first search saw only part of a building. Overhanging ones that have been cut back since are in setbacks.json.",
+ "buildings": [
+  {
+   "id": "B350401553902063C0",
+   "block": "block_14_8",
+   "at": [
+    1397.3,
+    802.4
+   ],
+   "road_m2": 1490.5,
+   "pavement_m2": 758.4,
+   "deep_m": 13.03,
+   "answer": "road inside",
+   "seen": "no photo; the official map draws traffic islands and lanes inside the building"
+  },
+  {
+   "id": "B343251611802063C0",
+   "block": "block_6_2",
+   "at": [
+    689.5,
+    190.2
+   ],
+   "road_m2": 296.3,
+   "pavement_m2": 457.7,
+   "deep_m": 3.2,
+   "answer": "road inside",
+   "seen": "a tower podium over a bus terminus; the model has its columns, which stand on the lanes"
+  },
+  {
+   "id": "B341791635402063C0",
+   "block": "block_5_-1",
+   "at": [
+    535.8,
+    -9.2
+   ],
+   "road_m2": 66.2,
+   "pavement_m2": 30.2,
+   "deep_m": 4.94,
+   "answer": "unclear",
+   "seen": "blank curved wall with an open pavement; the photo does not show the vehicle entrance"
+  },
+  {
+   "id": "B349971553901063C0",
+   "block": "block_13_7",
+   "at": [
+    1383.4,
+    750.2
+   ],
+   "road_m2": 39.2,
+   "pavement_m2": 96.1,
+   "deep_m": 1.93,
+   "answer": "road inside",
+   "seen": "a covered roadway; wall and round columns behind a railed pavement that the map does not have"
+  },
+  {
+   "id": "B349431561201063C0",
+   "block": "block_12_6",
+   "at": [
+    1297.1,
+    706.5
+   ],
+   "road_m2": 22.5,
+   "pavement_m2": 55.6,
+   "deep_m": 2.46,
+   "answer": "unclear",
+   "seen": "blank side wall beside a bus terminus, with a railed pavement in front"
+  },
+  {
+   "id": "B343401504602063C0",
+   "block": "block_6_12",
+   "at": [
+    668.6,
+    1273.7
+   ],
+   "road_m2": 17.3,
+   "pavement_m2": 0.0,
+   "deep_m": 0.62,
+   "answer": "unclear",
+   "seen": "trees and a garden wall between road and building"
+  },
+  {
+   "id": "B325891654901063C0",
+   "block": "block_-11_-3",
+   "at": [
+    -1059.4,
+    -220.5
+   ],
+   "road_m2": 12.7,
+   "pavement_m2": 0.0,
+   "deep_m": 0.82,
+   "answer": "at the road",
+   "seen": "shopfronts with a doorstep straight on the lane"
+  },
+  {
+   "id": "B344591587401063C0",
+   "block": "block_8_4",
+   "at": [
+    828.9,
+    459.9
+   ],
+   "road_m2": 12.2,
+   "pavement_m2": 0.0,
+   "deep_m": 0.66,
+   "answer": "road inside",
+   "seen": "loading bay; a truck stands in it"
+  },
+  {
+   "id": "B359281501402063C0",
+   "block": "block_22_13",
+   "at": [
+    2277.9,
+    1308.9
+   ],
+   "road_m2": 11.1,
+   "pavement_m2": 0.0,
+   "deep_m": 0.76,
+   "answer": "unclear",
+   "seen": "photo of 2013: hotel drive with steps and a planted wall"
+  },
+  {
+   "id": "B330731646801063C0",
+   "block": "block_-6_-2",
+   "at": [
+    -560.3,
+    -124.9
+   ],
+   "road_m2": 10.9,
+   "pavement_m2": 0.5,
+   "deep_m": 0.82,
+   "answer": "unclear",
+   "seen": "market stalls under a canopy stand in front of the wall"
+  },
+  {
+   "id": "B337781520702063C0",
+   "block": "block_1_11",
+   "at": [
+    103.2,
+    1135.3
+   ],
+   "road_m2": 10.6,
+   "pavement_m2": 4.9,
+   "deep_m": 1.45,
+   "answer": "unclear",
+   "seen": "estate gate and drop-off"
+  },
+  {
+   "id": "B330141623501063C0",
+   "block": "block_-7_0",
+   "at": [
+    -639.1,
+    88.7
+   ],
+   "road_m2": 10.2,
+   "pavement_m2": 0.0,
+   "deep_m": 2.68,
+   "answer": "lift tower",
+   "seen": "glass lift on a railed pavement; the map has only road there"
+  },
+  {
+   "id": "B341681573702063C0",
+   "block": "block_5_5",
+   "at": [
+    529.2,
+    602.7
+   ],
+   "road_m2": 10.0,
+   "pavement_m2": 0.0,
+   "deep_m": 0.53,
+   "answer": "at the road",
+   "seen": "service lane between two walls"
+  },
+  {
+   "id": "B344081637301063C0",
+   "block": "block_7_-1",
+   "at": [
+    738.9,
+    -33.1
+   ],
+   "road_m2": 9.8,
+   "pavement_m2": 0.0,
+   "deep_m": 0.33,
+   "answer": "at the road",
+   "seen": "fence and wall straight on the road edge"
+  },
+  {
+   "id": "B350501563901063C0",
+   "block": "block_13_6",
+   "at": [
+    1396.9,
+    687.5
+   ],
+   "road_m2": 7.2,
+   "pavement_m2": 0.0,
+   "deep_m": 2.56,
+   "answer": "lift tower",
+   "seen": "glass lift beside a footbridge stair, behind a guard rail"
+  },
+  {
+   "id": "B350971567701063C0",
+   "block": "block_13_6",
+   "at": [
+    1396.8,
+    687.6
+   ],
+   "road_m2": 7.2,
+   "pavement_m2": 0.0,
+   "deep_m": 2.56,
+   "answer": "duplicate",
+   "seen": "the same model as B350501563901063C0; its id lies about 60 m away"
+  },
+  {
+   "id": "B336411571702063C0",
+   "block": "block_-1_5",
+   "at": [
+    -15.7,
+    612.9
+   ],
+   "road_m2": 6.5,
+   "pavement_m2": 0.0,
+   "deep_m": 0.62,
+   "answer": "overhang",
+   "seen": "the cornice sticks out over a narrow raised ledge"
+  },
+  {
+   "id": "B329821646801063C0",
+   "block": "block_-7_-2",
+   "at": [
+    -665.0,
+    -145.7
+   ],
+   "road_m2": 6.1,
+   "pavement_m2": 0.0,
+   "deep_m": 0.84,
+   "answer": "at the road",
+   "seen": "market stall under an awning on the lane"
+  },
+  {
+   "id": "B337471625301063C0",
+   "block": "block_0_0",
+   "at": [
+    104.0,
+    72.4
+   ],
+   "road_m2": 4.9,
+   "pavement_m2": 19.5,
+   "deep_m": 0.61,
+   "answer": "at the road",
+   "seen": "steel support frame of the building stands on the pavement at the kerb"
+  },
+  {
+   "id": "B338211524702063C0",
+   "block": "block_1_10",
+   "at": [
+    191.9,
+    1064.0
+   ],
+   "road_m2": 4.6,
+   "pavement_m2": 0.0,
+   "deep_m": 0.2,
+   "answer": "at the road",
+   "seen": "stone wall straight on the road edge"
+  },
+  {
+   "id": "B336211573001063C0",
+   "block": "block_-1_5",
+   "at": [
+    -27.9,
+    601.4
+   ],
+   "road_m2": 4.5,
+   "pavement_m2": 0.0,
+   "deep_m": 0.45,
+   "answer": "at the road",
+   "seen": "shopfront on a very narrow ledge"
+  },
+  {
+   "id": "B333421620701063C0",
+   "block": "block_-4_0",
+   "at": [
+    -309.5,
+    118.7
+   ],
+   "road_m2": 4.1,
+   "pavement_m2": 5.9,
+   "deep_m": 0.57,
+   "answer": "overhang",
+   "seen": "upper floors and canopy hang over a raised ledge"
+  },
+  {
+   "id": "B342151611801063C0",
+   "block": "block_5_2",
+   "at": [
+    561.4,
+    206.0
+   ],
+   "road_m2": 4.0,
+   "pavement_m2": 3.0,
+   "deep_m": 1.56,
+   "answer": "lift tower",
+   "seen": "glass lift on a railed pavement corner"
+  },
+  {
+   "id": "B330141643901063C0",
+   "block": "block_-7_-2",
+   "at": [
+    -635.0,
+    -115.2
+   ],
+   "road_m2": 3.6,
+   "pavement_m2": 1.2,
+   "deep_m": 0.51,
+   "answer": "at the road",
+   "seen": "wall and stacked goods straight on the lane"
+  },
+  {
+   "id": "B325551605102063C0",
+   "block": "block_-12_2",
+   "at": [
+    -1094.1,
+    296.2
+   ],
+   "road_m2": 3.2,
+   "pavement_m2": 19.5,
+   "deep_m": 0.45,
+   "answer": "open pavement",
+   "seen": "garden wall with an open pavement in front of it"
+  },
+  {
+   "id": "B328621587802063C0",
+   "block": "block_-8_4",
+   "at": [
+    -837.1,
+    471.9
+   ],
+   "road_m2": 2.9,
+   "pavement_m2": 12.6,
+   "deep_m": 0.53,
+   "answer": "unclear",
+   "seen": "stone parapet and trees between road and building"
+  },
+  {
+   "id": "B357401524201063C0",
+   "block": "block_20_11",
+   "at": [
+    2088.2,
+    1088.7
+   ],
+   "road_m2": 2.5,
+   "pavement_m2": 11.3,
+   "deep_m": 0.37,
+   "answer": "overhang",
+   "seen": "upper floors hang over an open pavement"
+  },
+  {
+   "id": "B345671521002063C0",
+   "block": "block_8_11",
+   "at": [
+    908.4,
+    1125.3
+   ],
+   "road_m2": 2.5,
+   "pavement_m2": 10.2,
+   "deep_m": 0.57,
+   "answer": "open pavement",
+   "seen": "deck on columns above a retaining wall, brick pavement at its foot"
+  },
+  {
+   "id": "B342331594802063C0",
+   "block": "block_5_3",
+   "at": [
+    571.3,
+    389.9
+   ],
+   "road_m2": 2.4,
+   "pavement_m2": 0.0,
+   "deep_m": 0.41,
+   "answer": "at the road",
+   "seen": "front wall on a paved pedestrian square"
+  },
+  {
+   "id": "B357371523601063C0",
+   "block": "block_20_11",
+   "at": [
+    2085.2,
+    1095.4
+   ],
+   "road_m2": 2.2,
+   "pavement_m2": 11.1,
+   "deep_m": 0.35,
+   "answer": "overhang",
+   "seen": "upper floors hang over an open pavement"
+  },
+  {
+   "id": "B334671617001063C0",
+   "block": "block_-2_1",
+   "at": [
+    -192.0,
+    165.2
+   ],
+   "road_m2": 1.9,
+   "pavement_m2": 16.1,
+   "deep_m": 0.18,
+   "answer": "overhang",
+   "seen": "sign band and balconies stick out over a narrow pavement"
+  },
+  {
+   "id": "B330191651701063C0",
+   "block": "block_-7_-3",
+   "at": [
+    -634.8,
+    -181.3
+   ],
+   "road_m2": 1.6,
+   "pavement_m2": 0.0,
+   "deep_m": 0.08,
+   "answer": "at the road",
+   "seen": "not photographed; 0.08 m, less than the survey tolerance"
+  },
+  {
+   "id": "B354071530701063C0",
+   "block": "block_17_10",
+   "at": [
+    1747.8,
+    1025.9
+   ],
+   "road_m2": 1.5,
+   "pavement_m2": 0.0,
+   "deep_m": 0.12,
+   "answer": "at the road",
+   "seen": "house wall straight on the lane"
+  },
+  {
+   "id": "B339051607602063C0",
+   "block": "block_2_2",
+   "at": [
+    259.3,
+    237.6
+   ],
+   "road_m2": 46.6,
+   "pavement_m2": 20.5,
+   "deep_m": 3.38,
+   "answer": "unclear",
+   "seen": "a 10 m high model overlaps a 74 m tower and the road on the same plot; probably an earlier building, no small move fits it"
+  },
+  {
+   "id": "B341581571801063C0",
+   "block": "block_5_6",
+   "at": [
+    517.6,
+    616.7
+   ],
+   "road_m2": 7.8,
+   "pavement_m2": 0.2,
+   "deep_m": 0.72,
+   "answer": "at the road",
+   "seen": "wall stands straight on the lane"
+  },
+  {
+   "id": "B319501622501063C0",
+   "block": "block_-18_0",
+   "at": [
+    -1707.5,
+    92.3
+   ],
+   "road_m2": 5.2,
+   "pavement_m2": 27.0,
+   "deep_m": 1.25,
+   "answer": "overhang",
+   "seen": "upper floors hang over the drive, open car park below"
+  },
+  {
+   "id": "B319801622001063C0",
+   "block": "block_-17_1",
+   "at": [
+    -1677.0,
+    99.1
+   ],
+   "road_m2": 4.8,
+   "pavement_m2": 27.5,
+   "deep_m": 1.31,
+   "answer": "overhang",
+   "seen": "upper floors hang over the drive, open car park below"
+  },
+  {
+   "id": "B321171614102063C0",
+   "block": "block_-16_1",
+   "at": [
+    -1535.6,
+    173.6
+   ],
+   "road_m2": 4.4,
+   "pavement_m2": 20.6,
+   "deep_m": 1.58,
+   "answer": "open pavement",
+   "seen": "pavement with trees in front of a hoarding"
+  },
+  {
+   "id": "B332811626302063C0",
+   "block": "block_-4_0",
+   "at": [
+    -360.7,
+    59.5
+   ],
+   "road_m2": 2.7,
+   "pavement_m2": 36.3,
+   "deep_m": 0.27,
+   "answer": "at the road",
+   "seen": "shop fronts stand close to the road, 0.27 m over"
+  },
+  {
+   "id": "B353251514202063C0",
+   "block": "block_16_11",
+   "at": [
+    1669.5,
+    1164.8
+   ],
+   "road_m2": 2.5,
+   "pavement_m2": 0.0,
+   "deep_m": 0.18,
+   "answer": "at the road",
+   "seen": "wall stands straight on the yard road, 0.18 m over"
+  },
+  {
+   "id": "B332801622302063C0",
+   "block": "block_-4_1",
+   "at": [
+    -383.7,
+    93.6
+   ],
+   "road_m2": 2.0,
+   "pavement_m2": 0.0,
+   "deep_m": 0.29,
+   "answer": "at the road",
+   "seen": "wall stands straight on the lane, 0.29 m over"
+  },
+  {
+   "id": "B341261577901063C0",
+   "block": "block_4_5",
+   "at": [
+    478.4,
+    557.1
+   ],
+   "road_m2": 1.7,
+   "pavement_m2": 28.7,
+   "deep_m": 0.51,
+   "answer": "overhang",
+   "seen": "a band above the shop front sticks out over the pavement"
+  },
+  {
+   "id": "B332871624601063C0",
+   "block": "block_-4_0",
+   "at": [
+    -366.6,
+    81.2
+   ],
+   "road_m2": 1.6,
+   "pavement_m2": 0.0,
+   "deep_m": 0.27,
+   "answer": "at the road",
+   "seen": "wall stands straight on the lane, 0.27 m over"
+  },
+  {
+   "id": "B341831591801063C0",
+   "block": "block_5_3",
+   "at": [
+    567.2,
+    390.0
+   ],
+   "road_m2": 1.6,
+   "pavement_m2": 13.6,
+   "deep_m": 1.05,
+   "answer": "unclear",
+   "seen": "no photo"
+  }
+ ]
+}
