@@ -49,8 +49,11 @@ def _shift(c, d):
     return [round(c[0] + d[0], 4), round(c[1] + d[1], 4)] if isinstance(c[0], (int, float)) else [_shift(q, d) for q in c]
 
 
-def manifest(block, blocks=BLOCKS):
-    """The block's manifest with the grid correction and every agreed move applied, without buildings the survey holds twice."""
+def manifest(block, blocks=BLOCKS, walls="moved"):
+    """The block's manifest with the grid correction and every agreed move applied, without buildings the survey holds twice.
+    walls="survey": outlines before any front wall was moved back to the pavement (ground_floors.py)."""
+    import ground_floors
+    from shapely.geometry import mapping, shape
     man = json.loads((blocks / f"{block}.json").read_text())
     mv = moves()
     man["buildings"] = [r for r in man["buildings"] if "duplicate_of" not in mv.get(r["id"], {})]
@@ -65,6 +68,8 @@ def manifest(block, blocks=BLOCKS):
             if r.get(k):
                 r[k] = _shift(r[k], d)
         r["moved"] = list(m)
+        if walls == "moved" and ground_floors.data()["buildings"].get(r["id"], {}).get("move"):
+            r["footprint_geometry"] = mapping(ground_floors.moved(r["id"], shape(r["footprint_geometry"]).buffer(0)))
     return man
 
 

@@ -6,6 +6,8 @@ Follow the [Hong Kong reference rule](AGENTS.md) before design work. Record date
 
 ## Building materials
 
+- [ ] **Infer and assign materials to buildings.** Requested by the owner on 2026-12-23. The rebuilt shells have plain test walls. Give each building a wall material, such as tile, painted render, concrete, stone or glass, from the clean shared library, and record what each choice is based on. Still to decide: which source the material is inferred from. Street View may only check the result; no colours or textures are taken from it ([guideline](docs/CITY_BLOCK_GUIDELINE.md)).
+
 - [ ] **P1 — Build the reusable v3 building facade & window workflow and prove it on 1 benchmark block.** Follow the handoff roadmap in [docs/FACADE_WORKFLOW_V3_PLAN.md](docs/FACADE_WORKFLOW_V3_PLAN.md): replace flat 16 px/m PIL rectangles and banded night windows with shared tiling PBR materials, a unified Godot interior-mapping window shader, parametric 3D ribs/ledges, a hard spec validator, and a strict 5-gate per-block runner (`refs → validate → build → qa → approve`).
 
 - [ ] **P1 — Enrich comical ground-floor storefronts beyond the initial 4-bay kit.** Expand `hk_comical_shopfronts` with higher visual variety, stronger depth/parallax (Paper-Theater 2-Layer Parallax, Shadow-Puppet Frosted Glass, Sticker-Bombed Glass, Roll-Up Shutter Gags with Shop Cats), and shop-kind-matched window props so adjacent bays never look repetitive or flat.
@@ -57,9 +59,10 @@ Survey the **entire street-item inventory** by district and function. For each f
   - [ ] **Stair at the end of the street, `block_-4_0` (-355, 96):** a wide stair that no official shape covers.
   - [ ] **Garage entrance `block_20_13` (2036, 1338):** brick pavement crosses it in the photo, but the survey has a building wall there.
   - [ ] **Set ground floors back under overhanging upper floors.** 759 buildings in 220 blocks cover 3 m² or more of mapped pavement at street level (2026-12-23; the earlier 647 missed parts of buildings on slopes). The survey carries the widest floor down to the ground. Tool: [ground_floors.py](tools/city/ground_floors.py), answers in [setbacks.json](tools/source/city/setbacks.json), rule in [CITY_BLOCK_GUIDELINE.md](docs/CITY_BLOCK_GUIDELINE.md).
-    - [x] Tested on `block_20_11`, `block_-2_1`, `block_-4_0`: 45 fronts answered, 12 buildings set back.
+    - [x] Tested on `block_20_11`, `block_-2_1`, `block_-4_0`: 42 fronts answered, 13 buildings set back.
     - [ ] The rest of the city.
-    - [ ] **29 of the 45 fronts go straight up in the photo**, with open pavement in front, but the model covers that pavement. Not changed; needs an owner decision.
+    - [x] Straight walls that cover open pavement: 25 whole fronts on 18 buildings moved back 0.3 to 1.4 m, 193 m² of pavement open again (owner decision, 2026-12-23). 2 more fronts left as they are.
+    - [ ] Small leftovers from the moves: a low step at the forecourt of `B357331515802063C0`, a faint hairline on the south wall of `B333281626801063C0`, about 4 m² of pavement still under `B334891613601063C0`.
   - [ ] **Buildings that touch a road:** 44 answered in [on_road_review.json](tools/source/city/on_road_review.json), none moved. 4 need an opening for a road that runs inside, 3 lift towers need a newer pavement outline, 9 are unclear. `B339051607602063C0` in `block_2_2` overlaps a tower and the road by up to 3.4 m; it may be an older building on the same plot.
   - [ ] **Second copies in the survey:** `B350971567701063C0` and `B335341634102063C0` are left out. Their ids point 60 m and 14 m away, so a real lift and a real house may be missing there.
   - [ ] **Pavement mapped as a 0.2 m strip:** `block_-10_5` (-951, 587) and `block_-14_-1` (-1381, -63). The photos show normal pavement. Part of the narrow pavement work.

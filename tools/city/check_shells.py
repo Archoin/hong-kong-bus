@@ -27,6 +27,19 @@ from ground_facts import GroundFacts  # noqa: E402
 ROOT = B.ROOT
 HEADROOM = 5.1
 DEBUG = "--debug" in sys.argv
+_loaded, _load = {}, B.load
+
+
+def _load_once(row, raw=False):
+    """Each building is read and reworked once per run, not once per question; read-only, so no check can change it for the next."""
+    if (row["id"], raw) not in _loaded:
+        T, base = _load(row, raw)
+        T.setflags(write=False)
+        _loaded[row["id"], raw] = T, base
+    return _loaded[row["id"], raw]
+
+
+B.load = _load_once
 WALLS = ("ShellWall", "ShellGround")
 STREET_CLS = (1, 2, 6, 7)
 OPEN_CLS = (0, 1, 2, 6, 7, 8)
@@ -183,6 +196,31 @@ def main(block, out=None):
     allT = np.vstack(list(G.values()))
     gf, nb = GroundFacts(), B.Neighbours(block)
     fps = {r["id"]: shape(r["footprint_geometry"]).buffer(0) for r in man["buildings"]}
+    front = {r["id"]: B.ground_floors.data()["buildings"].get(r["id"], {}).get("move", []) for r in man["buildings"]}
+    front = {i: m for i, m in front.items() if m}
+    if front:
+        rep.finding("front walls moved back to the pavement edge, all floors (tools/source/city/setbacks.json)", f"{len(front)} buildings; everything below is measured against the survey with these moves",
+                    [f"{i}: {', '.join(m['side'] + ' ' + format(max(k[2] for k in m['knots']), '.2f') + ' m' for m in ms)}" for i, ms in front.items()])
+        P = surface_samples(np.vstack([G[k] for k in WALLS if k in G]), 0.25)
+        y = P[:, 1] - np.asarray(gf.height(P[:, 0], P[:, 2]), float)
+        P = P[(y > 0.3) & (y < 2.5)][:, [0, 2]]
+        deep, built_out = {}, {}
+        for i, ms in front.items():
+            own = P[shapely.contains_xy(fps[i].buffer(0.05).difference(shapely.union_all([f.buffer(0.05) for j, f in fps.items() if j != i and f.distance(fps[i]) < 1])), P)]
+            street = B.ground_floors._street(fps[i].buffer(1), (1, 2, 6)).buffer(-B.ground_floors.TOLERANCE)
+            for m in ms:                                     # only the front itself, 1.5 m clear of its ends
+                q = (own - np.array(m["o"])) @ np.linalg.inv(np.c_[m["t"], m["g"]]).T
+                k = np.array(m["knots"])
+                k = k[k[:, 2] > 0.02]
+                on = (q[:, 0] > k[0, 0] + 1.5) & (q[:, 0] < k[-1, 0] - 1.5) & (np.abs(e := q[:, 1] - np.interp(q[:, 0], k[:, 0], k[:, 1] + k[:, 2])) < 0.3)
+                box = (q[:, 0] > k[0, 0]) & (q[:, 0] < k[-1, 0]) & (e < -0.3) & (e > -2)
+                box[box] = shapely.contains_xy(street, own[box])
+                built_out.update({f"{i} {m['side']}": f"about {np.ptp(q[box, 0]):.1f} m long, {-e[box].min():.1f} m deep"} if box.sum() > 20 else {})
+                n = int(shapely.contains_xy(street, own[on]).sum())
+                deep.update({f"{i} {m['side']}": f"{n} of {int(on.sum())}"} if n > 0.05 * on.sum() or not on.any() else {})
+        if built_out:
+            rep.finding("built out onto the pavement in front of a moved front, kept as surveyed", f"{len(built_out)} fronts", [f"{k}: {v}" for k, v in built_out.items()])
+        rep.line(not deep, "moved fronts stand clear of the pavement", f"wall points more than {B.ground_floors.TOLERANCE} m inside the mapped street, by front: {deep or 'none'}")
     back = [r for r in man["buildings"] if B.ground_floors.ceilings(r["id"])]
     if back:
         rep.finding("ground floors set back under the upper floors (tools/source/city/setbacks.json)", f"{len(back)} buildings; everything below is measured against the survey with these cuts",
@@ -196,7 +234,7 @@ def main(block, out=None):
                 # A neighbour's own wall on the party line belongs to the neighbour.
                 n += int((shapely.contains_xy(plan.buffer(-0.1).difference(shapely.union_all([f.buffer(0.05) for i, f in fps.items() if i != r["id"] and f.distance(plan) < 1])), P[:, 0], P[:, 2]) & (P[:, 1] > h + 0.3) & (P[:, 1] < y - 0.1)).sum())
             y = max(y for _, y in B.ground_floors.ceilings(r["id"])) + 0.5
-            a, b = (B.slice_at(B.load(r, raw)[0], y).area for raw in (True, False))
+            a, b = (B.slice_at(B.load(r, raw)[0], y).area for raw in ("moved", False))
             left.update({r["id"]: n} if n else {})
             above.update({r["id"]: round(b - a, 2)} if abs(a - b) > 0.5 else {})
         rep.line(not left, "opened strips are clear of the building's walls up to the ceiling", f"wall points left inside, by building: {left or 'none'}")
@@ -589,9 +627,14 @@ def main(block, out=None):
     def solid(y, p):
         """Is the point inside any surveyed building, by the mesh section at height y?"""
         key = round(y, 2)
-        if key not in sects:
-            sects[key] = shapely.unary_union([B.slice_at(B.load(r)[0], key) for r in man["buildings"]])
-        return sects[key].contains(shapely.Point(p[0], p[2]))
+        for bid, T in raw.items():
+            if not len(T) or not (T[:, :, 0].min() <= p[0] <= T[:, :, 0].max() and T[:, :, 2].min() <= p[2] <= T[:, :, 2].max()):
+                continue
+            if (bid, key) not in sects:
+                sects[bid, key] = B.slice_at(T, key)
+            if sects[bid, key].intersects(shapely.Point(p[0], p[2])):
+                return True
+        return False
 
     foot_tree = STRtree(list(fps.values()))
     for m, (P, N, I) in glb.items():

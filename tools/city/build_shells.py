@@ -88,7 +88,7 @@ def seed_of(bid: str) -> int:
 
 def load(row, raw=False):
     """World-space triangles (x east, y up, z south), wound outward, plus the surveyed base level. The street storey is set back
-    where tools/source/city/setbacks.json says so; raw: exactly as surveyed."""
+    or a whole front moved where tools/source/city/setbacks.json says so; raw: exactly as surveyed ("moved": without the set-back)."""
     verts, idx = read_arrays(row)
     base = float(json.loads((ROOT / row["file"]).read_text())["nodes"][0]["matrix"][13])
     v = np.array(verts, float)
@@ -99,7 +99,7 @@ def load(row, raw=False):
     C = T - T.reshape(-1, 3).mean(0)
     if np.einsum("ij,ij->i", C[:, 0], np.cross(C[:, 1], C[:, 2])).sum() < 0:
         T = T[:, ::-1]
-    return (T if raw else ground_floors.apply(row, T)), base
+    return (T if raw is True else ground_floors.apply(row, T, cut=not raw)), base
 
 
 def polys(g):
@@ -152,9 +152,28 @@ def unsnap(poly, corners):
     return out if out.is_valid else poly
 
 
-def facets(T):
+def straight(poly):
+    """Without the points that lie on a straight side (a ring's first point survives simplify): each makes a sliver that shows as a line."""
+    def ring(r):
+        q = [np.array(c) for c in r.coords[:-1]]
+        i = 0
+        while i < len(q) and len(q) > 3:
+            a, b, c = q[i - 1], q[i], q[(i + 1) % len(q)]
+            e = c - a
+            if np.hypot(*e) > 0 and abs(e[0] * (b - a)[1] - e[1] * (b - a)[0]) / np.hypot(*e) < 0.001 and (b - a) @ (c - b) > 0:
+                q.pop(i)
+                i = max(i - 1, 0)
+            else:
+                i += 1
+        return q
+    out = Polygon(ring(poly.exterior), [ring(r) for r in poly.interiors])
+    return out if out.is_valid else poly
+
+
+def facets(T, joints=None):
     """Walls as flat pieces in their own (along, up) metres, each with its plane (u, m, d, s, n). A piece grows from its largest triangle over touching
-    triangles whose corners all lie within 2 cm of that triangle's plane, so a wall is never bent, however far it runs."""
+    triangles whose corners all lie within 2 cm of that triangle's plane, so a wall is never bent, however far it runs.
+    joints: a list that receives the strips which close the hairlines between touching pieces (see seam)."""
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     area = np.linalg.norm(n, axis=1) / 2
     n /= np.linalg.norm(n, axis=1, keepdims=True)
@@ -168,8 +187,10 @@ def facets(T):
     for ks in edges.values():
         for i in ks:
             near[i].update(j for j in ks if j != i)
+    # Moving or cutting a wall leaves triangles a few mm wide; their own direction means nothing, so they go with the wall they lie in.
+    thin = 2 * aw < 0.02 * np.linalg.norm(W - np.roll(W, 1, 1), axis=2).max(1) if joints is not None else np.zeros(len(W), bool)
     label = np.full(len(W), -1)
-    out, lost = [], []
+    out, lost, plane = [], [], {}
     for seed in np.argsort(-aw):
         if label[seed] >= 0:
             continue
@@ -177,7 +198,7 @@ def facets(T):
         label[seed] = seed
         while todo:
             for j in near[todo.pop()]:
-                if label[j] < 0 and nw[j] @ nw[seed] > math.cos(math.radians(0.5)) \
+                if label[j] < 0 and (nw[j] @ nw[seed] > math.cos(math.radians(0.5)) or (thin[j] and nw[j] @ nw[seed] > 0)) \
                         and np.abs((W[j] - W[seed][0]) @ nw[seed]).max() < 0.02:
                     label[j] = seed
                     region.append(j)
@@ -195,10 +216,43 @@ def facets(T):
         # Drop the cm-sized jags of the survey (they make long sliver triangles); the outline moves under 1 cm.
         corners = np.c_[P @ u, P[:, 1]]
         kept = [unsnap(p, corners) for p in polys(tidy(g)) if p.area > 0.002]
+        if joints is not None:
+            kept = [straight(p) for p in kept]
         out += [(p, (u, m, d, s_, n3)) for p in kept]
         if not kept:                                         # a survey sliver too thin to be a wall: keep its triangles as surveyed
             lost.append(W[region])
+        else:
+            plane[seed] = (m, d, s_, u, unary_union(kept).buffer(0.01))
+    if joints is not None:
+        for ks in edges.values():
+            for i, j in ((i, j) for x, i in enumerate(ks) for j in ks[x + 1:]):
+                if label[i] != label[j] and label[i] in plane and label[j] in plane and nw[i] @ nw[j] > -0.5 \
+                        and len(set(vid[i])) == len(set(vid[j])) == 3 and len(set(vid[i]) & set(vid[j])) == 2:
+                    joints.extend(seam(W[i], W[j], vid[i], vid[j], plane[label[i]], plane[label[j]]))
     return out, np.concatenate([T[~wall]] + lost)
+
+
+def seam(ti, tj, vi, vj, pi, pj):
+    """Strips 4 mm behind the edge two wall triangles share: the flat pieces they belong to meet only to within a cm or so, and daylight
+    shows through the hairline. Across a slight bend one strip, up to 6 cm to either side (it must also hide the step seen along the wall);
+    at a corner one along each wall, 1.5 cm wide."""
+    a, b = [k for k in range(3) if vi[k] in vj][:2]
+    p, q = ti[a], ti[b]
+    e = (q - p) / np.linalg.norm(q - p)
+    bend = pi[0] @ pj[0] > 0.87
+
+    def side(t, v, plane):
+        m, d, s_, u, face = plane
+        w = t[[k for k in range(3) if v[k] not in (vi[a], vi[b])][0]] - p
+        w = w - (w @ e) * e
+        on = lambda x: x + (d + s_ * x[1] - 0.004 - x @ m) * m
+        h, w = np.linalg.norm(w), w / np.linalg.norm(w)
+        room = [k for k in (0.06, 0.03) if bend and all(face.contains(Point(x @ u, x[1])) for x in (p + k * w, q + k * w))]
+        w = w * (room[0] if room else min(0.015, h / 2))
+        return [on(p + w), on(q + w), on(p - 0.4 * w), on(q - 0.4 * w)]
+    (a0, a1, a2, a3), (b0, b1, b2, b3) = side(ti, vi, pi), side(tj, vj, pj)
+    quads = [([a0, a1, b1, b0], pi[0] + pj[0])] if bend else [([a0, a1, a3, a2], pi[0]), ([b0, b1, b3, b2], pj[0])]
+    return [np.array(x if np.cross(x[1] - x[0], x[2] - x[0]) @ out > 0 else x[::-1]) for x, out in quads]
 
 
 def outward(walls, T):
@@ -509,7 +563,9 @@ def build(block: str, out_dir: Path):
         if "floors" in ov:
             floors = int(ov["floors"])
         fh = (roof - g_top) / floors if floors else roof - g_top
-        walls, rest = facets(T)
+        reworked = ground_floors.data()["buildings"].get(bid, {})
+        joints = [] if reworked.get("move") or reworked.get("cut") else None
+        walls, rest = facets(T, joints)
         walls = outward(walls, T)
         nwin = 0
 
@@ -651,6 +707,15 @@ def build(block: str, out_dir: Path):
                             return foot - g_hi > OPEN_FOOT and behind(k, mid, m, g_hi + 0.3)
 
                         emit("ShellGround", triangulate(skirt(q, al, gz, base, road, under)), pl, metric, [0, 0], ground_c)
+        for quad in joints or []:
+            n = np.cross(quad[1] - quad[0], quad[2] - quad[0])
+            if np.linalg.norm(n) < 1e-7:
+                continue
+            up = np.array([0.0, 1.0, 0.0])
+            for part, mat, col in zip(ground_floors._clip(quad, up, base - 1e3 if on_podium else g_top), ("ShellGround", "ShellWall"), (ground_c, wall_c)):
+                if part is not None:
+                    P = np.concatenate([part[[0, i, i + 1]] for i in range(1, len(part) - 1)])
+                    M[mat].add(P - centre, n / np.linalg.norm(n), np.c_[P[:, 0] + P[:, 2], P[:, 1]], [0, 0], col)
         for ring, y0, y1 in collision(gf, bid, T, fp[bid], base, gmin, gmax, on_podium):
             solids.append({"building": bid, "y0": math.ceil(y0 * 100) / 100, "y1": math.floor(y1 * 100) / 100,   # rounded inwards: never nearer the road
                            "ring": [[round(x, 2), round(z, 2)] for x, z in ring.exterior.coords[:-1]]})
