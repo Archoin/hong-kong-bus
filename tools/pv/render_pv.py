@@ -13,7 +13,7 @@ Examples:
   python3 tools/pv/render_pv.py --draft
 
   # Re-render only one shot after updating a building block, then re-stitch:
-  python3 tools/pv/render_pv.py --draft --shot=02_bus_stop_central_pier
+  python3 tools/pv/render_pv.py --draft --shot=04_bus_stop
 
   # Render final 1080p60 master PV (with optional custom trailer music):
   python3 tools/pv/render_pv.py --master --music=/path/to/track.wav

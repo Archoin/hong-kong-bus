@@ -167,6 +167,7 @@ How we apply it (working rules, open to the owner's changes):
 
 - **Build from:** the LandsD survey, the stage 1 ground, and the CSDI licence, stop, tree and lamp records.
 - **Validate with Street View:** compare the finished block with the photos and score it (section 1). Do not trace, measure or list shops, signs or trees from the photos to create the layers.
+- **Photo age (owner, 2026-12-23), for every photo source:** under 5 years old is good, under 10 years is usable, 10 years or older is out. Count from the capture date to today. Where a good and a usable photo disagree, the newer one wins.
 - **Photo budget (owner, 2026-12-23):** Street View calls cost money and the budget is running out. Reuse saved photos first. Before any new download, state how many photos and wait for a yes. No bulk downloads.
 - **When a check fails:** record the mismatch and go back to a permitted source for the fix. If no permitted source shows the answer, record it as unknown.
 
@@ -192,7 +193,7 @@ Viewed on mapillary.com on 2026-12-21; nothing was added to the repo. Source: us
   - Without nearby surveyed edges the position drifts: held-out edges were wrong by 0.5 to 1.6 m. Wide modern podiums, with few surveyed edges, are therefore the weak spot.
   - The camera's focal length could not be recovered reliably by hand. Mapillary's published camera data should help; it needs an access token.
 - **Not tested:** sign heights, other streets, and how common side-facing runs are.
-- **Age:** the photos are from 2016 and 2017. Shops and signs may have changed; use them for size and position, not for what is there today.
+- **Age:** the photos are from 2016 and 2017. By the photo age rule, the April 2017 photos stay usable until April 2027 and the September 2016 night drive is out. Shops and signs may have changed; use them for size and position, not for what is there today.
 
 **Google's terms still limit validation** (our reading, not legal advice; terms modified 2026-08-25, service-specific terms 2026-12-15):
 
@@ -361,3 +362,4 @@ The licence records are kept as references (dataset, floor, street and number), 
 7. ~~Order of work~~ **Agreed 2026-12-21:** pilot block_-7_-3 (Des Voeux Road West by Ko Shing Street; 20 buildings, game stop "Dried Seafood Street") from start to finish. Then fix the method, test Western Market against the landmark standard, build plain shells city-wide, and add shopfronts and signs block by block from the bus route.
 8. Bus stations: which one is the player's base, and which others get built in detail. The gameplay design for the base is a separate document.
 9. **Two passes, proposed by the owner 2026-12-22:** ground and buildings first, shopfronts, signs and neon second (section 4). Sign rules for pass 2 are in [the shopfront spec](SHOPFRONT_LAYER_SPEC.md).
+10. **More neon than today, decided by the owner 2026-12-23:** neon may go beyond the evidence, as a deliberate creative departure. The amount must be adjustable, and added signs are marked as invented. Details are in [TODO](../TODO.md).

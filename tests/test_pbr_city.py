@@ -28,15 +28,18 @@ class TrailerTests(unittest.TestCase):
         self.assertFalse(sb.get('review_only',False))
         self.assertTrue(sb.get('title_cards',True))
         shots = sb['shots']
+        # The approved script (docs/PV_SCRIPT.md): ten shots, 01 covers the first two.
         self.assertEqual([s['id'].split('_')[0] for s in shots],
-                         ['01','02','03a','03b','04','04b','05','06','07'])
-        self.assertTrue(shots[1]['route']['stops'])
-        self.assertTrue(shots[2]['tram_fractions'])
-        for i in [3,7]:
-            for key in shots[i]['camera_keyframes']:
-                optics = key['optics']
-                self.assertGreater(optics['vertical_tilt'],.5)
-                self.assertGreater(optics['blur_scale']*optics['max_blur_px'],5)
+                         ['01','03','04','05','06a','06b','07','08','09','10'])
+        self.assertEqual(sorted({n for s in shots for n in s['script_shots']}), list(range(1,11)))
+        offsets, total = render_pv.timeline(shots, sb['default_xfade'])
+        self.assertAlmostEqual(total, 75.0)
+        starts = {s['id'].split('_')[0]: start for s, (start, _) in zip(shots, offsets)}
+        # Harbour opening 18 s, landmarks 7 + 23, bus stop 12, neon 15.
+        for shot, start in {'03':18, '04':25, '05':37, '06a':43, '07':52, '08':60}.items():
+            self.assertAlmostEqual(starts[shot], start)
+        self.assertTrue(shots[2]['route']['stops'])
+        self.assertTrue(shots[1]['tram_fractions'])
         review = json.loads((ROOT/'tools/pv/western_market.json').read_text())
         self.assertTrue(review['review_only'])
 

@@ -6,7 +6,7 @@ The earlier Central and Sheung Wan snapshot is `captures/pv_island/Central_Sheun
 
 For the in-game look open the project in Godot, choose Free Roam and enable PBR. The new artwork lives in the shared survey GLBs, so their geometry also loads in other modes. Only PBR activates the additional streetscape, night lighting and generic facade treatment. The supporting road traffic is choreographed for the PV only. The standalone app in `builds/` has not been repackaged.
 
-The full nine-shot master is `captures/pv_streets/neon_bus_hk_pv_master_1080p60.mp4`. Use `tools/pv/storyboard.json` for the PV. The director holds the lamp pool at the route midpoint for each shot and uses reflection probes in wet takes to avoid unstable screen-space reflections. Look for the pier stop at 00:14, the tram corridor at 00:23, the Hollywood Road shops at 00:33, Man Mo Temple at 00:39, the Central skyline at 00:41 and the neon street at 00:54.
+The full nine-shot master is `captures/pv_streets/neon_bus_hk_pv_master_1080p60.mp4`. It shows the earlier PV, before the old buildings were removed. The current script is [PV_SCRIPT.md](PV_SCRIPT.md), and `tools/pv/storyboard.json` now follows it; the nine-shot file is in git at `511f18ea`. The director holds the lamp pool at the route midpoint for each shot and uses reflection probes in wet takes to avoid unstable screen-space reflections. Look for the pier stop at 00:14, the tram corridor at 00:23, the Hollywood Road shops at 00:33, Man Mo Temple at 00:39, the Central skyline at 00:41 and the neon street at 00:54.
 
 The review movie, shot metadata, clearance report, reference sheets and Blender work files live in ignored `captures/` directories. The rebuild inputs, imported game assets, lighting bakes and generation scripts live in the project.
 
@@ -92,9 +92,9 @@ PATH="$PWD/.venv-city/bin:$PATH" bash tests/run_checks.sh
 "$PY" tools/pv/render_pv.py --out-dir captures/pv_streets --master
 ```
 
-Run block exports sequentially because each updates the same city index. The combined review is a snapshot, so regenerate it after changes. Use a separate output directory for 720p drafts. To recapture one master shot, append `--shot 03a_midday_trams_street` to the master command. Once all master frame sets exist, use `--master --assemble-only` to refresh audio, credits and transitions. A changed camera or asset requires recapturing the affected shots.
+Run block exports sequentially because each updates the same city index. The combined review is a snapshot, so regenerate it after changes. Use a separate output directory for 720p drafts. To recapture one master shot, append `--shot 03_western_market` to the master command. Once all master frame sets exist, use `--master --assemble-only` to refresh audio, credits and transitions. A changed camera or asset requires recapturing the affected shots.
 
-The nine shots use 4,650 captured frames, with transitions reducing the final running time to 72.2 seconds at 60 fps. Validation samples at 60 Hz including both endpoints. The eight driving shots use a bus sightline. The establishing shot checks a point on the harbour side of the tower. The traffic tuples specify a vehicle model, OSM corridor, start distance in metres, speed in metres per second and lateral offset in metres. Traffic is local to each shot.
+The earlier nine shots use 4,650 captured frames, with transitions reducing the final running time to 72.2 seconds at 60 fps. Validation samples at 60 Hz including both endpoints. The eight driving shots use a bus sightline. The establishing shot checks a point on the harbour side of the tower. The traffic tuples specify a vehicle model, OSM corridor, start distance in metres, speed in metres per second and lateral offset in metres. Traffic is local to each shot.
 
 ### Regenerate the Western Market scene and film
 

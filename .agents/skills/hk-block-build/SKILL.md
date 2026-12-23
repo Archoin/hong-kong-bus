@@ -123,7 +123,7 @@ This lists every building on the carriageway and the smallest move that clears i
 
 ## Step 3. Find licensed photos
 
-Mapillary has no download without a token, so use the built-in browser.
+Mapillary has no download without a token, so use the built-in browser. Check the capture date: under 5 years old is good, under 10 is usable, older is out.
 
 1. Set the tab to 1400 × 900 (`resize_window`), open `https://www.mapillary.com/app/?lat=<lat>&lng=<lon>&z=18`, and wait about 15 seconds.
 2. Turn on "Color captures by age" in the filter box to see which dots are recent.

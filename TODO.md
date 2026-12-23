@@ -4,6 +4,28 @@ Priorities follow the [city rebuild guide](docs/CITY_REBUILD_PRIORITIES.md). P1 
 
 Follow the [Hong Kong reference rule](AGENTS.md) before design work. Record dated sources, distinguish observation from interpretation, and show the evidence alongside each review. Keep the approved version available during iterations.
 
+## PV (promotional video)
+
+The PV sets the order of work: what its cameras see comes first (owner, 2026-12-23).
+
+- [x] **P1 — Write a new PV script.** Approved by the owner on 2026-12-23: [PV script](docs/PV_SCRIPT.md), 75 seconds and ten shots. The [shot file](tools/pv/storyboard.json) follows it and replaces the nine-shot version. The script lists what still has to be built for each shot.
+- [ ] **P1 — More neon than today, with an adjustable amount.** Requested by the owner on 2026-12-23. Most real neon in Wan Chai is gone, so the true amount is too thin for the title. Add one "neon amount" setting that the PV and the game both read:
+  - The lowest value shows only signs with evidence that they stand there today. The highest value packs the street with signs.
+  - Raising it only adds signs. The ones already there stay in place, so two levels can be compared from the same camera.
+  - Allow a different value per street, so Lockhart Road can be denser than Hollywood Road.
+  - Mark the added signs as invented in the data. They use the fictional brands, and must not block or cut into other signs, awnings, windows or the bus.
+  - Test at least three levels on Lockhart Road, day and night, and record the frame rate of each. The owner picks the level. A [2006 photo of Johnston Road](https://commons.wikimedia.org/wiki/File:WC_Johnston_Road_nite2.jpg) is the proposed starting target for mood only; it is too old to show what stands there now.
+- [ ] **P1 — Bring the city back into the PV and the game.** Connect the new ground tiles and the trial building blocks. Since the old buildings were removed on 2026-12-21, the PV shows almost none, and it still drives on the old roads.
+
+## Road and land textures
+
+- [ ] **P1 — Remake the road, pavement and land textures so that they are clean.** Requested by the owner on 2026-12-23. The [style guide](docs/ART_STYLE_GUIDE.md) already rules out grime, stains and noisy photo textures; the ground still has them. Replace at the source:
+  - [ground_albedo.jpg](assets/city/materials/ground_albedo.jpg) with its normal and roughness maps: eight photo scans, with stains, cracks, dead leaves and moss.
+  - [pbr_surface.gdshader](assets/shaders/pbr_surface.gdshader): random dark road patches, puddles, "rain streaks and staining", blotchy concrete on open land, and brick colour painted into two fixed areas.
+  - The aerial photos in `assets/city/ortho/`, which colour the open land. `tools/city/list_empty_land.py` also reads them, so keep them as a data source.
+
+  Make a small clean set: asphalt, concrete paving, red brick paving, kerb stone, stair concrete, retaining wall stone, grass and hillside green. Find Hong Kong references first. Use it on the new ground tiles, not on the old roads. Compare day, night and wet views from the same cameras before the wider roll-out.
+
 ## Building materials
 
 - [ ] **Infer and assign materials to buildings.** Requested by the owner on 2026-12-23. The rebuilt shells have plain test walls. Give each building a wall material, such as tile, painted render, concrete, stone or glass, from the clean shared library, and record what each choice is based on. Still to decide: which source the material is inferred from. Street View may only check the result; no colours or textures are taken from it ([guideline](docs/CITY_BLOCK_GUIDELINE.md)).
@@ -16,7 +38,7 @@ Follow the [Hong Kong reference rule](AGENTS.md) before design work. Record date
 
 - [ ] **P1 — Remove low-quality textures across the buildings.** Audit walls, roofs and trim across the PV and Free Roam. Remove generic grids, stretched or repeated patterns and unsupported overlays at their source so rebuilding cannot restore them. Default to a clean, plain material where the texture adds no credible detail. Preserve verified architectural features and approved signs and shopfronts. Compare before and after in identical daylight and night views.
 
-  Start at 00:09 in the harbour reveal of the [nine-shot PV](tools/pv/storyboard.json). Check the pale green and tan roofs in block 4, −3 against the Lands Department sheets for B340801657101063C0 and B340971657101063C0. The elevations show foliage and roof profiles. They do not establish a roof grid or precise planting layout. Check the [atlas generator](tools/city/facades/build_facade_atlas.py) and other material paths throughout the city.
+  Start at 00:09 in the harbour reveal of the earlier nine-shot PV (its shot file is in git at `511f18ea`). Check the pale green and tan roofs in block 4, −3 against the Lands Department sheets for B340801657101063C0 and B340971657101063C0. The elevations show foliage and roof profiles. They do not establish a roof grid or precise planting layout. Check the [atlas generator](tools/city/facades/build_facade_atlas.py) and other material paths throughout the city.
 
 ## Player minibus
 
