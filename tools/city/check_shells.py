@@ -196,7 +196,7 @@ def main(block, out=None):
     centre = np.array(man["center"], float)
     glb = read_glb(glb_path)
     G = {k: (v[0] + centre)[v[2]] for k, v in glb.items()}          # world triangles per material
-    allT = np.vstack(list(G.values()))
+    allT = np.vstack([v for k, v in G.items() if k != "TodoMark"])      # the "TODO: ..." panels lie on the walls and are no part of the shape
     gf, nb = GroundFacts(), B.Neighbours(block)
     fps = {r["id"]: shape(r["footprint_geometry"]).buffer(0) for r in man["buildings"]}
     front = {r["id"]: B.ground_floors.data()["buildings"].get(r["id"], {}).get("move", []) for r in man["buildings"]}
@@ -499,7 +499,7 @@ def main(block, out=None):
         P = surface_samples(T, 0.2) if len(T) else np.zeros((0, 3))
         return P, P[:, 1] - np.asarray(gf.height(P[:, 0], P[:, 2]), float)
 
-    P, h = upright(allT)
+    P, h = upright(np.vstack(list(G.values())))
     P = P[(h > 0.3) & (h < 2.2) & shapely.contains_xy(street, P[:, 0], P[:, 2])]
     theirs, exact = [], []
     for r in man["buildings"]:                         # survey walls that come down to walking height, or that end near the survey's own base (carried down a slope)

@@ -35,6 +35,14 @@ A zone with `clip` cuts the walls along its box. A zone with `at` draws its patt
 | `metal_panel` | 1.5 x 1.6 m sheets, light sheen | Tower at the square, photo 2019-02-16, by eye |
 | `louvre`, `fine_slats` | Slats 140 and 70 mm apart | Ventilation structure and market shutters, by eye |
 
+## Windows: measured where a photo allows
+
+The survey has no windows on ordinary buildings, but the Lands Department models with photos are to scale. `tools/city/elevation.py storey` lays all storeys of a side over each other; the storey height, the sill and the edges of the windows are read off that picture and entered as `measured` in the block's rules. Before 2026-12-24 a standard storey and bay were stretched to fit each wall. Sides measured twice agree within 3 cm on the sill (the office tower on Des Voeux Road Central) and within 0.3 m on the tower at the square. The photos have no date.
+
+## "TODO" marks
+
+Coloured panels stand where the photos show a shop front, shop name, sign, ad, door, garage, awning or building name that is not made yet: `marks` in the block's rules, `MARKS` in `tools/city/build_shells.py`, words in `assets/shaders/shell_todo.gdshader`. Start the game with `-- --no-todo-marks` to hide them.
+
 ## References for block_-2_-2
 
 All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the project. Shapes are the Lands Department 3D Visualisation Map.
@@ -61,7 +69,8 @@ All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the projec
 
 - **The old row on Wing Lok Street.** Three colours are confirmed by shop signs seen both in the photo of 2021-05-17 and on the Lands Department model: 3348016437 dark grey with a paler storey, 3347516438 blue-grey, 3345516435 buff. The dated photo wins where the undated model differs. 3345116438 is grey, seen only at a sharp angle.
 - **Backs and light wells** have no photo. They take the building's own material and windows.
-- **Window sizes and storey counts** are fitted to the wall; each window is not placed from a photo.
+- **Windows** are measured to about 10 cm on 11 of the 18 buildings of the block, on the sides whose photo is clear. The other sides, and the four old houses on Wing Lok Street, whose photos are blurred, keep a standard window fitted to the wall: a guess.
+- **"TODO" marks** are missing on the north sides of the Wing Lok Street houses, the west side of the office podium and the south side of the restaurant podium: their street photos are blurred or missing.
 - **The mauve panels** of the frame-grid building could be tile or paint; drawn as paint.
 - **West side of the market**: no clear street photo. Its windows and ledges follow the Lands Department model.
 

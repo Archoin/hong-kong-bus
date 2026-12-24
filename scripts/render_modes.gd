@@ -12,6 +12,7 @@ const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
 const ARCH_WALL_V4_SHADER := preload("res://assets/shaders/arch_wall_v4.gdshader")
 const ARCH_GLASS_V4_SHADER := preload("res://assets/shaders/arch_glass_v4.gdshader")
 const SHELL_SHADER := preload("res://assets/shaders/shell_facade.gdshader")
+const TODO_SHADER := preload("res://assets/shaders/shell_todo.gdshader")
 const SHOP_SHADER := preload("res://assets/shaders/shopfront.gdshader")
 const FACADE_KIT_NAMES := [
 	"granite_ashlar",
@@ -701,6 +702,7 @@ const SHELL_LOOKS_FILE := "res://assets/city/shell_looks.json"
 const WALL_MATERIALS_FILE := "res://assets/city/wall_materials.json"
 var _wall_tables := {}      # shader tables of the window looks and the wall materials
 var _shell_mats := {}
+var _todo_mat: ShaderMaterial      # the "TODO: ads", "TODO: shopfronts" ... panels; start the game with "-- --no-todo-marks" to hide them
 var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture
 
 func _get_shop_material(mname: String, src: Material) -> ShaderMaterial:
@@ -804,6 +806,13 @@ func _register_polished_materials(node: MeshInstance3D):
 			continue
 		if mname in ["ShopFront", "ShopProp", "ShopSign"]:
 			node.set_surface_override_material(i, _get_shop_material(mname, mat))
+			continue
+		if mname == "TodoMark":
+			if _todo_mat == null:
+				_todo_mat = ShaderMaterial.new()
+				_todo_mat.shader = TODO_SHADER
+				_todo_mat.set_shader_parameter("show", not OS.get_cmdline_user_args().has("--no-todo-marks"))
+			node.set_surface_override_material(i, _todo_mat)
 			continue
 		if mname.begins_with("ShellWindow_") or mname in ["ShellWall", "ShellGround", "ShellRoof"]:
 			node.set_surface_override_material(i, _get_shell_material(mname))
