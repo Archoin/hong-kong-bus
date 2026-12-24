@@ -41,6 +41,16 @@ TRADES = {
  'sauna':     ([('桑拿','SAUNA')], '桑拿浴', 'night', ['芬蘭浴']),
  'hotel':     ([('賓館','GUEST HOUSE')], '賓館酒店', 'luck', ['冷氣套房']),
  'arcade':    ([('遊樂城','GAME CENTRE')], '遊戲遊樂', 'night', ['電子遊戲']),
+ 'karaoke':   ([('卡拉OK','KARAOKE')], '卡拉夜總會', 'night', ['廳房任揀','平靚正']),
+ 'clinic':    ([('診療所','CLINIC')], '診所診療', 'luck', ['全科']),
+ 'dental':    ([('牙科','DENTAL')], '牙', 'luck', ['洗牙補牙']),
+ 'beauty':    ([('美容中心','BEAUTY CENTRE')], '美容', 'night', ['面部護理']),
+ 'property':  ([('地產','PROPERTY')], '地產物業', 'luck', ['買賣租售']),
+ 'internet':  ([('網吧','PC GAMES')], '網吧電腦', 'night', ['高速上網']),
+ 'centre':    ([('中心','CENTRE')], '中心商場', 'luck', ['商場']),
+ 'school':    ([('書局','BOOKS')], '書局書店', 'luck', ['文具圖書']),
+ 'billiard':  ([('桌球','BILLIARDS')], '桌球', 'luck', ['英式桌球']),
+ 'massage':   ([('足浴','FOOT MASSAGE')], '足浴按摩', 'luck', ['腳底按摩']),
  'fashion':   ([('服裝','FASHION')], '服裝時裝', 'night', ['新款到店']),
 }
 # English names only, for bars: a real 1970s-80s pattern in Wan Chai and Tsim Sha Tsui.

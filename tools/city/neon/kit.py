@@ -21,6 +21,7 @@ SS = 2                  # drawing scale over the saved picture
 FONTS = {               # family, style, fallback file, fallback index
  'wei':  ('Weibei TC','Bold'), 'li': ('Libian TC','Regular'), 'xing': ('Xingkai TC','Bold'),
  'round':('Yuanti TC','Bold'), 'thin': ('Yuanti TC','Regular'), 'hair': ('Yuanti TC','Light'),
+ 'hei': ('Heiti TC','Medium'), 'song': ('Songti TC','Bold'), 'kai': ('Kaiti TC','Bold'), 'arial': ('Arial','Bold'),
  'latin':('Futura','Medium'), 'block':('Arial Rounded MT Bold','Regular'), 'script':('Brush Script MT','Italic')}
 
 @functools.lru_cache(None)
@@ -46,7 +47,9 @@ def has_glyph(style, ch):
     a, b = font(style, 64).getmask(ch), font(style, 64).getmask('\U000F1234')
     return a.getbbox() is not None and not (a.size == b.size and bytes(a) == bytes(b))
 
-def rgb(c): return np.array([int(c[i:i+2],16)/255 for i in (0,2,4)], np.float32)
+SWAP = {}                # colour changes for a variant of a sign, see signs.py
+def rgb(c):
+    c = SWAP.get(c, c); return np.array([int(c[i:i+2],16)/255 for i in (0,2,4)], np.float32)
 def rect(w, h, x=0, y=0): return sbox(x-w/2, y-h/2, x+w/2, y+h/2)
 def rounded(w, h, r, x=0, y=0): return rect(w-2*r, h-2*r, x, y).buffer(r, quad_segs=8)
 def ell(w, h, x=0, y=0, n=72): return Polygon([(x+w/2*math.cos(2*math.pi*i/n), y+h/2*math.sin(2*math.pi*i/n)) for i in range(n)])
@@ -143,11 +146,11 @@ class Face:
             d = np.abs(t%p-p/2)*self.k; self.tubes(np.where(m & (inn > edge+r*self.k*1.5), d, 1e6), r*.8, fill or c, step=step)
         if mode == 'double': self.tubes(np.abs(far-edge-r*self.k*2.7), r*.8, fill or c, step=step)
         self.tubes(np.abs(far-edge), r, c, step=step)
-    def text(self, s, x, y, w, h, c, style='wei', mode='hatch', metal='3a1512', vertical=False, rtl=False, gap=.06, solid=False, fat=None, **k):
+    def text(self, s, x, y, w, h, c, style='wei', mode='hatch', metal='3a1512', vertical=False, rtl=False, gap=.06, solid=False, fat=None, whole=False, **k):
         """Text in a w by h area. Old signs often read right to left (rtl)."""
         missing = [ch for ch in s if not has_glyph(style, ch)]
         assert not missing, f'{style} has no glyph for {missing}'
-        cjk = any(ord(ch) > 0x2e80 for ch in s); parts = list(s) if cjk else [s]
+        cjk = any(ord(ch) > 0x2e80 for ch in s) and not whole; parts = list(s) if cjk else [s]
         if rtl: parts = parts[::-1]
         n = len(parts); f = font(style, 400); im = Image.new('L', (self.W,self.H)); x = self.fx(x)
         if cjk:
@@ -164,7 +167,7 @@ class Face:
             px, py = self.px([(cx,cy)])[0]; im.paste(255, (int(px-g.width/2), int(py-g.height/2)), g)
         m = np.asarray(im) > 120
         if fat is None: fat = {'wei':.017,'li':.017,'xing':.016}.get(style, 0) if mode != 'solid' else 0
-        if fat and cjk: m = nd.distance_transform_edt(~m) < fat*boxes[0][2]*self.k   # sign writers' strokes were heavier than the font
+        if fat and (cjk or whole): m = nd.distance_transform_edt(~m) < fat*(boxes[0][2] if cjk else h)*self.k   # sign writers' strokes were heavier than the font
         self.glyph(m, c, metal, mode, **k)
         if solid: self.letter_solid = getattr(self,'letter_solid',np.zeros_like(m)) | m
     # -- borders

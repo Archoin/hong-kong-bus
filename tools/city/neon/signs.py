@@ -1,11 +1,13 @@
 """The 24 review signs: eight families of pre-2010 neon, three signs each.
 
   python tools/city/neon/signs.py            draw every sign
-  python tools/city/neon/signs.py N07 N08    draw some of them
+  python tools/city/neon/signs.py N07 L03    draw some of them, neon or lightboxes
+  python tools/city/neon/signs.py --lights   draw the lightboxes of lightbox.py
+  python tools/city/neon/signs.py --more 2   make 2 more of each hanging sign, with new names and colours
 Output goes to captures/neon_kit. Run neon.sh to also render them in Godot.
 Every drawing function works in metres and is called once per side of the sign.
 """
-import json, math, sys
+import argparse, json, math, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
@@ -14,6 +16,7 @@ from shapely.geometry import Polygon
 from shapely.ops import unary_union
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'street_review'))
 from kit import *
+import kit
 from shop_names import Names, ROOT
 
 OUT = ROOT/'captures/neon_kit'
@@ -188,33 +191,57 @@ def stk_c(F,n):
     F.board(b,'0a3a1c'); F.field(rect(4.1,.95,0,-.775),GREEN,.075,vertical=True); F.loop(b,PINK,inset=.035); F.chevrons(b,PINK,inset=.115); F.text(n['second']['zh'],0,-.775,3.3,.74,YELLOW,rtl=True,fill=YELLOW,metal='3a2606')
 
 # ---- build
-def names():
+# Colour changes for the extra signs. Pawnshops only change the frame: red letters are part of the trade.
+SWAPS = [{}, {RED:GREEN,ORANGE:TEAL,GREEN:PINK,TEAL:VIOLET,PINK:YELLOW,YELLOW:RED}, {RED:PINK,ORANGE:WHITE,PINK:RED,GREEN:ICE,TEAL:BLUE,BLUE:VIOLET,YELLOW:GREEN},
+         {RED:YELLOW,YELLOW:TEAL,GREEN:RED,BLUE:GREEN,PINK:ORANGE,VIOLET:RUBY}]
+PAWN = [{}, {TEAL:YELLOW,GREEN:TEAL,YELLOW:GREEN}, {TEAL:WHITE,GREEN:YELLOW,YELLOW:TEAL}, {TEAL:GREEN,GREEN:ICE,YELLOW:RED}]
+def swaps(s, v):
+    from lightbox import R, G, B, Y, W, SKY, PLUM
+    if s['cat'] == 'chain': return {}
+    if s['id'][0] == 'L': return [{}, {R:B,B:G,G:R}, {R:G,G:B,B:R}, {R:PLUM,B:R,G:B}][v%4]
+    return (PAWN if s['cat']=='pawn' else SWAPS)[v%4]
+def every():
+    from lightbox import LIGHTS
+    return SIGNS + LIGHTS
+def names(more=0):
+    """Names for the review signs, the lightboxes, then the extra ones. Nothing repeats."""
+    from lightbox import CHAIN
     N = Names(2010); out = {}
-    for s in SIGNS:
-        n = N.bar(s['id']) if s['trade']=='bar' else N.make(s['trade'], s['suffix'], s['id'])
-        if s.get('second'): n['second'] = N.make(s['second'], 0, s['id'])
-        out[s['id']] = n
+    for v in range(more+1):
+        for s in every():
+            if v and (s['cat']=='chain' or s['mount']=='canopy'): continue
+            key = s['id']+(f'_{v}' if v else '')
+            if s['cat']=='chain': zh, en = CHAIN[s['trade']]; out[key] = dict(trade='chain',zh=zh,en=en,stem=zh,stem_en=en); continue
+            n = N.bar(key) if s['trade']=='bar' else N.make(s['trade'], s['suffix'], key)
+            if s.get('second'): n['second'] = N.make(s['second'], 0, key)
+            out[key] = n
     return out
 def loops_of(F):
     from atlas_kit import outlines
     m = F.letter_solid[::SS,::SS]; k = F.k/SS
     return [[[u/k-F.w/2, F.h/2-v/k] for u,v in c] for c in outlines(Image.fromarray((m*255).astype(np.uint8)))]
-def build(job):
-    s, n = job; two = s['mount'] in ('blade','open'); info = {k:v for k,v in s.items() if k!='fn'}; info['name'] = n; info['two'] = two
+def build(key, n, v=0):
+    s = next(s for s in every() if s['id']==key.split('_')[0]); two = s['mount'] in ('blade','open','low'); info = {k:x for k,x in s.items() if k not in ('fn','cls')}; info.update(id=key, name=n, two=two)
+    kit.SWAP.clear(); kit.SWAP.update(swaps(s, v))
     for side, flip in (('f',1),('b',-1)) if two else (('f',1),):
-        F = Face(s['w'], s['h'], flip, steps=s['steps']); s['fn'](F, n); F.save(OUT/f"textures/{s['id']}_{side}")
+        F = s.get('cls', Face)(s['w'], s['h'], flip, steps=s['steps'], cap=1024 if v else 2048); F.tint = sum(map(ord, key+n['zh'])); s['fn'](F, n); F.save(OUT/f"textures/{key}_{side}")
         if flip == 1:
             info.update(fw=F.w, fh=F.h, sides=[[list(map(float,q)) for q in ring(g)] for g in F.solids], letters=loops_of(F) if hasattr(F,'letter_solid') else [])
-            g = F.glow[0].reshape(-1,3); lit = g[g.max(1)>.2]; info['light'] = [float(v) for v in lit.mean(0)]; info['lit_share'] = float(len(lit)/len(g))
+            g = np.asarray(Image.open(OUT/f"textures/{key}_{side}_glow0.png").convert('RGB')).reshape(-1,3)/255 if key[0]=='L' else F.glow[0].reshape(-1,3); lit = g[g.max(1)>.2]; info['light'] = [float(x) for x in lit.mean(0)]; info['lit_share'] = float(len(lit)/len(g))
     if s['mount']=='canopy':
-        F = Face(2.6,1.45); arch(F, n); F.save(OUT/f"textures/{s['id']}_arch"); info['arch'] = [F.w, F.h, [[list(map(float,q)) for q in ring(g)] for g in F.solids]]
+        F = Face(2.6,1.45); arch(F, n); F.save(OUT/f"textures/{key}_arch"); info['arch'] = [F.w, F.h, [[list(map(float,q)) for q in ring(g)] for g in F.solids]]
     return info
-def one(i): return build((next(s for s in SIGNS if s['id']==i), names()[i]))
-def main(only):
-    (OUT/'textures').mkdir(parents=True, exist_ok=True); (OUT/'frames').mkdir(exist_ok=True); (OUT/'pieces').mkdir(exist_ok=True)
-    N = names(); jobs = [(s, N[s['id']]) for s in SIGNS if not only or s['id'] in only]
-    path = OUT/'signs.json'; old = {r['id']:r for r in json.loads(path.read_text())} if only and path.exists() else {}
-    with ProcessPoolExecutor(4) as pool:
-        for r in pool.map(one, [s['id'] for s, _ in jobs]): old[r['id']] = r; print(r['id'], r['name']['zh'] or r['name']['en'], flush=True)
-    path.write_text(json.dumps([old[k] for k in sorted(old)], ensure_ascii=False, indent=1))
-if __name__ == '__main__': main(set(sys.argv[1:]))
+def draw(jobs, path, keep):
+    rows = {r['id']:r for r in json.loads(path.read_text())} if keep and path.exists() else {}
+    with ProcessPoolExecutor(8) as pool:
+        for r in pool.map(build, *zip(*jobs)): rows[r['id']] = r
+    path.write_text(json.dumps([rows[k] for k in sorted(rows)], ensure_ascii=False, indent=1)); print(path.name, len(rows), 'signs')
+def main():
+    p = argparse.ArgumentParser(); p.add_argument('ids', nargs='*'); p.add_argument('--lights', action='store_true'); p.add_argument('--more', type=int, default=0); a = p.parse_args()
+    for d in ('textures','frames','pieces'): (OUT/d).mkdir(parents=True, exist_ok=True)
+    N = names(a.more)
+    if a.more: return draw([(k, n, int(k.split('_')[1])) for k, n in N.items() if '_' in k], OUT/'more.json', False)
+    for letter, file in (('N','signs.json'),('L','lights.json')):
+        ids = [k for k in N if k[0]==letter and (k in a.ids if a.ids else (letter=='L')==a.lights)]
+        if ids: draw([(k, N[k], 0) for k in ids], OUT/file, bool(a.ids))
+if __name__ == '__main__': main()
