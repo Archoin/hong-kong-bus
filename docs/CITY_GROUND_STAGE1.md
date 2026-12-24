@@ -13,7 +13,7 @@ The tile plan, `tools/source/city/ground_tiles.json`, lists every tile that hold
 - whether the survey sheets cover it;
 - its CSDI polygon count.
 
-There are 682 tiles. Since 2026-12-23 the plan also holds every tile with at least 100 m² of land inside the map (91 tiles more), because the old land under them is gone.
+There are 690 tiles: 682 in the map, and 8 by hand (`SHORE` in `ground_tiles.py`, 2026-12-24) for the park shore just north of it, which only sheet `11-SW-2D` covers. Those 8 are there to be seen; the bus cannot drive on them. The survey also draws the sea, flat at 1.3 m and just above our water; `pbr_surface.gdshader` pushes it under the water north of the shoreline. Since 2026-12-23 the plan also holds every tile with at least 100 m² of land inside the map (91 tiles more), because the old land under them is gone.
 
 ## Inputs
 

@@ -22,6 +22,13 @@ uniform sampler2D ground_mix : filter_linear, repeat_disable;
 uniform vec2 map_origin = vec2(-2910.0, -480.0);
 uniform vec2 map_size = vec2(5260.0, 1810.0);
 
+// The survey also has the sea, a flat sheet at sea_level, a little above our water. North of the shoreline (the same
+// line pbr_water.gdshader uses) it is pushed under the water; sea walls that end on it are stretched down with it.
+uniform bool use_shore = false;
+uniform sampler2D shore_lut : filter_linear, repeat_disable;
+uniform vec2 shore_range = vec2(-4000.0, 4000.0);
+uniform float sea_level = 1.3;
+
 const vec3 CONCRETE_ROAD = vec3(0.130, 0.128, 0.121);
 const vec3 WALL_CONCRETE = vec3(0.230, 0.226, 0.212);
 const vec3 CAST_CONCRETE = vec3(0.350, 0.342, 0.320);
@@ -69,6 +76,13 @@ vec2 stretcher(vec2 q, vec2 px, vec2 unit, float gap) {
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	if (use_shore && abs(wpos.y - sea_level) < 0.04) {
+		float shore = textureLod(shore_lut, vec2((wpos.x - shore_range.x) / (shore_range.y - shore_range.x), 0.5), 0.0).r;
+		if (wpos.z <= shore + 4.0) {
+			VERTEX.y -= 1.0;
+			wpos.y -= 1.0;
+		}
+	}
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 

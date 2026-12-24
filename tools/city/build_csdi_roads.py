@@ -944,11 +944,16 @@ def tile_inputs(name: str, margin: float):
     return area, sites, feats
 
 
-def _survey_identity():
+def _survey_identity(area):
+    """The survey sheets that reach the area, with their file sizes: a new sheet elsewhere changes nothing here."""
     from landsd_index import SHEETS
+    from survey_surface import _sheet_polygon, survey_affine
+    A = survey_affine()
     raw = ROOT / "tools/map_source/landsd/raw"
     out = []
     for s in sorted(SHEETS):
+        if not Polygon(_sheet_polygon(s, A)).buffer(20.0).intersects(area):     # 20 m: a sheet's triangles overrun its edge a little
+            continue
         z = raw / f"{s}_GLTF0.zip"
         out.append([s, z.stat().st_size if z.exists() else None])
     return out
@@ -965,7 +970,7 @@ def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stai
     for fn in CODE_FILES:
         h.update(fn.encode() + (here / fn).read_bytes())
     h.update(json.dumps({"margin": margin, "kerb_height": kerb_height, "stair_grade": stair_grade,
-                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity(), "datum": DATUM}, sort_keys=True).encode())
+                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity(area), "datum": DATUM}, sort_keys=True).encode())
     window = unary_union([area.buffer(KERB_DIST_CAP)] + [b for _, b in sites])
     for i in store.query(window):
         h.update(store.raw_json(i))

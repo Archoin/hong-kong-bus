@@ -152,6 +152,10 @@ Write `tools/source/city/shells/<block>.json`; copy the layout of [block_-7_-3](
 
 A look that none of the styles covers goes in the report. Don't invent a new style for one building.
 
+A landmark whose parts differ in colour or glass gets `zones` in its rules instead of one wall colour: boxes in the survey model's own metres (first match wins), each with a `colour`, or a `glass` style with its pane size. Copy [block_-9_-5](../../../tools/source/city/shells/block_-9_-5.json). List the photos behind every zone. The shape stays the survey's.
+
+If that landmark's model has open passages at street level (columns, an undercroft), add `"open_as_surveyed": true`. The builder otherwise carries hanging walls down to the ground and blocks the space under beams wherever no pavement is mapped, such as in a park. Draw the collision over a section of the survey at 1.2 m to see that people can walk through.
+
 ## Step 5. The shopfront census
 
 Write `tools/source/city/frontage/<block>.json`; copy the layout of [block_-7_-3](../../../tools/source/city/frontage/block_-7_-3.json). **Every socket must appear**, and every bay is `shop`, `lobby`, `stair`, `wall` or `garage`, in metres along the socket's axis. Mind the direction: the axis starts at the socket's origin, so on a north-facing side it runs from east to west.

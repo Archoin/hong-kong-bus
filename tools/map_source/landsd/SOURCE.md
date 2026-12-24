@@ -74,3 +74,14 @@ bare-earth heights on a 2 m grid (`terrain_heights.bin`) and 4096 px orthophotos
 | 11-SW-14B | 52,125,127 | 725 | `e20ce87818d3d76dcd9cc09fca34241823f0aea35b4d431dcca186fe45f95a0b` |
 
 Fifteen sheets in total: 5,740 indexed buildings, 5,738 built into 513 blocks.
+
+## Sheet north of the park (2026-12-24)
+
+The owner approved this download to build the Sun Yat Sen Memorial Park Sports Centre. One GET, no retries. The server's
+`Last-Modified` is 17 Nov 2026.
+
+| Sheet | Bytes | Buildings | SHA-256 |
+|---|---|---|---|
+| 11-SW-2D | 18,748,358 | 2 | `7748c61a014971a739898919ae683f07a5bc31c492c0857b325d7312002a56c1` |
+
+Used from it: building `B328281680801063C0` (`block_-9_-5`) and the ground north of z −479. Sixteen sheets in total.

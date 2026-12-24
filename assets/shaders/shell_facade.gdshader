@@ -18,6 +18,7 @@ uniform vec3 glass_tint : source_color = vec3(0.17, 0.23, 0.26);
 uniform vec3 frame_tint : source_color = vec3(0.42, 0.43, 0.42);
 uniform float panel_h = 0.0;     // coloured panel under the opening, as a share of the cell; 0 = none
 uniform vec3 panel_tint : source_color = vec3(0.13, 0.27, 0.23);
+uniform float curtains = 1.0;    // 0 = never a drawn curtain (halls, stairs)
 uniform float lamp_gain = 1.0;   // brightness of lit rooms
 uniform float night : hint_range(0.0, 1.0) = 0.0;
 uniform float lit_fraction : hint_range(0.0, 1.0) = 0.55;
@@ -90,7 +91,7 @@ void fragment() {
 	vec3 sky = mix(vec3(0.10, 0.13, 0.16), vec3(0.42, 0.52, 0.62), clamp(fres + 0.25 * r2, 0.0, 1.0));
 	vec3 glass = mix(glass_tint * (0.45 + 0.35 * q.y), sky, 0.42);
 	// Drawn curtains or blinds behind some panes.
-	float curtain = step(0.62, r2) * step(0.25 * r1, q.y);
+	float curtain = curtains * step(0.62, r2) * step(0.25 * r1, q.y);
 	glass = mix(glass, vec3(0.52, 0.50, 0.45) * (0.55 + 0.25 * r1), curtain * 0.55);
 	vec3 inner = mix(glass, frame_tint, frame);
 

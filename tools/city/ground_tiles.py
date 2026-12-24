@@ -4,7 +4,8 @@
 A tile block_<i>_<j> covers x in [100i, 100i+100), z in [100j, 100j+100). It is listed when it
 has a building block manifest in tools/source/city/blocks/, holds a point of a non-underpass
 district.json road edge (sampled every metre), or holds at least MIN_LAND_M2 of land inside the map
-region: hillsides, parks and the harbour front without a road are part of the ground too.
+region: hillsides, parks and the harbour front without a road are part of the ground too. The tiles in
+SHORE are added by hand.
 
 survey_covered: the tile square lies entirely inside the union of the LandsD sheets in
 landsd_index.SHEETS (sheet rectangles from landsd_terrain.sheet_tile, edges projected to game
@@ -35,6 +36,9 @@ ROOT = Path(__file__).resolve().parents[2]
 TILE = 100
 MIN_LAND_M2 = 100
 LAND_ABOVE_WATER_M = 1.0  # the survey sea surface sits a little above datum
+# The park shore north of the map region, on sheet 11-SW-2D. The sports centre and the swimming pool stand at the region's
+# edge, so the land behind them is in view from the water and the opening shot. To look at only: no heights to drive on.
+SHORE = [(i, -6) for i in range(-14, -6)]
 OUT = ROOT / "tools/source/city/ground_tiles.json"
 CITY_GJ = ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson"
 
@@ -94,7 +98,7 @@ def main():
             blocks[(int(m[1]), int(m[2]))] = p.stem
     roads = road_tiles()
     land = land_tiles()
-    keys = sorted(set(blocks) | set(roads) | {k for k, m2 in land.items() if m2 >= MIN_LAND_M2})
+    keys = sorted(set(blocks) | set(roads) | {k for k, m2 in land.items() if m2 >= MIN_LAND_M2} | set(SHORE))
     union = survey_union().buffer(0.01)
 
     d = json.loads((ROOT / "assets/map_data/district.json").read_text())["projection"]

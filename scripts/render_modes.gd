@@ -81,6 +81,8 @@ var _classic_attributes: CameraAttributes
 var _building: ShaderMaterial
 var _water: ShaderMaterial
 var _water_plane: MeshInstance3D
+var _shore_lut: ImageTexture
+var _shore_range: Vector2
 var _surfaces := {}
 var _converted := {}
 var _roots: Array[Node] = []
@@ -364,7 +366,7 @@ func _apply_pbr():
 		_water_plane.material_override = _water
 		_water_plane.position = Vector3(-280, preload("res://scripts/district.gd").water_level()-0.25, -3000)
 		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_set_shore()
+		_set_shore(_water)
 		add_child(_water_plane)
 	_water_plane.visible = true
 	_ensure_lamps()
@@ -379,7 +381,15 @@ func _apply_pbr():
 	_update_time()
 	_update_lamps()
 
-func _set_shore():
+# Where the harbour begins, as a z for every x: for the water, and for the ground tiles that also hold the survey's sea.
+func _set_shore(m: ShaderMaterial):
+	if _shore_lut == null: _make_shore()
+	if _shore_lut == null: return
+	m.set_shader_parameter("shore_lut", _shore_lut)
+	m.set_shader_parameter("shore_range", _shore_range)
+	m.set_shader_parameter("use_shore", true)
+
+func _make_shore():
 	var coast: Array = preload("res://scripts/district.gd").map_data().get("coast", [])
 	if coast.size() < 2: return
 	var x0: float = coast[0][0] - 400.0
@@ -394,9 +404,8 @@ func _set_shore():
 		var b: Array = coast[k + 1]
 		var z: float = a[1] if x <= a[0] else (b[1] if x >= b[0] else lerpf(a[1], b[1], (x - a[0]) / (b[0] - a[0])))
 		img.set_pixel(i, 0, Color(z, 0, 0))
-	_water.set_shader_parameter("shore_lut", ImageTexture.create_from_image(img))
-	_water.set_shader_parameter("shore_range", Vector2(x0, x1))
-	_water.set_shader_parameter("use_shore", true)
+	_shore_lut = ImageTexture.create_from_image(img)
+	_shore_range = Vector2(x0, x1)
 
 func _apply_classic():
 	if _streets: _streets.visible = false
@@ -545,6 +554,9 @@ func _ground_material(key: String) -> Material:
 	m.set_shader_parameter("roughness", spec[1])
 	m.set_shader_parameter("metallic", 1.0 if key == "rail_galvanised" else 0.0)
 	m.set_shader_parameter("pattern", CityGround.PATTERNS.get(key,0))
+	if key == "survey_ground":
+		_set_shore(m)
+		m.set_shader_parameter("sea_level", preload("res://scripts/district.gd").water_level())
 	if CityGround.PATTERNS.has(key): _ground_maps(m)
 	_surfaces["ground:"+key] = m # receives wet updates with the other surfaces
 	return m
@@ -678,6 +690,11 @@ const SHELL_STYLES := {
 	"curtain":  {"opening": Vector4(0.03, 0.97, 0.06, 0.94), "reveal_m": 0.05, "panes": 1.0, "transom": 0.0,
 				 "glass_tint": Color(0.20, 0.28, 0.33), "frame_tint": Color(0.55, 0.57, 0.58)},
 	"podium":   {"opening": Vector4(0.08, 0.92, 0.14, 0.86), "reveal_m": 0.26, "panes": 3.0, "transom": 0.2, "lamp_gain": 0.45},
+	# Whole panes placed by a landmark's "zones": dark steel strips, and a hall front with yellow-green posts.
+	"strip":    {"opening": Vector4(0.0, 1.0, 0.0, 1.0), "reveal_m": 0.0, "panes": 1.0, "transom": 0.0, "curtains": 0.0,
+				 "glass_tint": Color(0.20, 0.24, 0.24), "frame_tint": Color(0.12, 0.12, 0.12)},
+	"hall":     {"opening": Vector4(0.09, 0.91, 0.0, 1.0), "reveal_m": 0.0, "panes": 1.0, "transom": 0.0, "curtains": 0.0,
+				 "glass_tint": Color(0.42, 0.33, 0.20), "frame_tint": Color(0.40, 0.36, 0.24)},
 }
 var _shell_mats := {}
 var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture

@@ -38,16 +38,18 @@ Each building is compared with its evidence: the LandsD survey and 4-side sheets
 - **Shop type is not scored** (owner, 2026-12-21). Shopfronts are scripted replacements, so the trade does not have to match the real shop. `shop_kind` still picks a consistent set of props and signs for each scripted shop.
 - Brand names and sign text are never scored.
 
-**Landmarks (agreed 2026-12-21).** A building is a landmark if a Hong Kong player would recognise it from the bus and notice if it were wrong. These 20 need 95 points; every other building needs 75.
+**Landmarks (agreed 2026-12-21).** A building is a landmark if a Hong Kong player would recognise it from the bus and notice if it were wrong. These 21 need 95 points; every other building needs 75.
 
 | Group | Buildings |
 |---|---|
-| Sheung Wan and western Central | Western Market; Shun Tak Centre with the Macau Ferry Terminal; Sheung Wan Municipal Services Building; Man Mo Temple; Lit Shing Kung; PMQ; Central Market |
+| Sheung Wan and western Central | Western Market; Shun Tak Centre with the Macau Ferry Terminal; Sheung Wan Municipal Services Building; Man Mo Temple; Lit Shing Kung; PMQ; Central Market; Sun Yat Sen Memorial Park Sports Centre (added by the owner on 2026-12-24) |
 | Historic, seen up close | Tai Kwun; Court of Final Appeal; Blue House |
 | Skyline | The Center; IFC (in game: VicPeak Centre); Exchange Square; Jardine House; HSBC; Bank of China Tower; Lippo Centre; Convention Centre; Central Plaza; Hopewell Centre |
 
 - Take their heights from the LandsD survey, not from `buildings[].height` in `district.json`: that says 33 m for Bank of China Tower and 230 m for Two IFC. Models built straight from the survey came out right for both (358 m and 413 m).
 - The main Convention Centre hall falls in block_21_3, which never had a building model. In all, 19 ground tiles contain mapped buildings but never had a model, even before the old ones were removed. block_10_6 (The Henderson) is one of them. Stage 2 must build them.
+- A landmark whose parts differ in colour or glass gets `zones` in its rules file: boxes in the survey model's own metres, each with a colour or a window style. The shape stays the survey's. Example: `tools/source/city/shells/block_-9_-5.json`.
+- A building in a sheet we did not have before: index the sheet with `landsd_index.py`, then add the building alone with `tools/city/add_buildings.py`. Do not run `export_blocks.py` again; it changes most blocks.
 - Hollywood Road Park (a park) and the Dried Seafood Street corner (a row of shops) are no longer on the list.
 
 ---
@@ -354,7 +356,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 ## 7. Decisions for the owner
 
 1. ~~Adopt the scoring checklist~~ **Agreed 2026-12-21:** the 100-point score in section 1. For storefronts and signs, position and size count most. Shop type was removed from the score later the same day.
-2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the 20 landmarks in section 1.
+2. ~~Confirm the landmark list~~ **Agreed 2026-12-21:** the landmarks in section 1 (20, and 21 since 2026-12-24).
 3. ~~Approve the layer split~~ **Agreed 2026-12-21:** separate layers, starting from an empty city (section 2). Nothing is migrated.
 4. ~~Google data~~ **Agreed 2026-12-21:** CSDI for rebuilding, Street View for validation only, no Google Places (section 3). Shopfront positions and sizes come from the survey plus Mapillary, with rules where photos fall short (section 3).
 5. ~~CSDI licence datasets~~ **Agreed 2026-12-21** as part of 4: CSDI is the source for rebuilding. The licence terms still need confirming before anything ships (T9).
