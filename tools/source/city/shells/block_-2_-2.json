@@ -1,0 +1,2799 @@
+{
+ "note": "Wall materials and window looks from licensed photographs on Wikimedia Commons; list, licences and doubts in docs/WALL_MATERIALS.md.",
+ "buildings": {
+  "B335321647401063C0": {
+   "wall": "#8c6c67",
+   "material": "brick",
+   "evidence": "photos 2025-08-27, 2025-10-18, 2025-08-09, 2023-05-13, 2022-10-15, 2022-09-24; positions from the Lands Department model with photos (Western Market)",
+   "ground": "#8c6c67",
+   "windows": false,
+   "exact": true,
+   "cuts_x": [
+    [
+     -12.1,
+     13.3
+    ],
+    [
+     -4.8,
+     13.3
+    ],
+    [
+     4.8,
+     13.3
+    ],
+    [
+     12.1,
+     13.3
+    ]
+   ],
+   "axis_deg": -14.95,
+   "roof_colour": "#8d8b88",
+   "cuts": [
+    2.4,
+    6.85
+   ],
+   "zones": [
+    {
+     "part": "arch surrounds",
+     "box": [
+      -12.06,
+      -10.4,
+      -24.2,
+      -24.05,
+      15.44,
+      17.1
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      -11.23,
+      15.544
+     ],
+     "arch": [
+      0.916,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -10.21,
+      -8.58,
+      -24.2,
+      -24.05,
+      15.330000000000002,
+      17.1
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      -9.395,
+      15.755
+     ],
+     "arch": [
+      0.775,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -8.3,
+      -6.74,
+      -24.2,
+      -24.05,
+      15.380000000000003,
+      17.1
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      -7.52,
+      15.664
+     ],
+     "arch": [
+      0.786,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -6.449999999999999,
+      -4.87,
+      -24.2,
+      -24.05,
+      15.450000000000001,
+      17.1
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      -5.66,
+      15.436
+     ],
+     "arch": [
+      0.954,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      4.74,
+      6.449999999999999,
+      -24.2,
+      -24.05,
+      15.62,
+      17.4
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      5.595,
+      15.722
+     ],
+     "arch": [
+      0.938,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      6.69,
+      8.3,
+      -24.2,
+      -24.05,
+      15.49,
+      17.4
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      7.495,
+      15.846
+     ],
+     "arch": [
+      0.784,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      8.549999999999999,
+      10.06,
+      -24.2,
+      -24.05,
+      15.44,
+      17.4
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      9.305,
+      15.983
+     ],
+     "arch": [
+      0.697,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      10.43,
+      11.93,
+      -24.2,
+      -24.05,
+      15.65,
+      17.4
+     ],
+     "colour": "#8c6c67",
+     "material": "arch_brick",
+     "faces": "s",
+     "at": [
+      11.18,
+      15.792
+     ],
+     "arch": [
+      0.828,
+      0.33
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -11.93,
+      -10.389999999999999,
+      24.17,
+      24.29,
+      14.87,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      -11.16,
+      15.185
+     ],
+     "arch": [
+      0.765,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -10.14,
+      -8.53,
+      24.17,
+      24.29,
+      15.08,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      -9.335,
+      15.307
+     ],
+     "arch": [
+      0.833,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -8.42,
+      -6.69,
+      24.17,
+      24.29,
+      15.11,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      -7.555,
+      15.312
+     ],
+     "arch": [
+      0.898,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      -6.22,
+      -4.79,
+      24.17,
+      24.29,
+      15.08,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      -5.505,
+      15.553
+     ],
+     "arch": [
+      0.667,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      5.3100000000000005,
+      6.6,
+      24.17,
+      24.29,
+      15.29,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      5.955,
+      15.646
+     ],
+     "arch": [
+      0.634,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      7.12,
+      8.43,
+      24.17,
+      24.29,
+      15.35,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      7.7749999999999995,
+      15.557
+     ],
+     "arch": [
+      0.713,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      8.68,
+      10.26,
+      24.17,
+      24.29,
+      15.38,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      9.469999999999999,
+      15.394
+     ],
+     "arch": [
+      0.936,
+      0.28
+     ]
+    },
+    {
+     "part": "arch surrounds",
+     "box": [
+      10.459999999999999,
+      12.14,
+      24.17,
+      24.29,
+      15.409999999999998,
+      16.8
+     ],
+     "colour": "#876a6d",
+     "material": "arch_brick",
+     "faces": "n",
+     "at": [
+      11.3,
+      15.316
+     ],
+     "arch": [
+      1.044,
+      0.28
+     ]
+    },
+    {
+     "part": "striped arches",
+     "box": [
+      11.5,
+      11.7,
+      -14.83,
+      -8.92,
+      0.3,
+      6.9
+     ],
+     "colour": "#8c6c67",
+     "material": "fan_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      -11.93,
+      4.0
+     ]
+    },
+    {
+     "part": "striped arches",
+     "box": [
+      11.5,
+      11.7,
+      -8.92,
+      -2.94,
+      0.3,
+      6.9
+     ],
+     "colour": "#8c6c67",
+     "material": "fan_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      -5.91,
+      4.0
+     ]
+    },
+    {
+     "part": "striped arches",
+     "box": [
+      11.5,
+      11.7,
+      -2.94,
+      3.0,
+      0.3,
+      6.9
+     ],
+     "colour": "#8c6c67",
+     "material": "fan_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      0.02,
+      4.0
+     ]
+    },
+    {
+     "part": "striped arches",
+     "box": [
+      11.5,
+      11.7,
+      3.0,
+      8.98,
+      0.3,
+      6.9
+     ],
+     "colour": "#8c6c67",
+     "material": "fan_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      5.98,
+      4.0
+     ]
+    },
+    {
+     "part": "striped arches",
+     "box": [
+      11.5,
+      11.7,
+      8.98,
+      15.0,
+      0.3,
+      6.9
+     ],
+     "colour": "#8c6c67",
+     "material": "fan_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      11.97,
+      4.0
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      3.5,
+      4.8,
+      24.3,
+      24.6,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "n",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      12.1,
+      13.4,
+      24.3,
+      24.6,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "n",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.4,
+      -12.1,
+      24.3,
+      24.6,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "n",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -4.8,
+      -3.5,
+      24.3,
+      24.6,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "n",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      3.5,
+      4.8,
+      -24.5,
+      -24.2,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "s",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      12.1,
+      13.4,
+      -24.5,
+      -24.2,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "s",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.4,
+      -12.1,
+      -24.5,
+      -24.2,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "s",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -4.8,
+      -3.5,
+      -24.5,
+      -24.2,
+      13.4,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "s",
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      13.1,
+      13.35,
+      -24.6,
+      -23.2,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      13.1,
+      13.35,
+      -16.2,
+      -14.6,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      13.1,
+      13.35,
+      14.9,
+      16.1,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      13.1,
+      13.35,
+      23.3,
+      24.6,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "e",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.3,
+      -13.05,
+      -24.5,
+      -23.15,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "w",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.3,
+      -13.05,
+      -16.15,
+      -14.7,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "w",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.3,
+      -13.05,
+      14.9,
+      16.2,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "w",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "striped corner piers",
+     "box": [
+      -13.3,
+      -13.05,
+      23.4,
+      24.6,
+      13.39,
+      17.72
+     ],
+     "colour": "#8c6c67",
+     "material": "striped_brick",
+     "faces": "w",
+     "clip": true,
+     "at": [
+      0,
+      13.75
+     ]
+    },
+    {
+     "part": "great arch",
+     "box": [
+      -3.9,
+      3.9,
+      -24.1,
+      -23.85,
+      2.5,
+      6.5
+     ],
+     "colour": "#c9c3ba",
+     "material": "granite_ashlar",
+     "faces": "s"
+    },
+    {
+     "part": "door arches",
+     "box": [
+      -12,
+      -5,
+      -24.275,
+      -23.94,
+      3.4,
+      4.4
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "door arches",
+     "box": [
+      -12,
+      -5,
+      24.18,
+      24.47,
+      3.5,
+      4.6
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "door arches",
+     "box": [
+      5,
+      12,
+      -24.275,
+      -23.94,
+      3.4,
+      4.4
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "door arches",
+     "box": [
+      5,
+      12,
+      24.18,
+      24.47,
+      3.5,
+      4.6
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "gables",
+     "box": [
+      -12.4,
+      12.4,
+      -24.33,
+      -24.22,
+      16.9,
+      19.3
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s"
+    },
+    {
+     "part": "sills",
+     "box": [
+      -12,
+      12,
+      -24.345,
+      -24.3,
+      5.85,
+      6.12
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "sills",
+     "box": [
+      -12,
+      12,
+      -24.345,
+      -24.3,
+      9.75,
+      10.0
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "window hoods",
+     "box": [
+      11.18,
+      11.41,
+      -15,
+      15,
+      11.35,
+      12.25
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "e"
+    },
+    {
+     "part": "window hoods",
+     "box": [
+      12.9,
+      13.38,
+      -23,
+      -16,
+      3.7,
+      4.6
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "e"
+    },
+    {
+     "part": "sills",
+     "box": [
+      11.42,
+      11.72,
+      -15,
+      15,
+      8.3,
+      8.6
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "e"
+    },
+    {
+     "part": "chimney ledges",
+     "box": [
+      13.45,
+      13.8,
+      -99,
+      99,
+      4.5,
+      4.95
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "chimney ledges",
+     "box": [
+      -13.7,
+      -13.38,
+      -99,
+      99,
+      4.5,
+      4.8
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "side louvres",
+     "box": [
+      -13.03,
+      -12.9,
+      -19,
+      -15,
+      2,
+      3.9
+     ],
+     "colour": "#4a4044",
+     "material": "render",
+     "faces": "w",
+     "glass": {
+      "style": "louvre_window",
+      "bay": 0.95,
+      "row": 1.7,
+      "join": true
+     }
+    },
+    {
+     "part": "side louvres",
+     "box": [
+      -13.09,
+      -12.95,
+      -22,
+      -17,
+      6.1,
+      7.9
+     ],
+     "colour": "#4a4044",
+     "material": "render",
+     "faces": "w",
+     "glass": {
+      "style": "louvre_window",
+      "bay": 0.95,
+      "row": 1.7,
+      "join": true
+     }
+    },
+    {
+     "part": "skylight",
+     "box": [
+      -4.2,
+      4.2,
+      -15.3,
+      15.3,
+      17.9,
+      20.5
+     ],
+     "colour": "#454c55",
+     "material": "skylight",
+     "faces": "flat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "part": "main roof",
+     "box": [
+      -11,
+      12,
+      -15.3,
+      15.3,
+      12.4,
+      17.9
+     ],
+     "colour": "#7d7a6e",
+     "material": "corrugated",
+     "faces": "flat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "part": "string course",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      13.02,
+      13.45
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "north windows",
+     "box": [
+      4.8,
+      12,
+      23.9,
+      24.21,
+      2.3,
+      12.3
+     ],
+     "colour": "#876a6d",
+     "material": "painted_brick",
+     "faces": "n",
+     "glass": {
+      "style": "sash_pale",
+      "bay": 0.62,
+      "row": 0.75,
+      "join": true
+     }
+    },
+    {
+     "part": "north windows",
+     "box": [
+      -12,
+      -4.8,
+      23.9,
+      24.21,
+      2.3,
+      12.3
+     ],
+     "colour": "#876a6d",
+     "material": "painted_brick",
+     "faces": "n",
+     "glass": {
+      "style": "sash_pale",
+      "bay": 0.62,
+      "row": 0.75,
+      "join": true
+     }
+    },
+    {
+     "part": "south windows",
+     "box": [
+      4.8,
+      12,
+      -24.27,
+      -24.05,
+      6.15,
+      7.9
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "shutter_mauve",
+      "bay": 0.62,
+      "row": 1.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south windows",
+     "box": [
+      -12,
+      -4.8,
+      -24.27,
+      -24.05,
+      6.15,
+      7.9
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "shutter_mauve",
+      "bay": 0.62,
+      "row": 1.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south windows",
+     "box": [
+      4.8,
+      12,
+      -24.27,
+      -24.05,
+      10.1,
+      12.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "shutter_mauve",
+      "bay": 0.62,
+      "row": 1.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south windows",
+     "box": [
+      -12,
+      -4.8,
+      -24.27,
+      -24.05,
+      10.1,
+      12.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "shutter_mauve",
+      "bay": 0.62,
+      "row": 1.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south doors",
+     "box": [
+      -12,
+      -8.5,
+      -24.05,
+      -23.75,
+      0.5,
+      4.1
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "door_red",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "south doors",
+     "box": [
+      -8.5,
+      12,
+      -24.05,
+      -23.75,
+      0.5,
+      4.1
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "north shutters",
+     "box": [
+      -12.2,
+      12.2,
+      23.9,
+      24.17,
+      14.2,
+      16.7
+     ],
+     "colour": "#cdb0ae",
+     "material": "fine_slats",
+     "faces": "n"
+    },
+    {
+     "part": "south top windows",
+     "box": [
+      -12.2,
+      12.2,
+      -23.9,
+      -23.75,
+      14.1,
+      16.7
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "s",
+     "glass": {
+      "style": "door_dark",
+      "bay": 0.75,
+      "row": 1.25,
+      "join": true
+     }
+    },
+    {
+     "part": "arcade sills",
+     "box": [
+      -12.2,
+      12.2,
+      23.9,
+      24.29,
+      13.45,
+      14.1
+     ],
+     "colour": "#876a6d",
+     "material": "painted_brick",
+     "faces": "n"
+    },
+    {
+     "part": "arcade canopy",
+     "box": [
+      -12.4,
+      12.4,
+      24.8,
+      26,
+      16,
+      17.2
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "keystones and ledges",
+     "box": [
+      -12,
+      12,
+      -24.45,
+      -24.38,
+      8.25,
+      8.8
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "keystones and ledges",
+     "box": [
+      -99,
+      99,
+      24.56,
+      26,
+      2.6,
+      13.1
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "keystones and ledges",
+     "box": [
+      -99,
+      99,
+      -26,
+      -24.42,
+      2.6,
+      13.1
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "centre arcade windows",
+     "box": [
+      -3.4,
+      3.4,
+      23.2,
+      23.5,
+      8.3,
+      12.3
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "n",
+     "glass": {
+      "style": "sash_mauve",
+      "bay": 0.62,
+      "row": 0.75,
+      "join": true
+     }
+    },
+    {
+     "part": "centre arcade windows",
+     "box": [
+      -3.4,
+      3.4,
+      -23.5,
+      -23.2,
+      8.3,
+      12.3
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "s",
+     "glass": {
+      "style": "sash_mauve",
+      "bay": 0.62,
+      "row": 0.75,
+      "join": true
+     }
+    },
+    {
+     "part": "main doors",
+     "box": [
+      -3.5,
+      3.5,
+      20.4,
+      20.7,
+      0.5,
+      5.8
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "n",
+     "glass": {
+      "style": "door_mauve",
+      "bay": 0.95,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "main doors",
+     "box": [
+      -3.5,
+      3.5,
+      -20.55,
+      -20.3,
+      0.5,
+      5.8
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "s",
+     "glass": {
+      "style": "door_mauve",
+      "bay": 0.95,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "great arch",
+     "box": [
+      -3.9,
+      3.9,
+      24.3,
+      24.6,
+      2.5,
+      6.7
+     ],
+     "colour": "#c9c3ba",
+     "material": "granite_ashlar",
+     "faces": "n"
+    },
+    {
+     "part": "great arch",
+     "box": [
+      -3.9,
+      3.9,
+      -24.1,
+      -23.8,
+      2.5,
+      6.5
+     ],
+     "colour": "#c9c3ba",
+     "material": "granite_ashlar",
+     "faces": "s"
+    },
+    {
+     "part": "centre bay",
+     "box": [
+      -3.95,
+      3.95,
+      22.9,
+      25,
+      6.85,
+      13.2
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "centre bay",
+     "box": [
+      -3.95,
+      3.95,
+      -25,
+      -22.9,
+      6.85,
+      13.2
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "east shop fronts",
+     "box": [
+      10.8,
+      10.95,
+      -15,
+      15,
+      0.4,
+      6.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "e",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "east windows",
+     "box": [
+      10.55,
+      10.8,
+      -15,
+      15,
+      8.4,
+      11.0
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "e",
+     "glass": {
+      "style": "shutter_dark",
+      "bay": 0.98,
+      "row": 1.75,
+      "join": true
+     }
+    },
+    {
+     "part": "east windows",
+     "box": [
+      10.95,
+      11.03,
+      -13.9,
+      -9.8,
+      8.4,
+      11.0
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "e",
+     "glass": {
+      "style": "shutter_dark",
+      "bay": 0.98,
+      "row": 1.75,
+      "join": true
+     }
+    },
+    {
+     "part": "west shop fronts",
+     "box": [
+      -11.25,
+      -10.7,
+      -15,
+      15,
+      0.3,
+      6.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "w",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "west entrance",
+     "box": [
+      -9.5,
+      -9.2,
+      -1.2,
+      1.3,
+      0.3,
+      3.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "w",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "west windows",
+     "box": [
+      -10.72,
+      -10.6,
+      -15,
+      15,
+      8.1,
+      10.6
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "w",
+     "glass": {
+      "style": "shutter_dark",
+      "bay": 0.98,
+      "row": 1.75,
+      "join": true
+     }
+    },
+    {
+     "part": "pavilion side windows",
+     "box": [
+      12.7,
+      12.83,
+      -99,
+      99,
+      0.5,
+      4.2
+     ],
+     "colour": "#8c6c67",
+     "material": "brick",
+     "faces": "e",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "arch bars",
+     "box": [
+      -11.4,
+      11.42,
+      -15,
+      15,
+      2.85,
+      3.55
+     ],
+     "colour": "#4a4044",
+     "material": "render",
+     "faces": "ew"
+    },
+    {
+     "part": "ledges",
+     "box": [
+      11.0,
+      12.2,
+      -15,
+      15,
+      6.75,
+      7.4
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "e"
+    },
+    {
+     "part": "ledges",
+     "box": [
+      -12.2,
+      -10.9,
+      -15,
+      15,
+      6.7,
+      7.15
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "w"
+    },
+    {
+     "part": "copings",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      18.05,
+      18.75
+     ],
+     "colour": "#d6cbae",
+     "material": "render",
+     "faces": "nsew"
+    },
+    {
+     "part": "chimney caps",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      19.75,
+      22
+     ],
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "clerestory",
+     "box": [
+      -3.2,
+      3.2,
+      -15.2,
+      15.2,
+      17,
+      20.5
+     ],
+     "colour": "#4a4a46",
+     "material": "fine_slats",
+     "faces": "ew"
+    },
+    {
+     "part": "granite base",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      -3,
+      2.42
+     ],
+     "colour": "#b9b2a6",
+     "material": "granite_ashlar",
+     "faces": "nsew"
+    },
+    {
+     "part": "painted north front",
+     "box": [
+      -99,
+      99,
+      20.7,
+      99,
+      2.4,
+      21
+     ],
+     "colour": "#876a6d",
+     "material": "painted_brick",
+     "faces": "n"
+    }
+   ],
+   "trims": [
+    {
+     "part": "rain pipe",
+     "face": "s",
+     "outline": [
+      [
+       -8.504999999999999,
+       0.45
+      ],
+      [
+       -8.395,
+       0.45
+      ],
+      [
+       -8.395,
+       13.06
+      ],
+      [
+       -8.504999999999999,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -24.34,
+     "to": -24.5,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "s",
+     "outline": [
+      [
+       8.365,
+       0.45
+      ],
+      [
+       8.475,
+       0.45
+      ],
+      [
+       8.475,
+       13.06
+      ],
+      [
+       8.365,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -24.33,
+     "to": -24.5,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "n",
+     "outline": [
+      [
+       -8.555,
+       0.45
+      ],
+      [
+       -8.445,
+       0.45
+      ],
+      [
+       -8.445,
+       13.06
+      ],
+      [
+       -8.555,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 24.51,
+     "to": 24.67,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "n",
+     "outline": [
+      [
+       8.395,
+       0.45
+      ],
+      [
+       8.504999999999999,
+       0.45
+      ],
+      [
+       8.504999999999999,
+       13.06
+      ],
+      [
+       8.395,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 24.51,
+     "to": 24.67,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       14.545,
+       0.45
+      ],
+      [
+       14.655,
+       0.45
+      ],
+      [
+       14.655,
+       12.16
+      ],
+      [
+       14.545,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       9.145,
+       0.45
+      ],
+      [
+       9.254999999999999,
+       0.45
+      ],
+      [
+       9.254999999999999,
+       12.16
+      ],
+      [
+       9.145,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       3.0949999999999998,
+       0.45
+      ],
+      [
+       3.205,
+       0.45
+      ],
+      [
+       3.205,
+       12.16
+      ],
+      [
+       3.0949999999999998,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       -2.855,
+       0.45
+      ],
+      [
+       -2.7449999999999997,
+       0.45
+      ],
+      [
+       -2.7449999999999997,
+       12.16
+      ],
+      [
+       -2.855,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       -8.754999999999999,
+       0.45
+      ],
+      [
+       -8.645,
+       0.45
+      ],
+      [
+       -8.645,
+       12.16
+      ],
+      [
+       -8.754999999999999,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "w",
+     "outline": [
+      [
+       -14.254999999999999,
+       0.45
+      ],
+      [
+       -14.145,
+       0.45
+      ],
+      [
+       -14.145,
+       12.16
+      ],
+      [
+       -14.254999999999999,
+       12.16
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": -11.45,
+     "to": -11.63,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       -14.405,
+       0.55
+      ],
+      [
+       -14.295,
+       0.55
+      ],
+      [
+       -14.295,
+       6.75
+      ],
+      [
+       -14.405,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       -8.975,
+       0.55
+      ],
+      [
+       -8.865,
+       0.55
+      ],
+      [
+       -8.865,
+       6.75
+      ],
+      [
+       -8.975,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       -2.995,
+       0.55
+      ],
+      [
+       -2.885,
+       0.55
+      ],
+      [
+       -2.885,
+       6.75
+      ],
+      [
+       -2.995,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       2.945,
+       0.55
+      ],
+      [
+       3.055,
+       0.55
+      ],
+      [
+       3.055,
+       6.75
+      ],
+      [
+       2.945,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       8.925,
+       0.55
+      ],
+      [
+       9.035,
+       0.55
+      ],
+      [
+       9.035,
+       6.75
+      ],
+      [
+       8.925,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       14.645,
+       0.55
+      ],
+      [
+       14.754999999999999,
+       0.55
+      ],
+      [
+       14.754999999999999,
+       6.75
+      ],
+      [
+       14.645,
+       6.75
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.58,
+     "to": 11.74,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       -8.825,
+       8.6
+      ],
+      [
+       -8.715,
+       8.6
+      ],
+      [
+       -8.715,
+       13.06
+      ],
+      [
+       -8.825,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.43,
+     "to": 11.58,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       -2.875,
+       8.6
+      ],
+      [
+       -2.7649999999999997,
+       8.6
+      ],
+      [
+       -2.7649999999999997,
+       13.06
+      ],
+      [
+       -2.875,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.43,
+     "to": 11.58,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       3.425,
+       8.6
+      ],
+      [
+       3.535,
+       8.6
+      ],
+      [
+       3.535,
+       13.06
+      ],
+      [
+       3.425,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.43,
+     "to": 11.58,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "rain pipe",
+     "face": "e",
+     "outline": [
+      [
+       9.255,
+       8.6
+      ],
+      [
+       9.365,
+       8.6
+      ],
+      [
+       9.365,
+       13.06
+      ],
+      [
+       9.255,
+       13.06
+      ]
+     ],
+     "open": [
+      0,
+      2
+     ],
+     "from": 11.43,
+     "to": 11.58,
+     "colour": "#2f2d2f",
+     "material": "render"
+    },
+    {
+     "part": "window ledge",
+     "face": "s",
+     "outline": [
+      [
+       -11.58,
+       8.58
+      ],
+      [
+       -9.02,
+       8.58
+      ],
+      [
+       -9.02,
+       8.77
+      ],
+      [
+       -11.58,
+       8.77
+      ]
+     ],
+     "from": -24.3,
+     "to": -24.46,
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "window ledge",
+     "face": "s",
+     "outline": [
+      [
+       -7.98,
+       8.58
+      ],
+      [
+       -5.36,
+       8.58
+      ],
+      [
+       -5.36,
+       8.77
+      ],
+      [
+       -7.98,
+       8.77
+      ]
+     ],
+     "from": -24.3,
+     "to": -24.46,
+     "colour": "#d6cbae",
+     "material": "render"
+    },
+    {
+     "part": "keystone",
+     "face": "s",
+     "outline": [
+      [
+       -10.37,
+       8.13
+      ],
+      [
+       -10.08,
+       8.13
+      ],
+      [
+       -9.95,
+       8.58
+      ],
+      [
+       -10.56,
+       8.58
+      ]
+     ],
+     "open": [
+      2
+     ],
+     "from": -24.3,
+     "to": -24.42,
+     "colour": "#d6cbae",
+     "material": "render"
+    }
+   ]
+  },
+  "B335291646101063C0": {
+   "wall": "#99736e",
+   "material": "render",
+   "evidence": "photos 2023-05-13 (three sides), 2022-10-15, 2021-12-04; positions from the Lands Department model with photos (railway ventilation structure)",
+   "ground": "#99736e",
+   "windows": false,
+   "exact": true,
+   "axis_deg": -14.5,
+   "roof_colour": "#99736e",
+   "cuts": [
+    1.65
+   ],
+   "zones": [
+    {
+     "part": "round louvres",
+     "box": [
+      1.2,
+      5.8,
+      1.7,
+      1.82,
+      3.2,
+      7.9
+     ],
+     "colour": "#cdbd98",
+     "material": "round_louvre",
+     "faces": "n",
+     "at": [
+      3.515,
+      5.565
+     ],
+     "arch": [
+      1.89,
+      1.36
+     ]
+    },
+    {
+     "part": "round louvres",
+     "box": [
+      -0.7,
+      3.9,
+      -3.63,
+      -3.5,
+      3.1,
+      7.8
+     ],
+     "colour": "#cdbd98",
+     "material": "round_louvre",
+     "faces": "s",
+     "at": [
+      1.61,
+      5.465
+     ],
+     "arch": [
+      1.89,
+      1.31
+     ]
+    },
+    {
+     "part": "cut-off louvres",
+     "box": [
+      -0.6,
+      0.8,
+      0.08,
+      0.2,
+      3.4,
+      7.7
+     ],
+     "colour": "#99736e",
+     "material": "round_louvre",
+     "faces": "n",
+     "at": [
+      1.69,
+      5.555
+     ],
+     "arch": [
+      1.95,
+      2.4
+     ]
+    },
+    {
+     "part": "cut-off louvres",
+     "box": [
+      4.3,
+      5.75,
+      -2.02,
+      -1.9,
+      3.3,
+      7.6
+     ],
+     "colour": "#99736e",
+     "material": "round_louvre",
+     "faces": "s",
+     "at": [
+      3.43,
+      5.48
+     ],
+     "arch": [
+      1.95,
+      2.4
+     ]
+    },
+    {
+     "part": "box windows",
+     "box": [
+      -5.95,
+      -4.7,
+      -2.95,
+      -1.35,
+      5,
+      8.7
+     ],
+     "colour": "#99736e",
+     "material": "render",
+     "faces": "w",
+     "glass": {
+      "style": "louvre_window",
+      "bay": 3,
+      "row": 1.75,
+      "at": [
+       [
+        -2.72,
+        -1.58,
+        5.2,
+        8.45
+       ]
+      ]
+     }
+    },
+    {
+     "part": "box windows",
+     "box": [
+      -5.95,
+      -4.7,
+      0.4,
+      2.15,
+      5,
+      8.7
+     ],
+     "colour": "#99736e",
+     "material": "render",
+     "faces": "w",
+     "glass": {
+      "style": "louvre_window",
+      "bay": 3,
+      "row": 1.75,
+      "at": [
+       [
+        0.65,
+        1.9,
+        5.2,
+        8.45
+       ]
+      ]
+     }
+    },
+    {
+     "part": "door",
+     "box": [
+      -1.3,
+      0.7,
+      -1.72,
+      -1.58,
+      0.4,
+      2.9
+     ],
+     "colour": "#8f8b84",
+     "material": "render",
+     "faces": "s",
+     "glass": {
+      "style": "steel_door",
+      "bay": 2,
+      "row": 2.4,
+      "join": true
+     }
+    },
+    {
+     "part": "steps",
+     "box": [
+      -1.4,
+      1.2,
+      -3.2,
+      0.8,
+      -3,
+      0.47
+     ],
+     "colour": "#a9a8a5",
+     "material": "render"
+    },
+    {
+     "part": "pale base",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      -3,
+      1.65
+     ],
+     "colour": "#bdbebf",
+     "material": "lined_base",
+     "faces": "nsew",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "B334721648101063C0": {
+   "wall": "#d8d4cb",
+   "material": "small_tile",
+   "evidence": "photos 2025-10-18, 2020-11-07 (Hongway Garden)",
+   "style": "small_ac",
+   "ground": "#a89c90"
+  },
+  "B334791647302063C0": {
+   "wall": "#b3a797",
+   "material": "stone_panel",
+   "evidence": "photos 2025-08-09, 2019-02-16 (podium of Hongway Garden)",
+   "style": "podium",
+   "ground": "#8b8279",
+   "axis_deg": -12.1,
+   "zones": [
+    {
+     "part": "lane walls",
+     "box": [
+      -99,
+      99,
+      -99,
+      0,
+      -3,
+      9
+     ],
+     "colour": "#a28a82",
+     "material": "small_tile",
+     "faces": "sw",
+     "windows": false
+    }
+   ]
+  },
+  "B334771652901063C0": {
+   "wall": "#aca196",
+   "material": "concrete",
+   "evidence": "photos 2022-11-06, 2020-03-15 (Ka On Building)",
+   "style": "slab_ac",
+   "ground": "#8a8078",
+   "axis_deg": -15.35,
+   "zones": [
+    {
+     "part": "lower storeys",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      -3,
+      17.5
+     ],
+     "colour": "#a2968f",
+     "material": "small_tile",
+     "faces": "nsew"
+    }
+   ]
+  },
+  "B334931651401063C0": {
+   "wall": "#c3c7ca",
+   "material": "stone_panel",
+   "evidence": "photos 2022-11-06, 2020-03-15 (Lander Grand Hotel)",
+   "style": "hotel_single",
+   "ground": "#c9c3b6"
+  },
+  "B335111652001063C0": {
+   "wall": "#7d7a79",
+   "material": "strip_tile",
+   "evidence": "photos 2022-11-06, 2020-03-15, 2025-08-09 (Yardley Commercial Building)",
+   "style": "office_band",
+   "ground": "#7d7a79",
+   "axis_deg": -15.25,
+   "cuts": [
+    21.0
+   ],
+   "zones": [
+    {
+     "part": "car park",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      -3,
+      21.0
+     ],
+     "colour": "#7d7a79",
+     "material": "strip_tile",
+     "faces": "nsew",
+     "look": "carpark_slot"
+    }
+   ]
+  },
+  "B335201642902063C0": {
+   "wall": "#a7a69f",
+   "material": "stone_panel",
+   "evidence": "photos 2025-08-27, 2021-05-17 (podium at the square)",
+   "style": "black_bands",
+   "ground": "#8f8e89"
+  },
+  "B335241643001063C0": {
+   "wall": "#b2b3b3",
+   "material": "metal_panel",
+   "evidence": "photos 2025-08-27, 2021-05-17 (tower at the square)",
+   "style": "metal_strip",
+   "axis_deg": -12.05,
+   "zones": [
+    {
+     "part": "south wall",
+     "box": [
+      -99,
+      99,
+      -99,
+      0,
+      -3,
+      99
+     ],
+     "colour": "#989ca1",
+     "material": "metal_panel",
+     "faces": "s",
+     "windows": false
+    }
+   ]
+  },
+  "B335021643102063C0": {
+   "wall": "#cbc9c1",
+   "material": "render",
+   "evidence": "photos 2025-08-27, 2025-10-18 (frame grid with mauve panels)",
+   "style": "frame_panel",
+   "ground": "#6d6864"
+  },
+  "B334981641901063C0": {
+   "wall": "#cbc9c1",
+   "material": "render",
+   "evidence": "photos 2025-08-27, 2025-10-18 (frame grid with mauve panels)",
+   "style": "frame_panel",
+   "ground": "#6d6864"
+  },
+  "B334951643202063C0": {
+   "wall": "#afa39b",
+   "material": "small_tile",
+   "evidence": "photos 2025-08-27, 2019-02-16 (podium at Tung Loi Lane)",
+   "style": "band_dark",
+   "ground": "#6e6a68",
+   "ground_material": "stone_panel"
+  },
+  "B334921642301063C0": {
+   "wall": "#bdb0a5",
+   "material": "small_tile",
+   "evidence": "photos 2025-08-27, 2025-10-18 (slim tower)",
+   "style": "small_ac"
+  },
+  "B334881644901063C0": {
+   "wall": "#8b8c8c",
+   "material": "concrete",
+   "evidence": "photos 2025-08-27 (north side), 2021-05-17 (south side)",
+   "style": "walkup_ac",
+   "axis_deg": -12.35,
+   "zones": [
+    {
+     "part": "north and side walls",
+     "box": [
+      -99,
+      99,
+      -99,
+      99,
+      5,
+      99
+     ],
+     "colour": "#66676a",
+     "material": "concrete",
+     "faces": "new"
+    }
+   ]
+  },
+  "B334801643701063C0": {
+   "wall": "#787a7c",
+   "material": "render",
+   "evidence": "photo of Wing Lok Street 2021-05-17; the same shop sign is on the Lands Department model with photos (wine shop)",
+   "style": "walkup_ac",
+   "axis_deg": -12.35,
+   "cuts": [
+    11.2,
+    14.4
+   ],
+   "zones": [
+    {
+     "part": "pale storey",
+     "box": [
+      -99,
+      99,
+      -99,
+      0,
+      11.2,
+      14.4
+     ],
+     "colour": "#a9aaa9",
+     "material": "render",
+     "faces": "s"
+    }
+   ]
+  },
+  "B334751643801063C0": {
+   "wall": "#8e95a8",
+   "material": "render",
+   "evidence": "photo of Wing Lok Street 2021-05-17; the same shop sign is on the Lands Department model with photos (flower shop next to it)",
+   "style": "walkup_ac"
+  },
+  "B334551643501063C0": {
+   "wall": "#b0a592",
+   "material": "render",
+   "evidence": "photo of Wing Lok Street 2021-05-17; the same shop sign is on the Lands Department model with photos (bird's nest shop)",
+   "style": "walkup_ac"
+  },
+  "B334511643801063C0": {
+   "wall": "#85868b",
+   "material": "render",
+   "evidence": "photo of Wing Lok Street 2021-05-17: the grey building west of the bird's nest shop; seen at a sharp angle",
+   "style": "walkup_ac"
+  }
+ }
+}

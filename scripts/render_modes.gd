@@ -696,6 +696,10 @@ const SHELL_STYLES := {
 	"hall":     {"opening": Vector4(0.09, 0.91, 0.0, 1.0), "reveal_m": 0.0, "panes": 1.0, "transom": 0.0, "curtains": 0.0,
 				 "glass_tint": Color(0.42, 0.33, 0.20), "frame_tint": Color(0.40, 0.36, 0.24)},
 }
+# More window looks and the wall materials are data, shared with tools/city/build_shells.py (docs/WALL_MATERIALS.md).
+const SHELL_LOOKS_FILE := "res://assets/city/shell_looks.json"
+const WALL_MATERIALS_FILE := "res://assets/city/wall_materials.json"
+var _wall_tables := {}      # shader tables of the window looks and the wall materials
 var _shell_mats := {}
 var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture
 
@@ -717,17 +721,59 @@ func _get_shop_material(mname: String, src: Material) -> ShaderMaterial:
 	_shop_mats[key] = mat
 	return mat
 
+func _load_shell_data():
+	var looks := {}
+	for key in ["look_open", "look_bars", "look_room", "look_cooler", "look_glass", "look_frame", "look_panel"]:
+		var rows := []
+		rows.resize(48)
+		rows.fill(Color(0, 0, 0) if key in ["look_glass", "look_frame", "look_panel"] else Vector4.ZERO)
+		looks[key] = rows
+	var defined: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SHELL_LOOKS_FILE))["looks"]
+	for name in defined:
+		var l: Dictionary = defined[name]
+		var i := int(l["id"])
+		var cooler: Array = l.get("cooler", [0, 0, 0])
+		looks["look_open"][i] = Vector4(l["opening"][0], l["opening"][1], l["opening"][2], l["opening"][3])
+		looks["look_bars"][i] = Vector4(l["reveal_m"], l["panes"], l["transom"], l.get("mullion", 0.03))
+		looks["look_room"][i] = Vector4(l.get("panel_h", 0.0), l.get("curtains", 1.0), l.get("lamp_gain", 1.0), l.get("shine", 1.0))
+		looks["look_cooler"][i] = Vector4(cooler[0], cooler[1], cooler[2], 0.0)
+		looks["look_glass"][i] = Color(String(l.get("glass_tint", "#738287")))
+		looks["look_frame"][i] = Color(String(l.get("frame_tint", "#adafad")))
+		looks["look_panel"][i] = Color(String(l.get("panel_tint", "#000000")))
+	var shape := []
+	var tone := []
+	var second := []
+	shape.resize(32)
+	tone.resize(32)
+	second.resize(32)
+	shape.fill(Vector4.ZERO)
+	tone.fill(Vector4(1.0, 0.0, 0.88, 0.0))
+	second.fill(Color(1, 1, 1, 1))
+	for m in JSON.parse_string(FileAccess.get_file_as_string(WALL_MATERIALS_FILE))["materials"]:
+		var id := int(m["id"])
+		shape[id] = Vector4(["plain", "stacked", "running", "slats", "courses", "fan", "surround", "round_louvre", "line"].find(m["pattern"]) + (10.0 if m.get("local", false) else 0.0), m["unit"][0], m["unit"][1], m["joint"])
+		tone[id] = Vector4(m["joint_shade"], m["variation"], m["roughness"], m["metallic"])
+		if m.has("second"):
+			var c := Color(m["second"])
+			second[id] = Color(c.r, c.g, c.b, m["course"])
+	_wall_tables = {"mat_shape": shape, "mat_tone": tone, "mat_second": second}
+	_wall_tables.merge(looks)
+
 func _get_shell_material(mname: String) -> ShaderMaterial:
+	if _wall_tables.is_empty():
+		_load_shell_data()
 	if _shell_mats.has(mname):
 		return _shell_mats[mname]
 	var mat := ShaderMaterial.new()
 	mat.shader = SHELL_SHADER
 	var style := mname.trim_prefix("ShellWindow_")
 	# ShellWall, ShellGround and ShellRoof are the same shader with the openings off, so they match the wall around the windows.
-	mat.set_shader_parameter("openings_on", 1.0 if SHELL_STYLES.has(style) else 0.0)
+	mat.set_shader_parameter("openings_on", 1.0 if SHELL_STYLES.has(style) or style == "look" else 0.0)
 	if SHELL_STYLES.has(style):
 		for key in SHELL_STYLES[style]:
 			mat.set_shader_parameter(key, SHELL_STYLES[style][key])
+	for key in _wall_tables:
+		mat.set_shader_parameter(key, _wall_tables[key])
 	mat.set_shader_parameter("night", _night)
 	mat.set_shader_parameter("lit_fraction", _lit_fraction(hour))
 	mat.set_shader_parameter("wet", wet)

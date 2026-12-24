@@ -1,0 +1,74 @@
+# Wall materials and window looks
+
+How building walls get their material and their windows, and what each choice rests on. Started 2026-12-24 with one block, `block_-2_-2` around Western Market. The style rule is section 3 of the [art style guide](ART_STYLE_GUIDE.md): clean surfaces, tidy joints, no grime.
+
+Everything is drawn by [shell_facade.gdshader](../assets/shaders/shell_facade.gdshader) from flat colours and joints in real metres. No photo or scan is used.
+
+| File | Holds |
+|---|---|
+| [wall_materials.json](../assets/city/wall_materials.json) | The materials: pattern, unit size, joint, sheen. At most 31 besides `plain`. |
+| [shell_looks.json](../assets/city/shell_looks.json) | The window looks: storey and bay, opening, bars, glass, panels, air conditioners. At most 47. |
+| `tools/source/city/shells/<block>.json` | Which building, or which part of one, has which material, colour and look, with its evidence |
+
+A building without `material` is `plain` and looks as it did before. All new looks share one draw surface, so a block may use as many as it needs.
+
+## Rules for one building
+
+`wall`, `material`, `style` (a look), `ground`, `ground_material`, `evidence`. For parts of a building add `axis_deg` and `zones`; see the note in `Zones` in [build_shells.py](../tools/city/build_shells.py). `cuts` divides walls at heights, `cuts_x` along the front. `exact` is for a finely modelled landmark: its crumpled survey walls are flattened within 2.5 cm. That also swallows real ledges less than 2.5 cm proud; put those back with `trims`.
+
+A zone with `clip` cuts the walls along its box. A zone with `at` draws its pattern from that point, in the model's metres; `arch` adds a radius and a width. Arches, stripes and round louvres drawn this way cost no triangles beyond the cuts. `trims` are small raised parts the survey lacks: ledges, keystones, rain pipes.
+
+**Colour.** The game's lighting makes colours 1.2 to 1.4 times as strong as the value typed in. Take the colour from a photo, compare it with something white in the same photo, then lower its saturation by about a quarter. Check the result against the photo in the game, not on paper.
+
+## Materials
+
+| Material | Drawn as | Size rests on |
+|---|---|---|
+| `small_tile`, `strip_tile` | 50 x 50 mm and 100 x 50 mm tiles, joints included | Look of the photos; nominal sizes, not measured |
+| `stone_panel` | 900 x 600 mm slabs | Lander Grand Hotel front, photo 2020-03-15, by eye |
+| `brick`, `painted_brick`, `striped_brick` | 225 x 75 mm courses; cream courses 392 mm high, one every 785 mm | British brick size with joint, assumed; stripes measured on the Lands Department model with photos |
+| `fan_brick`, `arch_brick` | Brick with cream wedges round an arch; brick with a cream stone surround and keystone | East side and top windows of Western Market, measured on the same model, checked on photos of 2022-09-24 and 2022-10-15 |
+| `round_louvre`, `lined_base` | Round louvre in a pale rim; pale base with a thin red line | Ventilation structure, same model, photos of 2023-05-13 |
+| `skylight`, `corrugated` | Dark glass panes; corrugated sheet | Roof of Western Market, same model; pane and rib sizes by eye |
+| `granite_ashlar` | 750 x 360 mm blocks | Western Market base, photo 2022-10-15, by eye |
+| `render`, `concrete` | Plain, matt | |
+| `metal_panel` | 1.5 x 1.6 m sheets, light sheen | Tower at the square, photo 2019-02-16, by eye |
+| `louvre`, `fine_slats` | Slats 140 and 70 mm apart | Ventilation structure and market shutters, by eye |
+
+## References for block_-2_-2
+
+All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the project. Shapes are the Lands Department 3D Visualisation Map.
+
+| Photo | Date | Credit | Shows |
+|---|---|---|---|
+| Connaught Road Central tram tour view, N13P 01 | 2025-08-27 | HDISMMSY POON YAU, CC0 | Market, north front: painted maroon, cream bands, pale mauve bars |
+| On Tai Street, Western Market, Px3 02 | 2022-10-15 | SAMgum DTING Hoodiea, CC BY-SA 4.0 | Market, south front: brick, granite base, striped corner piers; ventilation structure |
+| Morrison Street, Western Market n Hongway Garden, R13P | 2025-10-18 | WickerterEXPERTZ MMYPOOA, CC0 | Market, east side; Hongway Garden; car-park tower |
+| Hongway Garden, N13P 01 and 03 | 2025-08-09 | Wandenging Biimou, CC0 | Buildings at Tung Loi Lane; restaurant podium |
+| On Tai Street, Tung Loi Lane, New Market Street, IX2 03, 13 and 15 | 2019-02-16 | Grancdzoe LSORUMFAI, CC BY-SA 4.0 | Tower and podium at the square; car-park tower from the south; Tung Loi Lane |
+| Wing Lok Street, Morrison Street, SS2 01 | 2021-05-17 | SSUAMWIR Rodt9MT, CC BY-SA 4.0 | The old row on Wing Lok Street |
+| Connaught Road West facades, Px3 | 2022-11-06 | HORAMYW BIMZ, CC BY-SA 4.0 | Yardley Commercial Building, Lander Grand Hotel, Ka On Building |
+| Des Voeux Road West buildings, SS2 03 and 12 | 2020-03-15 | Yaibote Hopait, CC BY-SA 4.0 | The same three, close up |
+| On Tai Street, Western Market, Px3 01, 02 and 03 | 2023-05-13 | DaoUiDai HaKungMi 88, CC BY-SA 4.0 | Ventilation structure from three sides: round and cut-off louvres, tall windows, base |
+| Morrison Street, Connaught Road Central morning, Px3 02, 04 and 07 | 2022-09-24 | BONGMINGITC 26928, CC BY-SA 4.0 | Market, east side: striped arches |
+| Morrison Street, Shun Tak Centre, Px3 | 2023-01-02 | Mingshwuiu 223, CC BY-SA 4.0 | Striped arches, close |
+| Des Voeux Road Central, Morrison Street, N13P | 2025-08-09 | Wandenging Biimou, CC0 | Market, south front, close |
+| Morrison Street, Western Market n MTR, SS2 02 | 2021-12-04 | SAMFOULSDEE 22, CC BY-SA 4.0 | Ventilation structure and south front |
+
+**Lands Department 3D Visualisation Map, individualised models** ([data.gov.hk](https://data.gov.hk/en-data/dataset/hk-landsd-openmap-3d-visualisation-map-individualised-models), free commercial use with credit, photo dates unknown): the same buildings with photos on the walls. Local copy in the git-ignored `tools/map_source/landsd/ref_textured/`, four-side pictures in the main checkout's `captures/facade_review/<block>/`. Look here first. About 5 to 8 cm per pixel; blurry on narrow streets; grey where there is no photo; sunny sides too yellow and shaded sides too blue. For looking only, never as a game texture.
+
+## Uncertain
+
+- **The old row on Wing Lok Street.** Three colours are confirmed by shop signs seen both in the photo of 2021-05-17 and on the Lands Department model: 3348016437 dark grey with a paler storey, 3347516438 blue-grey, 3345516435 buff. The dated photo wins where the undated model differs. 3345116438 is grey, seen only at a sharp angle.
+- **Backs and light wells** have no photo. They take the building's own material and windows.
+- **Window sizes and storey counts** are fitted to the wall; each window is not placed from a photo.
+- **The mauve panels** of the frame-grid building could be tile or paint; drawn as paint.
+- **West side of the market**: no clear street photo. Its windows and ledges follow the Lands Department model.
+
+## Creative departures
+
+- Dirt, stains and patched paint in the photos are left out, by the art style guide.
+- Air conditioners sit at random windows, about as many as the photos show.
+- Drawn flat, without a real box: air conditioners, louvres and window bars.
+- Left out until their design phase: shop fronts, signs and names, the restaurant's gold sign band, canopies' lettering, lamps, plants.
+- Missing on the market: open window shutters and the small terracotta ornaments between the storeys.

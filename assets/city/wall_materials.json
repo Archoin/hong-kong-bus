@@ -1,0 +1,288 @@
+{
+ "note": "Wall materials. Sizes in metres, taken from the references in docs/WALL_MATERIALS.md. A joint_shade above 1 is a pale joint. Read by scripts/render_modes.gd and tools/city/build_shells.py.",
+ "materials": [
+  {
+   "id": 0,
+   "name": "plain",
+   "pattern": "plain",
+   "unit": [
+    1,
+    1
+   ],
+   "joint": 0,
+   "joint_shade": 1,
+   "variation": 0,
+   "roughness": 0.88,
+   "metallic": 0
+  },
+  {
+   "id": 1,
+   "name": "small_tile",
+   "pattern": "stacked",
+   "unit": [
+    0.05,
+    0.05
+   ],
+   "joint": 0.005,
+   "joint_shade": 0.8,
+   "variation": 0.035,
+   "roughness": 0.45,
+   "metallic": 0
+  },
+  {
+   "id": 2,
+   "name": "strip_tile",
+   "pattern": "stacked",
+   "unit": [
+    0.1,
+    0.05
+   ],
+   "joint": 0.005,
+   "joint_shade": 0.78,
+   "variation": 0.05,
+   "roughness": 0.5,
+   "metallic": 0
+  },
+  {
+   "id": 3,
+   "name": "stone_panel",
+   "pattern": "stacked",
+   "unit": [
+    0.9,
+    0.6
+   ],
+   "joint": 0.008,
+   "joint_shade": 0.62,
+   "variation": 0.02,
+   "roughness": 0.55,
+   "metallic": 0
+  },
+  {
+   "id": 4,
+   "name": "brick",
+   "pattern": "running",
+   "unit": [
+    0.225,
+    0.075
+   ],
+   "joint": 0.01,
+   "joint_shade": 1.18,
+   "variation": 0.09,
+   "roughness": 0.85,
+   "metallic": 0
+  },
+  {
+   "id": 5,
+   "name": "striped_brick",
+   "pattern": "courses",
+   "unit": [
+    0.225,
+    0.075
+   ],
+   "joint": 0.01,
+   "joint_shade": 1.0,
+   "variation": 0.05,
+   "roughness": 0.85,
+   "metallic": 0,
+   "second": "#d8cdb0",
+   "course": 0.3925,
+   "local": true
+  },
+  {
+   "id": 6,
+   "name": "granite_ashlar",
+   "pattern": "running",
+   "unit": [
+    0.75,
+    0.36
+   ],
+   "joint": 0.012,
+   "joint_shade": 0.66,
+   "variation": 0.045,
+   "roughness": 0.78,
+   "metallic": 0
+  },
+  {
+   "id": 7,
+   "name": "render",
+   "pattern": "plain",
+   "unit": [
+    1,
+    1
+   ],
+   "joint": 0,
+   "joint_shade": 1,
+   "variation": 0,
+   "roughness": 0.9,
+   "metallic": 0
+  },
+  {
+   "id": 8,
+   "name": "concrete",
+   "pattern": "plain",
+   "unit": [
+    1,
+    1
+   ],
+   "joint": 0,
+   "joint_shade": 1,
+   "variation": 0,
+   "roughness": 0.93,
+   "metallic": 0
+  },
+  {
+   "id": 9,
+   "name": "metal_panel",
+   "pattern": "stacked",
+   "unit": [
+    1.5,
+    1.6
+   ],
+   "joint": 0.012,
+   "joint_shade": 0.5,
+   "variation": 0.02,
+   "roughness": 0.38,
+   "metallic": 0.35
+  },
+  {
+   "id": 10,
+   "name": "louvre",
+   "pattern": "slats",
+   "unit": [
+    1,
+    0.14
+   ],
+   "joint": 0.06,
+   "joint_shade": 0.3,
+   "variation": 0,
+   "roughness": 0.6,
+   "metallic": 0.2
+  },
+  {
+   "id": 11,
+   "name": "fine_slats",
+   "pattern": "slats",
+   "unit": [
+    1,
+    0.07
+   ],
+   "joint": 0.025,
+   "joint_shade": 0.55,
+   "variation": 0,
+   "roughness": 0.7,
+   "metallic": 0
+  },
+  {
+   "id": 12,
+   "name": "painted_brick",
+   "pattern": "running",
+   "unit": [
+    0.225,
+    0.075
+   ],
+   "joint": 0.01,
+   "joint_shade": 0.88,
+   "variation": 0.03,
+   "roughness": 0.8,
+   "metallic": 0
+  },
+  {
+   "id": 13,
+   "name": "fan_brick",
+   "pattern": "fan",
+   "unit": [
+    0.225,
+    0.075
+   ],
+   "joint": 0.01,
+   "joint_shade": 1.0,
+   "variation": 0.05,
+   "roughness": 0.82,
+   "metallic": 0,
+   "second": "#d8cdb0",
+   "course": 1,
+   "local": true
+  },
+  {
+   "id": 14,
+   "name": "arch_brick",
+   "pattern": "surround",
+   "unit": [
+    0.225,
+    0.075
+   ],
+   "joint": 0.01,
+   "joint_shade": 1.0,
+   "variation": 0.05,
+   "roughness": 0.82,
+   "metallic": 0,
+   "second": "#dcd3bb",
+   "course": 0.13,
+   "local": true
+  },
+  {
+   "id": 15,
+   "name": "round_louvre",
+   "pattern": "round_louvre",
+   "unit": [
+    0.98,
+    0.155
+   ],
+   "joint": 0.055,
+   "joint_shade": 1,
+   "variation": 0,
+   "roughness": 0.6,
+   "metallic": 0,
+   "second": "#1b1a1c",
+   "course": 1,
+   "local": true
+  },
+  {
+   "id": 16,
+   "name": "lined_base",
+   "pattern": "line",
+   "unit": [
+    1,
+    1.36
+   ],
+   "joint": 0.07,
+   "joint_shade": 1,
+   "variation": 0,
+   "roughness": 0.85,
+   "metallic": 0,
+   "second": "#8a4a46",
+   "course": 1,
+   "local": true
+  },
+  {
+   "id": 17,
+   "name": "skylight",
+   "pattern": "stacked",
+   "unit": [
+    2.0,
+    0.95
+   ],
+   "joint": 0.09,
+   "joint_shade": 1.9,
+   "variation": 0.05,
+   "roughness": 0.35,
+   "metallic": 0.1,
+   "local": true
+  },
+  {
+   "id": 18,
+   "name": "corrugated",
+   "pattern": "stacked",
+   "unit": [
+    0.28,
+    60
+   ],
+   "joint": 0.1,
+   "joint_shade": 0.72,
+   "variation": 0.02,
+   "roughness": 0.8,
+   "metallic": 0,
+   "local": true
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "note": "Window looks: floor and bay in metres for tools/city/build_shells.py, the rest for assets/shaders/shell_facade.gdshader. See docs/WALL_MATERIALS.md.",
+ "looks": {
+  "walkup_ac": {
+   "id": 1,
+   "for": "old walk-up blocks: wide steel windows, many with an air conditioner",
+   "floor": 3.1,
+   "bay": 2.4,
+   "opening": [
+    0.1,
+    0.9,
+    0.32,
+    0.84
+   ],
+   "reveal_m": 0.14,
+   "panes": 3,
+   "transom": 0.25,
+   "cooler": [
+    0.4,
+    0.3,
+    0.22
+   ]
+  },
+  "slab_ac": {
+   "id": 2,
+   "for": "1970s and 80s blocks: window rows between concrete fins",
+   "floor": 2.95,
+   "bay": 3.2,
+   "opening": [
+    0.06,
+    0.94,
+    0.38,
+    0.86
+   ],
+   "reveal_m": 0.22,
+   "panes": 4,
+   "transom": 0,
+   "cooler": [
+    0.55,
+    0.28,
+    0.27
+   ]
+  },
+  "small_ac": {
+   "id": 3,
+   "for": "towers with small separate windows",
+   "floor": 2.8,
+   "bay": 2.7,
+   "opening": [
+    0.22,
+    0.78,
+    0.36,
+    0.8
+   ],
+   "reveal_m": 0.14,
+   "panes": 2,
+   "transom": 0,
+   "cooler": [
+    0.4,
+    0.32,
+    0.24
+   ]
+  },
+  "frame_panel": {
+   "id": 4,
+   "for": "pale frame grid with coloured panels under the windows",
+   "floor": 2.9,
+   "bay": 2.2,
+   "opening": [
+    0.08,
+    0.92,
+    0.46,
+    0.94
+   ],
+   "reveal_m": 0.28,
+   "panes": 2,
+   "transom": 0,
+   "panel_h": 0.42,
+   "panel_tint": "#665d6b",
+   "cooler": [
+    0.45,
+    0.34,
+    0.4
+   ]
+  },
+  "band_dark": {
+   "id": 5,
+   "for": "dark ribbon windows in a tiled front",
+   "floor": 2.7,
+   "bay": 3.4,
+   "opening": [
+    0.0,
+    1.0,
+    0.4,
+    0.8
+   ],
+   "reveal_m": 0.12,
+   "panes": 4,
+   "transom": 0,
+   "glass_tint": "#23282a",
+   "frame_tint": "#3a3a3a"
+  },
+  "office_band": {
+   "id": 6,
+   "for": "office floors: coloured band under a dark window strip, columns in the wall material",
+   "floor": 3.1,
+   "bay": 4.4,
+   "opening": [
+    0.07,
+    0.93,
+    0.5,
+    0.97
+   ],
+   "reveal_m": 0.16,
+   "panes": 4,
+   "transom": 0,
+   "panel_h": 0.5,
+   "panel_tint": "#aa9e93",
+   "glass_tint": "#1f2628",
+   "frame_tint": "#4a4a48"
+  },
+  "carpark_slot": {
+   "id": 7,
+   "for": "car park floors: thin dark slots in a tiled wall",
+   "floor": 1.55,
+   "bay": 9.0,
+   "opening": [
+    0.03,
+    0.97,
+    0.44,
+    0.58
+   ],
+   "reveal_m": 0.25,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0.12,
+   "glass_tint": "#101112",
+   "frame_tint": "#17181a",
+   "shine": 0.1
+  },
+  "black_bands": {
+   "id": 8,
+   "for": "stone bands alternating with black strips",
+   "floor": 3.2,
+   "bay": 4.0,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    0.44
+   ],
+   "reveal_m": 0.03,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0,
+   "glass_tint": "#3c3e40",
+   "frame_tint": "#2a2c2e",
+   "shine": 0.12
+  },
+  "metal_strip": {
+   "id": 9,
+   "for": "metal-clad tower with low strip windows",
+   "floor": 3.2,
+   "bay": 3.0,
+   "opening": [
+    0.14,
+    0.86,
+    0.34,
+    0.8
+   ],
+   "reveal_m": 0.06,
+   "panes": 2,
+   "transom": 0,
+   "curtains": 0,
+   "glass_tint": "#a9b0b6",
+   "frame_tint": "#5c646b"
+  },
+  "hotel_single": {
+   "id": 10,
+   "for": "one window per floor in a stone-faced sliver tower",
+   "floor": 3.1,
+   "bay": 4.0,
+   "opening": [
+    0.2,
+    0.8,
+    0.32,
+    0.76
+   ],
+   "reveal_m": 0.12,
+   "panes": 3,
+   "transom": 0,
+   "glass_tint": "#2b454c",
+   "frame_tint": "#d9dcdd"
+  },
+  "sash_mauve": {
+   "id": 11,
+   "for": "Edwardian market windows: mauve bars, small pale panes",
+   "floor": 1.0,
+   "bay": 0.62,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "mullion": 0.045,
+   "glass_tint": "#70767a",
+   "frame_tint": "#75687d"
+  },
+  "sash_pale": {
+   "id": 12,
+   "for": "Edwardian market windows, repainted pale mauve",
+   "floor": 1.0,
+   "bay": 0.62,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "mullion": 0.045,
+   "glass_tint": "#8b8f92",
+   "frame_tint": "#aba4bd"
+  },
+  "door_red": {
+   "id": 13,
+   "for": "Edwardian market doors: dark red frames, glass",
+   "floor": 2.0,
+   "bay": 1.2,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0.25,
+   "curtains": 0,
+   "mullion": 0.15,
+   "glass_tint": "#2a2a2a",
+   "frame_tint": "#7a4a48"
+  },
+  "door_mauve": {
+   "id": 14,
+   "for": "Edwardian market main doors: mauve frames, glass",
+   "floor": 2.0,
+   "bay": 0.95,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0.25,
+   "curtains": 0,
+   "mullion": 0.12,
+   "glass_tint": "#2a2a2c",
+   "frame_tint": "#6f6681"
+  },
+  "door_dark": {
+   "id": 15,
+   "for": "shop doors and fanlights in dark frames",
+   "floor": 2.0,
+   "bay": 1.2,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0.25,
+   "curtains": 0,
+   "mullion": 0.12,
+   "glass_tint": "#2a2a2a",
+   "frame_tint": "#4a4044"
+  },
+  "shutter_mauve": {
+   "id": 16,
+   "for": "Edwardian market windows with mauve louvred shutters",
+   "floor": 1.0,
+   "bay": 0.62,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0.25,
+   "mullion": 0.05,
+   "glass_tint": "#66565e",
+   "frame_tint": "#7f6d79",
+   "shine": 0.12
+  },
+  "shutter_dark": {
+   "id": 17,
+   "for": "Edwardian market windows: dark shutters in pale frames",
+   "floor": 1.0,
+   "bay": 0.98,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0.25,
+   "mullion": 0.07,
+   "glass_tint": "#5a4c48",
+   "frame_tint": "#9a9184",
+   "shine": 0.12
+  },
+  "louvre_window": {
+   "id": 18,
+   "for": "tall steel louvre window",
+   "floor": 1.0,
+   "bay": 1.0,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 2,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0,
+   "mullion": 0.05,
+   "glass_tint": "#262427",
+   "frame_tint": "#4b5459",
+   "shine": 0.1
+  },
+  "steel_door": {
+   "id": 19,
+   "for": "plain steel double door",
+   "floor": 2.0,
+   "bay": 2.0,
+   "opening": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ],
+   "reveal_m": 0,
+   "panes": 2,
+   "transom": 0,
+   "curtains": 0,
+   "lamp_gain": 0,
+   "mullion": 0.02,
+   "glass_tint": "#a8a39a",
+   "frame_tint": "#55524e",
+   "shine": 0.1
+  }
+ }
+}
