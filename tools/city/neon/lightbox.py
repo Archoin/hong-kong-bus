@@ -1,7 +1,8 @@
 """The 27 review lightboxes: nine families, three each. Drawn with the same tools as the neon.
 
 A lightbox is a metal box with a printed plastic face and white tubes behind it. The print is what
-glows, black lettering stays dark, and the light is uneven: brighter over each tube, weaker at the rim.
+glows, black lettering stays dark, and the light is a little weaker at the rim.
+Bars from the tubes are switched off for now: see the note at Box.bars.
   python tools/city/neon/signs.py --lights          draw them all
 """
 import math
@@ -28,6 +29,10 @@ def light(cat, trade, w, h, mount='blade', steps=1, refs=(), why='', suffix=0, *
 
 class Box(Face):
     """A Face whose light comes from behind the print."""
+    # NOTE, 24 December 2026: we decided not to show the tube bars for now, but might change this later.
+    # The code stays. Set bars to .05 to bring them back, then run neon.sh. 0 gives an even face.
+    # bars.py draws both versions side by side for docs/NATHAN_ROAD_AND_LIGHTING.html.
+    bars = 0
     def __init__(self, *a, **k):
         super().__init__(*a, **k); self.back = np.zeros((self.H,self.W), np.float32); self.weak = None; self.tint = 0; self.level = .8
     def panel(self, p, c, c2=None, frame='6b6c6a', solid=True, rim=.03):
@@ -66,7 +71,7 @@ class Box(Face):
         def down(a): return a.reshape(self.H//SS, SS, self.W//SS, SS, *a.shape[2:]).mean((1,3))
         paint, al, back = down(self.paint), down(self.alpha), down(self.back); h, w = al.shape; yy = np.arange(h)/self.ppm; xx = np.arange(w)/self.ppm; rng = self.rng
         upright = self.h > self.w*1.5; t = xx[None,:] if upright else yy[:,None]            # white tubes lie along the long side
-        tube = .95+.05*np.cos(2*math.pi*t/.27)
+        tube = .95+self.bars*np.cos(2*math.pi*t/.27)
         edge = nd.distance_transform_edt(back > .5)/self.ppm; lit = tube*(.72+.28*np.clip(edge/.13,0,1))
         grime = nd.zoom(rng.random((max(2,h//90)+1, max(2,w//90)+1)), (h/(max(2,h//90)+1), w/(max(2,w//90)+1)), order=1); lit = lit*(.93+.07*grime[:h,:w])
         if self.weak:                                                                       # one tired tube
@@ -199,7 +204,7 @@ def fas_c(F,n):
     F.panel(rect(4.2,.85),W); F.T(n['zh'],-.9,.0,1.95,.5,B,'hei'); F.T('水喉電器油漆',1.15,.17,1.5,.22,R); F.T(tel(n),1.15,-.18,1.3,.2,B,'arial'); F.weak = (.8,.2)
 
 # ---- chains: ours, from the brand guide
-CHAIN = {'roost':('金脆雞','CRUNCHY ROOST'),'glad':('大快意','GLADWOOD'),'hour':('廿五時便利','HOUR25 MART')}
+CHAIN = {'chu':('朱大祿','CHU TAI LUK'),'chau':('鄒興興','CHAU HING HING'),'kau':('九喜珠寶','KAUHEI JEWELLERY'),'roost':('金脆雞','CRUNCHY ROOST'),'glad':('大快意','GLADWOOD'),'hour':('廿五時便利','HOUR25 MART')}
 @light('chain','roost',2.6,1.7,refs=['09'],why='A flat bright panel with a symbol and no local detail, as chains used. Brand: our Crunchy Roost.')
 def chain_a(F,n):
     F.panel(rect(2.6,1.7),R,frame='e8e4da'); F.shape(ell(1.12,1.12,F.fx(-.66),0),W)

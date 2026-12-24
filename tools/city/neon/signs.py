@@ -2,7 +2,7 @@
 
   python tools/city/neon/signs.py            draw every sign
   python tools/city/neon/signs.py N07 L03    draw some of them, neon or lightboxes
-  python tools/city/neon/signs.py --lights   draw the lightboxes of lightbox.py
+  python tools/city/neon/signs.py --lights   draw the lightboxes and the big signs for wide roads
   python tools/city/neon/signs.py --more 2   make 2 more of each hanging sign, with new names and colours
 Output goes to captures/neon_kit. Run neon.sh to also render them in Godot.
 Every drawing function works in metres and is called once per side of the sign.
@@ -197,21 +197,22 @@ SWAPS = [{}, {RED:GREEN,ORANGE:TEAL,GREEN:PINK,TEAL:VIOLET,PINK:YELLOW,YELLOW:RE
 PAWN = [{}, {TEAL:YELLOW,GREEN:TEAL,YELLOW:GREEN}, {TEAL:WHITE,GREEN:YELLOW,YELLOW:TEAL}, {TEAL:GREEN,GREEN:ICE,YELLOW:RED}]
 def swaps(s, v):
     from lightbox import R, G, B, Y, W, SKY, PLUM
-    if s['cat'] == 'chain': return {}
-    if s['id'][0] == 'L': return [{}, {R:B,B:G,G:R}, {R:G,G:B,B:R}, {R:PLUM,B:R,G:B}][v%4]
+    if s['cat'] == 'chain' or s.get('chain'): return {}
+    if 'cls' in s: return [{}, {R:B,B:G,G:R}, {R:G,G:B,B:R}, {R:PLUM,B:R,G:B}][v%4]
     return (PAWN if s['cat']=='pawn' else SWAPS)[v%4]
 def every():
     from lightbox import LIGHTS
-    return SIGNS + LIGHTS
+    from roadsigns import ROAD
+    return SIGNS + LIGHTS + ROAD
 def names(more=0):
     """Names for the review signs, the lightboxes, then the extra ones. Nothing repeats."""
     from lightbox import CHAIN
     N = Names(2010); out = {}
     for v in range(more+1):
         for s in every():
-            if v and (s['cat']=='chain' or s['mount']=='canopy'): continue
+            if v and (s['cat']=='chain' or s.get('chain') or s['mount']=='canopy'): continue
             key = s['id']+(f'_{v}' if v else '')
-            if s['cat']=='chain': zh, en = CHAIN[s['trade']]; out[key] = dict(trade='chain',zh=zh,en=en,stem=zh,stem_en=en); continue
+            if s['cat']=='chain' or s.get('chain'): zh, en = CHAIN[s['trade']]; out[key] = dict(trade='chain',zh=zh,en=en,stem=zh,stem_en=en); continue
             n = N.bar(key) if s['trade']=='bar' else N.make(s['trade'], s['suffix'], key)
             if s.get('second'): n['second'] = N.make(s['second'], 0, key)
             out[key] = n
@@ -227,7 +228,7 @@ def build(key, n, v=0):
         F = s.get('cls', Face)(s['w'], s['h'], flip, steps=s['steps'], cap=1024 if v else 2048); F.tint = sum(map(ord, key+n['zh'])); s['fn'](F, n); F.save(OUT/f"textures/{key}_{side}")
         if flip == 1:
             info.update(fw=F.w, fh=F.h, sides=[[list(map(float,q)) for q in ring(g)] for g in F.solids], letters=loops_of(F) if hasattr(F,'letter_solid') else [])
-            g = np.asarray(Image.open(OUT/f"textures/{key}_{side}_glow0.png").convert('RGB')).reshape(-1,3)/255 if key[0]=='L' else F.glow[0].reshape(-1,3); lit = g[g.max(1)>.2]; info['light'] = [float(x) for x in lit.mean(0)]; info['lit_share'] = float(len(lit)/len(g))
+            g = np.asarray(Image.open(OUT/f"textures/{key}_{side}_glow0.png").convert('RGB')).reshape(-1,3)/255 if 'cls' in s else F.glow[0].reshape(-1,3); lit = g[g.max(1)>.2]; info['light'] = [float(x) for x in lit.mean(0)]; info['lit_share'] = float(len(lit)/len(g))
     if s['mount']=='canopy':
         F = Face(2.6,1.45); arch(F, n); F.save(OUT/f"textures/{key}_arch"); info['arch'] = [F.w, F.h, [[list(map(float,q)) for q in ring(g)] for g in F.solids]]
     return info
@@ -241,7 +242,7 @@ def main():
     for d in ('textures','frames','pieces'): (OUT/d).mkdir(parents=True, exist_ok=True)
     N = names(a.more)
     if a.more: return draw([(k, n, int(k.split('_')[1])) for k, n in N.items() if '_' in k], OUT/'more.json', False)
-    for letter, file in (('N','signs.json'),('L','lights.json')):
-        ids = [k for k in N if k[0]==letter and (k in a.ids if a.ids else (letter=='L')==a.lights)]
+    for letter, file in (('N','signs.json'),('L','lights.json'),('R','road.json')):
+        ids = [k for k in N if k[0]==letter and (k in a.ids if a.ids else (letter!='N')==a.lights)]
         if ids: draw([(k, N[k], 0) for k in ids], OUT/file, bool(a.ids))
 if __name__ == '__main__': main()

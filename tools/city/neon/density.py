@@ -62,10 +62,12 @@ def visible(boxes, size):
             if len(ys) and len(xs): out.append([(x0+xs[0])*k, (y0+ys[0])*k, (x0+xs[-1]+1)*k, (y0+ys[-1]+1)*k])
         seen[y0:y1, x0:x1] = True
     return out
-def photos():
+def photos(street='portland'):
     d = json.loads((ROOT/'docs/research/sign_layout/photo_boxes.json').read_text())
-    return {k: measure(v['boxes'], v['size'], v['horizon']) for k, v in d.items() if k != 'about'}
-VIEW = dict(eye=(-.9,1.7,8), target=(.2,5.9,-13), fov=42, size=(1280,960))      # stands where the photographer stood, looking slightly up
+    return {k: measure(v['boxes'], v['size'], v['horizon']) for k, v in sorted(d[street].items())}
+# About where the photographers stood, looking slightly up. neon.gd uses the same numbers.
+VIEWS = {'portland': dict(eye=(-.9,1.7,8), target=(.2,5.9,-13), fov=42, size=(1280,960)), 'nathan': dict(eye=(-2.6,2.4,14), target=(-1.6,8.2,-13), fov=42, size=(1280,960))}
+VIEW = VIEWS['portland']
 def first_try():
     """The evenly spaced street from the first neon review, kept as the 'before' of the comparison."""
     s = {r['id']: r for r in json.loads((ROOT/'captures/neon_kit/signs.json').read_text())}
@@ -78,4 +80,4 @@ def see(signs, view=VIEW):
     b = [(min(q[2] for q in c), project(c, view['eye'], view['target'], view['fov'], view['size'])) for c in signs]
     return measure(visible([q for _, q in sorted(b, key=lambda t: -t[0]) if q], view['size']), view['size'], horizon(view['eye'], view['target'], view['fov'], view['size']))
 if __name__ == '__main__':
-    for k, v in {**photos(), 'first try': see(first_try())}.items(): print(k, v)
+    for k, v in {**photos(), **{'nathan '+k: v for k, v in photos('nathan').items()}, 'first try': see(first_try())}.items(): print(k, v)
