@@ -1,6 +1,6 @@
 extends "people.gd"
 # All kinds of people, with skin picked from skin_tones.json and hair from hair_sets.json, on the test street. For review only.
-# Godot --path captures/neon_kit --disable-vsync --script $PWD/tools/city/people/crowd.gd -- street portland sheet|hair|stills|walk|count [quick]
+# Godot --path captures/neon_kit --disable-vsync --script $PWD/tools/city/people/crowd.gd -- street portland sheet|school|hair|stills|walk|count [quick]
 var kinds := {}
 var tones := []
 var skin: ShaderMaterial
@@ -167,6 +167,20 @@ func shots():
             for i in row.size(): one(row[i], pick(rng), style(rng, row[i]), Vector3((i - (row.size() - 1) / 2.0) * 1.12, 0, 0), 28)
             at_time(0)
             await shot("kinds_sheet_%d" % part)
+        return
+    if what == "school":
+        light(false)
+        env.background_color = Color("c9cdd0")
+        env.ssr_enabled = false
+        root.get_node("street").visible = false
+        var g := RandomNumberGenerator.new()
+        g.seed = 4
+        for turn in [12, 200]:
+            stage(1600, 620, .82, 5.6)
+            var row := ["schoolboy", "schoolgirl", "schoolgirl_blue", "blazerboy", "blazergirl"]
+            for i in 5: one(row[i], pick(g), style(g, row[i]), Vector3((i - 2) * 1.02, 0, 0), turn)
+            at_time(0)
+            await shot("school_%d" % turn)
         return
     if what == "hair":
         # every hairstyle, from the front, the side and the back

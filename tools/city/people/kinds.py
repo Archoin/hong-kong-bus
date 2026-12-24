@@ -1,4 +1,4 @@
-"""All kinds of people in the chosen ball and cone shape: the first six, and thirteen new ones that follow Hong Kong photos.
+"""All kinds of people in the chosen ball and cone shape: five of the first six, and eighteen new ones that follow Hong Kong photos.
 
   python tools/city/people/kinds.py      write captures/people/kinds.json
 Skin has no fixed colour here. Corners are numbered part + 8 x mark: mark 1 = skin, 2 = cheeks, 3 = stands on the ground (does not hop or change shape).
@@ -71,6 +71,31 @@ def suit(cloth, tie, stripe, bag):
         for y in (v-.03, v-.115): m.blob((0, y, r(y)[1]+.004), (.013, .013, .007), '#15161a', seg=10, rings=6)
         if bag: tote(m, p, r, w, top, '#17181c', 1, (.035, .09, .12))
     return f
+# --- school uniforms. The badge is a plain shield, never a real school's
+def lerp(*k): return lambda t: float(np.interp(t, [a for a, _ in k], [b for _, b in k]))
+def strip(m, r, y0, y1, x0, x1, col, off): sheet(m, r, y0, y1, lerp((0, x0), (1, x0)), lerp((0, x1), (1, x1)), col, off, 6, 3)
+def ring(m, r, y, h, col, out=.007): m.lathe([(r(y-h)[0], y-h), (r(y-h)[0]+out, y-h*.8), (r(y+h)[0]+out, y+h*.8), (r(y+h)[0], y+h)], col, seg=40)
+def hemline(m, r, y, col): m.lathe([(r(y)[0]+.001, y-.004), (r(y)[0]+.011, y), (r(y+.03)[0]+.008, y+.03), (r(y+.10)[0]+.001, y+.10)], col, seg=40)
+def shield(m, r, x, y, col, off, k=1.):
+    a = lerp((0, .001), (.35, .021), (1, .024)); sheet(m, r, y-.03*k, y+.026*k, lambda t: x-a(t)*k, lambda t: x+a(t)*k, col, off, 8, 4); b = lambda t: a(t)*.5; sheet(m, r, y-.012*k, y+.014*k, lambda t: x-b(t)*k, lambda t: x+b(t)*k, '#f6e9c8', off+.003, 6, 3)
+def collar(m, r, top, col, round=False):
+    y0, a, b = (top-.17, lerp((0, .034), (.15, .016), (.4, .006), (1, .006)), lerp((0, .050), (.12, .080), (.35, .108), (1, .112))) if round else (top-.19, lerp((0, .062), (.55, .008), (1, .006)), lerp((0, .066), (.45, .104), (1, .106)))
+    for k in (-1, 1): sheet(m, r, y0, top-.005, a if k > 0 else (lambda t: -b(t)), b if k > 0 else (lambda t: -a(t)), col, .012, 12, 5)
+def buttons(m, r, ys, col): [m.blob((0, y, r(y)[1]+.005), (.010, .010, .006), col, seg=8, rings=6) for y in ys]
+def shirt(m, p, r, w, top):
+    strip(m, r, w+.02, top-.03, -.010, .010, '#e3e7ea', .004); buttons(m, r, np.linspace(w+.07, top-.12, 4), '#b9bfc6'); collar(m, r, top, '#dfe4ec')
+    y = w+(top-w)*.56; strip(m, r, y-.05, y+.045, .045, .108, '#e6eaee', .005); shield(m, r, .077, y, '#b5363c', .008, 1.25); ring(m, r, w, .02, '#1b1c20'); m.blob((0, w, r(w)[1]+.010), (.024, .018, .006), '#c9ccd2', .3, 12, 8)
+    backpack(m, p, r, w, top, '#2a2c32', (.15, .19, .085))
+def white_dress(m, p, r, w, top):
+    hemline(m, r, w*.42, '#e6eef7'); collar(m, r, top, '#c9dbee', True); buttons(m, r, np.linspace(top-.27, top-.18, 3), '#c2333c'); shield(m, r, .085, w+(top-w)*.52, '#b5363c', .006, 1.25); ring(m, r, w+.01, .016, '#c2333c'); m.blob((0, w+.01, r(w)[1]+.010), (.028, .02, .006), '#a3262f', .3, 12, 8)
+    for a in range(0, 360, 24): y = w*.7; m.tube([(math.sin(math.radians(a))*(r(h)[0]+.001), h, math.cos(math.radians(a))*(r(h)[0]+.001)) for h in np.linspace(w-.02, w*.45, 6)], .004, '#ccd8e5', 5)
+    backpack(m, p, r, w, top, '#7fb2d8', (.15, .19, .085))
+def blue_dress(m, p, r, w, top):
+    c = '#5f86c4'; hemline(m, r, w*.42, c); m.lathe([(r(top-.125)[0]+.002, top-.125), (r(top-.12)[0]+.009, top-.12), (r(top-.01)[0]+.009, top-.01), (r(top)[0], top)], dark(c, .1), seg=40); strip(m, r, top-.25, top-.125, -.003, .003, dark(c, .35), .004); buttons(m, r, (top-.10, top-.20), dark(c, .4))
+    for k in (-1, 1): strip(m, r, w*.42, w*.62, k*.21-.004, k*.21+.004, dark(c, .35), .012)
+    backpack(m, p, r, w, top, '#2a2c32', (.15, .19, .085))
+def blazer(m, p, r, w, top):
+    suit('#26304f', '#b8303a', None, False)(m, p, r, w, top); shield(m, r, .118, w+(top-w)*.36, '#d8ae4e', .012, 1.25); backpack(m, p, r, w, top, '#2a2c32', (.15, .19, .085))
 # --- things with wheels (they stay on the ground)
 def suitcase(m, p, r, w, top):
     m.part = GROUND; x, z = .30, -.40; box(m, (x, .36, z), (.17, .27, .115), p['extra'], .22)
@@ -102,6 +127,7 @@ def trolley(m, p, r, w, top):
 # --- clothes painted on the cone. y height, a angle (0 = front), w belt, top neck
 def coat(col):  return lambda y, a, w, top: col if y > w*.42 and y <= top-.09 else None
 def jacket(col): return lambda y, a, w, top: '#fbfbf8' if y > top-.09 and abs(a) < 30 else col if y > w*.60 else None
+def dress_and_socks(col): return lambda y, a, w, top: col if y > w*.42 else '#f4f4f0' if y > .09 else None
 def stripes(a1, b1): return lambda y, a, w, top: ([a1, b1][int((y-w)/((top-w)/10)) % 2] if w < y <= top-.09 else None)
 def vest(y, a, w, top):
     if not w < y <= top-.09: return None
@@ -123,19 +149,24 @@ NEW = [
  new('rain', 'Person with umbrella', ['rain', 'rainbus'], on(lambda m, p, c, R: umbrella(m, c, R, '#2f6fc4')), 1.66, None, top='#e8703a', low='#202127', shoe='#55504a', item='cross', extra='#17181c'),
  new('kinder', 'Kindergarten child', ['kindergarten'], on(), 1.06, lambda m, p, r, w, top: backpack(m, p, r, w, top, '#f5cf1e', (.15, .17, .085), '#5aa63c'), top='#fbfaf4', low='#2f58b0', shoe='#f4f3ee', B=.2, R=.17),
  new('pupil', 'School pupil', ['uniformshop'], on(), 1.27, lambda m, p, r, w, top: backpack(m, p, r, w, top, '#d9486a', (.145, .17, .08)), top='#8fb9e6', low='#8fb9e6', shoe='#1c1c22', paint=dress('#8fb9e6'), B=.225, R=.185),
+ new('schoolboy', 'Schoolboy, summer', ['uniform', 'uniform_pair', 'uniform_blue'], on(), 1.62, shirt, top='#fafaf6', low='#6b7078', shoe='#17171b', B=.255),
+ new('schoolgirl', 'Schoolgirl, white dress', ['uniform_pair', 'uniform_white'], on(), 1.56, white_dress, top='#e6eef7', low='#e6eef7', shoe='#17171b', paint=dress_and_socks('#e6eef7'), B=.255),
+ new('schoolgirl_blue', 'Schoolgirl, blue dress', ['uniform_blue'], on(), 1.57, blue_dress, top='#5f86c4', low='#5f86c4', shoe='#17171b', paint=dress_and_socks('#5f86c4'), B=.245),
+ new('blazerboy', 'Schoolboy, winter', ['uniform_blazer'], on(), 1.62, blazer, top='#26304f', low='#6b7078', shoe='#17171b', paint=jacket('#26304f'), B=.26),
+ new('blazergirl', 'Schoolgirl, winter', ['uniform_winter'], on(), 1.56, blazer, top='#26304f', low='#1c2030', shoe='#17171b', paint=lambda y, a, w, top: '#f4f4f0' if .09 < y < w*.36 else jacket('#26304f')(y, a, w, top), B=.255),
  new('suitman', 'Man in suit and tie', ['suits'], on(), 1.70, suit('#232b42', '#c23a50', '#f3c4cc', False), item='brief', extra='#17181c', top='#232b42', low='#1e2539', shoe='#141418', paint=jacket('#232b42'), B=.27),
  new('suitwoman', 'Woman in suit and tie', ['suits'], on(), 1.63, suit('#4a4d55', '#24407c', None, True), top='#4a4d55', low='#42454c', shoe='#141418', paint=jacket('#4a4d55'), B=.262)]
-ALL = [dict(p, photo=dict(office=['queue'], aunt=['terminus'], student=['uniform'], builder=['builders', 'helmets'], hiker=['terminus'], shopper=['queue'])[p['id']]) for p in PEOPLE]+NEW
+ALL = [dict(p, photo=dict(office=['queue'], aunt=['terminus'], builder=['builders', 'helmets'], hiker=['terminus'], shopper=['queue'])[p['id']]) for p in PEOPLE if p['id'] != 'student']+NEW      # five school uniforms replaced the one student
 FIRST_HATS = dict(builder=on(lambda m, p, c, R: helmet(m, c, R, '#f7f5ec')), hiker=on(lambda m, p, c, R: dome(m, c, R, '#c8372d', 'peak')))
 ALL = [p if p in NEW else dict(p, cut='own', wear=FIRST_HATS.get(p['id'], on()), h=p['h']-(.05 if p['id'] == 'aunt' else 0)) for p in ALL]
-# the bags of the first six have straps in people.py, so they are drawn here without
+# the hiker's bag has straps in people.py, so it is drawn here without
 def big_pack(m, p, r, w, top): backpack(m, p, r, w, top, '#d9d23a', (.19, .27, .12)); m.blob((0, (w+top)/2+.34, -r((w+top)/2+.3)[1]-.07), (.2, .06, .06), '#3f7f4a', .8, 14, 8)
-ALL = [dict(p, item='', carry=lambda m, p, r, w, top: backpack(m, p, r, w, top, '#20305a', (.15, .19, .085))) if p['id'] == 'student' else dict(p, item='', carry=big_pack) if p['id'] == 'hiker' else p for p in ALL]
+ALL = [dict(p, item='', carry=big_pack) if p['id'] == 'hiker' else p for p in ALL]
 HATS = ['builder', 'hiker', 'cleaner', 'grandpa', 'visor']      # these use the flat version of a hairstyle, which fits under a hat
 # which hair sets a kind draws from. Everybody else: men and women as in the census (hair.py, MEN_SHARE), whatever the job
-HAIR_OF = dict(aunt=['older_woman'], grandpa=['older_man'], cleaner=['older_man', 'older_woman'], visor=['woman'], suitman=['man'], suitwoman=['woman'], student=['teen_boy', 'teen_girl'], kinder=['boy', 'girl'], pupil=['girl'])
-# how often each kind turns up, in percent. Two totals follow the 2021 census: 10.9% are under 15 and 19.6% are 65 or older (rounded to 11 and 20: grandpa, aunt and cleaner). The rest is my guess.
-SHARES = dict(kinder=4.5, pupil=6.5, grandpa=9, aunt=8, cleaner=3, office=6, suitman=5, suitwoman=4, student=8, builder=5, hiker=5, shopper=10, visitor=6, traveller=5, porter=3, loader=3, marketer=4, visor=5, rain=0)
+HAIR_OF = dict(aunt=['older_woman'], grandpa=['older_man'], cleaner=['older_man', 'older_woman'], visor=['woman'], suitman=['man'], suitwoman=['woman'], schoolboy=['teen_boy'], blazerboy=['teen_boy'], schoolgirl=['teen_girl'], schoolgirl_blue=['teen_girl'], blazergirl=['teen_girl'], kinder=['boy', 'girl'], pupil=['girl'])
+# how often each kind turns up, in percent. Two totals follow the 2021 census: 10.9% are under 15 and 19.6% are 65 or older (rounded to 11 and 20: grandpa, aunt and cleaner). The rest is my guess. At 0: umbrellas come out in the rain, blazers in winter.
+SHARES = dict(kinder=4.5, pupil=6.5, grandpa=9, aunt=8, cleaner=3, office=6, suitman=5, suitwoman=4, schoolboy=4, schoolgirl=2.5, schoolgirl_blue=1.5, blazerboy=0, blazergirl=0, builder=5, hiker=5, shopper=10, visitor=6, traveller=5, porter=3, loader=3, marketer=4, visor=5, rain=0)
 def model(p):
     m = cone(p, True); dims = m.dims
     if p.get('carry'):
