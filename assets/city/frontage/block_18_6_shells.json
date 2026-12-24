@@ -14,8 +14,8 @@
    "base": 3.706,
    "top": 12.269,
    "main_roof": 7.65,
-   "ground_min": 2.904,
-   "ground_max": 6.703,
+   "ground_min": 3.057,
+   "ground_max": 6.652,
    "on_podium": false,
    "storeys": 1,
    "storey_h": 0.0,
@@ -30,8 +30,8 @@
    "base": 3.704,
    "top": 40.449,
    "main_roof": 37.528,
-   "ground_min": 3.463,
-   "ground_max": 6.377,
+   "ground_min": 3.551,
+   "ground_max": 6.365,
    "on_podium": false,
    "storeys": 10,
    "storey_h": 2.95,
@@ -40,9 +40,9 @@
   }
  ],
  "triangles": {
-  "ShellGround": 4169,
-  "ShellRoof": 11685,
-  "ShellWall": 5338,
+  "ShellGround": 4058,
+  "ShellRoof": 11678,
+  "ShellWall": 5342,
   "ShellWindow_tenement": 170
  }
 }

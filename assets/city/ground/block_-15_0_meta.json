@@ -1,6 +1,6 @@
 {
   "tile": "block_-15_0",
-  "inputs_sha256": "85ad46ea7a808cb15e8dccce141b65108212df060d11e58e8979bb23a07ab260",
+  "inputs_sha256": "5203292842232dc23a504893ad3348f496dc837f8be926d6bbd8c5e19721a489",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     -1500.0,
@@ -35,47 +35,46 @@
   "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
   "stair_polys": 1,
   "flights": 1,
-  "risers": 6,
-  "retaining_wall_m": 195.8,
-  "triangles": 10204,
+  "risers": 5,
+  "retaining_wall_m": 114.6,
+  "triangles": 10198,
   "triangles_by_material": {
     "cw_asphalt": 1546,
-    "fw_stone_slab": 2859,
+    "fw_stone_slab": 2860,
     "fw_concrete": 9,
-    "kerb_granite": 4546,
-    "stairs_granite": 31,
-    "riser_shadow": 12,
-    "retaining_concrete": 829,
+    "kerb_granite": 4788,
+    "stairs_granite": 28,
+    "riser_shadow": 10,
+    "retaining_concrete": 585,
     "rail_galvanised": 372
   },
-  "ground_triangles": 4472,
-  "total_triangles": 14675,
-  "glb_bytes": 592724,
+  "ground_triangles": 11000,
+  "total_triangles": 21198,
+  "glb_bytes": 551496,
   "lanes": [
     {
       "pg_uid": "PG1445088R0312",
       "stair_pavement": "block_-15_0 S02",
       "area_m2": 18.7,
       "walk_range_m": [
-        40.89,
-        42.14
+        40.99,
+        42.15
       ],
-      "cross_spread_m": 0.15,
+      "cross_spread_m": 0.11,
       "flights": [
         {
-          "s_a": -1.731,
-          "s_b": 0.069,
-          "y_a": 40.985,
-          "y_b": 41.962,
-          "risers": 6,
-          "riser_m": 0.163,
+          "s_a": -1.706,
+          "s_b": -0.206,
+          "y_a": 41.086,
+          "y_b": 41.968,
+          "risers": 5,
+          "riser_m": 0.176,
           "riser_s": [
-            -1.581,
-            -1.281,
-            -0.981,
-            -0.681,
-            -0.381,
-            -0.081
+            -1.556,
+            -1.256,
+            -0.956,
+            -0.656,
+            -0.356
           ],
           "min_going_m": 0.3,
           "too_steep": false

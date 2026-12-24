@@ -14,17 +14,17 @@
    "base": 6.306,
    "top": 15.305,
    "main_roof": 14.858,
-   "ground_min": 6.265,
-   "ground_max": 6.396,
+   "ground_min": 6.069,
+   "ground_max": 6.383,
    "on_podium": false,
    "storeys": 2,
-   "storey_h": 4.86,
+   "storey_h": 4.88,
    "windows": 16,
    "survey_tris": 26
   }
  ],
  "triangles": {
-  "ShellGround": 17,
+  "ShellGround": 20,
   "ShellRoof": 10,
   "ShellWall": 32,
   "ShellWindow_tenement": 8

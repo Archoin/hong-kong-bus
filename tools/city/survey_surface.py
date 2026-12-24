@@ -7,6 +7,8 @@ moves stair landings by metres. This module rasterises the original survey
 triangles (not a re-triangulation of their vertices) so walls stay as sharp as
 the survey draws them.
 
+The heights include the street levelling of street_levels.py unless level=False is asked for.
+
 Data (c) Lands Department, HKSAR Government, via DATA.GOV.HK.
 """
 from __future__ import annotations
@@ -26,6 +28,21 @@ from placements import DATUM  # noqa: E402
 
 SPIKE_MAX_EDGE_M = 6.0   # longest triangle edge at a vertex that may take the despiked height
 ROOT = Path(__file__).resolve().parents[2]
+LEVELS = ROOT / 'tools/cache/street_levels.npz'
+
+
+_LEVELS = None
+
+
+def street_shift(x, z):
+    """How far street_levels.py moves the ground at (x, z), bilinear on its 1 m grid; 0 outside it."""
+    global _LEVELS
+    if _LEVELS is None:
+        with np.load(LEVELS) as f:
+            _LEVELS = f["shift"].astype(np.float32) / 1000.0, float(f["x0"]), float(f["z0"])
+    g, x0, z0 = _LEVELS
+    x, z = np.asarray(x, float), np.asarray(z, float)
+    return ndimage.map_coordinates(g, [z.ravel() - z0, x.ravel() - x0], order=1, mode="constant", cval=0.0).reshape(x.shape)
 
 
 def survey_affine(datum=DATUM):
@@ -110,8 +127,9 @@ def clip_to_convex(tri, th, poly):
 class SurveyRaster:
     """Survey ground heights on nodes x0 + i*res, z0 + j*res covering rect = (x0, z0, x1, z1)."""
 
-    def __init__(self, rect, res: float = 0.25, datum=DATUM):
-        """`datum`: (0, 0) only for the old block_-1_1 files (--legacy), which were built before the correction."""
+    def __init__(self, rect, res: float = 0.25, datum=DATUM, level: bool = True):
+        """`datum`: (0, 0) only for the old block_-1_1 files (--legacy), which were built before the correction.
+        `level`: add the street levelling (street_levels.py); False gives the heights as surveyed."""
         self.A = survey_affine(datum)
         self.x0, self.z0 = float(rect[0]), float(rect[1])
         self.res = res
@@ -140,6 +158,10 @@ class SurveyRaster:
         self.despiked = np.zeros(self.h.shape, bool)   # nodes _despike changed
         self.h_surveyed = self.h.copy()                # heights before _despike
         self.spikes_removed = self._despike()
+        self.level = level and tuple(datum) == tuple(DATUM)
+        if self.level:
+            self.shift = street_shift(*self.node_xz())
+            self.h = self.h + self.shift
 
     def _despike(self, size_m: float = 1.25, tol_m: float = 0.4, max_area_m2: float = 2.0) -> int:
         """Flatten isolated survey spikes and pits (single vertices on posts, wall bases next to
@@ -205,7 +227,7 @@ class SurveyRaster:
         nominal rectangle (see _sheet_polygon). Adjacent sheets' rectangles share edges exactly, so no spot is
         covered twice; a spot inside a sheet's rectangle that its data does not reach stays a hole.
         Vertex heights are the triangles' own, except at vertices on nodes _despike flattened, which take the
-        despiked raster value. Returns (tri (n, 3, 2), height (n, 3))."""
+        despiked raster value. As surveyed: the caller adds street_shift(). Returns (tri (n, 3, 2), height (n, 3))."""
         A = self.A
         all_t, all_h = [], []
         for sheet, tri, th in self._sheets:
@@ -244,7 +266,7 @@ class SurveyRaster:
             flat[f[own]] = True
         if flat.any():
             th = th.ravel().copy()
-            th[flat] = self.sample(x[flat], z[flat])
+            th[flat] = self.sample(x[flat], z[flat]) - (street_shift(x[flat], z[flat]) if self.level else 0.0)
             th = th.reshape(-1, 3)
         return tri, th
 

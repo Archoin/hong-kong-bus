@@ -14,12 +14,12 @@
    "base": 3.447,
    "top": 44.029,
    "main_roof": 28.936,
-   "ground_min": 3.415,
-   "ground_max": 6.143,
+   "ground_min": 3.451,
+   "ground_max": 6.081,
    "on_podium": false,
    "storeys": 7,
-   "storey_h": 3.03,
-   "windows": 371,
+   "storey_h": 3.04,
+   "windows": 369,
    "survey_tris": 2650
   },
   {
@@ -30,8 +30,8 @@
    "base": 3.867,
    "top": 6.481,
    "main_roof": 6.439,
-   "ground_min": 3.433,
-   "ground_max": 3.944,
+   "ground_min": 3.493,
+   "ground_max": 3.752,
    "on_podium": false,
    "storeys": 1,
    "storey_h": 0.0,
@@ -46,19 +46,19 @@
    "base": 3.975,
    "top": 77.039,
    "main_roof": 66.428,
-   "ground_min": 3.349,
-   "ground_max": 4.098,
+   "ground_min": 3.518,
+   "ground_max": 3.936,
    "on_podium": false,
    "storeys": 20,
-   "storey_h": 3.04,
+   "storey_h": 3.05,
    "windows": 352,
    "survey_tris": 2118
   }
  ],
  "triangles": {
-  "ShellGround": 924,
-  "ShellRoof": 2204,
-  "ShellWall": 2619,
+  "ShellGround": 880,
+  "ShellRoof": 2203,
+  "ShellWall": 2620,
   "ShellWindow_punched": 142,
   "ShellWindow_tenement": 168
  }

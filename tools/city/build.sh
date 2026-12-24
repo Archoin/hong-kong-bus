@@ -11,6 +11,7 @@ blender_bin="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
 "$city_python" tools/import_map.py
 "$city_python" tools/city/underpass.py
 "$city_python" tools/city/ground_tiles.py
+"$city_python" tools/city/street_levels.py
 "$city_python" tools/city/build_ground.py --tiles all --jobs 4
 "$city_python" tools/city/build_road_paint.py --all
 "$city_python" tools/city/road_heights.py

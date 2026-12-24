@@ -38,7 +38,7 @@ from scipy.sparse.linalg import spsolve
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import underpass  # noqa: E402
-from ground_facts import CACHE, CLS  # noqa: E402
+from ground_facts import CACHE, CLS, GroundFacts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "tools/source/city/terrain_raw.bin"
@@ -180,9 +180,14 @@ def main() -> int:
         if (inside[v, u] >= ON_ROAD_M).all():
             e["on_road"] = True
             on_road += length
+    facts = GroundFacts()
     for stop in d["stops"] + d["roam_stops"]:
         for key in ("position", "curb"):
             stop[key][1] = at(stop[key][0], stop[key][2])
+        # the kerb is a pavement: its own surface, not the 2 m grid, which reads the road there or runs across a wall
+        y = float(facts.height([stop["curb"][0]], [stop["curb"][2]])[0])
+        if np.isfinite(y):
+            stop["curb"][1] = round(y, 3)
     d["spawn"][1] = at(d["spawn"][0], d["spawn"][2])
     # tram_route keeps its old heights: the ground tiles are keyed to it, and D.tram_routes() reads the grid.
     DISTRICT.write_text(json.dumps(d, separators=(",", ":")))

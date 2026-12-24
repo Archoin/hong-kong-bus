@@ -24,12 +24,17 @@ The PV sets the order of work: what its cameras see comes first (owner, 2026-12-
   - [ ] **Food market `block_-16_-4`** is 12 % over the triangle limit (8,555 of 7,653) because of its thin fins. It is 0.7 % of the harbour clip. Owner decides.
   - [ ] **The PV clearance check does not report missing blocks:** `priority_blocks` lists only installed ones. Compare with all blocks in `tools/source/city/blocks` when a shot looks empty.
   - [ ] **74 fronts on 52 buildings in the blocks added on 2026-12-24 have no photo check:** 11 fronts in `block_7_4`, `block_6_4` and `block_10_3`, and 63 in 21 of the 45 newest blocks. New Street View photos need the owner's yes.
+  - [x] **Streets levelled (2026-12-24).** Road and pavement share one smooth surface within 20 cm of the survey (`tools/city/street_levels.py`): half the ripple. All ground, markings, heights and 177 building blocks rebuilt.
+  - [ ] **Real flyovers.** `build_city.gd` draws a thin plate at 10 m without columns. The Lands Department data on disk has 219 bridges and footbridges (`INFRASTRUCTURE`), among them the flyover at seconds 3 to 4 of the PV (`I328751661603063C0`).
+  - [ ] **Steps missing in the hill clip:** the pavement between stairs S02 and S03 in `block_1_2` is a slope; the photos show small steps.
+  - [ ] **Three PV clips are darker since the streets were levelled:** by the end market 13 %, neon street 19 %, rain up to 48 %. The automatic exposure settles lower; the rain clip repeats exactly. Cause not found.
+  - [ ] **Yellow lines that wander off the kerb.** At the Man Mo Temple stop the kerb is straight but the official double yellow line swings 0.4 to 1.2 m away from it. Let lines that run beside a kerb follow it (`build_road_paint.py`).
   - [ ] **Two hairpins the bus cannot take in one go:** Seymour Road (-153, 405) and Aberdeen Street (-43, 398). The lane doubles back more sharply than the bus turns, and buildings now stand where it used to swing out. Free drive sticks on 5 of 40 trips (3 before).
-  - [ ] **Lane at Aberdeen Street and Caine Road** climbs 3.7 m in 9 m near (-46, 410). Check whether it jumps between two road levels.
+  - [ ] **Lane at Aberdeen Street and Caine Road** jumps between two road levels 3 m apart near (-44, 409); the test bus now sticks there.
   - [ ] **Three blocks left out:** `block_8_2` still has a wall across a pavement. `block_18_10` and `block_19_9` pass with the current builder and can go in; no PV camera sees them.
   - [ ] **Bus stop placement is not repeatable.** Running `road_heights.py` and `place_stops.py --write` again moves Raimondi College from 2 to 17 m from the real stop. After a ground rebuild, keep the committed stop places in `district.json` and `scripts/district.gd`.
   - [ ] **Old faults in two new blocks:** a wall of `B346591590901063C0` (`block_10_4`) does not reach the ground at 3 points, and two shopfront slots overlap by 1.7 m in `block_22_9`.
-  - [ ] **Rebuild the other 90 blocks with the improved shell builder.** A trial shows no new failures, three old ones gone, and models 15 % smaller (145 to 124 MB). Not installed.
+  - [x] **All 177 blocks use the current shell builder (2026-12-24).** 23 blocks have 25 failed checks (25 blocks and 38 before).
   - [ ] **Tram rails** lie a few metres off the new road, for example on Des Voeux Road West.
   - [x] **White road markings (2026-12-23).** Sizes from Cap. 374G: [ROAD_MARKINGS.md](docs/ROAD_MARKINGS.md).
   - [ ] **Markings still missing:** parking bays, striped areas, white zebra crossings, LOOK LEFT and LOOK RIGHT.

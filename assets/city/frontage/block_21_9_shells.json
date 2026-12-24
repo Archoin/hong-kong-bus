@@ -14,11 +14,11 @@
    "base": 3.49,
    "top": 18.832,
    "main_roof": 17.912,
-   "ground_min": 2.882,
-   "ground_max": 3.664,
+   "ground_min": 2.695,
+   "ground_max": 3.6,
    "on_podium": false,
    "storeys": 3,
-   "storey_h": 4.82,
+   "storey_h": 4.86,
    "windows": 14,
    "survey_tris": 146
   },
@@ -30,20 +30,20 @@
    "base": 3.655,
    "top": 59.094,
    "main_roof": 53.607,
-   "ground_min": 2.971,
-   "ground_max": 3.671,
+   "ground_min": 2.827,
+   "ground_max": 3.621,
    "on_podium": false,
    "storeys": 16,
-   "storey_h": 3.02,
-   "windows": 315,
+   "storey_h": 3.03,
+   "windows": 320,
    "survey_tris": 532
   }
  ],
  "triangles": {
-  "ShellGround": 153,
+  "ShellGround": 133,
   "ShellRoof": 259,
-  "ShellWall": 404,
+  "ShellWall": 403,
   "ShellWindow_podium": 10,
-  "ShellWindow_punched": 66
+  "ShellWindow_punched": 64
  }
 }
