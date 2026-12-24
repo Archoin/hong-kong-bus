@@ -61,6 +61,13 @@ static func make(id: int, rider_kind := "regular") -> Person:
 		part.set_instance_shader_parameter("u_hair", Vector3(dye.r, dye.g, dye.b))
 	return p
 
+static func ground(world: World3D, at: Vector3) -> float:
+	# The height of the pavement itself. The terrain grid is often half a metre off beside a kerb, and several metres beside a retaining wall. NAN while the ground is not there yet.
+	var h := preload("res://scripts/district.gd").road_height(at)
+	var ray := PhysicsRayQueryParameters3D.create(Vector3(at.x,h+1.2,at.z),Vector3(at.x,h-6,at.z),1)
+	var hit := world.direct_space_state.intersect_ray(ray)
+	return hit.position.y if hit and hit.collider.name=="Surface_Ground" else NAN
+
 func hop(count: float, moving := true):
 	# count: how many hops so far. Whole numbers have the feet on the ground.
 	for part in _parts:

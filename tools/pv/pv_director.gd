@@ -244,7 +244,7 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 		world.add_child(p)
 		p.global_position = D.stop_curb_position(stop_idx)
 	var curb: Vector3 = D.stop_curb_position(stop_idx)
-	curb.y = D.road_height(curb) + 0.14
+	curb.y = _floor(curb)
 	var tangent: Vector3 = D.stop_tangent(stop_idx).normalized()
 	var outward := Vector3.UP.cross(tangent).normalized()
 	var door := bus.global_position - bus.global_transform.basis.x * 1.48 - bus.global_transform.basis.z * 1.45
@@ -255,15 +255,15 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 	var end_pos: Vector3
 	if boarding:
 		start_pos = p.global_position
-		start_pos.y = D.road_height(start_pos) + 0.14
+		start_pos.y = _floor(start_pos)
 		mid_pos = curb.lerp(door, 0.55)
 		end_pos = door
 	else:
 		start_pos = door
 		mid_pos = curb + tangent * (float(rider_index % 3) * 0.4 + 1.0)
-		mid_pos.y = D.road_height(mid_pos) + 0.14
+		mid_pos.y = _floor(mid_pos)
 		end_pos = mid_pos + tangent * (2.6 + float(rider_index) * 0.5) + outward * 0.55
-		end_pos.y = D.road_height(end_pos) + 0.14
+		end_pos.y = _floor(end_pos)
 
 	p.global_position = start_pos
 	active_walkers.append({
@@ -276,6 +276,10 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 		"duration": 0.85 if boarding else 1.85,
 		"hops": 2.0 if boarding else 4.0,
 	})
+
+func _floor(at: Vector3) -> float:
+	var y := Person.ground(world.get_world_3d(), at)
+	return D.road_height(at) if is_nan(y) else y
 
 func _step_walkers(dt: float):
 	var keep: Array[Dictionary] = []

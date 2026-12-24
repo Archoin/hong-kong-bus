@@ -500,13 +500,16 @@ func animate_passenger(boarding: bool, id: int, kind := "regular"):
 	var p := Person.make(id,kind)
 	add_child(p)
 	var curb: Vector3 = D.stop_curb_position(current_stop)
-	curb.y = D.road_height(curb) + 0.14
+	var floor_y := Person.ground(get_world_3d(),curb)
+	curb.y = D.road_height(curb) if is_nan(floor_y) else floor_y
 	var tangent: Vector3 = D.stop_tangent(current_stop).normalized()
 	var outward := Vector3.UP.cross(tangent).normalized()
 	var door := player.position - player.global_transform.basis.x*1.55 - player.global_transform.basis.z*1.5
 	var start_pos := curb if boarding else door
 	var end_pos := door if boarding else (curb + tangent * 2.2 + outward * 0.5)
-	end_pos.y = D.road_height(end_pos) + 0.14 if not boarding else door.y
+	if not boarding:
+		floor_y = Person.ground(get_world_3d(),end_pos)
+		end_pos.y = D.road_height(end_pos) if is_nan(floor_y) else floor_y
 	p.position = start_pos
 	p.face(end_pos - start_pos)
 	var dur := 0.65 if boarding else 1.25
