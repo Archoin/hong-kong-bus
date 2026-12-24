@@ -33,7 +33,7 @@ func houses(st: Node3D, rng: RandomNumberGenerator):
     super.houses(st, rng)
     lay.signs = lay.signs.filter(func(q): return q.mount != "wall")
     shader = Shader.new()
-    shader.code = FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("window_stack.gdshader"))
+    shader.code = FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("../windows/window_stack.gdshader"))
     var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(art_dir() + "windows.json"))
     panels = Node3D.new()
     st.add_child(panels)
