@@ -63,6 +63,10 @@ Read every line of the check:
 - `FINDING`: proven to be in the survey or ground data. Copy it into the report.
 - `NOTE`: something the check could not look at. Look at it yourself.
 
+To see where a check fails, add `--debug`: it prints the coordinates.
+
+**Which blocks a PV shot needs:** compare the camera with every block in `tools/source/city/blocks`. The PV validator lists only blocks that are already in the game, so it never reports a missing one. After new blocks go in, render every clip that can see them again, not only the ones you had in mind.
+
 ### Step 1b. Empty lots and road paint
 
 **Work comes in two passes.** Pass 1 is steps 1, 1b, 2, 3 and 4 plus the checks and Street View pairs. Pass 2 is the shopfront census and everything on it (step 5 on). Do pass 2 only if the brief asks for it.

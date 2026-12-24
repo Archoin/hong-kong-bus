@@ -1,0 +1,48 @@
+{
+ "block": "block_7_-1",
+ "center": [
+  750,
+  6.880878448486328,
+  -50
+ ],
+ "buildings": [
+  {
+   "id": "B344081637301063C0",
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "colour_evidence": null,
+   "base": 5.099,
+   "top": 24.353,
+   "main_roof": 22.038,
+   "ground_min": 0.455,
+   "ground_max": 8.827,
+   "on_podium": false,
+   "storeys": 4,
+   "storey_h": 2.87,
+   "windows": 47,
+   "survey_tris": 10324
+  },
+  {
+   "id": "B344501639401063C0",
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "colour_evidence": null,
+   "base": 5.29,
+   "top": 12.12,
+   "main_roof": 11.536,
+   "ground_min": 5.258,
+   "ground_max": 5.317,
+   "on_podium": false,
+   "storeys": 2,
+   "storey_h": 2.62,
+   "windows": 22,
+   "survey_tris": 176
+  }
+ ],
+ "triangles": {
+  "ShellGround": 1000,
+  "ShellRoof": 7895,
+  "ShellWall": 2158,
+  "ShellWindow_tenement": 44
+ }
+}

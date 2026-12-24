@@ -332,8 +332,13 @@ func _settle_shot(hour_val: float, wet_val: float, optics: Dictionary):
 	render._update_time()
 	render._update_lamps()
 	_apply_night_bus_hook()
-	for _w in 24:
+	# Eye adaptation is slow and follows the clock: let it finish here, or each render starts at another brightness.
+	var eye: CameraAttributes = render._camera_attributes
+	var speed: float = eye.auto_exposure_speed
+	eye.auto_exposure_speed = 10.0
+	for _w in 90:
 		await process_frame
+	eye.auto_exposure_speed = speed
 
 func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_pos: Vector3, anchor: Vector3) -> Dictionary:
 	# 1. Sweep camera sightline from target/bus to camera position

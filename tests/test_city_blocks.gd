@@ -43,7 +43,7 @@ func run():
 		for b in shells.buildings:
 			check(not ids.has(b.id),"Duplicate building: "+b.id)
 			ids[b.id]=true
-			check(float(b.top)>minf(float(b.base),float(b.ground_min))+2.0,"Building without height: "+b.id)
+			check(float(b.top)>float(b.base)+0.3,"Building without height: "+b.id)   # against the surveyed height: tests/test_street_fit.py
 			check(b.storeys>=1 and (b.storey_h>=2.6 or b.storeys==1) and b.storey_h<=5.5,"Storey height outside 2.6-5.5 m: "+b.id)
 			check(b.survey_tris>0,"No survey triangles: "+b.id)
 		var owners:Dictionary={}

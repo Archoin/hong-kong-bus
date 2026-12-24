@@ -268,7 +268,7 @@ def main(block, out=None):
         building's own lower storeys (the inner face of a roof parapet). Neither can hold a shop front."""
         T = B.load(r)[0]
         nn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
-        segs = sections(T[np.abs(nn[:, 1]) < 0.5 * np.linalg.norm(nn, axis=1)], y)
+        segs = sections(T[np.abs(nn[:, 1]) < 0.12 * np.linalg.norm(nn, axis=1)], y)      # a face that leans more is no wall to the builder either: a flared pillar
         if not segs or not len(P):
             return P[:0], N[:0]
         keep = STRtree(segs).query_nearest(shapely.points(P), return_distance=True, all_matches=False)[1] < 0.06
@@ -445,7 +445,7 @@ def main(block, out=None):
         # A wall that hangs above the ground is the survey's own if the raw survey has no wall in the column under it
         # (arcade, open ground floor, deck); if it has one, our generator lost or failed to carry down that wall.
         proven = np.zeros(len(gap), bool)
-        for k in np.where(ok & (gap > 0) & np.isfinite(gap))[0]:
+        for k in np.where(ok & (gap > 0) & ~np.isnan(gap))[0]:
             # The survey's own if no raw survey surface within 0.15 m lies lower than our lowest wall there (by more than 4 cm: sloped shell faces are sampled every 3-6 cm) and above the ground.
             near_sv = sv_cloud.query_ball_point(P[k], 0.25)
             sv_low = sv_pts[near_sv, 1].min() if near_sv else np.inf
@@ -453,7 +453,8 @@ def main(block, out=None):
             # sampling as ours (exact for sloped faces, which slicing along an edge overstates).
             proven[k] = not (sv_low < low[k] - 0.04 and any(lo < low[k] - 0.04 and hi > g[k] + 0.02 for lo, hi in survey_spans(P[k], 0.05)))
         if proven.any():
-            open_under[r["id"]] = (int(proven.sum()), float(gap[proven].max()), float(np.nanmin(g[proven])))
+            hung_by = gap[proven & np.isfinite(gap)]          # none: a cut corner of the section, with no wall of either mesh within 0.25 m
+            open_under[r["id"]] = (int(proven.sum()), float(hung_by.max()) if len(hung_by) else 0.0, float(np.nanmin(g[proven])))
         hang_pts += int(proven.sum())
         gap = np.where(proven, -1.0, gap)
         worst = max(worst, float(gap[ok].max())) if ok.any() else worst
@@ -618,6 +619,9 @@ def main(block, out=None):
     for y in sorted({clear(float(v)) for v in np.arange(low_y, allT[:, :, 1].max(), 5.9)} | {clear(facts[i]["top"] - 0.05) for i in ids}):
         a, b = sections(S_T, y), sections(allT, y)
         e = directed(a, b)                                   # survey wall missing from the shell: always a fault
+        if e > 0.05:                                         # unless the shell's own surface is there: a level cut stretches a hairline along a nearly level edge
+            lost = [d for p, d in far_points(a, b, 0.1) if surface_distance(np.array([p[0], y, p[1]]), allT) > 0.01]
+            e = max(lost) if lost else 0.05
         if DEBUG and e > 0.04:
             print(f"        survey wall {e:.3f} m from the shell at height {y:.3f}, e.g. at {[tuple(np.round(p, 2)) for p, _ in far_points(a, b)[:2]]}")
         if e > dd:
@@ -792,7 +796,9 @@ def main(block, out=None):
             length = 0.5 * (bins(sd["p"]) - 1)
             if length < 1.5:
                 continue
-            uncovered = [p for p, nrm in sd["q"] if not any(covers(sk, p, nrm) for sk in have)]
+            # Also covered: where another building's side stands in front, on the same line of shops (merge_sockets gives the stretch to that one).
+            uncovered = [p for p, nrm in sd["q"] if not any(covers(sk, p, nrm) for sk in have)
+                         and not any(covers(sk, p, nrm) and (p - np.array(sk["origin"])[[0, 2]]) @ np.array(sk["normal"])[[0, 2]] < 0.05 for sk in socks if sk["building"] != r["id"])]
             expect += 1
             found += not uncovered
             if DEBUG and uncovered:

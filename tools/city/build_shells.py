@@ -220,7 +220,9 @@ def facets(T, joints=None, fresh=None):
             g = unary_union([Polygon(np.c_[t @ u, t[:, 1]]).buffer(0.004, join_style="mitre") for t in W[region]]).buffer(-0.004, join_style="bevel")
         # Drop the cm-sized jags of the survey (they make long sliver triangles); the outline moves under 1 cm.
         corners = np.c_[P @ u, P[:, 1]]
-        kept = [unsnap(p, corners) for p in polys(tidy(g)) if p.area > 0.002]
+        # A lone triangle has none, and along a nearly level edge those 8 mm would open a gap of 0.2 m.
+        lone = Polygon(corners) if len(region) == 1 and len(polys(g)) == 1 and g.area > 0.002 else None
+        kept = [lone] if lone is not None and lone.is_valid else [unsnap(p, corners) for p in polys(tidy(g)) if p.area > 0.002]
         if joints is not None and seed in touched:
             kept = [straight(p) for p in kept]
         out += [(p, (u, m, d, s_, n3)) for p in kept]
@@ -289,7 +291,28 @@ def outward(walls, T):
             votes.append(tuple(bool(cuts[y].contains(Point(*((d + s_ * y + o) * m[[0, 2]] + a * u[[0, 2]])))) for o in (0.15, -0.15)))
         said = [v for v in votes if any(v)]
         if len(said) >= 2 and set(said) == {(True, False)}:
-            poly, pl = scale(poly, -1, 1, origin=(0, 0)), (-u, -m, -d, -s_, -n)
+            # A parapet on top of such a wall may be wound right: that stretch stays.
+            V = T.reshape(-1, 3)
+            V = V[(np.abs(V @ m - d - s_ * V[:, 1]) < 1) & (V[:, 1] > v0) & (V[:, 1] < v1)]      # where the parapet's inner face begins and ends
+            at, right = V @ u, []
+            levels = np.unique(np.round(np.r_[shapely.get_coordinates(poly)[:, 1], V[:, 1]], 2))
+            ends = np.unique(np.round(np.r_[np.linspace(u0, u1, max(1, round((u1 - u0) / 0.5)) + 1), shapely.get_coordinates(poly)[:, 0], at[(at > u0) & (at < u1)]], 2))
+            stays = np.zeros(len(ends) - 1, bool)
+            for lo, hi in zip(levels[:-1], levels[1:]):                # upwards; where the mesh is open a stretch goes with the one below it
+                y = (lo + hi) / 2
+                if hi - lo < 0.02:
+                    continue
+                if y not in cuts:
+                    cuts[y] = slice_at(T, y)
+                for k, a in enumerate((ends[:-1] + ends[1:]) / 2):
+                    q = (d + s_ * y) * m[[0, 2]] + a * u[[0, 2]]
+                    front, back = (bool(cuts[y].contains(Point(*(q + o * m[[0, 2]])))) for o in (0.15, -0.15))
+                    stays[k] = back if front != back else stays[k]
+                right += [box(ends[k], lo, ends[k + 1], hi) for k in np.where(stays)[0]]
+            right = unary_union(right).buffer(0.01, join_style="mitre")
+            out += [(p, pl) for p in polys(poly.intersection(right)) if p.area > 0.002]
+            out += [(scale(p, -1, 1, origin=(0, 0)), (-u, -m, -d, -s_, -n)) for p in polys(poly.difference(right)) if p.area > 0.002]
+            continue
         out.append((poly, pl))
     return out
 
@@ -515,8 +538,6 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
     between 0.5 and 5 m counts, and never on a level-0 carriageway; above it the full outline, so upper floors
     may overhang the street."""
     top = float(T[:, :, 1].max())
-    if on_podium:
-        return [(p, base, top) for p in convex_pieces(fp)]
     x0, z0, x1, z1 = fp.bounds
     # The ground facts are nodes every 0.5 m at multiples of 0.5; each node's cell reaches 0.25 m, cleared here with 2 cm to spare.
     X, Z = np.meshgrid(np.arange(math.floor((x0 - 1) / 0.5) * 0.5, x1 + 1, 0.5), np.arange(math.floor((z0 - 1) / 0.5) * 0.5, z1 + 1, 0.5))
@@ -524,7 +545,10 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium):
     road = gf.cls(X, Z) == 1
     cw = unary_union(list(shapely.box(X[road] - 0.27, Z[road] - 0.27, X[road] + 0.27, Z[road] + 0.27))) if road.any() else Polygon()
     under = np.asarray(gf.height(X[road], Z[road]), float)[fp.buffer(0).intersects(shapely.points(X[road], Z[road])) if road.any() else []]
-    y_full = max(gmax, float(np.nanmax(under)) if len(under) and not np.isnan(under).all() else gmax) + 5.1 + 0.05
+    over = float(np.nanmax(under)) if len(under) and not np.isnan(under).all() else -math.inf
+    if on_podium:                                  # it may lean out over the road beside the podium
+        return [(p, min(max(base, over + 5.1 + 0.05), top - 0.5), top) for p in convex_pieces(fp)]
+    y_full = max(gmax, over) + 5.1 + 0.05
     body = unary_union([slice_at(T, y) for y in np.arange(gmin + 0.513, y_full - 0.1, 1.0)]).intersection(fp)
     if body.area < 0.6 * fp.area:                  # the survey mesh is open at street level here: use the outline
         body = fp
@@ -570,20 +594,26 @@ def passages(gf, T, body, street, cell=4.0):
             cuts[y] = clean(slice_at(T, y))
         return cuts[y]
     x0, z0, x1, z1 = near.bounds
-    for x in np.arange(x0, x1, cell):
-        for z in np.arange(z0, z1, cell):
-            part = clean(near.intersection(box(x, z, x + cell, z + cell)))
-            if part.area < 0.05:
-                continue
-            c = shapely.get_coordinates(part)
-            h = np.asarray(gf.height(c[:, 0], c[:, 1]), float)
-            if np.isnan(h).all():
-                continue
-            lo, hi = np.nanmin(h), np.nanmax(h)
-            free = clean(part.difference(unary_union([at(y) for y in np.arange(lo + 0.5, hi + WALK_UNDER, 0.4)]).buffer(0.02)))
-            if free.area > 0.05:
-                over = next((y for y in np.arange(hi + WALK_UNDER, hi + 9, 0.2) if at(y).intersection(free).area > 0.3 * free.area), math.inf)      # or nothing above it
-                found.append((free, round(float(over), 1)))
+    todo = [(x, z, cell) for x in np.arange(x0, x1, cell) for z in np.arange(z0, z1, cell)]
+    while todo:
+        x, z, size = todo.pop()
+        part = clean(near.intersection(box(x, z, x + size, z + size)))
+        if part.area < 0.05:
+            continue
+        walked = clean(part.intersection(street))
+        c = shapely.get_coordinates(walked if walked.area > 0.05 else part)      # the ground people stand on, not the water below a quay
+        h = np.asarray(gf.height(c[:, 0], c[:, 1]), float)
+        if np.isnan(h).all():
+            continue
+        lo, hi = np.nanmin(h), np.nanmax(h)
+        if hi - lo > 0.3 and size > 1 or hi - lo > 1 and size > 0.5:      # a slope, a quay's edge: the low side must not hide what is open on the high side
+            todo += [(x + i * size / 2, z + j * size / 2, size / 2) for i in (0, 1) for j in (0, 1)]
+            continue
+        lo = max(lo, hi - 0.3)                     # the edge itself: people stand on the high side
+        free = clean(part.difference(unary_union([at(y) for y in np.arange(lo + 0.5, hi + 2.1, 0.4)]).buffer(0.02)))
+        if free.area > 0.05:
+            over = next((y for y in np.arange(hi + 2.1, hi + 9, 0.2) if at(y).intersection(free).area > 0.3 * free.area), math.inf)      # or nothing above it
+            found.append((free, round(float(over), 1)))
     if not found:
         return []
     lines, out = wall_lines(T, gf, 1.3).buffer(0.12), []
@@ -613,7 +643,9 @@ def walkway(piece, al, gz, base, street, bare):
     overhanging floor crosses the pavement; carried down to the ground it would wall the pavement off (owner, 2026-12-23). With less headroom
     only what hangs free counts (bare[i]: nothing solid beside it at walking height): a sign, a canopy, the side of an outdoor stair."""
     n = len(al) - 1
-    foot = np.array([min(foot_at(piece, al[i] + 1e-4), foot_at(piece, al[i + 1] - 1e-4)) for i in range(n)])
+    e = [min(0.004, (al[i + 1] - al[i]) / 3) for i in range(n)]      # just inside the column, clear of a jamb that leans a millimetre (as in skirt)
+    feet = np.array([(foot_at(piece, al[i] + e[i]), foot_at(piece, al[i + 1] - e[i])) for i in range(n)]).reshape(-1, 2)
+    foot, high = feet.min(1), np.nan_to_num(feet.max(1) - np.maximum(gz[:-1], gz[1:]), nan=-1.0)
     room = foot - np.maximum(gz[:-1], gz[1:])
     up = np.nan_to_num(np.minimum(room, foot - base), nan=-1.0) > RAISED
     out = np.zeros(n, bool)
@@ -622,7 +654,7 @@ def walkway(piece, al, gz, base, street, bare):
         j = i
         while j < n and up[j]:
             j += 1
-        out[i:j] = any(room[k] > WALK_UNDER and street[k] for k in range(i, j))      # the whole opening, also where a slope leaves less room
+        out[i:j] = np.any(high[i:j] > WALK_UNDER) and any(street[i:j])      # the whole opening, also where a slope or a stair above leaves less room
         i = j + 1
     return out | (np.asarray(street, bool) & np.asarray(bare, bool) & (np.nan_to_num(room, nan=-1.0) > OPEN_FOOT) & (np.nan_to_num(foot, nan=-1e3) - base > RAISED))
 
@@ -639,6 +671,8 @@ def skirt(piece, al, gz, base, road, under):
         t0, t1 = foot_at(piece, al[i] + e), foot_at(piece, al[i + 1] - e)
         if np.isnan(t0) or np.isnan(t1) or min(t0 - gz[i], t1 - gz[i + 1]) > CARRY or road[i] or road[i + 1] or under(i, min(t0, t1) - 0.3):
             continue
+        if abs(t1 - t0) > 2 * (al[i + 1] - al[i]) and max(t0 - gz[i], t1 - gz[i + 1]) > OPEN_FOOT:
+            continue                                         # far steeper than any street: a pillar that widens upwards, open beside its foot
         b0, b1 = min(gz[i], t0) - 0.5, min(gz[i + 1], t1) - 0.5
         quads.append(Polygon([(al[i], b0), (al[i + 1], b1), (al[i + 1], t1 + 0.02), (al[i], t0 + 0.02)]).buffer(0))
     return unary_union(quads).simplify(0.03) if quads else Polygon()
@@ -891,7 +925,7 @@ def build(block: str, out_dir: Path):
         M["ShellRoof"].add(P - centre, np.repeat(rn, 3, 0), P[:, [0, 2]].copy(), [0, 0], roofc)
         facts.append({"id": bid, "style": style, "wall": wall, "colour_evidence": ov.get("evidence"), "base": round(base, 3),
                       "top": round(top, 3), "main_roof": round(roof, 3), "ground_min": round(gmin, 3), "ground_max": round(gmax, 3),
-                      "on_podium": bool(on_podium), "storeys": floors + (0 if on_podium else 1), "storey_h": round(fh, 2),
+                      "on_podium": bool(on_podium), "storeys": max(1, floors + (0 if on_podium else 1)), "storey_h": round(fh, 2),
                       "windows": nwin, "survey_tris": len(T)})
 
     socks = merge_sockets(sockets)
@@ -1041,6 +1075,26 @@ def merge_sockets(raw):
                 else:                                       # h ends inside the start of g
                     h["w"] -= ov / 2
                     g["o"], g["w"] = g["o"] + ov / 2 * g["ax"], g["w"] - ov / 2
+
+    def pieces(g):
+        """What is left of side g where another building's side, facing the same way, does not stand in front of it: that one is
+        what the street sees. Of two on one plane the longer one is in front."""
+        free = [(0.0, g["w"])]
+        for h in groups:
+            m = h["head"]["m"][[0, 2]]
+            if h is g or g["head"]["bid"] == h["head"]["bid"] or g["head"]["m"] @ h["head"]["m"] <= math.cos(math.radians(12)):
+                continue
+            t0, t1 = sorted(((h["o"] - g["o"]) @ g["ax"], (h["o"] + h["w"] * h["ax"] - g["o"]) @ g["ax"]))
+            t0, t1 = max(t0, 0.0), min(t1, g["w"])
+            if t1 - t0 <= 0.1:
+                continue
+            ahead = (h["o"] - (g["o"] + (h["o"] - g["o"]) @ g["ax"] * g["ax"])) @ m
+            if abs((h["o"] - g["o"]) @ g["head"]["m"][[0, 2]]) > SIDE_LINE or not (ahead > 0.02 or (abs(ahead) <= 0.02 and (h["w"], h["head"]["bid"]) > (g["w"], g["head"]["bid"]))):
+                continue
+            free = [(a, b) for lo, hi in free for a, b in ((lo, min(hi, t0)), (max(lo, t1), hi)) if b - a > 1e-6]
+        return [g] if free == [(0.0, g["w"])] else [{**g, "o": g["o"] + a * g["ax"], "w": b - a} for a, b in free]
+
+    groups = [p for g in groups for p in pieces(g)]
 
     def stub(g):
         """A side under 1.5 m lying wholly on another building's longer side: that side serves it."""

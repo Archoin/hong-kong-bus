@@ -583,7 +583,7 @@ def main():
 
     if not args.assemble_only:
         cmd = [
-            GODOT_BIN, "--path", str(REPO_ROOT),
+            GODOT_BIN, "--fixed-fps", str(fps), "--path", str(REPO_ROOT),      # every frame the same time step, however busy the machine is
             "--script", "tools/pv/pv_director.gd", "--",
             f"--storyboard={args.storyboard}",
             f"--out-dir={out_dir}",
