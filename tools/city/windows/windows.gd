@@ -37,13 +37,14 @@ func houses(st: Node3D, rng: RandomNumberGenerator):
     var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(art_dir() + "windows.json"))
     panels = Node3D.new()
     st.add_child(panels)
-    var n := {-1: 0, 1: 4}
+    var n := {-1: 0, 1: int(d.windows.size() / 2)}
+    if OS.get_cmdline_user_args().has("other"): n = {-1: int(d.windows.size() / 2), 1: 0}   # the camera looks at one side only: this swaps the sides
     for s in lay.shops:
-        # each shop in turn, so that neighbours never match and the second version comes round later
+        # each shop in turn, so that neighbours never match and the next version comes round later
         var i: int = n[int(s.side)]
         n[int(s.side)] += 1
-        var w: Dictionary = d.windows[i % 8]
-        var v := int(i / 8) % 2
+        var w: Dictionary = d.windows[i % d.windows.size()]
+        var v := int(i / d.windows.size()) % int(d.versions[w.id])
         var wide: float = minf(s.z0 - s.z1 - .16, 4.5)
         var size := Vector2(wide, wide * .56)
         var x: float = s.side * (lay.half - .17)
@@ -129,7 +130,7 @@ func shots():
         root.size = Vector2i(960, 540)
         cam.fov = 52
         # looking out of the bus at the shops, 18 km/h, 24 pictures a second. The clock in the shader follows the pictures
-        for i in 192:
+        for i in (250 if OS.get_cmdline_user_args().has("other") else 192):
             var z := 1.0 - i * .21
             cam.position = Vector3(.2, 2.35, z)
             cam.look_at(Vector3(-lay.half, 2.15, z - 3.6))

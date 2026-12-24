@@ -1,0 +1,551 @@
+{
+ "metres": 36850,
+ "surveyed_metres": 859,
+ "blocks": 178,
+ "per_100m": 9.8,
+ "total": 2161,
+ "osm": 768,
+ "upstairs": 78,
+ "rows": {
+  "dried_seafood": {
+   "en": "Dried seafood",
+   "zh": "海味",
+   "group": "food shop",
+   "osm": 0,
+   "survey": 30,
+   "fronts": 62,
+   "windows": 62,
+   "jokes": 3
+  },
+  "herbs": {
+   "en": "Chinese medicine",
+   "zh": "藥材",
+   "group": "health",
+   "osm": 4,
+   "survey": 18,
+   "fronts": 47,
+   "windows": 47,
+   "jokes": 2
+  },
+  "tea": {
+   "en": "Tea merchant",
+   "zh": "茶莊",
+   "group": "food shop",
+   "osm": 3,
+   "survey": 6,
+   "fronts": 20,
+   "windows": 20,
+   "jokes": 1
+  },
+  "grocery": {
+   "en": "Grocer",
+   "zh": "雜貨",
+   "group": "food shop",
+   "osm": 5,
+   "survey": 9,
+   "fronts": 31,
+   "windows": 31,
+   "jokes": 2
+  },
+  "supermarket": {
+   "en": "Supermarket",
+   "zh": "超市",
+   "group": "food shop",
+   "osm": 20,
+   "survey": 0,
+   "fronts": 52,
+   "windows": 0,
+   "jokes": 0
+  },
+  "convenience": {
+   "en": "Convenience store",
+   "zh": "便利店",
+   "group": "food shop",
+   "osm": 37,
+   "survey": 0,
+   "fronts": 96,
+   "windows": 0,
+   "jokes": 0
+  },
+  "fruit": {
+   "en": "Fruit",
+   "zh": "生果",
+   "group": "food shop",
+   "osm": 2,
+   "survey": 2,
+   "fronts": 9,
+   "windows": 9,
+   "jokes": 1
+  },
+  "market_stall": {
+   "en": "Butcher and fishmonger",
+   "zh": "街市檔",
+   "group": "food shop",
+   "osm": 0,
+   "survey": 0,
+   "fronts": 0,
+   "windows": 0,
+   "jokes": 0
+  },
+  "bakery": {
+   "en": "Bakery",
+   "zh": "麵包西餅",
+   "group": "food shop",
+   "osm": 17,
+   "survey": 0,
+   "fronts": 44,
+   "windows": 31,
+   "jokes": 2
+  },
+  "wine": {
+   "en": "Wine and drinks shop",
+   "zh": "酒行",
+   "group": "food shop",
+   "osm": 13,
+   "survey": 0,
+   "fronts": 34,
+   "windows": 34,
+   "jokes": 2
+  },
+  "cafe": {
+   "en": "Hong Kong café",
+   "zh": "冰室茶餐廳",
+   "group": "eating",
+   "osm": 76,
+   "survey": 0,
+   "fronts": 197,
+   "windows": 148,
+   "jokes": 6
+  },
+  "roast": {
+   "en": "Roast meat",
+   "zh": "燒臘",
+   "group": "eating",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 10,
+   "jokes": 1
+  },
+  "noodle": {
+   "en": "Congee and noodles",
+   "zh": "粥麵",
+   "group": "eating",
+   "osm": 23,
+   "survey": 0,
+   "fronts": 60,
+   "windows": 60,
+   "jokes": 3
+  },
+  "restaurant": {
+   "en": "Restaurant",
+   "zh": "酒樓",
+   "group": "eating",
+   "osm": 211,
+   "survey": 0,
+   "fronts": 546,
+   "windows": 546,
+   "jokes": 22
+  },
+  "fast_food": {
+   "en": "Fast food",
+   "zh": "快餐",
+   "group": "eating",
+   "osm": 26,
+   "survey": 0,
+   "fronts": 67,
+   "windows": 0,
+   "jokes": 0
+  },
+  "herbal_tea": {
+   "en": "Herbal tea",
+   "zh": "涼茶",
+   "group": "eating",
+   "osm": 0,
+   "survey": 0,
+   "fronts": 0,
+   "windows": 0,
+   "jokes": 1
+  },
+  "dessert": {
+   "en": "Dessert and snacks",
+   "zh": "糖水小食",
+   "group": "eating",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "bar": {
+   "en": "Bar",
+   "zh": "酒吧",
+   "group": "night out",
+   "osm": 91,
+   "survey": 0,
+   "fronts": 236,
+   "windows": 236,
+   "jokes": 10
+  },
+  "nightclub": {
+   "en": "Nightclub and karaoke",
+   "zh": "夜總會",
+   "group": "night out",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "mahjong": {
+   "en": "Mahjong parlour",
+   "zh": "麻雀館",
+   "group": "night out",
+   "osm": 0,
+   "survey": 0,
+   "fronts": 0,
+   "windows": 0,
+   "jokes": 1
+  },
+  "games": {
+   "en": "Arcade, billiards, net café",
+   "zh": "遊戲機桌球網吧",
+   "group": "night out",
+   "osm": 0,
+   "survey": 0,
+   "fronts": 0,
+   "windows": 0,
+   "jokes": 1
+  },
+  "betting": {
+   "en": "Betting shop",
+   "zh": "投注站",
+   "group": "night out",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "pharmacy": {
+   "en": "Pharmacy",
+   "zh": "藥房",
+   "group": "health",
+   "osm": 7,
+   "survey": 0,
+   "fronts": 18,
+   "windows": 11,
+   "jokes": 1
+  },
+  "cosmetics": {
+   "en": "Cosmetics",
+   "zh": "化妝品",
+   "group": "health",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 4,
+   "jokes": 1
+  },
+  "clinic": {
+   "en": "Clinic and dentist",
+   "zh": "診所",
+   "group": "health",
+   "osm": 13,
+   "survey": 0,
+   "fronts": 34,
+   "windows": 34,
+   "jokes": 2
+  },
+  "optician": {
+   "en": "Optician",
+   "zh": "眼鏡",
+   "group": "health",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 7,
+   "jokes": 1
+  },
+  "salon": {
+   "en": "Barber and salon",
+   "zh": "理髮",
+   "group": "service",
+   "osm": 5,
+   "survey": 0,
+   "fronts": 13,
+   "windows": 13,
+   "jokes": 1
+  },
+  "beauty": {
+   "en": "Beauty",
+   "zh": "美容",
+   "group": "service",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 10,
+   "jokes": 1
+  },
+  "massage": {
+   "en": "Massage and sauna",
+   "zh": "足浴桑拿",
+   "group": "service",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 10,
+   "jokes": 1
+  },
+  "laundry": {
+   "en": "Laundry",
+   "zh": "洗衣",
+   "group": "service",
+   "osm": 4,
+   "survey": 2,
+   "fronts": 14,
+   "windows": 14,
+   "jokes": 1
+  },
+  "bank": {
+   "en": "Bank",
+   "zh": "銀行",
+   "group": "money",
+   "osm": 35,
+   "survey": 4,
+   "fronts": 99,
+   "windows": 0,
+   "jokes": 0
+  },
+  "exchange": {
+   "en": "Money changer",
+   "zh": "找換店",
+   "group": "money",
+   "osm": 15,
+   "survey": 2,
+   "fronts": 43,
+   "windows": 43,
+   "jokes": 2
+  },
+  "pawn": {
+   "en": "Pawn shop",
+   "zh": "押",
+   "group": "money",
+   "osm": 3,
+   "survey": 0,
+   "fronts": 8,
+   "windows": 8,
+   "jokes": 1
+  },
+  "property": {
+   "en": "Property agent",
+   "zh": "地產",
+   "group": "money",
+   "osm": 5,
+   "survey": 1,
+   "fronts": 15,
+   "windows": 8,
+   "jokes": 1
+  },
+  "jewellery": {
+   "en": "Jeweller",
+   "zh": "金行珠寶",
+   "group": "goods",
+   "osm": 12,
+   "survey": 0,
+   "fronts": 31,
+   "windows": 19,
+   "jokes": 1
+  },
+  "clocks": {
+   "en": "Clocks and watches",
+   "zh": "鐘錶",
+   "group": "goods",
+   "osm": 3,
+   "survey": 1,
+   "fronts": 10,
+   "windows": 10,
+   "jokes": 1
+  },
+  "tailor": {
+   "en": "Tailor and fabric",
+   "zh": "洋服",
+   "group": "goods",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "fashion": {
+   "en": "Clothes and shoes",
+   "zh": "服裝",
+   "group": "goods",
+   "osm": 23,
+   "survey": 0,
+   "fronts": 60,
+   "windows": 36,
+   "jokes": 2
+  },
+  "sports": {
+   "en": "Sports goods",
+   "zh": "體育用品",
+   "group": "goods",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "electronics": {
+   "en": "Electrical, phones, cameras",
+   "zh": "電器電腦",
+   "group": "goods",
+   "osm": 6,
+   "survey": 0,
+   "fronts": 16,
+   "windows": 11,
+   "jokes": 1
+  },
+  "hardware": {
+   "en": "Hardware and building materials",
+   "zh": "五金",
+   "group": "goods",
+   "osm": 2,
+   "survey": 4,
+   "fronts": 13,
+   "windows": 13,
+   "jokes": 1
+  },
+  "home": {
+   "en": "Furniture and homeware",
+   "zh": "傢俬家品",
+   "group": "goods",
+   "osm": 4,
+   "survey": 0,
+   "fronts": 10,
+   "windows": 10,
+   "jokes": 1
+  },
+  "stationery": {
+   "en": "Stationery and printing",
+   "zh": "文具印刷",
+   "group": "goods",
+   "osm": 3,
+   "survey": 5,
+   "fronts": 18,
+   "windows": 18,
+   "jokes": 1
+  },
+  "books": {
+   "en": "Books and music",
+   "zh": "書局",
+   "group": "goods",
+   "osm": 6,
+   "survey": 0,
+   "fronts": 16,
+   "windows": 16,
+   "jokes": 1
+  },
+  "toys": {
+   "en": "Toys and models",
+   "zh": "玩具",
+   "group": "goods",
+   "osm": 1,
+   "survey": 0,
+   "fronts": 3,
+   "windows": 3,
+   "jokes": 1
+  },
+  "antiques": {
+   "en": "Antiques and art",
+   "zh": "古玩",
+   "group": "goods",
+   "osm": 6,
+   "survey": 0,
+   "fronts": 16,
+   "windows": 16,
+   "jokes": 1
+  },
+  "offerings": {
+   "en": "Incense and paper offerings",
+   "zh": "香燭紙紮",
+   "group": "goods",
+   "osm": 0,
+   "survey": 0,
+   "fronts": 0,
+   "windows": 0,
+   "jokes": 1
+  },
+  "florist": {
+   "en": "Florist",
+   "zh": "花店",
+   "group": "goods",
+   "osm": 1,
+   "survey": 0,
+   "fronts": 3,
+   "windows": 3,
+   "jokes": 1
+  },
+  "pets": {
+   "en": "Pets and goldfish",
+   "zh": "寵物金魚",
+   "group": "goods",
+   "osm": 1,
+   "survey": 0,
+   "fronts": 3,
+   "windows": 3,
+   "jokes": 1
+  },
+  "gifts": {
+   "en": "Gifts",
+   "zh": "禮品",
+   "group": "goods",
+   "osm": 6,
+   "survey": 0,
+   "fronts": 16,
+   "windows": 16,
+   "jokes": 1
+  },
+  "travel": {
+   "en": "Travel and tickets",
+   "zh": "旅行社票務",
+   "group": "service",
+   "osm": 2,
+   "survey": 0,
+   "fronts": 5,
+   "windows": 5,
+   "jokes": 1
+  },
+  "garage": {
+   "en": "Car repair",
+   "zh": "車房",
+   "group": "service",
+   "osm": 5,
+   "survey": 0,
+   "fronts": 13,
+   "windows": 0,
+   "jokes": 0
+  },
+  "hotel": {
+   "en": "Hotel and guest house",
+   "zh": "賓館酒店",
+   "group": "building",
+   "osm": 30,
+   "survey": 0,
+   "fronts": 78,
+   "windows": 0,
+   "jokes": 0
+  },
+  "mall": {
+   "en": "Shopping centre",
+   "zh": "商場",
+   "group": "building",
+   "osm": 12,
+   "survey": 0,
+   "fronts": 31,
+   "windows": 0,
+   "jokes": 0
+  }
+ }
+}
