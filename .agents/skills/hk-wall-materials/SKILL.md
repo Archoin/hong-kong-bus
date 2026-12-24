@@ -198,6 +198,6 @@ Report, under 500 words: a table with one row per building (material, colour, lo
 2. Measure two sides again with `storey` and compare them with the file.
 3. Count windows on one side of three buildings: photo against game.
 4. Compare at least one side of each building with a photo the worker did not use.
-5. After a change to a shared tool, rebuild `block_-9_-5`, `block_-7_-3` and `block_1_1` into a scratch folder: they must be byte for byte the same.
+5. After a change to a shared tool, run `"$PY" tools/city/rebuild_blocks.py /your/folder/all`. It builds every block as a trial, several at once, and lists the ones that differ from the game. Blocks you did not mean to change must not be on the list.
 6. Search the changed files for real names. Compare the marks on two street sides with the photo: count, kind, width.
 7. Glass towers and other landmarks: add the missing looks yourself before handing them out, and lay the worker's numbers over the drawing yourself.

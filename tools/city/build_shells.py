@@ -15,6 +15,7 @@ assets/city/frontage/<block>_sockets.json, <block>_shells.json (facts for check_
 from __future__ import annotations
 
 import argparse
+import fcntl
 import functools
 import hashlib
 import json
@@ -793,6 +794,11 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium, open_round=False):
         if y < min(y_full - 0.1, top) - 0.1:
             low += [(p, y, min(y_full - 0.1, top)) for p in convex_pieces(body.intersection(plan))]
         body = body.difference(plan)
+    for p, foot, y in doorsteps(gf, T, body, ground_floors._street(fp.buffer(1), (1, 2, 6))):
+        low += [(c, gmin - 0.3, h) for q, h in foot for c in convex_pieces(q)]
+        if y < min(y_full - 0.1, top) - 0.1:
+            low += [(c, y, min(y_full - 0.1, top)) for c in convex_pieces(p)]
+        body = body.difference(p)
     low += [(p, gmin - 0.3, min(y_full - 0.1, top)) for p in convex_pieces(body)]
     return low + ([(p, y_full, top) for p in convex_pieces(fp)] if top > y_full + 0.1 else [])   # a building under 5.1 m has no upper part
 
@@ -859,6 +865,52 @@ def passages(gf, T, body, street, cell=4.0):
                     out.append((part, y))
             if not q.is_empty:                                   # a hairline left between two stretches
                 out.append((q, max(v for f, v in found if f.distance(p) < 0.1)))
+    return out
+
+
+def doorsteps(gf, T, body, street):
+    """[(plan, [(plan, top)], height of the ceiling)] of what passages() leaves on the mapped street although nothing stands there between 0.7
+    and 2.1 m: steps at a door, a plinth, a strip under a low ledge. Steps stop people only as high as they are, not up to the canopy above."""
+    clean = lambda g: unary_union([p for p in polys(shapely.set_precision(g.buffer(0), 0.001)) if p.area > 1e-4] or [Polygon()])
+    near = clean(clean(body).intersection(clean(street)))
+    if near.area < 0.3:
+        return []
+    cuts, found = {}, []
+
+    def at(y):
+        y = round(float(y), 1)
+        if y not in cuts:
+            cuts[y] = clean(slice_at(T, y))
+        return cuts[y]
+    x0, z0, x1, z1 = near.bounds
+    for x in np.arange(x0, x1, 1.0):
+        for z in np.arange(z0, z1, 1.0):
+            part = clean(near.intersection(box(x, z, x + 1, z + 1)))
+            if part.area < 0.02:
+                continue
+            c = shapely.get_coordinates(part)
+            g = np.asarray(gf.height(c[:, 0], c[:, 1]), float)
+            if np.isnan(g).all():
+                continue
+            g = float(np.nanmean(g))
+            free = clean(part.difference(unary_union([at(g + v) for v in (0.7, 0.9, 1.3, 1.7, 2.1)]).buffer(0.02)))
+            if free.area > 0.02:
+                found.append((free, g))
+    if not found:
+        return []
+    lines, out = wall_lines(T, gf, 1.3).buffer(0.12), []
+    for p in polys(unary_union([f.buffer(0.01) for f, _ in found]).buffer(-0.1, join_style="mitre").buffer(0.1, join_style="mitre")):
+        if p.area < 0.3 or p.buffer(0.05).exterior.difference(lines).length < 0.8:      # closed all round: only a broken mesh
+            continue
+        q, g = clean(p.intersection(body)), float(np.mean([v for f, v in found if f.distance(p) < 0.1]))
+        foot, low = [], q
+        for v in (0.6, 0.4, 0.2):                  # the highest step first, each part once
+            step = clean(low.intersection(at(g + v)))
+            if step.area > 0.05:
+                foot.append((step, round(g + v + 0.05, 2)))
+                low = clean(low.difference(step))
+        over = next((y for y in np.arange(g + 2.1, g + 9, 0.2) if at(y).intersection(q).area > 0.3 * q.area), math.inf)
+        out.append((q, foot, round(float(over), 1)))
     return out
 
 
@@ -1519,18 +1571,22 @@ def build(block: str, out_dir: Path):
 def update_index(block, centre, size, tris, buildings):
     """Register the block in assets/city/city_index.json, which scenes/city/district_blocks.tscn is assembled from."""
     f = ROOT / "assets/city/city_index.json"
-    idx = json.loads(f.read_text())
-    idx["version"] = 3
-    idx.pop("note", None)
-    entry = {"name": block, "path": f"res://assets/city/blocks/{block}.glb", "center": centre, "bytes": size,
-             "triangles": tris, "buildings": buildings,
-             "manifest": f"res://assets/city/frontage/{block}_shells.json",
-             "sockets": f"res://assets/city/frontage/{block}_sockets.json",
-             "collision": f"res://assets/city/blocks/{block}_collision.json"}
-    old = next((b for b in idx["blocks"] if b["name"] == block), {})
-    entry.update({k: old[k] for k in ("shops", "signs") if k in old})   # written by build_frontage.py
-    idx["blocks"] = sorted([b for b in idx["blocks"] if b["name"] != block] + [entry], key=lambda b: b["name"])
-    f.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
+    lock = ROOT / "tools/cache/city_index.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with open(lock, "w") as held:                  # several blocks may be built at once (rebuild_blocks.py --apply)
+        fcntl.flock(held, fcntl.LOCK_EX)
+        idx = json.loads(f.read_text())
+        idx["version"] = 3
+        idx.pop("note", None)
+        entry = {"name": block, "path": f"res://assets/city/blocks/{block}.glb", "center": centre, "bytes": size,
+                 "triangles": tris, "buildings": buildings,
+                 "manifest": f"res://assets/city/frontage/{block}_shells.json",
+                 "sockets": f"res://assets/city/frontage/{block}_sockets.json",
+                 "collision": f"res://assets/city/blocks/{block}_collision.json"}
+        old = next((b for b in idx["blocks"] if b["name"] == block), {})
+        entry.update({k: old[k] for k in ("shops", "signs") if k in old})   # written by build_frontage.py
+        idx["blocks"] = sorted([b for b in idx["blocks"] if b["name"] != block] + [entry], key=lambda b: b["name"])
+        f.write_text(json.dumps(idx, indent=1, ensure_ascii=False) + "\n")
 
 
 def socket(gf, nb, bid, pl, a0, a1, y0, g_top, top):

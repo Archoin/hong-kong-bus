@@ -8,6 +8,7 @@ the ground data is reported as it is. Reads the files build_shells.py wrote; nee
 """
 from __future__ import annotations
 
+import functools
 import json
 import math
 import struct
@@ -64,16 +65,30 @@ def read_glb(path):
                                                     acc(p["indices"]).reshape(-1, 3)) for p in js["meshes"][0]["primitives"]}
 
 
+def cross(a, b):
+    """np.cross for vectors in the last axis: the same products in the same order, without its overhead on small arrays."""
+    a0, a1, a2, b0, b1, b2 = a[..., 0], a[..., 1], a[..., 2], b[..., 0], b[..., 1], b[..., 2]
+    return np.stack([a1 * b2 - a2 * b1, a2 * b0 - a0 * b2, a0 * b1 - a1 * b0], -1)
+
+
+@functools.lru_cache(4096)
+def tiling(k):
+    """The centres of the k x k small triangles of a triangle, as shares of its two sides."""
+    i, j = np.meshgrid(np.arange(k), np.arange(k))
+    up = i + j <= k - 1
+    dn = i + j <= k - 2
+    return np.r_[np.c_[(i[up] + 1 / 3) / k, (j[up] + 1 / 3) / k], np.c_[(i[dn] + 2 / 3) / k, (j[dn] + 2 / 3) / k]]
+
+
 def surface_samples(T, step):
     """Centres of small triangles that tile each triangle: about one point per step x step metres."""
     out = []
-    for t in T:
-        k = max(1, int(np.ceil(np.sqrt(np.linalg.norm(np.cross(t[1] - t[0], t[2] - t[0])) / 2 / (step * step / 2)))))
-        i, j = np.meshgrid(np.arange(k), np.arange(k))
-        up = i + j <= k - 1
-        dn = i + j <= k - 2
-        w = np.r_[np.c_[(i[up] + 1 / 3) / k, (j[up] + 1 / 3) / k], np.c_[(i[dn] + 2 / 3) / k, (j[dn] + 2 / 3) / k]]
-        out.append(t[0] + np.outer(w[:, 0], t[1] - t[0]) + np.outer(w[:, 1], t[2] - t[0]))
+    u, v = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    n = cross(u, v)
+    many = np.maximum(1, np.ceil(np.sqrt(np.sqrt(n[:, 0] ** 2 + n[:, 1] ** 2 + n[:, 2] ** 2) / 2 / (step * step / 2)))).astype(int)
+    for a, e, f, k in zip(T[:, 0], u, v, many.tolist()):
+        w = tiling(k)
+        out.append(a + w[:, :1] * e + w[:, 1:] * f)
     return np.vstack(out)
 
 
@@ -152,14 +167,14 @@ def far_points(a_segs, b_segs, step=0.25):
 def surface_distance(p, T):
     """Exact distance from point p to the nearest of the triangles T (no sampling)."""
     a, b, c = T[:, 0], T[:, 1], T[:, 2]
-    n = np.cross(b - a, c - a)
+    n = cross(b - a, c - a)
     L = np.linalg.norm(n, axis=1)
     n = n / np.maximum(L, 1e-12)[:, None]
     h = ((p - a) * n).sum(1)
     q = p - h[:, None] * n
     inside, edge = L > 1e-12, np.full(len(T), np.inf)
     for u, v in ((a, b), (b, c), (c, a)):
-        inside &= (np.cross(v - u, q - u) * n).sum(1) >= 0
+        inside &= (cross(v - u, q - u) * n).sum(1) >= 0
         d = v - u
         t = np.clip(((p - u) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0, 1)
         edge = np.minimum(edge, np.linalg.norm(u + t[:, None] * d - p, axis=1))
@@ -250,8 +265,17 @@ def main(block, out=None):
         """Another surveyed building stands here at height y (a party wall, not a street)."""
         return nb.cover(bid, x, z, y)
 
+    outlines = {}
+
     def outline(r, y):
-        """Points every 0.5 m round the building's section at height y, with outward normals (x, z)."""
+        """Points every 0.5 m round the building's section at height y, with outward normals (x, z). Read-only: several checks ask for the same."""
+        if (r["id"], y) not in outlines:
+            outlines[r["id"], y] = new_outline(r, y)
+            for a in outlines[r["id"], y]:
+                a.setflags(write=False)
+        return outlines[r["id"], y]
+
+    def new_outline(r, y):
         T = B.load(r)[0]
         P, N = [], []
         for part in B.polys(B.slice_at(T, y)):
@@ -530,6 +554,8 @@ def main(block, out=None):
             T = B.load(next(r for r in man["buildings"] if r["id"] == k[0]))[0]
             sec[k] = shapely.union_all([B.slice_at(T, round(k[1] + v, 1)).buffer(0.1) for v in (-0.7, 0, 0.8)])      # a gap too low to walk through is no walkway
         free = q.difference(sec[k])
+        if piece["y1"] < g + 0.8 and free.area > 0.3:      # a step: it may stand where the survey has one of that height
+            free = free.difference(B.slice_at(B.load(next(r for r in man["buildings"] if r["id"] == k[0]))[0], round(piece["y1"] - 0.05, 2)).buffer(0.1))
         if free.area > 0.3:
             unseen_stop[k[0]] += free.area
     unseen_stop = {k: f"{v:.1f} m2" for k, v in unseen_stop.items() if v > 1}

@@ -45,6 +45,7 @@ class GroundFacts:
     def __init__(self, cache_dir: Path = CACHE):
         self.cache_dir = Path(cache_dir)
         self._tiles: dict[tuple[int, int], dict | None] = {}
+        self._smooth: dict[tuple[int, int, str], np.ndarray] = {}      # the interpolated layers as float64, converted once per tile
 
     def tile(self, i: int, j: int) -> dict | None:
         key = (i, j)
@@ -60,6 +61,8 @@ class GroundFacts:
     def _lookup(self, x, z, key: str, nearest: bool):
         x = np.atleast_1d(np.asarray(x, dtype=np.float64))
         z = np.atleast_1d(np.asarray(z, dtype=np.float64))
+        if x.size == 1 and z.size == 1 and math.isfinite(x.item()) and math.isfinite(z.item()):
+            return self._one(x.item(), z.item(), key, nearest).reshape(x.shape)
         out = np.full(x.shape, 255 if key == "cls" else np.nan,
                       dtype=np.uint8 if key == "cls" else np.float64)
         ti = np.floor(x / TILE).astype(np.int64)
@@ -82,10 +85,28 @@ class GroundFacts:
                 v = np.clip(v, 0, grid.shape[0] - 1.000001)
                 i0, j0 = np.floor(u).astype(np.int64), np.floor(v).astype(np.int64)
                 fu, fv = u - i0, v - j0
-                g = grid.astype(np.float64)
+                g = self._smooth.get((i, j, key))
+                if g is None:
+                    g = self._smooth[i, j, key] = grid.astype(np.float64)
                 out[sel] = (g[j0, i0] * (1 - fu) * (1 - fv) + g[j0, i0 + 1] * fu * (1 - fv)
                             + g[j0 + 1, i0] * (1 - fu) * fv + g[j0 + 1, i0 + 1] * fu * fv)
         return out
+
+    def _one(self, x, z, key, nearest):
+        """_lookup for a single point: the same sums without the array overhead, for the many callers that ask point by point."""
+        i, j = math.floor(x / TILE), math.floor(z / TILE)
+        t = self.tile(i, j)
+        if t is None:
+            return np.full(1, 255 if key == "cls" else np.nan, dtype=np.uint8 if key == "cls" else np.float64)
+        res, grid = float(t["res"]), t[key]
+        u, v = (x - float(t["x0"])) / res, (z - float(t["z0"])) / res
+        if nearest:
+            return np.array([grid[min(max(round(v), 0), grid.shape[0] - 1), min(max(round(u), 0), grid.shape[1] - 1)]], dtype=np.uint8 if key == "cls" else np.float64)
+        u, v = min(max(u, 0.0), grid.shape[1] - 1.000001), min(max(v, 0.0), grid.shape[0] - 1.000001)
+        i0, j0 = math.floor(u), math.floor(v)
+        fu, fv = u - i0, v - j0
+        (a, b), (c, d) = grid[j0:j0 + 2, i0:i0 + 2].tolist()
+        return np.array([a * (1 - fu) * (1 - fv) + b * fu * (1 - fv) + c * (1 - fu) * fv + d * fu * fv])
 
     def height(self, x, z):
         """Top walkable surface (m). Bilinear between 0.5 m nodes, so it smooths kerbs and risers."""
