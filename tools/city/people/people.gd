@@ -29,31 +29,34 @@ void fragment() { ALBEDO = lin(COLOR.rgb); ROUGHNESS = rough; SPECULAR = .5; }
         m.set_shader_parameter("rough", SHINE[s])
         skins[s] = m
         for who in d[s]:
-            var b := Marshalls.base64_to_raw(d[s][who].v)
-            var ix := Marshalls.base64_to_raw(d[s][who].i)
-            var v := PackedVector3Array()
-            var n := PackedVector3Array()
-            var c := PackedColorArray()
-            var u := PackedVector2Array()
-            for i in int(d[s][who].n):
-                var o := i * 16
-                v.append(Vector3(b.decode_s16(o), b.decode_s16(o + 2), b.decode_s16(o + 4)) / 8192.0)
-                u.append(Vector2(b.decode_s16(o + 6) / 8192.0, 0))
-                n.append(Vector3(b.decode_s8(o + 8), b.decode_s8(o + 9), b.decode_s8(o + 10)).normalized())
-                c.append(Color8(b[o + 12], b[o + 13], b[o + 14], b[o + 15]))
-            var t := PackedInt32Array()
-            # Godot draws the other winding
-            for i in range(0, ix.size(), 6): t.append_array([ix.decode_u16(i), ix.decode_u16(i + 4), ix.decode_u16(i + 2)])
-            var a := []
-            a.resize(Mesh.ARRAY_MAX)
-            a[Mesh.ARRAY_VERTEX] = v
-            a[Mesh.ARRAY_NORMAL] = n
-            a[Mesh.ARRAY_COLOR] = c
-            a[Mesh.ARRAY_TEX_UV] = u
-            a[Mesh.ARRAY_INDEX] = t
-            var mesh := ArrayMesh.new()
-            mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-            bodies[s + who] = mesh
+            bodies[s + who] = mesh_of(d[s][who])
+
+func mesh_of(d: Dictionary) -> ArrayMesh:
+    var b := Marshalls.base64_to_raw(d.v)
+    var ix := Marshalls.base64_to_raw(d.i)
+    var v := PackedVector3Array()
+    var n := PackedVector3Array()
+    var c := PackedColorArray()
+    var u := PackedVector2Array()
+    for i in int(d.n):
+        var o := i * 16
+        v.append(Vector3(b.decode_s16(o), b.decode_s16(o + 2), b.decode_s16(o + 4)) / 8192.0)
+        u.append(Vector2(b.decode_s16(o + 6) / 8192.0, 0))
+        n.append(Vector3(b.decode_s8(o + 8), b.decode_s8(o + 9), b.decode_s8(o + 10)).normalized())
+        c.append(Color8(b[o + 12], b[o + 13], b[o + 14], b[o + 15]))
+    var t := PackedInt32Array()
+    # Godot draws the other winding
+    for i in range(0, ix.size(), 6): t.append_array([ix.decode_u16(i), ix.decode_u16(i + 4), ix.decode_u16(i + 2)])
+    var a := []
+    a.resize(Mesh.ARRAY_MAX)
+    a[Mesh.ARRAY_VERTEX] = v
+    a[Mesh.ARRAY_NORMAL] = n
+    a[Mesh.ARRAY_COLOR] = c
+    a[Mesh.ARRAY_TEX_UV] = u
+    a[Mesh.ARRAY_INDEX] = t
+    var mesh := ArrayMesh.new()
+    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+    return mesh
 
 func person(style: String, who: String, pos: Vector3, yaw: float, go := 0.0, phase := 0.0) -> MeshInstance3D:
     var o := add(crowd, bodies[style + who], skins[style], pos, yaw)

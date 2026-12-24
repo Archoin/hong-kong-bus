@@ -252,19 +252,22 @@ def tile(p):
         m.arm(k, y0+hh*.95); m.limb((k*w*.97, y0+hh*.95, 0), (k*(w+.09), y0+hh*.55, .03), .042, p['skin'])
     m.body(); things(m, dict(p), lambda y: (w, .155), (y0+hh*1.1, y0+hh*.3, y0+hh*.4), hand=(w+.12, y0+hh*.46, .04), boxy=True); return m
 CONE_BASE = {'aunt':.33,'builder':.31,'hiker':.3,'student':.255,'shopper':.275}
-def cone(p):
-    """A ball on a cone. Straight sides, a soft bottom edge, clothes painted on, and nothing else but what the person carries."""
-    m = Mesh(); H = p['h']; R = .215; cy = H-R-.03-(.05 if p['cut'] == 'perm' else 0); top = cy-R*.72; w = top*.46
-    B = CONE_BASE.get(p['id'], .27); T = .085
+def cone(p, marks=False):
+    """A ball on a cone. Straight sides, a soft bottom edge, clothes painted on, and nothing else but what the person carries.
+    marks: number the skin and cheek corners (part + 8, part + 16), so that the skin can get its colour while drawing. See kinds.py"""
+    m = Mesh(); H = p['h']; R = p.get('R', .215); cy = H-R-.03-(.05 if p['cut'] == 'perm' else 0); top = cy-R*.72; w = top*.46
+    B = p.get('B') or CONE_BASE.get(p['id'], .27); T = .085
     side = lambda y: B+(T-B)*(y-.05)/(top-.05)
     rows = [.05, .09, *np.linspace(.09, w, 11)[1:], *np.linspace(w, top-.09, 11)[1:], top]
     prof = [(0, 0), (B-.05, 0), (B-.022, .008), (B-.006, .025)]+[(side(y), y) for y in rows]
     def paint(y, a):
+        if 'paint' in p and (c := p['paint'](y, a, w, top)): return c
         if y < .09: return p['shoe']
         if y < w: return p['low']
         return mix(p['top'], '#ffffff', .4) if y > top-.09 else p['top']
-    m.lathe(prof, paint, seg=40); c = (0, cy, 0); m.part, m.pivot = 5, cy; m.blob(c, (R,)*3, p['skin'], seg=26, rings=18); head_top(m, p, c, R); face(m, c, R, size=.105)
+    m.lathe(prof, paint, seg=40); c = (0, cy, 0); m.part, m.pivot = 5+8*marks, cy; m.blob(c, (R,)*3, p['skin'], seg=26, rings=18); m.part = 5; head_top(m, p, c, R); face(m, c, R, size=.105); m.part = 5+16*marks
     for k in (-1, 1): m.blob((k*R*.58, cy-R*.28, R*.78), (R*.14, R*.1, R*.05), '#e88a78', seg=10, rings=6, rot=k*.6)
+    if 'wear' in p: m.part = 5; p['wear'](m, p, c, R, radius(prof), w, top)
     m.body(); m.dims = [B, top, R]; things(m, p, radius(prof), (top-.13, w+.02, w-.02)); return m
 def now(p):
     """What the game has today (person() in scripts/stop_visual.gd), for comparison."""

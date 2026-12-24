@@ -1,0 +1,98 @@
+{
+ "note": "Made by hair.py",
+ "sets": {
+  "man": {
+   "crew": 25,
+   "swept": 32,
+   "parted": 28,
+   "layered": 15
+  },
+  "woman": {
+   "straight": 29,
+   "fringed": 17,
+   "wavy": 10,
+   "ponytail": 20,
+   "bun": 7,
+   "bob": 10,
+   "pixie": 7
+  },
+  "older_man": {
+   "crew": 35,
+   "parted": 65
+  },
+  "older_woman": {
+   "perm": 40,
+   "pixie": 25,
+   "bob": 17,
+   "bun": 18
+  },
+  "teen_boy": {
+   "crew": 45,
+   "swept": 35,
+   "layered": 20
+  },
+  "teen_girl": {
+   "ponytail": 35,
+   "ponytail_fringe": 25,
+   "bob": 25,
+   "fringed": 15
+  },
+  "boy": {
+   "crew": 55,
+   "bowl": 45
+  },
+  "girl": {
+   "bob": 35,
+   "ponytail_fringe": 35,
+   "twin": 30
+  }
+ },
+ "colours": {
+  "black": "#1d1a1c",
+  "soft_black": "#2b2423",
+  "dark_brown": "#3d2b24",
+  "brown": "#6b4631",
+  "red_brown": "#7d3c28",
+  "blond": "#c8a468",
+  "pink": "#d98a9a",
+  "salt": "#6f6b69",
+  "grey": "#a5a19c",
+  "white": "#dcd9d3"
+ },
+ "dyes": {
+  "adult": {
+   "black": 38,
+   "soft_black": 28,
+   "dark_brown": 14,
+   "brown": 5,
+   "red_brown": 3.5,
+   "blond": 1,
+   "pink": 0.5,
+   "salt": 8,
+   "grey": 2
+  },
+  "child": {
+   "black": 60,
+   "soft_black": 40
+  },
+  "older": {
+   "black": 12,
+   "dark_brown": 8,
+   "brown": 5,
+   "salt": 25,
+   "grey": 32,
+   "white": 18
+  }
+ },
+ "age": {
+  "man": "adult",
+  "woman": "adult",
+  "older_man": "older",
+  "older_woman": "older",
+  "teen_boy": "child",
+  "teen_girl": "child",
+  "boy": "child",
+  "girl": "child"
+ },
+ "men": 45.6
+}
