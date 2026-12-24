@@ -12,6 +12,8 @@ const FACADE_V3_SHADER := preload("res://assets/shaders/facade_v3.gdshader")
 const ARCH_WALL_V4_SHADER := preload("res://assets/shaders/arch_wall_v4.gdshader")
 const ARCH_GLASS_V4_SHADER := preload("res://assets/shaders/arch_glass_v4.gdshader")
 const SHELL_SHADER := preload("res://assets/shaders/shell_facade.gdshader")
+const GLASS_SHADER := preload("res://assets/shaders/shell_glass.gdshader")
+const TODO_SHADER := preload("res://assets/shaders/shell_todo.gdshader")
 const SHOP_SHADER := preload("res://assets/shaders/shopfront.gdshader")
 const FACADE_KIT_NAMES := [
 	"granite_ashlar",
@@ -701,6 +703,7 @@ const SHELL_LOOKS_FILE := "res://assets/city/shell_looks.json"
 const WALL_MATERIALS_FILE := "res://assets/city/wall_materials.json"
 var _wall_tables := {}      # shader tables of the window looks and the wall materials
 var _shell_mats := {}
+var _todo_mat: ShaderMaterial      # the "TODO: ads", "TODO: shopfronts" ... panels; start the game with "-- --no-todo-marks" to hide them
 var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture
 
 func _get_shop_material(mname: String, src: Material) -> ShaderMaterial:
@@ -759,6 +762,31 @@ func _load_shell_data():
 	_wall_tables = {"mat_shape": shape, "mat_tone": tone, "mat_second": second}
 	_wall_tables.merge(looks)
 
+func _get_curtain_material() -> ShaderMaterial:
+	if _shell_mats.has("ShellGlass"):
+		return _shell_mats["ShellGlass"]
+	var tables := {}
+	for key in ["glass_grid", "glass_mirror", "glass_bar", "glass_more"]:
+		var rows := []
+		rows.resize(16)
+		rows.fill(Vector4.ONE if key in ["glass_grid", "glass_more"] else Color.WHITE)
+		tables[key] = rows
+	for w in JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/curtain_walls.json"))["walls"]:
+		var id := int(w["id"])
+		tables["glass_grid"][id] = Vector4(w["pane"][0], w["pane"][1], w["bar"][0], w["bar"][1])
+		tables["glass_mirror"][id] = Color(String(w["mirror"]))
+		tables["glass_bar"][id] = Color(String(w["bar_colour"]))
+		tables["glass_more"][id] = Vector4(w["uneven"], w["room"][0], w["room"][1], 1.0 if w.get("lamps", true) else 0.0)
+	var mat := ShaderMaterial.new()
+	mat.shader = GLASS_SHADER
+	for key in tables:
+		mat.set_shader_parameter(key, tables[key])
+	mat.set_shader_parameter("night", _night)
+	mat.set_shader_parameter("lit_fraction", _lit_fraction(hour))
+	mat.set_shader_parameter("wet", wet)
+	_shell_mats["ShellGlass"] = mat
+	return mat
+
 func _get_shell_material(mname: String) -> ShaderMaterial:
 	if _wall_tables.is_empty():
 		_load_shell_data()
@@ -804,6 +832,16 @@ func _register_polished_materials(node: MeshInstance3D):
 			continue
 		if mname in ["ShopFront", "ShopProp", "ShopSign"]:
 			node.set_surface_override_material(i, _get_shop_material(mname, mat))
+			continue
+		if mname == "ShellGlass":
+			node.set_surface_override_material(i, _get_curtain_material())
+			continue
+		if mname == "TodoMark":
+			if _todo_mat == null:
+				_todo_mat = ShaderMaterial.new()
+				_todo_mat.shader = TODO_SHADER
+				_todo_mat.set_shader_parameter("show", not OS.get_cmdline_user_args().has("--no-todo-marks"))
+			node.set_surface_override_material(i, _todo_mat)
 			continue
 		if mname.begins_with("ShellWindow_") or mname in ["ShellWall", "ShellGround", "ShellRoof"]:
 			node.set_surface_override_material(i, _get_shell_material(mname))

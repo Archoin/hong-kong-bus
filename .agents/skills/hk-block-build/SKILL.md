@@ -143,6 +143,8 @@ Mapillary has no download without a token, so use the built-in browser. Check th
 
 ## Step 4. Colours and window styles
 
+**Newer method:** wall materials, measured windows and "TODO: ..." marks follow [hk-wall-materials](../hk-wall-materials/SKILL.md). The steps below give a plain first version only.
+
 Write `tools/source/city/shells/<block>.json`; copy the layout of [block_-7_-3](../../../tools/source/city/shells/block_-7_-3.json):
 
 - `wall`, `ground`: the hue from the photo, with brightness lifted to daylight (streets are photographed in shade, so sampled values are far too dark). Sample a clean patch and check it against something white in the same picture.

@@ -64,23 +64,23 @@
   "frame_panel": {
    "id": 4,
    "for": "pale frame grid with coloured panels under the windows",
-   "floor": 2.9,
-   "bay": 2.2,
+   "floor": 2.87,
+   "bay": 1.6,
    "opening": [
-    0.08,
-    0.92,
-    0.46,
-    0.94
+    0.0,
+    1.0,
+    0.42,
+    0.71
    ],
    "reveal_m": 0.28,
    "panes": 2,
    "transom": 0,
-   "panel_h": 0.42,
+   "panel_h": 0.37,
    "panel_tint": "#665d6b",
    "cooler": [
     0.45,
     0.34,
-    0.4
+    0.36
    ]
   },
   "band_dark": {
@@ -372,6 +372,182 @@
    "glass_tint": "#a8a39a",
    "frame_tint": "#55524e",
    "shine": 0.1
+  },
+  "win_ledge": {
+   "id": 20,
+   "for": "towers with single wide windows in blank walls",
+   "floor": 2.745,
+   "bay": 1.45,
+   "opening": [
+    0.0,
+    1.0,
+    0.35,
+    0.88
+   ],
+   "reveal_m": 0.16,
+   "panes": 2,
+   "transom": 0,
+   "cooler": [
+    0.3,
+    0.5,
+    0.26
+   ]
+  },
+  "win_panel": {
+   "id": 21,
+   "for": "1970s and 80s blocks: windows over a pale panel, between piers",
+   "floor": 2.88,
+   "bay": 1.9,
+   "opening": [
+    0.0,
+    1.0,
+    0.42,
+    0.77
+   ],
+   "reveal_m": 0.18,
+   "panes": 3,
+   "transom": 0,
+   "panel_h": 0.34,
+   "panel_tint": "#8f8893",
+   "cooler": [
+    0.4,
+    0.5,
+    0.33
+   ]
+  },
+  "win_panel_tall": {
+   "id": 22,
+   "for": "the same, lower storeys",
+   "floor": 2.925,
+   "bay": 1.9,
+   "opening": [
+    0.0,
+    1.0,
+    0.42,
+    0.82
+   ],
+   "reveal_m": 0.18,
+   "panes": 3,
+   "transom": 0,
+   "panel_h": 0.36,
+   "panel_tint": "#8f8893",
+   "cooler": [
+    0.5,
+    0.5,
+    0.33
+   ]
+  },
+  "hotel_wide": {
+   "id": 23,
+   "for": "one wide window per floor in a sliver tower",
+   "floor": 2.755,
+   "bay": 2.3,
+   "opening": [
+    0.0,
+    1.0,
+    0.4,
+    0.835
+   ],
+   "reveal_m": 0.12,
+   "panes": 3,
+   "transom": 0,
+   "glass_tint": "#2b454c",
+   "frame_tint": "#d9dcdd"
+  },
+  "office_bay": {
+   "id": 24,
+   "for": "office windows over a coloured band",
+   "floor": 3.047,
+   "bay": 2.2,
+   "opening": [
+    0.0,
+    1.0,
+    0.445,
+    0.85
+   ],
+   "reveal_m": 0.16,
+   "panes": 4,
+   "transom": 0,
+   "panel_h": 0.44,
+   "panel_tint": "#aa9e93",
+   "glass_tint": "#1f2628",
+   "frame_tint": "#4a4a48"
+  },
+  "office_pier": {
+   "id": 25,
+   "for": "the coloured band in front of a pier: no window",
+   "floor": 3.047,
+   "bay": 3.0,
+   "opening": [
+    0.0,
+    1.0,
+    0.445,
+    0.448
+   ],
+   "reveal_m": 0,
+   "panes": 1,
+   "transom": 0,
+   "panel_h": 0.44,
+   "panel_tint": "#aa9e93",
+   "glass_tint": "#5a5a58",
+   "frame_tint": "#5a5a58",
+   "curtains": 0,
+   "lamp_gain": 0
+  },
+  "tower_glass": {
+   "id": 26,
+   "for": "metal-clad tower: big window over a glass panel, between metal piers",
+   "floor": 3.46,
+   "bay": 1.25,
+   "opening": [
+    0.0,
+    1.0,
+    0.4,
+    0.97
+   ],
+   "reveal_m": 0.06,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "panel_h": 0.4,
+   "panel_tint": "#66716f",
+   "glass_tint": "#75828a",
+   "frame_tint": "#4c565a"
+  },
+  "tower_glass_low": {
+   "id": 27,
+   "for": "the same tower, lower storeys: pale glass in dark frames",
+   "floor": 4.8,
+   "bay": 1.25,
+   "opening": [
+    0.0,
+    1.0,
+    0.36,
+    0.95
+   ],
+   "reveal_m": 0.06,
+   "panes": 1,
+   "transom": 0,
+   "curtains": 0,
+   "panel_h": 0.36,
+   "panel_tint": "#50585a",
+   "glass_tint": "#a3b0bb",
+   "frame_tint": "#4c565a"
+  },
+  "slit": {
+   "id": 28,
+   "for": "narrow separate panes",
+   "floor": 3.145,
+   "bay": 0.55,
+   "opening": [
+    0.0,
+    1.0,
+    0.4,
+    0.81
+   ],
+   "reveal_m": 0.12,
+   "panes": 1,
+   "transom": 0
   }
  }
 }

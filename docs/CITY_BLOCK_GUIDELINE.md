@@ -108,7 +108,7 @@ The owner approved the layer split and removing every old building first, becaus
 **Rules for stage 2:**
 
 1. Build only from the raw survey, the stage 1 ground and the CSDI records; use Street View only to check the result (section 3). Never restore a spec, texture or approval from before the tag.
-2. The building build emits a flat ground-floor wall and the sockets, never shops, signs or ads.
+2. The building build emits a flat ground-floor wall and the sockets, never shops, signs or ads. Where the photos show one, it puts a "TODO: ..." panel (owner, 2026-12-24): shopfronts, shop name, signs, ads, doors, garage, awnings, building name. The pass that builds the real thing removes the panel. See [hk-wall-materials](../.agents/skills/hk-wall-materials/SKILL.md).
 3. Restore a minimum building count in `tests/test_city_blocks.gd` and `tests/test_street_fit.py`, and write a new collision sweep test. The old one tested two removed buildings.
 
 ### Special items (L5–L8)
@@ -262,7 +262,7 @@ Run one block at a time, or 3–6 in parallel as [hk-block-build](../.agents/ski
    - whether it is lit, and whether it is neon or a lit box at night;
    - the text's language mix.
 
-   Billboards and ads become `placeholder` ad panels. Street-name plates stay real.
+   Billboards and ads become "TODO: ads" panels until their own art exists. Street-name plates stay real.
 6. **Build the layers.**
    - L2–L4 with the generators from the frontage file. Treatments follow section 5.
    - L5 for every game stop in the block, and L6 if the block holds a chosen station. These come first: the block is not approved without them.
@@ -319,7 +319,7 @@ The licence records are kept as references (dataset, floor, street and number), 
 | The exact sign text | Trademark and privacy; legibility | Fictional text with the same script mix, length class, colours and placement. Fonts and glyph safety as in [hk-comical-shopfronts](../.agents/skills/hk-comical-shopfronts/SKILL.md). |
 | Shop interiors | Cost: 5,684 triangles per bay for little effect at bus speed | Zero carved interiors. The facade stays flat, and one of five flat treatments is applied per bay: sticker-bombed glass, shadow-puppet frosted glass, two-layer paper-theatre parallax, roll-up shutter gags, or sidewalk spillover and kinetic hero props. Gated by `shop_kind`. Average ≤ 150 triangles per bay. |
 | Neon tubes | Cost: 86,528 triangles for 16 signs; aliasing | Fake 2D HDR neon: emissive quads on 3D cabinets and brackets, about 185 triangles per sign ([street_review README](../tools/city/street_review/README.md)). If close-ups fall short, use 3D tubes under 25 m and quads beyond, with `visibility_range`. Day emission at 8 %. |
-| Billboards and ads | Third-party marks | `placeholder` ad panels (`hk_ads_placeholder_*`, "Ads to be added / 廣告位招租"). |
+| Billboards and ads | Third-party marks | "TODO: ads" panels (`marks` in the block's shell rules) until their own art exists. |
 | Photo textures | Licence (Street View terms) | Clean generated PBR materials from the shared library; no grime ([ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md)). |
 | Sign texture inside the building atlas | Blurry at 16 px/m | Signs and storefront art on their own quads at 64–128 px/m, never in the building atlas. |
 | Street-name plates | Allowed | Real names, official style. |

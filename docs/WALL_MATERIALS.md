@@ -35,6 +35,40 @@ A zone with `clip` cuts the walls along its box. A zone with `at` draws its patt
 | `metal_panel` | 1.5 x 1.6 m sheets, light sheen | Tower at the square, photo 2019-02-16, by eye |
 | `louvre`, `fine_slats` | Slats 140 and 70 mm apart | Ventilation structure and market shutters, by eye |
 
+## Windows: measured where a photo allows
+
+The survey has no windows on ordinary buildings, but the Lands Department models with photos are to scale. `tools/city/elevation.py storey` lays all storeys of a side over each other; the storey height, the sill and the edges of the windows are read off that picture and entered as `measured` in the block's rules. Before 2026-12-24 a standard storey and bay were stretched to fit each wall. Sides measured twice agree within 3 cm on the sill (the office tower on Des Voeux Road Central) and within 0.3 m on the tower at the square. The photos have no date.
+
+## "TODO" marks
+
+Coloured panels stand where the photos show a shop front, shop name, sign, ad, door, garage, awning or building name that is not made yet: `marks` in the block's rules, `MARKS` in `tools/city/build_shells.py`, words in `assets/shaders/shell_todo.gdshader`. Start the game with `-- --no-todo-marks` to hide them.
+
+## Glass walls
+
+Drawn by [shell_glass.gdshader](../assets/shaders/shell_glass.gdshader) from [curtain_walls.json](../assets/city/curtain_walls.json); placed face by face with `curtain` in the block's rules (`Curtain` in `tools/city/build_shells.py`). Works on upright and sloping faces. Metal members such as diagonals are cut into the face, not raised.
+
+| Look | Measured | Reference |
+|---|---|---|
+| `silver_grid` | Panes 1.333 x 1.3345 m, fitted over the full height of the south and east faces of the Bank of China Tower; bars about 0.17 m | Lands Department model with photos, sheet 11-SW-14A, date unknown |
+| `silver_grid` colour and sheen | By eye: the glass mirrors the sky a little darker, bars and diagonals pale grey | Wikimedia Commons, "Bank of China Tower 05-11-2023" (2023-11-05) and "Hong Kong High Court and Hong Kong Bank of China Tower 15-04-2026" (2026-04-15) |
+| `black_grille` | Windows 5.34 x 5.3 m, four by four panes, bars about 0.1 m: base of the same tower | Same model; also Wikimedia Commons "Bank of China Entrance 2" (2019-02-10). A second, much finer grille behind the bars is left out |
+
+Invented: the skyline that the glass reflects, the slight tilt of each pane, and which rooms are lit.
+
+## References for block_10_7 (landmark, 1 Garden Road)
+
+| Source | Date | Author, licence | Supports |
+|---|---|---|---|
+| Lands Department 3D Visualisation Map, individualised model with photos, sheet 11-SW-14A | unknown | Lands Department, free use with credit | All sizes: faces, braces, posts, louvre bands, grilles, base |
+| [Bank of China Tower 05-11-2023](https://commons.wikimedia.org/wiki/File:Bank_of_China_Tower_05-11-2023.jpg) | 2023-11-05 | LN9267, CC BY-SA 4.0 | Glass, braces |
+| [Hong Kong High Court and Hong Kong Bank of China Tower 15-04-2026](https://commons.wikimedia.org/wiki/File:Hong_Kong_High_Court_and_Hong_Kong_Bank_of_China_Tower_15-04-2026.jpg) | 2026-04-15 | LN9267, CC BY-SA 4.0 | Colour of the braces and the grid, dark louvre bands |
+| [HK tram 95 view Queensway Bank of China Tower November 2021 SS2 03](https://commons.wikimedia.org/wiki/File:HK_tram_95_view_Queensway_Bank_of_China_Tower_November_2021_SS2_03.jpg) | 2021-11-27 | Simiaxmhwua 00, CC BY-SA 4.0 | Base: pale panels, grilles, piers, granite |
+| [Garden Road footbridge view July 2022 Px3 01](https://commons.wikimedia.org/wiki/File:HK_AM_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_footbridge_view_BOC_Bank_of_China_Tower_July_2022_Px3_01.jpg) | 2022-07-09 | Darifengm 092 Shtiah, CC BY-SA 4.0 | South and west base |
+| [Bank of China Entrance 2](https://commons.wikimedia.org/wiki/File:Bank_of_China_Entrance_2.jpg) | 2019-02-10 | Cypp0847, CC BY-SA 4.0 | Entrance |
+| [Central Hong Kong (53042872560)](https://commons.wikimedia.org/wiki/File:Central_Hong_Kong_(53042872560).jpg) | 2023-01-11 | Raita Futo, CC BY 2.0 | Lit edges at night, not built: light design phase |
+
+Left out on purpose: the owner's name and emblem, raised in the survey at four places of the base (31,534 triangles); "TODO: building name" marks stand there. Simplified: the diamonds on the piers are squares, the sloping dark foot of the granite wall is stepped.
+
 ## References for block_-2_-2
 
 All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the project. Shapes are the Lands Department 3D Visualisation Map.
@@ -61,7 +95,8 @@ All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the projec
 
 - **The old row on Wing Lok Street.** Three colours are confirmed by shop signs seen both in the photo of 2021-05-17 and on the Lands Department model: 3348016437 dark grey with a paler storey, 3347516438 blue-grey, 3345516435 buff. The dated photo wins where the undated model differs. 3345116438 is grey, seen only at a sharp angle.
 - **Backs and light wells** have no photo. They take the building's own material and windows.
-- **Window sizes and storey counts** are fitted to the wall; each window is not placed from a photo.
+- **Windows** are measured to about 10 cm on 11 of the 18 buildings of the block, on the sides whose photo is clear. The other sides, and the four old houses on Wing Lok Street, whose photos are blurred, keep a standard window fitted to the wall: a guess.
+- **"TODO" marks** are missing on the north sides of the Wing Lok Street houses, the west side of the office podium and the south side of the restaurant podium: their street photos are blurred or missing.
 - **The mauve panels** of the frame-grid building could be tile or paint; drawn as paint.
 - **West side of the market**: no clear street photo. Its windows and ledges follow the Lands Department model.
 

@@ -451,18 +451,13 @@ def _drop_loose(out, T, cut, top, most=3.0):
     near = shapely.prepared.prep(cut.buffer(1.0))
     out = np.array(out)
     P = [np.vstack([a + (b - a) * np.linspace(0, 1, max(2, int(np.linalg.norm(b - a) / 0.03)))[:, None] for a, b in zip(t, np.roll(t, -1, 0))]) for t in out]
-    root = list(range(len(out)))
-
-    def find(i):
-        while root[i] != i:
-            i = root[i]
-        return i
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     who = np.repeat(np.arange(len(out)), [len(p) for p in P])
     P = np.vstack(P)
-    for i, j in cKDTree(P).query_pairs(0.02, output_type="ndarray"):
-        root[max(find(who[i]), find(who[j]))] = min(find(who[i]), find(who[j]))
-    of = np.array([find(i) for i in range(len(out))])
+    touch = who[cKDTree(P).query_pairs(0.02, output_type="ndarray")]
+    of = connected_components(coo_matrix((np.ones(len(touch), bool), (touch[:, 0], touch[:, 1])), shape=(len(out),) * 2), directed=False)[1]
     n = np.cross(out[:, 1] - out[:, 0], out[:, 2] - out[:, 0])
     size = np.linalg.norm(n, axis=1)
     inv = [np.linalg.pinv(np.c_[t[1] - t[0], t[2] - t[0]]) for t in out]

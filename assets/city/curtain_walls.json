@@ -1,0 +1,50 @@
+{
+ "note": "Glass walls with a grid of metal bars. Sizes in metres, read off the references in docs/WALL_MATERIALS.md. mirror: how strongly and in what tint the glass reflects, seen straight on. room: panes per lit room, across and up. lamps: false for glass that stays dark at night. Read by scripts/render_modes.gd and tools/city/build_shells.py.",
+ "walls": [
+  {
+   "id": 1,
+   "name": "silver_grid",
+   "what": "Dark reflective glass in a square grid of pale metal bars",
+   "pane": [
+    1.333,
+    1.3345
+   ],
+   "bar": [
+    0.17,
+    0.17
+   ],
+   "mirror": "#97948c",
+   "bar_colour": "#b0b3b2",
+   "uneven": 0.006,
+   "room": [
+    3,
+    3
+   ],
+   "frame_colour": "#c9ccca",
+   "frame_material": "metal_panel"
+  },
+  {
+   "id": 2,
+   "name": "black_grille",
+   "what": "Black windows with four by four square panes of metal bars, dark at night",
+   "pane": [
+    1.335,
+    1.325
+   ],
+   "bar": [
+    0.1,
+    0.1
+   ],
+   "mirror": "#1d2023",
+   "bar_colour": "#8b9093",
+   "uneven": 0.0,
+   "room": [
+    4,
+    4
+   ],
+   "lamps": false,
+   "frame_colour": "#cbced0",
+   "frame_material": "stone_panel"
+  }
+ ]
+}

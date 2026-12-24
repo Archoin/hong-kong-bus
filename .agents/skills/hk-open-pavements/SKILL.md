@@ -99,7 +99,7 @@ If the triangle count of a block jumps, look at the sealing strips: `facets` in 
 - The wall ends more than 1 m above both the ground and that level, with more than 2.2 m of headroom somewhere over the mapped street: the survey shows an opening. It stays open, and no shopfront is placed across it.
 - Lower things that hang free over the pavement, with nothing solid beside them at walking height (a sign, a canopy, the side of an outdoor stair), also stay as the survey has them.
 
-`passages` does the same for the collision.
+`passages` does the same for the collision. `doorsteps` takes what is left: low steps at a door stop people only as high as the steps are, not up to the canopy above them, and a strip under a low ledge stays open.
 
 ## Report
 
