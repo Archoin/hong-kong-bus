@@ -26,7 +26,6 @@ func run_record():
 	var cy := 0.0
 	var buildings := false
 	var out_name := ""
-	var ground_radius := 1
 	var ua := OS.get_cmdline_user_args()
 	var ai := 0
 	while ai < ua.size():
@@ -36,7 +35,7 @@ func run_record():
 		elif a == "--out" and ai + 1 < ua.size():
 			out_name = ua[ai + 1]; ai += 2
 		elif a == "--ground-radius" and ai + 1 < ua.size():
-			ground_radius = maxi(0, int(ua[ai + 1])); ai += 2
+			ai += 2 # ignored: the scene holds every ground tile
 		elif a == "--buildings":
 			buildings = true; ai += 1
 		else:
@@ -87,10 +86,6 @@ func run_record():
 		var mnm := str(mmi.name)
 		if mnm.begins_with("Detail_") or mnm.begins_with("Surface_"):
 			mmi.visible = false
-	var rw := world.get_node_or_null("RetainingWalls")
-	if rw != null:
-		rw.visible = false
-	TerrainOverrideHelper.apply_survey_ground_tiles(world, tile, ground_radius)
 
 	# Camera clearance: the tallest existing building in the 3 x 3 tiles (measured in both modes, so the
 	# ground-only and with-buildings videos use the same camera path).

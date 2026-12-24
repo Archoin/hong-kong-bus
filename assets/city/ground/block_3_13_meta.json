@@ -1,0 +1,55 @@
+{
+  "tile": "block_3_13",
+  "inputs_sha256": "c1f9f57ca9faded5d82ced63d42bf1a7875a12a9e8b6002abb6a20651e368777",
+  "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
+  "tile_rect_xz": [
+    300.0,
+    1300.0,
+    400.0,
+    1400.0
+  ],
+  "build_rect_xz": [
+    260.0,
+    1260.0,
+    440.0,
+    1440.0
+  ],
+  "survey_raster_rect_xz": [
+    256.0,
+    1256.0,
+    444.0,
+    1444.0
+  ],
+  "margin_m": 40.0,
+  "survey_triangles": 12252,
+  "survey_spikes_flattened": 183,
+  "survey_no_data_nodes": 340874,
+  "kerb_height_m": 0.15,
+  "stair_grade_threshold": 0.2,
+  "polygons": {
+    "carriageway": 5,
+    "footway": 5,
+    "lane": 0
+  },
+  "tram_fill_m2": 0,
+  "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
+  "stair_polys": 0,
+  "flights": 0,
+  "risers": 0,
+  "retaining_wall_m": 137.5,
+  "triangles": 12640,
+  "triangles_by_material": {
+    "cw_asphalt": 2507,
+    "fw_stone_slab": 2817,
+    "kerb_granite": 6584,
+    "retaining_concrete": 732
+  },
+  "ground_triangles": 15967,
+  "total_triangles": 28607,
+  "glb_bytes": 682504,
+  "lanes": [],
+  "lane_warnings": [],
+  "site_files_used": [],
+  "site_features": [],
+  "street_kit_kerbs_hidden_xz": []
+}

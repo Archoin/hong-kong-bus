@@ -19,10 +19,12 @@ class StreetFitTests(unittest.TestCase):
         total=0
         for block in index['blocks']:
             report=json.loads((ROOT/block['manifest'].removeprefix('res://')).read_text())
+            survey={r['id']:r['height'] for r in json.loads((ROOT/f"tools/source/city/blocks/{block['name']}.json").read_text())['buildings']}
             for row in report['buildings']:
                 # Stage 2 shells are cut from the survey mesh itself: every building keeps a positive survey triangle count and its top.
                 self.assertGreater(row['survey_tris'],0,row['id'])
-                self.assertGreater(row['top'],row['base']+2,row['id'])
+                # As tall as surveyed, not flattened. Low decks and plinths by the ferry piers really are under 2 m.
+                self.assertAlmostEqual(row['top']-row['base'],survey[row['id']],delta=.06,msg=row['id'])
                 total+=1
         # The old models were removed on 2026-12-21; stage 2 restored them. Do not let the city shrink back.
         self.assertGreaterEqual(total,20)

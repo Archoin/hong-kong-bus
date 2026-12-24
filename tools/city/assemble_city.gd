@@ -67,7 +67,7 @@ func build():
 				pieces.pieces.append_array(JSON.parse_string(FileAccess.get_file_as_string(part_pieces)).pieces)
 		for piece in pieces.pieces:
 			var vertices:=PackedVector3Array()
-			for p in piece.ring:
+			for p in clean_ring(piece.ring):
 				vertices.append(Vector3(p[0],piece.y0,p[1]))
 				vertices.append(Vector3(p[0],piece.y1,p[1]))
 			var shape:=ConvexPolygonShape3D.new()
@@ -81,7 +81,8 @@ func build():
 		var collision_scene:=PackedScene.new()
 		collision_scene.pack(solid)
 		var collision_path:String="res://assets/city/collision/%s.scn"%block.name
-		ResourceSaver.save(collision_scene,collision_path)
+		# Compressed, and only written when a shape changed: every save draws new ids, which git would store as a new file.
+		if not same_shapes(collision_path,solid): ResourceSaver.save(collision_scene,collision_path,ResourceSaver.FLAG_COMPRESS)
 		city.remove_child(solid)
 		solid.free()
 		var collision_instance:Node=load(collision_path).instantiate()
@@ -95,3 +96,30 @@ func build():
 	city.free()
 	print("CITY_ASSEMBLED")
 	quit()
+
+func same_shapes(path: String, solid: Node) -> bool:
+	if not ResourceLoader.exists(path): return false
+	var old: Node=(load(path) as PackedScene).instantiate()
+	var same:=old.get_child_count()==solid.get_child_count()
+	for i in solid.get_child_count():
+		if not same: break
+		var a:=old.get_child(i) as CollisionShape3D
+		var b:=solid.get_child(i) as CollisionShape3D
+		same=a!=null and a.name==b.name and (a.shape as ConvexPolygonShape3D).points==(b.shape as ConvexPolygonShape3D).points
+	old.free()
+	return same
+
+# The convex outline of a piece without points that hardly bend it. The rings are rounded to a centimetre, which leaves
+# doubled corners, and the physics engine refuses such a hull (the wall would then not be solid).
+func clean_ring(ring: Array) -> PackedVector2Array:
+	var points:=PackedVector2Array()
+	for p in ring: points.append(Vector2(p[0],p[1]))
+	var hull:=Geometry2D.convex_hull(points) # closed: the first point again at the end
+	hull.remove_at(hull.size()-1)
+	var k:=0
+	while k<hull.size() and hull.size()>3:
+		var a:=hull[posmod(k-1,hull.size())]
+		var b:=hull[(k+1)%hull.size()]
+		if Geometry2D.get_closest_point_to_segment(hull[k],a,b).distance_to(hull[k])<.015: hull.remove_at(k)
+		else: k+=1
+	return hull

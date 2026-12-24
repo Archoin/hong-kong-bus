@@ -1,0 +1,139 @@
+{
+ "block": "block_9_5",
+ "sockets": [
+  {
+   "socket_id": "B345831577701063C0:S",
+   "building": "B345831577701063C0",
+   "origin": [
+    888.655,
+    3.638,
+    573.971
+   ],
+   "axis": [
+    0.96185,
+    0.0,
+    0.27358
+   ],
+   "normal": [
+    -0.27358,
+    0.0,
+    0.96185
+   ],
+   "width": 1.924,
+   "bays": [
+    0.0,
+    1.924
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.638
+   ],
+   "shop_top": 8.825,
+   "kerb_dist": [
+    3.04
+   ]
+  },
+  {
+   "socket_id": "B345831577701063C0:S2",
+   "building": "B345831577701063C0",
+   "origin": [
+    884.352,
+    3.596,
+    572.785
+   ],
+   "axis": [
+    0.96385,
+    0.0,
+    0.26646
+   ],
+   "normal": [
+    -0.26646,
+    0.0,
+    0.96385
+   ],
+   "width": 1.876,
+   "bays": [
+    0.0,
+    1.876
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.596
+   ],
+   "shop_top": 8.825,
+   "kerb_dist": [
+    3.02
+   ]
+  },
+  {
+   "socket_id": "B345831577701063C0:S3",
+   "building": "B345831577701063C0",
+   "origin": [
+    919.633,
+    4.177,
+    582.415
+   ],
+   "axis": [
+    0.96193,
+    0.0,
+    0.27331
+   ],
+   "normal": [
+    -0.27331,
+    0.0,
+    0.96193
+   ],
+   "width": 1.37,
+   "bays": [
+    0.0,
+    1.37
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.177
+   ],
+   "shop_top": 8.825,
+   "kerb_dist": [
+    3.11
+   ]
+  },
+  {
+   "socket_id": "B345891581701063C0:N",
+   "building": "B345891581701063C0",
+   "origin": [
+    940.972,
+    3.609,
+    508.87
+   ],
+   "axis": [
+    -0.96094,
+    0.0,
+    -0.27675
+   ],
+   "normal": [
+    0.27675,
+    0.0,
+    -0.96094
+   ],
+   "width": 13.502,
+   "bays": [
+    0.0,
+    4.501,
+    9.001,
+    13.502
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.609,
+    3.625,
+    3.639
+   ],
+   "shop_top": 8.769,
+   "kerb_dist": [
+    2.77,
+    2.77,
+    2.77
+   ]
+  }
+ ]
+}

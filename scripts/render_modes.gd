@@ -23,10 +23,12 @@ const FACADE_KIT_NAMES := [
 	"curtain_wall_spandrel",
 	"red_brick",
 ]
+const CityGround := preload("res://scripts/city_ground.gd")
 const SURFACE_SHADER := preload("res://assets/shaders/pbr_surface.gdshader")
-const GROUND_ALBEDO := preload("res://assets/city/materials/ground_albedo.jpg")
-const GROUND_NORMAL := preload("res://assets/city/materials/ground_normal.jpg")
-const GROUND_ROUGH := preload("res://assets/city/materials/ground_roughness.jpg")
+# Which material each road and pavement has, and its paving direction (tools/city/surface_map.py).
+const SURFACE_CODE := preload("res://assets/city/ground/surface_code.png")
+const PAVING_ANGLE := preload("res://assets/city/ground/paving_angle.png")
+const GROUND_MIX := preload("res://assets/city/ground/ground_mix.png")
 const WATER_SHADER := preload("res://assets/shaders/pbr_water.gdshader")
 const TILT_SHIFT_SHADER := preload("res://assets/shaders/tilt_shift.gdshader")
 const LATITUDE := 22.28
@@ -44,21 +46,17 @@ const BLOCK_PROBE_SPECS := []
 
 # Surface buckets written by tools/build_city.gd, keyed by their classic colour.
 const SURFACES := {
-	"terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 3},
-	"475659": {"albedo": Color(0.235, 0.245, 0.26), "rough": 0.9, "pattern": 1},
-	"4d6260": {"albedo": Color(0.20, 0.215, 0.225), "rough": 0.9, "pattern": 1},
-	"bdb7a5": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.88, "pattern": 2},
-	"b4ab95": {"albedo": Color(0.52, 0.47, 0.42), "rough": 0.88, "pattern": 2},
-	"c1c0aa": {"albedo": Color(0.56, 0.55, 0.52), "rough": 0.85, "pattern": 2},
-	"dbd5b8": {"albedo": Color(0.80, 0.80, 0.78), "rough": 0.6, "pattern": 4},
-	"d5b261": {"albedo": Color(0.86, 0.66, 0.16), "rough": 0.6, "pattern": 4},
-	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 4},
+	"backdrop_terrain": {"albedo": Color(0.3, 0.3, 0.28), "rough": 0.95, "pattern": 8},
+	"475659": {"albedo": Color(0.29, 0.30, 0.31), "rough": 0.9, "pattern": 1},
+	"4d6260": {"albedo": Color(0.29, 0.30, 0.31), "rough": 0.9, "pattern": 1},
+	"bdb7a5": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.88, "pattern": 0},
+	"b4ab95": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.88, "pattern": 0},
+	"c1c0aa": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.85, "pattern": 0},
+	"dbd5b8": {"albedo": Color(0.80, 0.80, 0.78), "rough": 0.6, "pattern": 0},
+	"d5b261": {"albedo": Color(0.86, 0.66, 0.16), "rough": 0.6, "pattern": 0},
+	"d8b768": {"albedo": Color(0.88, 0.70, 0.18), "rough": 0.6, "pattern": 0},
 	"a1aba4": {"albedo": Color(0.62, 0.62, 0.62), "rough": 0.3, "pattern": 0, "metal": 1.0},
-	"8b9993": {"albedo": Color(0.50, 0.50, 0.48), "rough": 0.9, "pattern": 5},
-	# Retaining walls (build_city.gd walls()): Mid-Levels rubble granite, Central cut-and-cover concrete.
-	"6b675f": {"albedo": Color(0.46, 0.44, 0.41), "rough": 0.9, "pattern": 6},
-	"9a978f": {"albedo": Color(0.52, 0.51, 0.48), "rough": 0.85, "pattern": 7},
+	"8b9993": {"albedo": Color(0.62, 0.61, 0.59), "rough": 0.9, "pattern": 0},
 	"d6d2c4": {"albedo": Color(0.60, 0.58, 0.53), "rough": 0.3, "pattern": 0},  # underpass wall tiles
 }
 
@@ -83,6 +81,8 @@ var _classic_attributes: CameraAttributes
 var _building: ShaderMaterial
 var _water: ShaderMaterial
 var _water_plane: MeshInstance3D
+var _shore_lut: ImageTexture
+var _shore_range: Vector2
 var _surfaces := {}
 var _converted := {}
 var _roots: Array[Node] = []
@@ -223,9 +223,10 @@ func update_tilt_shift(focus_dist_m: float, diorama := false):
 # --- materials --------------------------------------------------------------
 
 func _ground_maps(m: ShaderMaterial):
-	m.set_shader_parameter("mat_albedo", GROUND_ALBEDO)
-	m.set_shader_parameter("mat_normal", GROUND_NORMAL)
-	m.set_shader_parameter("mat_rough", GROUND_ROUGH)
+	m.set_shader_parameter("use_map", true)
+	m.set_shader_parameter("surface_code", SURFACE_CODE)
+	m.set_shader_parameter("paving_angle", PAVING_ANGLE)
+	m.set_shader_parameter("ground_mix", GROUND_MIX)
 
 func _build_materials():
 	_building = ShaderMaterial.new()
@@ -238,7 +239,6 @@ func _build_materials():
 		m.set_shader_parameter("roughness", spec.rough)
 		m.set_shader_parameter("metallic", spec.get("metal", 0.0))
 		m.set_shader_parameter("pattern", spec.pattern)
-		_ground_maps(m)
 		_surfaces[key] = m
 	_water = ShaderMaterial.new()
 	_water.shader = WATER_SHADER
@@ -366,7 +366,7 @@ func _apply_pbr():
 		_water_plane.material_override = _water
 		_water_plane.position = Vector3(-280, preload("res://scripts/district.gd").water_level()-0.25, -3000)
 		_water_plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		_set_shore()
+		_set_shore(_water)
 		add_child(_water_plane)
 	_water_plane.visible = true
 	_ensure_lamps()
@@ -381,7 +381,15 @@ func _apply_pbr():
 	_update_time()
 	_update_lamps()
 
-func _set_shore():
+# Where the harbour begins, as a z for every x: for the water, and for the ground tiles that also hold the survey's sea.
+func _set_shore(m: ShaderMaterial):
+	if _shore_lut == null: _make_shore()
+	if _shore_lut == null: return
+	m.set_shader_parameter("shore_lut", _shore_lut)
+	m.set_shader_parameter("shore_range", _shore_range)
+	m.set_shader_parameter("use_shore", true)
+
+func _make_shore():
 	var coast: Array = preload("res://scripts/district.gd").map_data().get("coast", [])
 	if coast.size() < 2: return
 	var x0: float = coast[0][0] - 400.0
@@ -396,9 +404,8 @@ func _set_shore():
 		var b: Array = coast[k + 1]
 		var z: float = a[1] if x <= a[0] else (b[1] if x >= b[0] else lerpf(a[1], b[1], (x - a[0]) / (b[0] - a[0])))
 		img.set_pixel(i, 0, Color(z, 0, 0))
-	_water.set_shader_parameter("shore_lut", ImageTexture.create_from_image(img))
-	_water.set_shader_parameter("shore_range", Vector2(x0, x1))
-	_water.set_shader_parameter("use_shore", true)
+	_shore_lut = ImageTexture.create_from_image(img)
+	_shore_range = Vector2(x0, x1)
 
 func _apply_classic():
 	if _streets: _streets.visible = false
@@ -499,9 +506,13 @@ func _convert(node: GeometryInstance3D):
 		else:
 			node.material_override = _pbr_from(node.multimesh.mesh.surface_get_material(0) if node.multimesh and node.multimesh.mesh else null, 0.75)
 		return
-	if node is MeshInstance3D and name.begins_with("Surface_terrain_") and node.has_meta("ortho"):
-		_converted[node.get_instance_id()] = {"override":node.material_override}
-		node.material_override = _ortho_material(String(node.get_meta("ortho")))
+	if node is MeshInstance3D and node.has_meta("ground_surface"): # scripts/city_ground.gd
+		var plain: Array = []
+		for i in node.mesh.get_surface_count():
+			var own: Material = node.get_surface_override_material(i)
+			plain.append(own)
+			node.set_surface_override_material(i,_ground_material(own.resource_name))
+		_converted[node.get_instance_id()] = {"surfaces":plain}
 		return
 	if node is MeshInstance3D and name.begins_with("Surface_"):
 		var key := name.trim_prefix("Surface_")
@@ -531,21 +542,23 @@ func _convert(node: GeometryInstance3D):
 				changed = true
 		if changed: _converted[node.get_instance_id()] = {"surfaces":saved}
 
-# Survey orthophoto (about 18 cm/px) draped on the bare-earth ground: real park
-# lawns, hillside woodland, pitches and plazas wherever roads don't cover it.
-var _orthos := {}
-func _ortho_material(path: String) -> Material:
-	if _orthos.has(path): return _orthos[path]
+# Ground tiles: the same plain colours as the classic look, in the shader that takes rain and night light.
+# Roads and pavements take their material from the official map; nothing here uses a photo or a scan.
+func _ground_material(key: String) -> Material:
+	if _surfaces.has("ground:"+key): return _surfaces["ground:"+key]
+	var spec: Array = CityGround.SURFACES.get(key, CityGround.SURFACES["survey_ground"])
 	var m := ShaderMaterial.new()
 	m.shader = SURFACE_SHADER
-	m.set_shader_parameter("pattern", 3)
-	m.set_shader_parameter("albedo", Color(0.3, 0.3, 0.28))
-	m.set_shader_parameter("roughness", 0.95)
-	m.set_shader_parameter("use_ortho", true)
-	m.set_shader_parameter("ortho", load(path))
-	_ground_maps(m)
-	_orthos[path] = m
-	_surfaces["ortho:"+path] = m # receives wet updates with the other surfaces
+	m.resource_name = key
+	m.set_shader_parameter("albedo", spec[0])
+	m.set_shader_parameter("roughness", spec[1])
+	m.set_shader_parameter("metallic", 1.0 if key == "rail_galvanised" else 0.0)
+	m.set_shader_parameter("pattern", CityGround.PATTERNS.get(key,0))
+	if key == "survey_ground":
+		_set_shore(m)
+		m.set_shader_parameter("sea_level", preload("res://scripts/district.gd").water_level())
+	if CityGround.PATTERNS.has(key): _ground_maps(m)
+	_surfaces["ground:"+key] = m # receives wet updates with the other surfaces
 	return m
 
 func _is_survey_block(node: Node) -> bool:
@@ -677,7 +690,16 @@ const SHELL_STYLES := {
 	"curtain":  {"opening": Vector4(0.03, 0.97, 0.06, 0.94), "reveal_m": 0.05, "panes": 1.0, "transom": 0.0,
 				 "glass_tint": Color(0.20, 0.28, 0.33), "frame_tint": Color(0.55, 0.57, 0.58)},
 	"podium":   {"opening": Vector4(0.08, 0.92, 0.14, 0.86), "reveal_m": 0.26, "panes": 3.0, "transom": 0.2, "lamp_gain": 0.45},
+	# Whole panes placed by a landmark's "zones": dark steel strips, and a hall front with yellow-green posts.
+	"strip":    {"opening": Vector4(0.0, 1.0, 0.0, 1.0), "reveal_m": 0.0, "panes": 1.0, "transom": 0.0, "curtains": 0.0,
+				 "glass_tint": Color(0.20, 0.24, 0.24), "frame_tint": Color(0.12, 0.12, 0.12)},
+	"hall":     {"opening": Vector4(0.09, 0.91, 0.0, 1.0), "reveal_m": 0.0, "panes": 1.0, "transom": 0.0, "curtains": 0.0,
+				 "glass_tint": Color(0.42, 0.33, 0.20), "frame_tint": Color(0.40, 0.36, 0.24)},
 }
+# More window looks and the wall materials are data, shared with tools/city/build_shells.py (docs/WALL_MATERIALS.md).
+const SHELL_LOOKS_FILE := "res://assets/city/shell_looks.json"
+const WALL_MATERIALS_FILE := "res://assets/city/wall_materials.json"
+var _wall_tables := {}      # shader tables of the window looks and the wall materials
 var _shell_mats := {}
 var _shop_mats := {}   # ShopFront / ShopProp / ShopSign (tools/city/build_frontage.py), keyed by material name and source texture
 
@@ -699,17 +721,59 @@ func _get_shop_material(mname: String, src: Material) -> ShaderMaterial:
 	_shop_mats[key] = mat
 	return mat
 
+func _load_shell_data():
+	var looks := {}
+	for key in ["look_open", "look_bars", "look_room", "look_cooler", "look_glass", "look_frame", "look_panel"]:
+		var rows := []
+		rows.resize(48)
+		rows.fill(Color(0, 0, 0) if key in ["look_glass", "look_frame", "look_panel"] else Vector4.ZERO)
+		looks[key] = rows
+	var defined: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SHELL_LOOKS_FILE))["looks"]
+	for name in defined:
+		var l: Dictionary = defined[name]
+		var i := int(l["id"])
+		var cooler: Array = l.get("cooler", [0, 0, 0])
+		looks["look_open"][i] = Vector4(l["opening"][0], l["opening"][1], l["opening"][2], l["opening"][3])
+		looks["look_bars"][i] = Vector4(l["reveal_m"], l["panes"], l["transom"], l.get("mullion", 0.03))
+		looks["look_room"][i] = Vector4(l.get("panel_h", 0.0), l.get("curtains", 1.0), l.get("lamp_gain", 1.0), l.get("shine", 1.0))
+		looks["look_cooler"][i] = Vector4(cooler[0], cooler[1], cooler[2], 0.0)
+		looks["look_glass"][i] = Color(String(l.get("glass_tint", "#738287")))
+		looks["look_frame"][i] = Color(String(l.get("frame_tint", "#adafad")))
+		looks["look_panel"][i] = Color(String(l.get("panel_tint", "#000000")))
+	var shape := []
+	var tone := []
+	var second := []
+	shape.resize(32)
+	tone.resize(32)
+	second.resize(32)
+	shape.fill(Vector4.ZERO)
+	tone.fill(Vector4(1.0, 0.0, 0.88, 0.0))
+	second.fill(Color(1, 1, 1, 1))
+	for m in JSON.parse_string(FileAccess.get_file_as_string(WALL_MATERIALS_FILE))["materials"]:
+		var id := int(m["id"])
+		shape[id] = Vector4(["plain", "stacked", "running", "slats", "courses", "fan", "surround", "round_louvre", "line"].find(m["pattern"]) + (10.0 if m.get("local", false) else 0.0), m["unit"][0], m["unit"][1], m["joint"])
+		tone[id] = Vector4(m["joint_shade"], m["variation"], m["roughness"], m["metallic"])
+		if m.has("second"):
+			var c := Color(m["second"])
+			second[id] = Color(c.r, c.g, c.b, m["course"])
+	_wall_tables = {"mat_shape": shape, "mat_tone": tone, "mat_second": second}
+	_wall_tables.merge(looks)
+
 func _get_shell_material(mname: String) -> ShaderMaterial:
+	if _wall_tables.is_empty():
+		_load_shell_data()
 	if _shell_mats.has(mname):
 		return _shell_mats[mname]
 	var mat := ShaderMaterial.new()
 	mat.shader = SHELL_SHADER
 	var style := mname.trim_prefix("ShellWindow_")
 	# ShellWall, ShellGround and ShellRoof are the same shader with the openings off, so they match the wall around the windows.
-	mat.set_shader_parameter("openings_on", 1.0 if SHELL_STYLES.has(style) else 0.0)
+	mat.set_shader_parameter("openings_on", 1.0 if SHELL_STYLES.has(style) or style == "look" else 0.0)
 	if SHELL_STYLES.has(style):
 		for key in SHELL_STYLES[style]:
 			mat.set_shader_parameter(key, SHELL_STYLES[style][key])
+	for key in _wall_tables:
+		mat.set_shader_parameter(key, _wall_tables[key])
 	mat.set_shader_parameter("night", _night)
 	mat.set_shader_parameter("lit_fraction", _lit_fraction(hour))
 	mat.set_shader_parameter("wet", wet)

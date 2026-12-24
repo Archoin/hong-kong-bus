@@ -327,8 +327,13 @@ func _settle_shot(hour_val: float, wet_val: float, optics: Dictionary):
 	render._update_time()
 	render._update_lamps()
 	_apply_night_bus_hook()
-	for _w in 24:
+	# Eye adaptation is slow and follows the clock: let it finish here, or each render starts at another brightness.
+	var eye: CameraAttributes = render._camera_attributes
+	var speed: float = eye.auto_exposure_speed
+	eye.auto_exposure_speed = 10.0
+	for _w in 90:
 		await process_frame
+	eye.auto_exposure_speed = speed
 
 func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_pos: Vector3, anchor: Vector3) -> Dictionary:
 	# 1. Sweep camera sightline from target/bus to camera position
@@ -361,7 +366,11 @@ func _check_clearance(space: PhysicsDirectSpaceState3D, bus_pos: Vector3, cam_po
 	box.size = Vector3(2.5, 2.37, 5.9)
 	q_bus.shape = box
 	q_bus.collision_mask = 1
-	q_bus.transform = Transform3D(bus.global_transform.basis, bus_pos + Vector3(0.0, 1.54, 0.0))
+	# Tilt the hull with the road, or its lower edge digs into steep streets.
+	var hull_fwd := -bus.global_transform.basis.z
+	var rise := D.road_height(bus_pos + hull_fwd * 2.95) - D.road_height(bus_pos - hull_fwd * 2.95)
+	var hull_basis := bus.global_transform.basis * Basis(Vector3.RIGHT, atan2(rise, 5.9))
+	q_bus.transform = Transform3D(hull_basis, bus_pos + hull_basis.y * 1.54)
 	var bus_hits := space.intersect_shape(q_bus, 2)
 	var bus_wall_hit := false
 	for h in bus_hits:

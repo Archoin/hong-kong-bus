@@ -63,6 +63,10 @@ Read every line of the check:
 - `FINDING`: proven to be in the survey or ground data. Copy it into the report.
 - `NOTE`: something the check could not look at. Look at it yourself.
 
+To see where a check fails, add `--debug`: it prints the coordinates.
+
+**Which blocks a PV shot needs:** compare the camera with every block in `tools/source/city/blocks`. The PV validator lists only blocks that are already in the game, so it never reports a missing one. After new blocks go in, render every clip that can see them again, not only the ones you had in mind.
+
 ### Step 1b. Empty lots and road paint
 
 **Work comes in two passes.** Pass 1 is steps 1, 1b, 2, 3 and 4 plus the checks and Street View pairs. Pass 2 is the shopfront census and everything on it (step 5 on). Do pass 2 only if the brief asks for it.
@@ -123,7 +127,7 @@ This lists every building on the carriageway and the smallest move that clears i
 
 ## Step 3. Find licensed photos
 
-Mapillary has no download without a token, so use the built-in browser.
+Mapillary has no download without a token, so use the built-in browser. Check the capture date: under 5 years old is good, under 10 is usable, older is out.
 
 1. Set the tab to 1400 × 900 (`resize_window`), open `https://www.mapillary.com/app/?lat=<lat>&lng=<lon>&z=18`, and wait about 15 seconds.
 2. Turn on "Color captures by age" in the filter box to see which dots are recent.
@@ -147,6 +151,12 @@ Write `tools/source/city/shells/<block>.json`; copy the layout of [block_-7_-3](
 - Two survey blocks that are clearly one building get the same colour and style.
 
 A look that none of the styles covers goes in the report. Don't invent a new style for one building.
+
+A landmark whose parts differ in colour or glass gets `zones` in its rules instead of one wall colour: boxes in the survey model's own metres (first match wins), each with a `colour`, or a `glass` style with its pane size. Copy [block_-9_-5](../../../tools/source/city/shells/block_-9_-5.json). List the photos behind every zone. The shape stays the survey's.
+
+**Check the roof from above.** Street photos never show it. The aerial photo that comes with the Lands Department sheet does; take roof colours from there (a `flat` zone per part) and note its colour cast. The sports centre had a grey roof until this check showed pale green.
+
+If that landmark's model has open passages at street level (columns, an undercroft), add `"open_as_surveyed": true`. The builder otherwise carries hanging walls down to the ground and blocks the space under beams wherever no pavement is mapped, such as in a park. Draw the collision over a section of the survey at 1.2 m to see that people can walk through.
 
 ## Step 5. The shopfront census
 

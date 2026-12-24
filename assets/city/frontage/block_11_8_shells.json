@@ -1,0 +1,112 @@
+{
+ "block": "block_11_8",
+ "center": [
+  1150,
+  27.775100708007812,
+  850
+ ],
+ "buildings": [
+  {
+   "id": "B347841552001063C0",
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "colour_evidence": null,
+   "base": 27.786,
+   "top": 41.568,
+   "main_roof": 39.008,
+   "ground_min": 27.464,
+   "ground_max": 27.87,
+   "on_podium": false,
+   "storeys": 3,
+   "storey_h": 3.27,
+   "windows": 56,
+   "survey_tris": 1672
+  },
+  {
+   "id": "B347951547801063C0",
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "colour_evidence": null,
+   "base": 28.046,
+   "top": 32.509,
+   "main_roof": 31.178,
+   "ground_min": 27.542,
+   "ground_max": 27.916,
+   "on_podium": false,
+   "storeys": 1,
+   "storey_h": 0.0,
+   "windows": 0,
+   "survey_tris": 30
+  },
+  {
+   "id": "B347961549301063C0",
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "colour_evidence": null,
+   "base": 28.031,
+   "top": 30.635,
+   "main_roof": 30.635,
+   "ground_min": 27.844,
+   "ground_max": 27.924,
+   "on_podium": false,
+   "storeys": 1,
+   "storey_h": 0.0,
+   "windows": 0,
+   "survey_tris": 26
+  },
+  {
+   "id": "B348031544501063C0",
+   "style": "tenement",
+   "wall": "#a9a69c",
+   "colour_evidence": null,
+   "base": 27.267,
+   "top": 40.455,
+   "main_roof": 39.062,
+   "ground_min": 26.772,
+   "ground_max": 27.63,
+   "on_podium": false,
+   "storeys": 3,
+   "storey_h": 3.42,
+   "windows": 25,
+   "survey_tris": 357
+  },
+  {
+   "id": "B348041546901063C0",
+   "style": "tenement",
+   "wall": "#c4bba9",
+   "colour_evidence": null,
+   "base": 27.984,
+   "top": 32.7,
+   "main_roof": 32.7,
+   "ground_min": 27.468,
+   "ground_max": 27.808,
+   "on_podium": false,
+   "storeys": 1,
+   "storey_h": 0.0,
+   "windows": 0,
+   "survey_tris": 10
+  },
+  {
+   "id": "B348071551401063C0",
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "colour_evidence": null,
+   "base": 27.654,
+   "top": 32.153,
+   "main_roof": 30.956,
+   "ground_min": 27.43,
+   "ground_max": 27.74,
+   "on_podium": false,
+   "storeys": 1,
+   "storey_h": 0.0,
+   "windows": 0,
+   "survey_tris": 48
+  }
+ ],
+ "triangles": {
+  "ShellGround": 1268,
+  "ShellRoof": 423,
+  "ShellWall": 1343,
+  "ShellWindow_tenement": 44
+ }
+}

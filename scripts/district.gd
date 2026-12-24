@@ -4,9 +4,9 @@ extends RefCounted
 const RACE_STOP_NAMES = ["Western Market", "Macau Ferry Terminal", "Waterfront Park", "Dried Seafood Street", "Bonham Strand", "Hollywood Road Park", "Cat Street / Lok Ku", "Man Mo Temple", "PMQ / Aberdeen St", "Central Market", "SoHo / Gage Street", "Sheung Wan Station"]
 const RACE_STOP_SHORT = ["WESTERN", "FERRY", "WATERFRONT", "SEAFOOD", "BONHAM", "HOLLYWOOD", "CAT ST", "MAN MO", "PMQ", "CENTRAL", "SOHO", "MTR"]
 const RACE_STOP_ZONES = ["market", "harbour", "harbour", "market", "market", "heritage", "heritage", "heritage", "creative", "business", "nightlife", "business"]
-const RACE_STOP_POS = [Vector3(-173.08,3.242,-211.39),Vector3(-35.52,4.04,-221.94),Vector3(-572.87,4.053,-336.85),Vector3(-621.77,3.343,-216.23),Vector3(-244.05,6.053,-19.48),Vector3(-395.46,14.761,14.7),Vector3(-300.51,17.41,43.76),Vector3(-130.79,23.628,183.99),Vector3(131.54,35.193,302.64),Vector3(450.54,3.523,172.29),Vector3(278.66,9.359,186.78),Vector3(214.86,3.513,-20.58)]
-const RACE_STOP_CURBS = [Vector3(-174.07,2.9,-207.72),Vector3(-33.66,4.051,-225.25),Vector3(-573.16,4.117,-344.99),Vector3(-622.13,3.431,-212.45),Vector3(-245.29,5.639,-15.89),Vector3(-393.12,14.849,11.71),Vector3(-298.51,17.781,40.53),Vector3(-128.94,23.477,180.68),Vector3(134.53,34.541,300.31),Vector3(447.54,3.526,174.62),Vector3(276.86,8.339,190.12),Vector3(211.8,3.55,-15.72)]
-const RACE_STOP_TANGENTS = [Vector3(-0.96556,0,-0.26018),Vector3(0.87146,0,0.49047),Vector3(0.99937,0,-0.03558),Vector3(-0.99551,0,-0.09471),Vector3(-0.94483,0,-0.32756),Vector3(0.78801,0,0.61566),Vector3(0.85028,0,0.52633),Vector3(0.87253,0,0.48855),Vector3(0.61501,0,0.78852),Vector3(-0.61375,0,-0.7895),Vector3(-0.8798,0,-0.47533),Vector3(-0.84599,0,-0.53319)]
+const RACE_STOP_POS = [Vector3(-172.92,3.303,-213.22),Vector3(-35.94,4.168,-221.65),Vector3(-572.87,4.095,-336.85),Vector3(-621.83,3.564,-217.03),Vector3(-243.65,5.917,-19.56),Vector3(-395.11,14.835,14.17),Vector3(-298.73,17.527,45.21),Vector3(-130.53,23.684,184.5),Vector3(130.87,35.217,303.67),Vector3(452.3,3.495,170.75),Vector3(282.17,9.317,188.72),Vector3(215.26,3.596,-21.47)]
+const RACE_STOP_CURBS = [Vector3(-173.93,3.382,-209.5),Vector3(-34.67,4.313,-225.29),Vector3(-573.16,4.145,-344.99),Vector3(-622.2,3.747,-213.2),Vector3(-245.11,5.888,-16.0),Vector3(-392.6,14.933,11.25),Vector3(-297.2,18.061,41.67),Vector3(-128.78,23.723,181.07),Vector3(134.17,35.106,301.68),Vector3(449.24,3.643,173.09),Vector3(280.02,8.687,191.92),Vector3(213.2,3.747,-18.22)]
+const RACE_STOP_TANGENTS = [Vector3(-0.96547,0,-0.26053),Vector3(0.94368,0,0.33086),Vector3(0.99937,0,-0.03558),Vector3(-0.99538,0,-0.09602),Vector3(-0.92552,0,-0.3787),Vector3(0.75888,0,0.65123),Vector3(0.91798,0,0.39663),Vector3(0.89091,0,0.45419),Vector3(0.51681,0,0.8561),Vector3(-0.60656,0,-0.79504),Vector3(-0.82914,0,-0.55904),Vector3(-0.84456,0,-0.53546)]
 const RACE_STOP_COLORS = [Color("efb64b"),Color("5cd9dd"),Color("80c6ad"),Color("ea926d"),Color("e2b789"),Color("badd72"),Color("ed8fbd"),Color("d6da78"),Color("aa9fe3"),Color("ff9175"),Color("d98bcc"),Color("87b9e8")]
 # Kennedy Town -> Wan Chai, the union of the surveyed Lands Department sheets.
 const MAP_BOUNDS = Rect2(-2906,-475,5250,1800)
@@ -20,13 +20,14 @@ static var STOP_TANGENTS: Array = RACE_STOP_TANGENTS.duplicate()
 static var STOP_COLORS: Array = RACE_STOP_COLORS.duplicate()
 static var STOP_DISTRICTS: Array = []
 static var roam_set := false
-const SPAWN_POSITION = Vector3(-153.8577602511034,3.419546310929781,-205.85625248425907)
+const SPAWN_POSITION = Vector3(-153.8577602511034,3.364,-205.85625248425907)
 const SPAWN_HEADING = 1.3075915363005979
 
 static var _data: Dictionary = {}
 static var _segments: Array = []
 static var _graph: AStar3D
 static var _distance_cache: Dictionary = {}
+static var _nudge := PackedByteArray()
 static var _heights := PackedFloat32Array()
 static var _grid: Dictionary = {}
 const GRID_CELL := 40.0
@@ -176,6 +177,7 @@ static func route(from: Vector3, to: Vector3) -> Array[Vector3]:
 static func lane_route(from: Vector3, to: Vector3, offset: float = 2.6) -> Array[Vector3]:
 	var path := route(from,to)
 	var result: Array[Vector3] = []
+	var strays: Array[Vector3] = [] # points with no road of their own level
 	for i in path.size():
 		if i == path.size()-1:
 			result.append(to)
@@ -191,9 +193,83 @@ static func lane_route(from: Vector3, to: Vector3, offset: float = 2.6) -> Array
 		var miter := (left+next_left).normalized()
 		var lane_offset := minf(offset, float(_closest(path[i]).edge.width)*.5-1.55)
 		var p := path[i]+miter*minf(lane_offset/maxf(0.6,miter.dot(left)),lane_offset*1.5)
+		var stray := false
+		if not _closest(path[i]).edge.get("underpass",false):
+			var q := _on_this_level(p,path[i])
+			stray = q == Vector3.INF
+			if not stray: p=q
 		p.y=road_height(p)
+		# Two points moved onto the road can end up in the wrong order: never step backwards.
+		if i>0 and Vector2(p.x-result[-1].x,p.z-result[-1].z).dot(Vector2(incoming.x,incoming.z)+Vector2(outgoing.x,outgoing.z))<=0: continue
+		_along_road(result,p)
 		result.append(p)
+		if stray: strays.append(p)
+	_drop_strays(result,strays)
 	return result
+
+# The real road for a lane point, on the same level as its street line: the nearest carriageway may be a terrace or
+# a slip road above or below. The point's own place, then the line's; where neither is level (a line off the road on a
+# slope reads too high or low), the same again with more room. INF where there is none.
+const LEVEL_STEP := 1.5
+const LEVEL_STEP_LOOSE := 3.0
+
+static func _on_this_level(point: Vector3, line: Vector3) -> Vector3:
+	for step in [LEVEL_STEP,LEVEL_STEP_LOOSE]:
+		for from in [point,line]:
+			var q := on_real_road(Vector3(from.x,line.y,from.z))
+			if absf(road_height(q)-line.y) <= step and not _lost(q): return q
+	return Vector3.INF
+
+# No road at this post, or none near enough to move to (tools/city/lane_nudge.py).
+const LOST := -128
+
+static func _lost(point: Vector3) -> bool:
+	on_real_road(point) # loads the table
+	var terrain: Dictionary = map_data().terrain
+	var i := roundi((point.x-float(terrain.origin[0]))/float(terrain.step))
+	var j := roundi((point.z-float(terrain.origin[1]))/float(terrain.step))
+	if i < 0 or j < 0 or i >= int(terrain.nx) or j >= int(terrain.nz): return false
+	return _nudge.decode_s8((j*int(terrain.nx)+i)*2) == LOST
+
+# Lane points off the road, between two that are close together and on it, are left out.
+static func _drop_strays(lane: Array[Vector3], strays: Array[Vector3]) -> void:
+	var k := 1
+	while k < lane.size()-1:
+		var end := k
+		while end < lane.size()-1 and (lane[end] in strays or _lost(lane[end])): end += 1
+		if end > k and end < lane.size() and lane[k-1].distance_to(lane[end]) < 30.0:
+			for n in end-k: lane.remove_at(k)
+		k += 1
+
+# Between two lane points far apart, add those where the straight line would leave the real road.
+static func _along_road(lane: Array[Vector3], to: Vector3) -> void:
+	if lane.is_empty(): return
+	var from: Vector3 = lane[-1]
+	var parts := int(from.distance_to(to)/5.0)
+	for n in range(1,parts):
+		var p := from.lerp(to,float(n)/parts)
+		if absf(p.y-road_height(p)) > 1.5: continue # the underpass, or a bridge
+		var q := on_real_road(p)
+		if absf(road_height(q)-p.y) > LEVEL_STEP: continue # a road above or below this one
+		if Vector2(q.x-p.x,q.z-p.z).length() < .5: continue
+		q.y = road_height(q)
+		if (q-lane[-1]).dot(to-from) > 0 and (to-q).dot(to-from) > 0: lane.append(q)
+
+# Many street lines run beside the surveyed road. This moves a point to the nearest place where a bus fits on it
+# (tools/city/lane_nudge.py); points already there, or with no road close by, stay.
+static func on_real_road(point: Vector3) -> Vector3:
+	var terrain: Dictionary = map_data().terrain
+	if _nudge.is_empty(): _nudge = FileAccess.get_file_as_bytes("res://assets/map_data/lane_nudge.bin")
+	var step := float(terrain.step)
+	var i := roundi((point.x-float(terrain.origin[0]))/step)
+	var j := roundi((point.z-float(terrain.origin[1]))/step)
+	if i < 0 or j < 0 or i >= int(terrain.nx) or j >= int(terrain.nz): return point
+	var at := (j*int(terrain.nx)+i)*2
+	var dx := _nudge.decode_s8(at)
+	var dz := _nudge.decode_s8(at+1)
+	if dx == LOST: return point
+	if dx == 0 and dz == 0: return point
+	return Vector3(float(terrain.origin[0])+i*step+dx/16.0,point.y,float(terrain.origin[1])+j*step+dz/16.0)
 
 # Height of whatever is driven on at this point: the street, or the underpass
 # floor when the point (with a real height) is down in the underpass.
@@ -257,7 +333,7 @@ static func stop_distance(a: int,b: int) -> float:
 
 static func tram_routes() -> Array:
 	var points:Array[Vector3]=[]
-	for p in map_data().tram_route:points.append(vector(p))
+	for p in map_data().tram_route:points.append(Vector3(p[0],road_height(Vector3(p[0],0,p[2])),p[2]))
 	return [points]
 
 static func road_name_at(point: Vector3) -> String:

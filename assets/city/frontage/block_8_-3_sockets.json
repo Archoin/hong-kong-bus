@@ -1,0 +1,142 @@
+{
+ "block": "block_8_-3",
+ "sockets": [
+  {
+   "socket_id": "B344641652501063C0:S",
+   "building": "B344641652501063C0",
+   "origin": [
+    792.234,
+    3.978,
+    -173.429
+   ],
+   "axis": [
+    0.9543,
+    0.0,
+    0.29885
+   ],
+   "normal": [
+    -0.29885,
+    0.0,
+    0.9543
+   ],
+   "width": 18.618,
+   "bays": [
+    0.0,
+    4.654,
+    9.309,
+    13.963,
+    18.618
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.094,
+    4.082,
+    4.082,
+    3.978
+   ],
+   "shop_top": 8.823,
+   "kerb_dist": [
+    27.83,
+    27.89,
+    27.95,
+    28.01
+   ]
+  },
+  {
+   "socket_id": "B344641652501063C0:S2",
+   "building": "B344641652501063C0",
+   "origin": [
+    785.066,
+    3.906,
+    -175.674
+   ],
+   "axis": [
+    0.9543,
+    0.0,
+    0.29885
+   ],
+   "normal": [
+    -0.29885,
+    0.0,
+    0.9543
+   ],
+   "width": 3.015,
+   "bays": [
+    0.0,
+    3.015
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.906
+   ],
+   "shop_top": 8.823,
+   "kerb_dist": [
+    27.73
+   ]
+  },
+  {
+   "socket_id": "B344641652501063C0:S3",
+   "building": "B344641652501063C0",
+   "origin": [
+    785.141,
+    3.204,
+    -176.073
+   ],
+   "axis": [
+    0.91794,
+    0.0,
+    -0.39672
+   ],
+   "normal": [
+    0.39672,
+    0.0,
+    0.91794
+   ],
+   "width": 2.299,
+   "bays": [
+    0.0,
+    2.299
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.204
+   ],
+   "shop_top": 8.823,
+   "kerb_dist": [
+    29.0
+   ]
+  },
+  {
+   "socket_id": "B344641652501063C0:W",
+   "building": "B344641652501063C0",
+   "origin": [
+    813.109,
+    1.408,
+    -169.329
+   ],
+   "axis": [
+    0.48085,
+    0.0,
+    0.8768
+   ],
+   "normal": [
+    -0.8768,
+    0.0,
+    0.48085
+   ],
+   "width": 3.197,
+   "bays": [
+    0.0,
+    3.197
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    1.408
+   ],
+   "shop_top": 8.823,
+   "kerb_dist": [
+    29.23
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ surveyed trench to a metre:
   plan  (run after import_map.py): replaces the OSM ramp edges in district.json
         by two directional carriageways through the tunnel, flagged "underpass",
         and writes the cross-section plan to assets/map_data/underpass.json.
-  finish(graded, d) (called by grade_roads.py once the street surface is graded):
+  finish(graded, d) (called by road_heights.py once the street surface is known):
         fits the floor profile to the graded street at both ends, sets the
         underpass node heights and lists the height-grid posts the collider
         must leave open (build_city.gd builds the structure itself).
@@ -123,7 +123,6 @@ def plan():
     junction_nodes = sorted(rem_nodes & used_keep)
     free = sorted(rem_nodes - used_keep)
     assert len(junction_nodes) == 4, junction_nodes
-    d['junctions'] = [j for j in d.get('junctions', []) if j['node'] not in free]
 
     def nearest_junction(p):
         return min(junction_nodes, key=lambda n: math.hypot(nodes[n][0] - p[0], nodes[n][2] - p[1]))

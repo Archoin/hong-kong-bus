@@ -13,7 +13,7 @@ Examples:
   python3 tools/pv/render_pv.py --draft
 
   # Re-render only one shot after updating a building block, then re-stitch:
-  python3 tools/pv/render_pv.py --draft --shot=02_bus_stop_central_pier
+  python3 tools/pv/render_pv.py --draft --shot=04_bus_stop
 
   # Render final 1080p60 master PV (with optional custom trailer music):
   python3 tools/pv/render_pv.py --master --music=/path/to/track.wav
@@ -583,7 +583,7 @@ def main():
 
     if not args.assemble_only:
         cmd = [
-            GODOT_BIN, "--path", str(REPO_ROOT),
+            GODOT_BIN, "--fixed-fps", str(fps), "--path", str(REPO_ROOT),      # every frame the same time step, however busy the machine is
             "--script", "tools/pv/pv_director.gd", "--",
             f"--storyboard={args.storyboard}",
             f"--out-dir={out_dir}",

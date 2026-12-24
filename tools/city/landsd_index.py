@@ -19,7 +19,7 @@ import sys
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-SHEETS = ("11-SW-6D", "11-SW-7A", "11-SW-7B", "11-SW-7C", "11-SW-7D", "11-SW-8A", "11-SW-8B", "11-SW-8C", "11-SW-8D", "11-SW-9A", "11-SW-9C", "11-SW-9D", "11-SW-13B", "11-SW-14A", "11-SW-14B")
+SHEETS = ("11-SW-2D", "11-SW-6D", "11-SW-7A", "11-SW-7B", "11-SW-7C", "11-SW-7D", "11-SW-8A", "11-SW-8B", "11-SW-8C", "11-SW-8D", "11-SW-9A", "11-SW-9C", "11-SW-9D", "11-SW-13B", "11-SW-14A", "11-SW-14B")
 # HK1980 Grid (EPSG:2326): transverse Mercator, International 1924 ellipsoid.
 A, F = 6378388.0, 1 / 297.0
 E2 = 2 * F - F * F

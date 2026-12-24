@@ -1,0 +1,31 @@
+{
+ "block": "block_21_5",
+ "center": [
+  2150,
+  3.9090001583099365,
+  550
+ ],
+ "buildings": [
+  {
+   "id": "B357761576601063C0",
+   "style": "punched",
+   "wall": "#b7b9b4",
+   "colour_evidence": null,
+   "base": 54.74,
+   "top": 170.288,
+   "main_roof": 168.623,
+   "ground_min": 3.579,
+   "ground_max": 7.425,
+   "on_podium": true,
+   "storeys": 38,
+   "storey_h": 3.0,
+   "windows": 2893,
+   "survey_tris": 4841
+  }
+ ],
+ "triangles": {
+  "ShellRoof": 2663,
+  "ShellWall": 2274,
+  "ShellWindow_punched": 94
+ }
+}

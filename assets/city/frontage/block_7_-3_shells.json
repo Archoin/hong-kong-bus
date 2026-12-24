@@ -1,0 +1,32 @@
+{
+ "block": "block_7_-3",
+ "center": [
+  750,
+  1.2999992370605469,
+  -250
+ ],
+ "buildings": [
+  {
+   "id": "B343671655701063C0",
+   "style": "tenement",
+   "wall": "#b3aca6",
+   "colour_evidence": null,
+   "base": 1.208,
+   "top": 17.214,
+   "main_roof": 13.905,
+   "ground_min": 1.253,
+   "ground_max": 3.994,
+   "on_podium": false,
+   "storeys": 3,
+   "storey_h": 2.66,
+   "windows": 52,
+   "survey_tris": 1738
+  }
+ ],
+ "triangles": {
+  "ShellGround": 729,
+  "ShellRoof": 518,
+  "ShellWall": 767,
+  "ShellWindow_tenement": 70
+ }
+}

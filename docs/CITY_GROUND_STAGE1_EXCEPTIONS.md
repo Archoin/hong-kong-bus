@@ -8,6 +8,7 @@ Known gaps in the stage 1 ground, each with a reason and the task that owns it. 
 |---|---|---|---|
 | block_-8_5 | carriageway p95 0.259 m (limit 0.25) | Two neighbouring patches about 4 m across, near x -735, z 566-571, where the smoothed carriageway is 0.22 m above and 0.20 m below the survey. The survey has a short bump and dip that the smoothed road bridges; roads have no 0.4 m steps, so the smoothed road is the more plausible surface. Check with Street View (owner agreed 2026-12-21; first look in the stage 1 comparison report). | stage 3 |
 | block_0_11 | ground p95 0.110 m | The tile is almost all outside the survey: only 1 % of it can be judged, along the cliff at the edge of the data. Appeared when the survey was moved onto the pavement grid (2026-12-22). | T8 |
+| block_0_12 | ground p95 0.288 m | Steep hillside at the edge of the survey; only 1.2 % of the tile is flat enough to judge. Added with the 91 land tiles (2026-12-23). | T8 |
 | block_0_3 | footway p95 0.277 m (limit 0.25) | Six pavement stairs cover about a fifth of the pavement the check looks at. Flat steps and landings differ from the survey, which blurs steps into a slope. Pavement outside the stairs is at 0.11 m, well inside the limit. Largest differences: Chung Wo Lane (`block_-1_3` S02) and `block_0_3` S03, up to about 0.6 m where a landing falls elsewhere than in the survey. | none, accepted by reason |
 
 ## Tram: tramway stretches left as ground

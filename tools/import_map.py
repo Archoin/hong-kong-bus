@@ -244,6 +244,7 @@ for oid,t,ps in ways:
 # Shoreline from the surveyed terrain: for each x, the northernmost z where at
 # least 60 m of continuous ground (above harbour level) starts. Piers shorter than
 # that are excluded; the result is median-filtered across 80 m.
+# Roads dug below sea level look like sea here; tools/city/shoreline.py corrects them once the ground is built.
 _first=[]
 for x in range(BOUNDS[0],BOUNDS[2]+1,16):
  i=int(round((x-_TX0)/_TS));col=_TH[:,max(0,min(_TNX-1,i))]>WATER_LEVEL+0.45;found=BOUNDS[1]
@@ -394,10 +395,10 @@ spawn=[ax+left[0]*offset,0,az+left[1]*offset]
 spawn[1]=terrain(spawn[0],spawn[2])
 output={'curb_lines':curb_lines,'tram_route':tram_path,'source':'OpenStreetMap contributors, ODbL 1.0; downloaded 2026-11-14','projection':{'origin':ORIGIN,'scale':SCALE,'x_m_per_deg':XMET,'z_m_per_deg':ZMET},'bounds':list(BOUNDS),'nodes':verts3,'edges':edges,'buildings':buildings,'landmarks':landmarks,'coast':shore,'coastlines':coastlines,'flyovers':flyovers,'pedestrian':pedestrian,'stops':stops,'spawn':spawn,'spawn_heading':math.atan2(-spawn_tangent[0],-spawn_tangent[2]),'terrain':{'origin':[_TX0,_TZ0],'step':_TS,'nx':_TNX,'nz':_TNZ,'file':'res://assets/map_data/terrain_heights.bin','water_level':WATER_LEVEL,'attribution':'Lands Department 3D Visualisation Map terrain (surveyed), via DATA.GOV.HK'},'region':[list(c) for c in REGION.exterior.coords],'roam_stops':roam_stops}
 (ROOT/'docs/city_bay_failures.json').write_text(json.dumps(bay_failures,indent=2)+'\n')
-if street_fit:output['carriageway']=street_fit['carriageway'];output['junctions']=street_fit['junctions']
+if street_fit:output['carriageway']=street_fit['carriageway'] # the junction shapes stay in street_fit.json: 56 MB that nothing reads from here
 (ROOT/'assets/map_data/district.json').write_text(json.dumps(output,separators=(',',':')))
 (ROOT/'assets/map_data/terrain_heights.bin').write_bytes(_TH.astype('<f4').tobytes())
-# Ungraded survey; tools/city/grade_roads.py smooths the road corridors from it.
+# Ungraded survey; tools/city/road_heights.py puts the surveyed roads in.
 (ROOT/'tools/source/city/terrain_raw.bin').write_bytes(_TH.astype('<f4').tobytes())
 # Build-time grid for tools/city (export_blocks, headroom_cuts): same surveyed heights.
 (ROOT/'assets/map_data/height_grid.json').write_text(json.dumps({'origin':[_TX0,_TZ0],'step':_TS,'heights':[[round(float(v),3) for v in row] for row in _TH]},separators=(',',':')))

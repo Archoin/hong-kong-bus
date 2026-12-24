@@ -65,7 +65,7 @@ from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from survey_surface import DATUM, SurveyRaster  # noqa: E402
+from survey_surface import DATUM, SurveyRaster, street_shift  # noqa: E402
 from site_features import MATERIALS as SITE_MATERIALS, SiteFeatures  # noqa: E402
 from gap_fills import gap_fills  # noqa: E402
 from ground_facts import tile_rect  # noqa: E402
@@ -716,6 +716,7 @@ ROLE_STAIR = 60    # a stretch of footway built as a stair (StairPavement)
 ISLANDS = (13, 31, 32)
 RUNIN_RAMP = 1.0   # m from the carriageway edge over which a run-in rises by the kerb height
 # overlap priority (lower wins, then earlier in the file): carriageway-like, run-in, footway-like, lane
+GROUND_CELL = 4.0  # m: survey triangles with a longer edge are cut on this grid
 RANK = {1: 0, 8: 0, 23: 0, 7: 1, 2: 2, 3: 2, 5: 2, 9: 2, 24: 2, 13: 2, 31: 2, 32: 2, 6: 3}
 CODE_FILES = ("build_csdi_roads.py", "survey_surface.py", "site_features.py")
 FACTS_N, FACTS_RES = 201, 0.5      # nodes per side, metres between nodes
@@ -943,11 +944,16 @@ def tile_inputs(name: str, margin: float):
     return area, sites, feats
 
 
-def _survey_identity():
+def _survey_identity(area):
+    """The survey sheets that reach the area, with their file sizes: a new sheet elsewhere changes nothing here."""
     from landsd_index import SHEETS
+    from survey_surface import _sheet_polygon, survey_affine
+    A = survey_affine()
     raw = ROOT / "tools/map_source/landsd/raw"
     out = []
     for s in sorted(SHEETS):
+        if not Polygon(_sheet_polygon(s, A)).buffer(20.0).intersects(area):     # 20 m: a sheet's triangles overrun its edge a little
+            continue
         z = raw / f"{s}_GLTF0.zip"
         out.append([s, z.stat().st_size if z.exists() else None])
     return out
@@ -964,7 +970,7 @@ def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stai
     for fn in CODE_FILES:
         h.update(fn.encode() + (here / fn).read_bytes())
     h.update(json.dumps({"margin": margin, "kerb_height": kerb_height, "stair_grade": stair_grade,
-                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity(), "datum": DATUM}, sort_keys=True).encode())
+                         "kerb_dist_cap": KERB_DIST_CAP, "survey": _survey_identity(area), "datum": DATUM}, sort_keys=True).encode())
     window = unary_union([area.buffer(KERB_DIST_CAP)] + [b for _, b in sites])
     for i in store.query(window):
         h.update(store.raw_json(i))
@@ -974,6 +980,9 @@ def inputs_hash(name: str, margin: float = 40.0, kerb_height: float = 0.15, stai
     h.update(json.dumps(sorted((k, v) for k, v in paving_fixes().items() if k in here)).encode())
     for s in stair_regions(box(*tile_rect(name)).buffer(0.5)):
         h.update(json.dumps([s["file"].name, s["rec"]], sort_keys=True).encode() + s["poly"].wkb)
+    bx = tile_rect(name)
+    gx, gz = np.meshgrid(np.arange(bx[0] - margin, bx[2] + margin + 1), np.arange(bx[1] - margin, bx[3] + margin + 1))
+    h.update(np.round(street_shift(gx, gz) * 1000).astype(np.int16).tobytes())        # the street levelling (street_levels.py)
     d = json.loads((ROOT / "assets/map_data/district.json").read_text(encoding="utf-8"))
     h.update(json.dumps(d["tram_route"], sort_keys=True).encode())   # the tram fill follows this line
     if STREET_LAYOUT.exists():
@@ -1422,6 +1431,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
     meet = (hi[:, 0] >= g_rect[0]) & (lo[:, 0] <= g_rect[2]) & (hi[:, 1] >= g_rect[1]) & (lo[:, 1] <= g_rect[3])
     stri, sh = stri[meet], sh[meet]
     ns.survey_tris = len(stri)
+    lifted = (lambda x, z, y: y) if legacy else (lambda x, z, y: y + float(street_shift(x, z)))     # the street levelling
     tpoly = shapely.polygons(stri) if len(stri) else np.zeros(0, object)
 
     def minus_pavement(geoms):
@@ -1447,14 +1457,30 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
 
     if len(tpoly):
         rest, touched = minus_pavement(list(tpoly))
-        for k in np.nonzero(~touched)[0]:    # clear of the pavement: whole
-            ground.tri("survey_ground", *[(stri[k, i, 0], sh[k, i], stri[k, i, 1]) for i in range(3)])
+        # a large triangle moves with the street levelling only at its corners and would part from the pavement
+        # in between: it is cut on one grid for the whole city, so neighbours are cut at the same points
+        long_ = np.zeros(len(stri), bool) if legacy else np.linalg.norm(stri - np.roll(stri, 1, axis=1), axis=2).max(1) > GROUND_CELL
+        for k in np.nonzero(~touched & ~long_)[0]:    # clear of the pavement: whole
+            ground.tri("survey_ground", *[(stri[k, i, 0], lifted(stri[k, i, 0], stri[k, i, 1], sh[k, i]), stri[k, i, 1]) for i in range(3)])
         pieces, tag = [], []                 # meeting it: the triangle minus the pavement, on the triangle's plane
-        for k in np.nonzero(touched)[0]:
+        for k in np.nonzero(touched & ~long_)[0]:
             for q in _polys(rest[k]):
                 if q.area > 0.02:            # drop hairline slivers along pavement edges
                     pieces.append(q)
                     tag.append(int(k))
+        if long_.any():
+            c0 = np.floor(np.array(g_rect[:2]) / GROUND_CELL) - 1.5      # half a cell off the tile edges: a cut along an edge leaves pinholes
+            nc = np.ceil((np.array(g_rect[2:]) - g_rect[:2]) / GROUND_CELL).astype(int) + 4
+            CX, CZ = np.meshgrid((c0[0] + np.arange(nc[0])) * GROUND_CELL, (c0[1] + np.arange(nc[1])) * GROUND_CELL)
+            cells = shapely.box(CX.ravel(), CZ.ravel(), CX.ravel() + GROUND_CELL, CZ.ravel() + GROUND_CELL)
+            whole = [(int(k), q) for k in np.nonzero(long_)[0] for q in _polys(rest[k])]
+            ids, parts = np.array([k for k, _ in whole], int), np.array([q for _, q in whole], object)
+            ti, ci = shapely.STRtree(cells).query(parts, predicate="intersects")
+            for k, g in zip(ids[ti], shapely.intersection(parts[ti], cells[ci], grid_size=1e-6)):
+                for q in _polys(g):
+                    if q.area > (0.02 if touched[k] else 1e-5):
+                        pieces.append(q)
+                        tag.append(int(k))
         tris_xz, tag = _triangles(pieces, tag)
         for t, k in zip(tris_xz, tag):
             a, b, c = stri[k]
@@ -1465,7 +1491,7 @@ def _compute(name: str, margin: float, kerb_height: float, stair_grade: float, l
             for x, z in t:
                 l1 = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (z - a[1])) / den
                 l2 = ((b[0] - a[0]) * (z - a[1]) - (x - a[0]) * (b[1] - a[1])) / den
-                P3.append((x, float((1 - l1 - l2) * sh[k, 0] + l1 * sh[k, 1] + l2 * sh[k, 2]), z))
+                P3.append((x, lifted(x, z, float((1 - l1 - l2) * sh[k, 0] + l1 * sh[k, 1] + l2 * sh[k, 2])), z))
             ground.tri("survey_ground", *P3)
 
     # where the survey has no triangle (sea, beyond the sheets): the hole-filled raster on a 1 m grid,
@@ -1615,10 +1641,10 @@ def write_glb(path: Path, meshes: dict, colors: dict) -> int:
     views, accs, mats, mat_ix, mesh_docs, nodes = [], [], [], {}, [], []
     total = 0
 
-    def add(blob: bytes, target: int) -> int:
+    def add(blob: bytes, target: int, stride: int = 0) -> int:
         off = sum(len(c) for c in chunks)
-        chunks.append(blob)
-        views.append({"buffer": 0, "byteOffset": off, "byteLength": len(blob), "target": target})
+        chunks.append(blob + b"\0" * (-len(blob) % 4))
+        views.append({"buffer": 0, "byteOffset": off, "byteLength": len(blob), "target": target, **({"byteStride": stride} if stride else {})})
         return len(views) - 1
 
     for mname, by_mat in meshes.items():
@@ -1638,8 +1664,12 @@ def write_glb(path: Path, meshes: dict, colors: dict) -> int:
             a_pos = len(accs)
             accs.append({"bufferView": add(vp.tobytes(), 34962), "componentType": 5126, "count": len(vp), "type": "VEC3",
                          "min": [float(v) for v in vp.min(0)], "max": [float(v) for v in vp.max(0)]})
-            accs.append({"bufferView": add(vn.tobytes(), 34962), "componentType": 5126, "count": len(vn), "type": "VEC3"})
-            accs.append({"bufferView": add(idx.tobytes(), 34963), "componentType": 5125, "count": len(idx), "type": "SCALAR"})
+            n16 = np.zeros((len(vn), 4), np.int16)          # normals in 16 bits (KHR_mesh_quantization), 0.002 degrees; padded to 8 bytes
+            n16[:, :3] = np.rint(vn / np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-9) * 32767)
+            accs.append({"bufferView": add(n16.tobytes(), 34962, 8), "componentType": 5122, "normalized": True, "count": len(vn), "type": "VEC3"})
+            small = len(vp) < 65535
+            accs.append({"bufferView": add(idx.astype(np.uint16 if small else np.uint32).tobytes(), 34963),
+                         "componentType": 5123 if small else 5125, "count": len(idx), "type": "SCALAR"})
             prims.append({"attributes": {"POSITION": a_pos, "NORMAL": a_pos + 1}, "indices": a_pos + 2,
                           "material": mat_ix[m], "mode": 4})
         if prims:
@@ -1648,7 +1678,7 @@ def write_glb(path: Path, meshes: dict, colors: dict) -> int:
     blob = b"".join(chunks)
     blob += b"\0" * (-len(blob) % 4)
     doc = {"asset": {"version": "2.0", "generator": "tools/city/build_csdi_roads.py"},
-           "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": mesh_docs,
+           "extensionsUsed": ["KHR_mesh_quantization"], "scene": 0, "scenes": [{"nodes": list(range(len(nodes)))}], "nodes": nodes, "meshes": mesh_docs,
            "materials": mats, "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(blob)}]}
     js = json.dumps(doc, separators=(",", ":")).encode()
     js += b" " * (-len(js) % 4)

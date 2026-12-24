@@ -201,77 +201,18 @@ func required_tiles(route: Dictionary) -> Dictionary:
 				tiles[t] = true
 	return tiles
 
-# Same job as TerrainOverrideHelper.apply_survey_ground_tiles but for an arbitrary tile set.
+# The scene's own ground tiles (scripts/city_ground.gd) along the route.
 func load_ground_tiles(world: Node3D, wanted: Dictionary) -> Dictionary:
 	var loaded := {}
-	var segs: Array = []
-	var seen := {}
 	var road_meshes: Array = []
 	for ij in wanted.keys():
-		var tname := "block_%d_%d" % [ij.x, ij.y]
-		var glb_p := "%s/%s.glb" % [TerrainOverrideHelper.GROUND_DIR, tname]
-		if not ResourceLoader.exists(glb_p):
+		var holder := world.find_child("Ground_block_%d_%d" % [ij.x, ij.y], true, false)
+		if holder == null:
 			continue
-		var scene = load(glb_p)
-		if not (scene is PackedScene):
-			continue
-		var node: Node = scene.instantiate()
-		node.name = "Survey_ground_%s" % tname
-		world.add_child(node)
 		loaded[ij] = true
-		for mi in node.find_children("*", "MeshInstance3D", true, false):
-			if str(mi.name).begins_with("Roads"):
-				road_meshes.append(mi)
-		var meta_p := "%s/%s_meta.json" % [TerrainOverrideHelper.GROUND_DIR, tname]
-		if FileAccess.file_exists(meta_p):
-			var meta = JSON.parse_string(FileAccess.get_file_as_string(meta_p))
-			if typeof(meta) == TYPE_DICTIONARY and typeof(meta.get("street_kit_kerbs_hidden_xz")) == TYPE_ARRAY:
-				for sg in meta["street_kit_kerbs_hidden_xz"]:
-					var key := "%.3f,%.3f,%.3f,%.3f" % [float(sg[0]), float(sg[1]), float(sg[2]), float(sg[3])]
-					if not seen.has(key):
-						seen[key] = true
-						segs.append(sg)
-	var inset := TerrainOverrideHelper.INSET_M
-	var drop := TerrainOverrideHelper.DROP_M
-	var lowered := 0
-	for node in world.find_children("Surface_terrain*", "MeshInstance3D", true, false):
-		var mi := node as MeshInstance3D
-		if not (mi.mesh is ArrayMesh):
-			continue
-		var src: ArrayMesh = mi.mesh
-		var xf: Transform3D = mi.global_transform
-		var inv: Transform3D = xf.affine_inverse()
-		var out := ArrayMesh.new()
-		var changed := false
-		for s in src.get_surface_count():
-			var arrays: Array = src.surface_get_arrays(s)
-			var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-			for k in verts.size():
-				var w: Vector3 = xf * verts[k]
-				var ti := Vector2i(int(floor(w.x / 100.0)), int(floor(w.z / 100.0)))
-				if not loaded.has(ti):
-					continue
-				var fx := w.x - 100.0 * ti.x
-				var fz := w.z - 100.0 * ti.y
-				if (fx <= inset and not loaded.has(ti + Vector2i(-1, 0))) \
-						or (fx >= 100.0 - inset and not loaded.has(ti + Vector2i(1, 0))) \
-						or (fz <= inset and not loaded.has(ti + Vector2i(0, -1))) \
-						or (fz >= 100.0 - inset and not loaded.has(ti + Vector2i(0, 1))):
-					continue
-				w.y -= drop
-				verts[k] = inv * w
-				lowered += 1
-				changed = true
-			arrays[Mesh.ARRAY_VERTEX] = verts
-			out.add_surface_from_arrays(src.surface_get_primitive_type(s), arrays)
-			var mat := src.surface_get_material(s)
-			if mat != null:
-				out.surface_set_material(out.get_surface_count() - 1, mat)
-		if changed:
-			mi.mesh = out
-	print("SURVEY_GROUND_TILES loaded=%d (of %d wanted) grid_vertices_lowered=%d road_meshes=%d" % [loaded.size(), wanted.size(), lowered, road_meshes.size()])
-	if not segs.is_empty():
-		TerrainOverrideHelper.hide_street_kit_kerbs(world, segs)
+		if holder.has_node("Roads"):
+			road_meshes.append(holder.get_node("Roads"))
+	print("GROUND_TILES loaded=%d (of %d wanted) road_meshes=%d" % [loaded.size(), wanted.size(), road_meshes.size()])
 	# Exact collision on every "Roads" mesh, on a private layer, for the bus-height rays.
 	for mi in road_meshes:
 		var m: MeshInstance3D = mi

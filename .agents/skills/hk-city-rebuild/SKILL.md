@@ -19,6 +19,7 @@ description: >-
 The workflow comes from the block_-1_1 pilot (Queen's Road Central / Lok Ku Road, December 2026). That pilot turned up three faults, each with a different cause:
 
 - **The 2 m terrain grid smoothed a retaining wall and a stair into ramps.** Ground heights have to come from the survey itself, not from the averaged grid.
+- **Raw survey heights make lumpy streets.** Road and pavement need one shared, least-bent surface close to the survey (`tools/city/street_levels.py`). A wide blur is wrong: it smears tunnel ramps and walls into the street beside them.
 - **A building generator laid a pavement slab and kerb across a public stair.** It measured road distance from the old `district.json` road lines. Buildings must take their ground facts from the same ground the game shows.
 - **Street-kit kerbstones stood up inside the surveyed footway.** The kit follows the old road outline, and it is laid street by street, not block by block.
 
@@ -34,7 +35,7 @@ The ground does not stop at block boundaries, and buildings depend on the ground
 | Stairs, retaining walls, plazas the polygons leave out | Street View and the survey, recorded per site | `tools/source/city/csdi/<block>/site_features.json`, built by `tools/city/site_features.py` |
 | Road network, bus routes, stops | `assets/map_data/district.json` edges and stops | unchanged by this workflow |
 
-`assets/map_data/terrain_heights.bin` is a 2 m average of the survey, re-levelled along OSM roads by `grade_roads.py`. Don't use it for ground geometry or for building bases. It still feeds the game's driving height (`scripts/district.gd`, `drive_height`) until stage 1 regenerates it from the survey.
+`assets/map_data/terrain_heights.bin` is a 2 m copy of the ground tiles, written by `tools/city/road_heights.py`; beside a road it holds the road's height. Don't use it for ground geometry or for building bases. It feeds the game's driving height (`scripts/district.gd`, `road_height`). After rebuilding tiles run `road_heights.py`, `lane_nudge.py` and `tools/build_city.gd`, in that order.
 
 ## Stage 1: ground for the whole city
 

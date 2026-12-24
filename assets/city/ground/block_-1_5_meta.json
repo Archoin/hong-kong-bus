@@ -1,6 +1,6 @@
 {
   "tile": "block_-1_5",
-  "inputs_sha256": "94acc264fdb4d6146514fc08b26553111cbef81e2444bcdc4ea171af8c93ec0b",
+  "inputs_sha256": "e2a7cb3465e11c84e97c88be1e6906c824854e5a2770b6076ff3d9577e4b5d78",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     -100.0,
@@ -34,44 +34,44 @@
   "tram_fill_m2": 0,
   "tram_fill_source": "tram_route in assets/map_data/district.json, +-4.5 m, gaps between level-0 polygons that are road (build_csdi_roads.tram_fill)",
   "stair_polys": 2,
-  "flights": 7,
-  "risers": 69,
-  "retaining_wall_m": 133.6,
+  "flights": 6,
+  "risers": 67,
+  "retaining_wall_m": 106.1,
   "triangles": 9431,
   "triangles_by_material": {
     "cw_asphalt": 1204,
     "fw_clay_brick": 1508,
     "fw_stone_slab": 1260,
     "lane_concrete": 36,
-    "kerb_granite": 4659,
+    "kerb_granite": 4783,
     "stairs_granite": 91,
     "riser_shadow": 60,
-    "retaining_concrete": 613
+    "retaining_concrete": 489
   },
-  "ground_triangles": 10412,
-  "total_triangles": 19843,
-  "glb_bytes": 800960,
+  "ground_triangles": 14162,
+  "total_triangles": 23593,
+  "glb_bytes": 659884,
   "lanes": [
     {
       "pg_uid": "PG2880006I",
       "area_m2": 24.6,
       "walk_range_m": [
-        90.0,
-        92.82
+        90.02,
+        92.84
       ],
-      "cross_spread_m": 1.67,
+      "cross_spread_m": 1.66,
       "flights": [
         {
           "s_a": -5.224,
           "s_b": -4.474,
-          "y_a": 89.997,
-          "y_b": 90.417,
+          "y_a": 90.016,
+          "y_b": 90.443,
           "risers": 3,
-          "riser_m": 0.14,
+          "riser_m": 0.142,
           "riser_s": [
-            -5.168,
-            -4.918,
-            -4.668
+            -5.167,
+            -4.917,
+            -4.667
           ],
           "min_going_m": 0.25,
           "too_steep": false
@@ -79,10 +79,10 @@
         {
           "s_a": -0.224,
           "s_b": 2.026,
-          "y_a": 90.527,
-          "y_b": 92.539,
+          "y_a": 90.525,
+          "y_b": 92.521,
           "risers": 12,
-          "riser_m": 0.168,
+          "riser_m": 0.166,
           "riser_s": [
             -0.13,
             0.057,
@@ -99,20 +99,6 @@
           ],
           "min_going_m": 0.188,
           "too_steep": true
-        },
-        {
-          "s_a": 5.776,
-          "s_b": 6.526,
-          "y_a": 92.822,
-          "y_b": 92.553,
-          "risers": 2,
-          "riser_m": 0.134,
-          "riser_s": [
-            5.934,
-            6.184
-          ],
-          "min_going_m": 0.25,
-          "too_steep": false
         }
       ]
     },
@@ -120,18 +106,18 @@
       "pg_uid": "PG2880005I",
       "area_m2": 35.9,
       "walk_range_m": [
-        83.04,
-        90.99
+        83.08,
+        90.97
       ],
-      "cross_spread_m": 1.2,
+      "cross_spread_m": 1.21,
       "flights": [
         {
           "s_a": -7.175,
           "s_b": -4.925,
-          "y_a": 83.039,
-          "y_b": 85.568,
+          "y_a": 83.078,
+          "y_b": 85.588,
           "risers": 15,
-          "riser_m": 0.169,
+          "riser_m": 0.167,
           "riser_s": [
             -7.108,
             -6.958,
@@ -155,10 +141,10 @@
         {
           "s_a": -0.675,
           "s_b": -0.175,
-          "y_a": 85.3,
-          "y_b": 84.764,
+          "y_a": 85.291,
+          "y_b": 84.756,
           "risers": 3,
-          "riser_m": 0.179,
+          "riser_m": 0.178,
           "riser_s": [
             -0.592,
             -0.425,
@@ -170,10 +156,10 @@
         {
           "s_a": 0.325,
           "s_b": 5.825,
-          "y_a": 85.214,
-          "y_b": 88.396,
+          "y_a": 85.207,
+          "y_b": 88.395,
           "risers": 19,
-          "riser_m": 0.167,
+          "riser_m": 0.168,
           "riser_s": [
             0.613,
             0.863,
@@ -201,28 +187,28 @@
         {
           "s_a": 6.325,
           "s_b": 12.075,
-          "y_a": 88.396,
-          "y_b": 90.848,
+          "y_a": 88.395,
+          "y_b": 90.824,
           "risers": 15,
-          "riser_m": 0.163,
+          "riser_m": 0.162,
           "riser_s": [
-            6.553,
-            6.855,
-            7.161,
-            7.434,
-            7.707,
-            7.978,
-            8.31,
-            8.871,
-            9.518,
-            10.004,
-            10.271,
-            10.558,
-            10.891,
-            11.158,
-            11.511
+            6.562,
+            6.858,
+            7.163,
+            7.433,
+            7.706,
+            7.976,
+            8.303,
+            8.87,
+            9.516,
+            10.002,
+            10.267,
+            10.556,
+            10.893,
+            11.153,
+            11.506
           ],
-          "min_going_m": 0.266,
+          "min_going_m": 0.26,
           "too_steep": false
         }
       ]

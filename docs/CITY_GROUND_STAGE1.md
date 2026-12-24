@@ -13,7 +13,9 @@ The tile plan, `tools/source/city/ground_tiles.json`, lists every tile that hold
 - whether the survey sheets cover it;
 - its CSDI polygon count.
 
-There are about 585 tiles.
+There are 690 tiles: 682 in the map, and 8 by hand (`SHORE` in `ground_tiles.py`, 2026-12-24) for the park shore just north of it, which only sheet `11-SW-2D` covers. Those 8 are there to be seen; the bus cannot drive on them. The survey also draws the sea, flat at 1.3 m and just above our water; `pbr_surface.gdshader` pushes it under the water north of the shoreline. Since 2026-12-23 the plan also holds every tile with at least 100 m² of land inside the map (91 tiles more), because the old land under them is gone.
+
+The harbour water ends on the shoreline in `district.json` ("coast"). `import_map.py` finds it from ground height, which mistakes a road below sea level for sea, so `tools/city/shoreline.py` corrects it after `build_ground.py` (in `build.sh`). It leaves changes under 8 m alone.
 
 ## Inputs
 
@@ -29,6 +31,7 @@ There are about 585 tiles.
 **Ground meshes,** `assets/city/ground/<tile>.glb` (Git LFS):
 - Mesh `Roads` uses the current `build_csdi_roads.py` materials. Mesh `Ground` uses `survey_ground`.
 - Positions are world game coordinates in metres, Y up.
+- Normals are packed in 16 bits (`KHR_mesh_quantization`, 8 bytes each) and indices in 16 bits where they fit. Positions stay 32-bit floats. This saves about a quarter of the file; `accessor()` in `patch_street_props.py` refuses packed normals.
 - Clipped to the tile square: no vertex lies more than 1 cm outside it.
 - Everything is computed over the tile plus a margin, then clipped, so neighbouring tiles agree at their shared edge.
 - Budget per tile: about 80,000 triangles and 3 MB. A tile over budget is reported, not decimated without review.
@@ -57,7 +60,7 @@ There are about 585 tiles.
 | `coverage` | The road mesh's top surface covers ≥ 99 % of the level-0 carriageway, footway and lane polygon area inside the tile, where the survey has data. Pavement without survey is counted separately for T4. No bare patch of 1 m² or more; patches that are only too steep to walk are listed as `largest_steep_patch_m2`. |
 | `stairs` | Steps on pavements stand only where `tools/source/city/stairs/` says "stairs", every recorded stair is there and climbs at least 60 % of the surveyed rise, steps are 0.10 to 0.20 m high and at least 0.25 m deep, no stair drops between two flights, and a mapped flight or a landing seen in the photo is built as recorded. |
 | `overlap` | The ground mesh covers ≤ 0.5 % of that polygon area: the ground never shows through a road. |
-| `survey` | Where the survey has data: the ground mesh is within 0.10 m of the survey at the 95th percentile. Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile, measured only where the survey is not steep (slope ≤ 0.5, 1 m clear of steeper survey): along walls and embankments the survey draws the face slightly inside the pavement outline, so a correct road-level surface reads metres off there. The ground's median offset is within 0.02 m and each road surface's within 0.05 m (smoothing shifts crowned and curving roads by a few cm). A road surface is judged only on at least 25 m² of flat survey. |
+| `survey` | "The survey" here is the survey plus the street levelling below. Where the survey has data: the ground mesh is within 0.10 m of the survey at the 95th percentile. Carriageway and footway tops are within 0.25 m of the survey plus lift and kerb at the 95th percentile, measured only where the survey is not steep (slope ≤ 0.5, 1 m clear of steeper survey): along walls and embankments the survey draws the face slightly inside the pavement outline, so a correct road-level surface reads metres off there. The ground's median offset is within 0.02 m and each road surface's within 0.05 m (smoothing shifts crowned and curving roads by a few cm). A road surface is judged only on at least 25 m² of flat survey. |
 | `seams` | Along every edge shared by two built tiles, sampled every 0.5 m on the edge itself: the top surfaces differ by ≤ 0.02 m at the 99th percentile, and neither tile has a hole the other doesn't. A step passes only where a vertical face (riser, wall, kerb) stands on the edge and spans it. |
 | `facts` | At 2,000 random facts nodes per tile, ≥ 98 % have `height` within 0.02 m of the meshes' top surface, and ≥ 98 % have a `cls` that matches the polygon under the node (stairs and site features may replace lane or footway, and site features may stand where no polygon was mapped; nodes within 0.5 m of a polygon edge are not judged). |
 | `budget` | Triangles ≤ 80,000 and file size ≤ 3 MB per tile. This is a warning, not a failure. |
@@ -68,6 +71,8 @@ Run it with `.venv-city/bin/python tools/city/check_ground.py --tiles all` (or a
 ## Known gap: pavements (2026-12-22)
 
 A pavement (`FEAT_TYPE` 2, 3, 9, 24) is built as a stair only where `tools/source/city/stairs/<block>.json` says so; the whole city has been answered (2026-12-23), see [hk-stair-pavements](../.agents/skills/hk-stair-pavements/SKILL.md). Where the official map leaves a pavement open, `tools/source/city/pavement_gaps.json` says what a photo shows there; the builder fills only `pavement` (as `FEAT_TYPE` 2) and `car entrance` (as 7), and `check_ground.py` judges the same shapes ([pavement_gaps.py](../tools/city/pavement_gaps.py)). 26 gaps are answered, 226 are not. Some pavements are still too narrow. See the [TODO list](../TODO.md#pavements).
+
+**Streets are levelled (owner, 2026-12-24).** The survey's height points ripple by 5 to 30 cm over a few metres, so streets looked lumpier than in photos. `tools/city/street_levels.py` runs before `build_ground.py` and fits road and pavement together with the least bent surface that stays within 0.20 m of the survey (0.30 m on gentle open ground). Slopes stay. It does not bend across walls and steps, and stairs, stepped lanes and steep ground keep the survey. `SurveyRaster` adds the result to every height it reads; `level=False` gives the survey itself. After a change to it, rebuild the ground, the road markings, the driving heights and the building shells.
 
 The survey ground, the pavements, the road markings and the buildings lie on one grid since 2026-12-22. The map conversion in `landsd_index.py` is rounded and puts survey data 0.91 m west and 0.19 m north of the exact place; `DATUM` in `tools/city/placements.py` holds the difference, `survey_affine` in `tools/city/survey_surface.py` corrects the ground and `placements.manifest` the buildings. Never read the survey ground another way. The old `--legacy` files of block_-1_1 keep the old grid.
 
@@ -83,9 +88,9 @@ Sonnet subagents take the tasks marked **agent**. The reviewer reads each diff, 
 | T4 | Survey gaps and spikes where LandsD sheets meet; tiles without survey cover. | reviewer | `survey` and `seams` pass at sheet edges, or each exception is recorded. |
 | T5 | Fix the failures from T3 that are algorithm bugs. | reviewer, may hand clear cases back to an agent | All checks pass, or each remaining exception is recorded in `docs/CITY_GROUND_STAGE1_EXCEPTIONS.md` with a reason. |
 | T6 | Point `terrain_override_helper.gd`, `capture_matched_streetview.gd` and `record_focus_orbit.gd` at `assets/city/ground/` (the focus tile and its neighbours). | agent | A matched capture of block_-1_1 is unchanged by eye; its orbit shows the neighbouring tiles. |
-| T7 | Driving heights from the facts file; the street-fit gates. | reviewer | `validate_street_fit.py` gates hold, and a drive along the route feels right. |
+| T7 | **Done 2026-12-23** (`road_heights.py`, `lane_nudge.py`, `tests/test_drive_route.gd`). Driving heights from the facts file; the street-fit gates. | reviewer | `validate_street_fit.py` gates hold, and a drive along the route feels right. |
 | T8 | Street kit kerbs and furniture sites from the CSDI edges. | reviewer | No kit kerb lies more than 0.3 m from a CSDI carriageway edge. |
-| T9 | Retire the old ground and hacks (see the guide, stage 1 step 6); add the CSDI licence entry after the owner confirms its terms. | agent, after T7 and T8 | `./tests/run_checks.sh` passes. |
+| T9 | **Old ground removed 2026-12-23.** Retire the old ground and hacks (see the guide, stage 1 step 6); add the CSDI licence entry after the owner confirms its terms. | agent, after T7 and T8 | `./tests/run_checks.sh` passes. |
 
 ## Rules for every task
 

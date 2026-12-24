@@ -1,0 +1,972 @@
+{
+ "block": "block_-9_-5",
+ "evidence": {
+  "P1": {
+   "source": "Wikimedia Commons, File:Sun Yat Sen Memorial Park Sports Centre 5950.JPG",
+   "author": "T1NH0",
+   "date": "2011-07-01",
+   "licence": "CC BY-SA 3.0",
+   "supports": "whole south front from the west, parts and their colours"
+  },
+  "P2": {
+   "source": "Wikimedia Commons, File:Sun Yat Sen Memorial Park Sports Centre.jpg",
+   "author": "Exploringlife",
+   "date": "2015-07-14",
+   "licence": "CC BY-SA 4.0",
+   "supports": "whole harbour (north) front, both stair towers, window strip"
+  },
+  "P3": {
+   "source": "Wikimedia Commons, File:HK KMBus 968 Tour view … Sun Yat Sen Memorial Park Sports Centre Sept 2016 DSC.jpg",
+   "author": "Waisihal Lauiwmg Kami",
+   "date": "2016-09-05",
+   "licence": "CC BY-SA 4.0",
+   "supports": "south front close up: side wing, stair, window strips, column colours"
+  },
+  "P4": {
+   "source": "Wikimedia Commons, File:HK SYP Sai Ying Pun … Sun Yat Sen Memorial Park Sports Centre January 2022 Px3.jpg",
+   "author": "GUANKWUZEAKIM",
+   "date": "2022-01-08",
+   "licence": "CC BY-SA 4.0",
+   "supports": "entrance: white columns, brown wall, glass hall with yellow-green posts, grey drum"
+  },
+  "P5": {
+   "source": "Wikimedia Commons, File:HK SYP … Sun Yat Sen Memorial Park Sport Centre facade March 2020 SS2 01.jpg",
+   "author": "Heaifieuy Linajo",
+   "date": "2020-03-27",
+   "licence": "CC BY-SA 4.0",
+   "supports": "whole south front from the east, west stair bay"
+  },
+  "A1": {
+   "source": "Lands Department 3D Visualisation Map, aerial photo on the terrain of sheet 11-SW-2D",
+   "author": "Lands Department",
+   "date": "not stated; sheet of November 2026",
+   "licence": "free use with credit",
+   "supports": "roof parts and their colours, evened out for the photo's pink cast"
+  }
+ },
+ "buildings": {
+  "B328281680801063C0": {
+   "landmark": true,
+   "style": "punched",
+   "windows": false,
+   "wall": "#dcd9d3",
+   "ground": "#8d8c89",
+   "roof_colour": "#a5a49f",
+   "axis_deg": -1.964,
+   "open_as_surveyed": true,
+   "evidence": "P1 to P5",
+   "zones": [
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      12.200000000000001,
+      13.899999999999999,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      10.0,
+      11.7,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      7.7,
+      9.399999999999999,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      5.1,
+      6.8,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -7.2,
+      -5.6,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -9.799999999999999,
+      -8.100000000000001,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -12.2,
+      -10.4,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -14.2,
+      -12.5,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale green metal sheets",
+     "box": [
+      -44.8,
+      25.0,
+      -19.6,
+      19.4,
+      20.9,
+      22.65
+     ],
+     "faces": "flat",
+     "colour": "#a6bf95",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: concrete deck beside the green roof",
+     "box": [
+      25.0,
+      33.2,
+      -20.7,
+      20.3,
+      23.3,
+      23.6
+     ],
+     "faces": "flat",
+     "colour": "#b3aba4",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: middle plant room",
+     "box": [
+      35.7,
+      41.5,
+      -9.7,
+      0.1,
+      23.3,
+      23.6
+     ],
+     "faces": "flat",
+     "colour": "#bdbbbb",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: machine tops",
+     "box": [
+      36.0,
+      40.0,
+      -19.5,
+      18.7,
+      22.6,
+      23.2
+     ],
+     "faces": "flat",
+     "colour": "#a8a29e",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: floor of the machine yard",
+     "box": [
+      30.9,
+      41.6,
+      -20.7,
+      20.4,
+      19.6,
+      20.0
+     ],
+     "faces": "flat",
+     "colour": "#8f8177",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "white band under the roof",
+     "box": [
+      -46.5,
+      42.6,
+      -22,
+      22,
+      18.35,
+      24.2
+     ],
+     "colour": "#d2cfca",
+     "photo": [
+      "P1",
+      "P2",
+      "P3",
+      "P5"
+     ]
+    },
+    {
+     "part": "window strip under the band",
+     "box": [
+      -44.6,
+      41.6,
+      -20.25,
+      -19.2,
+      16.45,
+      17.65
+     ],
+     "faces": "s",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 1.1
+     },
+     "photo": [
+      "P1",
+      "P3",
+      "P4",
+      "P5"
+     ]
+    },
+    {
+     "part": "window strip under the band",
+     "box": [
+      -44.6,
+      41.6,
+      18.9,
+      20.25,
+      16.45,
+      17.65
+     ],
+     "faces": "n",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 1.1
+     },
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "window strip under the band",
+     "box": [
+      -44.2,
+      -43.0,
+      -20,
+      20,
+      16.45,
+      17.65
+     ],
+     "faces": "w",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 1.1
+     },
+     "photo": []
+    },
+    {
+     "part": "window strip under the band",
+     "box": [
+      39.0,
+      41.2,
+      -20.3,
+      19.7,
+      16.45,
+      17.65
+     ],
+     "faces": "e",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 1.1
+     },
+     "photo": []
+    },
+    {
+     "part": "side wing windows",
+     "box": [
+      6.0,
+      17.5,
+      -24.55,
+      -24.2,
+      6.5,
+      11.7
+     ],
+     "faces": "s",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.74,
+      "row": 0.8
+     },
+     "photo": [
+      "P1",
+      "P3",
+      "P4",
+      "P5"
+     ]
+    },
+    {
+     "part": "side wing windows",
+     "box": [
+      6.0,
+      17.5,
+      23.6,
+      24.0,
+      6.5,
+      11.7
+     ],
+     "faces": "n",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.74,
+      "row": 0.8
+     },
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "side wings",
+     "box": [
+      4.4,
+      19.3,
+      -25,
+      -20.9,
+      4.9,
+      13.4
+     ],
+     "colour": "#dcd9d3",
+     "photo": [
+      "P1",
+      "P3",
+      "P4",
+      "P5"
+     ]
+    },
+    {
+     "part": "side wings",
+     "box": [
+      4.4,
+      19.3,
+      20.9,
+      25,
+      4.9,
+      13.4
+     ],
+     "colour": "#dcd9d3",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "stair towers, brown brick",
+     "box": [
+      20.3,
+      24.0,
+      -23.3,
+      -20.0,
+      0,
+      19
+     ],
+     "faces": "nsew",
+     "colour": "#8c7660",
+     "photo": [
+      "P1",
+      "P3",
+      "P4"
+     ]
+    },
+    {
+     "part": "stair towers, brown brick",
+     "box": [
+      20.3,
+      24.0,
+      20.0,
+      23.0,
+      0,
+      19
+     ],
+     "faces": "nsew",
+     "colour": "#8c7660",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "stair towers, brown brick",
+     "box": [
+      -33.6,
+      -30.1,
+      -23.3,
+      -20.0,
+      0,
+      13
+     ],
+     "faces": "nsew",
+     "colour": "#8c7660",
+     "photo": [
+      "P5"
+     ]
+    },
+    {
+     "part": "stair towers, brown brick",
+     "box": [
+      -33.6,
+      -30.1,
+      20.0,
+      23.0,
+      0,
+      13
+     ],
+     "faces": "nsew",
+     "colour": "#8c7660",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "white columns of the entrance",
+     "box": [
+      24.2,
+      40,
+      -21.3,
+      -19.4,
+      0,
+      18.4
+     ],
+     "faces": "s",
+     "colour": "#e3e2de",
+     "photo": [
+      "P1",
+      "P3",
+      "P4"
+     ]
+    },
+    {
+     "part": "white columns of the entrance",
+     "box": [
+      24.2,
+      25.7,
+      -21.3,
+      -20.55,
+      0,
+      18.4
+     ],
+     "colour": "#e3e2de",
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "white columns of the entrance",
+     "box": [
+      31.2,
+      32.5,
+      -21.3,
+      -19.4,
+      0,
+      18.4
+     ],
+     "colour": "#e3e2de",
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "white columns of the entrance",
+     "box": [
+      37.8,
+      39.3,
+      -21.3,
+      -19.4,
+      0,
+      18.4
+     ],
+     "colour": "#e3e2de",
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "grey columns",
+     "box": [
+      -46,
+      41,
+      -21.25,
+      -20.85,
+      0,
+      18.4
+     ],
+     "faces": "s",
+     "colour": "#8b8d91",
+     "photo": [
+      "P1",
+      "P3",
+      "P5"
+     ]
+    },
+    {
+     "part": "grey columns",
+     "box": [
+      -46,
+      41,
+      20.3,
+      20.85,
+      0,
+      18.4
+     ],
+     "faces": "n",
+     "colour": "#8b8d91",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "grey columns, sides",
+     "box": [
+      -46,
+      24.2,
+      -21.25,
+      -20.0,
+      0,
+      18.4
+     ],
+     "faces": "ew",
+     "colour": "#8b8d91",
+     "photo": [
+      "P1",
+      "P3"
+     ]
+    },
+    {
+     "part": "grey columns, sides",
+     "box": [
+      -46,
+      41,
+      19.0,
+      20.85,
+      0,
+      18.4
+     ],
+     "faces": "ew",
+     "colour": "#8b8d91",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "grey columns, west",
+     "box": [
+      -45.35,
+      -42,
+      -18,
+      18,
+      0,
+      18.4
+     ],
+     "colour": "#8b8d91",
+     "photo": []
+    },
+    {
+     "part": "brown wall behind the stairs",
+     "box": [
+      18.2,
+      25.0,
+      -20.3,
+      -19.4,
+      4.5,
+      17.7
+     ],
+     "faces": "s",
+     "colour": "#8c7660",
+     "photo": [
+      "P1",
+      "P3"
+     ]
+    },
+    {
+     "part": "brown wall behind the stairs",
+     "box": [
+      18.2,
+      25.0,
+      18.9,
+      20.3,
+      4.5,
+      17.7
+     ],
+     "faces": "n",
+     "colour": "#8c7660",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "brown wall behind the stairs",
+     "box": [
+      -35.2,
+      -28.0,
+      -20.3,
+      -19.4,
+      4.5,
+      16.45
+     ],
+     "faces": "s",
+     "colour": "#8c7660",
+     "photo": [
+      "P5"
+     ]
+    },
+    {
+     "part": "brown wall behind the stairs",
+     "box": [
+      -35.2,
+      -28.0,
+      18.9,
+      20.3,
+      4.5,
+      16.45
+     ],
+     "faces": "n",
+     "colour": "#8c7660",
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "glass hall front",
+     "box": [
+      28.0,
+      41.5,
+      -14,
+      -6.2,
+      0,
+      10
+     ],
+     "faces": "s",
+     "colour": "#c8c67e",
+     "glass": {
+      "style": "hall",
+      "bay": 1.6,
+      "row": 4.2
+     },
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "glass hall front",
+     "box": [
+      28.0,
+      36.0,
+      -14,
+      -6.2,
+      0,
+      10
+     ],
+     "faces": "e",
+     "colour": "#c8c67e",
+     "glass": {
+      "style": "hall",
+      "bay": 1.6,
+      "row": 4.2
+     },
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "glass hall front",
+     "box": [
+      25.4,
+      28.7,
+      -14,
+      -13,
+      0,
+      10
+     ],
+     "faces": "s",
+     "colour": "#c8c67e",
+     "glass": {
+      "style": "hall",
+      "bay": 1.6,
+      "row": 4.2
+     },
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "glass hall front, harbour side",
+     "box": [
+      25.4,
+      35.8,
+      6.0,
+      6.6,
+      0,
+      15.8
+     ],
+     "faces": "n",
+     "colour": "#c8c67e",
+     "glass": {
+      "style": "hall",
+      "bay": 1.6,
+      "row": 4.2
+     },
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "brown wall beside the entrance, two windows over the side door",
+     "box": [
+      25.3,
+      25.7,
+      -19.75,
+      -13.3,
+      0,
+      12
+     ],
+     "faces": "e",
+     "colour": "#8c7660",
+     "glass": {
+      "style": "strip",
+      "bay": 1.15,
+      "row": 0.98,
+      "at": [
+       [
+        -19.55,
+        -17.3,
+        6.35,
+        8.3
+       ],
+       [
+        -19.55,
+        -17.3,
+        9.6,
+        11.55
+       ]
+      ]
+     },
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "brown wall beside the entrance",
+     "box": [
+      25.3,
+      25.7,
+      -21.2,
+      20.7,
+      0,
+      14.4
+     ],
+     "faces": "e",
+     "colour": "#8c7660",
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "window strip above the car park",
+     "box": [
+      -28.2,
+      5.0,
+      -20.0,
+      -18.0,
+      3.9,
+      4.9
+     ],
+     "faces": "s",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 0.8
+     },
+     "photo": [
+      "P3"
+     ]
+    },
+    {
+     "part": "window strip above the car park",
+     "box": [
+      -28.8,
+      7.0,
+      17.8,
+      19.2,
+      3.9,
+      5.5
+     ],
+     "faces": "n",
+     "colour": "#5d5f63",
+     "glass": {
+      "style": "strip",
+      "bay": 0.95,
+      "row": 0.8
+     },
+     "photo": [
+      "P2"
+     ]
+    },
+    {
+     "part": "grey drums",
+     "box": [
+      35.6,
+      45,
+      -10.5,
+      8.5,
+      0,
+      18.4
+     ],
+     "faces": "nsew",
+     "colour": "#85878b",
+     "photo": [
+      "P1",
+      "P4"
+     ]
+    },
+    {
+     "part": "recessed ground floor, in shade",
+     "box": [
+      -46,
+      25.6,
+      -19.95,
+      19.0,
+      0,
+      5.6
+     ],
+     "faces": "nsew",
+     "colour": "#8d8c89",
+     "photo": [
+      "P4"
+     ]
+    },
+    {
+     "part": "undersides and landings",
+     "box": [
+      -46,
+      42,
+      -25.5,
+      25.5,
+      0.3,
+      18.45
+     ],
+     "faces": "flat",
+     "colour": "#c4c2bd",
+     "photo": [
+      "P1",
+      "P4"
+     ]
+    },
+    {
+     "part": "white panels, stair parapets and link bridge",
+     "box": [
+      -60,
+      60,
+      -30,
+      30,
+      0,
+      18.5
+     ],
+     "faces": "nsew",
+     "colour": "#dcd9d3",
+     "photo": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+     ]
+    }
+   ]
+  }
+ },
+ "uncertain": [
+  "West end: no photo; the survey has the same strip and columns, so it gets the colours of the long sides.",
+  "Harbour side of the entrance hall: P2 shows it dark, in shade, behind the columns; glass is the likely reading.",
+  "Pane widths are counted from photos taken at an angle; good to about 15 cm."
+ ],
+ "uncertain_windows": "The two windows are placed from P4: the side door below them is in the survey and fixes their edges; heights are good to about 20 cm.",
+ "departures": [
+  "The name sign and round logo on the white band are left off until the sign design phase.",
+  "Pane layout is drawn by the shared window shader, not modelled."
+ ]
+}

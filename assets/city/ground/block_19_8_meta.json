@@ -1,6 +1,6 @@
 {
   "tile": "block_19_8",
-  "inputs_sha256": "2872f91779a84c152d112eff697664c74a43d08d799a5b9cc4b93cc79ac1ebd2",
+  "inputs_sha256": "8a82bf6fe3ed9ed8714984944a166db291cb8ae451a69fa02d7a4fcc7e616cbd",
   "source": "HyD CSDI pavement polygons + Lands Department TERRAIN(TB) survey TIN (rasterised 0.25 m)",
   "tile_rect_xz": [
     1900.0,
@@ -28,7 +28,7 @@
   "stair_grade_threshold": 0.2,
   "polygons": {
     "carriageway": 15,
-    "footway": 24,
+    "footway": 28,
     "lane": 5
   },
   "tram_fill_m2": 0,
@@ -37,67 +37,67 @@
   "flights": 0,
   "risers": 0,
   "retaining_wall_m": 0.0,
-  "triangles": 16663,
+  "triangles": 18137,
   "triangles_by_material": {
     "cw_asphalt": 3144,
-    "fw_clay_brick": 3924,
+    "fw_clay_brick": 4508,
     "fw_stone_slab": 583,
     "fw_concrete": 243,
     "lane_concrete": 433,
-    "kerb_granite": 8336
+    "kerb_granite": 9226
   },
-  "ground_triangles": 2808,
-  "total_triangles": 19471,
-  "glb_bytes": 710084,
+  "ground_triangles": 5434,
+  "total_triangles": 23570,
+  "glb_bytes": 618432,
   "lanes": [
     {
       "pg_uid": "PG2760002I",
       "area_m2": 17.3,
       "walk_range_m": [
-        3.9,
-        3.9
+        3.82,
+        4.02
       ],
-      "cross_spread_m": 0.09,
+      "cross_spread_m": 0.03,
       "flights": []
     },
     {
       "pg_uid": "PG2760044I",
       "area_m2": 25.5,
       "walk_range_m": [
-        3.18,
-        3.37
+        3.15,
+        3.24
       ],
-      "cross_spread_m": 0.11,
+      "cross_spread_m": 0.05,
       "flights": []
     },
     {
       "pg_uid": "PG2760045I",
       "area_m2": 55.5,
       "walk_range_m": [
-        3.27,
-        3.5
+        3.17,
+        3.43
       ],
-      "cross_spread_m": 0.07,
+      "cross_spread_m": 0.08,
       "flights": []
     },
     {
       "pg_uid": "PG2760004I",
       "area_m2": 218.4,
       "walk_range_m": [
-        3.64,
-        4.09
+        3.53,
+        4.13
       ],
-      "cross_spread_m": 0.03,
+      "cross_spread_m": 0.1,
       "flights": []
     },
     {
       "pg_uid": "PG2760063I",
       "area_m2": 267.4,
       "walk_range_m": [
-        3.75,
-        3.76
+        3.66,
+        3.8
       ],
-      "cross_spread_m": 0.0,
+      "cross_spread_m": 0.02,
       "flights": []
     }
   ],
