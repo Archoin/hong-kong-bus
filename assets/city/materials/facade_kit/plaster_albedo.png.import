@@ -3,27 +3,29 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxpgg3q8epyhg"
-path="res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.ctex"
+path.bptc="res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.bptc.ctex"
+path.astc="res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/city/materials/facade_kit/plaster_albedo.png"
-dest_files=["res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.ctex"]
+dest_files=["res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.bptc.ctex", "res://.godot/imported/plaster_albedo.png-adcd3e3378c97e6d25646adaac8e925a.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0lwdsijplf4l"
-path="res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.ctex"
+path.bptc="res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.bptc.ctex"
+path.astc="res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "74506f9873b6bbff5e33deeacca75e82"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/city/roads/roam_streets_market_plates.png"
-dest_files=["res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.ctex"]
+dest_files=["res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.bptc.ctex", "res://.godot/imported/roam_streets_market_plates.png-910bba7b1b721858592176eb607a1473.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

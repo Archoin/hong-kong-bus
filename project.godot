@@ -34,6 +34,14 @@ textures/vram_compression/import_etc2_astc=true
 anti_aliasing/quality/msaa_3d=2
 environment/defaults/default_clear_color=Color(0.47, 0.73, 0.76, 1)
 
+[importer_defaults]
+
+texture={
+"compress/high_quality": true,
+"compress/mode": 2,
+"mipmaps/generate": true
+}
+
 [physics]
 
 common/physics_interpolation=true
