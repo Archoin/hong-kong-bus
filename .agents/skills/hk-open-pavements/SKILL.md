@@ -81,6 +81,16 @@ PY="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.venv-
 
 5. **Look.** Render each front from the camera of its saved photo, before and after, with `capture_matched_streetview.gd`. In every picture ask: *could I walk along this pavement from one side to the other?* If a wall, a slab or a panel is in the way and the photo has none, the front is not finished, whatever the checks say.
 
+   Faults to look for, all seen in the 30 blocks of 2026-12-23:
+   - a beam or panel left hanging over a set-back doorway. The cut takes beams over doorways up to 5 m wide (`DOORWAY` in `ground_floors.py`)
+   - a thin strip of wall where two ceilings of different height meet
+   - a slanted panel in a doorway of a moved front
+   - before and after look the same: check that the render really loaded the new model. `--extra-shells` replaces an installed block of the same name
+
+6. **Install.** Only after the pictures are right: build in place, then assemble, bake, import, and run `tests/run_checks.sh`. After a ground rebuild also run `build_road_paint.py`, `road_heights.py` and `surface_map.py`, put the committed stop places back in `district.json` and `scripts/district.gd`, and run `validate_street_fit.py`. When the answers change again, rebuild the ground before the shells.
+
+If the triangle count of a block jumps, look at the sealing strips: `facets` in `build_shells.py` puts them only along joints that the cut or the move touched.
+
 ## Why the builder used to close walkways
 
 `build_shells.py` carries a wall down to the ground, so that a building on a slope does not float. The side of an arcade or an overhang also ends above the ground, and it was carried down too, right across the pavement. The function `walkway` now tells the two apart:

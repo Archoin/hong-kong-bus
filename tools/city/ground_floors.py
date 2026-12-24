@@ -43,6 +43,7 @@ MIN_BUILDING = 3.0   # and all fronts of a building together
 OUT = 0.3            # the cut reaches this far outside the wall, to take the unevenness of the survey with it, m
 STOREY = 3.2         # on a sloping street the ceiling over the pavement steps down by a storey
 HEADROOM = 3.6       # wherever at least this much stays free under it, m
+DOORWAY = 5.0        # the beam over a doorway up to this wide goes with the front beside it, m
 RECESS = 1.5         # a shop door stands back this much at most, m
 SIDE = 0.15          # and this far past its ends, m
 STUB = 1.5           # a piece of old wall this small at the end of a set-back front goes too, m2
@@ -326,6 +327,15 @@ def cut_of(row, sides, gf):
             grown = p.buffer(0.05, join_style="mitre").intersection(s.buffer(OUT, join_style="mitre")).difference(shapely.union_all([q for j, (q, _) in enumerate(out) if j != i] or [Polygon()]))
             out[i] = (shapely.union_all([out[i][0], grown]).buffer(0.02, join_style="mitre").buffer(-0.02, join_style="mitre"), out[i][1])
             done = done.union(out[i][0])
+    for i, (q, v) in enumerate(out):                         # a doorway deeper than RECESS has no wall on the pavement, but the beam over it has to go too
+        others = shapely.union_all([r for j, (r, _) in enumerate(out) if j != i] or [Polygon()])
+        for p in B.polys(B.slice_at(T, v - 0.3).buffer(0).intersection(zone).difference(done.buffer(0.01)).buffer(-0.02, join_style="mitre").buffer(0.02, join_style="mitre")):
+            x0, z0, x1, z1 = p.minimum_rotated_rectangle.bounds
+            grown = p.buffer(0.05, join_style="mitre")
+            if p.area > 0.05 and np.hypot(x1 - x0, z1 - z0) < DOORWAY and len(B.polys(grown.intersection(done))) > 1 and grown.intersects(q):       # held at both ends
+                q = q.union(grown.difference(others)).buffer(0.02, join_style="mitre").buffer(-0.02, join_style="mitre")
+        out[i] = (q, v)
+        done = done.union(q)
     for i in range(len(out) - 1, -1, -1):                    # a lower ceiling all round inside a higher one is no step: it takes the higher one
         whole = shapely.union_all([Polygon(p.exterior) for p in B.polys(out[i][0])] or [Polygon()])
         if whole.area - out[i][0].area > 0.01:
@@ -384,6 +394,9 @@ def apply(row, T, cut=True):
     prisms, tops = [], max(y for _, y in parts)
     for plan, top in parts:
         lapped = plan.buffer(-LAP, join_style="mitre")       # the side walls run on past the new wall, so the corners close
+        higher = shapely.union_all([p for p, y in parts if y > top] or [Polygon()])
+        if plan.distance(higher) < 0.01:                     # beside a higher ceiling nothing may stay standing between the two
+            lapped = lapped.union(shapely.union_all([plan, higher]).buffer(0.002, join_style="mitre").buffer(-0.002 - LAP, join_style="mitre").intersection(plan.buffer(LAP, join_style="mitre")))
         core = lapped.buffer(-5e-4)
         for p in B.convex_pieces(lapped, 1e-4):
             q = np.array(p.exterior.coords)                  # orient(): counter-clockwise in (x, z), so the outside is on the right

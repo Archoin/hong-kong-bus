@@ -14,13 +14,13 @@
    "base": 22.969,
    "top": 60.961,
    "main_roof": 57.612,
-   "ground_min": 22.853,
-   "ground_max": 31.167,
+   "ground_min": 22.832,
+   "ground_max": 31.168,
    "on_podium": false,
    "storeys": 8,
    "storey_h": 3.12,
    "windows": 220,
-   "survey_tris": 560
+   "survey_tris": 1105
   },
   {
    "id": "B344811552501063C0",
@@ -72,9 +72,9 @@
   }
  ],
  "triangles": {
-  "ShellGround": 2489,
-  "ShellRoof": 6946,
-  "ShellWall": 13170,
+  "ShellGround": 2585,
+  "ShellRoof": 7244,
+  "ShellWall": 13510,
   "ShellWindow_punched": 1806,
   "ShellWindow_tenement": 44
  }

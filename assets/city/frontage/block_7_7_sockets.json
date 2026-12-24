@@ -2,111 +2,76 @@
  "block": "block_7_7",
  "sockets": [
   {
-   "socket_id": "B343871555501063C0:E",
-   "building": "B343871555501063C0",
-   "origin": [
-    737.572,
-    31.094,
-    784.422
-   ],
-   "axis": [
-    0.66879,
-    0.0,
-    -0.74345
-   ],
-   "normal": [
-    0.74345,
-    0.0,
-    0.66879
-   ],
-   "width": 1.971,
-   "bays": [
-    0.0,
-    1.971
-   ],
-   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
-   "z_base": [
-    31.094
-   ],
-   "shop_top": 35.93,
-   "kerb_dist": [
-    4.93
-   ]
-  },
-  {
    "socket_id": "B343871555501063C0:S",
    "building": "B343871555501063C0",
    "origin": [
-    725.849,
-    31.088,
-    773.88
+    726.968,
+    31.098,
+    772.636
    ],
    "axis": [
-    0.74353,
+    0.74149,
     0.0,
-    0.6687
+    0.67096
    ],
    "normal": [
-    -0.6687,
+    -0.67096,
     0.0,
-    0.74353
+    0.74149
    ],
    "width": 15.767,
    "bays": [
     0.0,
     3.942,
-    7.883,
-    11.825,
+    7.884,
+    11.826,
     15.767
    ],
    "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
    "z_base": [
-    31.11,
-    31.103,
-    31.097,
-    31.088
+    31.183,
+    31.156,
+    31.126,
+    31.098
    ],
-   "shop_top": 35.93,
+   "shop_top": 35.916,
    "kerb_dist": [
-    3.4,
-    3.41,
-    3.42,
-    3.43
+    5.06,
+    5.06,
+    5.06,
+    5.06
    ]
   },
   {
    "socket_id": "B343871555501063C0:W",
    "building": "B343871555501063C0",
    "origin": [
-    731.204,
-    31.106,
-    767.925
+    731.301,
+    31.093,
+    767.818
    ],
    "axis": [
-    -0.66869,
+    -0.6687,
     0.0,
     0.74354
    ],
    "normal": [
     -0.74354,
     0.0,
-    -0.66869
+    -0.6687
    ],
-   "width": 8.009,
+   "width": 6.482,
    "bays": [
     0.0,
-    4.004,
-    8.009
+    6.482
    ],
    "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
    "z_base": [
-    31.112,
-    31.106
+    31.093
    ],
-   "shop_top": 35.93,
+   "shop_top": 35.916,
    "kerb_dist": [
-    6.19,
-    4.19
+    5.4
    ]
   }
  ]

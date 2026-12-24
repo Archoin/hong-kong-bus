@@ -15,7 +15,7 @@ extends SceneTree
 #     [--ground-radius N]    ignored since 2026-12-23: the scene holds every ground tile
 #     [--hide-target-block]  streets-only: hide legacy road meshes AND the block's buildings
 #     [--survey-streets]     hide legacy road meshes, keep buildings (compare with Street View)
-#     [--extra-shells DIR]   also show the trial shells in DIR (build_shells.py --out), blocks the game does not have yet
+#     [--extra-shells DIR]   show the trial shells in DIR (build_shells.py --out) in place of the game's
 #     [--hide-block <name>]  also hide another block's buildings (repeatable)
 # Both street modes add the focus tile and its neighbours from assets/city/ground/*.glb.
 
@@ -44,7 +44,7 @@ static func heading_pitch_to_dir(heading_deg: float, pitch_deg: float) -> Vector
 static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
 	for file in DirAccess.get_files_at(dir):
 		var name := file.get_basename()
-		if file.get_extension() != "glb" or blocks.has_node(name):
+		if file.get_extension() != "glb":
 			continue
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
@@ -53,6 +53,10 @@ static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
 			push_error("Cannot read trial shells " + file)
 			return false
 		var node := doc.generate_scene(state)
+		var installed := blocks.get_node_or_null(NodePath(name))      # the trial replaces the block the game has
+		if installed:
+			blocks.remove_child(installed)
+			installed.free()
 		node.name = name
 		node.position = D.vector(facts["center"])
 		blocks.add_child(node)

@@ -35,8 +35,8 @@
    "on_podium": false,
    "storeys": 16,
    "storey_h": 3.06,
-   "windows": 527,
-   "survey_tris": 618
+   "windows": 528,
+   "survey_tris": 731
   },
   {
    "id": "B344201571001063C0",
@@ -63,18 +63,18 @@
    "top": 97.979,
    "main_roof": 87.712,
    "ground_min": 3.152,
-   "ground_max": 4.613,
+   "ground_max": 4.611,
    "on_podium": false,
    "storeys": 27,
    "storey_h": 3.02,
    "windows": 2472,
-   "survey_tris": 4670
+   "survey_tris": 4894
   }
  ],
  "triangles": {
-  "ShellGround": 588,
-  "ShellRoof": 5077,
-  "ShellWall": 6469,
-  "ShellWindow_punched": 494
+  "ShellGround": 658,
+  "ShellRoof": 5291,
+  "ShellWall": 6541,
+  "ShellWindow_punched": 498
  }
 }

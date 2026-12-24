@@ -171,15 +171,17 @@ def straight(poly):
     return out if out.is_valid else poly
 
 
-def facets(T, joints=None):
+def facets(T, joints=None, fresh=None):
     """Walls as flat pieces in their own (along, up) metres, each with its plane (u, m, d, s, n). A piece grows from its largest triangle over touching
     triangles whose corners all lie within 2 cm of that triangle's plane, so a wall is never bent, however far it runs.
-    joints: a list that receives the strips which close the hairlines between touching pieces (see seam)."""
+    joints: a list that receives the strips which close the hairlines between touching pieces (see seam).
+    fresh: which triangles a set-back or a move has made. Pieces without one are as surveyed and need no strips between them."""
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     area = np.linalg.norm(n, axis=1) / 2
     n /= np.linalg.norm(n, axis=1, keepdims=True)
     wall = np.abs(n[:, 1]) < 0.12
     W, nw, aw = T[wall], n[wall], area[wall]
+    new = np.ones(len(W), bool) if fresh is None else fresh[wall]
     vid = np.unique(np.round(W.reshape(-1, 3), 3), axis=0, return_inverse=True)[1].reshape(-1, 3)
     edges, near = defaultdict(list), defaultdict(set)
     for k, tri in enumerate(vid):
@@ -191,7 +193,7 @@ def facets(T, joints=None):
     # Moving or cutting a wall leaves triangles a few mm wide; their own direction means nothing, so they go with the wall they lie in.
     thin = 2 * aw < 0.02 * np.linalg.norm(W - np.roll(W, 1, 1), axis=2).max(1) if joints is not None else np.zeros(len(W), bool)
     label = np.full(len(W), -1)
-    out, lost, plane = [], [], {}
+    out, lost, plane, rim, touched = [], [], {}, {}, set()
     for seed in np.argsort(-aw):
         if label[seed] >= 0:
             continue
@@ -204,6 +206,8 @@ def facets(T, joints=None):
                     label[j] = seed
                     region.append(j)
                     todo.append(j)
+        if new[region].any():
+            touched.add(seed)
         n3 = nw[seed]                                        # true normal: tower walls lean by up to 0.1 degree
         m = n3 * [1, 0, 1]
         m /= np.linalg.norm(m)
@@ -217,19 +221,27 @@ def facets(T, joints=None):
         # Drop the cm-sized jags of the survey (they make long sliver triangles); the outline moves under 1 cm.
         corners = np.c_[P @ u, P[:, 1]]
         kept = [unsnap(p, corners) for p in polys(tidy(g)) if p.area > 0.002]
-        if joints is not None:
+        if joints is not None and seed in touched:
             kept = [straight(p) for p in kept]
         out += [(p, (u, m, d, s_, n3)) for p in kept]
         if not kept:                                         # a survey sliver too thin to be a wall: keep its triangles as surveyed
             lost.append(W[region])
         else:
             plane[seed] = (m, d, s_, u, unary_union(kept).buffer(0.01))
+            rim[seed] = unary_union([p.boundary for p in kept])
     if joints is not None:
+        def meets(tri, ids, shared, seed):                   # the piece still reaches the edge the survey drew
+            u = plane[seed][3]
+            return all(rim[seed].distance(Point(tri[k] @ u, tri[k][1])) < 0.002 for k in range(3) if ids[k] in shared)
         for ks in edges.values():
             for i, j in ((i, j) for x, i in enumerate(ks) for j in ks[x + 1:]):
-                if label[i] != label[j] and label[i] in plane and label[j] in plane and nw[i] @ nw[j] > -0.5 \
-                        and len(set(vid[i])) == len(set(vid[j])) == 3 and len(set(vid[i]) & set(vid[j])) == 2:
-                    joints.extend(seam(W[i], W[j], vid[i], vid[j], plane[label[i]], plane[label[j]]))
+                a, b = label[i], label[j]
+                shared = set(vid[i]) & set(vid[j])
+                if a == b or not {a, b} & touched or a not in plane or b not in plane or nw[i] @ nw[j] <= -0.5 \
+                        or not len(set(vid[i])) == len(set(vid[j])) == 3 or len(shared) != 2:
+                    continue
+                if new[i] or new[j] or not (meets(W[i], vid[i], shared, a) and meets(W[j], vid[j], shared, b)):
+                    joints.extend(seam(W[i], W[j], vid[i], vid[j], plane[a], plane[b]))
     return out, np.concatenate([T[~wall]] + lost)
 
 
@@ -623,7 +635,8 @@ def skirt(piece, al, gz, base, road, under):
     gz = np.where(np.isnan(gz), base, gz)
     quads = []
     for i in range(len(al) - 1):
-        t0, t1 = foot_at(piece, al[i] + 1e-4), foot_at(piece, al[i + 1] - 1e-4)      # just inside the column: the edge may step at a door jamb
+        e = min(0.004, (al[i + 1] - al[i]) / 3)              # just inside the column: the edge steps at a door jamb, which may lean a millimetre
+        t0, t1 = foot_at(piece, al[i] + e), foot_at(piece, al[i + 1] - e)
         if np.isnan(t0) or np.isnan(t1) or min(t0 - gz[i], t1 - gz[i + 1]) > CARRY or road[i] or road[i + 1] or under(i, min(t0, t1) - 0.3):
             continue
         b0, b1 = min(gz[i], t0) - 0.5, min(gz[i + 1], t1) - 0.5
@@ -682,7 +695,12 @@ def build(block: str, out_dir: Path):
         fh = (roof - g_top) / floors if floors else roof - g_top
         reworked = ground_floors.data()["buildings"].get(bid, {})
         joints = [] if reworked.get("move") or reworked.get("cut") else None
-        walls, rest = facets(T, joints)
+        fresh = None
+        if joints is not None:
+            corners = lambda tris: [tuple(sorted(map(tuple, t))) for t in np.round(tris, 3).tolist()]
+            surveyed = set(corners(load(r, raw=True)[0]))
+            fresh = np.array([t not in surveyed for t in corners(T)])
+        walls, rest = facets(T, joints, fresh)
         walls = outward(walls, T)
         nwin = 0
 
@@ -804,7 +822,7 @@ def build(block: str, out_dir: Path):
                     # Ground beside this piece, 0.5 m out: where the street storey stands.
                     al = np.linspace(a0 + 1e-3, a1 - 1e-3, max(2, int((a1 - a0) / 0.5)))
                     jambs = [x for x, _ in shapely.get_coordinates(q) if a0 + 0.02 < x < a1 - 0.02]     # columns end where the lower edge turns
-                    al = np.unique(np.round(np.r_[al, jambs], 3))
+                    al = np.unique(np.r_[al[[all(abs(x - j) > 0.006 for j in jambs) for x in al]], jambs])     # exact: a column never reaches across a jamb
                     al = al[np.r_[True, np.diff(al) > 0.005]]
                     gz = np.asarray(gf.height(*np.array([at(a, 0.5) for a in al]).T), float)
                     if np.isnan(gz).all():
@@ -965,10 +983,9 @@ def merge_sockets(raw):
     groups, lines = [], []
     ax_of = lambda m: np.array([m[2], 0, -m[0]])[[0, 2]]
     for s in sorted(raw, key=lambda s: -np.linalg.norm(s["p1"] - s["p0"])):       # lines: same way, same line
-        mid = (s["p0"] + s["p1"]) / 2
-        for ln in lines:
+        for ln in lines:                                    # both ends: half of a long bent front is a side of its own
             h = ln[0]
-            if h["bid"] == s["bid"] and h["m"] @ s["m"] > math.cos(math.radians(12)) and abs((mid - h["p0"]) @ h["m"][[0, 2]]) < SIDE_LINE:
+            if h["bid"] == s["bid"] and h["m"] @ s["m"] > math.cos(math.radians(12)) and max(abs((p - h["p0"]) @ h["m"][[0, 2]]) for p in (s["p0"], s["p1"])) < SIDE_LINE:
                 ln.append(s)
                 break
         else:
