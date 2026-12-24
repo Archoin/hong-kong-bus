@@ -493,34 +493,32 @@ func service_player(delta: float):
 			if selected_stop == current_stop and not express_mode: select_stop(event.rider.dest,true)
 			if race.picked_up % 5 == 1:
 				notify("PASSENGER: %s, please!"%D.STOP_NAMES[event.rider.dest],Color("9fddd2"),2.2)
-		animate_passenger(event.kind == "board",event.rider.get("kind","regular"))
+		animate_passenger(event.kind == "board",event.rider.id,event.rider.get("kind","regular"))
 		update_stop_visuals()
 
-func animate_passenger(boarding: bool, kind := "regular"):
-	var p := BusStopVisual.person(randi()%6,kind)
+func animate_passenger(boarding: bool, id: int, kind := "regular"):
+	var p := Person.make(id,kind)
 	add_child(p)
 	var curb: Vector3 = D.stop_curb_position(current_stop)
-	curb.y = D.road_height(curb) + 0.14
+	var floor_y := Person.ground(get_world_3d(),curb)
+	curb.y = D.road_height(curb) if is_nan(floor_y) else floor_y
 	var tangent: Vector3 = D.stop_tangent(current_stop).normalized()
 	var outward := Vector3.UP.cross(tangent).normalized()
 	var door := player.position - player.global_transform.basis.x*1.55 - player.global_transform.basis.z*1.5
 	var start_pos := curb if boarding else door
 	var end_pos := door if boarding else (curb + tangent * 2.2 + outward * 0.5)
-	end_pos.y = D.road_height(end_pos) + 0.14 if not boarding else door.y
+	if not boarding:
+		floor_y = Person.ground(get_world_3d(),end_pos)
+		end_pos.y = D.road_height(end_pos) if is_nan(floor_y) else floor_y
 	p.position = start_pos
-	var move_dir := end_pos - start_pos
-	move_dir.y = 0.0
-	if move_dir.length_squared() > 0.001:
-		p.rotation.y = atan2(-move_dir.x, -move_dir.z)
+	p.face(end_pos - start_pos)
 	var dur := 0.65 if boarding else 1.25
-	var phase := randf() * TAU
+	var hops := 2.0 if boarding else 3.0 # whole hops: they land where they stop
 	var tw := create_tween()
 	tw.tween_method(func(u: float):
 		if not is_instance_valid(p): return
-		var base_p := start_pos.lerp(end_pos, smoothstep(0.0, 1.0, u))
-		var bob := absf(sin(u * dur * 11.0 + phase)) * 0.08
-		p.position = base_p + Vector3(0.0, bob, 0.0)
-		p.rotation.z = sin(u * dur * 11.0 + phase) * 0.05
+		p.position = start_pos.lerp(end_pos, smoothstep(0.0, 1.0, u))
+		p.hop(u * hops)
 	, 0.0, 1.0, dur)
 	tw.tween_callback(p.queue_free)
 

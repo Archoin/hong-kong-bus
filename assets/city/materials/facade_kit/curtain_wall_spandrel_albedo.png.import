@@ -3,27 +3,29 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfjv3oexjra7p"
-path="res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.ctex"
+path.bptc="res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.bptc.ctex"
+path.astc="res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/city/materials/facade_kit/curtain_wall_spandrel_albedo.png"
-dest_files=["res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.ctex"]
+dest_files=["res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.bptc.ctex", "res://.godot/imported/curtain_wall_spandrel_albedo.png-7f489e00f031e71d83c53f2bdd6d8fcd.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

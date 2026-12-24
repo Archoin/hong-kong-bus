@@ -234,17 +234,17 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 	var kind: String = kinds[rider_index % kinds.size()]
 	# Move the actual front rider out of the queue so the remaining riders
 	# keep their positions, outfits and accessories during the shot.
-	var p: Node3D
+	var p: Person
 	if boarding and stop_idx < stops.size() and stops[stop_idx].people.get_child_count() > 0:
 		p = stops[stop_idx].people.get_child(-1)
 		p.reparent(world, true)
 		stops[stop_idx].last_count -= 1
 	else:
-		p = BusStopVisual.person(rider_index % 6, kind)
+		p = Person.make(rider_index, kind)
 		world.add_child(p)
 		p.global_position = D.stop_curb_position(stop_idx)
 	var curb: Vector3 = D.stop_curb_position(stop_idx)
-	curb.y = D.road_height(curb) + 0.14
+	curb.y = _floor(curb)
 	var tangent: Vector3 = D.stop_tangent(stop_idx).normalized()
 	var outward := Vector3.UP.cross(tangent).normalized()
 	var door := bus.global_position - bus.global_transform.basis.x * 1.48 - bus.global_transform.basis.z * 1.45
@@ -255,15 +255,15 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 	var end_pos: Vector3
 	if boarding:
 		start_pos = p.global_position
-		start_pos.y = D.road_height(start_pos) + 0.14
+		start_pos.y = _floor(start_pos)
 		mid_pos = curb.lerp(door, 0.55)
 		end_pos = door
 	else:
 		start_pos = door
 		mid_pos = curb + tangent * (float(rider_index % 3) * 0.4 + 1.0)
-		mid_pos.y = D.road_height(mid_pos) + 0.14
+		mid_pos.y = _floor(mid_pos)
 		end_pos = mid_pos + tangent * (2.6 + float(rider_index) * 0.5) + outward * 0.55
-		end_pos.y = D.road_height(end_pos) + 0.14
+		end_pos.y = _floor(end_pos)
 
 	p.global_position = start_pos
 	active_walkers.append({
@@ -274,8 +274,12 @@ func _spawn_walker(boarding: bool, stop_idx: int, rider_index: int):
 		"p2": end_pos,
 		"age": 0.0,
 		"duration": 0.85 if boarding else 1.85,
-		"phase": float(rider_index) * 1.3,
+		"hops": 2.0 if boarding else 4.0,
 	})
+
+func _floor(at: Vector3) -> float:
+	var y := Person.ground(world.get_world_3d(), at)
+	return D.road_height(at) if is_nan(y) else y
 
 func _step_walkers(dt: float):
 	var keep: Array[Dictionary] = []
@@ -305,15 +309,10 @@ func _step_walkers(dt: float):
 			else:
 				next_pos = p1.lerp(p2, smoothstep(0.0, 1.0, (u2 - 0.42) / 0.58))
 
-		# Procedural walk-step bob and gentle sway
-		var step_cycle: float = float(w.age) * 11.0 + float(w.phase)
-		var bob: float = absf(sin(step_cycle)) * 0.09
-		w.node.global_position = pos + Vector3(0.0, bob, 0.0)
-		var move_dir: Vector3 = next_pos - pos
-		move_dir.y = 0.0
-		if move_dir.length_squared() > 0.0004:
-			w.node.rotation.y = atan2(-move_dir.x, -move_dir.z)
-		w.node.rotation.z = sin(step_cycle) * 0.06
+		# Whole hops, so that everybody lands where they stop
+		w.node.global_position = pos
+		w.node.face(next_pos - pos)
+		w.node.hop(u * float(w.hops))
 
 		if u >= 1.0:
 			w.node.queue_free()

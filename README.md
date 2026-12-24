@@ -80,6 +80,7 @@ Only completed races are banked. Abandoning a shift does not pay out. Tied earni
 - `scripts/bus.gd`: arcade vehicle handling and bus presentation.
 - `scripts/rival.gd`: demand-driven AI, left-side lanes and yielding.
 - `scripts/stop_visual.gd`: queues and stop indicators.
+- `scripts/person.gd`: one passenger, picked from the models in `assets/people` (made by `tools/city/people`, see the skill `hk-people`).
 - `scripts/hud.gd`: responsive drawn UI and input hit regions.
 - `scripts/route_guide.gd`, `scripts/ambient_trams.gd`: road guidance and moving tram scenery.
 - `assets/map_data/district.json`: source-derived street/footprint/elevation dataset.

@@ -9,7 +9,7 @@ var last_queue_key := ""
 var halo: MeshInstance3D
 var booking_marker: Label3D
 var cinematic_clean := false
-static var person_meshes: Dictionary = {}
+var spots: Array[Vector3] = []
 const D = preload("res://scripts/district.gd")
 
 func _ready():
@@ -64,135 +64,69 @@ func update_display(count: int, drop: int, selected: bool, queue: Array = []):
 	if queue_key == last_queue_key: return
 	last_queue_key = queue_key
 	last_count = count
-	for child in people.get_children():
-		people.remove_child(child)
-		child.queue_free()
+	# Riders who were already here keep their figure; the others leave.
+	var here := {}
+	for child in people.get_children(): here[child.get_meta("rider")] = child
+	var outward := Vector3.UP.cross(D.stop_tangent(stop_id))
+	var room := _room()
+	if spots.is_empty(): last_queue_key = "" # the ground was not ready: try again at the next update
+	for i in mini(count,room.size()):
+		var kind: String = queue[i].get("kind","regular") if i<queue.size() else "regular"
+		var id: int = queue[i].id if i<queue.size() else i
+		var p: Person = here.get(id)
+		if p == null:
+			p = Person.make(id,kind)
+			p.set_meta("rider",id)
+			people.add_child(p)
+		here.erase(id)
+		people.move_child(p,i)
+		p.position = room[i]
+		p.face(-outward) # towards the road
+		p.rotation.y += deg_to_rad(id*37%50-25)
+	for left in here.values():
+		people.remove_child(left)
+		left.queue_free()
+
+func _room() -> Array[Vector3]:
+	# Up to 24 places to stand, seen from the stop: three rows of eight, .86 m apart for the big heads.
+	# Places inside a building are left out, and the queue grows along the kerb instead.
+	if not spots.is_empty(): return spots
 	var tangent: Vector3 = D.stop_tangent(stop_id)
 	var outward := Vector3.UP.cross(tangent)
-	var base: Vector3 = D.stop_curb_position(stop_id)-D.STOP_POS[stop_id]
-	for i in mini(count,24):
-		var kind: String = queue[i].get("kind","regular") if i<queue.size() else "regular"
-		var p := person(i,kind)
-		people.add_child(p)
-		p.position = base + tangent*((i%8)*.68-2.4) + outward*(floori(i/8.0)*.65)
-		var world := position+p.position
-		p.position.y = D.road_height(world)-position.y+.18
-		p.rotation.y = atan2(-outward.x,-outward.z)
+	var curb: Vector3 = D.stop_curb_position(stop_id)
+	var world := get_world_3d()
+	var road := _road_gap(curb)
+	var found: Array[Vector3] = []
+	for column in [[0,1,2,3,4,5,6,7],[8,-1,9,-2,10,-3,11,-4,12,-5,13,-6,14,-7,15,-8]]:
+		for row in 3:
+			for k in column:
+				if found.size()==24: break
+				# a little unevenness, so that it does not look like a parade
+				var at: Vector3 = curb + tangent*(k*.86-3.0+(posmod(k*7+row*3,5)-2)*.03) + outward*(row*.9+(posmod(k*5+row,3)-1)*.05)
+				at.y = Person.ground(world,at)
+				if is_nan(at.y) or not _clear(world,at): continue
+				# Further along a bend the kerb turns away: nobody waits on the road.
+				if (k<0 or k>7) and (_road_gap(at)<road-.2 or absf(at.y-curb.y)>1.5): continue
+				found.append(at-position)
+	spots = found
+	if found.is_empty():
+		# No ground yet, as in the first moment of a game: the plain rows on the terrain, for now.
+		for i in 24:
+			var at: Vector3 = curb + tangent*((i%8)*.86-3.0) + outward*(floori(i/8.0)*.9)
+			at.y = D.road_height(at)
+			found.append(at-position)
+		spots = []
+	return found
 
-static func person(index: int, kind := "regular") -> Node3D:
-	var p := Node3D.new()
-	var cache_key := str(index%6)+":"+kind
-	if person_meshes.has(cache_key):
-		var instance := MeshInstance3D.new()
-		instance.mesh=person_meshes[cache_key]
-		instance.visibility_range_end=95
-		p.add_child(instance)
-		return p
-	var colors = ["dc7955","5c9fa0","e3bc56","647596","b57ea6","869c5e"]
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(colors[index%colors.size()])
-	m.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
-	var body := MeshInstance3D.new()
-	var mesh := CapsuleMesh.new()
-	mesh.radius = .22
-	mesh.height = .85
-	mesh.radial_segments = 6
-	mesh.rings = 2
-	mesh.material = m
-	body.mesh = mesh
-	body.position.y = .95
-	p.add_child(body)
-	var head := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = .19
-	sphere.height = .38
-	sphere.radial_segments = 8
-	sphere.rings = 4
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color("e7b487")
-	skin.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
-	sphere.material = skin
-	head.mesh = sphere
-	head.position.y = 1.53
-	p.add_child(head)
-	var legs := MeshInstance3D.new()
-	var legmesh := BoxMesh.new()
-	legmesh.size = Vector3(.27,.52,.23)
-	var trousers := StandardMaterial3D.new()
-	trousers.albedo_color = Color("344854")
-	legmesh.material = trousers
-	legs.mesh = legmesh
-	legs.position.y = .28
-	p.add_child(legs)
-	# Readable silhouettes: commuter briefcase, sightseer hat/camera, matching party caps.
-	var hair_color := Color("332b2b")
-	piece(p,Vector3(.34,.13,.32),Vector3(0,1.69,.02),hair_color)
-	for side in [-1,1]:
-		var arm := piece(p,Vector3(.11,.56,.14),Vector3(side*.26,.96,0),m.albedo_color)
-		arm.rotation.z=side*.12
-		piece(p,Vector3(.12,.12,.14),Vector3(side*.29,.65,0),skin.albedo_color)
-		piece(p,Vector3(.14,.12,.31),Vector3(side*.11,.08,-.04),Color("242e35"))
-	if kind=="commuter":
-		piece(p,Vector3(.13,.30,.34),Vector3(.34,.48,0),Color("624738"))
-		piece(p,Vector3(.09,.35,.03),Vector3(0,1.07,-.205),Color("f0debc"))
-	elif kind=="sightseer":
-		piece(p,Vector3(.53,.065,.48),Vector3(0,1.73,0),Color("e7ca8a"))
-		piece(p,Vector3(.32,.17,.32),Vector3(0,1.81,0),Color("e7ca8a"))
-		piece(p,Vector3(.25,.17,.13),Vector3(0,.94,-.26),Color("33434c"))
-	elif kind=="party":
-		piece(p,Vector3(.40,.13,.42),Vector3(0,1.75,-.04),Color("f3bd59"))
-		piece(p,Vector3(.22,.34,.18),Vector3(0,1.03,.26),Color("f3bd59"))
-		piece(p,Vector3(.31,.4,.24),Vector3(.38,.26,0),Color("a34a46"))
-	else:
-		piece(p,Vector3(.10,.32,.26),Vector3(-.32,.46,0),Color("a5bf88"))
-	# Merge the tiny pieces into one vertex-coloured surface; hundreds of riders
-	# should not create thousands of separate draw calls on the enlarged map.
-	var vertices := PackedVector3Array()
-	var normals := PackedVector3Array()
-	var colors_array := PackedColorArray()
-	var indices := PackedInt32Array()
-	for child in p.get_children():
-		if not child is MeshInstance3D: continue
-		var arrays: Array=child.mesh.surface_get_arrays(0)
-		var source_vertices: PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
-		var source_normals: PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
-		var source_indices: PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
-		var offset:=vertices.size()
-		var color: Color=child.mesh.surface_get_material(0).albedo_color
-		for i in source_vertices.size():
-			vertices.append(child.transform*source_vertices[i])
-			normals.append((child.basis*source_normals[i]).normalized())
-			colors_array.append(color)
-		for source_index in source_indices: indices.append(offset+source_index)
-		child.free()
-	var merged_arrays:=[]
-	merged_arrays.resize(Mesh.ARRAY_MAX)
-	merged_arrays[Mesh.ARRAY_VERTEX]=vertices
-	merged_arrays[Mesh.ARRAY_NORMAL]=normals
-	merged_arrays[Mesh.ARRAY_COLOR]=colors_array
-	merged_arrays[Mesh.ARRAY_INDEX]=indices
-	var merged:=ArrayMesh.new()
-	merged.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,merged_arrays)
-	var material:=StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo=true
-	material.diffuse_mode=BaseMaterial3D.DIFFUSE_TOON
-	merged.surface_set_material(0,material)
-	person_meshes[cache_key]=merged
-	var instance:=MeshInstance3D.new()
-	instance.mesh=merged
-	instance.visibility_range_end=95
-	p.add_child(instance)
-	return p
+static func _road_gap(at: Vector3) -> float:
+	var road: Vector3 = D.nearest_road(at)
+	return Vector2(at.x-road.x,at.z-road.z).length()
 
-static func piece(parent: Node3D, size: Vector3, at: Vector3, color: Color) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size=size
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color=color
-	mat.diffuse_mode=BaseMaterial3D.DIFFUSE_TOON
-	mesh.material=mat
-	node.mesh=mesh
-	node.position=at
-	parent.add_child(node)
-	return node
+static func _clear(world: World3D, feet: Vector3) -> bool:
+	var ball := SphereShape3D.new()
+	ball.radius = .36
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = ball
+	query.transform.origin = feet+Vector3(0,1.0,0)
+	query.collision_mask = 1
+	return world.direct_space_state.intersect_shape(query,1).is_empty()

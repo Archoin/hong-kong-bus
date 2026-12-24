@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tn3bys2drowd"
-path="res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.ctex"
+path.bptc="res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.bptc.ctex"
+path.astc="res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.astc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "182b90c0f52bbda4341c15d04e845239"
@@ -14,12 +16,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/city/roads/roam_streets_district_plates.png"
-dest_files=["res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.ctex"]
+dest_files=["res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.bptc.ctex", "res://.godot/imported/roam_streets_district_plates.png-d37177d24b20d6ed79e9f3703572183f.astc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
