@@ -362,7 +362,7 @@
 [ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_8.glb" id="360_vxq88"]
 [ext_resource type="PackedScene" path="res://assets/city/collision/block_9_8.scn" id="361_5a172"]
 
-[node name="DistrictBlocks" type="Node3D" unique_id=1630532153]
+[node name="DistrictBlocks" type="Node3D" unique_id=143822153]
 
 [node name="block_-13_-5" type="Node3D" parent="." unique_id=2079962912 instance=ExtResource("1_dc3mx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1250, 4.2517204, -450)
@@ -599,7 +599,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -850, 3.688488, -250)
 
 [node name="block_-9_-3_collision" type="StaticBody3D" parent="." unique_id=638984343 instance=ExtResource("95_e34hl")]
 
-[node name="block_-9_-5" type="Node3D" parent="." unique_id=1102154166 instance=ExtResource("96_4gi3c")]
+[node name="block_-9_-5" type="Node3D" parent="." unique_id=9660627 instance=ExtResource("96_4gi3c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -850, 4.862381, -450)
 
 [node name="block_-9_-5_collision" type="StaticBody3D" parent="." unique_id=308718340 instance=ExtResource("97_4ari3")]

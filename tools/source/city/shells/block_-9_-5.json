@@ -35,6 +35,13 @@
    "date": "2020-03-27",
    "licence": "CC BY-SA 4.0",
    "supports": "whole south front from the east, west stair bay"
+  },
+  "A1": {
+   "source": "Lands Department 3D Visualisation Map, aerial photo on the terrain of sheet 11-SW-2D",
+   "author": "Lands Department",
+   "date": "not stated; sheet of November 2026",
+   "licence": "free use with credit",
+   "supports": "roof parts and their colours, evened out for the photo's pink cast"
   }
  },
  "buildings": {
@@ -49,6 +56,206 @@
    "open_as_surveyed": true,
    "evidence": "P1 to P5",
    "zones": [
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      12.200000000000001,
+      13.899999999999999,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      10.0,
+      11.7,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      7.7,
+      9.399999999999999,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      5.1,
+      6.8,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -7.2,
+      -5.6,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -9.799999999999999,
+      -8.100000000000001,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -12.2,
+      -10.4,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale panels",
+     "box": [
+      18.7,
+      21.7,
+      -14.2,
+      -12.5,
+      21.4,
+      22.9
+     ],
+     "colour": "#d0cdc8",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: pale green metal sheets",
+     "box": [
+      -44.8,
+      25.0,
+      -19.6,
+      19.4,
+      20.9,
+      22.65
+     ],
+     "faces": "flat",
+     "colour": "#a6bf95",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: concrete deck beside the green roof",
+     "box": [
+      25.0,
+      33.2,
+      -20.7,
+      20.3,
+      23.3,
+      23.6
+     ],
+     "faces": "flat",
+     "colour": "#b3aba4",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: middle plant room",
+     "box": [
+      35.7,
+      41.5,
+      -9.7,
+      0.1,
+      23.3,
+      23.6
+     ],
+     "faces": "flat",
+     "colour": "#bdbbbb",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: machine tops",
+     "box": [
+      36.0,
+      40.0,
+      -19.5,
+      18.7,
+      22.6,
+      23.2
+     ],
+     "faces": "flat",
+     "colour": "#a8a29e",
+     "photo": [
+      "A1"
+     ]
+    },
+    {
+     "part": "roof: floor of the machine yard",
+     "box": [
+      30.9,
+      41.6,
+      -20.7,
+      20.4,
+      19.6,
+      20.0
+     ],
+     "faces": "flat",
+     "colour": "#8f8177",
+     "photo": [
+      "A1"
+     ]
+    },
     {
      "part": "white band under the roof",
      "box": [

@@ -154,6 +154,8 @@ A look that none of the styles covers goes in the report. Don't invent a new sty
 
 A landmark whose parts differ in colour or glass gets `zones` in its rules instead of one wall colour: boxes in the survey model's own metres (first match wins), each with a `colour`, or a `glass` style with its pane size. Copy [block_-9_-5](../../../tools/source/city/shells/block_-9_-5.json). List the photos behind every zone. The shape stays the survey's.
 
+**Check the roof from above.** Street photos never show it. The aerial photo that comes with the Lands Department sheet does; take roof colours from there (a `flat` zone per part) and note its colour cast. The sports centre had a grey roof until this check showed pale green.
+
 If that landmark's model has open passages at street level (columns, an undercroft), add `"open_as_surveyed": true`. The builder otherwise carries hanging walls down to the ground and blocks the space under beams wherever no pavement is mapped, such as in a park. Draw the collision over a section of the survey at 1.2 m to see that people can walk through.
 
 ## Step 5. The shopfront census

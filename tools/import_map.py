@@ -244,6 +244,7 @@ for oid,t,ps in ways:
 # Shoreline from the surveyed terrain: for each x, the northernmost z where at
 # least 60 m of continuous ground (above harbour level) starts. Piers shorter than
 # that are excluded; the result is median-filtered across 80 m.
+# Roads dug below sea level look like sea here; tools/city/shoreline.py corrects them once the ground is built.
 _first=[]
 for x in range(BOUNDS[0],BOUNDS[2]+1,16):
  i=int(round((x-_TX0)/_TS));col=_TH[:,max(0,min(_TNX-1,i))]>WATER_LEVEL+0.45;found=BOUNDS[1]
