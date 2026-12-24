@@ -167,6 +167,13 @@ HATS = ['builder', 'hiker', 'cleaner', 'grandpa', 'visor']      # these use the 
 HAIR_OF = dict(aunt=['older_woman'], grandpa=['older_man'], cleaner=['older_man', 'older_woman'], visor=['woman'], suitman=['man'], suitwoman=['woman'], schoolboy=['teen_boy'], blazerboy=['teen_boy'], schoolgirl=['teen_girl'], schoolgirl_blue=['teen_girl'], blazergirl=['teen_girl'], kinder=['boy', 'girl'], pupil=['girl'])
 # how often each kind turns up, in percent. Two totals follow the 2021 census: 10.9% are under 15 and 19.6% are 65 or older (rounded to 11 and 20: grandpa, aunt and cleaner). The rest is my guess. At 0: umbrellas come out in the rain, blazers in winter.
 SHARES = dict(kinder=4.5, pupil=6.5, grandpa=9, aunt=8, cleaner=3, office=6, suitman=5, suitwoman=4, schoolboy=4, schoolgirl=2.5, schoolgirl_blue=1.5, blazerboy=0, blazergirl=0, builder=5, hiker=5, shopper=10, visitor=6, traveller=5, porter=3, loader=3, marketer=4, visor=5, rain=0)
+# who waits at a bus stop in the game (race.gd names the rider kinds). Everybody else rides as "regular" and "party", by their share.
+RIDERS = dict(commuter=['office', 'suitman', 'suitwoman'], sightseer=['visitor', 'traveller', 'hiker'])
+STAY_OUT = ['porter', 'loader', 'cleaner']      # at work with a load that does not fit in a minibus
+def rider_shares():
+    left = {k: v for k, v in SHARES.items() if v and k not in STAY_OUT}; own = sum(RIDERS.values(), [])
+    q = {r: {k: left[k] for k in ks} for r, ks in RIDERS.items()}; q['regular'] = {k: v for k, v in left.items() if k not in own}; q['party'] = left
+    return q
 def model(p):
     m = cone(p, True); dims = m.dims
     if p.get('carry'):
@@ -176,5 +183,5 @@ if __name__ == '__main__':
     o, d = {}, {}
     for p in ALL: m = model(p); o[p['id']] = m.pack(); d[p['id']] = [round(v, 4) for v in m.dims]
     v = next(x for x in VARIANTS if x[0] == CHOSEN)
-    (OUT/'kinds.json').write_text(json.dumps(dict(kinds=o, body=d, names={p['id']: p['name'] for p in ALL}, new=[p['id'] for p in NEW], look=v[2]+v[3], shares=SHARES, hats=HATS, hair={p['id']: HAIR_OF.get(p['id'], ['man', 'woman']) for p in ALL})))
+    (OUT/'kinds.json').write_text(json.dumps(dict(kinds=o, body=d, names={p['id']: p['name'] for p in ALL}, new=[p['id'] for p in NEW], look=v[2]+v[3], shares=SHARES, riders=rider_shares(), hats=HATS, hair={p['id']: HAIR_OF.get(p['id'], ['man', 'woman']) for p in ALL})))
     print({k: x['t'] for k, x in o.items()}); assert abs(sum(SHARES.values())-100) < 1e-6, sum(SHARES.values())

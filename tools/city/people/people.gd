@@ -31,7 +31,7 @@ void fragment() { ALBEDO = lin(COLOR.rgb); ROUGHNESS = rough; SPECULAR = .5; }
         for who in d[s]:
             bodies[s + who] = mesh_of(d[s][who])
 
-func mesh_of(d: Dictionary) -> ArrayMesh:
+static func mesh_of(d: Dictionary) -> ArrayMesh:
     var b := Marshalls.base64_to_raw(d.v)
     var ix := Marshalls.base64_to_raw(d.i)
     var v := PackedVector3Array()
