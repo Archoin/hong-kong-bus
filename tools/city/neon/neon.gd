@@ -661,13 +661,16 @@ func shots():
     for o in get_nodes_in_group("streetlamps"): o.visible = true
     # the ride, from the upper deck: 32 km/h on the narrow street, 45 on the wide one, 24 pictures a second
     for o in get_nodes_in_group("ahead"): o.visible = false
+    # No camera bob, and reflections at full size: at half size (the engine's default, which the game
+    # also uses) the reflections of far windows jump between pixels and the road looks shaky.
+    RenderingServer.environment_set_ssr_half_size(false)
     cam.fov = 55
     root.size = Vector2i(960, 720)
     var x := -5.3 if n == "nathan" else -1.7
     for o in get_nodes_in_group("ride"): o.visible = false
     for i in 192:
         var z := 6.0 - i * (.52 if n == "nathan" else .375)
-        cam.position = Vector3(x, 3.7 + .02 * sin(i * .4), z)
+        cam.position = Vector3(x, 3.7, z)
         cam.look_at(Vector3(x + 1.4, 6.3, z - 22))
         step(int(i / 4.0))
         way("game")
