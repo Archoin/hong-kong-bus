@@ -40,7 +40,7 @@ Look first in the main checkout's `captures/facade_review/<block>/ref_sheet_*.pn
 "$PY" -I tools/city/elevation.py view B335111652001063C0 n /your/folder/n.png --axis -15.25
 ```
 
-`--axis` turns the building square to the picture: the angle of its walls to the map grid. Get it from `pieces` (step 3): a wall that "faces 345 deg" needs `--axis -15`. The numbers along the bottom are the metres used in the rules: x for the n and s sides, y for e and w.
+`--axis` turns the building square to the picture: the angle of its walls to the map grid. Get it from `pieces` (step 3): a north side that "faces 15 deg" needs `--axis -15`, one that faces 345 needs `--axis 15`. Run `pieces` again with the axis: the side must now face 0, 90, 180 or 270. The numbers along the bottom are the metres used in the rules: x for the n and s sides, y for e and w.
 
 Traps: grey means no photo. Sunny sides are too yellow, shaded sides too blue. Narrow streets are blurred. The photos have no date.
 
@@ -133,7 +133,38 @@ Then list what you see, in metres along the wall and up:
 
 ## 5. Landmarks and parts
 
+**Real lettering first.** The survey of a landmark can hold the owner's name and emblem as raised letters, sometimes in tens of thousands of triangles. They must not reach the game. Look for them on every side near the street and at the top, then take them out with `"drop": [{"face": "n", "box": [11, 18.2, 2.9, 6]}]` and put a "building name" mark in their place. Check in a picture that the wall behind is whole.
+
+
 A building with parts in different materials gets `zones`: boxes in the same metres, first match wins. `exact`, `clip`, `at`, `arch` and `trims` are explained in `Zones` in [build_shells.py](../../../tools/city/build_shells.py). After `exact`, look for ledges the survey has only 2 or 3 cm deep: the flattening swallows them, and `trims` puts them back. Look at every side and at the roof; on the first landmark the missing parts were all on sides nobody had looked at.
+
+A round tower or a barrel comes from the survey as flat strips and shows an edge at each. `"smooth": 40` on the building lights it as round where strips meet at less than 40 degrees.
+
+### Glass walls
+
+A wall that is all glass (a grid of bars with reflective panes, upright or sloping) is not a window grid. Give the building a `curtain`: one entry for each face.
+
+```json
+"curtain": [
+  {"look": "silver_grid", "axis_deg": -12, "face": "e", "box": [-15, 15, 6.0, 90.1], "at": [-13.2, 7.4],
+   "bars": [{"from": [-14, 6], "to": [-14, 90], "width": 1.2}, {"from": [-14, 6], "to": [14, 34], "width": 0.9}],
+   "patches": [{"box": [-5, 5, 48.0, 49.2], "colour": "#2a2d2f", "material": "louvre"}]}
+]
+```
+
+1. **Find the faces.** `pieces` lists walls with their bearing. Each face has its own `axis_deg`: a wall cut at 45 degrees needs an axis 45 degrees from that of its neighbours. Draw every face with `view` at its own axis. A face seen at an angle gives wrong numbers.
+2. **`box`** is the part of the picture that this face covers. Walls and sloping faces that look within 23 degrees of that side and whose middle is in the box become glass. Two faces that look the same way at different depths need `depth`.
+3. **The grid.** Draw a part of 30 x 40 m with `--ppm 24` and count the bars over a long stretch: pane = length / count. `at` is one crossing. The look in [curtain_walls.json](../../../assets/city/curtain_walls.json) must fit within 5 %; if none does, report the measured pane, bar width and tint.
+4. **`bars`** are the broad metal members: corner posts, diagonals, edges of a sloping face. Give their middle line and width. They are cut to the face, so they may run past its edge. Look for the rhythm first: diagonals usually start and end at regular heights.
+5. **`patches`** are other parts in the glass, such as louvre bands.
+6. Never take the glass colour from the model's photos: they show what the glass reflected that day. Compare with a dated photo.
+7. The rows of a sloping face follow the height, so they meet the rows of the upright faces; the panes get longer along the slope by themselves. Give `at` as read off the drawing.
+8. Windows of this kind in a plain wall: `"panes": [[from, to, bottom, top], ...]`. Only these are glass, all the rest of the box is frame. Far cheaper than painting bars with zones.
+9. Add `cuts` at the bottom and top of the glass, or the wall below becomes glass too. A building that is all curtain and zones needs `"windows": false`.
+10. **Lay your numbers over the drawing** before you build: draw bars, patches and grid lines onto the `view` picture of each face. This finds mistakes that a look by eye does not. The grid must still fit at the top of the tower: 1 % too small is 2 m off after 200 m.
+11. The builder prints `no wall takes the glass` for an entry that found nothing.
+
+What the reflection shows of the city opposite is invented. Lights along the edges of a tower belong to the light design phase.
 
 ## 6. Build and look
 
@@ -147,7 +178,17 @@ Trial first. It leaves the game's files alone:
 "$PY" tools/city/check_shells.py block_-2_-2 --dir /your/folder/trial
 ```
 
-Read the messages: `no wall takes the measured window` means a wrong side, a wrong place or a wall at 45 degrees. The triangle limit stays (`budget` line). Take pictures with `capture_matched_streetview.gd ... --extra-shells /your/folder/trial` from places where a person or the bus would stand, by day and by night, and put each beside the drawing of the same side.
+Read the messages: `no wall takes the measured window` means a wrong side, a wrong place or a wall at 45 degrees. The triangle limit stays (`budget` line). Then take pictures from places where a person or the bus would stand, by day and by night. `shots.py` puts cameras round a building (name, bearing from the building, distance, then eye height, pitch, lens and hour if you want):
+
+```bash
+"$PY" tools/city/shots.py block_-2_-2 B335111652001063C0 /your/folder/shots.json north,345,90 south,165,60,1.7,35,75 night,345,90,1.7,25,70,20.5
+```
+
+```bash
+/Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/capture_matched_streetview.gd -- block_-2_-2 --manifest /your/folder/shots.json --out ../../block_review/trial/block_-2_-2 --no-mute --extra-shells /your/folder/trial </dev/null >/your/folder/capture.log 2>&1
+```
+
+The pictures land in `captures/block_review/trial/<block>/<name>_game.png`. Look at every one yourself, beside the drawing of the same side and a dated photo. A camera inside a building or a tree shows nothing: move it. Correct and repeat until you find nothing more to correct.
 
 Report, under 500 words: a table with one row per building (material, colour, look, storey height and match, sides measured, sides left on the default), marks per kind and sides without a usable street photo, materials or looks that are missing, what looks wrong beside the photos, and doubts.
 
@@ -159,4 +200,4 @@ Report, under 500 words: a table with one row per building (material, colour, lo
 4. Compare at least one side of each building with a photo the worker did not use.
 5. After a change to a shared tool, rebuild `block_-9_-5`, `block_-7_-3` and `block_1_1` into a scratch folder: they must be byte for byte the same.
 6. Search the changed files for real names. Compare the marks on two street sides with the photo: count, kind, width.
-7. Glass towers and other landmarks: add the missing looks yourself before handing them out.
+7. Glass towers and other landmarks: add the missing looks yourself before handing them out, and lay the worker's numbers over the drawing yourself.

@@ -1,0 +1,3995 @@
+{
+ "note": "Glass tower at 1 Garden Road, landmark.",
+ "buildings": {
+  "B346831557701063C0": {
+   "wall": "#c6cacc",
+   "material": "metal_panel",
+   "ground": "#a2a4a9",
+   "ground_material": "granite_ashlar",
+   "evidence": "Sizes: Lands Department model with photos, sheet 11-SW-14A, date unknown, for looking only. Colours: dated photographs, 2019 to 2026. Sources, authors and licences: docs/WALL_MATERIALS.md, References for block_10_7.",
+   "windows": false,
+   "exact": true,
+   "axis_deg": -16,
+   "roof_colour": "#8b9398",
+   "drop": [
+    {
+     "face": "n",
+     "box": [
+      11.0,
+      18.2,
+      2.9,
+      6.0
+     ]
+    },
+    {
+     "face": "n",
+     "box": [
+      -18.2,
+      -11.0,
+      2.9,
+      6.0
+     ]
+    },
+    {
+     "face": "s",
+     "box": [
+      -15.3,
+      -10.2,
+      9.5,
+      13.6
+     ]
+    },
+    {
+     "face": "s",
+     "box": [
+      10.2,
+      15.3,
+      9.5,
+      13.6
+     ]
+    }
+   ],
+   "cuts": [
+    1.15,
+    6.8,
+    10.85,
+    20.6,
+    29.56
+   ],
+   "zones": [
+    {
+     "part": "entrance canopy",
+     "box": [
+      -9.3,
+      9.3,
+      26.75,
+      29.8,
+      4.0,
+      10.3
+     ],
+     "colour": "#1c1f23",
+     "material": "plain"
+    },
+    {
+     "part": "north doors",
+     "box": [
+      -8.3,
+      8.3,
+      21.4,
+      23.4,
+      0.2,
+      9.6
+     ],
+     "colour": "#24272b",
+     "material": "plain",
+     "faces": "n",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.6,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "entrance lamp posts",
+     "box": [
+      -11.2,
+      -9.0,
+      28.9,
+      31.0,
+      0.0,
+      6.0
+     ],
+     "colour": "#3c4246",
+     "material": "plain"
+    },
+    {
+     "part": "entrance lamp posts",
+     "box": [
+      9.0,
+      11.2,
+      28.9,
+      31.0,
+      0.0,
+      6.0
+     ],
+     "colour": "#3c4246",
+     "material": "plain"
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      -18.38,
+      -17.62,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      -18.3,
+      -17.7,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      -14.38,
+      -13.62,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      -14.3,
+      -13.7,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      -10.38,
+      -9.62,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      -10.3,
+      -9.7,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      -6.38,
+      -5.62,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      -6.3,
+      -5.7,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      -2.38,
+      -1.62,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      -2.3,
+      -1.7,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      1.62,
+      2.38,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      1.7,
+      2.3,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      5.62,
+      6.38,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      5.7,
+      6.3,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      9.62,
+      10.38,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      9.7,
+      10.3,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      13.62,
+      14.38,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      13.7,
+      14.3,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "n",
+     "box": [
+      17.62,
+      18.38,
+      25.9,
+      26.45,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "n",
+     "box": [
+      17.7,
+      18.3,
+      25.9,
+      26.45,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -18.38,
+      -17.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -18.3,
+      -17.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -14.38,
+      -13.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -14.3,
+      -13.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -10.38,
+      -9.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -10.3,
+      -9.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -6.38,
+      -5.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -6.3,
+      -5.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -2.38,
+      -1.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      -2.3,
+      -1.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      1.62,
+      2.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      1.7,
+      2.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      5.62,
+      6.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      5.7,
+      6.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      9.62,
+      10.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      9.7,
+      10.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      13.62,
+      14.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      13.7,
+      14.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      17.62,
+      18.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "e",
+     "box": [
+      25.9,
+      26.45,
+      17.7,
+      18.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -18.38,
+      -17.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -18.3,
+      -17.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -14.38,
+      -13.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -14.3,
+      -13.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -10.38,
+      -9.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -10.3,
+      -9.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -6.38,
+      -5.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -6.3,
+      -5.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -2.38,
+      -1.62,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      -2.3,
+      -1.7,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      1.62,
+      2.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      1.7,
+      2.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      5.62,
+      6.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      5.7,
+      6.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      9.62,
+      10.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      9.7,
+      10.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      13.62,
+      14.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      13.7,
+      14.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale strip",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      17.62,
+      18.38,
+      11.5,
+      17.45
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia pier, pale cap",
+     "faces": "w",
+     "box": [
+      -26.45,
+      -25.9,
+      17.7,
+      18.3,
+      17.65,
+      18.25
+     ],
+     "colour": "#d6d4cc",
+     "material": "render",
+     "clip": true
+    },
+    {
+     "part": "loggia windows",
+     "box": [
+      -18.8,
+      18.8,
+      25.4,
+      25.92,
+      12.4,
+      17.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "n",
+     "glass": {
+      "style": "door_dark",
+      "bay": 2.6,
+      "row": 5.2,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia piers, black",
+     "box": [
+      -19.0,
+      19.0,
+      25.92,
+      26.45,
+      11.1,
+      19.0
+     ],
+     "colour": "#2a2e32",
+     "material": "plain",
+     "faces": "n"
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      -22.3,
+      -18.6,
+      23.0,
+      26.0,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "n",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      18.6,
+      22.3,
+      23.0,
+      26.0,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "n",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia recess",
+     "box": [
+      -22.3,
+      22.3,
+      21.0,
+      25.6,
+      10.8,
+      20.75
+     ],
+     "colour": "#1f2225",
+     "material": "plain",
+     "faces": "n"
+    },
+    {
+     "part": "loggia windows",
+     "box": [
+      25.4,
+      25.92,
+      -18.8,
+      18.8,
+      12.4,
+      17.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "e",
+     "glass": {
+      "style": "door_dark",
+      "bay": 2.6,
+      "row": 5.2,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia piers, black",
+     "box": [
+      25.92,
+      26.45,
+      -19.0,
+      19.0,
+      11.1,
+      19.0
+     ],
+     "colour": "#2a2e32",
+     "material": "plain",
+     "faces": "e"
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      23.0,
+      26.0,
+      -22.3,
+      -18.6,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "e",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      23.0,
+      26.0,
+      18.6,
+      22.3,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "e",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia recess",
+     "box": [
+      21.0,
+      25.6,
+      -22.3,
+      22.3,
+      10.8,
+      20.75
+     ],
+     "colour": "#1f2225",
+     "material": "plain",
+     "faces": "e"
+    },
+    {
+     "part": "loggia windows",
+     "box": [
+      -25.92,
+      -25.4,
+      -18.8,
+      18.8,
+      12.4,
+      17.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "w",
+     "glass": {
+      "style": "door_dark",
+      "bay": 2.6,
+      "row": 5.2,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia piers, black",
+     "box": [
+      -26.45,
+      -25.92,
+      -19.0,
+      19.0,
+      11.1,
+      19.0
+     ],
+     "colour": "#2a2e32",
+     "material": "plain",
+     "faces": "w"
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      -26.0,
+      -23.0,
+      -22.3,
+      -18.6,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "w",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia end windows",
+     "box": [
+      -26.0,
+      -23.0,
+      18.6,
+      22.3,
+      11.1,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "w",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.9,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "loggia recess",
+     "box": [
+      -25.6,
+      -21.0,
+      -22.3,
+      22.3,
+      10.8,
+      20.75
+     ],
+     "colour": "#1f2225",
+     "material": "plain",
+     "faces": "w"
+    },
+    {
+     "part": "plain backing of the raised lettering",
+     "box": [
+      -15.3,
+      -10.3,
+      -22.45,
+      -21.6,
+      9.4,
+      13.6
+     ],
+     "colour": "#9a9da2",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "plain backing of the raised lettering",
+     "box": [
+      10.2,
+      15.2,
+      -22.45,
+      -21.6,
+      9.4,
+      13.6
+     ],
+     "colour": "#9a9da2",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south tall glazing",
+     "box": [
+      -8.45,
+      8.45,
+      -22.6,
+      -21.4,
+      11.3,
+      20.6
+     ],
+     "colour": "#3a332c",
+     "material": "plain",
+     "faces": "s",
+     "clip": true,
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.4,
+      "row": 3.1,
+      "join": true
+     }
+    },
+    {
+     "part": "south louvred shutters",
+     "box": [
+      -8.45,
+      8.45,
+      -26.5,
+      -25.7,
+      6.8,
+      10.85
+     ],
+     "colour": "#8d9094",
+     "material": "louvre",
+     "faces": "s"
+    },
+    {
+     "part": "south dark openings",
+     "box": [
+      -4.2,
+      4.2,
+      -25.7,
+      -24.9,
+      6.8,
+      10.85
+     ],
+     "colour": "#24282c",
+     "material": "plain",
+     "faces": "s",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.35,
+      "row": 4.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south side windows",
+     "box": [
+      -21.4,
+      -18.4,
+      -22.3,
+      -21.3,
+      11.6,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "s",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.4,
+      "row": 3.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south side windows",
+     "box": [
+      18.4,
+      21.4,
+      -22.3,
+      -21.3,
+      11.6,
+      20.6
+     ],
+     "colour": "#23282c",
+     "material": "plain",
+     "faces": "s",
+     "glass": {
+      "style": "door_dark",
+      "bay": 1.4,
+      "row": 3.0,
+      "join": true
+     }
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      6.8,
+      8.0
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      9.2,
+      10.1
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      11.4,
+      12.0
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      13.4,
+      14.1
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      15.5,
+      16.1
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall, dark courses",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      17.4,
+      18.6
+     ],
+     "colour": "#62656e",
+     "material": "stone_panel",
+     "faces": "s",
+     "clip": true
+    },
+    {
+     "part": "south wall",
+     "box": [
+      -21.3,
+      21.3,
+      -22.45,
+      -21.6,
+      6.5,
+      20.75
+     ],
+     "colour": "#9a9da2",
+     "material": "stone_panel",
+     "faces": "s"
+    },
+    {
+     "part": "plinth windows",
+     "box": [
+      25.7,
+      26.4,
+      -17.6,
+      17.6,
+      7.2,
+      9.3
+     ],
+     "colour": "#3a3f44",
+     "material": "plain",
+     "faces": "e",
+     "glass": {
+      "style": "sash_pale",
+      "bay": 1.66,
+      "row": 1.9,
+      "join": true
+     }
+    },
+    {
+     "part": "vehicle door",
+     "box": [
+      25.7,
+      26.4,
+      11.6,
+      16.4,
+      0.0,
+      4.4
+     ],
+     "colour": "#b2b5b8",
+     "material": "louvre",
+     "faces": "e"
+    },
+    {
+     "part": "plinth windows",
+     "box": [
+      -26.4,
+      -25.7,
+      -17.6,
+      17.6,
+      7.2,
+      9.3
+     ],
+     "colour": "#3a3f44",
+     "material": "plain",
+     "faces": "w",
+     "glass": {
+      "style": "sash_pale",
+      "bay": 1.66,
+      "row": 1.9,
+      "join": true
+     }
+    },
+    {
+     "part": "vehicle door",
+     "box": [
+      -26.4,
+      -25.7,
+      11.6,
+      16.4,
+      0.0,
+      4.4
+     ],
+     "colour": "#b2b5b8",
+     "material": "louvre",
+     "faces": "w"
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -21.4,
+      -10.6,
+      5.3,
+      6.45
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -10.6,
+      -9.14,
+      5.05,
+      6.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -9.14,
+      -7.68,
+      4.55,
+      5.7
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -7.68,
+      -6.22,
+      4.05,
+      5.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -6.22,
+      -4.76,
+      3.55,
+      4.7
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -4.76,
+      -3.3,
+      3.05,
+      4.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      -3.3,
+      2.7,
+      2.8,
+      3.95
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      2.7,
+      4.48,
+      2.5,
+      3.65
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      4.48,
+      6.26,
+      1.9,
+      3.05
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      6.26,
+      8.04,
+      1.3,
+      2.45
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      8.04,
+      9.82,
+      0.7,
+      1.85
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "e",
+     "box": [
+      26.3,
+      27.0,
+      9.82,
+      11.6,
+      0.1,
+      1.25
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -21.4,
+      -10.6,
+      5.3,
+      6.45
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -10.6,
+      -9.14,
+      5.05,
+      6.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -9.14,
+      -7.68,
+      4.55,
+      5.7
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -7.68,
+      -6.22,
+      4.05,
+      5.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -6.22,
+      -4.76,
+      3.55,
+      4.7
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -4.76,
+      -3.3,
+      3.05,
+      4.2
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      -3.3,
+      2.7,
+      2.8,
+      3.95
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      2.7,
+      4.48,
+      2.5,
+      3.65
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      4.48,
+      6.26,
+      1.9,
+      3.05
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      6.26,
+      8.04,
+      1.3,
+      2.45
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      8.04,
+      9.82,
+      0.7,
+      1.85
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "dark foot of the plinth",
+     "faces": "w",
+     "box": [
+      -27.0,
+      -26.3,
+      9.82,
+      11.6,
+      0.1,
+      1.25
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "clip": true
+    },
+    {
+     "part": "north base course",
+     "box": [
+      -32,
+      32,
+      22.0,
+      31.0,
+      0.0,
+      1.15
+     ],
+     "colour": "#585b61",
+     "material": "granite_ashlar",
+     "faces": "n",
+     "clip": true
+    },
+    {
+     "part": "pale stone frame",
+     "box": [
+      -26.7,
+      26.7,
+      25.3,
+      26.45,
+      11.0,
+      29.56
+     ],
+     "colour": "#cbced0",
+     "material": "stone_panel",
+     "faces": "n"
+    },
+    {
+     "part": "pale stone frame",
+     "box": [
+      25.3,
+      26.45,
+      -26.7,
+      26.7,
+      11.0,
+      29.56
+     ],
+     "colour": "#cbced0",
+     "material": "stone_panel",
+     "faces": "e"
+    },
+    {
+     "part": "pale stone frame",
+     "box": [
+      -26.7,
+      26.7,
+      -26.45,
+      -25.3,
+      11.0,
+      29.56
+     ],
+     "colour": "#cbced0",
+     "material": "stone_panel",
+     "faces": "s"
+    },
+    {
+     "part": "pale stone frame",
+     "box": [
+      -26.45,
+      -25.3,
+      -26.7,
+      26.7,
+      11.0,
+      29.56
+     ],
+     "colour": "#cbced0",
+     "material": "stone_panel",
+     "faces": "w"
+    },
+    {
+     "part": "grey granite plinth",
+     "box": [
+      -33,
+      33,
+      -33,
+      33,
+      -1,
+      29.56
+     ],
+     "colour": "#a2a4a9",
+     "material": "granite_ashlar"
+    }
+   ],
+   "trims": [],
+   "curtain": [
+    {
+     "look": "silver_grid",
+     "axis_deg": -16,
+     "face": "n",
+     "box": [
+      -26.8,
+      26.8,
+      29.5,
+      106.0
+     ],
+     "at": [
+      1.304,
+      0.673
+     ],
+     "bars": [
+      {
+       "from": [
+        -24.45,
+        29.5
+       ],
+       "to": [
+        -24.45,
+        79.4
+       ],
+       "width": 3.1
+      },
+      {
+       "from": [
+        24.45,
+        29.5
+       ],
+       "to": [
+        24.45,
+        79.4
+       ],
+       "width": 3.1
+      },
+      {
+       "from": [
+        -25.9,
+        28
+       ],
+       "to": [
+        25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        28
+       ],
+       "to": [
+        -25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -26,
+        29.8
+       ],
+       "to": [
+        26,
+        29.8
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -26,
+        80.0
+       ],
+       "to": [
+        26,
+        80.0
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -25.9,
+        80.0
+       ],
+       "to": [
+        0,
+        105.5
+       ],
+       "width": 1.0
+      },
+      {
+       "from": [
+        25.9,
+        80.0
+       ],
+       "to": [
+        0,
+        105.5
+       ],
+       "width": 1.0
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": -16,
+     "face": "e",
+     "box": [
+      -26.8,
+      26.8,
+      29.5,
+      210.5
+     ],
+     "at": [
+      1.324,
+      0.548
+     ],
+     "bars": [
+      {
+       "from": [
+        -24.95,
+        29.5
+       ],
+       "to": [
+        -24.95,
+        183.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        24.95,
+        29.5
+       ],
+       "to": [
+        24.95,
+        183.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        -25.9,
+        28
+       ],
+       "to": [
+        25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        28
+       ],
+       "to": [
+        -25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        80
+       ],
+       "to": [
+        25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        80
+       ],
+       "to": [
+        -25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        132
+       ],
+       "to": [
+        25.9,
+        184
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        132
+       ],
+       "to": [
+        -25.9,
+        184
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -26,
+        29.8
+       ],
+       "to": [
+        26,
+        29.8
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -26,
+        184.0
+       ],
+       "to": [
+        26,
+        184.0
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -25.9,
+        184.0
+       ],
+       "to": [
+        0,
+        209.6
+       ],
+       "width": 1.0
+      },
+      {
+       "from": [
+        25.9,
+        184.0
+       ],
+       "to": [
+        0,
+        209.6
+       ],
+       "width": 1.0
+      }
+     ],
+     "patches": [
+      {
+       "box": [
+        -8.0,
+        8.0,
+        79.2,
+        80.65
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      },
+      {
+       "box": [
+        -8.0,
+        8.0,
+        131.25,
+        132.8
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": -16,
+     "face": "s",
+     "box": [
+      -26.8,
+      26.8,
+      29.5,
+      303.9
+     ],
+     "at": [
+      1.305,
+      0.114
+     ],
+     "bars": [
+      {
+       "from": [
+        -24.95,
+        29.5
+       ],
+       "to": [
+        -24.95,
+        287.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        24.95,
+        29.5
+       ],
+       "to": [
+        24.95,
+        287.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        -25.9,
+        28
+       ],
+       "to": [
+        25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        28
+       ],
+       "to": [
+        -25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        80
+       ],
+       "to": [
+        25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        80
+       ],
+       "to": [
+        -25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        132
+       ],
+       "to": [
+        25.9,
+        184
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        132
+       ],
+       "to": [
+        -25.9,
+        184
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        184
+       ],
+       "to": [
+        25.9,
+        236
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        184
+       ],
+       "to": [
+        -25.9,
+        236
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        236
+       ],
+       "to": [
+        25.9,
+        288
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        236
+       ],
+       "to": [
+        -25.9,
+        288
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -26,
+        29.8
+       ],
+       "to": [
+        26,
+        29.8
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -26,
+        288.0
+       ],
+       "to": [
+        26,
+        288.0
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -25.9,
+        288
+       ],
+       "to": [
+        -9.2,
+        304.2
+       ],
+       "width": 1.0
+      },
+      {
+       "from": [
+        25.9,
+        288
+       ],
+       "to": [
+        9.2,
+        304.2
+       ],
+       "width": 1.0
+      },
+      {
+       "from": [
+        -9.2,
+        303.9
+       ],
+       "to": [
+        9.2,
+        303.9
+       ],
+       "width": 0.8
+      }
+     ],
+     "patches": [
+      {
+       "box": [
+        -8.2,
+        7.8,
+        78.9,
+        80.2
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      },
+      {
+       "box": [
+        -8.2,
+        7.8,
+        130.8,
+        132.15
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      },
+      {
+       "box": [
+        -8.2,
+        7.8,
+        182.9,
+        184.3
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      },
+      {
+       "box": [
+        -8.2,
+        7.8,
+        235.0,
+        236.4
+       ],
+       "colour": "#2c3033",
+       "material": "fine_slats"
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": -16,
+     "face": "w",
+     "box": [
+      -26.8,
+      26.8,
+      29.5,
+      159.0
+     ],
+     "at": [
+      1.147,
+      0.347
+     ],
+     "bars": [
+      {
+       "from": [
+        -24.95,
+        29.5
+       ],
+       "to": [
+        -24.95,
+        131.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        24.95,
+        29.5
+       ],
+       "to": [
+        24.95,
+        131.4
+       ],
+       "width": 2.1
+      },
+      {
+       "from": [
+        -25.9,
+        28
+       ],
+       "to": [
+        25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        28
+       ],
+       "to": [
+        -25.9,
+        80
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -25.9,
+        80
+       ],
+       "to": [
+        25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        25.9,
+        80
+       ],
+       "to": [
+        -25.9,
+        132
+       ],
+       "width": 1.45
+      },
+      {
+       "from": [
+        -26,
+        29.8
+       ],
+       "to": [
+        26,
+        29.8
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -26,
+        132.0
+       ],
+       "to": [
+        26,
+        132.0
+       ],
+       "width": 0.6
+      },
+      {
+       "from": [
+        -25.9,
+        132.0
+       ],
+       "to": [
+        0,
+        157.6
+       ],
+       "width": 1.0
+      },
+      {
+       "from": [
+        25.9,
+        132.0
+       ],
+       "to": [
+        0,
+        157.6
+       ],
+       "width": 1.0
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": 29,
+     "face": "e",
+     "box": [
+      -37.3,
+      0.3,
+      183.0,
+      314.6
+     ],
+     "depth": [
+      -2,
+      2
+     ],
+     "at": [
+      1.171,
+      0.117
+     ],
+     "bars": [
+      {
+       "from": [
+        -36.55,
+        184
+       ],
+       "to": [
+        0,
+        210
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        210
+       ],
+       "to": [
+        -36.55,
+        236
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -36.55,
+        236
+       ],
+       "to": [
+        0,
+        262
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        262
+       ],
+       "to": [
+        -36.55,
+        288
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -36.55,
+        288
+       ],
+       "to": [
+        0,
+        314
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -1.15,
+        183.0
+       ],
+       "to": [
+        -1.15,
+        314
+       ],
+       "width": 2.2
+      },
+      {
+       "from": [
+        -35.7,
+        184
+       ],
+       "to": [
+        -35.7,
+        288
+       ],
+       "width": 1.9
+      }
+     ],
+     "patches": [
+      {
+       "box": [
+        -3.92,
+        -2.75,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -5.26,
+        -4.09,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -6.61,
+        -5.44,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -7.95,
+        -6.78,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.29,
+        -8.12,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -10.63,
+        -9.46,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -11.98,
+        -10.81,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -13.32,
+        -12.15,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -14.66,
+        -13.49,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.01,
+        -14.84,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -17.35,
+        -16.18,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -18.69,
+        -17.52,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -20.04,
+        -18.87,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -21.38,
+        -20.21,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -22.72,
+        -21.55,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": 29,
+     "face": "e",
+     "box": [
+      -0.3,
+      37.3,
+      79.0,
+      158.6
+     ],
+     "depth": [
+      -2,
+      2
+     ],
+     "at": [
+      1.083,
+      0.5
+     ],
+     "bars": [
+      {
+       "from": [
+        36.55,
+        80
+       ],
+       "to": [
+        0,
+        106
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        106
+       ],
+       "to": [
+        36.55,
+        132
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        36.55,
+        132
+       ],
+       "to": [
+        0,
+        158
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        1.15,
+        79.0
+       ],
+       "to": [
+        1.15,
+        158
+       ],
+       "width": 2.2
+      },
+      {
+       "from": [
+        35.7,
+        80
+       ],
+       "to": [
+        35.7,
+        132
+       ],
+       "width": 1.9
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": 29,
+     "face": "n",
+     "box": [
+      -37.3,
+      0.3,
+      131.0,
+      314.6
+     ],
+     "depth": [
+      -2,
+      2
+     ],
+     "at": [
+      0.885,
+      0.955
+     ],
+     "bars": [
+      {
+       "from": [
+        -36.55,
+        132
+       ],
+       "to": [
+        0,
+        158
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        158
+       ],
+       "to": [
+        -36.55,
+        184
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -36.55,
+        184
+       ],
+       "to": [
+        0,
+        210
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        210
+       ],
+       "to": [
+        -36.55,
+        236
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -36.55,
+        236
+       ],
+       "to": [
+        0,
+        262
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        262
+       ],
+       "to": [
+        -36.55,
+        288
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -36.55,
+        288
+       ],
+       "to": [
+        0,
+        314
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        -1.15,
+        131.0
+       ],
+       "to": [
+        -1.15,
+        314
+       ],
+       "width": 2.2
+      },
+      {
+       "from": [
+        -35.7,
+        132
+       ],
+       "to": [
+        -35.7,
+        288
+       ],
+       "width": 1.9
+      }
+     ],
+     "patches": [
+      {
+       "box": [
+        -3.92,
+        -2.75,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -5.26,
+        -4.09,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -6.61,
+        -5.44,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -7.95,
+        -6.78,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.29,
+        -8.12,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -10.63,
+        -9.46,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -11.98,
+        -10.81,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -13.32,
+        -12.15,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -14.66,
+        -13.49,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.01,
+        -14.84,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -17.35,
+        -16.18,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -18.69,
+        -17.52,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -20.04,
+        -18.87,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -21.38,
+        -20.21,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      },
+      {
+       "box": [
+        -22.72,
+        -21.55,
+        289.4,
+        292.25
+       ],
+       "colour": "#b9c6c9",
+       "material": "render"
+      }
+     ]
+    },
+    {
+     "look": "silver_grid",
+     "axis_deg": 29,
+     "face": "n",
+     "box": [
+      -0.3,
+      37.3,
+      79.0,
+      210.6
+     ],
+     "depth": [
+      -2,
+      2
+     ],
+     "at": [
+      1.307,
+      0.512
+     ],
+     "bars": [
+      {
+       "from": [
+        36.55,
+        80
+       ],
+       "to": [
+        0,
+        106
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        106
+       ],
+       "to": [
+        36.55,
+        132
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        36.55,
+        132
+       ],
+       "to": [
+        0,
+        158
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        0,
+        158
+       ],
+       "to": [
+        36.55,
+        184
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        36.55,
+        184
+       ],
+       "to": [
+        0,
+        210
+       ],
+       "width": 1.6
+      },
+      {
+       "from": [
+        1.15,
+        79.0
+       ],
+       "to": [
+        1.15,
+        210
+       ],
+       "width": 2.2
+      },
+      {
+       "from": [
+        35.7,
+        80
+       ],
+       "to": [
+        35.7,
+        184
+       ],
+       "width": 1.9
+      }
+     ]
+    },
+    {
+     "look": "black_grille",
+     "axis_deg": -16,
+     "face": "n",
+     "box": [
+      -26.8,
+      26.8,
+      20.5,
+      29.6
+     ],
+     "panes": [
+      [
+       -22.92,
+       -17.58,
+       22.85,
+       28.15
+      ],
+      [
+       -16.17,
+       -10.83,
+       22.85,
+       28.15
+      ],
+      [
+       -9.42,
+       -4.08,
+       22.85,
+       28.15
+      ],
+      [
+       -2.67,
+       2.67,
+       22.85,
+       28.15
+      ],
+      [
+       4.08,
+       9.42,
+       22.85,
+       28.15
+      ],
+      [
+       10.83,
+       16.17,
+       22.85,
+       28.15
+      ],
+      [
+       17.58,
+       22.92,
+       22.85,
+       28.15
+      ]
+     ],
+     "patches": [
+      {
+       "box": [
+        -23.45,
+        -17.05,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.7,
+        -10.3,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.95,
+        -3.55,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -3.2,
+        3.2,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        3.55,
+        9.95,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        10.3,
+        16.7,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        17.05,
+        23.45,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      }
+     ]
+    },
+    {
+     "look": "black_grille",
+     "axis_deg": -16,
+     "face": "e",
+     "box": [
+      -26.8,
+      26.8,
+      20.5,
+      29.6
+     ],
+     "panes": [
+      [
+       -22.92,
+       -17.58,
+       22.85,
+       28.15
+      ],
+      [
+       -16.17,
+       -10.83,
+       22.85,
+       28.15
+      ],
+      [
+       -9.42,
+       -4.08,
+       22.85,
+       28.15
+      ],
+      [
+       -2.67,
+       2.67,
+       22.85,
+       28.15
+      ],
+      [
+       4.08,
+       9.42,
+       22.85,
+       28.15
+      ],
+      [
+       10.83,
+       16.17,
+       22.85,
+       28.15
+      ],
+      [
+       17.58,
+       22.92,
+       22.85,
+       28.15
+      ]
+     ],
+     "patches": [
+      {
+       "box": [
+        -23.45,
+        -17.05,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.7,
+        -10.3,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.95,
+        -3.55,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -3.2,
+        3.2,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        3.55,
+        9.95,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        10.3,
+        16.7,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        17.05,
+        23.45,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      }
+     ]
+    },
+    {
+     "look": "black_grille",
+     "axis_deg": -16,
+     "face": "s",
+     "box": [
+      -26.8,
+      26.8,
+      20.5,
+      29.6
+     ],
+     "panes": [
+      [
+       -22.92,
+       -17.58,
+       22.85,
+       28.15
+      ],
+      [
+       -16.17,
+       -10.83,
+       22.85,
+       28.15
+      ],
+      [
+       -9.42,
+       -4.08,
+       22.85,
+       28.15
+      ],
+      [
+       -2.67,
+       2.67,
+       22.85,
+       28.15
+      ],
+      [
+       4.08,
+       9.42,
+       22.85,
+       28.15
+      ],
+      [
+       10.83,
+       16.17,
+       22.85,
+       28.15
+      ],
+      [
+       17.58,
+       22.92,
+       22.85,
+       28.15
+      ]
+     ],
+     "patches": [
+      {
+       "box": [
+        -23.45,
+        -17.05,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.7,
+        -10.3,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.95,
+        -3.55,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -3.2,
+        3.2,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        3.55,
+        9.95,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        10.3,
+        16.7,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        17.05,
+        23.45,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      }
+     ]
+    },
+    {
+     "look": "black_grille",
+     "axis_deg": -16,
+     "face": "w",
+     "box": [
+      -26.8,
+      26.8,
+      20.5,
+      29.6
+     ],
+     "panes": [
+      [
+       -22.92,
+       -17.58,
+       22.85,
+       28.15
+      ],
+      [
+       -16.17,
+       -10.83,
+       22.85,
+       28.15
+      ],
+      [
+       -9.42,
+       -4.08,
+       22.85,
+       28.15
+      ],
+      [
+       -2.67,
+       2.67,
+       22.85,
+       28.15
+      ],
+      [
+       4.08,
+       9.42,
+       22.85,
+       28.15
+      ],
+      [
+       10.83,
+       16.17,
+       22.85,
+       28.15
+      ],
+      [
+       17.58,
+       22.92,
+       22.85,
+       28.15
+      ]
+     ],
+     "patches": [
+      {
+       "box": [
+        -23.45,
+        -17.05,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -16.7,
+        -10.3,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -9.95,
+        -3.55,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        -3.2,
+        3.2,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        3.55,
+        9.95,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        10.3,
+        16.7,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      },
+      {
+       "box": [
+        17.05,
+        23.45,
+        22.1,
+        28.75
+       ],
+       "colour": "#dfe2e3",
+       "material": "render"
+      }
+     ]
+    }
+   ],
+   "marks": [
+    {
+     "kind": "building name",
+     "face": "n",
+     "box": [
+      12.0,
+      17.7,
+      3.05,
+      5.75
+     ],
+     "note": "name and emblem on the plinth, west of the arch; the survey's raised lettering is dropped"
+    },
+    {
+     "kind": "building name",
+     "face": "n",
+     "box": [
+      -17.95,
+      -12.2,
+      3.05,
+      5.75
+     ],
+     "note": "the same, east of the arch"
+    },
+    {
+     "kind": "building name",
+     "face": "s",
+     "box": [
+      -15.05,
+      -10.45,
+      9.7,
+      13.4
+     ],
+     "note": "name and emblem on the striped wall; the survey's raised lettering is dropped"
+    },
+    {
+     "kind": "building name",
+     "face": "s",
+     "box": [
+      10.45,
+      15.05,
+      9.7,
+      13.4
+     ],
+     "note": "the same"
+    },
+    {
+     "kind": "doors",
+     "face": "n",
+     "box": [
+      -3.5,
+      3.1,
+      0.4,
+      3.6
+     ],
+     "note": "glazed main doors under the arch"
+    },
+    {
+     "kind": "doors",
+     "face": "n",
+     "box": [
+      4.1,
+      6.9,
+      0.4,
+      4.4
+     ],
+     "note": "side door of the entrance"
+    },
+    {
+     "kind": "doors",
+     "face": "n",
+     "box": [
+      -7.3,
+      -4.6,
+      0.4,
+      4.4
+     ],
+     "note": "side door of the entrance"
+    },
+    {
+     "kind": "doors",
+     "face": "s",
+     "box": [
+      -3.8,
+      4.0,
+      6.85,
+      10.7
+     ],
+     "note": "entrance doors between the louvred shutters"
+    },
+    {
+     "kind": "garage",
+     "face": "e",
+     "box": [
+      12.1,
+      16.0,
+      0.3,
+      4.2
+     ],
+     "note": "metal roller door"
+    },
+    {
+     "kind": "garage",
+     "face": "w",
+     "box": [
+      12.1,
+      16.0,
+      0.3,
+      4.2
+     ],
+     "note": "metal roller door"
+    }
+   ]
+  }
+ }
+}

@@ -43,6 +43,32 @@ The survey has no windows on ordinary buildings, but the Lands Department models
 
 Coloured panels stand where the photos show a shop front, shop name, sign, ad, door, garage, awning or building name that is not made yet: `marks` in the block's rules, `MARKS` in `tools/city/build_shells.py`, words in `assets/shaders/shell_todo.gdshader`. Start the game with `-- --no-todo-marks` to hide them.
 
+## Glass walls
+
+Drawn by [shell_glass.gdshader](../assets/shaders/shell_glass.gdshader) from [curtain_walls.json](../assets/city/curtain_walls.json); placed face by face with `curtain` in the block's rules (`Curtain` in `tools/city/build_shells.py`). Works on upright and sloping faces. Metal members such as diagonals are cut into the face, not raised.
+
+| Look | Measured | Reference |
+|---|---|---|
+| `silver_grid` | Panes 1.333 x 1.3345 m, fitted over the full height of the south and east faces of the Bank of China Tower; bars about 0.17 m | Lands Department model with photos, sheet 11-SW-14A, date unknown |
+| `silver_grid` colour and sheen | By eye: the glass mirrors the sky a little darker, bars and diagonals pale grey | Wikimedia Commons, "Bank of China Tower 05-11-2023" (2023-11-05) and "Hong Kong High Court and Hong Kong Bank of China Tower 15-04-2026" (2026-04-15) |
+| `black_grille` | Windows 5.34 x 5.3 m, four by four panes, bars about 0.1 m: base of the same tower | Same model; also Wikimedia Commons "Bank of China Entrance 2" (2019-02-10). A second, much finer grille behind the bars is left out |
+
+Invented: the skyline that the glass reflects, the slight tilt of each pane, and which rooms are lit.
+
+## References for block_10_7 (landmark, 1 Garden Road)
+
+| Source | Date | Author, licence | Supports |
+|---|---|---|---|
+| Lands Department 3D Visualisation Map, individualised model with photos, sheet 11-SW-14A | unknown | Lands Department, free use with credit | All sizes: faces, braces, posts, louvre bands, grilles, base |
+| [Bank of China Tower 05-11-2023](https://commons.wikimedia.org/wiki/File:Bank_of_China_Tower_05-11-2023.jpg) | 2023-11-05 | LN9267, CC BY-SA 4.0 | Glass, braces |
+| [Hong Kong High Court and Hong Kong Bank of China Tower 15-04-2026](https://commons.wikimedia.org/wiki/File:Hong_Kong_High_Court_and_Hong_Kong_Bank_of_China_Tower_15-04-2026.jpg) | 2026-04-15 | LN9267, CC BY-SA 4.0 | Colour of the braces and the grid, dark louvre bands |
+| [HK tram 95 view Queensway Bank of China Tower November 2021 SS2 03](https://commons.wikimedia.org/wiki/File:HK_tram_95_view_Queensway_Bank_of_China_Tower_November_2021_SS2_03.jpg) | 2021-11-27 | Simiaxmhwua 00, CC BY-SA 4.0 | Base: pale panels, grilles, piers, granite |
+| [Garden Road footbridge view July 2022 Px3 01](https://commons.wikimedia.org/wiki/File:HK_AM_%E4%B8%AD%E7%92%B0_Central_%E9%87%91%E9%90%98_Admiralty_%E5%8D%8A%E5%B1%B1%E5%8D%80_Mid-levels_%E8%8A%B1%E5%9C%92%E9%81%93_Garden_Road_footbridge_view_BOC_Bank_of_China_Tower_July_2022_Px3_01.jpg) | 2022-07-09 | Darifengm 092 Shtiah, CC BY-SA 4.0 | South and west base |
+| [Bank of China Entrance 2](https://commons.wikimedia.org/wiki/File:Bank_of_China_Entrance_2.jpg) | 2019-02-10 | Cypp0847, CC BY-SA 4.0 | Entrance |
+| [Central Hong Kong (53042872560)](https://commons.wikimedia.org/wiki/File:Central_Hong_Kong_(53042872560).jpg) | 2023-01-11 | Raita Futo, CC BY 2.0 | Lit edges at night, not built: light design phase |
+
+Left out on purpose: the owner's name and emblem, raised in the survey at four places of the base (31,534 triangles); "TODO: building name" marks stand there. Simplified: the diamonds on the piers are squares, the sloping dark foot of the granite wall is stepped.
+
 ## References for block_-2_-2
 
 All from Wikimedia Commons, looked at on 2026-12-24 and not stored in the project. Shapes are the Lands Department 3D Visualisation Map.

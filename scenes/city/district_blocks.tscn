@@ -362,7 +362,7 @@
 [ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_8.glb" id="360_vxq88"]
 [ext_resource type="PackedScene" path="res://assets/city/collision/block_9_8.scn" id="361_5a172"]
 
-[node name="DistrictBlocks" type="Node3D" unique_id=1558256088]
+[node name="DistrictBlocks" type="Node3D" unique_id=1544017080]
 
 [node name="block_-13_-5" type="Node3D" parent="." unique_id=2079962912 instance=ExtResource("1_dc3mx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1250, 4.2517204, -450)
@@ -414,7 +414,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 101.673195, 650)
 
 [node name="block_-1_6_collision" type="StaticBody3D" parent="." unique_id=352561122 instance=ExtResource("20_khhsn")]
 
-[node name="block_-2_-2" type="Node3D" parent="." unique_id=1291448522 instance=ExtResource("21_0giwu")]
+[node name="block_-2_-2" type="Node3D" parent="." unique_id=483097396 instance=ExtResource("21_0giwu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 3.9410002, -150)
 
 [node name="block_-2_-2_collision" type="StaticBody3D" parent="." unique_id=758763105 instance=ExtResource("22_c710q")]
@@ -669,10 +669,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 4.934363, 550)
 
 [node name="block_10_5_collision" type="StaticBody3D" parent="." unique_id=1838507339 instance=ExtResource("123_cqk04")]
 
-[node name="block_10_7" type="Node3D" parent="." unique_id=959079353 instance=ExtResource("124_jgnat")]
+[node name="block_10_7" type="Node3D" parent="." unique_id=1807686816 instance=ExtResource("124_jgnat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 13.623924, 750)
 
-[node name="block_10_7_collision" type="StaticBody3D" parent="." unique_id=2121708596 instance=ExtResource("125_lnctb")]
+[node name="block_10_7_collision" type="StaticBody3D" parent="." unique_id=72762444 instance=ExtResource("125_lnctb")]
 
 [node name="block_10_8" type="Node3D" parent="." unique_id=1780523141 instance=ExtResource("126_0b5in")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 21.375486, 850)

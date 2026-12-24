@@ -15,6 +15,7 @@ assets/city/frontage/<block>_sockets.json, <block>_shells.json (facts for check_
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -66,6 +67,7 @@ PALETTE = {  # neutral defaults; a building with photo evidence gets its colour 
 LOOKS = json.loads((ROOT / "assets/city/shell_looks.json").read_text())["looks"]
 STYLES |= {k: {"floor": v["floor"], "bay": v["bay"]} for k, v in LOOKS.items()}
 MATERIALS = {m["name"]: m["id"] for m in json.loads((ROOT / "assets/city/wall_materials.json").read_text())["materials"]}
+CURTAINS = {w["name"]: w for w in json.loads((ROOT / "assets/city/curtain_walls.json").read_text())["walls"]}
 # "TODO: ..." panels: number (the words are in assets/shaders/shell_todo.gdshader) and colour.
 MARKS = {"ads": (0, "#e8c23a"), "shopfronts": (1, "#4a90d9"), "shop name": (2, "#e8823a"), "signs": (3, "#e06aa8"),
          "doors": (4, "#6db35f"), "garage": (5, "#a08be0"), "awnings": (6, "#3db5ab"), "building name": (7, "#e6e2d6")}
@@ -98,9 +100,10 @@ def seed_of(bid: str) -> int:
     return int(hashlib.sha256(bid.encode()).hexdigest()[:8], 16)
 
 
-def load(row, raw=False):
+def load(row, raw=False, lettered=False):
     """World-space triangles (x east, y up, z south), wound outward, plus the surveyed base level. The street storey is set back
-    or a whole front moved where tools/source/city/setbacks.json says so; raw: exactly as surveyed ("moved": without the set-back)."""
+    or a whole front moved where tools/source/city/setbacks.json says so; raw: exactly as surveyed ("moved": without the set-back);
+    lettered: with the real lettering that the rules drop."""
     verts, idx = read_arrays(row)
     base = float(json.loads((ROOT / row["file"]).read_text())["nodes"][0]["matrix"][13])
     v = np.array(verts, float)
@@ -111,7 +114,28 @@ def load(row, raw=False):
     C = T - T.reshape(-1, 3).mean(0)
     if np.einsum("ij,ij->i", C[:, 0], np.cross(C[:, 1], C[:, 2])).sum() < 0:
         T = T[:, ::-1]
+    for e in [] if lettered else dropped().get(row["id"], []):
+        T = T[~lettering(row, T, base, e)]
     return (T if raw is True else ground_floors.apply(row, T, cut=not raw)), base
+
+
+@functools.lru_cache(None)
+def dropped():
+    """{building id: "drop" of its rules}, over all blocks."""
+    rules = [json.loads(p.read_text())["buildings"] for p in sorted((ROOT / "tools/source/city/shells").glob("block_*.json"))]
+    return {bid: [{"axis_deg": b.get("axis_deg", 0.0), **e} for e in b["drop"]] for r in rules for bid, b in r.items() if b.get("drop")}
+
+
+def lettering(row, T, base, e):
+    """Which triangles are raised letters or an emblem: the small ones that lie wholly in the box and stand on a flat wall, no more than 0.4 m deep."""
+    z, k, b = Zones(row, e, base), 0 if e["face"] in "ns" else 1, e["box"]
+    q = z.turn(T - z.o)
+    out = q[..., 1 - k] * (1 if e["face"] in "ne" else -1)
+    a, h = q[..., k], q[..., 2]
+    on = (a > b[0]).all(1) & (a < b[1]).all(1) & (h > b[2]).all(1) & (h < b[3]).all(1) & (np.ptp(a, axis=1) < 1.2) & (np.ptp(h, axis=1) < 1.2)
+    if on.any():
+        on &= (out > out[on].max() - 0.4).all(1)
+    return on
 
 
 class Zones:
@@ -126,6 +150,10 @@ class Zones:
     "marks" (beside the zones) puts a "TODO: ..." panel where the photos show something that is still to be made: {"kind": one of MARKS,
     "face", "box": [from, to, bottom, top], "note"}, or "at": [along, up] of one point instead of the box if the board is a wall piece of
     its own. The panel lies 4 cm in front of the outermost wall there. Whoever builds the real thing removes the mark.
+    "curtain" (beside the zones): glass walls, upright or sloping (class Curtain).
+    "drop" (beside the zones): [{"face", "box": [from, to, bottom, top]}] raised lettering or emblems of a real brand in the survey. They are left
+    out of the shell, of its collision and of the checks. The wall behind them must be whole (lettering() above).
+    "smooth": degrees (beside the zones): round walls are lit as round where their strips meet at less than this angle (smooth()).
     "measured" (beside the zones) places windows that were measured on the building: {"face", "look", "storey": height of a storey,
     "sill": height of any one sill, "cols": [[from, to] of each window along the wall], "up": [from, to] if it holds for part of the
     height only}. Such a side gets these windows and no others; no cols: a blank wall. "storey" alone sets the height for the other sides.
@@ -547,6 +575,37 @@ class Mesh:
         return sum(len(p) for p in self.p) // 3
 
 
+def smooth(M, start, angle):
+    """Round walls: the survey builds a cylinder from flat strips, and each strip had one normal, so every edge showed. At a point where
+    strips meet at less than this angle (degrees) they share the mean normal and light runs over the edge. Only the pieces added since
+    start = {surface: pieces before}. The outline stays the survey's polygon. COLOR.a = 1 tells the shader to take the wall pattern from UV."""
+    parts = [(M[k], i) for k in ("ShellWall", "ShellGround", "ShellRoof") if k in M for i in range(start.get(k, 0), len(M[k].p)) if len(M[k].p[i])]
+    if not parts:
+        return
+    T = np.concatenate([m.p[i] for m, i in parts]).reshape(-1, 3, 3).astype(float)
+    own = np.concatenate([m.n[i] for m, i in parts]).reshape(-1, 3, 3)[:, 0].astype(float)
+    lo, hi, out = T.min(1) - 0.02, T.max(1) + 0.02, np.repeat(own[:, None], 3, 1)
+    limit = math.cos(math.radians(angle))
+    for i, t in enumerate(T):
+        for j, p in enumerate(t):
+            near = np.flatnonzero(((p >= lo) & (p <= hi)).all(1) & (own @ own[i] > limit) & (np.abs(((p - T[:, 0]) * own).sum(1)) < 0.02))
+            hits = [own[i]]
+            for k in near:
+                a = T[k]
+                inside = all(np.cross(a[(e + 1) % 3] - a[e], p - a[e]) @ own[k] > -0.02 * np.linalg.norm(a[(e + 1) % 3] - a[e]) for e in range(3))
+                if inside and all(own[k] @ h < 0.9995 for h in hits):
+                    hits.append(own[k])
+            n = np.sum(hits, 0)
+            out[i, j] = n / np.linalg.norm(n)
+    bent, at = (np.einsum("ijk,ik->ij", out, own) < 0.9999).any(1), 0
+    for m, i in parts:
+        k = len(m.p[i])
+        m.n[i] = out[at:at + k // 3].reshape(-1, 3)
+        c = np.array(m.c[i], float)
+        c[np.repeat(bent[at:at + k // 3], 3), 3] = 1.0
+        m.c[i], at = c, at + k // 3
+
+
 def triangulate(poly):
     """Triangles of a polygon with holes, counter-clockwise in (u, v)."""
     out = []
@@ -863,6 +922,63 @@ def storeys(roof, ground, st, ground_h):
     return ground + ground_h, n
 
 
+class Curtain:
+    """One glass face of a building, from "curtain" in its rules: {"look": a wall of assets/city/curtain_walls.json, "axis_deg", "face": the face
+    looks n, e, s or w in a model turned by axis_deg (each face may have its own: a face cut at 45 degrees gets its own axis_deg), "box": [from, to,
+    bottom, top] of the part of the building's outline it covers, seen square on from that side, "at": [along, up] of one crossing of two bars,
+    "bars": [{"from": [along, up], "to": [along, up], "width"}] the broad metal members (corner posts, diagonals, edges), "patches": [{"box": [from,
+    to, bottom, top], "colour", "material"}] other parts in the glass (louvres)}. All numbers as elevation.py shows them, heights upright also on a
+    sloping face. "panes": [[from, to, bottom, top]] for windows of this glass in a plain wall: all the rest is frame, and the grid starts anew at
+    the lower corner of each. Optional: "frame_colour", "frame_material", "depth": [from, to] if two faces look the same way."""
+
+    def __init__(self, row, e, base):
+        self.e, self.base, self.zones = e, base, Zones(row, e, base)
+        self.look, self.along = CURTAINS[e["look"]], 0 if e["face"] in "ns" else 1
+        self.out = np.array({"n": [0, 1], "s": [0, -1], "e": [1, 0], "w": [-1, 0]}[e["face"]], float)
+        self.hits = 0
+        lines = [LineString([b["from"], b["to"]]).buffer(b["width"] / 2, cap_style="square") for b in e.get("bars", [])]
+        patches = [(box(p["box"][0], p["box"][2], p["box"][1], p["box"][3]), p["colour"], p["material"]) for p in e.get("patches", [])]
+        self.panes = [(box(p[0], p[2], p[1], p[3]), (p[0], p[2])) for p in e.get("panes", [])]
+        frame = box(-1e4, -1e4, 1e4, 1e4) if self.panes else unary_union(lines)
+        frame = frame.difference(unary_union([g for g, *_ in patches + self.panes]))
+        if self.panes:
+            holes = unary_union([g for g, _ in self.panes])
+            patches = [(g.difference(holes), c, m) for g, c, m in patches]
+        self.parts = patches + [(frame, e.get("frame_colour", self.look["frame_colour"]), e.get("frame_material", self.look["frame_material"]))]
+
+    def holds(self, p, normal):
+        n = self.zones.turn(np.asarray(normal, float))
+        flat = np.linalg.norm(n[:2])
+        if flat < 0.2 or n[:2] @ self.out < 0.92 * flat:
+            return False
+        q, b = self.zones.turn(np.asarray(p, float) - self.zones.o), self.e["box"]
+        lo, hi = self.e.get("depth", [-1e9, 1e9])
+        return b[0] <= q[self.along] <= b[1] and b[2] <= q[2] <= b[3] and lo <= q[1 - self.along] <= hi
+
+    def cut(self, poly, o, u, w):
+        """A piece of the face, in metres along u and w from the world point o: its parts as (triangles in the world, normal, metres on the grid,
+        colour and material, or None for the glass)."""
+        z, k = self.zones, self.along
+        q, du, dw = z.turn(o - z.o), z.turn(u), z.turn(w)
+        A = np.array([[du[k], dw[k]], [du[2], dw[2]]])            # (along u, along w) to (along, up)
+        I = np.linalg.inv(A)
+        off = -I @ np.array([q[k], q[2]])
+        here = lambda g: shapely.affinity.affine_transform(g, [I[0, 0], I[0, 1], I[1, 0], I[1, 1], off[0], off[1]])
+        n, left = np.cross(u, w), poly
+        n = n / np.linalg.norm(n)
+        self.hits += 1
+        glass = [(g, None, at) for g, at in self.panes] or [(None, None, self.e.get("at", [0, 0]))]
+        for g, colour, material in self.parts + glass:
+            at = material if colour is None else (0, 0)
+            g = left if g is None else poly.intersection(here(g))
+            if colour is not None:
+                left = left.difference(g)
+            t = triangulate(g).reshape(-1, 2)
+            if len(t):
+                up = np.c_[t @ A[0] + q[k] - at[0], t @ A[1] + q[2] - at[1]]      # rows by height, so they meet round the corners; panes get longer on a slope
+                yield o + t[:, :1] * u + t[:, 1:] * w, n, up, None if colour is None else (colour, material)
+
+
 def panels(marks, walls, zones, base, bid):
     """The "TODO: ..." panels of a building: corners, normal, metres on the panel, its number and size, colour (Zones, "marks")."""
     for mark in marks:
@@ -959,6 +1075,7 @@ def build(block: str, out_dir: Path):
         sd = seed_of(bid)
         wall = ov.get("wall") or PALETTE[style][sd % len(PALETTE[style])]
         seed = 0.05 + 0.9 * (sd % 997) / 997
+        before = {k: len(m.p) for k, m in M.items()}
         wall_c = np.r_[srgb(wall), seed]
         ground_c = np.r_[srgb(ov.get("ground", "#8f8b84")), seed]
         wall_m = MATERIALS[ov.get("material", "plain")]
@@ -981,6 +1098,7 @@ def build(block: str, out_dir: Path):
         if ov.get("exact"):
             walls = flatten(walls)
         zones = Zones(r, ov, base)
+        curtains = [Curtain(r, e, base) for e in ov.get("curtain", [])]
         east = np.array([zones.c, 0.0, -zones.s])            # the model's x axis in the world
         walls = divide(walls, [base + z for z in ov.get("cuts", [])], [(zones.o + x * east, east, base + z) for x, z in ov.get("cuts_x", [])])
         walls = zones.clip(walls)
@@ -1069,8 +1187,15 @@ def build(block: str, out_dir: Path):
                 parts[-1][1].append((k, off))
             return [(c, style, None) if z is None else (c, z.get("look", style) if z.get("windows", True) else None, z if "look" in z else None) for z, c in parts]
 
+        glazed = [None] * len(walls)
+        for k, (poly, (u, m, d, s_, _)) in enumerate(walls if curtains else []):
+            c = poly.representative_point()
+            glazed[k] = next((c_ for c_ in curtains if c_.holds(c.x * u + np.array([0, c.y, 0]) + (d + s_ * c.y) * m, m)), None)
+
         def side(k):
             """The measured windows that hold for wall k; None if its side was not measured."""
+            if glazed[k]:
+                return []
             if not ov.get("measured"):
                 return None
             poly, (u, m, *_) = walls[k]
@@ -1233,6 +1358,11 @@ def build(block: str, out_dir: Path):
                     plain, nwin = plain.difference(w), nwin + 1
                 glass = None
                 emit("ShellWall", triangulate(plain), pl, metric, [mw, 0], wall_z)
+            elif glazed[k]:
+                for Q, n, uv, part in glazed[k].cut(poly, d * m, u, np.array([0, 1, 0]) + pl[3] * m):
+                    M["ShellWall" if part else "ShellGlass"].add(Q - centre, np.repeat(n[None], len(Q), 0), uv,
+                                                                 [STEP_ID * MATERIALS[part[1]], 0] if part else [glazed[k].look["id"], 0], np.r_[srgb(part[0] if part else "#ffffff"), seed])
+                nwin += 1
             elif glass:
                 p0, q0, p1, q1 = whole(k, zone) if glass.get("join") else (u0, v0, u1, v1)
                 cw, ch = ((hi - lo) / max(1, round((hi - lo) / size)) for lo, hi, size in ((p0, p1, glass["bay"]), (q0, q1, glass["row"])))
@@ -1331,6 +1461,25 @@ def build(block: str, out_dir: Path):
                                    [STEP_ID * (MATERIALS[z["material"]] if z and "material" in z else wall_m) + (z.get("arch", [0, 0])[0] if own else 0), z.get("arch", [0, 0])[1] if own else 0],
                                    np.r_[srgb(z["colour"]), seed] if z else wall_c)
             rest, rn = rest[~thin], rn[~thin]
+        for c_ in curtains:                                    # sloping glass: the survey's triangles of one plane together
+            on = np.array([c_.holds(t.mean(0), n) for t, n in zip(rest, rn)], bool) if len(rest) else np.zeros(0, bool)
+            planes = defaultdict(list)
+            for t, n in zip(rest[on], rn[on]):
+                planes[next((key for key in planes if np.dot(key[:3], n) > 0.9999 and abs(np.dot(key[:3], t.mean(0)) - key[3]) < 0.02), (*n, float(n @ t.mean(0))))].append(t)
+            for key, ts in planes.items():
+                n = np.array(key[:3])
+                u = np.cross([0, 1, 0], n)
+                u /= np.linalg.norm(u)
+                w = np.cross(n, u)
+                o = key[3] * n
+                poly = unary_union([Polygon(np.c_[(t - o) @ u, (t - o) @ w]).buffer(0) for t in ts])
+                for Q, _, uv, part in c_.cut(poly, o, u, w):
+                    M["ShellWall" if part else "ShellGlass"].add(Q - centre, np.repeat(n[None], len(Q), 0), uv,
+                                                                 [STEP_ID * MATERIALS[part[1]], 0] if part else [c_.look["id"], 0], np.r_[srgb(part[0] if part else "#ffffff"), seed])
+                nwin += 1
+            rest, rn = rest[~on], rn[~on]
+            if not c_.hits:
+                print(f"  {bid}: no wall takes the glass on side {c_.e['face']} (axis {c_.e.get('axis_deg', 0)}), {c_.e['box']}")
         P = rest.reshape(-1, 3)
         found = [zones.of(t.mean(0), n) for t, n in zip(rest, rn)] if zones.zones else []
         for z in {id(z): z for z in found if z}.values():
@@ -1344,10 +1493,12 @@ def build(block: str, out_dir: Path):
             M["ShellWall"].add(g - centre, np.repeat(n[None], len(g), 0), np.c_[g[:, 0] + g[:, 2], g[:, 1]], [STEP_ID * MATERIALS[t["material"]], 0], np.r_[srgb(t["colour"]), seed])
         k = np.array([f is None for f in found]) if found else np.ones(len(rest), bool)
         M["ShellRoof"].add(rest[k].reshape(-1, 3) - centre, np.repeat(rn[k], 3, 0), rest[k].reshape(-1, 3)[:, [0, 2]], [0, 0], roofc)
+        if ov.get("smooth"):
+            smooth(M, before, ov["smooth"])
         facts.append({"id": bid, "style": style, "wall": wall, "colour_evidence": ov.get("evidence"), "base": round(base, 3),
                       "top": round(top, 3), "main_roof": round(roof, 3), "ground_min": round(gmin, 3), "ground_max": round(gmax, 3),
                       "on_podium": bool(on_podium), "storeys": max(1, floors + (0 if on_podium else 1)), "storey_h": round(fh, 2),
-                      "windows": nwin, "survey_tris": len(T)})
+                      "windows": nwin, "survey_tris": len(load(r, lettered=True)[0]) if ov.get("drop") else len(T)})
 
     socks = merge_sockets(sockets)
     for mesh in M.values():

@@ -31,17 +31,18 @@ DEBUG = "--debug" in sys.argv
 _loaded, _load = {}, B.load
 
 
-def _load_once(row, raw=False):
+def _load_once(row, raw=False, lettered=False):
     """Each building is read and reworked once per run, not once per question; read-only, so no check can change it for the next."""
-    if (row["id"], raw) not in _loaded:
-        T, base = _load(row, raw)
+    key = row["id"], raw, lettered
+    if key not in _loaded:
+        T, base = _load(row, raw, lettered)
         T.setflags(write=False)
-        _loaded[row["id"], raw] = T, base
-    return _loaded[row["id"], raw]
+        _loaded[key] = T, base
+    return _loaded[key]
 
 
 B.load = _load_once
-WALLS = ("ShellWall", "ShellGround")
+WALLS = ("ShellWall", "ShellGround", "ShellGlass")
 # Let in 4 to 11 % over the triangle budget by the owner, 2026-12-24. The budget stays as it is for every other block.
 OVER_BUDGET = {"block_11_6": 2166, "block_13_7": 6761, "block_9_4": 9243}
 STREET_CLS = (1, 2, 6, 7)
@@ -695,15 +696,18 @@ def main(block, out=None):
         return False
 
     foot_tree = STRtree(list(fps.values()))
+    rules = ROOT / f"tools/source/city/shells/{block}.json"
+    bent = 0.85 if rules.exists() and any(b.get("smooth") for b in json.loads(rules.read_text())["buildings"].values()) else 0.99   # round walls share normals
     for m, (P, N, I) in glb.items():
         T = P[I] + centre
         gn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
         L = np.linalg.norm(gn, axis=1)
         keep = L > 1e-9
         gn[keep] /= L[keep, None]
-        badn += int(((gn * N[I].mean(1))[keep].sum(1) < 0.99).sum())
+        badn += int(((gn * N[I].mean(1))[keep].sum(1) < bent).sum())
         if m in WALLS or m.startswith("ShellWindow"):
-            for t, n in zip(T[keep], gn[keep]):
+            seen = L > 2e-4                              # not a survey sliver under 1 cm2, whose direction means nothing
+            for t, n in zip(T[seen], gn[seen]):
                 c = t.mean(0)
                 o, i = c + 0.15 * n, c - 0.15 * n
                 n_wall += 1
@@ -864,11 +868,12 @@ def main(block, out=None):
     # 7. Budgets.
     tris = sum(len(v[2]) for v in glb.values())
     size = glb_path.stat().st_size
-    cap = 1.3 * len(S_T) + 150 * len(ids)     # windows and plain walls may add this much to the survey's own triangles
+    surveyed = sum(len(B.load(r, lettered=True)[0]) for r in man["buildings"])
+    cap = 1.3 * surveyed + 150 * len(ids)     # windows and plain walls may add this much to the survey's own triangles
     if block in OVER_BUDGET:
         cap = max(cap, OVER_BUDGET[block])
     rep.line(tris <= cap and size <= 170 * cap, f"budget: at most {cap:,.0f} triangles and {170 * cap / 1e6:.1f} MB",
-             f"{tris} triangles ({sum(len(r) for r in [S_T])} in the survey), {size / 1e6:.2f} MB, {len(glb)} surfaces")
+             f"{tris} triangles ({surveyed} in the survey), {size / 1e6:.2f} MB, {len(glb)} surfaces")
     if no_wall:
         print(f"NOTE  no vertical wall in the raw survey (only sloped faces), so no socket is possible or checked: {no_wall}")
     if unseen:

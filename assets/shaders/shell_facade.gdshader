@@ -165,6 +165,7 @@ void fragment() {
 
 	// Wall: soft weathering, streaks under the sills, optional slab band.
 	vec2 m = flat_up ? wpos.xz : vec2(dot(wpos, right), wpos.y);
+	if (COLOR.a > 0.98) m = UV;   // a round wall: its normal turns, so "along the wall" comes with the mesh
 	float dirt = 0.90 + 0.12 * vnoise(m * 0.35) + 0.05 * vnoise(m * vec2(3.1, 0.6));
 	vec3 wall = COLOR.rgb * dirt;
 	if (id > 0) {

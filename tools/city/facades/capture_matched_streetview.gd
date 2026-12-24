@@ -244,8 +244,13 @@ func run_capture():
 			render._update_time()
 			render._update_lamps()
 			last_hour = hr
+			# The reflected sky follows the clock over hundreds of frames; after a jump in time, redraw it at once.
+			var sky: Sky = render._pbr_env.sky
+			var usual := sky.process_mode
+			sky.process_mode = Sky.PROCESS_MODE_REALTIME
 			for _f in 20:
 				await process_frame
+			sky.process_mode = usual
 
 		var xz := latlon_to_xz(lat, lon, origin_lat, origin_lon)
 		# "ground_y" (survey level) overrides the drive grid, which smears walls and terraces.
@@ -256,6 +261,7 @@ func run_capture():
 		cam.fov = fov
 		cam.position = cam_pos
 		cam.look_at(cam_pos + fwd * 25.0, Vector3.UP)
+		cam.rotate_object_local(Vector3.BACK, deg_to_rad(float(s.get("roll", 0.0))))      # a photo held at an angle; positive: turned to the left
 		# physics interpolation is on in project.godot: without a reset and a few physics ticks the
 		# picture is drawn from between the previous shot's camera and this one
 		cam.reset_physics_interpolation()
