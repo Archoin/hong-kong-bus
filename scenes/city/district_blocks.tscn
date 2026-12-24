@@ -1,845 +1,943 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-1.glb" id="1_jgo5i"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-1.scn" id="2_ydgyy"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-2.glb" id="3_runq7"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-2.scn" id="4_ya4ng"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-3.glb" id="5_7gjgf"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-3.scn" id="6_gqcug"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_1.glb" id="7_hkhox"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_1.scn" id="8_hracd"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_2.glb" id="9_b14q1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_2.scn" id="10_l5n5w"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-2.glb" id="11_vfp4v"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-2.scn" id="12_jjawx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_0.glb" id="13_fjj80"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_0.scn" id="14_nikiq"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-1.glb" id="15_wth25"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-1.scn" id="16_61eng"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-2.glb" id="17_onhe8"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-2.scn" id="18_hpkts"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-3.glb" id="19_oxyfk"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-3.scn" id="20_3evke"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_0.glb" id="21_jryoy"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_0.scn" id="22_aslg6"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_1.glb" id="23_ictu2"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_1.scn" id="24_fp2kj"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-1.glb" id="25_1skgs"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-1.scn" id="26_yjels"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-2.glb" id="27_2yj2x"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-2.scn" id="28_u1jet"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-3.glb" id="29_h4p64"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-3.scn" id="30_5mdta"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_1.glb" id="31_ptv8s"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_1.scn" id="32_c8gqh"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-1.glb" id="33_e2fss"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-1.scn" id="34_op7qa"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-2.glb" id="35_lnuac"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-2.scn" id="36_4t27n"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-3.glb" id="37_2bvlr"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-3.scn" id="38_5ekq0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-4.glb" id="39_x3wqf"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-4.scn" id="40_dcayp"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_0.glb" id="41_gl38q"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_0.scn" id="42_jybgr"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-2.glb" id="43_sejrn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-2.scn" id="44_lhqub"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-3.glb" id="45_4ken5"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-3.scn" id="46_46mdu"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-2.glb" id="47_bqmmy"]
-[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_shops.glb" id="48_eh0q1"]
-[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_signs.glb" id="49_402ou"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-2.scn" id="50_6bw4m"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-3.glb" id="51_a5ddp"]
-[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_shops.glb" id="52_pggeo"]
-[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_signs.glb" id="53_wqqld"]
-[ext_resource type="PackedScene" path="res://assets/city/sites/block_-7_-3.glb" id="54_ecw4f"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-3.scn" id="55_xj01c"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-2.glb" id="56_v7r46"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-2.scn" id="57_f2l2k"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-3.glb" id="58_nhu0t"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-3.scn" id="59_vqrq0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-9_-3.glb" id="60_8q3d8"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_-9_-3.scn" id="61_sr30i"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-1.glb" id="62_wt6l1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-1.scn" id="63_0tvif"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-2.glb" id="64_7bs1d"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-2.scn" id="65_okxyd"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_1.glb" id="66_drvni"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_1.scn" id="67_ol8w5"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_2.glb" id="68_d5c5u"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_2.scn" id="69_oapkx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_3.glb" id="70_5q72n"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_3.scn" id="71_s6xb0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_4.glb" id="72_xsdi0"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_4.scn" id="73_wp8ro"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_5.glb" id="74_qsytn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_5.scn" id="75_6aits"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_7.glb" id="76_2t142"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_7.scn" id="77_qa61h"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_8.glb" id="78_088mc"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_8.scn" id="79_jds4y"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_5.glb" id="80_wmpue"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_5.scn" id="81_h035a"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_6.glb" id="82_n62tf"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_6.scn" id="83_ovh4t"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_8.glb" id="84_i5y33"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_8.scn" id="85_5jfyr"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_6.glb" id="86_oxeq5"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_6.scn" id="87_m2jp7"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_7.glb" id="88_4leu5"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_7.scn" id="89_ckcj1"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_8.glb" id="90_v4456"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_8.scn" id="91_6w6dy"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_13_7.glb" id="92_1ph8c"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_13_7.scn" id="93_umibk"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_7.glb" id="94_v36kj"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_7.scn" id="95_a77rb"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_8.glb" id="96_kaqm4"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_8.scn" id="97_4aduy"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_9.glb" id="98_q7sk1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_9.scn" id="99_xmmc1"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_10.glb" id="100_gi1is"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_10.scn" id="101_367wg"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_7.glb" id="102_rrs71"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_7.scn" id="103_aaprx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_8.glb" id="104_wydt4"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_8.scn" id="105_ui5e4"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_9.glb" id="106_22gex"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_9.scn" id="107_b3hyf"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_6.glb" id="108_p53dx"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_6.scn" id="109_qrw1h"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_7.glb" id="110_c17r1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_7.scn" id="111_urde7"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_8.glb" id="112_ofmbn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_8.scn" id="113_l3s8j"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_9.glb" id="114_oe5fn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_9.scn" id="115_hxnhc"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_6.glb" id="116_44xf6"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_6.scn" id="117_lehi8"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_7.glb" id="118_dx6k0"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_7.scn" id="119_74gj0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_8.glb" id="120_apque"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_8.scn" id="121_dc3mx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_-1.glb" id="122_3rvyw"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_-1.scn" id="123_cxn2l"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_1.glb" id="124_gm7y1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_1.scn" id="125_5nc8o"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_2.glb" id="126_dxr85"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_2.scn" id="127_1b67m"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_3.glb" id="128_qcdu6"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_3.scn" id="129_nt258"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_4.glb" id="130_wf1i0"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_4.scn" id="131_atodx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_6.glb" id="132_gylm8"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_6.scn" id="133_oe342"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_7.glb" id="134_ixqci"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_7.scn" id="135_uqpkg"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_8.glb" id="136_3k24d"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_8.scn" id="137_0s5nc"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_9.glb" id="138_54ht1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_9.scn" id="139_531cp"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_10.glb" id="140_khhsn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_10.scn" id="141_0giwu"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_11.glb" id="142_c710q"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_11.scn" id="143_2nnwk"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_5.glb" id="144_t3o54"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_5.scn" id="145_l0t57"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_6.glb" id="146_atagg"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_6.scn" id="147_in6gc"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_8.glb" id="148_ypspm"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_8.scn" id="149_svqo0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_9.glb" id="150_3s4ex"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_9.scn" id="151_qky61"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_10.glb" id="152_735mm"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_10.scn" id="153_pr1wx"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_6.glb" id="154_g8350"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_6.scn" id="155_hise0"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_7.glb" id="156_6j31c"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_7.scn" id="157_kw8jb"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_8.glb" id="158_www3n"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_8.scn" id="159_b7evw"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_9.glb" id="160_2s1h1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_9.scn" id="161_vcljb"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_10.glb" id="162_4ghh1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_10.scn" id="163_5ppe8"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_7.glb" id="164_iupw1"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_7.scn" id="165_lkfyn"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_8.glb" id="166_ypvlc"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_8.scn" id="167_pejed"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_9.glb" id="168_rdpgr"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_9.scn" id="169_jodom"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_0.glb" id="170_ssiih"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_0.scn" id="171_f40s4"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_1.glb" id="172_l5c42"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_1.scn" id="173_q7hmn"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_2.glb" id="174_67vme"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_2.scn" id="175_y8u1h"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_3.glb" id="176_twbgx"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_3.scn" id="177_a3v68"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_4.glb" id="178_a2yn6"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_4.scn" id="179_r6yik"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_-1.glb" id="180_gi0op"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_-1.scn" id="181_c1rul"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_0.glb" id="182_vrp3a"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_0.scn" id="183_3wv5b"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_1.glb" id="184_7g7il"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_1.scn" id="185_hw7xb"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_2.glb" id="186_xvw05"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_2.scn" id="187_8e7ct"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_3.glb" id="188_7yc0k"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_3.scn" id="189_g50rb"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_4.glb" id="190_bcifq"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_4.scn" id="191_5oe5r"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_0.glb" id="192_gsjay"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_0.scn" id="193_0akfn"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_1.glb" id="194_hjn5y"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_1.scn" id="195_1gg8a"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_2.glb" id="196_gqprm"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_2.scn" id="197_pgnce"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_3.glb" id="198_x2vh0"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_3.scn" id="199_xu6f3"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_1.glb" id="200_le1ae"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_1.scn" id="201_yeamw"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_2.glb" id="202_17lql"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_2.scn" id="203_qugkp"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_6.glb" id="204_v18hv"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_6.scn" id="205_bd6ap"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_7.glb" id="206_pwaq4"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_7.scn" id="207_vnqcs"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_8.glb" id="208_5tr01"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_8.scn" id="209_crf4i"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_5.glb" id="210_cnmjy"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_5.scn" id="211_ih0le"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_6.glb" id="212_252ag"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_6.scn" id="213_28ouu"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_7.glb" id="214_1l2fc"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_7.scn" id="215_e34hl"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_8.glb" id="216_4gi3c"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_8.scn" id="217_4ari3"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_5.glb" id="218_vxh40"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_5.scn" id="219_p4s81"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_6.glb" id="220_eyq52"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_6.scn" id="221_6jcbu"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_7.glb" id="222_a00vp"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_7.scn" id="223_uh15x"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_8.glb" id="224_oreur"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_8.scn" id="225_wt0qs"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_5.glb" id="226_km867"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_5.scn" id="227_myd70"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_6.glb" id="228_h6fam"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_6.scn" id="229_ir0fa"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_7.glb" id="230_4rw2d"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_7.scn" id="231_ak7sf"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_8.glb" id="232_sahhc"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_8.scn" id="233_dgs6f"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_4.glb" id="234_g4uon"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_4.scn" id="235_pcsr1"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_5.glb" id="236_lahu4"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_5.scn" id="237_7jlnh"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_6.glb" id="238_3g8hn"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_6.scn" id="239_icdf1"]
-[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_8.glb" id="240_acfd6"]
-[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_8.scn" id="241_yu5vy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-1.glb" id="1_h4p64"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-1.scn" id="2_5mdta"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-2.glb" id="3_ptv8s"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-2.scn" id="4_c8gqh"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-3.glb" id="5_e2fss"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_-3.scn" id="6_op7qa"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_1.glb" id="7_lnuac"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_1.scn" id="8_4t27n"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_2.glb" id="9_2bvlr"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-1_2.scn" id="10_5ekq0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-2.glb" id="11_x3wqf"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-2.scn" id="12_dcayp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_-3.glb" id="13_gl38q"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_-3.scn" id="14_jybgr"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_0.glb" id="15_sejrn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_0.scn" id="16_lhqub"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_1.glb" id="17_4ken5"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_1.scn" id="18_46mdu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-2_2.glb" id="19_bqmmy"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-2_2.scn" id="20_eh0q1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-1.glb" id="21_402ou"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-1.scn" id="22_6bw4m"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-2.glb" id="23_a5ddp"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-2.scn" id="24_pggeo"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_-3.glb" id="25_wqqld"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_-3.scn" id="26_ecw4f"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_0.glb" id="27_xj01c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_0.scn" id="28_v7r46"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_1.glb" id="29_f2l2k"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_1.scn" id="30_nhu0t"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_2.glb" id="31_vqrq0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_2.scn" id="32_8q3d8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-1.glb" id="33_sr30i"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-1.scn" id="34_wt6l1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-2.glb" id="35_0tvif"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-2.scn" id="36_7bs1d"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_-3.glb" id="37_okxyd"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_-3.scn" id="38_drvni"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-4_1.glb" id="39_ol8w5"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-4_1.scn" id="40_d5c5u"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-1.glb" id="41_oapkx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-1.scn" id="42_5q72n"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-2.glb" id="43_s6xb0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-2.scn" id="44_xsdi0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-3.glb" id="45_wp8ro"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-3.scn" id="46_qsytn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_-4.glb" id="47_6aits"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_-4.scn" id="48_2t142"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-5_0.glb" id="49_qa61h"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-5_0.scn" id="50_088mc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-2.glb" id="51_jds4y"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-2.scn" id="52_wmpue"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-6_-3.glb" id="53_h035a"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-6_-3.scn" id="54_n62tf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-2.glb" id="55_ovh4t"]
+[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_shops.glb" id="56_i5y33"]
+[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_signs.glb" id="57_5jfyr"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-2.scn" id="58_oxeq5"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-3.glb" id="59_m2jp7"]
+[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_shops.glb" id="60_4leu5"]
+[ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_signs.glb" id="61_ckcj1"]
+[ext_resource type="PackedScene" path="res://assets/city/sites/block_-7_-3.glb" id="62_v4456"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-3.scn" id="63_6w6dy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-2.glb" id="64_1ph8c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-2.scn" id="65_umibk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-3.glb" id="66_v36kj"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-3.scn" id="67_a77rb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-8_-5.glb" id="68_kaqm4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-8_-5.scn" id="69_4aduy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-9_-3.glb" id="70_q7sk1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-9_-3.scn" id="71_xmmc1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-1.glb" id="72_gi1is"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-1.scn" id="73_367wg"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-2.glb" id="74_rrs71"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-2.scn" id="75_aaprx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_1.glb" id="76_wydt4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_1.scn" id="77_ui5e4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_2.glb" id="78_22gex"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_2.scn" id="79_b3hyf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_3.glb" id="80_p53dx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_3.scn" id="81_qrw1h"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_3.glb" id="82_c17r1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_3.scn" id="83_urde7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_4.glb" id="84_ofmbn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_4.scn" id="85_l3s8j"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_5.glb" id="86_oe5fn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_5.scn" id="87_hxnhc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_7.glb" id="88_44xf6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_7.scn" id="89_lehi8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_10_8.glb" id="90_dx6k0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_10_8.scn" id="91_74gj0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_5.glb" id="92_apque"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_5.scn" id="93_dc3mx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_6.glb" id="94_3rvyw"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_6.scn" id="95_cxn2l"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_11_8.glb" id="96_gm7y1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_11_8.scn" id="97_5nc8o"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_6.glb" id="98_dxr85"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_6.scn" id="99_1b67m"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_7.glb" id="100_qcdu6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_7.scn" id="101_nt258"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_12_8.glb" id="102_wf1i0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_12_8.scn" id="103_atodx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_13_7.glb" id="104_gylm8"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_13_7.scn" id="105_oe342"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_7.glb" id="106_ixqci"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_7.scn" id="107_uqpkg"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_8.glb" id="108_3k24d"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_8.scn" id="109_0s5nc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_16_9.glb" id="110_54ht1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_16_9.scn" id="111_531cp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_10.glb" id="112_khhsn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_10.scn" id="113_0giwu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_7.glb" id="114_c710q"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_7.scn" id="115_2nnwk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_8.glb" id="116_t3o54"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_8.scn" id="117_l0t57"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_17_9.glb" id="118_atagg"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_17_9.scn" id="119_in6gc"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_6.glb" id="120_ypspm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_6.scn" id="121_svqo0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_7.glb" id="122_3s4ex"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_7.scn" id="123_qky61"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_8.glb" id="124_735mm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_8.scn" id="125_pr1wx"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_9.glb" id="126_g8350"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_9.scn" id="127_hise0"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_6.glb" id="128_6j31c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_6.scn" id="129_kw8jb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_7.glb" id="130_www3n"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_7.scn" id="131_b7evw"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_19_8.glb" id="132_2s1h1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_19_8.scn" id="133_vcljb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_-1.glb" id="134_4ghh1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_-1.scn" id="135_5ppe8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_1.glb" id="136_iupw1"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_1.scn" id="137_lkfyn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_2.glb" id="138_ypvlc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_2.scn" id="139_pejed"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_3.glb" id="140_rdpgr"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_3.scn" id="141_jodom"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_4.glb" id="142_ssiih"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_4.scn" id="143_f40s4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_6.glb" id="144_l5c42"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_6.scn" id="145_q7hmn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_7.glb" id="146_67vme"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_7.scn" id="147_y8u1h"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_8.glb" id="148_twbgx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_8.scn" id="149_a3v68"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_20_9.glb" id="150_a2yn6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_20_9.scn" id="151_r6yik"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_10.glb" id="152_gi0op"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_10.scn" id="153_c1rul"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_11.glb" id="154_vrp3a"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_11.scn" id="155_3wv5b"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_5.glb" id="156_7g7il"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_5.scn" id="157_hw7xb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_6.glb" id="158_xvw05"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_6.scn" id="159_8e7ct"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_8.glb" id="160_7yc0k"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_8.scn" id="161_g50rb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_21_9.glb" id="162_bcifq"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_21_9.scn" id="163_5oe5r"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_10.glb" id="164_gsjay"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_10.scn" id="165_0akfn"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_6.glb" id="166_hjn5y"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_6.scn" id="167_1gg8a"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_7.glb" id="168_gqprm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_7.scn" id="169_pgnce"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_8.glb" id="170_x2vh0"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_8.scn" id="171_xu6f3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_22_9.glb" id="172_le1ae"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_22_9.scn" id="173_yeamw"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_10.glb" id="174_17lql"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_10.scn" id="175_qugkp"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_7.glb" id="176_v18hv"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_7.scn" id="177_bd6ap"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_8.glb" id="178_pwaq4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_8.scn" id="179_vnqcs"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_23_9.glb" id="180_5tr01"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_23_9.scn" id="181_crf4i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_0.glb" id="182_cnmjy"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_0.scn" id="183_ih0le"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_1.glb" id="184_252ag"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_1.scn" id="185_28ouu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_2.glb" id="186_1l2fc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_2.scn" id="187_e34hl"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_3.glb" id="188_4gi3c"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_3.scn" id="189_4ari3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_2_4.glb" id="190_vxh40"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_2_4.scn" id="191_p4s81"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_-1.glb" id="192_eyq52"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_-1.scn" id="193_6jcbu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_0.glb" id="194_a00vp"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_0.scn" id="195_uh15x"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_1.glb" id="196_oreur"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_1.scn" id="197_wt0qs"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_2.glb" id="198_km867"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_2.scn" id="199_myd70"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_3.glb" id="200_h6fam"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_3.scn" id="201_ir0fa"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_3_4.glb" id="202_4rw2d"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_3_4.scn" id="203_ak7sf"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_0.glb" id="204_sahhc"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_0.scn" id="205_dgs6f"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_1.glb" id="206_g4uon"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_1.scn" id="207_pcsr1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_2.glb" id="208_lahu4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_2.scn" id="209_7jlnh"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_4_3.glb" id="210_3g8hn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_4_3.scn" id="211_icdf1"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_1.glb" id="212_acfd6"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_1.scn" id="213_yu5vy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_2.glb" id="214_2gw8j"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_2.scn" id="215_cqk04"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_6.glb" id="216_jgnat"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_6.scn" id="217_lnctb"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_7.glb" id="218_0b5in"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_7.scn" id="219_q1aiw"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_5_8.glb" id="220_dyeal"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_5_8.scn" id="221_u4hs5"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_4.glb" id="222_00thd"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_4.scn" id="223_g233i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_5.glb" id="224_hy8ys"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_5.scn" id="225_iye0a"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_6.glb" id="226_gmc3n"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_6.scn" id="227_ij37c"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_7.glb" id="228_dngqm"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_7.scn" id="229_l12q3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_6_8.glb" id="230_kcud4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_6_8.scn" id="231_mvu3j"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_2.glb" id="232_v2tew"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_2.scn" id="233_ppcox"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_3.glb" id="234_q0gqn"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_3.scn" id="235_7it2r"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_4.glb" id="236_3oiq8"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_4.scn" id="237_u3ouk"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_5.glb" id="238_4j53v"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_5.scn" id="239_ywjt4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_6.glb" id="240_wqh46"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_6.scn" id="241_pd5oj"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_7.glb" id="242_12tbw"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_7.scn" id="243_sfhys"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_7_8.glb" id="244_re8th"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_7_8.scn" id="245_qeoc3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_0.glb" id="246_thada"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_0.scn" id="247_kjte8"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_1.glb" id="248_stesv"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_1.scn" id="249_flv07"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_4.glb" id="250_3b71f"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_4.scn" id="251_oomm3"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_5.glb" id="252_uy43i"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_5.scn" id="253_11bwy"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_6.glb" id="254_e647o"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_6.scn" id="255_88k7i"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_7.glb" id="256_ydmj4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_7.scn" id="257_tajec"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_8_8.glb" id="258_5q311"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_8_8.scn" id="259_uk1fr"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_3.glb" id="260_5fy7r"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_3.scn" id="261_eegsu"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_4.glb" id="262_qekw5"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_4.scn" id="263_6tok2"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_5.glb" id="264_gkhip"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_5.scn" id="265_y5gk4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_6.glb" id="266_2y7vx"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_6.scn" id="267_w15lt"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_9_8.glb" id="268_jv1wf"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_9_8.scn" id="269_c7pn2"]
 
-[node name="DistrictBlocks" type="Node3D" unique_id=1190062602]
+[node name="DistrictBlocks" type="Node3D" unique_id=851698328]
 
-[node name="block_-1_-1" type="Node3D" parent="." unique_id=1578666415 instance=ExtResource("1_jgo5i")]
+[node name="block_-1_-1" type="Node3D" parent="." unique_id=1578666415 instance=ExtResource("1_h4p64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 2.8898816, -50)
 
-[node name="block_-1_-1_collision" type="StaticBody3D" parent="." unique_id=694438201 instance=ExtResource("2_ydgyy")]
+[node name="block_-1_-1_collision" type="StaticBody3D" parent="." unique_id=694438201 instance=ExtResource("2_5mdta")]
 
-[node name="block_-1_-2" type="Node3D" parent="." unique_id=432183540 instance=ExtResource("3_runq7")]
+[node name="block_-1_-2" type="Node3D" parent="." unique_id=432183540 instance=ExtResource("3_ptv8s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 3.8001266, -150)
 
-[node name="block_-1_-2_collision" type="StaticBody3D" parent="." unique_id=1528887283 instance=ExtResource("4_ya4ng")]
+[node name="block_-1_-2_collision" type="StaticBody3D" parent="." unique_id=1528887283 instance=ExtResource("4_c8gqh")]
 
-[node name="block_-1_-3" type="Node3D" parent="." unique_id=1221699903 instance=ExtResource("5_7gjgf")]
+[node name="block_-1_-3" type="Node3D" parent="." unique_id=1221699903 instance=ExtResource("5_e2fss")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 3.9856546, -250)
 
-[node name="block_-1_-3_collision" type="StaticBody3D" parent="." unique_id=2065560784 instance=ExtResource("6_gqcug")]
+[node name="block_-1_-3_collision" type="StaticBody3D" parent="." unique_id=2065560784 instance=ExtResource("6_op7qa")]
 
-[node name="block_-1_1" type="Node3D" parent="." unique_id=1959946667 instance=ExtResource("7_hkhox")]
+[node name="block_-1_1" type="Node3D" parent="." unique_id=1959946667 instance=ExtResource("7_lnuac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 5.803256, 150)
 
-[node name="block_-1_1_collision" type="StaticBody3D" parent="." unique_id=782193030 instance=ExtResource("8_hracd")]
+[node name="block_-1_1_collision" type="StaticBody3D" parent="." unique_id=782193030 instance=ExtResource("8_4t27n")]
 
-[node name="block_-1_2" type="Node3D" parent="." unique_id=1036785242 instance=ExtResource("9_b14q1")]
+[node name="block_-1_2" type="Node3D" parent="." unique_id=1036785242 instance=ExtResource("9_2bvlr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 46.793514, 250)
 
-[node name="block_-1_2_collision" type="StaticBody3D" parent="." unique_id=1537555901 instance=ExtResource("10_l5n5w")]
+[node name="block_-1_2_collision" type="StaticBody3D" parent="." unique_id=1537555901 instance=ExtResource("10_5ekq0")]
 
-[node name="block_-2_-2" type="Node3D" parent="." unique_id=309812113 instance=ExtResource("11_vfp4v")]
+[node name="block_-2_-2" type="Node3D" parent="." unique_id=309812113 instance=ExtResource("11_x3wqf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 3.9410002, -150)
 
-[node name="block_-2_-2_collision" type="StaticBody3D" parent="." unique_id=1038378685 instance=ExtResource("12_jjawx")]
+[node name="block_-2_-2_collision" type="StaticBody3D" parent="." unique_id=1038378685 instance=ExtResource("12_dcayp")]
 
-[node name="block_-2_0" type="Node3D" parent="." unique_id=893640059 instance=ExtResource("13_fjj80")]
+[node name="block_-2_-3" type="Node3D" parent="." unique_id=1551657044 instance=ExtResource("13_gl38q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 3.3214998, -250)
+
+[node name="block_-2_-3_collision" type="StaticBody3D" parent="." unique_id=1961193634 instance=ExtResource("14_jybgr")]
+
+[node name="block_-2_0" type="Node3D" parent="." unique_id=893640059 instance=ExtResource("15_sejrn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 6.4256377, 50)
 
-[node name="block_-2_0_collision" type="StaticBody3D" parent="." unique_id=1629726205 instance=ExtResource("14_nikiq")]
+[node name="block_-2_0_collision" type="StaticBody3D" parent="." unique_id=1629726205 instance=ExtResource("16_lhqub")]
 
-[node name="block_-3_-1" type="Node3D" parent="." unique_id=342797488 instance=ExtResource("15_wth25")]
+[node name="block_-2_1" type="Node3D" parent="." unique_id=1917068640 instance=ExtResource("17_4ken5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 19.098295, 150)
+
+[node name="block_-2_1_collision" type="StaticBody3D" parent="." unique_id=1745898942 instance=ExtResource("18_46mdu")]
+
+[node name="block_-2_2" type="Node3D" parent="." unique_id=652826435 instance=ExtResource("19_bqmmy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 43.266716, 250)
+
+[node name="block_-2_2_collision" type="StaticBody3D" parent="." unique_id=1242666486 instance=ExtResource("20_eh0q1")]
+
+[node name="block_-3_-1" type="Node3D" parent="." unique_id=342797488 instance=ExtResource("21_402ou")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 4.581051, -50)
 
-[node name="block_-3_-1_collision" type="StaticBody3D" parent="." unique_id=1802209467 instance=ExtResource("16_61eng")]
+[node name="block_-3_-1_collision" type="StaticBody3D" parent="." unique_id=1802209467 instance=ExtResource("22_6bw4m")]
 
-[node name="block_-3_-2" type="Node3D" parent="." unique_id=1323017254 instance=ExtResource("17_onhe8")]
+[node name="block_-3_-2" type="Node3D" parent="." unique_id=1323017254 instance=ExtResource("23_a5ddp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 2.6549137, -150)
 
-[node name="block_-3_-2_collision" type="StaticBody3D" parent="." unique_id=1960216396 instance=ExtResource("18_hpkts")]
+[node name="block_-3_-2_collision" type="StaticBody3D" parent="." unique_id=1960216396 instance=ExtResource("24_pggeo")]
 
-[node name="block_-3_-3" type="Node3D" parent="." unique_id=575971551 instance=ExtResource("19_oxyfk")]
+[node name="block_-3_-3" type="Node3D" parent="." unique_id=575971551 instance=ExtResource("25_wqqld")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 3.4794517, -250)
 
-[node name="block_-3_-3_collision" type="StaticBody3D" parent="." unique_id=2001315142 instance=ExtResource("20_3evke")]
+[node name="block_-3_-3_collision" type="StaticBody3D" parent="." unique_id=2001315142 instance=ExtResource("26_ecw4f")]
 
-[node name="block_-3_0" type="Node3D" parent="." unique_id=163667949 instance=ExtResource("21_jryoy")]
+[node name="block_-3_0" type="Node3D" parent="." unique_id=163667949 instance=ExtResource("27_xj01c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 16.883806, 50)
 
-[node name="block_-3_0_collision" type="StaticBody3D" parent="." unique_id=2060315379 instance=ExtResource("22_aslg6")]
+[node name="block_-3_0_collision" type="StaticBody3D" parent="." unique_id=2060315379 instance=ExtResource("28_v7r46")]
 
-[node name="block_-3_1" type="Node3D" parent="." unique_id=2059112899 instance=ExtResource("23_ictu2")]
+[node name="block_-3_1" type="Node3D" parent="." unique_id=2059112899 instance=ExtResource("29_f2l2k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 32.09349, 150)
 
-[node name="block_-3_1_collision" type="StaticBody3D" parent="." unique_id=2093153901 instance=ExtResource("24_fp2kj")]
+[node name="block_-3_1_collision" type="StaticBody3D" parent="." unique_id=2093153901 instance=ExtResource("30_nhu0t")]
 
-[node name="block_-4_-1" type="Node3D" parent="." unique_id=732818938 instance=ExtResource("25_1skgs")]
+[node name="block_-3_2" type="Node3D" parent="." unique_id=2110543326 instance=ExtResource("31_vqrq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 53.132084, 250)
+
+[node name="block_-3_2_collision" type="StaticBody3D" parent="." unique_id=444479121 instance=ExtResource("32_8q3d8")]
+
+[node name="block_-4_-1" type="Node3D" parent="." unique_id=732818938 instance=ExtResource("33_sr30i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 5.874792, -50)
 
-[node name="block_-4_-1_collision" type="StaticBody3D" parent="." unique_id=1539092014 instance=ExtResource("26_yjels")]
+[node name="block_-4_-1_collision" type="StaticBody3D" parent="." unique_id=1539092014 instance=ExtResource("34_wt6l1")]
 
-[node name="block_-4_-2" type="Node3D" parent="." unique_id=1454148752 instance=ExtResource("27_2yj2x")]
+[node name="block_-4_-2" type="Node3D" parent="." unique_id=1454148752 instance=ExtResource("35_0tvif")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 3.1060927, -150)
 
-[node name="block_-4_-2_collision" type="StaticBody3D" parent="." unique_id=1805384939 instance=ExtResource("28_u1jet")]
+[node name="block_-4_-2_collision" type="StaticBody3D" parent="." unique_id=1805384939 instance=ExtResource("36_7bs1d")]
 
-[node name="block_-4_-3" type="Node3D" parent="." unique_id=707062346 instance=ExtResource("29_h4p64")]
+[node name="block_-4_-3" type="Node3D" parent="." unique_id=707062346 instance=ExtResource("37_okxyd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 3.4978836, -250)
 
-[node name="block_-4_-3_collision" type="StaticBody3D" parent="." unique_id=878875888 instance=ExtResource("30_5mdta")]
+[node name="block_-4_-3_collision" type="StaticBody3D" parent="." unique_id=878875888 instance=ExtResource("38_drvni")]
 
-[node name="block_-4_1" type="Node3D" parent="." unique_id=490966342 instance=ExtResource("31_ptv8s")]
+[node name="block_-4_1" type="Node3D" parent="." unique_id=490966342 instance=ExtResource("39_ol8w5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 36.6515, 150)
 
-[node name="block_-4_1_collision" type="StaticBody3D" parent="." unique_id=1474751260 instance=ExtResource("32_c8gqh")]
+[node name="block_-4_1_collision" type="StaticBody3D" parent="." unique_id=1474751260 instance=ExtResource("40_d5c5u")]
 
-[node name="block_-5_-1" type="Node3D" parent="." unique_id=1475128770 instance=ExtResource("33_e2fss")]
+[node name="block_-5_-1" type="Node3D" parent="." unique_id=1475128770 instance=ExtResource("41_oapkx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 8.919474, -50)
 
-[node name="block_-5_-1_collision" type="StaticBody3D" parent="." unique_id=500926246 instance=ExtResource("34_op7qa")]
+[node name="block_-5_-1_collision" type="StaticBody3D" parent="." unique_id=500926246 instance=ExtResource("42_5q72n")]
 
-[node name="block_-5_-2" type="Node3D" parent="." unique_id=487992971 instance=ExtResource("35_lnuac")]
+[node name="block_-5_-2" type="Node3D" parent="." unique_id=487992971 instance=ExtResource("43_s6xb0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 3.973634, -150)
 
-[node name="block_-5_-2_collision" type="StaticBody3D" parent="." unique_id=1261265659 instance=ExtResource("36_4t27n")]
+[node name="block_-5_-2_collision" type="StaticBody3D" parent="." unique_id=1261265659 instance=ExtResource("44_xsdi0")]
 
-[node name="block_-5_-3" type="Node3D" parent="." unique_id=1105084080 instance=ExtResource("37_2bvlr")]
+[node name="block_-5_-3" type="Node3D" parent="." unique_id=1105084080 instance=ExtResource("45_wp8ro")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 3.514, -250)
 
-[node name="block_-5_-3_collision" type="StaticBody3D" parent="." unique_id=1899123665 instance=ExtResource("38_5ekq0")]
+[node name="block_-5_-3_collision" type="StaticBody3D" parent="." unique_id=1899123665 instance=ExtResource("46_qsytn")]
 
-[node name="block_-5_-4" type="Node3D" parent="." unique_id=540457902 instance=ExtResource("39_x3wqf")]
+[node name="block_-5_-4" type="Node3D" parent="." unique_id=540457902 instance=ExtResource("47_6aits")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 4.0172863, -350)
 
-[node name="block_-5_-4_collision" type="StaticBody3D" parent="." unique_id=635045812 instance=ExtResource("40_dcayp")]
+[node name="block_-5_-4_collision" type="StaticBody3D" parent="." unique_id=635045812 instance=ExtResource("48_2t142")]
 
-[node name="block_-5_0" type="Node3D" parent="." unique_id=524267980 instance=ExtResource("41_gl38q")]
+[node name="block_-5_0" type="Node3D" parent="." unique_id=524267980 instance=ExtResource("49_qa61h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 19.19473, 50)
 
-[node name="block_-5_0_collision" type="StaticBody3D" parent="." unique_id=1850396333 instance=ExtResource("42_jybgr")]
+[node name="block_-5_0_collision" type="StaticBody3D" parent="." unique_id=1850396333 instance=ExtResource("50_088mc")]
 
-[node name="block_-6_-2" type="Node3D" parent="." unique_id=1081539008 instance=ExtResource("43_sejrn")]
+[node name="block_-6_-2" type="Node3D" parent="." unique_id=1081539008 instance=ExtResource("51_jds4y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 3.499, -150)
 
-[node name="block_-6_-2_collision" type="StaticBody3D" parent="." unique_id=601790567 instance=ExtResource("44_lhqub")]
+[node name="block_-6_-2_collision" type="StaticBody3D" parent="." unique_id=601790567 instance=ExtResource("52_wmpue")]
 
-[node name="block_-6_-3" type="Node3D" parent="." unique_id=1994480509 instance=ExtResource("45_4ken5")]
+[node name="block_-6_-3" type="Node3D" parent="." unique_id=1994480509 instance=ExtResource("53_h035a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 3.3809187, -250)
 
-[node name="block_-6_-3_collision" type="StaticBody3D" parent="." unique_id=821897685 instance=ExtResource("46_46mdu")]
+[node name="block_-6_-3_collision" type="StaticBody3D" parent="." unique_id=821897685 instance=ExtResource("54_n62tf")]
 
-[node name="block_-7_-2" type="Node3D" parent="." unique_id=57831993 instance=ExtResource("47_bqmmy")]
+[node name="block_-7_-2" type="Node3D" parent="." unique_id=57831993 instance=ExtResource("55_ovh4t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 5.0130277, -150)
 
-[node name="Shops" type="Node3D" parent="block_-7_-2" unique_id=846000459 instance=ExtResource("48_eh0q1")]
+[node name="Shops" type="Node3D" parent="block_-7_-2" unique_id=846000459 instance=ExtResource("56_i5y33")]
 
-[node name="Signs" type="Node3D" parent="block_-7_-2" unique_id=1111207544 instance=ExtResource("49_402ou")]
+[node name="Signs" type="Node3D" parent="block_-7_-2" unique_id=1111207544 instance=ExtResource("57_5jfyr")]
 
-[node name="block_-7_-2_collision" type="StaticBody3D" parent="." unique_id=7031312 instance=ExtResource("50_6bw4m")]
+[node name="block_-7_-2_collision" type="StaticBody3D" parent="." unique_id=7031312 instance=ExtResource("58_oxeq5")]
 
-[node name="block_-7_-3" type="Node3D" parent="." unique_id=1764944734 instance=ExtResource("51_a5ddp")]
+[node name="block_-7_-3" type="Node3D" parent="." unique_id=1764944734 instance=ExtResource("59_m2jp7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 3.4517815, -250)
 
-[node name="Shops" type="Node3D" parent="block_-7_-3" unique_id=291359555 instance=ExtResource("52_pggeo")]
+[node name="Shops" type="Node3D" parent="block_-7_-3" unique_id=291359555 instance=ExtResource("60_4leu5")]
 
-[node name="Signs" type="Node3D" parent="block_-7_-3" unique_id=1488281415 instance=ExtResource("53_wqqld")]
+[node name="Signs" type="Node3D" parent="block_-7_-3" unique_id=1488281415 instance=ExtResource("61_ckcj1")]
 
-[node name="Sites" type="Node3D" parent="block_-7_-3" unique_id=731393827 instance=ExtResource("54_ecw4f")]
+[node name="Sites" type="Node3D" parent="block_-7_-3" unique_id=731393827 instance=ExtResource("62_v4456")]
 
-[node name="block_-7_-3_collision" type="StaticBody3D" parent="." unique_id=782365548 instance=ExtResource("55_xj01c")]
+[node name="block_-7_-3_collision" type="StaticBody3D" parent="." unique_id=782365548 instance=ExtResource("63_6w6dy")]
 
-[node name="block_-8_-2" type="Node3D" parent="." unique_id=820769095 instance=ExtResource("56_v7r46")]
+[node name="block_-8_-2" type="Node3D" parent="." unique_id=820769095 instance=ExtResource("64_1ph8c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 3.7910008, -150)
 
-[node name="block_-8_-2_collision" type="StaticBody3D" parent="." unique_id=462259006 instance=ExtResource("57_f2l2k")]
+[node name="block_-8_-2_collision" type="StaticBody3D" parent="." unique_id=462259006 instance=ExtResource("65_umibk")]
 
-[node name="block_-8_-3" type="Node3D" parent="." unique_id=1259184762 instance=ExtResource("58_nhu0t")]
+[node name="block_-8_-3" type="Node3D" parent="." unique_id=1259184762 instance=ExtResource("66_v36kj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 3.1210012, -250)
 
-[node name="block_-8_-3_collision" type="StaticBody3D" parent="." unique_id=186596960 instance=ExtResource("59_vqrq0")]
+[node name="block_-8_-3_collision" type="StaticBody3D" parent="." unique_id=186596960 instance=ExtResource("67_a77rb")]
 
-[node name="block_-9_-3" type="Node3D" parent="." unique_id=734061759 instance=ExtResource("60_8q3d8")]
+[node name="block_-8_-5" type="Node3D" parent="." unique_id=1909557798 instance=ExtResource("68_kaqm4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 4.657971, -450)
+
+[node name="block_-8_-5_collision" type="StaticBody3D" parent="." unique_id=2147147456 instance=ExtResource("69_4aduy")]
+
+[node name="block_-9_-3" type="Node3D" parent="." unique_id=734061759 instance=ExtResource("70_q7sk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -850, 3.688488, -250)
 
-[node name="block_-9_-3_collision" type="StaticBody3D" parent="." unique_id=1492046889 instance=ExtResource("61_sr30i")]
+[node name="block_-9_-3_collision" type="StaticBody3D" parent="." unique_id=1492046889 instance=ExtResource("71_xmmc1")]
 
-[node name="block_0_-1" type="Node3D" parent="." unique_id=541346992 instance=ExtResource("62_wt6l1")]
+[node name="block_0_-1" type="Node3D" parent="." unique_id=541346992 instance=ExtResource("72_gi1is")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3.1680958, -50)
 
-[node name="block_0_-1_collision" type="StaticBody3D" parent="." unique_id=200284297 instance=ExtResource("63_0tvif")]
+[node name="block_0_-1_collision" type="StaticBody3D" parent="." unique_id=200284297 instance=ExtResource("73_367wg")]
 
-[node name="block_0_-2" type="Node3D" parent="." unique_id=1236094427 instance=ExtResource("64_7bs1d")]
+[node name="block_0_-2" type="Node3D" parent="." unique_id=1236094427 instance=ExtResource("74_rrs71")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 3.838856, -150)
 
-[node name="block_0_-2_collision" type="StaticBody3D" parent="." unique_id=596700137 instance=ExtResource("65_okxyd")]
+[node name="block_0_-2_collision" type="StaticBody3D" parent="." unique_id=596700137 instance=ExtResource("75_aaprx")]
 
-[node name="block_0_1" type="Node3D" parent="." unique_id=1624948975 instance=ExtResource("66_drvni")]
+[node name="block_0_1" type="Node3D" parent="." unique_id=1624948975 instance=ExtResource("76_wydt4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 21.218237, 150)
 
-[node name="block_0_1_collision" type="StaticBody3D" parent="." unique_id=1132889164 instance=ExtResource("67_ol8w5")]
+[node name="block_0_1_collision" type="StaticBody3D" parent="." unique_id=1132889164 instance=ExtResource("77_ui5e4")]
 
-[node name="block_0_2" type="Node3D" parent="." unique_id=89953215 instance=ExtResource("68_d5c5u")]
+[node name="block_0_2" type="Node3D" parent="." unique_id=89953215 instance=ExtResource("78_22gex")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 39.745327, 250)
 
-[node name="block_0_2_collision" type="StaticBody3D" parent="." unique_id=1669347700 instance=ExtResource("69_oapkx")]
+[node name="block_0_2_collision" type="StaticBody3D" parent="." unique_id=1669347700 instance=ExtResource("79_b3hyf")]
 
-[node name="block_0_3" type="Node3D" parent="." unique_id=825121639 instance=ExtResource("70_5q72n")]
+[node name="block_0_3" type="Node3D" parent="." unique_id=825121639 instance=ExtResource("80_p53dx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 50.997387, 350)
 
-[node name="block_0_3_collision" type="StaticBody3D" parent="." unique_id=1739568276 instance=ExtResource("71_s6xb0")]
+[node name="block_0_3_collision" type="StaticBody3D" parent="." unique_id=1739568276 instance=ExtResource("81_qrw1h")]
 
-[node name="block_10_4" type="Node3D" parent="." unique_id=2097216332 instance=ExtResource("72_xsdi0")]
+[node name="block_10_3" type="Node3D" parent="." unique_id=286195755 instance=ExtResource("82_c17r1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 2.7668095, 350)
+
+[node name="block_10_3_collision" type="StaticBody3D" parent="." unique_id=972170709 instance=ExtResource("83_urde7")]
+
+[node name="block_10_4" type="Node3D" parent="." unique_id=2097216332 instance=ExtResource("84_ofmbn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 2.8614402, 450)
 
-[node name="block_10_4_collision" type="StaticBody3D" parent="." unique_id=2060406832 instance=ExtResource("73_wp8ro")]
+[node name="block_10_4_collision" type="StaticBody3D" parent="." unique_id=2060406832 instance=ExtResource("85_l3s8j")]
 
-[node name="block_10_5" type="Node3D" parent="." unique_id=1465061516 instance=ExtResource("74_qsytn")]
+[node name="block_10_5" type="Node3D" parent="." unique_id=1465061516 instance=ExtResource("86_oe5fn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 4.934363, 550)
 
-[node name="block_10_5_collision" type="StaticBody3D" parent="." unique_id=1427184860 instance=ExtResource("75_6aits")]
+[node name="block_10_5_collision" type="StaticBody3D" parent="." unique_id=1427184860 instance=ExtResource("87_hxnhc")]
 
-[node name="block_10_7" type="Node3D" parent="." unique_id=1650784280 instance=ExtResource("76_2t142")]
+[node name="block_10_7" type="Node3D" parent="." unique_id=1650784280 instance=ExtResource("88_44xf6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 13.623924, 750)
 
-[node name="block_10_7_collision" type="StaticBody3D" parent="." unique_id=2099059627 instance=ExtResource("77_qa61h")]
+[node name="block_10_7_collision" type="StaticBody3D" parent="." unique_id=2099059627 instance=ExtResource("89_lehi8")]
 
-[node name="block_10_8" type="Node3D" parent="." unique_id=600106324 instance=ExtResource("78_088mc")]
+[node name="block_10_8" type="Node3D" parent="." unique_id=600106324 instance=ExtResource("90_dx6k0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1050, 21.375486, 850)
 
-[node name="block_10_8_collision" type="StaticBody3D" parent="." unique_id=560953306 instance=ExtResource("79_jds4y")]
+[node name="block_10_8_collision" type="StaticBody3D" parent="." unique_id=560953306 instance=ExtResource("91_74gj0")]
 
-[node name="block_11_5" type="Node3D" parent="." unique_id=2060743892 instance=ExtResource("80_wmpue")]
+[node name="block_11_5" type="Node3D" parent="." unique_id=2060743892 instance=ExtResource("92_apque")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150, 4.389643, 550)
 
-[node name="block_11_5_collision" type="StaticBody3D" parent="." unique_id=1597352788 instance=ExtResource("81_h035a")]
+[node name="block_11_5_collision" type="StaticBody3D" parent="." unique_id=1597352788 instance=ExtResource("93_dc3mx")]
 
-[node name="block_11_6" type="Node3D" parent="." unique_id=1294872428 instance=ExtResource("82_n62tf")]
+[node name="block_11_6" type="Node3D" parent="." unique_id=1294872428 instance=ExtResource("94_3rvyw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150, 4.589778, 650)
 
-[node name="block_11_6_collision" type="StaticBody3D" parent="." unique_id=1974725408 instance=ExtResource("83_ovh4t")]
+[node name="block_11_6_collision" type="StaticBody3D" parent="." unique_id=1974725408 instance=ExtResource("95_cxn2l")]
 
-[node name="block_11_8" type="Node3D" parent="." unique_id=1100109600 instance=ExtResource("84_i5y33")]
+[node name="block_11_8" type="Node3D" parent="." unique_id=1100109600 instance=ExtResource("96_gm7y1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1150, 27.7751, 850)
 
-[node name="block_11_8_collision" type="StaticBody3D" parent="." unique_id=167255120 instance=ExtResource("85_5jfyr")]
+[node name="block_11_8_collision" type="StaticBody3D" parent="." unique_id=167255120 instance=ExtResource("97_5nc8o")]
 
-[node name="block_12_6" type="Node3D" parent="." unique_id=505272302 instance=ExtResource("86_oxeq5")]
+[node name="block_12_6" type="Node3D" parent="." unique_id=505272302 instance=ExtResource("98_dxr85")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1250, 4.884685, 650)
 
-[node name="block_12_6_collision" type="StaticBody3D" parent="." unique_id=871161361 instance=ExtResource("87_m2jp7")]
+[node name="block_12_6_collision" type="StaticBody3D" parent="." unique_id=871161361 instance=ExtResource("99_1b67m")]
 
-[node name="block_12_7" type="Node3D" parent="." unique_id=1204056511 instance=ExtResource("88_4leu5")]
+[node name="block_12_7" type="Node3D" parent="." unique_id=1204056511 instance=ExtResource("100_qcdu6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1250, 5.9807377, 750)
 
-[node name="block_12_7_collision" type="StaticBody3D" parent="." unique_id=1121215823 instance=ExtResource("89_ckcj1")]
+[node name="block_12_7_collision" type="StaticBody3D" parent="." unique_id=1121215823 instance=ExtResource("101_nt258")]
 
-[node name="block_12_8" type="Node3D" parent="." unique_id=1882828140 instance=ExtResource("90_v4456")]
+[node name="block_12_8" type="Node3D" parent="." unique_id=1882828140 instance=ExtResource("102_wf1i0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1250, 30.153948, 850)
 
-[node name="block_12_8_collision" type="StaticBody3D" parent="." unique_id=2096307452 instance=ExtResource("91_6w6dy")]
+[node name="block_12_8_collision" type="StaticBody3D" parent="." unique_id=2096307452 instance=ExtResource("103_atodx")]
 
-[node name="block_13_7" type="Node3D" parent="." unique_id=1185920754 instance=ExtResource("92_1ph8c")]
+[node name="block_13_7" type="Node3D" parent="." unique_id=1185920754 instance=ExtResource("104_gylm8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1350, 5.8458004, 750)
 
-[node name="block_13_7_collision" type="StaticBody3D" parent="." unique_id=2068097421 instance=ExtResource("93_umibk")]
+[node name="block_13_7_collision" type="StaticBody3D" parent="." unique_id=2068097421 instance=ExtResource("105_oe342")]
 
-[node name="block_16_7" type="Node3D" parent="." unique_id=550123849 instance=ExtResource("94_v36kj")]
+[node name="block_16_7" type="Node3D" parent="." unique_id=550123849 instance=ExtResource("106_ixqci")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1650, 5.1530957, 750)
 
-[node name="block_16_7_collision" type="StaticBody3D" parent="." unique_id=1163163954 instance=ExtResource("95_a77rb")]
+[node name="block_16_7_collision" type="StaticBody3D" parent="." unique_id=1163163954 instance=ExtResource("107_uqpkg")]
 
-[node name="block_16_8" type="Node3D" parent="." unique_id=197928648 instance=ExtResource("96_kaqm4")]
+[node name="block_16_8" type="Node3D" parent="." unique_id=197928648 instance=ExtResource("108_3k24d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1650, 4.1934743, 850)
 
-[node name="block_16_8_collision" type="StaticBody3D" parent="." unique_id=932699947 instance=ExtResource("97_4aduy")]
+[node name="block_16_8_collision" type="StaticBody3D" parent="." unique_id=932699947 instance=ExtResource("109_0s5nc")]
 
-[node name="block_16_9" type="Node3D" parent="." unique_id=1489148319 instance=ExtResource("98_q7sk1")]
+[node name="block_16_9" type="Node3D" parent="." unique_id=1489148319 instance=ExtResource("110_54ht1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1650, 25.137989, 950)
 
-[node name="block_16_9_collision" type="StaticBody3D" parent="." unique_id=1668556352 instance=ExtResource("99_xmmc1")]
+[node name="block_16_9_collision" type="StaticBody3D" parent="." unique_id=1668556352 instance=ExtResource("111_531cp")]
 
-[node name="block_17_10" type="Node3D" parent="." unique_id=2073728615 instance=ExtResource("100_gi1is")]
+[node name="block_17_10" type="Node3D" parent="." unique_id=2073728615 instance=ExtResource("112_khhsn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1750, 15.803989, 1050)
 
-[node name="block_17_10_collision" type="StaticBody3D" parent="." unique_id=1510521121 instance=ExtResource("101_367wg")]
+[node name="block_17_10_collision" type="StaticBody3D" parent="." unique_id=1510521121 instance=ExtResource("113_0giwu")]
 
-[node name="block_17_7" type="Node3D" parent="." unique_id=1624161419 instance=ExtResource("102_rrs71")]
+[node name="block_17_7" type="Node3D" parent="." unique_id=1624161419 instance=ExtResource("114_c710q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1750, 3.7009895, 750)
 
-[node name="block_17_7_collision" type="StaticBody3D" parent="." unique_id=1444041815 instance=ExtResource("103_aaprx")]
+[node name="block_17_7_collision" type="StaticBody3D" parent="." unique_id=1444041815 instance=ExtResource("115_2nnwk")]
 
-[node name="block_17_8" type="Node3D" parent="." unique_id=1616721742 instance=ExtResource("104_wydt4")]
+[node name="block_17_8" type="Node3D" parent="." unique_id=1616721742 instance=ExtResource("116_t3o54")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1750, 4.384115, 850)
 
-[node name="block_17_8_collision" type="StaticBody3D" parent="." unique_id=2032256233 instance=ExtResource("105_ui5e4")]
+[node name="block_17_8_collision" type="StaticBody3D" parent="." unique_id=2032256233 instance=ExtResource("117_l0t57")]
 
-[node name="block_17_9" type="Node3D" parent="." unique_id=1827157514 instance=ExtResource("106_22gex")]
+[node name="block_17_9" type="Node3D" parent="." unique_id=1827157514 instance=ExtResource("118_atagg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1750, 6.1106205, 950)
 
-[node name="block_17_9_collision" type="StaticBody3D" parent="." unique_id=981320249 instance=ExtResource("107_b3hyf")]
+[node name="block_17_9_collision" type="StaticBody3D" parent="." unique_id=981320249 instance=ExtResource("119_in6gc")]
 
-[node name="block_18_6" type="Node3D" parent="." unique_id=950196751 instance=ExtResource("108_p53dx")]
+[node name="block_18_6" type="Node3D" parent="." unique_id=950196751 instance=ExtResource("120_ypspm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1850, 3.8446846, 650)
 
-[node name="block_18_6_collision" type="StaticBody3D" parent="." unique_id=1863524705 instance=ExtResource("109_qrw1h")]
+[node name="block_18_6_collision" type="StaticBody3D" parent="." unique_id=1863524705 instance=ExtResource("121_svqo0")]
 
-[node name="block_18_7" type="Node3D" parent="." unique_id=402034458 instance=ExtResource("110_c17r1")]
+[node name="block_18_7" type="Node3D" parent="." unique_id=402034458 instance=ExtResource("122_3s4ex")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1850, 3.6819894, 750)
 
-[node name="block_18_7_collision" type="StaticBody3D" parent="." unique_id=13796637 instance=ExtResource("111_urde7")]
+[node name="block_18_7_collision" type="StaticBody3D" parent="." unique_id=13796637 instance=ExtResource("123_qky61")]
 
-[node name="block_18_8" type="Node3D" parent="." unique_id=769089154 instance=ExtResource("112_ofmbn")]
+[node name="block_18_8" type="Node3D" parent="." unique_id=769089154 instance=ExtResource("124_735mm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1850, 4.1629896, 850)
 
-[node name="block_18_8_collision" type="StaticBody3D" parent="." unique_id=191105000 instance=ExtResource("113_l3s8j")]
+[node name="block_18_8_collision" type="StaticBody3D" parent="." unique_id=191105000 instance=ExtResource("125_pr1wx")]
 
-[node name="block_18_9" type="Node3D" parent="." unique_id=426042474 instance=ExtResource("114_oe5fn")]
+[node name="block_18_9" type="Node3D" parent="." unique_id=426042474 instance=ExtResource("126_g8350")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1850, 4.7309895, 950)
 
-[node name="block_18_9_collision" type="StaticBody3D" parent="." unique_id=1375755425 instance=ExtResource("115_hxnhc")]
+[node name="block_18_9_collision" type="StaticBody3D" parent="." unique_id=1375755425 instance=ExtResource("127_hise0")]
 
-[node name="block_19_6" type="Node3D" parent="." unique_id=71461773 instance=ExtResource("116_44xf6")]
+[node name="block_19_6" type="Node3D" parent="." unique_id=71461773 instance=ExtResource("128_6j31c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1950, 3.5815263, 650)
 
-[node name="block_19_6_collision" type="StaticBody3D" parent="." unique_id=878907238 instance=ExtResource("117_lehi8")]
+[node name="block_19_6_collision" type="StaticBody3D" parent="." unique_id=878907238 instance=ExtResource("129_kw8jb")]
 
-[node name="block_19_7" type="Node3D" parent="." unique_id=1258191343 instance=ExtResource("118_dx6k0")]
+[node name="block_19_7" type="Node3D" parent="." unique_id=1258191343 instance=ExtResource("130_www3n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1950, 3.290736, 750)
 
-[node name="block_19_7_collision" type="StaticBody3D" parent="." unique_id=1411626167 instance=ExtResource("119_74gj0")]
+[node name="block_19_7_collision" type="StaticBody3D" parent="." unique_id=1411626167 instance=ExtResource("131_b7evw")]
 
-[node name="block_19_8" type="Node3D" parent="." unique_id=1690084001 instance=ExtResource("120_apque")]
+[node name="block_19_8" type="Node3D" parent="." unique_id=1690084001 instance=ExtResource("132_2s1h1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1950, 3.7044628, 850)
 
-[node name="block_19_8_collision" type="StaticBody3D" parent="." unique_id=234112485 instance=ExtResource("121_dc3mx")]
+[node name="block_19_8_collision" type="StaticBody3D" parent="." unique_id=234112485 instance=ExtResource("133_vcljb")]
 
-[node name="block_1_-1" type="Node3D" parent="." unique_id=962865092 instance=ExtResource("122_3rvyw")]
+[node name="block_1_-1" type="Node3D" parent="." unique_id=962865092 instance=ExtResource("134_4ghh1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 3.524883, -50)
 
-[node name="block_1_-1_collision" type="StaticBody3D" parent="." unique_id=1663225935 instance=ExtResource("123_cxn2l")]
+[node name="block_1_-1_collision" type="StaticBody3D" parent="." unique_id=1663225935 instance=ExtResource("135_5ppe8")]
 
-[node name="block_1_1" type="Node3D" parent="." unique_id=446114463 instance=ExtResource("124_gm7y1")]
+[node name="block_1_1" type="Node3D" parent="." unique_id=446114463 instance=ExtResource("136_iupw1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 17.11016, 150)
 
-[node name="block_1_1_collision" type="StaticBody3D" parent="." unique_id=1297340982 instance=ExtResource("125_5nc8o")]
+[node name="block_1_1_collision" type="StaticBody3D" parent="." unique_id=1297340982 instance=ExtResource("137_lkfyn")]
 
-[node name="block_1_2" type="Node3D" parent="." unique_id=445596320 instance=ExtResource("126_dxr85")]
+[node name="block_1_2" type="Node3D" parent="." unique_id=445596320 instance=ExtResource("138_ypvlc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 28.800087, 250)
 
-[node name="block_1_2_collision" type="StaticBody3D" parent="." unique_id=2007789147 instance=ExtResource("127_1b67m")]
+[node name="block_1_2_collision" type="StaticBody3D" parent="." unique_id=2007789147 instance=ExtResource("139_pejed")]
 
-[node name="block_1_3" type="Node3D" parent="." unique_id=1446716089 instance=ExtResource("128_qcdu6")]
+[node name="block_1_3" type="Node3D" parent="." unique_id=1446716089 instance=ExtResource("140_rdpgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 32.831684, 350)
 
-[node name="block_1_3_collision" type="StaticBody3D" parent="." unique_id=1436162884 instance=ExtResource("129_nt258")]
+[node name="block_1_3_collision" type="StaticBody3D" parent="." unique_id=1436162884 instance=ExtResource("141_jodom")]
 
-[node name="block_1_4" type="Node3D" parent="." unique_id=1647699679 instance=ExtResource("130_wf1i0")]
+[node name="block_1_4" type="Node3D" parent="." unique_id=1647699679 instance=ExtResource("142_ssiih")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 45.32163, 450)
 
-[node name="block_1_4_collision" type="StaticBody3D" parent="." unique_id=1423947828 instance=ExtResource("131_atodx")]
+[node name="block_1_4_collision" type="StaticBody3D" parent="." unique_id=1423947828 instance=ExtResource("143_f40s4")]
 
-[node name="block_20_6" type="Node3D" parent="." unique_id=1078942439 instance=ExtResource("132_gylm8")]
+[node name="block_20_6" type="Node3D" parent="." unique_id=1078942439 instance=ExtResource("144_l5c42")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2050, 3.919, 650)
 
-[node name="block_20_6_collision" type="StaticBody3D" parent="." unique_id=1240547047 instance=ExtResource("133_oe342")]
+[node name="block_20_6_collision" type="StaticBody3D" parent="." unique_id=1240547047 instance=ExtResource("145_q7hmn")]
 
-[node name="block_20_7" type="Node3D" parent="." unique_id=1751220774 instance=ExtResource("134_ixqci")]
+[node name="block_20_7" type="Node3D" parent="." unique_id=1751220774 instance=ExtResource("146_67vme")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2050, 3.878139, 750)
 
-[node name="block_20_7_collision" type="StaticBody3D" parent="." unique_id=1513522678 instance=ExtResource("135_uqpkg")]
+[node name="block_20_7_collision" type="StaticBody3D" parent="." unique_id=1513522678 instance=ExtResource("147_y8u1h")]
 
-[node name="block_20_8" type="Node3D" parent="." unique_id=1274363102 instance=ExtResource("136_3k24d")]
+[node name="block_20_8" type="Node3D" parent="." unique_id=1274363102 instance=ExtResource("148_twbgx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2050, 3.466966, 850)
 
-[node name="block_20_8_collision" type="StaticBody3D" parent="." unique_id=1882145674 instance=ExtResource("137_0s5nc")]
+[node name="block_20_8_collision" type="StaticBody3D" parent="." unique_id=1882145674 instance=ExtResource("149_a3v68")]
 
-[node name="block_20_9" type="Node3D" parent="." unique_id=1068741218 instance=ExtResource("138_54ht1")]
+[node name="block_20_9" type="Node3D" parent="." unique_id=1068741218 instance=ExtResource("150_a2yn6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2050, 2.920762, 950)
 
-[node name="block_20_9_collision" type="StaticBody3D" parent="." unique_id=2135693878 instance=ExtResource("139_531cp")]
+[node name="block_20_9_collision" type="StaticBody3D" parent="." unique_id=2135693878 instance=ExtResource("151_r6yik")]
 
-[node name="block_21_10" type="Node3D" parent="." unique_id=544459126 instance=ExtResource("140_khhsn")]
+[node name="block_21_10" type="Node3D" parent="." unique_id=544459126 instance=ExtResource("152_gi0op")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 4.0288987, 1050)
 
-[node name="block_21_10_collision" type="StaticBody3D" parent="." unique_id=595897306 instance=ExtResource("141_0giwu")]
+[node name="block_21_10_collision" type="StaticBody3D" parent="." unique_id=595897306 instance=ExtResource("153_c1rul")]
 
-[node name="block_21_11" type="Node3D" parent="." unique_id=1193886270 instance=ExtResource("142_c710q")]
+[node name="block_21_11" type="Node3D" parent="." unique_id=1193886270 instance=ExtResource("154_vrp3a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 5.1779876, 1150)
 
-[node name="block_21_11_collision" type="StaticBody3D" parent="." unique_id=794369525 instance=ExtResource("143_2nnwk")]
+[node name="block_21_11_collision" type="StaticBody3D" parent="." unique_id=794369525 instance=ExtResource("155_3wv5b")]
 
-[node name="block_21_5" type="Node3D" parent="." unique_id=1726009066 instance=ExtResource("144_t3o54")]
+[node name="block_21_5" type="Node3D" parent="." unique_id=1726009066 instance=ExtResource("156_7g7il")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 3.9090002, 550)
 
-[node name="block_21_5_collision" type="StaticBody3D" parent="." unique_id=932215177 instance=ExtResource("145_l0t57")]
+[node name="block_21_5_collision" type="StaticBody3D" parent="." unique_id=932215177 instance=ExtResource("157_hw7xb")]
 
-[node name="block_21_6" type="Node3D" parent="." unique_id=1879415631 instance=ExtResource("146_atagg")]
+[node name="block_21_6" type="Node3D" parent="." unique_id=1879415631 instance=ExtResource("158_xvw05")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 4.374601, 650)
 
-[node name="block_21_6_collision" type="StaticBody3D" parent="." unique_id=1144783011 instance=ExtResource("147_in6gc")]
+[node name="block_21_6_collision" type="StaticBody3D" parent="." unique_id=1144783011 instance=ExtResource("159_8e7ct")]
 
-[node name="block_21_8" type="Node3D" parent="." unique_id=1765484576 instance=ExtResource("148_ypspm")]
+[node name="block_21_8" type="Node3D" parent="." unique_id=1765484576 instance=ExtResource("160_7yc0k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 3.6527383, 850)
 
-[node name="block_21_8_collision" type="StaticBody3D" parent="." unique_id=739015280 instance=ExtResource("149_svqo0")]
+[node name="block_21_8_collision" type="StaticBody3D" parent="." unique_id=739015280 instance=ExtResource("161_g50rb")]
 
-[node name="block_21_9" type="Node3D" parent="." unique_id=1868145545 instance=ExtResource("150_3s4ex")]
+[node name="block_21_9" type="Node3D" parent="." unique_id=1868145545 instance=ExtResource("162_bcifq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2150, 3.8096461, 950)
 
-[node name="block_21_9_collision" type="StaticBody3D" parent="." unique_id=1470109869 instance=ExtResource("151_qky61")]
+[node name="block_21_9_collision" type="StaticBody3D" parent="." unique_id=1470109869 instance=ExtResource("163_5oe5r")]
 
-[node name="block_22_10" type="Node3D" parent="." unique_id=1621108132 instance=ExtResource("152_735mm")]
+[node name="block_22_10" type="Node3D" parent="." unique_id=1621108132 instance=ExtResource("164_gsjay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2250, 3.9139895, 1050)
 
-[node name="block_22_10_collision" type="StaticBody3D" parent="." unique_id=643619441 instance=ExtResource("153_pr1wx")]
+[node name="block_22_10_collision" type="StaticBody3D" parent="." unique_id=643619441 instance=ExtResource("165_0akfn")]
 
-[node name="block_22_6" type="Node3D" parent="." unique_id=520466280 instance=ExtResource("154_g8350")]
+[node name="block_22_6" type="Node3D" parent="." unique_id=520466280 instance=ExtResource("166_hjn5y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2250, 3.7726014, 650)
 
-[node name="block_22_6_collision" type="StaticBody3D" parent="." unique_id=465013641 instance=ExtResource("155_hise0")]
+[node name="block_22_6_collision" type="StaticBody3D" parent="." unique_id=465013641 instance=ExtResource("167_1gg8a")]
 
-[node name="block_22_7" type="Node3D" parent="." unique_id=342055815 instance=ExtResource("156_6j31c")]
+[node name="block_22_7" type="Node3D" parent="." unique_id=342055815 instance=ExtResource("168_gqprm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2250, 3.5839896, 750)
 
-[node name="block_22_7_collision" type="StaticBody3D" parent="." unique_id=1575524076 instance=ExtResource("157_kw8jb")]
+[node name="block_22_7_collision" type="StaticBody3D" parent="." unique_id=1575524076 instance=ExtResource("169_pgnce")]
 
-[node name="block_22_8" type="Node3D" parent="." unique_id=1636837 instance=ExtResource("158_www3n")]
+[node name="block_22_8" type="Node3D" parent="." unique_id=1636837 instance=ExtResource("170_x2vh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2250, 3.870628, 850)
 
-[node name="block_22_8_collision" type="StaticBody3D" parent="." unique_id=769399108 instance=ExtResource("159_b7evw")]
+[node name="block_22_8_collision" type="StaticBody3D" parent="." unique_id=769399108 instance=ExtResource("171_xu6f3")]
 
-[node name="block_22_9" type="Node3D" parent="." unique_id=2013780779 instance=ExtResource("160_2s1h1")]
+[node name="block_22_9" type="Node3D" parent="." unique_id=2013780779 instance=ExtResource("172_le1ae")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2250, 4.221639, 950)
 
-[node name="block_22_9_collision" type="StaticBody3D" parent="." unique_id=1067180337 instance=ExtResource("161_vcljb")]
+[node name="block_22_9_collision" type="StaticBody3D" parent="." unique_id=1067180337 instance=ExtResource("173_yeamw")]
 
-[node name="block_23_10" type="Node3D" parent="." unique_id=2022937336 instance=ExtResource("162_4ghh1")]
+[node name="block_23_10" type="Node3D" parent="." unique_id=2022937336 instance=ExtResource("174_17lql")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2350, 1.3, 1050)
 
-[node name="block_23_10_collision" type="StaticBody3D" parent="." unique_id=2060248064 instance=ExtResource("163_5ppe8")]
+[node name="block_23_10_collision" type="StaticBody3D" parent="." unique_id=2060248064 instance=ExtResource("175_qugkp")]
 
-[node name="block_23_7" type="Node3D" parent="." unique_id=399355168 instance=ExtResource("164_iupw1")]
+[node name="block_23_7" type="Node3D" parent="." unique_id=399355168 instance=ExtResource("176_v18hv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2350, 1.3, 750)
 
-[node name="block_23_7_collision" type="StaticBody3D" parent="." unique_id=2048367557 instance=ExtResource("165_lkfyn")]
+[node name="block_23_7_collision" type="StaticBody3D" parent="." unique_id=2048367557 instance=ExtResource("177_bd6ap")]
 
-[node name="block_23_8" type="Node3D" parent="." unique_id=1177847965 instance=ExtResource("166_ypvlc")]
+[node name="block_23_8" type="Node3D" parent="." unique_id=1177847965 instance=ExtResource("178_pwaq4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2350, 1.3, 850)
 
-[node name="block_23_8_collision" type="StaticBody3D" parent="." unique_id=662477627 instance=ExtResource("167_pejed")]
+[node name="block_23_8_collision" type="StaticBody3D" parent="." unique_id=662477627 instance=ExtResource("179_vnqcs")]
 
-[node name="block_23_9" type="Node3D" parent="." unique_id=753186537 instance=ExtResource("168_rdpgr")]
+[node name="block_23_9" type="Node3D" parent="." unique_id=753186537 instance=ExtResource("180_5tr01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2350, 1.3, 950)
 
-[node name="block_23_9_collision" type="StaticBody3D" parent="." unique_id=667078895 instance=ExtResource("169_jodom")]
+[node name="block_23_9_collision" type="StaticBody3D" parent="." unique_id=667078895 instance=ExtResource("181_crf4i")]
 
-[node name="block_2_0" type="Node3D" parent="." unique_id=6655265 instance=ExtResource("170_ssiih")]
+[node name="block_2_0" type="Node3D" parent="." unique_id=6655265 instance=ExtResource("182_cnmjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 3.6948245, 50)
 
-[node name="block_2_0_collision" type="StaticBody3D" parent="." unique_id=1326115669 instance=ExtResource("171_f40s4")]
+[node name="block_2_0_collision" type="StaticBody3D" parent="." unique_id=1326115669 instance=ExtResource("183_ih0le")]
 
-[node name="block_2_1" type="Node3D" parent="." unique_id=608904656 instance=ExtResource("172_l5c42")]
+[node name="block_2_1" type="Node3D" parent="." unique_id=608904656 instance=ExtResource("184_252ag")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 7.8383956, 150)
 
-[node name="block_2_1_collision" type="StaticBody3D" parent="." unique_id=543846442 instance=ExtResource("173_q7hmn")]
+[node name="block_2_1_collision" type="StaticBody3D" parent="." unique_id=543846442 instance=ExtResource("185_28ouu")]
 
-[node name="block_2_2" type="Node3D" parent="." unique_id=572566019 instance=ExtResource("174_67vme")]
+[node name="block_2_2" type="Node3D" parent="." unique_id=572566019 instance=ExtResource("186_1l2fc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 14.801998, 250)
 
-[node name="block_2_2_collision" type="StaticBody3D" parent="." unique_id=664270689 instance=ExtResource("175_y8u1h")]
+[node name="block_2_2_collision" type="StaticBody3D" parent="." unique_id=664270689 instance=ExtResource("187_e34hl")]
 
-[node name="block_2_3" type="Node3D" parent="." unique_id=1718734408 instance=ExtResource("176_twbgx")]
+[node name="block_2_3" type="Node3D" parent="." unique_id=1718734408 instance=ExtResource("188_4gi3c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 26.12248, 350)
 
-[node name="block_2_3_collision" type="StaticBody3D" parent="." unique_id=87335313 instance=ExtResource("177_a3v68")]
+[node name="block_2_3_collision" type="StaticBody3D" parent="." unique_id=87335313 instance=ExtResource("189_4ari3")]
 
-[node name="block_2_4" type="Node3D" parent="." unique_id=1455539179 instance=ExtResource("178_a2yn6")]
+[node name="block_2_4" type="Node3D" parent="." unique_id=1455539179 instance=ExtResource("190_vxh40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 45.523, 450)
 
-[node name="block_2_4_collision" type="StaticBody3D" parent="." unique_id=1081649486 instance=ExtResource("179_r6yik")]
+[node name="block_2_4_collision" type="StaticBody3D" parent="." unique_id=1081649486 instance=ExtResource("191_p4s81")]
 
-[node name="block_3_-1" type="Node3D" parent="." unique_id=9200481 instance=ExtResource("180_gi0op")]
+[node name="block_3_-1" type="Node3D" parent="." unique_id=9200481 instance=ExtResource("192_eyq52")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 4.4799967, -50)
 
-[node name="block_3_-1_collision" type="StaticBody3D" parent="." unique_id=1891231105 instance=ExtResource("181_c1rul")]
+[node name="block_3_-1_collision" type="StaticBody3D" parent="." unique_id=1891231105 instance=ExtResource("193_6jcbu")]
 
-[node name="block_3_0" type="Node3D" parent="." unique_id=1010577430 instance=ExtResource("182_vrp3a")]
+[node name="block_3_0" type="Node3D" parent="." unique_id=1010577430 instance=ExtResource("194_a00vp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 3.6002343, 50)
 
-[node name="block_3_0_collision" type="StaticBody3D" parent="." unique_id=596342584 instance=ExtResource("183_3wv5b")]
+[node name="block_3_0_collision" type="StaticBody3D" parent="." unique_id=596342584 instance=ExtResource("195_uh15x")]
 
-[node name="block_3_1" type="Node3D" parent="." unique_id=1037990789 instance=ExtResource("184_7g7il")]
+[node name="block_3_1" type="Node3D" parent="." unique_id=1037990789 instance=ExtResource("196_oreur")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 7.3733864, 150)
 
-[node name="block_3_1_collision" type="StaticBody3D" parent="." unique_id=1395444625 instance=ExtResource("185_hw7xb")]
+[node name="block_3_1_collision" type="StaticBody3D" parent="." unique_id=1395444625 instance=ExtResource("197_wt0qs")]
 
-[node name="block_3_2" type="Node3D" parent="." unique_id=674769409 instance=ExtResource("186_xvw05")]
+[node name="block_3_2" type="Node3D" parent="." unique_id=674769409 instance=ExtResource("198_km867")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 8.9666195, 250)
 
-[node name="block_3_2_collision" type="StaticBody3D" parent="." unique_id=1796766801 instance=ExtResource("187_8e7ct")]
+[node name="block_3_2_collision" type="StaticBody3D" parent="." unique_id=1796766801 instance=ExtResource("199_myd70")]
 
-[node name="block_3_3" type="Node3D" parent="." unique_id=1141014364 instance=ExtResource("188_7yc0k")]
+[node name="block_3_3" type="Node3D" parent="." unique_id=1141014364 instance=ExtResource("200_h6fam")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 22.504337, 350)
 
-[node name="block_3_3_collision" type="StaticBody3D" parent="." unique_id=330503416 instance=ExtResource("189_g50rb")]
+[node name="block_3_3_collision" type="StaticBody3D" parent="." unique_id=330503416 instance=ExtResource("201_ir0fa")]
 
-[node name="block_3_4" type="Node3D" parent="." unique_id=746415240 instance=ExtResource("190_bcifq")]
+[node name="block_3_4" type="Node3D" parent="." unique_id=746415240 instance=ExtResource("202_4rw2d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 350, 29.934061, 450)
 
-[node name="block_3_4_collision" type="StaticBody3D" parent="." unique_id=1206420061 instance=ExtResource("191_5oe5r")]
+[node name="block_3_4_collision" type="StaticBody3D" parent="." unique_id=1206420061 instance=ExtResource("203_ak7sf")]
 
-[node name="block_4_0" type="Node3D" parent="." unique_id=890619831 instance=ExtResource("192_gsjay")]
+[node name="block_4_0" type="Node3D" parent="." unique_id=890619831 instance=ExtResource("204_sahhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 3.8174837, 50)
 
-[node name="block_4_0_collision" type="StaticBody3D" parent="." unique_id=711240751 instance=ExtResource("193_0akfn")]
+[node name="block_4_0_collision" type="StaticBody3D" parent="." unique_id=711240751 instance=ExtResource("205_dgs6f")]
 
-[node name="block_4_1" type="Node3D" parent="." unique_id=28415823 instance=ExtResource("194_hjn5y")]
+[node name="block_4_1" type="Node3D" parent="." unique_id=28415823 instance=ExtResource("206_g4uon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 3.4420083, 150)
 
-[node name="block_4_1_collision" type="StaticBody3D" parent="." unique_id=1693139835 instance=ExtResource("195_1gg8a")]
+[node name="block_4_1_collision" type="StaticBody3D" parent="." unique_id=1693139835 instance=ExtResource("207_pcsr1")]
 
-[node name="block_4_2" type="Node3D" parent="." unique_id=1873596842 instance=ExtResource("196_gqprm")]
+[node name="block_4_2" type="Node3D" parent="." unique_id=1873596842 instance=ExtResource("208_lahu4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 4.5598974, 250)
 
-[node name="block_4_2_collision" type="StaticBody3D" parent="." unique_id=855299459 instance=ExtResource("197_pgnce")]
+[node name="block_4_2_collision" type="StaticBody3D" parent="." unique_id=855299459 instance=ExtResource("209_7jlnh")]
 
-[node name="block_4_3" type="Node3D" parent="." unique_id=1440963348 instance=ExtResource("198_x2vh0")]
+[node name="block_4_3" type="Node3D" parent="." unique_id=1440963348 instance=ExtResource("210_3g8hn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 450, 9.488443, 350)
 
-[node name="block_4_3_collision" type="StaticBody3D" parent="." unique_id=786668723 instance=ExtResource("199_xu6f3")]
+[node name="block_4_3_collision" type="StaticBody3D" parent="." unique_id=786668723 instance=ExtResource("211_icdf1")]
 
-[node name="block_5_1" type="Node3D" parent="." unique_id=228668176 instance=ExtResource("200_le1ae")]
+[node name="block_5_1" type="Node3D" parent="." unique_id=228668176 instance=ExtResource("212_acfd6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 3.7682214, 150)
 
-[node name="block_5_1_collision" type="StaticBody3D" parent="." unique_id=2070066390 instance=ExtResource("201_yeamw")]
+[node name="block_5_1_collision" type="StaticBody3D" parent="." unique_id=2070066390 instance=ExtResource("213_yu5vy")]
 
-[node name="block_5_2" type="Node3D" parent="." unique_id=2127091310 instance=ExtResource("202_17lql")]
+[node name="block_5_2" type="Node3D" parent="." unique_id=2127091310 instance=ExtResource("214_2gw8j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 3.2839985, 250)
 
-[node name="block_5_2_collision" type="StaticBody3D" parent="." unique_id=598028736 instance=ExtResource("203_qugkp")]
+[node name="block_5_2_collision" type="StaticBody3D" parent="." unique_id=598028736 instance=ExtResource("215_cqk04")]
 
-[node name="block_5_6" type="Node3D" parent="." unique_id=1379218305 instance=ExtResource("204_v18hv")]
+[node name="block_5_6" type="Node3D" parent="." unique_id=1379218305 instance=ExtResource("216_jgnat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 15.861213, 650)
 
-[node name="block_5_6_collision" type="StaticBody3D" parent="." unique_id=1158842676 instance=ExtResource("205_bd6ap")]
+[node name="block_5_6_collision" type="StaticBody3D" parent="." unique_id=1158842676 instance=ExtResource("217_lnctb")]
 
-[node name="block_5_7" type="Node3D" parent="." unique_id=803191734 instance=ExtResource("206_pwaq4")]
+[node name="block_5_7" type="Node3D" parent="." unique_id=803191734 instance=ExtResource("218_0b5in")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 46.116837, 750)
 
-[node name="block_5_7_collision" type="StaticBody3D" parent="." unique_id=332613651 instance=ExtResource("207_vnqcs")]
+[node name="block_5_7_collision" type="StaticBody3D" parent="." unique_id=332613651 instance=ExtResource("219_q1aiw")]
 
-[node name="block_5_8" type="Node3D" parent="." unique_id=898685043 instance=ExtResource("208_5tr01")]
+[node name="block_5_8" type="Node3D" parent="." unique_id=898685043 instance=ExtResource("220_dyeal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 550, 59.560104, 850)
 
-[node name="block_5_8_collision" type="StaticBody3D" parent="." unique_id=250823308 instance=ExtResource("209_crf4i")]
+[node name="block_5_8_collision" type="StaticBody3D" parent="." unique_id=250823308 instance=ExtResource("221_u4hs5")]
 
-[node name="block_6_5" type="Node3D" parent="." unique_id=511321593 instance=ExtResource("210_cnmjy")]
+[node name="block_6_4" type="Node3D" parent="." unique_id=1727498736 instance=ExtResource("222_00thd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 4.837766, 450)
+
+[node name="block_6_4_collision" type="StaticBody3D" parent="." unique_id=1655182096 instance=ExtResource("223_g233i")]
+
+[node name="block_6_5" type="Node3D" parent="." unique_id=511321593 instance=ExtResource("224_hy8ys")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 4.606313, 550)
 
-[node name="block_6_5_collision" type="StaticBody3D" parent="." unique_id=1184538151 instance=ExtResource("211_ih0le")]
+[node name="block_6_5_collision" type="StaticBody3D" parent="." unique_id=1184538151 instance=ExtResource("225_iye0a")]
 
-[node name="block_6_6" type="Node3D" parent="." unique_id=345209469 instance=ExtResource("212_252ag")]
+[node name="block_6_6" type="Node3D" parent="." unique_id=345209469 instance=ExtResource("226_gmc3n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 10.364911, 650)
 
-[node name="block_6_6_collision" type="StaticBody3D" parent="." unique_id=1442907387 instance=ExtResource("213_28ouu")]
+[node name="block_6_6_collision" type="StaticBody3D" parent="." unique_id=1442907387 instance=ExtResource("227_ij37c")]
 
-[node name="block_6_7" type="Node3D" parent="." unique_id=1984669755 instance=ExtResource("214_1l2fc")]
+[node name="block_6_7" type="Node3D" parent="." unique_id=1984669755 instance=ExtResource("228_dngqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 46.73544, 750)
 
-[node name="block_6_7_collision" type="StaticBody3D" parent="." unique_id=1317553239 instance=ExtResource("215_e34hl")]
+[node name="block_6_7_collision" type="StaticBody3D" parent="." unique_id=1317553239 instance=ExtResource("229_l12q3")]
 
-[node name="block_6_8" type="Node3D" parent="." unique_id=1270988631 instance=ExtResource("216_4gi3c")]
+[node name="block_6_8" type="Node3D" parent="." unique_id=1270988631 instance=ExtResource("230_kcud4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 650, 55.283005, 850)
 
-[node name="block_6_8_collision" type="StaticBody3D" parent="." unique_id=927662674 instance=ExtResource("217_4ari3")]
+[node name="block_6_8_collision" type="StaticBody3D" parent="." unique_id=927662674 instance=ExtResource("231_mvu3j")]
 
-[node name="block_7_5" type="Node3D" parent="." unique_id=1637516753 instance=ExtResource("218_vxh40")]
+[node name="block_7_2" type="Node3D" parent="." unique_id=2085732907 instance=ExtResource("232_v2tew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 4.014029, 250)
+
+[node name="block_7_2_collision" type="StaticBody3D" parent="." unique_id=1201889724 instance=ExtResource("233_ppcox")]
+
+[node name="block_7_3" type="Node3D" parent="." unique_id=610577105 instance=ExtResource("234_q0gqn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 3.8819854, 350)
+
+[node name="block_7_3_collision" type="StaticBody3D" parent="." unique_id=1446078950 instance=ExtResource("235_7it2r")]
+
+[node name="block_7_4" type="Node3D" parent="." unique_id=208205497 instance=ExtResource("236_3oiq8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 4.867276, 450)
+
+[node name="block_7_4_collision" type="StaticBody3D" parent="." unique_id=129214915 instance=ExtResource("237_u3ouk")]
+
+[node name="block_7_5" type="Node3D" parent="." unique_id=1637516753 instance=ExtResource("238_4j53v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 5.1002355, 550)
 
-[node name="block_7_5_collision" type="StaticBody3D" parent="." unique_id=1324200857 instance=ExtResource("219_p4s81")]
+[node name="block_7_5_collision" type="StaticBody3D" parent="." unique_id=1324200857 instance=ExtResource("239_ywjt4")]
 
-[node name="block_7_6" type="Node3D" parent="." unique_id=938494959 instance=ExtResource("220_eyq52")]
+[node name="block_7_6" type="Node3D" parent="." unique_id=938494959 instance=ExtResource("240_wqh46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 6.031477, 650)
 
-[node name="block_7_6_collision" type="StaticBody3D" parent="." unique_id=968472523 instance=ExtResource("221_6jcbu")]
+[node name="block_7_6_collision" type="StaticBody3D" parent="." unique_id=968472523 instance=ExtResource("241_pd5oj")]
 
-[node name="block_7_7" type="Node3D" parent="." unique_id=922765864 instance=ExtResource("222_a00vp")]
+[node name="block_7_7" type="Node3D" parent="." unique_id=922765864 instance=ExtResource("242_12tbw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 30.942743, 750)
 
-[node name="block_7_7_collision" type="StaticBody3D" parent="." unique_id=323008188 instance=ExtResource("223_uh15x")]
+[node name="block_7_7_collision" type="StaticBody3D" parent="." unique_id=323008188 instance=ExtResource("243_sfhys")]
 
-[node name="block_7_8" type="Node3D" parent="." unique_id=467352643 instance=ExtResource("224_oreur")]
+[node name="block_7_8" type="Node3D" parent="." unique_id=467352643 instance=ExtResource("244_re8th")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 750, 35.105003, 850)
 
-[node name="block_7_8_collision" type="StaticBody3D" parent="." unique_id=293819446 instance=ExtResource("225_wt0qs")]
+[node name="block_7_8_collision" type="StaticBody3D" parent="." unique_id=293819446 instance=ExtResource("245_qeoc3")]
 
-[node name="block_8_5" type="Node3D" parent="." unique_id=599797626 instance=ExtResource("226_km867")]
+[node name="block_8_0" type="Node3D" parent="." unique_id=187648998 instance=ExtResource("246_thada")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 8.087878, 50)
+
+[node name="block_8_0_collision" type="StaticBody3D" parent="." unique_id=1782459010 instance=ExtResource("247_kjte8")]
+
+[node name="block_8_1" type="Node3D" parent="." unique_id=486948726 instance=ExtResource("248_stesv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 6.1251583, 150)
+
+[node name="block_8_1_collision" type="StaticBody3D" parent="." unique_id=3912845 instance=ExtResource("249_flv07")]
+
+[node name="block_8_4" type="Node3D" parent="." unique_id=1633813753 instance=ExtResource("250_3b71f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 3.2425656, 450)
+
+[node name="block_8_4_collision" type="StaticBody3D" parent="." unique_id=1518323331 instance=ExtResource("251_oomm3")]
+
+[node name="block_8_5" type="Node3D" parent="." unique_id=599797626 instance=ExtResource("252_uy43i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 3.1901386, 550)
 
-[node name="block_8_5_collision" type="StaticBody3D" parent="." unique_id=951230728 instance=ExtResource("227_myd70")]
+[node name="block_8_5_collision" type="StaticBody3D" parent="." unique_id=951230728 instance=ExtResource("253_11bwy")]
 
-[node name="block_8_6" type="Node3D" parent="." unique_id=1092558760 instance=ExtResource("228_h6fam")]
+[node name="block_8_6" type="Node3D" parent="." unique_id=1092558760 instance=ExtResource("254_e647o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 5.955576, 650)
 
-[node name="block_8_6_collision" type="StaticBody3D" parent="." unique_id=34199315 instance=ExtResource("229_ir0fa")]
+[node name="block_8_6_collision" type="StaticBody3D" parent="." unique_id=34199315 instance=ExtResource("255_88k7i")]
 
-[node name="block_8_7" type="Node3D" parent="." unique_id=1340352103 instance=ExtResource("230_4rw2d")]
+[node name="block_8_7" type="Node3D" parent="." unique_id=1340352103 instance=ExtResource("256_ydmj4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 21.650843, 750)
 
-[node name="block_8_7_collision" type="StaticBody3D" parent="." unique_id=1212649805 instance=ExtResource("231_ak7sf")]
+[node name="block_8_7_collision" type="StaticBody3D" parent="." unique_id=1212649805 instance=ExtResource("257_tajec")]
 
-[node name="block_8_8" type="Node3D" parent="." unique_id=1159471065 instance=ExtResource("232_sahhc")]
+[node name="block_8_8" type="Node3D" parent="." unique_id=1159471065 instance=ExtResource("258_5q311")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 850, 23.758043, 850)
 
-[node name="block_8_8_collision" type="StaticBody3D" parent="." unique_id=590482298 instance=ExtResource("233_dgs6f")]
+[node name="block_8_8_collision" type="StaticBody3D" parent="." unique_id=590482298 instance=ExtResource("259_uk1fr")]
 
-[node name="block_9_4" type="Node3D" parent="." unique_id=1392939349 instance=ExtResource("234_g4uon")]
+[node name="block_9_3" type="Node3D" parent="." unique_id=28977944 instance=ExtResource("260_5fy7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 2.696942, 350)
+
+[node name="block_9_3_collision" type="StaticBody3D" parent="." unique_id=957816986 instance=ExtResource("261_eegsu")]
+
+[node name="block_9_4" type="Node3D" parent="." unique_id=1392939349 instance=ExtResource("262_qekw5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 3.1301568, 450)
 
-[node name="block_9_4_collision" type="StaticBody3D" parent="." unique_id=977998737 instance=ExtResource("235_pcsr1")]
+[node name="block_9_4_collision" type="StaticBody3D" parent="." unique_id=977998737 instance=ExtResource("263_6tok2")]
 
-[node name="block_9_5" type="Node3D" parent="." unique_id=672229331 instance=ExtResource("236_lahu4")]
+[node name="block_9_5" type="Node3D" parent="." unique_id=672229331 instance=ExtResource("264_gkhip")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 4.7539563, 550)
 
-[node name="block_9_5_collision" type="StaticBody3D" parent="." unique_id=1481460315 instance=ExtResource("237_7jlnh")]
+[node name="block_9_5_collision" type="StaticBody3D" parent="." unique_id=1481460315 instance=ExtResource("265_y5gk4")]
 
-[node name="block_9_6" type="Node3D" parent="." unique_id=811894883 instance=ExtResource("238_3g8hn")]
+[node name="block_9_6" type="Node3D" parent="." unique_id=811894883 instance=ExtResource("266_2y7vx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 5.638454, 650)
 
-[node name="block_9_6_collision" type="StaticBody3D" parent="." unique_id=1532432327 instance=ExtResource("239_icdf1")]
+[node name="block_9_6_collision" type="StaticBody3D" parent="." unique_id=1532432327 instance=ExtResource("267_w15lt")]
 
-[node name="block_9_8" type="Node3D" parent="." unique_id=1706630432 instance=ExtResource("240_acfd6")]
+[node name="block_9_8" type="Node3D" parent="." unique_id=1706630432 instance=ExtResource("268_jv1wf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 17.19542, 850)
 
-[node name="block_9_8_collision" type="StaticBody3D" parent="." unique_id=1258841147 instance=ExtResource("241_yu5vy")]
+[node name="block_9_8_collision" type="StaticBody3D" parent="." unique_id=1258841147 instance=ExtResource("269_c7pn2")]

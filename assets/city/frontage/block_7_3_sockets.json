@@ -1,0 +1,433 @@
+{
+ "block": "block_7_3",
+ "sockets": [
+  {
+   "socket_id": "B343791598201063C0:S",
+   "building": "B343791598201063C0",
+   "origin": [
+    718.51,
+    4.344,
+    347.42
+   ],
+   "axis": [
+    0.8619,
+    0.0,
+    0.50708
+   ],
+   "normal": [
+    -0.50708,
+    0.0,
+    0.8619
+   ],
+   "width": 3.806,
+   "bays": [
+    0.0,
+    3.806
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.344
+   ],
+   "shop_top": 6.027,
+   "kerb_dist": [
+    2.61
+   ]
+  },
+  {
+   "socket_id": "B343791598201063C0:W",
+   "building": "B343791598201063C0",
+   "origin": [
+    719.568,
+    4.16,
+    345.634
+   ],
+   "axis": [
+    -0.50968,
+    0.0,
+    0.86037
+   ],
+   "normal": [
+    -0.86037,
+    0.0,
+    -0.50968
+   ],
+   "width": 2.074,
+   "bays": [
+    0.0,
+    2.074
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.16
+   ],
+   "shop_top": 6.027,
+   "kerb_dist": [
+    2.46
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S",
+   "building": "B344451602401063C1",
+   "origin": [
+    770.601,
+    4.024,
+    321.821
+   ],
+   "axis": [
+    0.85053,
+    0.0,
+    0.52593
+   ],
+   "normal": [
+    -0.52593,
+    0.0,
+    0.85053
+   ],
+   "width": 21.267,
+   "bays": [
+    0.0,
+    4.253,
+    8.507,
+    12.76,
+    17.013,
+    21.267
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.03,
+    4.024,
+    4.073,
+    4.024,
+    4.07
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    6.65,
+    6.5,
+    6.35,
+    6.21,
+    6.06
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S2",
+   "building": "B344451602401063C1",
+   "origin": [
+    757.534,
+    4.163,
+    313.221
+   ],
+   "axis": [
+    0.84842,
+    0.0,
+    0.52933
+   ],
+   "normal": [
+    -0.52933,
+    0.0,
+    0.84842
+   ],
+   "width": 3.286,
+   "bays": [
+    0.0,
+    3.286
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.163
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    9.74
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S3",
+   "building": "B344451602401063C1",
+   "origin": [
+    798.073,
+    4.004,
+    338.552
+   ],
+   "axis": [
+    0.84806,
+    0.0,
+    0.5299
+   ],
+   "normal": [
+    -0.5299,
+    0.0,
+    0.84806
+   ],
+   "width": 3.229,
+   "bays": [
+    0.0,
+    3.229
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.004
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    5.86
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S4",
+   "building": "B344451602401063C1",
+   "origin": [
+    800.616,
+    4.134,
+    340.353
+   ],
+   "axis": [
+    0.97835,
+    0.0,
+    -0.20698
+   ],
+   "normal": [
+    0.20698,
+    0.0,
+    0.97835
+   ],
+   "width": 2.793,
+   "bays": [
+    0.0,
+    2.793
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.134
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    6.77
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S5",
+   "building": "B344451602401063C1",
+   "origin": [
+    772.546,
+    3.83,
+    323.01
+   ],
+   "axis": [
+    0.99589,
+    0.0,
+    -0.09061
+   ],
+   "normal": [
+    0.09061,
+    0.0,
+    0.99589
+   ],
+   "width": 2.34,
+   "bays": [
+    0.0,
+    2.34
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.83
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    7.42
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S6",
+   "building": "B344451602401063C1",
+   "origin": [
+    785.839,
+    3.911,
+    331.276
+   ],
+   "axis": [
+    0.99983,
+    0.0,
+    -0.01868
+   ],
+   "normal": [
+    0.01868,
+    -0.0,
+    0.99983
+   ],
+   "width": 2.254,
+   "bays": [
+    0.0,
+    2.254
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.911
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    6.72
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:S7",
+   "building": "B344451602401063C1",
+   "origin": [
+    758.57,
+    4.097,
+    314.187
+   ],
+   "axis": [
+    0.99984,
+    0.0,
+    0.01796
+   ],
+   "normal": [
+    -0.01796,
+    0.0,
+    0.99984
+   ],
+   "width": 2.138,
+   "bays": [
+    0.0,
+    2.138
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    4.097
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    10.05
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:W",
+   "building": "B344451602401063C1",
+   "origin": [
+    756.973,
+    3.834,
+    310.764
+   ],
+   "axis": [
+    0.21167,
+    0.0,
+    0.97734
+   ],
+   "normal": [
+    -0.97734,
+    0.0,
+    0.21167
+   ],
+   "width": 2.772,
+   "bays": [
+    0.0,
+    2.772
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.834
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    10.82
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:W2",
+   "building": "B344451602401063C1",
+   "origin": [
+    798.545,
+    3.946,
+    337.685
+   ],
+   "axis": [
+    0.44013,
+    0.0,
+    0.89793
+   ],
+   "normal": [
+    -0.89793,
+    -0.0,
+    0.44013
+   ],
+   "width": 2.402,
+   "bays": [
+    0.0,
+    2.402
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.946
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    6.29
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:W3",
+   "building": "B344451602401063C1",
+   "origin": [
+    784.565,
+    3.884,
+    328.935
+   ],
+   "axis": [
+    0.38618,
+    0.0,
+    0.92242
+   ],
+   "normal": [
+    -0.92242,
+    -0.0,
+    0.38618
+   ],
+   "width": 2.216,
+   "bays": [
+    0.0,
+    2.216
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.884
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    6.9
+   ]
+  },
+  {
+   "socket_id": "B344451602401063C1:W4",
+   "building": "B344451602401063C1",
+   "origin": [
+    771.456,
+    3.974,
+    320.867
+   ],
+   "axis": [
+    0.38669,
+    0.0,
+    0.92221
+   ],
+   "normal": [
+    -0.92221,
+    -0.0,
+    0.38669
+   ],
+   "width": 2.037,
+   "bays": [
+    0.0,
+    2.037
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    3.974
+   ],
+   "shop_top": 9.439,
+   "kerb_dist": [
+    7.46
+   ]
+  }
+ ]
+}
