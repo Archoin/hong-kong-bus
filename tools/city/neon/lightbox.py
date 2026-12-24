@@ -27,6 +27,12 @@ def light(cat, trade, w, h, mount='blade', steps=1, refs=(), why='', suffix=0, *
         LIGHTS.append(dict(id=f'L{len(LIGHTS)+1:02}', cat=cat, trade=trade, w=w, h=h, mount=mount, steps=steps, refs=list(refs), why=why, suffix=suffix, fn=fn, cls=Box, side='c9c8c0', **extra)); return fn
     return add
 
+def depth(w, h):
+    """How thick a box is, in metres. Bigger boxes are deeper.
+    Two price boards in a 2006 photo measure 12% and 14% of their height: about .25 m for a 2 m board.
+    A net cafe board in an undated photo reads as roughly .5 m for 2.9 m wide. Hong Kong's rules for minor
+    works allow .3 m up to 1 square metre and .6 m above that, so .6 is the most we use."""
+    return round(min(.11+.115*math.sqrt(w*h), .3 if w*h <= 1 else .6), 3)
 class Box(Face):
     """A Face whose light comes from behind the print."""
     # NOTE, 24 December 2026: we decided not to show the tube bars for now, but might change this later.
@@ -132,10 +138,11 @@ def menu_c(F,n):
     F.panel(rect(2.6,1.3),'2f3d1e',frame='1b2411'); cup(F,-.9,.02,.72,CREAM); F.T(n['stem'],.42,.2,1.45,.62,CREAM,'li'); F.T(n['stem_en']+' CAFE',.42,-.35,1.55,.2,CREAM,'arial'); F.level = .75
 
 # ---- upright price boards
-@light('price','hotel',1.35,2.0,'low',refs=['08'],why='White board read from top to bottom: name, what it is, prices, then the arrow to the lift.')
+# lit_sides: in the 2006 photo the sides of these boards are white plastic too, and they glow
+@light('price','hotel',1.35,2.0,'low',refs=['08'],lit_sides=True,why='White board read from top to bottom: name, what it is, prices, then the arrow to the lift.')
 def price_a(F,n):
     F.panel(rect(1.35,2.0),W,frame='5b4630'); F.T(n['stem'],-.17,.68,.86,.42,R,'wei'); F.T('賓館',.5,.68,.22,.46,R,'round',vertical=True); F.T('冷氣套房特平',0,.29,1.15,.19,B,'round'); F.T('日租'+num(n,180,380),0,-.03,1.18,.3,R,'round'); F.T('歡迎長租',0,-.38,.95,.21,G,'round'); F.arrow(f'電梯按{floor(n)}字',0,-.74,1.2,.34,R,W,-1)
-@light('price','hotel',1.1,1.7,'low',refs=['08'],why='Its neighbour in green, with a blue arrow. Rivals copy the layout and change the colour.')
+@light('price','hotel',1.1,1.7,'low',refs=['08'],lit_sides=True,why='Its neighbour in green, with a blue arrow. Rivals copy the layout and change the colour.')
 def price_b(F,n):
     F.panel(rect(1.1,1.7),W,frame='5b4630'); F.T(n['stem'],-.13,.55,.72,.35,G,'hei'); F.T('賓館',.42,.55,.18,.38,G,'round',vertical=True); F.T('清靜套房',0,.23,.88,.18,R,'round'); F.T('日租'+num(n,160,340),0,-.03,.96,.24,G,'round'); F.T('月租'+num(n,3800,6200,200),0,-.31,.98,.22,G,'round'); F.arrow(f'電梯按{floor(n)}字',0,-.63,.98,.29,B,W,-1)
 @light('price','karaoke',1.9,1.15,'low',steps=3,refs=['02'],why='Yellow drinks board beside a club door, with running lamps and big prices.')

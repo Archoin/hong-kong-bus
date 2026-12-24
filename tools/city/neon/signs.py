@@ -223,9 +223,15 @@ def loops_of(F):
     return [[[u/k-F.w/2, F.h/2-v/k] for u,v in c] for c in outlines(Image.fromarray((m*255).astype(np.uint8)))]
 def build(key, n, v=0):
     s = next(s for s in every() if s['id']==key.split('_')[0]); two = s['mount'] in ('blade','open','low'); info = {k:x for k,x in s.items() if k not in ('fn','cls')}; info.update(id=key, name=n, two=two)
+    if 'cls' in s:
+        from lightbox import depth
+        info['depth'] = .26 if s['mount'] == 'wall' else depth(s['w'], s['h'])
     kit.SWAP.clear(); kit.SWAP.update(swaps(s, v))
     for side, flip in (('f',1),('b',-1)) if two else (('f',1),):
         F = s.get('cls', Face)(s['w'], s['h'], flip, steps=s['steps'], cap=1024 if v else 2048); F.tint = sum(map(ord, key+n['zh'])); s['fn'](F, n); F.save(OUT/f"textures/{key}_{side}")
+        if flip == 1 and s.get('lit_sides'):
+            from lightbox import TINT, W
+            info['side_light'] = [round(float(x),3) for x in rgb(W)*TINT[F.tint%len(TINT)]*F.level*.85]      # the same white as the face, a little dimmer
         if flip == 1:
             info.update(fw=F.w, fh=F.h, sides=[[list(map(float,q)) for q in ring(g)] for g in F.solids], letters=loops_of(F) if hasattr(F,'letter_solid') else [])
             g = np.asarray(Image.open(OUT/f"textures/{key}_{side}_glow0.png").convert('RGB')).reshape(-1,3)/255 if 'cls' in s else F.glow[0].reshape(-1,3); lit = g[g.max(1)>.2]; info['light'] = [float(x) for x in lit.mean(0)]; info['lit_share'] = float(len(lit)/len(g))

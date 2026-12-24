@@ -20,6 +20,7 @@ import argparse, json, random
 from concurrent.futures import ProcessPoolExecutor
 import density as D
 from density import ROOT
+from lightbox import depth
 OUT = ROOT/'captures/neon_kit'
 STREETS = {
  'portland': dict(half=8.05, pave=3.1, length=100, fascia=(.70,.95), pillar=(.95,1.15), stairs=.4, clump=.93, columns=.62, low=(0,0,1,1,2), top=(10,21,15), reach=(.3,5.0,2.0), out=(1.8,5.2), size=(1.0,1.25), big=0, box=(6,40,16), neon=(.45,.65,.8)),
@@ -27,6 +28,19 @@ STREETS = {
 
 def stock(): return [r for f in ('signs','lights','road','more') if (OUT/f'{f}.json').exists() for r in json.loads((OUT/f'{f}.json').read_text())]
 def neon(r): return 'side' not in r
+def thicken(out, slots, by):
+    """Gives each lightbox its real depth without moving the layout. A deep box slides a little between its two
+    shops if it would touch a neighbour. If there is no room at all it gets thinner, down to .26 m."""
+    hang = [q for q in out if q['mount'] not in ('wall','stand')]; full = 0; boxes = [q for q in out if q['mount'] != 'wall' and not neon(by[q['id']])]
+    for q in boxes: q['d'] = .24 if q['mount'] != 'stand' else depth(q['w'], q['h'])
+    for q in sorted((q for q in boxes if q['mount'] != 'stand'), key=lambda q: -q['w']*q['h']):
+        s = min((s for s in slots if s['side']==q['side']), key=lambda s: abs(s['z']-q['z'])); want = depth(q['w'], q['h']); z0 = q['z']
+        near = [o for o in hang if o is not q and abs(o['x']-q['x']) < (o['w']+q['w'])/2 and abs(o['y']-q['y']) < (o['h']+q['h'])/2]
+        for d in [want]+[x/100 for x in range(int(want*100), 23, -2)]:
+            room = s['w']/2-d/2-.01; spots = [round(z0+i*.02*j,3) for i in range(30) for j in (1,-1)] if room > 0 else []
+            z = next((z for z in spots if abs(z-s['z']) <= room and all(abs(o['z']-z) >= (d+o.get('d',.26))/2+.05 for o in near)), None)
+            if z is not None: q['d'], q['z'] = d, z; full += d >= want-.03; break
+    return full, len(boxes)
 def street(name, seed, rows, start=6.0):
     C = STREETS[name]; half, pave, end = C['half'], C['pave'], start-C['length']; rng = random.Random(f'{name}/{seed}'); out, shops, slots, solid, used = [], [], [], [], {}
     hang = [r for r in rows if r['mount'] in ('blade','open')]; low = [r for r in rows if r['mount']=='low']; wall = [r for r in rows if r['mount']=='wall']; road = [r for r in hang if r['id'][0]=='R']; hang = [r for r in hang if r['id'][0]!='R']
@@ -78,7 +92,7 @@ def street(name, seed, rows, start=6.0):
             if not free: break
             zc = max(free)
             out.append(dict(id=r['id'],w=r['w'],h=r['h'],k=1,x=round(side*(half-pave+rng.uniform(.7,1.8)),3),y=round(r['h']/2+.3,3),z=zc,side=side,gap=0,mount='stand',state='on')); z = zc-rng.triangular(*C['box'])
-    return dict(street=name, seed=seed, half=half, pave=pave, length=C['length'], shops=shops, slots=slots, signs=out)
+    thicken(out, slots, {r['id']: r for r in rows}); return dict(street=name, seed=seed, half=half, pave=pave, length=C['length'], shops=shops, slots=slots, signs=out)
 def hanging(lay): return [q for q in lay['signs'] if q['mount'] not in ('wall','stand')]
 def outlines(lay): return [D.corners(s['x'],s['y'],s['z'],s['w'],s['h']) for s in hanging(lay)]
 def views(lay):

@@ -24,6 +24,9 @@ for r in rows+lights+road+more:
             g = np.asarray(Image.open(S.OUT/f"textures/{r['id']}_{side}_glow{i}.png").convert('RGB'))
             assert g.max() > (110 if 'side' in r else 200), (r['id'], side, 'dark')
             edge = np.concatenate([g[0], g[-1], g[:,0], g[:,-1]]); assert edge.max() < 90, (r['id'], side, 'tubes cut off at the edge', int(edge.max()))
+for r in lights+road+more:
+    if 'side' in r and r['mount'] != 'wall': assert .15 <= r['depth'] <= (.3 if r['w']*r['h'] <= 1 else .6), (r['id'], 'thickness', r['depth'])
+for r in lights+more: assert ('side_light' in r) == (r['id'][:3] in ('L07','L08')), (r['id'], 'glowing sides')
 # names: repeatable, unique, and never a real or chain name
 total = 0
 for seed in range(20):
@@ -39,11 +42,11 @@ for street in L.STREETS:
     lay = load(f'layout_{street}.json'); assert lay == json.loads(json.dumps(L.street(street, lay['seed'], L.stock()))), f'{street} is out of date: run layout.py'
     hang = L.hanging(lay); half = lay['half']; road_edge = half-lay['pave']
     for i, a in enumerate(hang):
-        inner = max(0, abs(a['x'])-a['w']/2) if a['x']*a['side'] > 0 else 0; low = a['y']-a['h']/2; z0, z1 = a['z']-.13, a['z']+.13
+        inner = max(0, abs(a['x'])-a['w']/2) if a['x']*a['side'] > 0 else 0; low = a['y']-a['h']/2; t = a.get('d',.26)/2; z0, z1 = a['z']-t, a['z']+t
         assert low >= (5.8 if inner < road_edge else 2.8)-.002, ('too low', a); assert abs(a['x'])+a['w']/2 <= half, ('through a wall', a)
         assert any(s['side']==a['side'] and s['z']-s['w']/2 <= z0 and z1 <= s['z']+s['w']/2 for s in lay['slots']), ('not between two shops', a)
         assert not any(s['side']==a['side'] and s['z1'] < z1 and z0 < s['z0'] for s in lay['shops']), ('in front of a shop board', a)
-        for b in hang[:i]: assert abs(a['x']-b['x']) >= (a['w']+b['w'])/2 or abs(a['y']-b['y']) >= (a['h']+b['h'])/2 or abs(a['z']-b['z']) >= .3, ('signs collide', a, b)
+        for b in hang[:i]: assert abs(a['x']-b['x']) >= (a['w']+b['w'])/2 or abs(a['y']-b['y']) >= (a['h']+b['h'])/2 or abs(a['z']-b['z']) >= (a.get('d',.26)+b.get('d',.26))/2+.04, ('signs collide', a, b)
     for side in (-1,1): f = [q['id'][:3] for q in lay['signs'] if q['mount']=='wall' and q['side']==side]; assert all(f[i] not in f[max(0,i-4):i] for i in range(len(f))), 'same shop board twice in a row'
     stands = [q for q in lay['signs'] if q['mount']=='stand']; assert len({(q['side'],q['z']) for q in stands}) == len(stands), 'two price boxes in one place'
     ph, vs = list(D.photos(street).values()), L.views(lay); mean = {k: sum(v[k] for v in vs)/len(vs) for k in ('cover','middle','overlap','hole')}

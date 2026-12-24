@@ -74,7 +74,25 @@ func bar(parent: Node3D, a: Vector3, b: Vector3, t := .055, c := Color("3b4247")
     o.basis = Basis.looking_at(d, Vector3.UP if absf(d.y) < .95 else Vector3.RIGHT)
     o.position = (a + b) / 2
 
-func sides(parent: Node3D, loops: Array, d: float, c: Color):
+func side_mat(s: Dictionary) -> Material:
+    # plastic sides, lit from inside like the face
+    if not s.has("side_light") or state == "dark": return flat(Color("f4f2ea") if s.has("side_light") else Color(s.get("side", "4b5257")))
+    var key: String = s.id + "_side"
+    if faces.has(key): return faces[key]
+    var m := StandardMaterial3D.new()
+    m.albedo_color = Color("f4f2ea")
+    m.roughness = .55
+    m.cull_mode = BaseMaterial3D.CULL_DISABLED
+    m.emission_enabled = true
+    m.emission = Color.BLACK
+    var im := Image.create(1, 1, false, Image.FORMAT_RGB8)
+    im.set_pixel(0, 0, Color(s.side_light[0], s.side_light[1], s.side_light[2]))
+    m.emission_texture = ImageTexture.create_from_image(im)
+    faces[key] = m
+    glow_mats.append([m, [m.emission_texture], true])
+    return m
+
+func sides(parent: Node3D, loops: Array, d: float, mat: Material):
     if loops.is_empty(): return
     var st := SurfaceTool.new()
     st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -86,7 +104,7 @@ func sides(parent: Node3D, loops: Array, d: float, c: Color):
             st.set_normal((b - a).cross(Vector3.BACK).normalized())
             var z := Vector3(0, 0, d / 2)
             for v in [a + z, b + z, b - z, a + z, b - z, a - z]: st.add_vertex(v)
-    add(parent, st.commit(), flat(c))
+    add(parent, st.commit(), mat)
 
 func canopy(parent: Node3D, s: Dictionary, r: float):
     # a quarter barrel: the picture is bent from the wall outward and down
@@ -109,9 +127,9 @@ func canopy(parent: Node3D, s: Dictionary, r: float):
     parent.add_child(arch)
     arch.position = Vector3(0, .62, r + .06)
     add(arch, quad(s.arch[0], s.arch[1]), face_mat(s.id + "_arch", 1), Vector3(0, 0, .07))
-    sides(arch, s.arch[2], .12, Color("40464a"))
+    sides(arch, s.arch[2], .12, flat(Color("40464a")))
 
-func make(id: String, arms := true, gap := .75) -> Node3D:
+func make(id: String, arms := true, gap := .75, deep := 0.0) -> Node3D:
     var s: Dictionary = signs[id]
     var top := Node3D.new()
     top.name = id
@@ -122,11 +140,11 @@ func make(id: String, arms := true, gap := .75) -> Node3D:
     var open: bool = s.mount == "open"
     var d: float = .13 if open else DEPTH
     if s.mount == "wall": d = .14
-    if s.has("side"): d = .26
+    if s.has("side"): d = deep if deep > 0 else float(s.depth)     # lightbox.py works out the depth from the size
     add(top, quad(s.fw, s.fh), face_mat(id + "_f", int(s.steps)), Vector3(0, 0, d / 2 + .004))
     if s.two: add(top, quad(s.fw, s.fh), face_mat(id + "_b", int(s.steps)), Vector3(0, 0, -d / 2 - .004), 180)
-    sides(top, s.sides, d, Color(s.get("side", "4b5257")))
-    sides(top, s.letters, d, Color("7c2a20"))
+    sides(top, s.sides, d, side_mat(s))
+    sides(top, s.letters, d, flat(Color("7c2a20")))
     var w: float = s.w / 2
     var h: float = s.h / 2
     if arms and s.mount in ["blade", "low"]:
@@ -479,7 +497,7 @@ func town(name: String):
             for x in [-q.w / 2, 0.0, q.w / 2]: bar(st, Vector3(q.x + x, q.y - q.h / 2, q.z), Vector3(q.x + x, q.y + q.h / 2, q.z), .05)
         else:
             state = q.state
-            var top := make(q.id, false)
+            var top := make(q.id, false, .75, q.get("d", 0.0))
             state = "on"
             root.remove_child(top)
             st.add_child(top)
