@@ -44,9 +44,9 @@ def front(r, y): return r(y)[1]
 def camera(m, p, r, w, top):
     y = w+(top-w)*.5; z = front(r, y); box(m, (0, y, z+.075), (.085, .055, .035), '#26272c', .25); m.tube([(0, y, z+.1), (0, y, z+.16)], .038, '#3a3c44', 14); m.blob((0, y, z+.158), (.036, .036, .008), '#6f93b8', seg=14, rings=6)
     for k in (-1, 1): m.tube([(k*.075, y+.04, z+.06), (k*.085, y+(top-y)*.5, front(r, y+(top-y)*.5)+.05), (k*.075, top-.02, front(r, top-.02)+.02)], .008, '#26272c', 6)
-def backpack(m, p, r, w, top, col, s, trim=None, straps=True):
+def backpack(m, p, r, w, top, col, s, trim=None):
+    # no straps on the front: the owner's choice, 24 December 2026
     y = (w+top)/2+.01; m.blob((0, y, -r(y)[1]-s[2]*.7), s, col, .45, 18, 12); m.blob((0, y-s[1]*.3, -r(y)[1]-s[2]*1.55), (s[0]*.68, s[1]*.42, s[2]*.4), trim or dark(col, .2), .5, 14, 8)
-    for k in (-1, 1) if straps else (): m.tube([(k*.07, h, front(r, h)+.012) for h in np.linspace(top-.03, w+.05, 7)], .016, trim or dark(col, .2), 6)
 def tote(m, p, r, w, top, col, k=1, s=(.035, .15, .13)):
     y = w-.06; x = k*(r(y)[0]+s[0]+.012); box(m, (x, y, .02), s, col, .3); m.tube([(x, y+s[1]*.9, .02-s[2]*.6), (k*r(top-.1)[0]*.9, top-.08, .0), (x, y+s[1]*.9, .02+s[2]*.6)], .012, dark(col, .12), 6)
 def held_box(m, p, r, w, top): y = w+.1; carton(m, 0, y, front(r, y)+.17, (.21, .14, .15), '#c99a62', '#6b3f94')
@@ -128,8 +128,9 @@ NEW = [
 ALL = [dict(p, photo=dict(office=['queue'], aunt=['terminus'], student=['uniform'], builder=['builders', 'helmets'], hiker=['terminus'], shopper=['queue'])[p['id']]) for p in PEOPLE]+NEW
 FIRST_HATS = dict(builder=on(lambda m, p, c, R: helmet(m, c, R, '#f7f5ec')), hiker=on(lambda m, p, c, R: dome(m, c, R, '#c8372d', 'peak')))
 ALL = [p if p in NEW else dict(p, cut='own', wear=FIRST_HATS.get(p['id'], on()), h=p['h']-(.05 if p['id'] == 'aunt' else 0)) for p in ALL]
-# the owner wants no straps on the front of the teenagers, so their bag is drawn here
-ALL = [dict(p, item='', carry=lambda m, p, r, w, top: backpack(m, p, r, w, top, '#20305a', (.15, .19, .085), straps=False)) if p['id'] == 'student' else p for p in ALL]
+# the bags of the first six have straps in people.py, so they are drawn here without
+def big_pack(m, p, r, w, top): backpack(m, p, r, w, top, '#d9d23a', (.19, .27, .12)); m.blob((0, (w+top)/2+.34, -r((w+top)/2+.3)[1]-.07), (.2, .06, .06), '#3f7f4a', .8, 14, 8)
+ALL = [dict(p, item='', carry=lambda m, p, r, w, top: backpack(m, p, r, w, top, '#20305a', (.15, .19, .085))) if p['id'] == 'student' else dict(p, item='', carry=big_pack) if p['id'] == 'hiker' else p for p in ALL]
 HATS = ['builder', 'hiker', 'cleaner', 'grandpa', 'visor']      # these use the flat version of a hairstyle, which fits under a hat
 # which hair sets a kind draws from. Everybody else: men and women as in the census (hair.py, MEN_SHARE), whatever the job
 HAIR_OF = dict(aunt=['older_woman'], grandpa=['older_man'], cleaner=['older_man', 'older_woman'], visor=['woman'], suitman=['man'], suitwoman=['woman'], student=['teen_boy', 'teen_girl'], kinder=['boy', 'girl'], pupil=['girl'])
