@@ -161,7 +161,7 @@ func shots():
         root.get_node("street").visible = false
         var rng := RandomNumberGenerator.new()
         rng.seed = 3
-        for part in 2:
+        for part in ceili(kinds.new.size() / 6.0):
             stage(1600, 560, .8, 6.4)
             var row: Array = kinds.new.slice(part * 6, part * 6 + 6)
             for i in row.size(): one(row[i], pick(rng), style(rng, row[i]), Vector3((i - (row.size() - 1) / 2.0) * 1.12, 0, 0), 28)
