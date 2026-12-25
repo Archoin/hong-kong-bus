@@ -1,0 +1,20 @@
+{
+ "about": "Towers whose lower storeys the survey leaves out: nothing stands below them, so they would float. build_shells.load() carries their walls down to the ground on the tower's own outline. That is a guess: replace it when a source for the real podium is found.",
+ "buildings": {
+  "B338071621101063C0": {
+   "block": "block_1_1",
+   "starts_m_up": 14,
+   "evidence": "Photos of the street beside it show a closed row of buildings down to the pavement; the podium's own outline is not known."
+  },
+  "B348211567301063C0": {
+   "block": "block_11_6",
+   "starts_m_up": 9,
+   "evidence": "None yet."
+  },
+  "B357761576601063C0": {
+   "block": "block_21_5",
+   "starts_m_up": 47,
+   "evidence": "None yet. The convention centre's main hall beside it has no survey model either (docs/CITY_BLOCK_GUIDELINE.md)."
+  }
+ }
+}

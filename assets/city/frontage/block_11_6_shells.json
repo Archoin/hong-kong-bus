@@ -11,21 +11,22 @@
    "style": "punched",
    "wall": "#b7b9b4",
    "colour_evidence": null,
-   "base": 14.404,
+   "base": 3.996,
    "top": 120.815,
    "main_roof": 113.097,
    "ground_min": 4.335,
    "ground_max": 5.511,
-   "on_podium": true,
-   "storeys": 33,
-   "storey_h": 2.99,
-   "windows": 1344,
+   "on_podium": false,
+   "storeys": 35,
+   "storey_h": 3.03,
+   "windows": 1383,
    "survey_tris": 1460
   }
  ],
  "triangles": {
-  "ShellRoof": 435,
-  "ShellWall": 1363,
+  "ShellGround": 12,
+  "ShellRoof": 416,
+  "ShellWall": 1359,
   "ShellWindow_punched": 368
  }
 }

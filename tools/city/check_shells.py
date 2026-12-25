@@ -602,6 +602,12 @@ def main(block, out=None):
     for k in np.where(ours)[0]:
         ours[k] = surface_distance(P_sh[k], S_T) > 0.05
     who = [ids[k] for k in owner.nearest(shapely.points(P_sh[:, [0, 2]]))] if len(P_sh) else []
+    hangs = {}
+    for k in np.where(ours)[0]:                                # the underside of a part the survey itself lets hang there
+        y = round(P_sh[k][1] + 0.3, 1)
+        if y not in hangs:
+            hangs[y] = shapely.union_all([B.slice_at(B.load(r)[0], y + d) for d in (0, 0.6, 1.2) for r in man["buildings"] if fps[r["id"]].distance(shapely.Point(P_sh[k][[0, 2]])) < 20]).buffer(0.1)
+        ours[k] = not hangs[y].contains(shapely.Point(P_sh[k][[0, 2]]))
     area_ours = float(W_sh[ours].sum())
     if DEBUG:
         for k in np.where(ours)[0][::max(1, int(ours.sum()) // 25)]:
@@ -891,7 +897,18 @@ def main(block, out=None):
     upside = sorted({c["building"] for c in col if c["y1"] <= c["y0"]})
     rep.line(not upside and {c["building"] for c in col} == set(ids), "every building has collision, and no piece is upside down", f"upside down: {upside or 'none'}")
 
-    # 7. Budgets.
+    # 7. No empty shells: nobody sees into a building, and every building stands on something.
+    import watertight
+    seen = watertight.holes(block, allT, gf)
+    rep.line(not seen, f"watertight: nowhere more than {watertight.LEAST} m2 of a wall's inside in sight",
+             "; ".join(f"{i} {a} m2 (looking to azimuth {v[0]}, elevation {v[1]}, near {p})" for i, (a, v, p) in sorted(seen.items(), key=lambda e: -e[1][0])) or "none")
+    loose = {}
+    for r in man["buildings"]:
+        if facts[r["id"]]["on_podium"] and nb.held(r["id"]) < B.HELD:
+            loose[r["id"]] = f"{facts[r['id']]['base'] - facts[r['id']]['ground_max']:.0f} m up"
+    rep.line(not loose, "no building floats", f"nothing below (a case for missing_podiums.json?): {loose or 'none'}")
+
+    # 8. Budgets.
     tris = sum(len(v[2]) for v in glb.values())
     size = glb_path.stat().st_size
     surveyed = sum(len(B.load(r, lettered=True)[0]) for r in man["buildings"])
