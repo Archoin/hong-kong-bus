@@ -1,7 +1,14 @@
 """Build and render 12 original, trademark-safe Hong Kong 3D vehicle mocks in Blender 5.2 LTS.
 
 Run:
-  /Applications/Blender.app/Contents/MacOS/Blender --background --python tools/vehicles/build_vehicle_mocks.py
+  blender --background --python tools/vehicles/build_vehicle_mocks.py
+
+Optional environment overrides for fast iteration:
+  VEHICLE_ONLY=m1,k1,b3,t2   Build & render only selected variant IDs (skips lineup/blend save)
+  SKIP_EXISTING=1            Skip re-rendering As-Is repo vehicles
+  RENDER_SAMPLES=16          Override EEVEE TAA sample count (default 32)
+  RENDER_RES=768x480         Override WxH render resolution (default 1024x640)
+  SKIP_NIGHT=1               Skip night pass during quick geometry checks
 
 Outputs under captures/vehicle_design/:
   - renders/current_*.png          As-Is renders of existing minibus.glb and traffic.glb
@@ -18,6 +25,7 @@ Outputs under captures/vehicle_design/:
 import base64
 import json
 import math
+import os
 import struct
 from pathlib import Path
 
@@ -83,6 +91,7 @@ def make_mat(name, hexcol, rough=0.28, metal=0.05, coat=0.0, emit_day=0.0, emit_
         NIGHT_EMISSIVES.append((m, emit_day, emit_night, ec))
     m["web_hex"] = hexcol
     m["web_emit"] = 1 if emit_night > 0.6 else 0
+    m["web_skip"] = 0
     MAT_CACHE[name] = m
     return m
 
@@ -101,7 +110,6 @@ def make_cabin_glass_mat(name, hexcol="#13222c", night_strength=1.45, warm_hex="
     cw = bs.inputs.get("Coat Weight")
     if cw:
         cw.default_value = 1.0
-    # Use world/object Z gradient + fresnel so night bus windows glow softly at ceiling like real HK buses!
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
@@ -116,11 +124,12 @@ def make_cabin_glass_mat(name, hexcol="#13222c", night_strength=1.45, warm_hex="
     NIGHT_EMISSIVES.append((m, 0.0, night_strength, None))
     m["web_hex"] = hexcol
     m["web_emit"] = 0
+    m["web_skip"] = 0
     MAT_CACHE[name] = m
     return m
 
 
-def make_decal_mat(name, img_path, rough=0.30, emit_day=0.0, emit_night=0.0, fallback_hex="#e6e6e6"):
+def make_decal_mat(name, img_path, rough=0.28, emit_day=0.0, emit_night=0.0, fallback_hex="#e6e6e6", alpha=False):
     if name in MAT_CACHE:
         return MAT_CACHE[name]
     m = bpy.data.materials.new(name)
@@ -138,12 +147,23 @@ def make_decal_mat(name, img_path, rough=0.30, emit_day=0.0, emit_night=0.0, fal
     nt.links.new(tex.outputs["Color"], bs.inputs["Base Color"])
     bs.inputs["Roughness"].default_value = rough
     bs.inputs["Metallic"].default_value = 0.0
+    if alpha:
+        nt.links.new(tex.outputs["Alpha"], bs.inputs["Alpha"])
+        spec = bs.inputs.get("Specular IOR Level")
+        if spec:
+            spec.default_value = 0.0
+        bs.inputs["Roughness"].default_value = 0.75
+        if hasattr(m, "surface_render_method"):
+            m.surface_render_method = "BLENDED"
+        if hasattr(m, "use_transparent_shadow"):
+            m.use_transparent_shadow = True
     if emit_day > 0 or emit_night > 0:
         nt.links.new(tex.outputs["Color"], bs.inputs["Emission Color"])
         bs.inputs["Emission Strength"].default_value = emit_day
         NIGHT_EMISSIVES.append((m, emit_day, emit_night, None))
     m["web_hex"] = fallback_hex
     m["web_emit"] = 1 if emit_night > 0.6 else 0
+    m["web_skip"] = 1 if alpha else 0
     MAT_CACHE[name] = m
     return m
 
@@ -165,8 +185,6 @@ def shared_mats():
         "amber": make_mat("AmberSignal", "#f08a14", rough=0.14, metal=0.05, emit_day=0.25, emit_night=2.8, emit_hex="#ff9a1c"),
         "white_lamp": make_mat("ReverseLamp", "#eef0ec", rough=0.14, metal=0.05, emit_day=0.15, emit_night=1.2),
         "rail_yellow": make_mat("GrabRail", "#f0ba22", rough=0.30, metal=0.15),
-        "pineapple": make_mat("LuckyPineapple", "#f0a224", rough=0.42, metal=0.0),
-        "leaf": make_mat("PineappleLeaf", "#2d7c46", rough=0.55, metal=0.0),
         "white_roof": make_mat("WhiteRoof", "#eceee8", rough=0.26, metal=0.05, coat=0.72),
         "silver_roof": make_mat("SilverRoof", "#c7ced4", rough=0.24, metal=0.48, coat=0.78),
         "wheel_well": make_mat("WheelWell", "#0e1013", rough=0.92, metal=0.0),
@@ -174,7 +192,96 @@ def shared_mats():
 
 
 # ---------------------------------------------------------------------------
-# Sculptural Geometry Builder (Bmesh lofts, beveled panels, wheels, UV decals)
+# Conformal Hull Profile & Bilinear Surface Helpers
+# ---------------------------------------------------------------------------
+def bilerp(bl, br, tr, tl, u, v):
+    """Bilinear interpolation on quad (bl, br, tr, tl) for u in [0,1] (L->R), v in [0,1] (B->T)."""
+    bot = bl.lerp(br, u)
+    top = tl.lerp(tr, u)
+    return bot.lerp(top, v)
+
+
+def face_normal(bl, br, tr, tl):
+    """Outward unit normal for counter-clockwise quad (bl, br, tr, tl)."""
+    n = (br - bl).cross(tl - bl)
+    if n.length < 1e-8:
+        n = (tr - br).cross(tl - tr)
+    return n.normalized()
+
+
+class HullProfile:
+    """Exact piecewise-linear sampler for a lofted vehicle hull station list.
+
+    Guarantees that every livery band, lower skirt, waist stripe, door panel, and
+    window surround conforms to the hull's exact tapered nose/tail and side tumblehome
+    with zero overhanging corners or unaligned steps.
+    """
+
+    def __init__(self, stations):
+        self.stations = stations
+        self.y_min = stations[0][0]
+        self.y_max = stations[-1][0]
+
+    def eval_pts(self, y):
+        if y <= self.stations[0][0]:
+            return list(self.stations[0][1])
+        if y >= self.stations[-1][0]:
+            return list(self.stations[-1][1])
+        for i in range(len(self.stations) - 1):
+            y0, p0 = self.stations[i]
+            y1, p1 = self.stations[i + 1]
+            if y0 <= y <= y1:
+                t = 0.0 if abs(y1 - y0) < 1e-8 else (y - y0) / (y1 - y0)
+                return [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(p0, p1)]
+        return list(self.stations[-1][1])
+
+    def x_at(self, y, z):
+        """Return exact outer half-width x >= 0 on the side flank at (y, z)."""
+        pts = self.eval_pts(y)
+        side = pts[1:-1] if len(pts) > 2 else pts
+        if z <= side[0][1]:
+            return side[0][0]
+        if z >= side[-1][1]:
+            return side[-1][0]
+        for i in range(len(side) - 1):
+            x0, z0 = side[i]
+            x1, z1 = side[i + 1]
+            if z0 <= z <= z1:
+                if abs(z1 - z0) < 1e-8:
+                    return max(x0, x1)
+                t = (z - z0) / (z1 - z0)
+                return x0 + (x1 - x0) * t
+        return side[-1][0]
+
+    def y_samples(self, y0, y1):
+        ys = [y0]
+        for sy, _ in self.stations:
+            if y0 + 1e-4 < sy < y1 - 1e-4:
+                ys.append(sy)
+        ys.append(y1)
+        return ys
+
+    def band_stations(self, y0, y1, z_bot, z_top, x_off=0.006, z_mids=(), wrap_front=False, wrap_rear=False):
+        """Slice a watertight conformal loft station list from this hull between [y0, y1] and [z_bot, z_top]."""
+        zs = [z_bot] + [zm for zm in z_mids if z_bot + 1e-4 < zm < z_top - 1e-4] + [z_top]
+        ys = self.y_samples(y0, y1)
+        out = []
+        for idx, y in enumerate(ys):
+            y_emit = y
+            if idx == 0 and wrap_rear and y <= self.y_min + 1e-3:
+                y_emit = y - x_off
+            elif idx == len(ys) - 1 and wrap_front and y >= self.y_max - 1e-3:
+                y_emit = y + x_off
+            half = [(0.0, zs[0])]
+            for z in zs:
+                half.append((self.x_at(y, z) + x_off, z))
+            half.append((0.0, zs[-1]))
+            out.append((y_emit, half))
+        return out
+
+
+# ---------------------------------------------------------------------------
+# Sculptural Geometry Builder (Bmesh lofts, conformal bands, panels, decals)
 # ---------------------------------------------------------------------------
 class VehicleBuilder:
     """Coordinate system: +Y forward, -X left (HK nearside/curb), +X right (driver), +Z up."""
@@ -251,6 +358,97 @@ class VehicleBuilder:
         obj = bpy.data.objects.new(name, me)
         return self._link(obj, mat, bevel=bevel, segs=segs, smooth=smooth)
 
+    def conformal_wrap(self, mat, profile, y0, y1, z_bot, z_top, x_off=0.006, z_mids=(),
+                       wrap_front=True, wrap_rear=True, bevel=0.006, name="ConformalWrap"):
+        """Wrap a closed conformal livery/skirt/band seamlessly around a HullProfile."""
+        st = profile.band_stations(y0, y1, z_bot, z_top, x_off=x_off, z_mids=z_mids,
+                                   wrap_front=wrap_front, wrap_rear=wrap_rear)
+        return self.loft(mat, st, bevel=bevel, name=name)
+
+    def conformal_side_strip(self, mat, profile, side, y0, y1, z_bot, z_top, x_off=0.006,
+                             inset=0.014, z_mids=(), bevel=0.0, name="SideStrip"):
+        """Build a watertight conformal strip hugging one side (side=-1 or +1) of a HullProfile."""
+        ys = profile.y_samples(y0, y1)
+        zs = [z_bot] + [zm for zm in z_mids if z_bot + 1e-4 < zm < z_top - 1e-4] + [z_top]
+        bm = bmesh.new()
+        rings = []
+        for y in ys:
+            ring = []
+            # Outer profile bottom -> top, then inner profile top -> bottom
+            for z in zs:
+                ring.append(bm.verts.new((side * (profile.x_at(y, z) + x_off), y, z)))
+            for z in reversed(zs):
+                ring.append(bm.verts.new((side * max(0.0, profile.x_at(y, z) - inset), y, z)))
+            rings.append(ring)
+        n = len(rings[0])
+        for i in range(len(rings) - 1):
+            r0, r1 = rings[i], rings[i + 1]
+            for j in range(n):
+                jn = (j + 1) % n
+                bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        obj = bpy.data.objects.new(name, me)
+        return self._link(obj, mat, bevel=bevel)
+
+    def surface_panel(self, mat, p00, p10, p11, p01, proud=0.005, thickness=0.012, bevel=0.0, name="SurfacePanel"):
+        """Place a watertight thin solid panel flush on the plane of quad (p00, p10, p11, p01)."""
+        p00, p10, p11, p01 = Vector(p00), Vector(p10), Vector(p11), Vector(p01)
+        n = face_normal(p00, p10, p11, p01)
+        front = [p + n * proud for p in (p00, p10, p11, p01)]
+        back = [p + n * (proud - thickness) for p in (p00, p10, p11, p01)]
+        bm = bmesh.new()
+        fv = [bm.verts.new(p) for p in front]
+        bv = [bm.verts.new(p) for p in back]
+        bm.faces.new(fv)
+        bm.faces.new(list(reversed(bv)))
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm.faces.new((bv[j], bv[jn], fv[jn], fv[j]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        obj = bpy.data.objects.new(name, me)
+        return self._link(obj, mat, bevel=bevel)
+
+    def face_inset_panel(self, mat, bl, br, tr, tl, u0, u1, v0, v1, proud=0.005, thickness=0.012, bevel=0.0, name="InsetPanel"):
+        """Place a surface panel directly on sub-rectangle [u0,u1]x[v0,v1] of quad (bl, br, tr, tl)."""
+        p00 = bilerp(bl, br, tr, tl, u0, v0)
+        p10 = bilerp(bl, br, tr, tl, u1, v0)
+        p11 = bilerp(bl, br, tr, tl, u1, v1)
+        p01 = bilerp(bl, br, tr, tl, u0, v1)
+        return self.surface_panel(mat, p00, p10, p11, p01, proud=proud, thickness=thickness, bevel=bevel, name=name)
+
+    def surface_decal(self, mat, p00, p10, p11, p01, proud=0.006, flip_u=False, name="SurfaceDecal"):
+        """Place a UV-mapped decal quad parallel to and proud of arbitrary 3D quad (p00, p10, p11, p01)."""
+        p00, p10, p11, p01 = Vector(p00), Vector(p10), Vector(p11), Vector(p01)
+        n = face_normal(p00, p10, p11, p01)
+        pts = [tuple(p + n * proud) for p in (p00, p10, p11, p01)]
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(pts, [], [(0, 1, 2, 3)])
+        me.update()
+        uv_layer = me.uv_layers.new(name="UVMap")
+        uv_layer.active = True
+        uv_layer.active_render = True
+        uvs = [(1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0)] if flip_u else [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
+        for i, uv in enumerate(uvs):
+            uv_layer.data[i].uv = uv
+        obj = bpy.data.objects.new(name, me)
+        return self._link(obj, mat)
+
+    def face_decal(self, mat, bl, br, tr, tl, u0, u1, v0, v1, proud=0.008, flip_u=False, name="FaceDecal"):
+        """Place a UV-mapped decal on sub-rectangle [u0,u1]x[v0,v1] of quad (bl, br, tr, tl)."""
+        p00 = bilerp(bl, br, tr, tl, u0, v0)
+        p10 = bilerp(bl, br, tr, tl, u1, v0)
+        p11 = bilerp(bl, br, tr, tl, u1, v1)
+        p01 = bilerp(bl, br, tr, tl, u0, v1)
+        return self.surface_decal(mat, p00, p10, p11, p01, proud=proud, flip_u=flip_u, name=name)
+
     def cyl_x(self, mat, cx, cy, cz, r, width, segs=24, bevel=0.0, name="Cyl"):
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=segs, radius1=r, radius2=r, depth=width)
@@ -264,25 +462,27 @@ class VehicleBuilder:
 
     def wheel(self, mats, side, x_outer, y, r, width, spoke_count=5):
         cx = x_outer - side * (width * 0.44)
+        tire_outer = cx + side * (width * 0.50)
         self.cyl_x(mats["rubber"], cx, y, r, r, width, segs=24, bevel=min(0.025, r * 0.06), name="Tire")
-        rim_x = x_outer + side * 0.012
-        self.cyl_x(mats["alloy"], rim_x - side * 0.02, y, r, r * 0.64, 0.055, segs=20, bevel=0.008, name="Rim")
-        self.cyl_x(mats["trim"], rim_x + side * 0.004, y, r, r * 0.48, 0.026, segs=18, name="RimInner")
+        # Alloy rim sits cleanly proud of the tire sidewall regardless of tire width!
+        rim_face = tire_outer + side * 0.004
+        self.cyl_x(mats["alloy"], rim_face - side * 0.024, y, r, r * 0.64, 0.052, segs=20, bevel=0.007, name="Rim")
+        self.cyl_x(mats["trim"], rim_face - side * 0.008, y, r, r * 0.49, 0.026, segs=18, name="RimInner")
         for k in range(spoke_count):
             ang = 2 * math.pi * k / spoke_count
             sy = y + math.cos(ang) * r * 0.27
             sz = r + math.sin(ang) * r * 0.27
-            self.box(mats["alloy"], rim_x + side * 0.012, sy, sz, 0.022, r * 0.44, r * 0.11, rot=(ang, 0, 0), name="Spoke")
-        self.cyl_x(mats["chrome"], rim_x + side * 0.018, y, r, r * 0.16, 0.028, segs=14, name="Hub")
-        # Dark wheel well housing + subtle dark fender arch lip
-        self.cyl_x(mats["wheel_well"], cx - side * 0.05, y, r + 0.02, r * 1.07, width * 1.12, segs=18, name="Well")
+            self.box(mats["alloy"], rim_face + side * 0.002, sy, sz, 0.020, r * 0.44, r * 0.11, rot=(ang, 0, 0), name="Spoke")
+        self.cyl_x(mats["chrome"], rim_face + side * 0.006, y, r, r * 0.16, 0.024, segs=14, name="Hub")
+        # Wheel well bottom stays strictly above z = 0 so z_min == 0.000
+        self.cyl_x(mats["wheel_well"], cx - side * 0.05, y, r + r * 0.08, r * 1.06, width * 1.12, segs=18, name="Well")
 
     def wheel_pair(self, mats, half_w, y, r, width, spoke_count=5):
         for s in (-1, 1):
             self.wheel(mats, s, s * (half_w - 0.008), y, r, width, spoke_count=spoke_count)
 
     def decal(self, mat, center, normal_axis, u_len, v_len, flip_u=False, name="Decal"):
-        """UV-mapped planar decal quad with explicit UVMap written directly onto Mesh.uv_layers."""
+        """Axis-aligned UV-mapped planar decal quad."""
         cx, cy, cz = center
         hu, hv = u_len / 2.0, v_len / 2.0
         if normal_axis == "+Y":
@@ -290,10 +490,8 @@ class VehicleBuilder:
         elif normal_axis == "-Y":
             pts = [(cx - hu, cy, cz - hv), (cx + hu, cy, cz - hv), (cx + hu, cy, cz + hv), (cx - hu, cy, cz + hv)]
         elif normal_axis == "-X":
-            # Looking at left (nearside) face from -X toward +X: viewer's left is +Y (front), viewer's right is -Y (rear)
             pts = [(cx, cy + hu, cz - hv), (cx, cy - hu, cz - hv), (cx, cy - hu, cz + hv), (cx, cy + hu, cz + hv)]
         elif normal_axis == "+X":
-            # Looking at right (offside) face from +X toward -X: viewer's left is -Y (rear), viewer's right is +Y (front)
             pts = [(cx, cy - hu, cz - hv), (cx, cy + hu, cz - hv), (cx, cy + hu, cz + hv), (cx, cy - hu, cz + hv)]
         else:
             pts = [(cx - hu, cy - hv, cz), (cx + hu, cy - hv, cz), (cx + hu, cy + hv, cz), (cx - hu, cy + hv, cz)]
@@ -306,20 +504,6 @@ class VehicleBuilder:
         uv_layer.active_render = True
         uvs = [(1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0)] if flip_u else [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]
         for i, uv in enumerate(uvs):
-            uv_layer.data[i].uv = uv
-        obj = bpy.data.objects.new(name, me)
-        return self._link(obj, mat)
-
-    def decal_tilted_front(self, mat, cx, y_bot, z_bot, y_top, z_top, width, name="DecalFront"):
-        hu = width / 2.0
-        pts = [(cx + hu, y_bot, z_bot), (cx - hu, y_bot, z_bot), (cx - hu, y_top, z_top), (cx + hu, y_top, z_top)]
-        me = bpy.data.meshes.new(name)
-        me.from_pydata(pts, [], [(0, 1, 2, 3)])
-        me.update()
-        uv_layer = me.uv_layers.new(name="UVMap")
-        uv_layer.active = True
-        uv_layer.active_render = True
-        for i, uv in enumerate([(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
             uv_layer.data[i].uv = uv
         obj = bpy.data.objects.new(name, me)
         return self._link(obj, mat)
@@ -358,20 +542,20 @@ def build_minibus(col, variant, mats):
         roof_m = make_mat("M1_Red", "#bd1c24", rough=0.22, coat=0.88)
         bumper_m = make_mat("M1_Bumper", "#dfd1a0", rough=0.30, coat=0.55)
         dest_m = make_decal_mat("M1_Dest", DECALS / "dest_m1.png", emit_day=0.60, emit_night=2.8, fallback_hex="#18302c")
-        cant_m = make_decal_mat("M1_Cant", DECALS / "cantrail_red.png", fallback_hex="#bd1c24")
+        cant_m = make_decal_mat("M1_Cant", DECALS / "cantrail_red.png", fallback_hex="#bd1c24", alpha=True)
         fare_m = make_decal_mat("M1_Fare", DECALS / "fare_m1.png", emit_day=0.15, emit_night=1.1, fallback_hex="#f4ecc8")
         pf_m = make_decal_mat("M1_PF", DECALS / "plate_m1_f.png", fallback_hex="#f0f0e8")
         pr_m = make_decal_mat("M1_PR", DECALS / "plate_m1_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
         badge_m = make_decal_mat("M1_Badge", DECALS / "badge_kapozen.png", fallback_hex="#242830")
     elif variant == "m2":
-        # Chunky Tilt-Shift Retro Hero (6.24m x 2.24m x 2.74m roof, chrome bumper, twin round lamps!)
+        # Chunky Tilt-Shift Retro Hero (6.24m x 2.24m x 2.74m roof, chrome bumper, twin round lamps)
         L, W, H_belt, H_roof = 6.24, 2.24, 1.48, 2.74
         r_wheel, w_wheel, axles = 0.39, 0.27, [-1.68, 1.72]
         body_m = make_mat("M2_Cream", "#f4dc94", rough=0.20, coat=0.92)
         roof_m = make_mat("M2_Red", "#cc222a", rough=0.18, coat=0.92)
         bumper_m = mats["chrome"]
         dest_m = make_decal_mat("M2_Dest", DECALS / "dest_m2.png", emit_day=0.65, emit_night=3.0, fallback_hex="#f4f0e0")
-        cant_m = make_decal_mat("M2_Cant", DECALS / "cantrail_red.png", fallback_hex="#cc222a")
+        cant_m = make_decal_mat("M2_Cant", DECALS / "cantrail_red.png", fallback_hex="#cc222a", alpha=True)
         fare_m = make_decal_mat("M2_Fare", DECALS / "fare_m2.png", emit_day=0.15, emit_night=1.1, fallback_hex="#f4ecc8")
         pf_m = make_decal_mat("M2_PF", DECALS / "plate_m2_f.png", fallback_hex="#f0f0e8")
         pr_m = make_decal_mat("M2_PR", DECALS / "plate_m2_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
@@ -385,7 +569,7 @@ def build_minibus(col, variant, mats):
         ev_accent = make_mat("M3_Mint", "#54d68c", rough=0.24, coat=0.72)
         bumper_m = mats["bumper_dark"]
         dest_m = make_decal_mat("M3_Dest", DECALS / "dest_m3.png", emit_day=0.80, emit_night=3.4, fallback_hex="#14181a")
-        cant_m = make_decal_mat("M3_Cant", DECALS / "cantrail_green.png", fallback_hex="#137e50")
+        cant_m = make_decal_mat("M3_Cant", DECALS / "cantrail_green.png", fallback_hex="#137e50", alpha=True)
         fare_m = make_decal_mat("M3_Fare", DECALS / "fare_m3.png", emit_day=0.15, emit_night=1.1, fallback_hex="#f4ecc8")
         pf_m = make_decal_mat("M3_PF", DECALS / "plate_m3_f.png", fallback_hex="#f0f0e8")
         pr_m = make_decal_mat("M3_PR", DECALS / "plate_m3_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
@@ -394,151 +578,327 @@ def build_minibus(col, variant, mats):
     hw = W / 2.0
     hl = L / 2.0
     z0 = 0.36 if variant != "m3" else 0.30
-    nose_slope = 0.38 if variant == "m3" else (0.20 if variant == "m2" else 0.16)
+    h_cant = H_roof - (0.34 if variant == "m2" else 0.30)
+    nose_rake = 0.30 if variant == "m3" else (0.18 if variant == "m2" else 0.16)
+    rear_rake = 0.06
 
+    # Shared side-flank straight span (exact match across LowerHull, UpperCab, RoofCap!)
+    y_back_st = -hl + 0.18
+    y_front_st = hl - 0.36
+    hw_belt_f = hw * 0.91
+    hw_belt_r = hw * 0.95
+    hw_cant = hw * 0.91
+    hw_cant_f = hw * 0.85
+    hw_cant_r = hw * 0.88
+    roof_front = hl - nose_rake
+    roof_rear = -hl + rear_rake
+
+    # 1. Lower Hull (z0 -> H_belt)
     lower_stations = [
-        (-hl, [(0.0, z0 + 0.06), (hw * 0.94, z0 + 0.06), (hw * 0.99, z0 + 0.26), (hw * 0.98, H_belt), (0.0, H_belt)]),
-        (-hl + 0.16, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
-        (hl - 0.38, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
-        (hl - 0.06, [(0.0, z0 + 0.02), (hw * 0.94, z0 + 0.02), (hw * 0.97, z0 + 0.28), (hw * 0.93, H_belt), (0.0, H_belt)]),
-        (hl, [(0.0, z0 + 0.08), (hw * 0.85, z0 + 0.08), (hw * 0.89, z0 + 0.32), (hw * 0.85, H_belt - 0.03), (0.0, H_belt - 0.03)]),
+        (-hl, [(0.0, z0 + 0.05), (hw * 0.93, z0 + 0.05), (hw_belt_r, z0 + 0.26), (hw_belt_r, H_belt), (0.0, H_belt)]),
+        (y_back_st, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
+        (y_front_st, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
+        (hl - 0.08, [(0.0, z0 + 0.02), (hw * 0.93, z0 + 0.02), (hw * 0.96, z0 + 0.28), (hw * 0.95, H_belt), (0.0, H_belt)]),
+        (hl, [(0.0, z0 + 0.06), (hw * 0.88, z0 + 0.06), (hw_belt_f, z0 + 0.30), (hw_belt_f, H_belt), (0.0, H_belt)]),
     ]
-    vb.loft(body_m, lower_stations, bevel=0.085 if variant == "m2" else 0.045, name="LowerHull")
+    lower_prof = HullProfile(lower_stations)
+    vb.loft(body_m, lower_stations, bevel=0.045 if variant == "m2" else 0.030, name="LowerHull")
 
-    h_cant = H_roof - (0.32 if variant == "m2" else 0.28)
-    roof_front = hl - 0.14 - nose_slope
-    cab_stations = [
-        (-hl + 0.08, [(0.0, H_belt - 0.02), (hw * 0.94, H_belt - 0.02), (hw * 0.87, h_cant), (0.0, h_cant)]),
-        (hl - 0.36, [(0.0, H_belt - 0.02), (hw * 0.96, H_belt - 0.02), (hw * 0.88, h_cant), (0.0, h_cant)]),
-        (roof_front + 0.04, [(0.0, H_belt - 0.02), (hw * 0.91, H_belt - 0.02), (hw * 0.84, h_cant), (0.0, h_cant)]),
+    # 2. Unified Upper Cabin Body Shell (H_belt -> h_cant, EXACT shared edge coordinates at H_belt & h_cant!)
+    # Built as a single 2-ring frustum/extrusion so A/D pillars and cantrail meet LowerHull & RoofCap with zero step!
+    bm = bmesh.new()
+    # Bottom ring at H_belt (matches LowerHull top cleanly: rear -> front along right, then front -> rear along left)
+    u_bot_pts = [
+        (hw_belt_r, -hl, H_belt - 0.005),
+        (hw, y_back_st, H_belt - 0.005),
+        (hw, y_front_st, H_belt - 0.005),
+        (hw_belt_f, hl, H_belt - 0.005),
+        (-hw_belt_f, hl, H_belt - 0.005),
+        (-hw, y_front_st, H_belt - 0.005),
+        (-hw, y_back_st, H_belt - 0.005),
+        (-hw_belt_r, -hl, H_belt - 0.005),
     ]
-    vb.loft(mats["glass"], cab_stations, bevel=0.02, name="CabinGlass")
+    u_top_pts = [
+        (hw_cant_r, roof_rear, h_cant + 0.005),
+        (hw_cant, y_back_st, h_cant + 0.005),
+        (hw_cant, y_front_st - nose_rake * 0.45, h_cant + 0.005),
+        (hw_cant_f, roof_front, h_cant + 0.005),
+        (-hw_cant_f, roof_front, h_cant + 0.005),
+        (-hw_cant, y_front_st - nose_rake * 0.45, h_cant + 0.005),
+        (-hw_cant, y_back_st, h_cant + 0.005),
+        (-hw_cant_r, roof_rear, h_cant + 0.005),
+    ]
+    r_bot = [bm.verts.new(p) for p in u_bot_pts]
+    r_top = [bm.verts.new(p) for p in u_top_pts]
+    for j in range(8):
+        jn = (j + 1) % 8
+        bm.faces.new((r_bot[j], r_bot[jn], r_top[jn], r_top[j]))
+    bm.faces.new(list(reversed(r_bot)))
+    bm.faces.new(r_top)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("UpperCabShell")
+    bm.to_mesh(me)
+    bm.free()
+    vb._link(bpy.data.objects.new("UpperCabShell", me), body_m, bevel=0.022 if variant != "m2" else 0.032)
 
+    # 3. Seamless Roof Cap starting at the EXACT top ring of UpperCabShell (h_cant -> H_roof!)
+    y_roof_f_in = y_front_st - nose_rake * 0.45
+    hw_crown = hw * 0.62
+    hw_cant_mid = hw * 0.85
     roof_stations = [
-        (-hl + 0.04, [(0.0, h_cant - 0.04), (hw * 0.90, h_cant - 0.04), (hw * 0.84, H_roof - 0.06), (hw * 0.56, H_roof), (0.0, H_roof)]),
-        (-hl + 0.22, [(0.0, h_cant - 0.04), (hw * 0.92, h_cant - 0.04), (hw * 0.86, H_roof - 0.05), (hw * 0.62, H_roof), (0.0, H_roof)]),
-        (roof_front - 0.24, [(0.0, h_cant - 0.04), (hw * 0.92, h_cant - 0.04), (hw * 0.86, H_roof - 0.05), (hw * 0.62, H_roof), (0.0, H_roof)]),
-        (roof_front + 0.05, [(0.0, h_cant - 0.04), (hw * 0.87, h_cant - 0.04), (hw * 0.78, H_roof - 0.08), (hw * 0.45, H_roof - 0.03), (0.0, H_roof - 0.03)]),
+        (roof_rear, [(0.0, h_cant), (hw_cant_r, h_cant), (hw_cant_r * 0.93, H_roof - 0.07), (hw_crown * 0.88, H_roof - 0.01), (0.0, H_roof - 0.005)]),
+        (y_back_st, [(0.0, h_cant), (hw_cant, h_cant), (hw_cant_mid, H_roof - 0.06), (hw_crown, H_roof), (0.0, H_roof)]),
+        (y_roof_f_in, [(0.0, h_cant), (hw_cant, h_cant), (hw_cant_mid, H_roof - 0.06), (hw_crown, H_roof), (0.0, H_roof)]),
+        (roof_front, [(0.0, h_cant), (hw_cant_f, h_cant), (hw_cant_f * 0.92, H_roof - 0.08), (hw_crown * 0.80, H_roof - 0.02), (0.0, H_roof - 0.015)]),
     ]
-    vb.loft(roof_m, roof_stations, bevel=0.065 if variant == "m2" else 0.038, name="RoofCap")
+    vb.loft(roof_m, roof_stations, bevel=0.035 if variant != "m2" else 0.048, name="RoofCap")
 
-    # Matching waist band + retro lower flare on M2 or EV accent on M3
-    vb.box(roof_m, 0, -0.02, H_belt - 0.07, W + 0.018, L - 0.16, 0.10, bevel=0.014, name="WaistBand")
-    if variant == "m2":
-        # Retro two-tone lower red accent trim between wheel arches
-        mid_len = (axles[1] - r_wheel - 0.12) - (axles[0] + r_wheel + 0.12)
-        mid_y = (axles[0] + axles[1]) * 0.5
-        vb.box(roof_m, 0, mid_y, z0 + 0.18, W + 0.016, mid_len, 0.14, bevel=0.012, name="RetroLowerBand")
-    if variant == "m3":
-        vb.box(ev_accent, 0, -0.04, H_belt - 0.16, W + 0.02, L - 0.24, 0.055, bevel=0.008, name="EVStripe")
-        for s in (-1, 1):
-            vb.box(mats["glass"], s * (hw - 0.012), -0.35, H_belt - 0.11, 0.04, L * 0.42, 0.26, bevel=0.01, name="LowFloorGlass")
+    # 4. Exact Conformal Windscreen, Rear Window & Side Glazing directly on UpperCabShell faces!
+    # Front windscreen quad (viewer looking at +Y face: left is +X, right is -X)
+    f_bl = Vector((hw_belt_f, hl, H_belt))
+    f_br = Vector((-hw_belt_f, hl, H_belt))
+    f_tr = Vector((-hw_cant_f, roof_front, h_cant))
+    f_tl = Vector((hw_cant_f, roof_front, h_cant))
+    vb.face_inset_panel(mats["glass_dark"], f_bl, f_br, f_tr, f_tl, 0.065, 0.935, 0.03, 0.95, proud=0.006, thickness=0.014, bevel=0.004, name="FrontWindscreen")
 
-    # Pillars, transom rails, wheelbase-only rocker sills (NEVER crossing tires!) & cantrail text
-    n_bays = 5 if variant != "m2" else 4
-    y_back = -hl + 0.20
-    y_front_p = roof_front - 0.04
-    mid_sill_len = (axles[1] - r_wheel - 0.14) - (axles[0] + r_wheel + 0.14)
-    mid_sill_y = (axles[0] + axles[1]) * 0.5
-    for s in (-1, 1):
-        vb.rod(body_m, (s * hw * 0.94, hl - 0.18, H_belt - 0.02), (s * hw * 0.86, roof_front, h_cant), 0.085, name="APillar")
-        vb.rod(body_m, (s * hw * 0.95, y_back, H_belt - 0.02), (s * hw * 0.88, y_back + 0.06, h_cant), 0.11, name="DPillar")
-        for i in range(1, n_bays):
-            yp = y_back + (y_front_p - 0.45 - y_back) * i / n_bays
-            vb.rod(mats["trim"], (s * hw * 0.955, yp, H_belt), (s * hw * 0.885, yp, h_cant), 0.052, name="Mullion")
-        vb.box(mats["trim"], s * hw * 0.918, -0.15, h_cant - 0.25, 0.026, L - 0.98, 0.028, name="Transom")
-        # Wheelbase-only side sill (cleanly clears tires!)
-        vb.box(mats["bumper_dark"], s * (hw - 0.02), mid_sill_y, z0 + 0.05, 0.07, mid_sill_len, 0.10, bevel=0.015, name="SideSill")
-        # Cantrail legal text cleanly mounted on roof flank
-        vb.decal(cant_m, (s * (hw * 0.908), -0.22, h_cant + 0.095), "-X" if s < 0 else "+X", L * 0.58, 0.15, name="CantrailText")
+    # Rear window quad (viewer looking at -Y face: left is -X, right is +X)
+    r_bl = Vector((-hw_belt_r, -hl, H_belt))
+    r_br = Vector((hw_belt_r, -hl, H_belt))
+    r_tr = Vector((hw_cant_r, roof_rear, h_cant))
+    r_tl = Vector((-hw_cant_r, roof_rear, h_cant))
+    vb.face_inset_panel(mats["glass"], r_bl, r_br, r_tr, r_tl, 0.075, 0.925, 0.04, 0.93, proud=0.006, thickness=0.014, bevel=0.004, name="RearWindow")
 
-    # Nearside (-X) folding/sliding passenger door (flush integrated!)
-    door_y = 0.72 if variant != "m2" else 0.56
+    # Helper to evaluate exact side tumblehome X(z) on straight flank
+    def side_x(z):
+        t = max(0.0, min(1.0, (z - H_belt) / (h_cant - H_belt)))
+        return hw + (hw_cant - hw) * t
+
+    # Nearside bi-fold door Y bounds (aligned cleanly between front & rear wheels)
+    door_y = 0.72 if variant != "m2" else 0.54
     door_w = 0.96
-    vb.box(body_m, -hw + 0.012, door_y, 1.38, 0.05, door_w, 1.86, bevel=0.012, name="NearsideDoor")
-    vb.box(mats["glass"], -hw - 0.008, door_y, 1.84, 0.025, door_w - 0.14, 0.88, bevel=0.006, name="DoorGlass")
-    vb.box(mats["trim"], -hw - 0.018, door_y, 1.38, 0.018, 0.032, 1.82, name="DoorBiFoldSeam")
-    vb.box(mats["rail_yellow"], -hw - 0.022, door_y - 0.18, 1.24, 0.024, 0.03, 0.52, name="DoorGrab")
-    vb.box(mats["trim"], -hw - 0.015, door_y, z0 + 0.03, 0.12, door_w + 0.02, 0.08, bevel=0.01, name="DoorStep")
+    door_y0 = door_y - door_w * 0.5
+    door_y1 = door_y + door_w * 0.5
+    y_side_r = y_back_st + 0.06
+    y_side_f = y_roof_f_in - 0.06
+    # Front corner angled side glass (connects neatly to front taper)
+    # Build main straight side window bands on both sides
+    for s in (-1, 1):
+        # Define full straight side glass face (viewer looking from outside: BL -> BR -> TR -> TL)
+        if s < 0:
+            # Nearside (-X): viewer left is +Y (front), viewer right is -Y (rear)
+            def mk_side_quad(ya, yb, za, zb):
+                return (Vector((-side_x(za), yb, za)), Vector((-side_x(za), ya, za)),
+                        Vector((-side_x(zb), ya, zb)), Vector((-side_x(zb), yb, zb)))
+        else:
+            # Offside (+X): viewer left is -Y (rear), viewer right is +Y (front)
+            def mk_side_quad(ya, yb, za, zb):
+                return (Vector((side_x(za), ya, za)), Vector((side_x(za), yb, za)),
+                        Vector((side_x(zb), yb, zb)), Vector((side_x(zb), ya, zb)))
 
-    # Flush nearside kerb-view quarter window tucked neatly below the front passenger side glass
-    if variant in ("m1", "m2"):
-        vb.box(mats["trim"], -hw + 0.004, hl - 0.84, H_belt - 0.18, 0.035, 0.52, 0.30, bevel=0.008, name="KerbViewFrame")
-        vb.box(mats["glass_dark"], -hw - 0.008, hl - 0.84, H_belt - 0.18, 0.022, 0.45, 0.23, bevel=0.005, name="KerbViewWindow")
+        z_gl_bot = H_belt + 0.03
+        z_gl_top = h_cant - 0.04
+        z_trans = H_belt + (h_cant - H_belt) * 0.68
 
-    # Roof Destination Sign Pod (classic overhanging for M1/M2; integrated aero LED visor for M3)
-    if variant in ("m1", "m2"):
-        pod_w = 1.40 if variant == "m1" else 1.56
-        pod_h = 0.36 if variant == "m1" else 0.42
-        pod_y = roof_front - 0.30
-        vb.box(roof_m, 0, pod_y, H_roof + pod_h * 0.38, pod_w, 0.56, pod_h, bevel=0.07, name="RoutePod")
-        vb.box(mats["trim"], 0, pod_y + 0.275, H_roof + pod_h * 0.38, pod_w - 0.12, 0.04, pod_h - 0.08, bevel=0.01, name="RouteBezel")
-        vb.decal(dest_m, (0, pod_y + 0.302, H_roof + pod_h * 0.38), "+Y", pod_w - 0.18, pod_h - 0.11, name="RouteSignFront")
-        vb.box(mats["white_roof"], 0, -0.85, H_roof + 0.09, W * 0.58, 1.75, 0.18, bevel=0.045, name="RoofAC")
+        if s > 0:
+            # Offside (+X): continuous unbroken glazing band with evenly spaced mullions
+            n_bays = 5 if variant != "m2" else 4
+            vb.surface_panel(mats["glass"], *mk_side_quad(y_side_r, y_side_f, z_gl_bot, z_gl_top),
+                             proud=0.006, thickness=0.014, name="OffsideGlass")
+            for i in range(1, n_bays):
+                yp = y_side_r + (y_side_f - y_side_r) * i / n_bays
+                vb.surface_panel(mats["trim"], *mk_side_quad(yp - 0.022, yp + 0.022, z_gl_bot - 0.01, z_gl_top + 0.01),
+                                 proud=0.011, thickness=0.012, name="OffsideMullion")
+            # Horizontal sliding-window transom bar flush on sloped glass
+            vb.surface_panel(mats["trim"], *mk_side_quad(y_side_r, y_side_f, z_trans - 0.014, z_trans + 0.014),
+                             proud=0.010, thickness=0.010, name="OffsideTransom")
+        else:
+            # Nearside (-X): split cleanly around the passenger door!
+            # Rear section (behind door)
+            n_rear = 3 if variant != "m2" else 2
+            rear_end = door_y0 - 0.05
+            vb.surface_panel(mats["glass"], *mk_side_quad(y_side_r, rear_end, z_gl_bot, z_gl_top),
+                             proud=0.006, thickness=0.014, name="NearsideGlassRear")
+            for i in range(1, n_rear):
+                yp = y_side_r + (rear_end - y_side_r) * i / n_rear
+                vb.surface_panel(mats["trim"], *mk_side_quad(yp - 0.022, yp + 0.022, z_gl_bot - 0.01, z_gl_top + 0.01),
+                                 proud=0.011, thickness=0.012, name="NearsideMullion")
+            vb.surface_panel(mats["trim"], *mk_side_quad(y_side_r, rear_end, z_trans - 0.014, z_trans + 0.014),
+                             proud=0.010, thickness=0.010, name="NearsideTransomRear")
+
+            # Front passenger window (ahead of door)
+            front_start = door_y1 + 0.05
+            vb.surface_panel(mats["glass"], *mk_side_quad(front_start, y_side_f, z_gl_bot, z_gl_top),
+                             proud=0.006, thickness=0.014, name="NearsideGlassFront")
+            vb.surface_panel(mats["trim"], *mk_side_quad(front_start, y_side_f, z_trans - 0.014, z_trans + 0.014),
+                             proud=0.010, thickness=0.010, name="NearsideTransomFront")
+
+        # 5. Conformal Sloped Cantrail Text directly on the sloped flank of RoofCap (ZERO floating board!)
+        cant_ya = y_back_st + 0.25
+        cant_yb = y_roof_f_in - 0.20
+        z_c0 = h_cant + 0.035
+        z_c1 = H_roof - 0.085
+        x_c0 = hw_cant + (hw_cant_mid - hw_cant) * ((z_c0 - h_cant) / (H_roof - 0.06 - h_cant))
+        x_c1 = hw_cant + (hw_cant_mid - hw_cant) * ((z_c1 - h_cant) / (H_roof - 0.06 - h_cant))
+        if s < 0:
+            c_pts = (Vector((-x_c0, cant_yb, z_c0)), Vector((-x_c0, cant_ya, z_c0)),
+                     Vector((-x_c1, cant_ya, z_c1)), Vector((-x_c1, cant_yb, z_c1)))
+        else:
+            c_pts = (Vector((x_c0, cant_ya, z_c0)), Vector((x_c0, cant_yb, z_c0)),
+                     Vector((x_c1, cant_yb, z_c1)), Vector((x_c1, cant_ya, z_c1)))
+        vb.surface_decal(cant_m, *c_pts, proud=0.006, name="CantrailText")
+
+    # 6. Conformal Bi-Fold Nearside Door (vertical lower + exact-tumblehome sloped upper!)
+    vb.conformal_side_strip(body_m, lower_prof, -1, door_y0, door_y1, z0 + 0.04, H_belt, x_off=0.010, inset=0.016, name="DoorLower")
+    # Dark door surround outline at bottom/sides
+    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y0 - 0.018, door_y0, z0 + 0.04, H_belt, x_off=0.012, inset=0.010, name="DoorEdgeR")
+    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y1, door_y1 + 0.018, z0 + 0.04, H_belt, x_off=0.012, inset=0.010, name="DoorEdgeF")
+    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y - 0.014, door_y + 0.014, z0 + 0.05, H_belt, x_off=0.014, inset=0.008, name="DoorSeamLow")
+
+    # Upper sloped door frame & twin tall bi-fold panes matching exact cabin tumblehome!
+    def ns_door_quad(ya, yb, za, zb):
+        return (Vector((-side_x(za), yb, za)), Vector((-side_x(za), ya, za)),
+                Vector((-side_x(zb), ya, zb)), Vector((-side_x(zb), yb, zb)))
+    vb.surface_panel(body_m, *ns_door_quad(door_y0, door_y1, H_belt, h_cant - 0.03), proud=0.010, thickness=0.016, name="DoorUpperFrame")
+    for ly0, ly1 in ((door_y0 + 0.06, door_y - 0.025), (door_y + 0.025, door_y1 - 0.06)):
+        vb.surface_panel(mats["glass"], *ns_door_quad(ly0, ly1, H_belt + 0.05, h_cant - 0.08), proud=0.014, thickness=0.010, name="DoorGlassLeaf")
+    vb.surface_panel(mats["trim"], *ns_door_quad(door_y - 0.014, door_y + 0.014, H_belt, h_cant - 0.035), proud=0.016, thickness=0.008, name="DoorSeamHi")
+    # Grab rail neatly mounted on lower nearside door leaf
+    vb.conformal_side_strip(mats["rail_yellow"], lower_prof, -1, door_y - 0.14, door_y - 0.11, H_belt - 0.42, H_belt - 0.06, x_off=0.022, inset=0.010, name="DoorGrab")
+    # Flush recessed door step
+    vb.box(mats["trim"], -hw + 0.01, door_y, z0 + 0.02, 0.10, door_w + 0.04, 0.07, bevel=0.01, name="DoorStep")
+
+    # 7. Conformal Waist Band & Livery Stripes (ZERO overhanging corners, cleanly interrupted at door & kerb-view!)
+    wb_bot, wb_top = H_belt - 0.12, H_belt - 0.02
+    # Offside full continuous wrap + rear wrap + front wrap (strictly conformal to LowerHull!)
+    vb.conformal_side_strip(roof_m, lower_prof, +1, -hl, hl, wb_bot, wb_top, x_off=0.007, z_mids=(z0 + 0.26,), name="WaistOffside")
+    # Rear face waist bar (exact width at -hl)
+    vb.box(roof_m, 0.0, -hl - 0.004, (wb_bot + wb_top) * 0.5, hw_belt_r * 2.0 + 0.014, 0.014, wb_top - wb_bot, name="WaistRear")
+    # Front face waist bar (exact width at +hl)
+    vb.box(roof_m, 0.0, hl + 0.004, (wb_bot + wb_top) * 0.5, hw_belt_f * 2.0 + 0.014, 0.014, wb_top - wb_bot, name="WaistFront")
+
+    # Nearside kerb-view window (M1/M2) placed cleanly below front half of passenger window!
+    kv_y1 = y_front_st - 0.06
+    kv_y0 = max(door_y1 + 0.36, kv_y1 - 0.64)
+    if variant in ("m1", "m2") and kv_y1 - kv_y0 > 0.36:
+        # Nearside waist band cleanly interrupted by door AND kerb-view window!
+        vb.conformal_side_strip(roof_m, lower_prof, -1, -hl, door_y0 - 0.02, wb_bot, wb_top, x_off=0.007, name="WaistNS_Rear")
+        vb.conformal_side_strip(roof_m, lower_prof, -1, door_y1 + 0.02, kv_y0 - 0.03, wb_bot, wb_top, x_off=0.007, name="WaistNS_Mid")
+        vb.conformal_side_strip(roof_m, lower_prof, -1, kv_y1 + 0.03, hl, wb_bot, wb_top, x_off=0.007, name="WaistNS_Front")
+        # Flush KerbView Window directly below front passenger glass
+        vb.conformal_side_strip(mats["trim"], lower_prof, -1, kv_y0, kv_y1, H_belt - 0.30, H_belt - 0.01, x_off=0.008, name="KerbViewFrame")
+        vb.conformal_side_strip(mats["glass_dark"], lower_prof, -1, kv_y0 + 0.035, kv_y1 - 0.035, H_belt - 0.265, H_belt - 0.04, x_off=0.012, name="KerbViewGlass")
     else:
-        vb.box(mats["trim"], 0, roof_front + 0.02, h_cant + 0.08, W * 0.80, 0.22, 0.28, bevel=0.03, name="AeroDestBrow")
-        vb.decal(dest_m, (0, roof_front + 0.136, h_cant + 0.08), "+Y", W * 0.70, 0.22, name="RouteSignFront")
-        vb.box(mats["white_roof"], 0, -0.35, H_roof + 0.11, W * 0.68, L * 0.56, 0.20, bevel=0.06, name="EVBatteryPod")
+        vb.conformal_side_strip(roof_m, lower_prof, -1, -hl, door_y0 - 0.02, wb_bot, wb_top, x_off=0.007, name="WaistNS_Rear")
+        vb.conformal_side_strip(roof_m, lower_prof, -1, door_y1 + 0.02, hl, wb_bot, wb_top, x_off=0.007, name="WaistNS_Front")
 
-    # Front & Rear Bumpers + Distinct Front Face per Variant!
-    vb.box(bumper_m, 0, hl + 0.04, z0 + 0.15, W * 0.99, 0.16, 0.24, bevel=0.04, name="FrontBumper")
-    vb.box(bumper_m, 0, -hl - 0.03, z0 + 0.16, W * 0.98, 0.14, 0.22, bevel=0.035, name="RearBumper")
     if variant == "m2":
-        # Retro chrome bumper overriders + twin circular headlamps in chrome bezels!
-        for ox in (-0.48, 0.48):
-            vb.box(mats["chrome"], ox, hl + 0.11, z0 + 0.18, 0.09, 0.08, 0.28, bevel=0.02, name="Overrider")
-        vb.box(mats["grille"], 0, hl - 0.01, z0 + 0.50, W * 0.44, 0.06, 0.24, bevel=0.02, name="RetroGrille")
-        for gx in (-0.28, -0.14, 0.0, 0.14, 0.28):
-            vb.box(mats["chrome"], gx, hl + 0.02, z0 + 0.50, 0.025, 0.025, 0.20, name="RetroBar")
-        for s in (-1, 1):
-            vb.box(mats["chrome"], s * hw * 0.68, hl - 0.005, z0 + 0.51, 0.34, 0.06, 0.26, bevel=0.06, name="RoundBezel")
-            vb.box(mats["head"], s * hw * 0.68, hl + 0.025, z0 + 0.51, 0.22, 0.04, 0.20, bevel=0.07, name="RoundHead")
-            vb.box(mats["amber"], s * hw * 0.88, hl - 0.01, z0 + 0.50, 0.09, 0.08, 0.16, bevel=0.015, name="TurnLamp")
+        # Retro lower red stripe cleanly between wheel arches, pausing for the nearside door!
+        r_start = axles[0] + r_wheel + 0.14
+        r_end = axles[1] - r_wheel - 0.14
+        vb.conformal_side_strip(roof_m, lower_prof, +1, r_start, r_end, z0 + 0.12, z0 + 0.25, x_off=0.007, name="RetroBandOff")
+        if door_y0 - 0.04 > r_start + 0.20:
+            vb.conformal_side_strip(roof_m, lower_prof, -1, r_start, door_y0 - 0.04, z0 + 0.12, z0 + 0.25, x_off=0.007, name="RetroBandNS")
     elif variant == "m3":
-        vb.box(mats["grille"], 0, hl - 0.01, z0 + 0.50, W * 0.88, 0.08, 0.34, bevel=0.025, name="EVFrontMask")
-        vb.box(ev_accent, 0, hl + 0.032, z0 + 0.63, W * 0.72, 0.025, 0.035, name="EVFrontBar")
-        for s in (-1, 1):
-            vb.box(mats["head_led"], s * hw * 0.68, hl + 0.034, z0 + 0.51, 0.36, 0.04, 0.11, bevel=0.015, name="HeadLED")
-            vb.box(mats["amber"], s * hw * 0.84, hl + 0.02, z0 + 0.43, 0.10, 0.04, 0.07, bevel=0.01, name="FrontInd")
+        # EV mint accent stripe strictly conformal below waist band, wrapping cleanly around front & rear!
+        ev_bot, ev_top = H_belt - 0.19, H_belt - 0.14
+        vb.conformal_side_strip(ev_accent, lower_prof, +1, -hl, hl, ev_bot, ev_top, x_off=0.007, name="EVStripeOff")
+        vb.conformal_side_strip(ev_accent, lower_prof, -1, -hl, door_y0 - 0.02, ev_bot, ev_top, x_off=0.007, name="EVStripeNS_R")
+        vb.conformal_side_strip(ev_accent, lower_prof, -1, door_y1 + 0.02, hl, ev_bot, ev_top, x_off=0.007, name="EVStripeNS_F")
+        vb.box(ev_accent, 0.0, -hl - 0.004, (ev_bot + ev_top) * 0.5, hw_belt_r * 2.0 + 0.014, 0.014, ev_top - ev_bot, name="EVStripeRear")
+        vb.box(ev_accent, 0.0, hl + 0.004, (ev_bot + ev_top) * 0.5, hw_belt_f * 2.0 + 0.014, 0.014, ev_top - ev_bot, name="EVStripeFront")
+
+    # Wheelbase-only side rocker sills (neatly clearing tires!)
+    mid_sill_y0 = axles[0] + r_wheel + 0.16
+    mid_sill_y1 = axles[1] - r_wheel - 0.16
+    vb.box(mats["bumper_dark"], hw - 0.015, (mid_sill_y0 + mid_sill_y1) * 0.5, z0 + 0.045, 0.06, mid_sill_y1 - mid_sill_y0, 0.09, bevel=0.012, name="SideSillOff")
+    if door_y0 - 0.04 > mid_sill_y0 + 0.10:
+        vb.box(mats["bumper_dark"], -hw + 0.015, (mid_sill_y0 + door_y0 - 0.04) * 0.5, z0 + 0.045, 0.06, (door_y0 - 0.04) - mid_sill_y0, 0.09, bevel=0.012, name="SideSillNS_R")
+    if mid_sill_y1 > door_y1 + 0.14:
+        vb.box(mats["bumper_dark"], -hw + 0.015, (door_y1 + 0.04 + mid_sill_y1) * 0.5, z0 + 0.045, 0.06, mid_sill_y1 - (door_y1 + 0.04), 0.09, bevel=0.012, name="SideSillNS_F")
+
+    # 8. Roof Destination Sign Pod (M1/M2) or Flush Integrated LED Brow (M3)
+    if variant in ("m1", "m2"):
+        pod_w = 1.38 if variant == "m1" else 1.52
+        pod_h = 0.36 if variant == "m1" else 0.40
+        pod_y = roof_front - 0.32
+        vb.box(roof_m, 0, pod_y, H_roof + pod_h * 0.36, pod_w, 0.54, pod_h, bevel=0.065, name="RoutePod")
+        vb.box(mats["trim"], 0, pod_y + 0.265, H_roof + pod_h * 0.36, pod_w - 0.12, 0.04, pod_h - 0.08, bevel=0.01, name="RouteBezel")
+        vb.decal(dest_m, (0, pod_y + 0.292, H_roof + pod_h * 0.36), "+Y", pod_w - 0.18, pod_h - 0.11, name="RouteSignFront")
+        vb.box(mats["white_roof"], 0, -0.85, H_roof + 0.08, W * 0.56, 1.72, 0.17, bevel=0.045, name="RoofAC")
     else:
-        vb.box(mats["grille"], 0, hl - 0.01, z0 + 0.50, W * 0.46, 0.06, 0.24, bevel=0.015, name="FrontGrille")
-        for gz in (-0.05, 0.05):
-            vb.box(mats["chrome"], 0, hl + 0.022, z0 + 0.50 + gz, W * 0.42, 0.025, 0.024, name="GrilleBar")
+        # Flush M3 LED brow matching exact front roof width (2 * hw_cant_f * 0.94 -> zero side gaps!)
+        brow_w = hw_cant_f * 1.88
+        brow_z = (h_cant + H_roof) * 0.5 - 0.01
+        vb.box(mats["trim"], 0, roof_front - 0.02, brow_z, brow_w, 0.18, 0.24, bevel=0.025, name="AeroDestBrow")
+        vb.decal(dest_m, (0, roof_front + 0.076, brow_z), "+Y", brow_w - 0.12, 0.19, name="RouteSignFront")
+        vb.box(mats["white_roof"], 0, -0.35, H_roof + 0.09, W * 0.64, L * 0.54, 0.18, bevel=0.055, name="EVBatteryPod")
+
+    # 9. Flush Conformal Front & Rear Bumpers + Aligned Lamp & Grille Datum!
+    fb_w = hw_belt_f * 2.04
+    rb_w = hw_belt_r * 2.02
+    vb.box(bumper_m, 0, hl + 0.045, z0 + 0.14, fb_w, 0.14, 0.22, bevel=0.038, name="FrontBumper")
+    vb.box(bumper_m, 0, -hl - 0.035, z0 + 0.14, rb_w, 0.13, 0.21, bevel=0.034, name="RearBumper")
+
+    z_lamp = z0 + 0.49
+    if variant == "m2":
+        for ox in (-0.46, 0.46):
+            vb.box(mats["chrome"], ox, hl + 0.11, z0 + 0.16, 0.085, 0.07, 0.25, bevel=0.018, name="Overrider")
+        vb.box(mats["grille"], 0, hl + 0.005, z_lamp, fb_w * 0.44, 0.045, 0.22, bevel=0.015, name="RetroGrille")
+        for gx in (-0.28, -0.14, 0.0, 0.14, 0.28):
+            vb.box(mats["chrome"], gx, hl + 0.028, z_lamp, 0.024, 0.020, 0.18, name="RetroBar")
         for s in (-1, 1):
-            vb.box(mats["trim"], s * hw * 0.68, hl - 0.01, z0 + 0.50, 0.36, 0.06, 0.22, bevel=0.015, name="HeadBezel")
-            vb.box(mats["head"], s * hw * 0.68, hl + 0.02, z0 + 0.50, 0.30, 0.04, 0.17, bevel=0.018, name="Headlamp")
-            vb.box(mats["amber"], s * hw * 0.86, hl - 0.01, z0 + 0.49, 0.09, 0.08, 0.15, bevel=0.012, name="TurnLamp")
+            vb.box(mats["chrome"], s * hw_belt_f * 0.68, hl + 0.004, z_lamp, 0.30, 0.045, 0.22, bevel=0.05, name="RoundBezel")
+            vb.box(mats["head"], s * hw_belt_f * 0.68, hl + 0.028, z_lamp, 0.20, 0.03, 0.17, bevel=0.055, name="RoundHead")
+            vb.box(mats["amber"], s * hw_belt_f * 0.89, hl + 0.002, z_lamp, 0.085, 0.045, 0.16, bevel=0.014, name="TurnLamp")
+    elif variant == "m3":
+        vb.box(mats["grille"], 0, hl + 0.006, z_lamp, fb_w * 0.90, 0.055, 0.30, bevel=0.020, name="EVFrontMask")
+        vb.box(ev_accent, 0, hl + 0.036, z_lamp + 0.105, fb_w * 0.78, 0.020, 0.032, name="EVFrontBar")
+        for s in (-1, 1):
+            vb.box(mats["head_led"], s * hw_belt_f * 0.68, hl + 0.036, z_lamp - 0.01, 0.32, 0.028, 0.10, bevel=0.014, name="HeadLED")
+            vb.box(mats["amber"], s * hw_belt_f * 0.87, hl + 0.034, z_lamp - 0.085, 0.09, 0.025, 0.06, bevel=0.01, name="FrontInd")
+    else:
+        vb.box(mats["grille"], 0, hl + 0.005, z_lamp, fb_w * 0.46, 0.045, 0.21, bevel=0.014, name="FrontGrille")
+        for gz in (-0.048, 0.048):
+            vb.box(mats["chrome"], 0, hl + 0.028, z_lamp + gz, fb_w * 0.42, 0.020, 0.022, name="GrilleBar")
+        for s in (-1, 1):
+            vb.box(mats["trim"], s * hw_belt_f * 0.69, hl + 0.004, z_lamp, 0.32, 0.045, 0.21, bevel=0.014, name="HeadBezel")
+            vb.box(mats["head"], s * hw_belt_f * 0.69, hl + 0.028, z_lamp, 0.26, 0.028, 0.16, bevel=0.016, name="Headlamp")
+            vb.box(mats["amber"], s * hw_belt_f * 0.88, hl + 0.004, z_lamp, 0.08, 0.045, 0.16, bevel=0.012, name="TurnLamp")
 
-    # Front Kapozen 19 badge + White front / Yellow rear HK plates!
-    vb.decal(badge_m, (0, hl + 0.015, z0 + 0.78), "+Y", 0.50, 0.14, name="KapozenBadge")
-    vb.decal(pf_m, (0, hl + 0.128, z0 + 0.16), "+Y", 0.52, 0.15, name="FrontPlate")
-    vb.decal(pr_m, (0, -hl - 0.108, z0 + 0.17), "-Y", 0.52, 0.15, name="RearPlate")
+    # Front Kapozen 19 badge + White front / Yellow rear HK plates (centered flush on nose/bumpers)
+    vb.decal(badge_m, (0, hl + 0.014, z_lamp + 0.28), "+Y", 0.48, 0.135, name="KapozenBadge")
+    vb.decal(pf_m, (0, hl + 0.120, z0 + 0.14), "+Y", 0.50, 0.145, name="FrontPlate")
+    vb.decal(pr_m, (0, -hl - 0.105, z0 + 0.14), "-Y", 0.50, 0.145, name="RearPlate")
 
-    # Rear tail lamps & side vent louver
+    # Rear tail lamps & side engine vent louver (aligned symmetrically on rear face!)
     for s in (-1, 1):
-        vb.box(mats["tail"], s * hw * 0.74, -hl - 0.01, z0 + 0.48, 0.24, 0.05, 0.22, bevel=0.015, name="TailLamp")
-        vb.box(mats["amber"], s * hw * 0.74, -hl - 0.01, z0 + 0.64, 0.24, 0.05, 0.09, bevel=0.01, name="RearTurn")
-        vb.box(mats["tail"], s * hw * 0.78, -hl + 0.04, H_roof - 0.14, 0.10, 0.04, 0.06, name="RearMarker")
-    vb.box(mats["grille"], -hw + 0.004, -1.05, z0 + 0.34, 0.025, 0.56, 0.32, bevel=0.006, name="SideVent")
+        vb.box(mats["trim"], s * hw_belt_r * 0.74, -hl - 0.005, z0 + 0.54, 0.26, 0.036, 0.32, bevel=0.012, name="TailFrame")
+        vb.box(mats["tail"], s * hw_belt_r * 0.74, -hl - 0.022, z0 + 0.48, 0.22, 0.022, 0.18, bevel=0.010, name="TailLamp")
+        vb.box(mats["amber"], s * hw_belt_r * 0.74, -hl - 0.022, z0 + 0.62, 0.22, 0.022, 0.09, bevel=0.008, name="RearTurn")
+        # High rear markers strictly flush on rear roof vertical band (below chamfer!)
+        vb.box(mats["tail"], s * hw_cant_r * 0.78, roof_rear - 0.008, h_cant + 0.10, 0.10, 0.026, 0.055, name="RearMarker")
+    vb.conformal_side_strip(mats["grille"], lower_prof, -1, -1.32, -0.78, z0 + 0.18, z0 + 0.48, x_off=0.008, name="SideVent")
 
-    # Wipers, wing mirrors, fare card & lucky pineapple
-    for wx in (-0.34, 0.34):
-        vb.rod(mats["trim"], (wx, hl - 0.12, H_belt + 0.02), (wx - 0.26, hl - 0.16 - nose_slope * 0.35, H_belt + 0.44), 0.028, name="Wiper")
+    # Wipers & Wing Mirrors & Conformal Windscreen Fare Card (100% clear of wipers!)
+    fn_win = face_normal(f_bl, f_br, f_tr, f_tl)
+    for u0, u1 in ((0.22, 0.42), (0.50, 0.67)):
+        p_w0 = bilerp(f_bl, f_br, f_tr, f_tl, u0, 0.03)
+        p_w1 = bilerp(f_bl, f_br, f_tr, f_tl, u1, 0.34)
+        vb.rod(mats["trim"], p_w0 + fn_win * 0.015, p_w1 + fn_win * 0.015, 0.022, name="Wiper")
     for s in (-1, 1):
-        my = hl - 0.26
-        vb.rod(mats["trim"], (s * hw * 0.94, my - 0.04, H_belt + 0.28), (s * (hw + 0.18), my + 0.12, H_belt + 0.26), 0.026, name="MirrorArmTop")
-        vb.rod(mats["trim"], (s * hw * 0.96, my - 0.04, H_belt + 0.02), (s * (hw + 0.18), my + 0.12, H_belt + 0.06), 0.026, name="MirrorArmBot")
-        vb.box(mats["trim"], s * (hw + 0.19), my + 0.12, H_belt + 0.16, 0.07, 0.13, 0.28, bevel=0.02, name="WingMirror")
+        my = y_front_st + 0.04
+        vb.rod(mats["trim"], (s * side_x(H_belt + 0.28), my, H_belt + 0.28), (s * (hw + 0.18), my + 0.14, H_belt + 0.26), 0.024, name="MirrorArmTop")
+        vb.rod(mats["trim"], (s * side_x(H_belt + 0.04), my, H_belt + 0.04), (s * (hw + 0.18), my + 0.14, H_belt + 0.06), 0.024, name="MirrorArmBot")
+        vb.box(mats["trim"], s * (hw + 0.19), my + 0.14, H_belt + 0.16, 0.065, 0.12, 0.26, bevel=0.018, name="WingMirror")
 
-    vb.decal_tilted_front(fare_m, -hw * 0.46, hl - 0.10, H_belt + 0.08, hl - 0.14 - nose_slope * 0.24, H_belt + 0.34, 0.38, name="FareCard")
-    vb.box(mats["pineapple"], 0.0, hl - 0.38, H_belt + 0.10, 0.14, 0.14, 0.18, bevel=0.05, name="LuckyPineapple")
-    vb.box(mats["leaf"], 0.0, hl - 0.38, H_belt + 0.22, 0.10, 0.10, 0.10, bevel=0.03, name="PineappleTop")
+    # Conformal fare card flush on nearside lower windscreen (100% clear of wipers!)
+    vb.face_decal(fare_m, f_bl, f_br, f_tr, f_tl, 0.69, 0.91, 0.07, 0.31, proud=0.012, name="FareCard")
 
     vb.box(mats["wheel_well"], 0, 0, z0 - 0.04, W * 0.80, L - 0.45, 0.14, name="Chassis")
     for ay in axles:
         vb.wheel_pair(mats, hw, ay, r_wheel, w_wheel, spoke_count=6 if variant != "m3" else 5)
 
-    return vb.join_all(f"Mock_{variant.upper()}"), (L, W, H_roof + (0.34 if variant != "m3" else 0.22))
+    return vb.join_all(f"Mock_{variant.upper()}"), (L, W, H_roof + (0.34 if variant != "m3" else 0.20))
 
 
 # ---------------------------------------------------------------------------
@@ -549,32 +909,32 @@ def build_double_decker(col, variant, mats):
     specs = {
         "k1": dict(L=12.00, W=2.52, H=4.36, axles=[-3.92, -2.52, 3.56], r=0.50,
                    body="#b61c24", roof="#cfd5dc", skirt="#9a161d", accent="#e4e6e8",
-                   visor="#14181e", led="led_k1.png", emblem="emblem_meow_red.png",
+                   visor="#14181e", led="led_k1.png", emblem="emblem_meow_red.png", emblem_side="emblem_meow_red.png",
                    ad=None, pf="plate_k1_f.png", pr="plate_k1_r.png",
                    style="pulse_chevron", head_style="vertical_twin"),
         "k2": dict(L=12.00, W=2.52, H=4.38, axles=[-3.92, -2.52, 3.56], r=0.50,
                    body="#c7ad78", roof="#dfd4ba", skirt="#9e2624", accent="#342620",
-                   visor="#2b201b", led="led_k2.png", emblem="emblem_meow_gold.png",
+                   visor="#2b201b", led="led_k2.png", emblem="emblem_meow_gold.png", emblem_side="emblem_meow_gold.png",
                    ad="ad_moonmug.png", pf="plate_k2_f.png", pr="plate_k2_r.png",
                    style="heritage_gold", head_style="classic_rect"),
         "k3": dict(L=11.30, W=2.50, H=4.30, axles=[-3.62, -2.28, 3.24], r=0.49,
                    body="#4bb42a", roof="#1a2024", skirt="#20262b", accent="#eef4ec",
-                   visor="#121619", led="led_k3.png", emblem="emblem_meow_ev.png",
+                   visor="#121619", led="led_k3.png", emblem="emblem_meow_ev.png", emblem_side="emblem_meow_ev.png",
                    ad="ad_meow_ev.png", pf="plate_k3_f.png", pr="plate_k3_r.png",
                    style="ev_slash", head_style="led_blade"),
         "b1": dict(L=12.00, W=2.52, H=4.36, axles=[-3.92, -2.52, 3.56], r=0.50,
                    body="#f2be1a", roof="#eef0ea", skirt="#1854a8", accent="#d8362e",
-                   visor="#151920", led="led_b1.png", emblem="emblem_borough_yellow.png",
+                   visor="#151920", led="led_b1.png", emblem="emblem_borough_navy_front.png", emblem_side="emblem_borough_yellow.png",
                    ad=None, pf="plate_b1_f.png", pr="plate_b1_r.png",
                    style="harbour_ribbon", head_style="horiz_pod"),
         "b2": dict(L=10.80, W=2.48, H=4.26, axles=[-2.86, 3.08], r=0.50,
                    body="#f4c424", roof="#f2f2ec", skirt="#173a78", accent="#e85832",
-                   visor="#151b26", led="led_b2.png", emblem="emblem_borough_navy.png",
+                   visor="#151b26", led="led_b2.png", emblem="emblem_borough_navy_front.png", emblem_side="emblem_borough_navy.png",
                    ad="ad_hour25.png", pf="plate_b2_f.png", pr="plate_b2_r.png",
                    style="split_navy", head_style="round_twin"),
         "b3": dict(L=12.00, W=2.52, H=4.34, axles=[-3.92, -2.52, 3.56], r=0.50,
                    body="#1b8cc4", roof="#f2f4f0", skirt="#13426e", accent="#f5c626",
-                   visor="#111820", led="led_b3.png", emblem="emblem_borough_ev.png",
+                   visor="#111820", led="led_b3.png", emblem="emblem_borough_ev_side.png", emblem_side="emblem_borough_ev_side.png",
                    ad=None, pf="plate_b3_f.png", pr="plate_b3_r.png",
                    style="ev_cyan_yellow", head_style="led_blade"),
     }
@@ -589,153 +949,239 @@ def build_double_decker(col, variant, mats):
     accent_m = make_mat(f"{variant}_Accent", sp["accent"], rough=0.24, coat=0.80)
     visor_m = make_mat(f"{variant}_Visor", sp["visor"], rough=0.16, coat=0.90)
     led_m = make_decal_mat(f"{variant}_LED", DECALS / sp["led"], emit_day=0.90, emit_night=3.8, fallback_hex="#181818")
-    emb_m = make_decal_mat(f"{variant}_Emb", DECALS / sp["emblem"], rough=0.24, fallback_hex=sp["body"])
+    emb_f_m = make_decal_mat(f"{variant}_EmbF", DECALS / sp["emblem"], rough=0.24, fallback_hex=sp["body"], alpha=True)
+    emb_s_m = make_decal_mat(f"{variant}_EmbS", DECALS / sp["emblem_side"], rough=0.24, fallback_hex=sp["body"], alpha=True)
     pf_m = make_decal_mat(f"{variant}_PF", DECALS / sp["pf"], fallback_hex="#f0f0e8")
     pr_m = make_decal_mat(f"{variant}_PR", DECALS / sp["pr"], emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
     ad_m = make_decal_mat(f"{variant}_Ad", DECALS / sp["ad"], rough=0.28, fallback_hex=sp["accent"]) if sp["ad"] else None
 
-    brow_rake = 0.24 if sp["head_style"] == "led_blade" else 0.12
+    # Shared Vertical Datums (ALL windows, doors, visor, rear glass, and livery stripes snap to these!)
+    z_lo_bot, z_lo_top = 1.14, 2.20
+    z_hi_bot, z_hi_top = 2.88, H - 0.40  # ~3.96 on 4.36m bus, strictly below roof chamfer!
+    z_belt_c = (z_lo_top + z_hi_bot) * 0.5  # 2.54m exact centerline!
+    z_crown_b = H - 0.36
+    hw_front = hw * 0.92
+    hw_rear = hw * 0.96
+
+    # 1. Clean 5-Station Bus Hull with Shared Straight Side Flanks & Gentle Tapered Corners
+    y_st_r = -hl + 0.22
+    y_st_f = hl - 0.32
     hull_stations = [
-        (-hl, [(0.0, z0 + 0.08), (hw * 0.96, z0 + 0.08), (hw * 0.99, z0 + 0.35), (hw * 0.99, H - 0.38), (hw * 0.88, H - 0.06), (0.0, H - 0.04)]),
-        (-hl + 0.16, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.35), (hw, H - 0.34), (hw * 0.90, H - 0.02), (0.0, H)]),
-        (hl - 0.45, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.35), (hw, H - 0.34), (hw * 0.90, H - 0.02), (0.0, H)]),
-        (hl - 0.08, [(0.0, z0 + 0.02), (hw * 0.95, z0 + 0.02), (hw * 0.98, z0 + 0.36), (hw * 0.96, H - 0.42), (hw * 0.84, H - 0.08), (0.0, H - 0.05)]),
-        (hl, [(0.0, z0 + 0.10), (hw * 0.88, z0 + 0.10), (hw * 0.93, z0 + 0.40), (hw * 0.90, H - 0.44 - brow_rake * 0.4), (hw * 0.76, H - 0.12), (0.0, H - 0.08)]),
+        (-hl, [(0.0, z0 + 0.06), (hw * 0.93, z0 + 0.06), (hw_rear, z0 + 0.34), (hw_rear, z_crown_b), (hw * 0.86, H - 0.05), (0.0, H - 0.03)]),
+        (y_st_r, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.34), (hw, z_crown_b), (hw * 0.90, H - 0.02), (0.0, H)]),
+        (y_st_f, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.34), (hw, z_crown_b), (hw * 0.90, H - 0.02), (0.0, H)]),
+        (hl - 0.06, [(0.0, z0 + 0.02), (hw * 0.95, z0 + 0.02), (hw * 0.97, z0 + 0.34), (hw * 0.96, z_crown_b), (hw * 0.86, H - 0.06), (0.0, H - 0.04)]),
+        (hl, [(0.0, z0 + 0.08), (hw * 0.89, z0 + 0.08), (hw_front, z0 + 0.36), (hw_front, z_crown_b), (hw * 0.80, H - 0.10), (0.0, H - 0.07)]),
     ]
-    vb.loft(body_m, hull_stations, bevel=0.045, name="BusHull")
+    hull_prof = HullProfile(hull_stations)
+    vb.loft(body_m, hull_stations, bevel=0.035, name="BusHull")
 
-    # Roof Cap + Rooftop A/C Pod
-    vb.box(roof_m, 0, -0.10, H - 0.04, W * 0.86, L - 0.55, 0.13, bevel=0.05, name="RoofCap")
-    ac_len = L * 0.44 if sp["style"].startswith("ev") else L * 0.28
-    vb.box(roof_m if sp["style"].startswith("ev") else mats["silver_roof"],
-           0, -0.75 if sp["style"].startswith("ev") else -1.65, H + 0.09, W * 0.68, ac_len, 0.18, bevel=0.055, name="RoofACPod")
+    # 2. Roof Cap + Rooftop A/C Pod (zero overlap with B3 skylight!)
+    vb.box(roof_m, 0, -0.05, H - 0.025, W * 0.84, L - 0.56, 0.09, bevel=0.035, name="RoofCap")
     if variant == "b3":
-        vb.box(mats["glass_dark"], 0, 1.45, H + 0.03, W * 0.52, 3.2, 0.06, bevel=0.015, name="Skylight")
+        vb.box(roof_m, 0, -1.65, H + 0.08, W * 0.66, L * 0.36, 0.17, bevel=0.05, name="RoofACPod")
+        vb.box(mats["glass_dark"], 0, 2.55, H + 0.03, W * 0.52, 2.80, 0.055, bevel=0.014, name="Skylight")
+    else:
+        ac_len = L * 0.42 if sp["style"].startswith("ev") else L * 0.28
+        ac_y = -0.80 if sp["style"].startswith("ev") else -1.65
+        vb.box(roof_m if sp["style"].startswith("ev") else mats["silver_roof"],
+               0, ac_y, H + 0.08, W * 0.66, ac_len, 0.17, bevel=0.05, name="RoofACPod")
 
-    # Livery-Specific Color Blocking
+    # 3. Unified Window Mullion Bay Grid (ALL doors, mullions, livery splits, LEDs, and ads snap to bay_ys!)
+    n_win = 8 if L > 11.1 else 7
+    y_win_r = y_st_r + 0.08
+    y_win_f = y_st_f - 0.06
+    bay_ys = [y_win_r + (y_win_f - y_win_r) * i / n_win for i in range(n_win + 1)]
+    bay_w = bay_ys[1] - bay_ys[0]
+
+    # Snap FrontDoor to frontmost bay [bay_ys[-2], bay_ys[-1]] and MidDoor to middle bay!
+    fd_idx = n_win - 1
+    md_idx = 4 if n_win == 8 else 3
+    fd_y0, fd_y1 = bay_ys[fd_idx] + 0.04, bay_ys[fd_idx + 1] - 0.04
+    md_y0, md_y1 = bay_ys[md_idx] + 0.04, bay_ys[md_idx + 1] - 0.04
+    front_door_y = (fd_y0 + fd_y1) * 0.5
+    mid_door_y = (md_y0 + md_y1) * 0.5
+    # Side LED sits cleanly in bay right behind FrontDoor
+    side_led_idx = fd_idx - 1
+    side_led_y = (bay_ys[side_led_idx] + bay_ys[side_led_idx + 1]) * 0.5
+    side_led_w = min(1.06, bay_w - 0.16)
+    # Side Ad Banner (when present) spans whole bays cleanly behind MidDoor (nearside) & central bays (offside)
+    ad_ns_y0, ad_ns_y1 = bay_ys[1] + 0.08, bay_ys[md_idx] - 0.08
+    ad_os_y0, ad_os_y1 = bay_ys[1] + 0.08, bay_ys[n_win - 2] - 0.08
+    # Offside emblem centered in frontmost bay
+    emb_os_y = (bay_ys[-2] + bay_ys[-1]) * 0.5
+
+    # 4. Conformal Livery-Specific Color Blocking (ZERO corner overhangs, ZERO graphic collisions!)
     if sp["style"] == "pulse_chevron":
-        vb.box(skirt_m, 0, -0.02, z0 + 0.24, W + 0.016, L - 0.20, 0.46, bevel=0.015, name="LowerSkirt")
-        for s in (-1, 1):
-            vb.box(accent_m, s * (hw + 0.008), -0.65, 2.58, 0.02, L - 2.2, 0.055, name="BeltStripe1")
-            vb.box(accent_m, s * (hw + 0.008), -1.05, 2.48, 0.02, L - 3.0, 0.035, name="BeltStripe2")
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z0 + 0.44, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="LowerSkirt")
+        # Twin crisp silver pinstripes cleanly stopping BEFORE SideLED (nearside) & SideEmblemR (offside)!
+        ns_stripe_end = bay_ys[side_led_idx] - 0.06
+        os_stripe_end = bay_ys[-2] - 0.12
+        for z_s, h_s, nm in ((z_belt_c + 0.055, 0.044, "BeltStripe1"), (z_belt_c - 0.035, 0.028, "BeltStripe2")):
+            vb.conformal_side_strip(accent_m, hull_prof, -1, y_win_r, ns_stripe_end, z_s - h_s / 2, z_s + h_s / 2, x_off=0.007, name=f"{nm}_NS")
+            vb.conformal_side_strip(accent_m, hull_prof, +1, y_win_r, os_stripe_end, z_s - h_s / 2, z_s + h_s / 2, x_off=0.007, name=f"{nm}_OS")
     elif sp["style"] == "heritage_gold":
-        vb.box(skirt_m, 0, -0.02, z0 + 0.19, W + 0.018, L - 0.18, 0.36, bevel=0.02, name="RedValance")
-        for z_band, h_band in ((1.64, 1.14), (3.44, 1.22)):
-            vb.box(accent_m, 0, -0.06, z_band, W + 0.014, L - 0.36, h_band, bevel=0.015, name="EspressoWindowBand")
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z0 + 0.36, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="RedValance")
+        for zb, zt, nm in ((z_lo_bot - 0.04, z_lo_top + 0.04, "EspBandLo"), (z_hi_bot - 0.04, z_hi_top + 0.04, "EspBandHi")):
+            for s in (-1, 1):
+                vb.conformal_side_strip(accent_m, hull_prof, s, y_win_r - 0.04, y_win_f + 0.04, zb, zt, x_off=0.005, name=nm)
     elif sp["style"] == "ev_slash":
-        vb.box(skirt_m, 0, -0.02, z0 + 0.22, W + 0.016, L - 0.22, 0.42, bevel=0.018, name="EVSkirt")
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z0 + 0.40, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="EVSkirt")
+        # Front upper dark cap snapped EXACTLY to upper window Z & front mullion bay_ys[-2]!
         for s in (-1, 1):
-            vb.box(accent_m, s * (hw + 0.008), -0.30, 2.46, 0.02, L - 2.2, 0.075, name="EVWhiteBelt")
-            vb.box(visor_m, s * (hw + 0.006), hl - 1.25, 3.44, 0.022, 1.85, 1.18, name="EVFrontDarkCap")
+            vb.conformal_side_strip(visor_m, hull_prof, s, bay_ys[-2], y_win_f + 0.04, z_hi_bot - 0.02, z_hi_top + 0.02, x_off=0.006, name="EVFrontDarkCap")
+        # Clean white EV belt stripe cleanly broken around SideLED & SideAd (ZERO collisions!)
+        vb.conformal_side_strip(accent_m, hull_prof, -1, y_win_r, ad_ns_y0 - 0.08, z_belt_c - 0.032, z_belt_c + 0.032, x_off=0.007, name="EVBeltNS_R")
+        vb.conformal_side_strip(accent_m, hull_prof, -1, ad_ns_y1 + 0.08, bay_ys[side_led_idx] - 0.06, z_belt_c - 0.032, z_belt_c + 0.032, x_off=0.007, name="EVBeltNS_M")
+        vb.conformal_side_strip(accent_m, hull_prof, +1, y_win_r, ad_os_y0 - 0.08, z_belt_c - 0.032, z_belt_c + 0.032, x_off=0.007, name="EVBeltOS_R")
+        vb.conformal_side_strip(accent_m, hull_prof, +1, ad_os_y1 + 0.08, bay_ys[-2] - 0.12, z_belt_c - 0.032, z_belt_c + 0.032, x_off=0.007, name="EVBeltOS_F")
     elif sp["style"] == "harbour_ribbon":
-        vb.box(skirt_m, 0, -0.02, z0 + 0.34, W + 0.018, L - 0.16, 0.66, bevel=0.02, name="CobaltSkirt")
-        vb.box(accent_m, 0, -0.02, z0 + 0.72, W + 0.022, L - 0.18, 0.12, bevel=0.012, name="CoralRibbon")
-        vb.box(skirt_m, 0, -hl + 0.42, 2.18, W + 0.014, 0.76, 3.60, bevel=0.02, name="RearCobaltBlock")
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z0 + 0.64, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="CobaltSkirt")
+        vb.conformal_wrap(accent_m, hull_prof, -hl, hl, z0 + 0.65, z0 + 0.77, x_off=0.008, wrap_front=True, wrap_rear=False, bevel=0.004, name="CoralRibbon")
+        # Rear cobalt pillar block snapped EXACTLY to rear mullion bay_ys[1]!
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, bay_ys[1], z0 + 0.64, z_crown_b, x_off=0.005, wrap_front=False, wrap_rear=True, bevel=0.004, name="RearCobaltBlock")
     elif sp["style"] == "split_navy":
-        vb.box(skirt_m, 0, -0.02, 1.32, W + 0.018, L - 0.16, 1.92, bevel=0.02, name="NavyLower")
-        vb.box(accent_m, 0, -0.02, 2.34, W + 0.024, L - 0.16, 0.14, bevel=0.014, name="CoralWaist")
+        # Navy lower deck stops DEAD LEVEL at z_lo_top (2.20m) — zero collision with beltline graphics!
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z_lo_top, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="NavyLower")
+        # Coral waist sits cleanly in [2.21, 2.30], leaving [2.32..2.86] 100% clear for Emblem, SideLED, and Hour25 Ad!
+        vb.conformal_wrap(accent_m, hull_prof, -hl, hl, z_lo_top + 0.01, z_lo_top + 0.10, x_off=0.008, bevel=0.004, name="CoralWaist")
     elif sp["style"] == "ev_cyan_yellow":
-        vb.box(accent_m, 0, hl - 1.95, 2.25, W + 0.016, 3.80, 3.82, bevel=0.025, name="YellowFrontCab")
-        vb.box(accent_m, 0, -0.05, H - 0.24, W + 0.016, L - 0.32, 0.36, bevel=0.02, name="YellowUpperCrown")
-        vb.box(skirt_m, 0, -0.02, z0 + 0.24, W + 0.02, L - 0.18, 0.46, bevel=0.018, name="NavySkirt")
+        # Conformal yellow front cab snapped EXACTLY to bay_ys[-3] (zero overhanging wings!)
+        vb.conformal_wrap(accent_m, hull_prof, bay_ys[-3], hl, z0 + 0.44, z_crown_b, x_off=0.005, wrap_front=True, wrap_rear=False, bevel=0.004, name="YellowFrontCab")
+        # Conformal yellow upper crown hugging roof bevel smoothly right up to RoofCap!
+        vb.conformal_wrap(accent_m, hull_prof, -hl, hl, z_hi_top + 0.02, H - 0.025, x_off=0.006, z_mids=(z_crown_b,), wrap_front=True, wrap_rear=True, bevel=0.004, name="YellowUpperCrown")
+        vb.conformal_wrap(skirt_m, hull_prof, -hl, hl, z0, z0 + 0.44, x_off=0.006, z_mids=(z0 + 0.34,), bevel=0.006, name="NavySkirt")
 
-    # Flush Upper & Lower Glazing Bands (leaving clean solid between-deck belt from z=2.18 to z=2.88!)
-    for deck_z, deck_h in ((1.64, 1.04), (3.44, 1.12)):
-        vb.box(mats["glass"], 0, -0.04, deck_z, W + 0.024, L - 0.48, deck_h, bevel=0.018, name="SideGlazing")
-        n_win = 8 if L > 11.4 else 7
-        for s in (-1, 1):
+    # 5. Flush Upper & Lower Side Glazing Bands + Grid-Aligned Mullions (skipping door spans on nearside!)
+    for s in (-1, 1):
+        # Upper deck continuous glazing across all bays
+        vb.conformal_side_strip(mats["glass"], hull_prof, s, y_win_r, y_win_f, z_hi_bot, z_hi_top, x_off=0.011, name="UpperGlazing")
+        for i in range(n_win + 1):
+            wy = bay_ys[i]
+            vb.conformal_side_strip(mats["trim"], hull_prof, s, wy - 0.036, wy + 0.036, z_hi_bot - 0.01, z_hi_top + 0.01, x_off=0.015, name="UpperMullion")
+        # Upper deck sliding vent rail
+        z_vr = z_hi_bot + (z_hi_top - z_hi_bot) * 0.72
+        vb.conformal_side_strip(mats["trim"], hull_prof, s, y_win_r, y_win_f, z_vr - 0.013, z_vr + 0.013, x_off=0.014, name="UpperVentBar")
+
+        # Lower deck glazing: offside is continuous; nearside cleanly pauses for FrontDoor & MidDoor!
+        if s > 0:
+            vb.conformal_side_strip(mats["glass"], hull_prof, s, y_win_r, y_win_f, z_lo_bot, z_lo_top, x_off=0.011, name="LowerGlazingOS")
             for i in range(n_win + 1):
-                wy = -hl + 0.40 + (L - 0.85) * i / n_win
-                vb.box(mats["trim"], s * (hw + 0.015), wy, deck_z, 0.022, 0.08, deck_h + 0.02, name="WinMullion")
-            if deck_z > 3.0:
-                vb.box(mats["trim"], s * (hw + 0.015), -0.04, deck_z + deck_h * 0.24, 0.02, L - 0.55, 0.026, name="VentBar")
-
-    # Front Mask: Upper Windscreen + Amber LED Matrix + Lower Windscreen!
-    vb.box(visor_m, 0, hl - 0.04, 2.68, W * 0.90, 0.12, 2.74, bevel=0.03, name="FrontVisorFrame")
-    vb.box(mats["glass_dark"], 0, hl + 0.01, 3.44, W * 0.84, 0.06, 1.10, bevel=0.015, name="UpperWindscreen")
-    vb.box(mats["glass_dark"], 0, hl + 0.01, 1.76, W * 0.84, 0.06, 1.12, bevel=0.015, name="LowerWindscreen")
-    vb.decal(led_m, (0, hl + 0.036, 2.58), "+Y", W * 0.80, 0.36, name="FrontLED")
-    # Nearside side LED cleanly behind front door inside between-deck belt (z=2.56 -> zero overlap!)
-    vb.decal(led_m, (-hw - 0.022, hl - 2.35, 2.56), "-X", 1.12, 0.26, name="SideLED")
-    vb.decal(led_m, (0, -hl - 0.044, 3.42), "-Y", 0.96, 0.24, name="RearLED")
-
-    # Original Front Headlamp Pods + Bumpers
-    vb.box(mats["bumper_dark"], 0, hl + 0.05, z0 + 0.17, W * 0.96, 0.14, 0.26, bevel=0.035, name="FrontBumper")
-    vb.box(mats["bumper_dark"], 0, -hl - 0.04, z0 + 0.17, W * 0.96, 0.14, 0.26, bevel=0.035, name="RearBumper")
-    for s in (-1, 1):
-        hx = s * hw * 0.72
-        if sp["head_style"] == "vertical_twin":
-            vb.box(visor_m, hx, hl + 0.01, z0 + 0.56, 0.24, 0.06, 0.36, bevel=0.02, name="LampPod")
-            vb.box(mats["head_led"], hx, hl + 0.04, z0 + 0.64, 0.17, 0.03, 0.12, bevel=0.012, name="LampTop")
-            vb.box(mats["head_led"], hx, hl + 0.04, z0 + 0.48, 0.17, 0.03, 0.10, bevel=0.012, name="LampBot")
-            vb.box(mats["amber"], hx + s * 0.14, hl + 0.02, z0 + 0.56, 0.05, 0.04, 0.24, bevel=0.008, name="LampInd")
-        elif sp["head_style"] == "led_blade":
-            vb.box(visor_m, hx, hl + 0.01, z0 + 0.52, 0.42, 0.06, 0.18, bevel=0.02, name="BladePod")
-            vb.box(mats["head_led"], hx, hl + 0.04, z0 + 0.54, 0.36, 0.03, 0.08, bevel=0.012, name="HeadBlade")
-            vb.box(mats["amber"], hx, hl + 0.04, z0 + 0.45, 0.26, 0.03, 0.04, bevel=0.006, name="IndBlade")
-        elif sp["head_style"] == "round_twin":
-            vb.box(visor_m, hx, hl + 0.01, z0 + 0.52, 0.38, 0.06, 0.22, bevel=0.025, name="RoundPod")
-            for dx in (-0.09, 0.09):
-                vb.box(mats["head"], hx + dx, hl + 0.04, z0 + 0.52, 0.13, 0.03, 0.13, bevel=0.04, name="RoundLamp")
-            vb.box(mats["amber"], hx + s * 0.20, hl + 0.02, z0 + 0.52, 0.05, 0.04, 0.16, bevel=0.01, name="RoundInd")
+                wy = bay_ys[i]
+                vb.conformal_side_strip(mats["trim"], hull_prof, s, wy - 0.036, wy + 0.036, z_lo_bot - 0.01, z_lo_top + 0.01, x_off=0.015, name="LowerMullionOS")
         else:
-            vb.box(visor_m, hx, hl + 0.01, z0 + 0.52, 0.40, 0.06, 0.22, bevel=0.02, name="RectPod")
-            vb.box(mats["head"], hx - s * 0.04, hl + 0.04, z0 + 0.52, 0.24, 0.03, 0.14, bevel=0.015, name="RectHead")
-            vb.box(mats["amber"], hx + s * 0.13, hl + 0.04, z0 + 0.52, 0.09, 0.03, 0.14, bevel=0.012, name="RectInd")
+            # Segments between doors on nearside: [0..md_idx], [md_idx+1..fd_idx]
+            for seg_a, seg_b in ((0, md_idx), (md_idx + 1, fd_idx)):
+                if seg_b > seg_a:
+                    vb.conformal_side_strip(mats["glass"], hull_prof, s, bay_ys[seg_a], bay_ys[seg_b], z_lo_bot, z_lo_top, x_off=0.011, name="LowerGlazingNS")
+                    for i in range(seg_a, seg_b + 1):
+                        wy = bay_ys[i]
+                        vb.conformal_side_strip(mats["trim"], hull_prof, s, wy - 0.036, wy + 0.036, z_lo_bot - 0.01, z_lo_top + 0.01, x_off=0.015, name="LowerMullionNS")
 
-    # Crisp Operator Emblems (front mask + strictly inside between-deck belt z=2.56 -> zero window/door overlap!)
-    vb.decal(emb_m, (0, hl + 0.026, z0 + 0.56), "+Y", 1.00, 0.29, name="FrontEmblem")
-    vb.decal(emb_m, (-hw - 0.022, hl - 0.92, 2.56), "-X", 1.18, 0.34, name="SideEmblemL")
-    vb.decal(emb_m, (hw + 0.022, hl - 1.35, 2.56), "+X", 1.24, 0.36, name="SideEmblemR")
+    # 6. Flush Front Visor Mask (strictly inside flat nose face & aligned DEAD LEVEL with side deck datums!)
+    visor_w = hw_front * 1.84  # strictly inside 2 * hw_front -> clean uniform painted A-pillars!
+    vb.box(visor_m, 0, hl - 0.01, (z_lo_bot + z_hi_top) * 0.5, visor_w, 0.045, z_hi_top - z_lo_bot + 0.04, bevel=0.018, name="FrontVisorFrame")
+    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_hi_bot + z_hi_top) * 0.5, visor_w - 0.12, 0.025, z_hi_top - z_hi_bot - 0.02, bevel=0.008, name="UpperWindscreen")
+    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_lo_bot + z_lo_top) * 0.5, visor_w - 0.12, 0.025, z_lo_top - z_lo_bot - 0.02, bevel=0.008, name="LowerWindscreen")
+    vb.decal(led_m, (0, hl + 0.028, z_belt_c), "+Y", visor_w - 0.16, 0.36, name="FrontLED")
 
-    # Clean Non-Overlapping Fictional Bus Side Ad Banner (strictly inside between-deck belt z=[2.32..2.84]!)
-    if ad_m is not None:
-        ad_len_l = 4.20 if L > 11.2 else 3.60
-        ad_len_r = 5.40 if L > 11.2 else 4.60
-        # Nearside: centered behind mid-door / above waist cleanly at z=2.58, height=0.52 (clears z=2.30 door top & z=2.88 upper glass!)
-        vb.box(mats["trim"], -hw - 0.014, -1.65, 2.58, 0.022, ad_len_l + 0.06, 0.56, bevel=0.006, name="AdFrameL")
-        vb.decal(ad_m, (-hw - 0.028, -1.65, 2.58), "-X", ad_len_l, 0.50, name="SideAdL")
-        # Offside: full unobstructed central banner!
-        vb.box(mats["trim"], hw + 0.014, -0.75, 2.58, 0.022, ad_len_r + 0.06, 0.58, bevel=0.006, name="AdFrameR")
-        vb.decal(ad_m, (hw + 0.028, -0.75, 2.58), "+X", ad_len_r, 0.52, name="SideAdR")
+    # Nearside Side LED aligned to exact beltline center z_belt_c inside side_led_idx bay!
+    vb.box(mats["trim"], -hw - 0.008, side_led_y, z_belt_c, 0.020, side_led_w + 0.05, 0.30, bevel=0.005, name="SideLEDFrame")
+    vb.decal(led_m, (-hw - 0.020, side_led_y, z_belt_c), "-X", side_led_w, 0.25, name="SideLED")
 
-    # White Front / Yellow Rear HK Plates
-    vb.decal(pf_m, (0, hl + 0.128, z0 + 0.17), "+Y", 0.54, 0.155, name="FrontPlate")
-    vb.decal(pr_m, (0, -hl - 0.118, z0 + 0.18), "-Y", 0.54, 0.155, name="RearPlate")
-
-    # Nearside (-X) Front + Mid Dual-Leaf Doors (top at z=2.28 -> cleanly below z=2.34 waist!)
-    front_door_y = hl - 1.02
-    mid_door_y = 0.25 if L > 11.4 else 0.10
-    for dy in (front_door_y, mid_door_y):
-        vb.box(mats["trim"], -hw - 0.016, dy, 1.32, 0.045, 1.24, 1.94, bevel=0.012, name="DoorFrame")
-        for leaf in (-0.28, 0.28):
-            vb.box(mats["glass"], -hw - 0.032, dy + leaf, 1.36, 0.022, 0.50, 1.76, bevel=0.008, name="DoorGlass")
-            vb.box(mats["rail_yellow"], -hw - 0.044, dy + leaf, 1.36, 0.02, 0.44, 0.052, name="DoorRail")
-
-    # Rear Engine Bay Louvers + Rear Tail Lamp Clusters
-    vb.box(mats["glass"], 0, -hl - 0.01, 3.44, W * 0.72, 0.05, 0.86, bevel=0.015, name="RearUpperGlass")
-    for k in range(7):
-        vb.box(mats["grille"], 0, -hl - 0.012, 0.88 + k * 0.13, W * 0.66, 0.04, 0.055, name="RearLouver")
+    # 7. Bumpers + Original Front Headlamp Pods (flush to front nose width!)
+    fb_w = hw_front * 2.02
+    rb_w = hw_rear * 2.02
+    vb.box(mats["bumper_dark"], 0, hl + 0.045, z0 + 0.16, fb_w, 0.12, 0.24, bevel=0.032, name="FrontBumper")
+    vb.box(mats["bumper_dark"], 0, -hl - 0.040, z0 + 0.16, rb_w, 0.12, 0.24, bevel=0.032, name="RearBumper")
+    z_hl = z0 + 0.54
     for s in (-1, 1):
-        vb.box(mats["trim"], s * hw * 0.82, -hl - 0.012, 1.18, 0.18, 0.05, 0.68, bevel=0.015, name="TailCluster")
-        vb.box(mats["tail"], s * hw * 0.82, -hl - 0.034, 1.34, 0.12, 0.03, 0.20, bevel=0.01, name="TailRed")
-        vb.box(mats["amber"], s * hw * 0.82, -hl - 0.034, 1.12, 0.12, 0.03, 0.14, bevel=0.01, name="TailAmber")
-        vb.box(mats["white_lamp"], s * hw * 0.82, -hl - 0.034, 0.94, 0.12, 0.03, 0.10, bevel=0.01, name="TailRev")
-        vb.box(mats["tail"], s * hw * 0.82, -hl - 0.01, H - 0.34, 0.12, 0.04, 0.08, bevel=0.01, name="HighBrake")
+        hx = s * hw_front * 0.74
+        if sp["head_style"] == "vertical_twin":
+            vb.box(visor_m, hx, hl + 0.006, z_hl, 0.24, 0.045, 0.34, bevel=0.016, name="LampPod")
+            vb.box(mats["head_led"], hx, hl + 0.030, z_hl + 0.075, 0.17, 0.022, 0.11, bevel=0.010, name="LampTop")
+            vb.box(mats["head_led"], hx, hl + 0.030, z_hl - 0.075, 0.17, 0.022, 0.10, bevel=0.010, name="LampBot")
+            vb.box(mats["amber"], hx + s * 0.135, hl + 0.018, z_hl, 0.045, 0.030, 0.24, bevel=0.008, name="LampInd")
+        elif sp["head_style"] == "led_blade":
+            vb.box(visor_m, hx, hl + 0.006, z_hl, 0.40, 0.045, 0.18, bevel=0.016, name="BladePod")
+            vb.box(mats["head_led"], hx, hl + 0.030, z_hl + 0.025, 0.34, 0.022, 0.075, bevel=0.010, name="HeadBlade")
+            vb.box(mats["amber"], hx, hl + 0.030, z_hl - 0.055, 0.26, 0.022, 0.038, bevel=0.006, name="IndBlade")
+        elif sp["head_style"] == "round_twin":
+            vb.box(visor_m, hx, hl + 0.006, z_hl, 0.36, 0.045, 0.20, bevel=0.020, name="RoundPod")
+            for dx in (-0.085, 0.085):
+                vb.box(mats["head"], hx + dx, hl + 0.030, z_hl, 0.125, 0.024, 0.125, bevel=0.036, name="RoundLamp")
+            vb.box(mats["amber"], hx + s * 0.19, hl + 0.018, z_hl, 0.045, 0.030, 0.15, bevel=0.008, name="RoundInd")
+        else:
+            vb.box(visor_m, hx, hl + 0.006, z_hl, 0.38, 0.045, 0.20, bevel=0.016, name="RectPod")
+            vb.box(mats["head"], hx - s * 0.04, hl + 0.030, z_hl, 0.23, 0.024, 0.13, bevel=0.012, name="RectHead")
+            vb.box(mats["amber"], hx + s * 0.125, hl + 0.030, z_hl, 0.085, 0.024, 0.13, bevel=0.010, name="RectInd")
 
-    # Twin Front Wipers + Long HK Bus Wing Mirrors
-    for wx in (-0.42, 0.42):
-        vb.rod(mats["trim"], (wx, hl + 0.04, 1.24), (wx - 0.22, hl + 0.04, 1.88), 0.03, name="Wiper")
+    # 8. Transparent RGBA Operator Emblems (strictly aligned to z_belt_c & bay grid, ZERO sticker patches!)
+    vb.decal(emb_f_m, (0, hl + 0.018, z_hl), "+Y", 0.96, 0.28, name="FrontEmblem")
+    vb.decal(emb_s_m, (-hw - 0.014, front_door_y, z_belt_c), "-X", min(1.14, bay_w - 0.12), 0.33, name="SideEmblemL")
+    vb.decal(emb_s_m, (hw + 0.014, emb_os_y, z_belt_c), "+X", min(1.18, bay_w - 0.10), 0.34, name="SideEmblemR")
+
+    # 9. Grid-Aligned Fictional Bus Side Ad Banner (strictly inside [2.30..2.78], ZERO stripe/door overlap!)
+    if ad_m is not None:
+        ad_ns_len = ad_ns_y1 - ad_ns_y0
+        ad_ns_cy = (ad_ns_y0 + ad_ns_y1) * 0.5
+        ad_os_len = ad_os_y1 - ad_os_y0
+        ad_os_cy = (ad_os_y0 + ad_os_y1) * 0.5
+        vb.box(mats["trim"], -hw - 0.010, ad_ns_cy, z_belt_c, 0.018, ad_ns_len + 0.05, 0.46, bevel=0.005, name="AdFrameL")
+        vb.decal(ad_m, (-hw - 0.022, ad_ns_cy, z_belt_c), "-X", ad_ns_len, 0.41, name="SideAdL")
+        vb.box(mats["trim"], hw + 0.010, ad_os_cy, z_belt_c, 0.018, ad_os_len + 0.05, 0.46, bevel=0.005, name="AdFrameR")
+        vb.decal(ad_m, (hw + 0.022, ad_os_cy, z_belt_c), "+X", ad_os_len, 0.41, name="SideAdR")
+
+    # 10. White Front / Yellow Rear HK Plates (aligned cleanly on bumper faces)
+    vb.decal(pf_m, (0, hl + 0.110, z0 + 0.16), "+Y", 0.54, 0.155, name="FrontPlate")
+    vb.decal(pr_m, (0, -hl - 0.105, z0 + 0.16), "-Y", 0.54, 0.155, name="RearPlate")
+
+    # 11. Nearside Front & Mid Dual-Leaf Doors — TOP DEAD LEVEL WITH LOWER WINDOWS (z = z_lo_top = 2.20m!)
+    door_z0 = z0 + 0.04
+    door_h = z_lo_top - door_z0
+    door_cz = (door_z0 + z_lo_top) * 0.5
+    door_span = fd_y1 - fd_y0
+    leaf_w = (door_span - 0.16) * 0.5
+    leaf_off = leaf_w * 0.5 + 0.025
+    for dy in (front_door_y, mid_door_y):
+        vb.box(mats["trim"], -hw - 0.008, dy, door_cz, 0.036, door_span, door_h, bevel=0.010, name="DoorFrame")
+        for s_leaf in (-1, 1):
+            vb.box(mats["glass"], -hw - 0.022, dy + s_leaf * leaf_off, door_cz + 0.02, 0.018, leaf_w, door_h - 0.14, bevel=0.006, name="DoorGlass")
+            vb.box(mats["rail_yellow"], -hw - 0.033, dy + s_leaf * leaf_off, door_cz + 0.04, 0.016, leaf_w - 0.06, 0.048, name="DoorRail")
+
+    # 12. Aligned Rear Elevation (RearUpperGlass aligned with side upper deck; TailCluster aligned with RearLouver!)
+    vb.box(mats["glass"], 0, -hl - 0.008, (z_hi_bot + z_hi_top) * 0.5, hw_rear * 1.54, 0.032, (z_hi_top - z_hi_bot) * 0.88, bevel=0.012, name="RearUpperGlass")
+    vb.decal(led_m, (0, -hl - 0.028, (z_hi_bot + z_hi_top) * 0.5), "-Y", 0.96, 0.24, name="RearLED")
+
+    # Rear engine louvers and tail clusters share EXACT vertical bounds [0.84, 1.56]!
+    z_rbot, z_rtop = 0.84, 1.56
+    z_rmid = (z_rbot + z_rtop) * 0.5
+    n_louv = 7
+    for k in range(n_louv):
+        lz = z_rbot + 0.03 + (z_rtop - z_rbot - 0.06) * k / (n_louv - 1)
+        vb.box(mats["grille"], 0, -hl - 0.008, lz, hw_rear * 1.24, 0.028, 0.048, name="RearLouver")
+    for s in (-1, 1):
+        tx = s * hw_rear * 0.80
+        vb.box(mats["trim"], tx, -hl - 0.008, z_rmid, 0.18, 0.036, z_rtop - z_rbot, bevel=0.012, name="TailCluster")
+        vb.box(mats["tail"], tx, -hl - 0.026, z_rtop - 0.16, 0.12, 0.020, 0.22, bevel=0.008, name="TailRed")
+        vb.box(mats["amber"], tx, -hl - 0.026, z_rmid - 0.05, 0.12, 0.020, 0.15, bevel=0.008, name="TailAmber")
+        vb.box(mats["white_lamp"], tx, -hl - 0.026, z_rbot + 0.11, 0.12, 0.020, 0.11, bevel=0.008, name="TailRev")
+        # High brake / marker lamps cleanly aligned below RearUpperGlass (matching real HK rear layout!)
+        vb.box(mats["tail"], tx, -hl - 0.008, z_hi_bot - 0.06, 0.14, 0.026, 0.065, bevel=0.008, name="HighBrake")
+
+    # 13. Twin Front Wipers + Wing Mirrors
+    for wx in (-0.40, 0.40):
+        vb.rod(mats["trim"], (wx, hl + 0.035, z_lo_bot + 0.08), (wx - 0.22, hl + 0.035, z_lo_bot + 0.68), 0.026, name="Wiper")
     for s in (-1, 1):
         arm_z = 2.48 if s < 0 else 2.26
-        vb.rod(mats["trim"], (s * hw * 0.94, hl - 0.14, arm_z), (s * (hw + 0.24), hl + 0.18, arm_z - 0.04), 0.042, name="BusMirrorArm")
-        vb.box(mats["trim"], s * (hw + 0.26), hl + 0.18, arm_z - 0.22, 0.10, 0.20, 0.46, bevel=0.025, name="BusMirror")
+        vb.rod(mats["trim"], (s * hw_front * 0.98, hl - 0.10, arm_z), (s * (hw + 0.22), hl + 0.18, arm_z - 0.04), 0.038, name="BusMirrorArm")
+        vb.box(mats["trim"], s * (hw + 0.24), hl + 0.18, arm_z - 0.22, 0.095, 0.18, 0.44, bevel=0.022, name="BusMirror")
 
     vb.box(mats["wheel_well"], 0, 0, z0 - 0.04, W * 0.82, L - 0.65, 0.18, name="Chassis")
     for ay in sp["axles"]:
         vb.wheel_pair(mats, hw, ay, sp["r"], 0.30, spoke_count=6)
 
-    return vb.join_all(f"Mock_{variant.upper()}"), (L, W, H + 0.18)
+    return vb.join_all(f"Mock_{variant.upper()}"), (L, W, H + 0.17)
 
 
 # ---------------------------------------------------------------------------
@@ -748,15 +1194,15 @@ def build_taxi(col, variant, mats):
     silver_m = mats["silver_roof"]
     roof_f_m = make_decal_mat("Taxi_RoofF", DECALS / "taxi_roof_front.png", emit_day=0.70, emit_night=3.2, fallback_hex="#f8f6f0")
     roof_s_m = make_decal_mat("Taxi_RoofS", DECALS / "taxi_roof_side.png", emit_day=0.60, emit_night=2.8, fallback_hex="#f8f6f0")
-    door_m = make_decal_mat("Taxi_Door", DECALS / "taxi_door.png", rough=0.22, fallback_hex="#c21b22")
+    door_m = make_decal_mat("Taxi_Door", DECALS / "taxi_door.png", rough=0.22, fallback_hex="#c21b22", alpha=True)
     hire_m = make_decal_mat("Taxi_Hire", DECALS / "taxi_for_hire.png", emit_day=0.55, emit_night=3.4, fallback_hex="#d81c20")
     seats_m = make_decal_mat(f"{variant}_Seats", DECALS / ("taxi_seats_5.png" if variant == "t1" else "taxi_seats_4.png"), fallback_hex="#16804c")
     pf_m = make_decal_mat(f"{variant}_PF", DECALS / f"plate_{variant}_f.png", fallback_hex="#f0f0e8")
     pr_m = make_decal_mat(f"{variant}_PR", DECALS / f"plate_{variant}_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
 
     if variant in ("t1", "t3"):
-        # T1 Classic 3-Box Heritage Sedan (4.68m x 1.72m x 1.53m)
-        # T3 Stylized Tilt-Shift Sedan (4.46m x 1.80m x 1.62m)
+        # T1 Classic 3-Box Heritage Sedan (4.68m x 1.72m x 1.51m)
+        # T3 Stylized Tilt-Shift Sedan (4.46m x 1.80m x 1.60m)
         stylized = (variant == "t3")
         L = 4.46 if stylized else 4.68
         W = 1.80 if stylized else 1.72
@@ -768,81 +1214,106 @@ def build_taxi(col, variant, mats):
         z0 = 0.24
         hood_y = hl - (1.02 if stylized else 1.22)
         boot_y = -hl + (0.74 if stylized else 0.90)
+        roof_r0 = boot_y + (0.38 if stylized else 0.44)
+        roof_r1 = hood_y - (0.42 if stylized else 0.48)
+        hw_nose = hw * 0.92
+        hw_tail = hw * 0.93
 
-        # Lower red 3-box body
+        # 1. Lower Red 3-Box Body
         lower_st = [
-            (-hl, [(0.0, z0 + 0.08), (hw * 0.90, z0 + 0.08), (hw * 0.95, z0 + 0.26), (hw * 0.92, H_belt - 0.04), (0.0, H_belt - 0.02)]),
+            (-hl, [(0.0, z0 + 0.06), (hw * 0.90, z0 + 0.06), (hw_tail, z0 + 0.26), (hw_tail, H_belt - 0.03), (0.0, H_belt - 0.015)]),
             (-hl + 0.14, [(0.0, z0), (hw * 0.96, z0), (hw, z0 + 0.28), (hw * 0.98, H_belt), (0.0, H_belt)]),
             (boot_y, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.28), (hw, H_belt), (0.0, H_belt)]),
             (hood_y, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.28), (hw, H_belt), (0.0, H_belt)]),
-            (hl - 0.14, [(0.0, z0), (hw * 0.95, z0), (hw * 0.98, z0 + 0.26), (hw * 0.94, H_belt - 0.08), (0.0, H_belt - 0.06)]),
-            (hl, [(0.0, z0 + 0.08), (hw * 0.88, z0 + 0.08), (hw * 0.92, z0 + 0.26), (hw * 0.88, H_belt - 0.12), (0.0, H_belt - 0.10)]),
+            (hl - 0.14, [(0.0, z0), (hw * 0.95, z0), (hw * 0.97, z0 + 0.26), (hw * 0.95, H_belt - 0.06), (0.0, H_belt - 0.04)]),
+            (hl, [(0.0, z0 + 0.06), (hw * 0.89, z0 + 0.06), (hw_nose, z0 + 0.26), (hw_nose, H_belt - 0.10), (0.0, H_belt - 0.08)]),
         ]
-        vb.loft(red_m, lower_st, bevel=0.055 if stylized else 0.038, name="SedanLower")
+        vb.loft(red_m, lower_st, bevel=0.048 if stylized else 0.034, name="SedanLower")
 
-        # Clean Single Sculpted Greenhouse (glossy dark tinted glass with properly sloped front & rear glass!)
-        roof_r0 = boot_y + (0.46 if not stylized else 0.38)
-        roof_r1 = hood_y - (0.50 if not stylized else 0.42)
-        top_w = hw * (0.79 if not stylized else 0.82)
-        bot_w = hw * 0.93
-        h_glass_top = H_roof - 0.055
-        # True 4-station tapered greenhouse: rear base -> rear roof -> front roof -> front base
+        # 2. ONE Unified Metallic Silver Greenhouse Shell (Roof + A/B/C Pillars seamlessly sculpted as 1 piece!)
+        bot_w = hw * 0.95
+        top_w = hw * (0.81 if stylized else 0.78)
         bm = bmesh.new()
-        r0 = [bm.verts.new(p) for p in [(-bot_w, boot_y, H_belt - 0.02), (bot_w, boot_y, H_belt - 0.02), (bot_w, hood_y, H_belt - 0.02), (-bot_w, hood_y, H_belt - 0.02)]]
-        r1 = [bm.verts.new(p) for p in [(-top_w, roof_r0, h_glass_top), (top_w, roof_r0, h_glass_top), (top_w, roof_r1, h_glass_top), (-top_w, roof_r1, h_glass_top)]]
+        r0 = [bm.verts.new(p) for p in [(-bot_w, boot_y, H_belt - 0.01), (bot_w, boot_y, H_belt - 0.01), (bot_w, hood_y, H_belt - 0.01), (-bot_w, hood_y, H_belt - 0.01)]]
+        r1 = [bm.verts.new(p) for p in [(-top_w, roof_r0, H_roof), (top_w, roof_r0, H_roof), (top_w, roof_r1, H_roof), (-top_w, roof_r1, H_roof)]]
         for j in range(4):
             jn = (j + 1) % 4
             bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
         bm.faces.new(list(reversed(r0)))
         bm.faces.new(r1)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        me = bpy.data.meshes.new("SedanGlasshouse")
-        bm.to_mesh(me); bm.free()
-        vb._link(bpy.data.objects.new("SedanGlasshouse", me), mats["glass_cab"], bevel=0.02)
+        me = bpy.data.meshes.new("SedanSilverGreenhouse")
+        bm.to_mesh(me)
+        bm.free()
+        vb._link(bpy.data.objects.new("SedanSilverGreenhouse", me), silver_m, bevel=0.042 if stylized else 0.030)
 
-        # Clean Metallic Silver Roof Cap sitting smoothly ON TOP of the glasshouse!
-        roof_len = roof_r1 - roof_r0 + 0.08
-        roof_cy = (roof_r0 + roof_r1) * 0.5
-        vb.box(silver_m, 0, roof_cy, H_roof - 0.025, top_w * 2.08, roof_len, 0.085, bevel=0.032, name="SilverRoofCap")
+        # 3. Exact Coplanar Flush Window Panes directly on the 4 Faces of SedanSilverGreenhouse!
+        # Front windscreen (viewer looking at +Y face: left=+X, right=-X)
+        f_bl, f_br = Vector((bot_w, hood_y, H_belt)), Vector((-bot_w, hood_y, H_belt))
+        f_tr, f_tl = Vector((-top_w, roof_r1, H_roof)), Vector((top_w, roof_r1, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], f_bl, f_br, f_tr, f_tl, 0.075, 0.925, 0.05, 0.87, proud=0.005, thickness=0.012, bevel=0.003, name="FrontGlass")
 
-        # Flush Silver A / B / C Pillars tucked cleanly into roof cap & beltline (zero horns!)
+        # Rear window (viewer looking at -Y face: left=-X, right=+X)
+        r_bl, r_br = Vector((-bot_w, boot_y, H_belt)), Vector((bot_w, boot_y, H_belt))
+        r_tr, r_tl = Vector((top_w, roof_r0, H_roof)), Vector((-top_w, roof_r0, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], r_bl, r_br, r_tr, r_tl, 0.11, 0.89, 0.06, 0.86, proud=0.005, thickness=0.012, bevel=0.003, name="RearGlass")
+
+        # Side windows (2 panes per side separated cleanly by the integral silver B-pillar!)
+        # Nearside (-X): left=+Y (front), right=-Y (rear)
+        ns_bl, ns_br = Vector((-bot_w, hood_y, H_belt)), Vector((-bot_w, boot_y, H_belt))
+        ns_tr, ns_tl = Vector((-top_w, roof_r0, H_roof)), Vector((-top_w, roof_r1, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], ns_bl, ns_br, ns_tr, ns_tl, 0.07, 0.46, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name="SideGlassNS_F")
+        vb.face_inset_panel(mats["glass_cab"], ns_bl, ns_br, ns_tr, ns_tl, 0.52, 0.87, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name="SideGlassNS_R")
+
+        # Offside (+X): left=-Y (rear), right=+Y (front)
+        os_bl, os_br = Vector((bot_w, boot_y, H_belt)), Vector((bot_w, hood_y, H_belt))
+        os_tr, os_tl = Vector((top_w, roof_r1, H_roof)), Vector((top_w, roof_r0, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], os_bl, os_br, os_tr, os_tl, 0.13, 0.48, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name="SideGlassOS_R")
+        vb.face_inset_panel(mats["glass_cab"], os_bl, os_br, os_tr, os_tl, 0.54, 0.93, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name="SideGlassOS_F")
+
+        # 4. Crisp Side Trim, Handles, Mirrors & Transparent RGBA "的士 TAXI" Door Lettering!
         mid_rub_len = (axles[1] - r_wheel - 0.14) - (axles[0] + r_wheel + 0.14)
         mid_rub_y = (axles[0] + axles[1]) * 0.5
+        rub_z = z0 + 0.23
+        roof_cy = (roof_r0 + roof_r1) * 0.5
         for s in (-1, 1):
-            vb.rod(silver_m, (s * (bot_w - 0.01), hood_y - 0.03, H_belt), (s * (top_w - 0.01), roof_r1 + 0.01, h_glass_top - 0.01), 0.072, name="APillar")
-            vb.rod(silver_m, (s * (bot_w - 0.005), roof_cy, H_belt), (s * (top_w + 0.005), roof_cy, h_glass_top - 0.01), 0.068, name="BPillar")
-            vb.rod(silver_m, (s * (bot_w - 0.01), boot_y + 0.05, H_belt), (s * (top_w - 0.01), roof_r0 - 0.01, h_glass_top - 0.01), 0.14, name="CPillar")
-            # Crisp silver window belt trim + wheelbase-only black side rub-strip (clears tires!)
-            vb.box(silver_m, s * (hw * 0.96), roof_cy, H_belt, 0.03, hood_y - boot_y + 0.04, 0.034, name="SilverBeltSill")
-            vb.box(mats["bumper_dark"], s * (hw + 0.006), mid_rub_y, z0 + 0.28, 0.026, mid_rub_len, 0.062, bevel=0.01, name="RubStrip")
-            for hy in (-0.48, 0.34):
-                vb.box(mats["chrome"], s * (hw + 0.014), hy, H_belt - 0.10, 0.03, 0.14, 0.036, bevel=0.008, name="Handle")
-            vb.box(mats["trim"], s * (hw + 0.08), hood_y - 0.12, H_belt + 0.07, 0.15, 0.11, 0.10, bevel=0.022, name="Mirror")
-            vb.decal(door_m, (s * (hw + 0.012), -0.44, H_belt - 0.26), "-X" if s < 0 else "+X", 0.36, 0.29, name="DoorTaxiText")
+            vb.box(mats["bumper_dark"], s * (hw + 0.004), mid_rub_y, rub_z, 0.022, mid_rub_len, 0.052, bevel=0.008, name="RubStrip")
+            for hy in (-0.54, 0.34):
+                vb.box(mats["chrome"], s * (hw + 0.012), hy, H_belt - 0.09, 0.026, 0.13, 0.032, bevel=0.006, name="Handle")
+            vb.box(mats["trim"], s * (hw + 0.075), hood_y - 0.14, H_belt + 0.05, 0.14, 0.10, 0.09, bevel=0.020, name="Mirror")
+            # Transparent RGBA "的士 TAXI" centered cleanly between handle & rub-strip on rear door!
+            vb.decal(door_m, (s * (hw + 0.009), -0.46, (rub_z + 0.026 + H_belt - 0.106) * 0.5), "-X" if s < 0 else "+X", 0.34, 0.26, name="DoorTaxiText")
 
-        # Bumpers, original split chrome grille (or twin-round retro lamps on T3!), tail lamps
-        vb.box(mats["bumper_dark"], 0, hl + 0.04, z0 + 0.18, W * 0.99, 0.15, 0.19, bevel=0.032, name="FrontBumper")
-        vb.box(mats["bumper_dark"], 0, -hl - 0.04, z0 + 0.18, W * 0.99, 0.15, 0.19, bevel=0.032, name="RearBumper")
-        vb.box(mats["chrome"], 0, hl - 0.01, z0 + 0.44, W * 0.44, 0.06, 0.20, bevel=0.015, name="GrilleFrame")
-        vb.box(mats["grille"], 0, hl + 0.008, z0 + 0.44, W * 0.40, 0.04, 0.15, bevel=0.01, name="GrilleCore")
-        vb.box(mats["chrome"], 0, hl + 0.024, z0 + 0.44, W * 0.40, 0.02, 0.026, name="GrilleSplitBar")
+        # 5. Flush Matched Bumpers + Shared Horizontal Lamp & Grille Datum!
+        fb_w = hw_nose * 2.02
+        rb_w = hw_tail * 2.02
+        vb.box(mats["bumper_dark"], 0, hl + 0.04, z0 + 0.16, fb_w, 0.13, 0.18, bevel=0.030, name="FrontBumper")
+        vb.box(mats["bumper_dark"], 0, -hl - 0.04, z0 + 0.16, rb_w, 0.13, 0.18, bevel=0.030, name="RearBumper")
+
+        z_lamp = z0 + 0.43
+        h_lamp = 0.18
+        vb.box(mats["chrome"], 0, hl + 0.006, z_lamp, fb_w * 0.42, 0.040, h_lamp, bevel=0.012, name="GrilleFrame")
+        vb.box(mats["grille"], 0, hl + 0.020, z_lamp, fb_w * 0.38, 0.024, h_lamp - 0.036, bevel=0.008, name="GrilleCore")
+        vb.box(mats["chrome"], 0, hl + 0.032, z_lamp, fb_w * 0.38, 0.016, 0.022, name="GrilleSplitBar")
         for s in (-1, 1):
             if stylized:
-                vb.box(mats["chrome"], s * hw * 0.68, hl - 0.008, z0 + 0.44, 0.30, 0.05, 0.22, bevel=0.04, name="LampBezel")
-                vb.box(mats["head"], s * hw * 0.68, hl + 0.018, z0 + 0.44, 0.20, 0.04, 0.18, bevel=0.06, name="Headlamp")
+                vb.box(mats["chrome"], s * hw_nose * 0.67, hl + 0.006, z_lamp, 0.28, 0.040, h_lamp, bevel=0.032, name="LampBezel")
+                vb.box(mats["head"], s * hw_nose * 0.67, hl + 0.026, z_lamp, 0.18, 0.024, h_lamp - 0.03, bevel=0.045, name="Headlamp")
             else:
-                vb.box(mats["head"], s * hw * 0.66, hl - 0.004, z0 + 0.44, 0.30, 0.06, 0.18, bevel=0.02, name="Headlamp")
-            vb.box(mats["amber"], s * hw * 0.87, hl - 0.02, z0 + 0.44, 0.09, 0.09, 0.16, bevel=0.015, name="FrontInd")
-            vb.box(mats["tail"], s * hw * 0.72, -hl - 0.004, z0 + 0.46, 0.34, 0.06, 0.19, bevel=0.018, name="TailLamp")
-            vb.box(mats["amber"], s * hw * 0.86, -hl - 0.008, z0 + 0.46, 0.09, 0.05, 0.15, bevel=0.012, name="RearInd")
+                vb.box(mats["head"], s * hw_nose * 0.66, hl + 0.008, z_lamp, 0.28, 0.042, h_lamp, bevel=0.016, name="Headlamp")
+            vb.box(mats["amber"], s * hw_nose * 0.89, hl + 0.004, z_lamp, 0.085, 0.046, h_lamp - 0.01, bevel=0.012, name="FrontInd")
+            vb.box(mats["tail"], s * hw_tail * 0.70, -hl - 0.006, z_lamp + 0.02, 0.32, 0.044, h_lamp, bevel=0.014, name="TailLamp")
+            vb.box(mats["amber"], s * hw_tail * 0.90, -hl - 0.008, z_lamp + 0.02, 0.085, 0.042, h_lamp - 0.02, bevel=0.010, name="RearInd")
 
         vb.rod(mats["trim"], (0.0, -hl + 0.34, H_belt - 0.02), (0.0, -hl + 0.22, H_belt + 0.44), 0.012, name="WhipAntenna")
         roof_sign_y = roof_cy + 0.08
-        roof_sign_z = H_roof + 0.10
-        hire_y = hood_y - 0.06
-        hire_z = H_belt + 0.06
-        sign_w = 0.64 if stylized else 0.56
-        sign_h = 0.21 if stylized else 0.18
+        roof_sign_z = H_roof + 0.095
+        sign_w = 0.62 if stylized else 0.56
+        sign_h = 0.20 if stylized else 0.18
+        fb_face_y = hl + 0.109
+        rb_face_y = -hl - 0.109
+        badge_z = z0 + 0.16
+        seats_x = hw_nose * 0.65
     else:
         # T2: Modern Tall-Wagon Hybrid MPV Taxi (4.42m x 1.72m x 1.75m, Comfort Hybrid / JPN Taxi typology)
         L, W, H_belt, H_roof = 4.42, 1.72, 0.98, 1.75
@@ -851,84 +1322,107 @@ def build_taxi(col, variant, mats):
         z0 = 0.24
         hood_y = hl - 0.92
         rear_y = -hl + 0.08
-        roof_r0 = rear_y + 0.16
-        roof_r1 = hood_y - 0.46
+        roof_r0 = rear_y + 0.14
+        roof_r1 = hood_y - 0.44
+        hw_nose = hw * 0.93
+        hw_tail = hw * 0.95
 
+        # 1. Lower Red MPV Body
         lower_st = [
-            (-hl, [(0.0, z0 + 0.06), (hw * 0.93, z0 + 0.06), (hw * 0.98, z0 + 0.30), (hw * 0.96, H_belt), (0.0, H_belt)]),
+            (-hl, [(0.0, z0 + 0.05), (hw * 0.92, z0 + 0.05), (hw_tail, z0 + 0.30), (hw_tail, H_belt), (0.0, H_belt)]),
             (-hl + 0.14, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.30), (hw, H_belt), (0.0, H_belt)]),
             (hood_y, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.30), (hw, H_belt), (0.0, H_belt)]),
-            (hl - 0.14, [(0.0, z0), (hw * 0.95, z0), (hw * 0.98, z0 + 0.28), (hw * 0.94, H_belt - 0.08), (0.0, H_belt - 0.06)]),
-            (hl, [(0.0, z0 + 0.08), (hw * 0.88, z0 + 0.08), (hw * 0.92, z0 + 0.28), (hw * 0.88, H_belt - 0.12), (0.0, H_belt - 0.10)]),
+            (hl - 0.14, [(0.0, z0), (hw * 0.95, z0), (hw * 0.97, z0 + 0.28), (hw * 0.95, H_belt - 0.06), (0.0, H_belt - 0.04)]),
+            (hl, [(0.0, z0 + 0.06), (hw * 0.89, z0 + 0.06), (hw_nose, z0 + 0.28), (hw_nose, H_belt - 0.10), (0.0, H_belt - 0.08)]),
         ]
-        vb.loft(red_m, lower_st, bevel=0.04, name="MPVLower")
+        vb.loft(red_m, lower_st, bevel=0.036, name="MPVLower")
 
-        # Clean Single Tall Upright Glasshouse (properly exposed glossy front & rear & side glass!)
-        bot_w = hw * 0.95
-        top_w = hw * 0.85
-        h_glass_top = H_roof - 0.065
+        # 2. ONE Unified Metallic Silver Tall Greenhouse Shell (ZERO floating D-pillars, ZERO stepped roof cap!)
+        bot_w = hw * 0.96
+        top_w = hw * 0.86
         bm = bmesh.new()
-        r0 = [bm.verts.new(p) for p in [(-bot_w, rear_y, H_belt - 0.02), (bot_w, rear_y, H_belt - 0.02), (bot_w, hood_y, H_belt - 0.02), (-bot_w, hood_y, H_belt - 0.02)]]
-        r1 = [bm.verts.new(p) for p in [(-top_w, roof_r0, h_glass_top), (top_w, roof_r0, h_glass_top), (top_w, roof_r1, h_glass_top), (-top_w, roof_r1, h_glass_top)]]
+        r0 = [bm.verts.new(p) for p in [(-bot_w, rear_y, H_belt - 0.01), (bot_w, rear_y, H_belt - 0.01), (bot_w, hood_y, H_belt - 0.01), (-bot_w, hood_y, H_belt - 0.01)]]
+        r1 = [bm.verts.new(p) for p in [(-top_w, roof_r0, H_roof), (top_w, roof_r0, H_roof), (top_w, roof_r1, H_roof), (-top_w, roof_r1, H_roof)]]
         for j in range(4):
             jn = (j + 1) % 4
             bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
         bm.faces.new(list(reversed(r0)))
         bm.faces.new(r1)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-        me = bpy.data.meshes.new("MPVGlasshouse")
-        bm.to_mesh(me); bm.free()
-        vb._link(bpy.data.objects.new("MPVGlasshouse", me), mats["glass_cab"], bevel=0.02)
+        me = bpy.data.meshes.new("MPVSilverGreenhouse")
+        bm.to_mesh(me)
+        bm.free()
+        vb._link(bpy.data.objects.new("MPVSilverGreenhouse", me), silver_m, bevel=0.036)
 
-        # Clean Metallic Silver Flat Roof Cap + Wide Flush Silver Pillars!
-        roof_len = roof_r1 - roof_r0 + 0.10
-        roof_cy = (roof_r0 + roof_r1) * 0.5
-        vb.box(silver_m, 0, roof_cy, H_roof - 0.025, top_w * 2.08, roof_len, 0.10, bevel=0.04, name="MPVSilverRoof")
+        # 3. Exact Coplanar Flush Window Panes directly on the 4 Faces of MPVSilverGreenhouse!
+        f_bl, f_br = Vector((bot_w, hood_y, H_belt)), Vector((-bot_w, hood_y, H_belt))
+        f_tr, f_tl = Vector((-top_w, roof_r1, H_roof)), Vector((top_w, roof_r1, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], f_bl, f_br, f_tr, f_tl, 0.075, 0.925, 0.05, 0.86, proud=0.005, thickness=0.012, bevel=0.003, name="MPVFrontGlass")
 
+        r_bl, r_br = Vector((-bot_w, rear_y, H_belt)), Vector((bot_w, rear_y, H_belt))
+        r_tr, r_tl = Vector((top_w, roof_r0, H_roof)), Vector((-top_w, roof_r0, H_roof))
+        vb.face_inset_panel(mats["glass_cab"], r_bl, r_br, r_tr, r_tl, 0.11, 0.89, 0.07, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name="MPVRearGlass")
+
+        # 3 clean tall side panes per side (separated by integral silver B- and C-pillars!)
+        ns_bl, ns_br = Vector((-bot_w, hood_y, H_belt)), Vector((-bot_w, rear_y, H_belt))
+        ns_tr, ns_tl = Vector((-top_w, roof_r0, H_roof)), Vector((-top_w, roof_r1, H_roof))
+        for u0, u1, nm in ((0.06, 0.33, "NS_F"), (0.39, 0.67, "NS_M"), (0.73, 0.92, "NS_R")):
+            vb.face_inset_panel(mats["glass_cab"], ns_bl, ns_br, ns_tr, ns_tl, u0, u1, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name=f"MPVGlass_{nm}")
+
+        os_bl, os_br = Vector((bot_w, rear_y, H_belt)), Vector((bot_w, hood_y, H_belt))
+        os_tr, os_tl = Vector((top_w, roof_r1, H_roof)), Vector((top_w, roof_r0, H_roof))
+        for u0, u1, nm in ((0.08, 0.27, "OS_R"), (0.33, 0.61, "OS_M"), (0.67, 0.94, "OS_F")):
+            vb.face_inset_panel(mats["glass_cab"], os_bl, os_br, os_tr, os_tl, u0, u1, 0.05, 0.85, proud=0.005, thickness=0.012, bevel=0.003, name=f"MPVGlass_{nm}")
+
+        # 4. Side Sliding Track, Handles, Fender Mirrors & Transparent RGBA "的士 TAXI" Door Text!
         for s in (-1, 1):
-            vb.rod(silver_m, (s * (bot_w - 0.01), hood_y - 0.03, H_belt), (s * (top_w - 0.01), roof_r1 + 0.01, h_glass_top - 0.01), 0.08, name="APillar")
-            vb.rod(silver_m, (s * (bot_w - 0.005), 0.24, H_belt), (s * (top_w + 0.005), 0.24, h_glass_top - 0.01), 0.095, name="BPillar")
-            vb.rod(silver_m, (s * (bot_w - 0.005), -0.94, H_belt), (s * (top_w + 0.005), -0.94, h_glass_top - 0.01), 0.11, name="CPillar")
-            vb.rod(silver_m, (s * (bot_w - 0.01), rear_y + 0.06, H_belt), (s * (top_w - 0.01), roof_r0 - 0.01, h_glass_top - 0.01), 0.16, name="DPillar")
-            vb.box(silver_m, s * (hw * 0.96), (rear_y + hood_y) * 0.5, H_belt, 0.03, hood_y - rear_y + 0.04, 0.036, name="SilverBeltSill")
-            vb.box(mats["trim"], s * (hw + 0.006), -1.35, H_belt - 0.08, 0.02, 0.88, 0.026, name="SlideTrack")
+            vb.box(mats["trim"], s * (hw + 0.004), -1.35, H_belt - 0.08, 0.018, 0.86, 0.022, name="SlideTrack")
             for hy in (-0.72, 0.10):
-                vb.box(mats["chrome"], s * (hw + 0.014), hy, H_belt - 0.14, 0.03, 0.14, 0.036, bevel=0.008, name="Handle")
-            # Iconic HK Hybrid Taxi Forward Fender-Mounted Wing Mirrors!
-            vb.rod(mats["trim"], (s * hw * 0.90, hl - 0.54, H_belt - 0.08), (s * (hw + 0.06), hl - 0.46, H_belt + 0.15), 0.03, name="FenderMirrorStalk")
-            vb.box(mats["chrome"], s * (hw + 0.07), hl - 0.46, H_belt + 0.19, 0.14, 0.10, 0.12, bevel=0.025, name="FenderMirrorHead")
-            vb.decal(door_m, (s * (hw + 0.012), -0.45, H_belt - 0.30), "-X" if s < 0 else "+X", 0.36, 0.29, name="DoorTaxiText")
+                vb.box(mats["chrome"], s * (hw + 0.012), hy, H_belt - 0.14, 0.026, 0.13, 0.032, bevel=0.006, name="Handle")
+            vb.rod(mats["trim"], (s * hw * 0.88, hl - 0.54, H_belt - 0.08), (s * (hw + 0.05), hl - 0.46, H_belt + 0.14), 0.026, name="FenderMirrorStalk")
+            vb.box(mats["chrome"], s * (hw + 0.06), hl - 0.46, H_belt + 0.18, 0.13, 0.09, 0.11, bevel=0.022, name="FenderMirrorHead")
+            vb.decal(door_m, (s * (hw + 0.009), -0.45, H_belt - 0.36), "-X" if s < 0 else "+X", 0.34, 0.26, name="DoorTaxiText")
 
-        vb.box(mats["bumper_dark"], 0, hl + 0.02, z0 + 0.24, W * 0.99, 0.18, 0.36, bevel=0.04, name="MPVFrontBumper")
-        vb.box(mats["bumper_dark"], 0, -hl - 0.02, z0 + 0.24, W * 0.99, 0.16, 0.34, bevel=0.04, name="MPVRearBumper")
-        vb.box(mats["grille"], 0, hl + 0.01, z0 + 0.54, W * 0.48, 0.06, 0.26, bevel=0.02, name="MPVGrille")
-        for gz in (-0.06, 0.06):
-            vb.box(mats["alloy"], 0, hl + 0.038, z0 + 0.54 + gz, W * 0.42, 0.02, 0.024, name="MPVBar")
+        # 5. Flush Utility Bumpers + Aligned Lamps (Rear tail lamps STRICTLY below H_belt!)
+        fb_w = hw_nose * 2.02
+        rb_w = hw_tail * 2.02
+        vb.box(mats["bumper_dark"], 0, hl + 0.03, z0 + 0.21, fb_w, 0.15, 0.32, bevel=0.035, name="MPVFrontBumper")
+        vb.box(mats["bumper_dark"], 0, -hl - 0.03, z0 + 0.20, rb_w, 0.14, 0.30, bevel=0.035, name="MPVRearBumper")
+
+        z_lamp = z0 + 0.52
+        h_lamp = 0.20
+        vb.box(mats["grille"], 0, hl + 0.010, z_lamp, fb_w * 0.46, 0.045, h_lamp + 0.02, bevel=0.016, name="MPVGrille")
+        for gz in (-0.05, 0.05):
+            vb.box(mats["alloy"], 0, hl + 0.034, z_lamp + gz, fb_w * 0.40, 0.018, 0.022, name="MPVBar")
         for s in (-1, 1):
-            vb.box(mats["head_led"], s * hw * 0.70, hl + 0.01, z0 + 0.56, 0.28, 0.06, 0.22, bevel=0.025, name="MPVHead")
-            vb.box(mats["amber"], s * hw * 0.87, hl - 0.01, z0 + 0.56, 0.08, 0.08, 0.18, bevel=0.012, name="MPVInd")
-            vb.box(mats["tail"], s * hw * 0.84, -hl - 0.01, z0 + 0.64, 0.15, 0.06, 0.38, bevel=0.018, name="MPVTail")
-            vb.box(mats["amber"], s * hw * 0.84, -hl - 0.014, z0 + 0.42, 0.14, 0.05, 0.12, bevel=0.01, name="MPVRearInd")
+            vb.box(mats["head_led"], s * hw_nose * 0.69, hl + 0.010, z_lamp, 0.26, 0.045, h_lamp, bevel=0.020, name="MPVHead")
+            vb.box(mats["amber"], s * hw_nose * 0.89, hl + 0.005, z_lamp, 0.075, 0.048, h_lamp - 0.02, bevel=0.010, name="MPVInd")
+            # Rear tail lamps neatly tucked between bumper top (z0+0.35) and H_belt (0.98) — NEVER poking above beltline!
+            vb.box(mats["tail"], s * hw_tail * 0.84, -hl - 0.006, z0 + 0.58, 0.14, 0.042, 0.26, bevel=0.014, name="MPVTail")
+            vb.box(mats["amber"], s * hw_tail * 0.84, -hl - 0.008, z0 + 0.40, 0.13, 0.038, 0.09, bevel=0.010, name="MPVRearInd")
 
-        roof_sign_y = 0.42
-        roof_sign_z = H_roof + 0.10
-        hire_y = hood_y - 0.05
-        hire_z = H_belt + 0.07
+        roof_sign_y = 0.36
+        roof_sign_z = H_roof + 0.095
         sign_w, sign_h = 0.58, 0.19
+        fb_face_y = hl + 0.109
+        rb_face_y = -hl - 0.104
+        badge_z = z0 + 0.20
+        seats_x = hw_nose * 0.66
 
-    # Statutory HK Urban Taxi Roof Sign, 4/5 SEATS Plates, White/Yellow Plates, FOR HIRE Flag!
-    vb.box(mats["white_roof"], 0, roof_sign_y, roof_sign_z, sign_w, 0.22, sign_h, bevel=0.028, name="TaxiRoofBox")
-    vb.decal(roof_f_m, (0, roof_sign_y + 0.114, roof_sign_z), "+Y", sign_w - 0.04, sign_h - 0.03, name="TaxiRoofFront")
-    vb.decal(roof_f_m, (0, roof_sign_y - 0.114, roof_sign_z), "-Y", sign_w - 0.04, sign_h - 0.03, name="TaxiRoofRear")
+    # Statutory HK Urban Taxi Roof Lantern, 4/5 SEATS Plates, White/Yellow Plates, Conformal FOR HIRE Flag!
+    vb.box(mats["white_roof"], 0, roof_sign_y, roof_sign_z, sign_w, 0.21, sign_h, bevel=0.026, name="TaxiRoofBox")
+    vb.decal(roof_f_m, (0, roof_sign_y + 0.110, roof_sign_z), "+Y", sign_w - 0.04, sign_h - 0.03, name="TaxiRoofFront")
+    vb.decal(roof_f_m, (0, roof_sign_y - 0.110, roof_sign_z), "-Y", sign_w - 0.04, sign_h - 0.03, name="TaxiRoofRear")
     for s in (-1, 1):
-        vb.decal(roof_s_m, (s * (sign_w / 2.0 + 0.004), roof_sign_y, roof_sign_z), "-X" if s < 0 else "+X", 0.18, sign_h - 0.03, name="TaxiRoofSide")
+        vb.decal(roof_s_m, (s * (sign_w / 2.0 + 0.005), roof_sign_y, roof_sign_z), "-X" if s < 0 else "+X", 0.17, sign_h - 0.03, name="TaxiRoofSide")
 
-    vb.decal(seats_m, (hw * 0.62, hl + 0.12, z0 + 0.18), "+Y", 0.20, 0.15, name="FrontSeatsBadge")
-    vb.decal(seats_m, (hw * 0.62, -hl - 0.118, z0 + 0.18), "-Y", 0.20, 0.15, name="RearSeatsBadge")
-    vb.decal(pf_m, (0, hl + 0.12, z0 + 0.18), "+Y", 0.46, 0.14, name="FrontPlate")
-    vb.decal(pr_m, (0, -hl - 0.118, z0 + 0.18), "-Y", 0.46, 0.14, name="RearPlate")
-    # Glowing red FOR HIRE flag cleanly mounted on lower-left windscreen
-    vb.decal_tilted_front(hire_m, -hw * 0.36, hire_y + 0.01, hire_z, hire_y - 0.09, hire_z + 0.14, 0.26, name="ForHireFlag")
+    vb.decal(seats_m, (seats_x, fb_face_y, badge_z), "+Y", 0.19, 0.145, name="FrontSeatsBadge")
+    vb.decal(seats_m, (seats_x, rb_face_y, badge_z), "-Y", 0.19, 0.145, name="RearSeatsBadge")
+    vb.decal(pf_m, (0, fb_face_y, badge_z), "+Y", 0.45, 0.14, name="FrontPlate")
+    vb.decal(pr_m, (0, rb_face_y, badge_z), "-Y", 0.45, 0.14, name="RearPlate")
+
+    # Conformal FOR HIRE / 空車 flag flush on the sloped front windscreen (ZERO clipping!)
+    vb.face_decal(hire_m, f_bl, f_br, f_tr, f_tl, 0.64, 0.84, 0.09, 0.30, proud=0.011, name="ForHireFlag")
 
     vb.box(mats["wheel_well"], 0, 0, z0 - 0.02, W * 0.78, L - 0.46, 0.12, name="Chassis")
     for ay in axles:
@@ -972,11 +1466,14 @@ def build_scale_person(col):
 # Studio Stage, Lighting & Generous Camera Rig
 # ---------------------------------------------------------------------------
 def setup_studio(scene, night=False):
+    res_env = os.environ.get("RENDER_RES", "1024x640")
+    rx, ry = (int(v) for v in res_env.lower().split("x"))
+    samples = int(os.environ.get("RENDER_SAMPLES", "32"))
     scene.render.engine = "BLENDER_EEVEE"
-    scene.render.resolution_x = 1024
-    scene.render.resolution_y = 640
+    scene.render.resolution_x = rx
+    scene.render.resolution_y = ry
     scene.render.resolution_percentage = 100
-    scene.eevee.taa_render_samples = 32
+    scene.eevee.taa_render_samples = samples
     scene.render.image_settings.file_format = "PNG"
     scene.view_settings.view_transform = "AgX"
     try:
@@ -1059,13 +1556,11 @@ def render_object_views(scene, cam, obj, prefix, L, W, H, night_pass=True):
     """Generously framed Front-Left (Nearside) 3/4, Rear-Right (Offside) 3/4, and Night 3/4."""
     obj.hide_render = False
     obj.hide_viewport = False
-    # Bounding sphere radius with generous padding so whole vehicle + shadow always stays inside frame!
     rad = math.sqrt((L * 0.5) ** 2 + (W * 0.5) ** 2 + (H * 0.5) ** 2)
     dist = rad * 2.88
     target = (0.0, 0.0, H * 0.45)
 
     setup_studio(scene, night=False)
-    # 38 deg off-front so BOTH the sculpted front face/emblem/LED AND the whole nearside flank read clearly!
     az_f = math.radians(38.0)
     el = math.radians(15.5)
     eye_front = (-dist * math.sin(az_f) * math.cos(el), dist * math.cos(az_f) * math.cos(el), target[2] + dist * math.sin(el))
@@ -1079,7 +1574,7 @@ def render_object_views(scene, cam, obj, prefix, L, W, H, night_pass=True):
     scene.render.filepath = str(RENDERS / f"{prefix}_rear.png")
     bpy.ops.render.render(write_still=True)
 
-    if night_pass:
+    if night_pass and os.environ.get("SKIP_NIGHT", "0") != "1":
         setup_studio(scene, night=True)
         point_camera(cam, eye_front, target, lens=44.0)
         scene.render.filepath = str(RENDERS / f"{prefix}_night.png")
@@ -1099,7 +1594,10 @@ def pack_for_webgl(obj):
     me.calc_loop_triangles()
 
     slot_cols = []
+    slot_skip = []
     for m in me.materials:
+        skip = bool(m and m.get("web_skip", 0))
+        slot_skip.append(skip)
         if m and "web_hex" in m:
             r, g, b = hex_u8(m["web_hex"])
             em = int(m.get("web_emit", 0))
@@ -1118,6 +1616,8 @@ def pack_for_webgl(obj):
     tri_count = 0
 
     for lt in me.loop_triangles:
+        if lt.material_index < len(slot_skip) and slot_skip[lt.material_index]:
+            continue
         col = slot_cols[lt.material_index] if lt.material_index < len(slot_cols) else (180, 180, 180, 0)
         fn = lt.normal
         nx = max(-127, min(127, int(round(fn.x * 127))))
@@ -1167,7 +1667,7 @@ def measure_obj(obj):
 # ---------------------------------------------------------------------------
 # Render Existing As-Is Vehicles from Repo
 # ---------------------------------------------------------------------------
-def render_existing_vehicles():
+def render_existing_vehicles(measure_only=False):
     stats = {}
     for key, glb_path, target_name in [
         ("current_minibus", ROOT / "assets/models/minibus.glb", None),
@@ -1197,13 +1697,13 @@ def render_existing_vehicles():
         bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
         st = measure_obj(obj)
         stats[key] = st
-
-        cd = bpy.data.cameras.new("Cam")
-        cam = bpy.data.objects.new("Cam", cd)
-        scene.collection.objects.link(cam)
-        scene.camera = cam
-        render_object_views(scene, cam, obj, key, st["length_m"], st["width_m"], st["height_m"], night_pass=False)
-        print(f"Rendered As-Is {key}: {st}")
+        if not measure_only:
+            cd = bpy.data.cameras.new("Cam")
+            cam = bpy.data.objects.new("Cam", cd)
+            scene.collection.objects.link(cam)
+            scene.camera = cam
+            render_object_views(scene, cam, obj, key, st["length_m"], st["width_m"], st["height_m"], night_pass=False)
+            print(f"Rendered As-Is {key}: {st}", flush=True)
     return stats
 
 
@@ -1211,8 +1711,14 @@ def render_existing_vehicles():
 # Main Pipeline
 # ---------------------------------------------------------------------------
 def main():
+    only_env = os.environ.get("VEHICLE_ONLY", "").strip()
+    only_set = {x.strip().lower() for x in only_env.split(",") if x.strip()} if only_env else None
+    skip_existing = os.environ.get("SKIP_EXISTING", "0") == "1"
+    skip_mock_renders = os.environ.get("SKIP_MOCK_RENDERS", "0") == "1"
+
     all_stats = {}
-    all_stats.update(render_existing_vehicles())
+    if not only_set:
+        all_stats.update(render_existing_vehicles(measure_only=skip_existing))
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     reset_materials()
@@ -1230,6 +1736,8 @@ def main():
         ("b1", build_double_decker), ("b2", build_double_decker), ("b3", build_double_decker),
         ("t1", build_taxi), ("t2", build_taxi), ("t3", build_taxi),
     ]
+    if only_set:
+        specs_order = [(vid, fn) for vid, fn in specs_order if vid in only_set]
 
     built = {}
     webgl_data = {}
@@ -1242,10 +1750,11 @@ def main():
         obj.hide_viewport = True
         built[vid] = (obj, L, W, H)
         all_stats[vid] = measure_obj(obj)
-        print(f"Built {vid}: {all_stats[vid]}")
+        print(f"Built {vid}: {all_stats[vid]}", flush=True)
 
     for vid, (obj, L, W, H) in built.items():
-        render_object_views(scene, cam, obj, vid, L, W, H, night_pass=True)
+        if not skip_mock_renders:
+            render_object_views(scene, cam, obj, vid, L, W, H, night_pass=True)
 
         obj.hide_viewport = False
         obj.hide_render = False
@@ -1261,6 +1770,11 @@ def main():
         )
         obj.hide_viewport = True
         obj.hide_render = True
+        print(f"Processed {vid}", flush=True)
+
+    if only_set:
+        print("BATCH DONE!", sorted(built.keys()), flush=True)
+        return
 
     # FLEET SCALE LINEUP (Wide 3/4 + True Orthographic Side Elevation)
     lineup_col = bpy.data.collections.new("Fleet_Lineup")
@@ -1282,7 +1796,6 @@ def main():
 
     person = build_scale_person(lineup_col)
 
-    # Row arranged along X, all fronts aligned cleanly at y = +L/2 (front bumpers flush at y=+4.5!)
     lineup_items = [
         (person, -10.8, 3.8),
         (built["t1"][0], -8.4, 2.2),
@@ -1304,7 +1817,6 @@ def main():
     scene.render.filepath = str(RENDERS / "fleet_lineup.png")
     bpy.ops.render.render(write_still=True)
 
-    # True Side Elevation Scale Comparison (all completely inside frame!)
     for obj, _, _ in lineup_items:
         obj.hide_viewport = True
         obj.hide_render = True
@@ -1340,7 +1852,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "vehicle_mocks.blend"))
     (OUT / "stats.json").write_text(json.dumps(all_stats, indent=2))
     (OUT / "meshes_webgl.json").write_text(json.dumps(webgl_data))
-    print("ALL DONE!", OUT)
+    print("ALL DONE!", OUT, flush=True)
 
 
 if __name__ == "__main__":

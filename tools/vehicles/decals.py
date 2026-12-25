@@ -115,11 +115,12 @@ def make_bus_led(name, route, cn, en, led_col=(255, 178, 38), route_col=None):
     return p
 
 
-def make_cantrail(name, bg, text="PUBLIC LIGHT BUS  19 SEATS   公共小型巴士十九座位"):
+def make_cantrail(name, bg=None, text="PUBLIC LIGHT BUS  19 SEATS   公共小型巴士十九座位"):
+    """Transparent RGBA statutory cantrail lettering so it sits seamlessly on any roof curve."""
     w, h = 1536, 128
-    img = Image.new("RGB", (w, h), bg)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    draw_centered(d, (w / 2, h / 2), text, font_cjk(50), (252, 248, 236))
+    draw_centered(d, (w / 2, h / 2), text, font_cjk(52), (252, 248, 236, 255))
     p = OUT / f"cantrail_{name}.png"
     img.save(p)
     return p
@@ -170,14 +171,17 @@ def draw_cat_icon(d, cx, cy, r, fill, inner):
 
 
 def make_meowbus_emblem(name, bg, fg, accent):
-    """Original MeowBus (貓巴) front/side brand plaque (never MWB, never KMB oval)."""
+    """Original MeowBus (貓巴) transparent RGBA brand graphic (never MWB, never KMB oval)."""
     w, h = 768, 224
-    img = Image.new("RGB", (w, h), bg)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    draw_cat_icon(d, 118, 118, 66, fg, bg)
-    draw_centered(d, (462, 82), "貓巴  MeowBus", font_cjk(74), fg)
-    d.line([(230, 146), (700, 146)], fill=accent, width=6)
-    draw_centered(d, (462, 180), "HONG KONG CROSS-HARBOUR FLEET", font_latin(26), accent)
+    fg_a = (*fg, 255)
+    bg_a = (*bg, 255)
+    acc_a = (*accent, 255)
+    draw_cat_icon(d, 118, 118, 66, fg_a, bg_a)
+    draw_centered(d, (462, 82), "貓巴  MeowBus", font_cjk(74), fg_a)
+    d.line([(230, 146), (700, 146)], fill=acc_a, width=6)
+    draw_centered(d, (462, 180), "HONG KONG CROSS-HARBOUR FLEET", font_latin(26), acc_a)
     p = OUT / f"emblem_meow_{name}.png"
     img.save(p)
     return p
@@ -194,14 +198,17 @@ def draw_borough_icon(d, cx, cy, r, fill, inner):
 
 
 def make_boroughbus_emblem(name, bg, fg, accent):
-    """Original BoroughBus (埠巴) front/side brand plaque."""
+    """Original BoroughBus (埠巴) transparent RGBA brand graphic."""
     w, h = 768, 224
-    img = Image.new("RGB", (w, h), bg)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    draw_borough_icon(d, 112, 112, 68, fg, bg)
-    draw_centered(d, (468, 82), "埠巴  BoroughBus", font_cjk(70), fg)
-    d.line([(224, 146), (710, 146)], fill=accent, width=6)
-    draw_centered(d, (468, 180), "ISLAND CORRIDOR SERVICE", font_latin(28), accent)
+    fg_a = (*fg, 255)
+    bg_a = (*bg, 255)
+    acc_a = (*accent, 255)
+    draw_borough_icon(d, 112, 112, 68, fg_a, bg_a)
+    draw_centered(d, (468, 82), "埠巴  BoroughBus", font_cjk(70), fg_a)
+    d.line([(224, 146), (710, 146)], fill=acc_a, width=6)
+    draw_centered(d, (468, 180), "ISLAND CORRIDOR SERVICE", font_latin(28), acc_a)
     p = OUT / f"emblem_borough_{name}.png"
     img.save(p)
     return p
@@ -245,12 +252,12 @@ def make_taxi_roof():
 
 
 def make_taxi_door(body_rgb=(196, 28, 36)):
-    """Statutory white '的士 / TAXI' side door lettering on urban red ground."""
+    """Statutory white '的士 / TAXI' side door lettering on transparent RGBA ground."""
     w, h = 384, 320
-    img = Image.new("RGB", (w, h), body_rgb)
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    draw_centered(d, (w / 2, h * 0.34), "的士", font_cjk(102), (252, 252, 248))
-    draw_centered(d, (w / 2, h * 0.72), "TAXI", font_latin(76, narrow=True), (252, 252, 248))
+    draw_centered(d, (w / 2, h * 0.34), "的士", font_cjk(108), (252, 252, 248, 255))
+    draw_centered(d, (w / 2, h * 0.73), "TAXI", font_latin(80, narrow=True), (252, 252, 248, 255))
     p = OUT / "taxi_door.png"
     img.save(p)
     return p
@@ -286,8 +293,8 @@ def build_all():
     make_minibus_dest("m2", "上環 — 灣仔", "SHEUNG WAN • WAN CHAI", bg=(248, 244, 232), cn_col=(188, 28, 32), en_col=(22, 92, 74))
     make_minibus_dest("m3", "堅尼地城", "KENNEDY TOWN", bg=(16, 20, 22), cn_col=(255, 186, 48), en_col=(255, 186, 48), badge="22S", badge_col=(24, 138, 86))
 
-    make_cantrail("red", (188, 24, 30))
-    make_cantrail("green", (18, 124, 78))
+    make_cantrail("red")
+    make_cantrail("green")
     make_fare_card("m1", "$14", "中環")
     make_fare_card("m2", "$12", "灣仔")
     make_fare_card("m3", "$8.5", "22S")
@@ -300,20 +307,22 @@ def build_all():
     make_bus_led("b2", "12A", "金鐘站", "ADMIRALTY STN", led_col=(255, 186, 52))
     make_bus_led("b3", "1", "堅尼地城", "KENNEDY TOWN", led_col=(255, 224, 120))
 
-    make_meowbus_emblem("red", (176, 24, 32), (248, 244, 236), (222, 224, 228))
-    make_meowbus_emblem("gold", (188, 162, 114), (48, 32, 24), (176, 32, 34))
-    make_meowbus_emblem("ev", (76, 172, 42), (20, 28, 24), (246, 248, 242))
+    make_meowbus_emblem("red", (182, 28, 36), (250, 246, 238), (232, 234, 238))
+    make_meowbus_emblem("gold", (199, 173, 120), (44, 30, 22), (168, 30, 32))
+    make_meowbus_emblem("ev", (75, 180, 42), (18, 26, 22), (246, 248, 242))
 
-    make_boroughbus_emblem("yellow", (240, 192, 28), (20, 68, 148), (218, 48, 44))
-    make_boroughbus_emblem("navy", (20, 56, 124), (246, 202, 42), (232, 74, 52))
-    make_boroughbus_emblem("ev", (26, 134, 188), (250, 212, 56), (244, 248, 252))
+    make_boroughbus_emblem("yellow", (242, 190, 26), (20, 68, 148), (216, 52, 44))
+    make_boroughbus_emblem("navy", (244, 196, 36), (20, 56, 124), (224, 68, 46))
+    make_boroughbus_emblem("navy_front", (23, 58, 120), (248, 206, 52), (242, 244, 246))
+    make_boroughbus_emblem("ev", (27, 140, 196), (24, 56, 108), (250, 250, 244))
+    make_boroughbus_emblem("ev_side", (245, 198, 38), (20, 64, 134), (20, 64, 134))
 
     make_bus_ad("moonmug", (26, 46, 74), (244, 198, 76), "月光杯", "MOONMUG", "深夜手沖 · 維港風味")
     make_bus_ad("hour25", (22, 112, 74), (246, 152, 38), "廿五時", "HOUR25 MART", "日夜亮燈 · 街角總有一間")
     make_bus_ad("meow_ev", (24, 34, 30), (118, 214, 68), "貓巴電動", "MEOWBUS EV", "零排放穿梭維港兩岸")
 
     make_taxi_roof()
-    make_taxi_door((194, 26, 34))
+    make_taxi_door()
     make_taxi_seats(5)
     make_taxi_seats(4)
     make_for_hire()
