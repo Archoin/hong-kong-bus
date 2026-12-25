@@ -14,26 +14,43 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "captures/vehicle_design/decals"
 OUT.mkdir(parents=True, exist_ok=True)
 
-CJK_FONT = "/System/Library/Fonts/STHeiti Medium.ttc"
-SONGTI_FONT = "/System/Library/Fonts/Supplemental/Songti.ttc"
-BOLD_FONT = "/System/Library/Fonts/Supplemental/Arial Bold.ttf"
-NARROW_FONT = "/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf"
+CJK_FONT_CANDIDATES = [
+    ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", 4),     # Noto Sans CJK HK Bold
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 4),  # Noto Sans CJK HK Regular
+]
+SONGTI_FONT_CANDIDATES = [
+    ("/System/Library/Fonts/Supplemental/Songti.ttc", 2),
+    ("/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc", 4),    # Noto Serif CJK HK Bold
+]
+BOLD_FONT_CANDIDATES = [
+    ("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 0),
+    ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 0),
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 0),
+]
+NARROW_FONT_CANDIDATES = [
+    ("/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf", 0),
+    ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 0),
+    ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 0),
+]
+
+
+def _load_first_font(candidates, size):
+    for path, index in candidates:
+        if Path(path).is_file():
+            try:
+                return ImageFont.truetype(path, size, index=index)
+            except Exception:
+                continue
+    return ImageFont.load_default()
 
 
 def font_cjk(size, songti=False):
-    try:
-        if songti:
-            return ImageFont.truetype(SONGTI_FONT, size, index=2)
-        return ImageFont.truetype(CJK_FONT, size, index=0)
-    except Exception:
-        return ImageFont.load_default()
+    return _load_first_font(SONGTI_FONT_CANDIDATES if songti else CJK_FONT_CANDIDATES, size)
 
 
 def font_latin(size, narrow=False):
-    try:
-        return ImageFont.truetype(NARROW_FONT if narrow else BOLD_FONT, size)
-    except Exception:
-        return ImageFont.load_default()
+    return _load_first_font(NARROW_FONT_CANDIDATES if narrow else BOLD_FONT_CANDIDATES, size)
 
 
 def draw_centered(draw, xy, text, fnt, fill):
