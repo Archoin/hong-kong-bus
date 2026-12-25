@@ -1,4 +1,4 @@
-"""Build self-contained HTML report: docs/VEHICLE_DESIGN_REVIEW.html (v4).
+"""Build self-contained HTML report: docs/VEHICLE_DESIGN_REVIEW.html (v5).
 
 6 categories x 3 significantly different silhouettes = 18 purchasable vehicles:
   - 2 authentic Hong Kong designs (grounded in dated Wikimedia Commons photos + Cap. 374)
@@ -57,7 +57,7 @@ def main():
             "night": img_uri(RENDERS / f"{vid}_night.png", 800, 82),
         }
 
-    # 22 dated HK Wikimedia Commons reference photo cards (12 existing + 10 new for v4)
+    # 26 dated Wikimedia Commons reference photo cards (22 HK + 4 half-cab / world classic refs added for v5)
     ref_cards = [
         ("minibus_red_2026", "Red Minibus (RMB) — Dec 2026", "Modern 19-seat proportions, projecting roof destination pod, white cantrail statutory text, bi-fold nearside door, compact wheel size."),
         ("minibus_red_classic", "Classic Unwrapped Red Minibus — 2005", "Pure custard-cream lower body + red roof without ad wrap; clear view of nearside dropped kerb-view quarter window & sliding panes."),
@@ -67,6 +67,8 @@ def main():
         ("kmb_gold", "KMB Champagne Gold (Enviro500 MMC) — 2022", "Metallic champagne gold body, continuous dark glazing, glowing amber bilingual LED route matrix, between-deck rectangular side ad frame."),
         ("kmb_ev_2023", "KMB Electric Double-Deckers (BYD / E500EV) — 2023", "Contemporary electric fleet styling reference, full-height glossy black front visor, flush aero roof battery cowling."),
         ("kmb_hotdog_s3bl_2024", "1980s Non-A/C 'Hot Dog' Decker (S3BL438) — Jun 2024", "Reference for K2: custard-beige body, crimson dome roof & lower valance, NO rooftop A/C, split windscreens, black slatted grille, round headlamps, silver half-drop windows."),
+        ("routemaster_rm8", "AEC Routemaster RM8 (Half-Cab Front) — Jun 1995", "Reference for K3 front rebuild: broad domed bonnet, wide rounded chrome-rimmed mesh grille, curved front wings with flush round headlamps & lower vents, integrated half-cab & upper-corner left mirror."),
+        ("kmb_daimler_cvg6_1962", "KMB Daimler CVG6 Half-Cab (HK Archive) — 1962", "Reference for K3 boarding layout: historical Hong Kong half-cab pairing a nearside passenger doorway directly behind the front wheel arch with rear platform access."),
         ("citybus_starferry", "Citybus Classic Yellow (Star Ferry Central) — 2017", "Iconic HK Island sunny yellow body, dual nearside doors, continuous upper glazing (red headlamp 'smile' & C-arrow excluded as IP)."),
         ("citybus_rear_2024", "Citybus Unified Fleet Rear (Route 101) — May 2024", "Modern yellow/blue/red colour-blocking, rear engine louvers & yellow rear HK plate (diagonal red slash excluded as trade dress)."),
         ("citybus_evening", "Citybus on Des Voeux Road Central (Evening) — 2010", "Direct corridor context inside our game map: vertical presence next to Sheung Wan/Central podiums and tramway streetscape."),
@@ -74,6 +76,7 @@ def main():
         ("taxi_sedan_2020", "HK Urban Red Taxi (Classic 3-Box Sedan) — 2020", "Statutory crimson body + metallic silver roof & pillars, black wraparound bumpers, green '4 SEATS' badge, white '的士 TAXI' door text, red FOR HIRE flag."),
         ("taxi_hybrid_2026", "HK Urban Red Taxi (Tall-Wagon Hybrid) — Dec 2026", "Dominant modern Central/Wan Chai silhouette: tall flat-roof MPV, matte charcoal bumper, silver upper wrap, forward fender mirrors, sliding door."),
         ("taxi_overhead_2026", "HK Urban Red Taxi (Elevated Chase Angle) — Jun 2026", "Exact gameplay chase-camera sightline: full silver roof crown, illuminated TAXI roof lantern, yellow rear plate, rear seats plate, whip antenna."),
+        ("checker_marathon_nyc", "Checker Marathon 4-Door Cab (Side Proportions) — Nov 2007", "Reference for T3 cabin stretch: generous 4-door greenhouse fitting 2 full seat rows, front vent-window divider bar, quad round headlamps, chrome wraparound bumper."),
         ("opentop_h1_rickshaw_2018", "Half-Open Sightseeing Bus (NWFB H1) — Jun 2018", "Reference for O1: 3-axle 12 m body, enclosed front ~36% glazed pavilion, open rear ~64% deck with painted modesty walls, chrome safety rails, stowed canvas canopy."),
         ("opentop_hk1_2026", "Night Half-Open Sightseeing Bus (HK1) — Dec 2026", "Reference for O1 night pass: glowing amber/white matrix LED display, warm lit front pavilion grab poles, ambient edge lighting along the open upper deck."),
         ("opentop_citybus_221", "Full Roofless Open-Top Decker (Citybus 221) — Nov 2014", "Reference for O2: completely roofless upper deck behind a curved front wind deflector with slim corner posts and open sky across the full length."),
@@ -81,6 +84,7 @@ def main():
         ("school_nanny_van", "HK Yellow & Purple Nanny Van (Sheung Wan) — Nov 2014", "Reference for S1: compact sloped-nose commuter nanny van, sunflower yellow body/roof, statutory purple waist band wrapping across front hood."),
         ("school_minibus_yellow", "HK School Private Light Bus (13 SEATS) — Jan 2022", "Reference for S1: straight purple band with white 'SCHOOL PRIVATE LIGHT BUS / 學校私家小巴' lettering, sliding door track, '13 SEATS' quarter decal."),
         ("school_coach_2024", "HK High-Deck School Tour Coach (HK Island) — Apr 2024", "Reference for S2: elevated floor, huge panoramic windscreen, slim A-pillars, swept-forward 'rabbit-ear' wing mirrors, upward-sweeping window belt, route card."),
+        ("us_schoolbus_ic_ce", "American Conventional School Bus (IC CE) — Apr 2010", "Reference for S3 wheel-arch alignment: front tire centered inside sculpted yellow fender arch with black rubber flare, rear wheel arch cutout breaking lower black rub-rail."),
     ]
     ref_html = "".join(
         f'<figure class="ref-card"><img src="{img_uri(REFS / f"{rid}.jpg", 480, 78)}" alt="{title}">'
@@ -136,16 +140,16 @@ def main():
                 {
                     "id": "k2", "origin": "hk", "origin_label": "HK Heritage", "tier": "Tier 2 · HK$2,600",
                     "name": "K2 · 1980s 'Hot Dog' Non-A/C Decker (11 m Tri-Axle)",
-                    "tagline": "Nostalgic custard-beige & crimson non-A/C workhorse with NO rooftop A/C, split windscreens, and silver half-drop windows.",
-                    "for": "Grounded directly in S3BL438 reference: rounded crimson dome roof with pop-up vents, linen white-on-black roller blind, slatted black grille, round chrome headlamps, and framed 月光杯 Moonmug side banner.",
+                    "tagline": "Nostalgic custard-beige & crimson non-A/C workhorse with NO rooftop A/C, split windscreens, and evenly distributed silver half-drop windows.",
+                    "for": "Grounded directly in S3BL438 reference: rounded crimson dome roof with pop-up vents, linen white-on-black roller blind, slatted black grille, round chrome headlamps, 6 evenly spaced driver-side lower bays matching upper pillars, and framed 月光杯 Moonmug side banner.",
                     "against": "Individual painted pillars look busier than flush modern glass (true to 1980s heritage!).",
                     "use": "Heritage collector unlock & occasional nostalgic corridor spawn.",
                 },
                 {
                     "id": "k3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$5,400",
                     "name": "K3 · London Half-Cab Rear-Platform Decker (9.6 m)",
-                    "tagline": "Scarlet & cream 2-axle classic featuring an asymmetric protruding engine bonnet and open rear-left boarding platform.",
-                    "for": "Radical silhouette contrast: exposed vertical chrome-slat radiator grille beside raised driver half-cab, sculpted swept fenders, open rear alcove with chrome conductor pole, and painted red dish wheels.",
+                    "tagline": "Scarlet & cream 2-axle classic featuring a rebuilt curved-bonnet RM8 half-cab, nearside bi-fold passenger door, and lit rear open platform.",
+                    "for": "Grounded in RM8 Routemaster & 1962 KMB Daimler CVG6 archive refs: broad domed bonnet, wide chrome-rimmed mesh radiator grille, sculpted curved wings with flush round headlamps & lower vents, integrated glazed half-cab, unmistakable nearside front boarding door, and warmly lit rear open platform.",
                     "against": "Open-platform British icon adapted creatively with bilingual HK roller blind — clearly a heritage/world special.",
                     "use": "High-prestige garage unlock for heritage cross-harbour runs.",
                 },
@@ -206,8 +210,8 @@ def main():
                 {
                     "id": "t3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$3,200",
                     "name": "T3 · 1950s NYC Checkered Tailfin Cruiser",
-                    "tagline": "Sculpted 5.10 m amber-yellow cruiser with dramatic twin rear tailfins, egg-crate chrome grille, whitewalls, and checkered beltline.",
-                    "for": "Iconic movie-star silhouette: quad round chrome-bezel headlamps, Dagmar bumper overriders, crisp square-tile checkerboard band, ruby bullet taillights, and backlit amber roof lantern.",
+                    "tagline": "Sculpted 5.10 m amber-yellow cruiser stretched to roomy 4-door Checker Marathon proportions (2.56 m cabin / 1.82 m roof) with twin tailfins.",
+                    "for": "Iconic movie-star silhouette fitting 2 generous seat rows: chrome front vent-window bars, quad round chrome-bezel headlamps, Dagmar bumper overriders, crisp square-tile checkerboard band, ruby bullet taillights, and backlit amber roof lantern.",
                     "against": "World classic unlock — intentionally larger and chrome-heavy compared to compact HK taxis.",
                     "use": "Collector unlock in the Taxi bay.",
                 },
@@ -221,15 +225,15 @@ def main():
                 {
                     "id": "o1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$3,500",
                     "name": "O1 · HarbourView Half-Open Sightseeing Bus (12 m)",
-                    "tagline": "Crimson & champagne-gold tri-axle tourer with 36% enclosed front glazed pavilion, folded canvas canopy, and 7-row open rear deck.",
-                    "for": "Grounded directly in H1/HK1 references: open rear deck with painted modesty walls, chrome safety railings, stowed accordion canopy bellows, and warm amber edge lighting at night.",
+                    "tagline": "Crimson & champagne-gold tri-axle tourer with 36% enclosed front glazed pavilion, glowing upper front windscreen, and 7-row open rear deck.",
+                    "for": "Grounded directly in H1/HK1 references: split lower/raked upper visor revealing bright night upper windscreen, ergonomically reclined open-deck seats, chrome safety rails, stowed accordion canopy, and warm amber edge lighting.",
                     "against": "Slightly higher triangle count (~12.9k tris) due to open seating and railings.",
                     "use": "Signature Central/Star Ferry/Peak sightseeing route bus & AI harbour tourer.",
                 },
                 {
                     "id": "o2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$4,200",
                     "name": "O2 · SkyDeck Full Roofless Panoramic Tourer (11.5 m)",
-                    "tagline": "Completely roofless burgundy & gold upper deck behind a curved tinted-acrylic wind deflector, with 10 rows and yellow stairwell rails.",
+                    "tagline": "Completely roofless burgundy & gold upper deck behind a curved tinted-acrylic wind deflector, with 10 reclined rows and yellow stairwell rails.",
                     "for": "Aerial/chase cameras see straight into the 2+2 navy seating, open sky, chrome side wind-wings, and visible descending stairwell — unmistakable silhouette!",
                     "against": "Translucent acrylic deflector renders best in Forward+ / EEVEE alpha blending.",
                     "use": "Premium clear-weather open-top harbour tour unlock.",
@@ -238,7 +242,7 @@ def main():
                     "id": "o3", "origin": "world", "origin_label": "Imaginative", "tier": "Tier 3 · HK$7,200",
                     "name": "O3 · Harbour Pagoda Lantern Trolley-Bus (10.2 m)",
                     "tagline": "Teak, jade & lacquer-crimson 2-axle heritage trolley crowned with a double-eave upturned pagoda canopy and 10 glowing lanterns.",
-                    "for": "Unforgettable HK × SF cultural mashup: brass trolley bell, slatted cowcatcher fender, brass spoked whitewall wheels, illuminated clerestory frieze, and suspended warm festival lantern globes at night!",
+                    "for": "Unforgettable HK × SF cultural mashup: front door moved 46 cm clear ahead of front wheel arch, framed teak wheel-arch eyebrows, reclined upper seats, brass trolley bell, cowcatcher fender, and warm festival lanterns at night!",
                     "against": "Whimsical festival centerpiece — keep strictly as a signature player unlock.",
                     "use": "Mid-Autumn / Lunar New Year & harbour-promenade prestige unlock.",
                 },
@@ -268,8 +272,8 @@ def main():
                 {
                     "id": "s3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$4,800",
                     "name": "S3 · Classic American Long-Nose School Bus (10.2 m)",
-                    "tagline": "Amber-yellow conventional bus with 1.95 m projecting truck hood, white roof, 3 black rub-rails, and folding octagonal STOP arm.",
-                    "for": "Instantly recognizable pop-culture silhouette: chrome slatted nose grille, flared fenders with crossing-mirror stalks, alternating red/amber brow warning lamps, 8 square sliding windows, and black steel rims.",
+                    "tagline": "Amber-yellow conventional bus with 1.95 m projecting truck hood, sculpted curved fender arches, white roof, and folding octagonal STOP arm.",
+                    "for": "Instantly recognizable pop-culture silhouette: front/rear wheels centered inside black rubber arch flares on matched full-width track, chrome grille, gunmetal steel rims, crossing mirrors, brow warning lamps, and non-blooming STOP arm.",
                     "against": "Adapted with left-side HK curb door alongside the iconic driver-side STOP arm; clearly a fun world unlock.",
                     "use": "Iconic world-fleet collector unlock in the School Bus bay.",
                 },
@@ -537,7 +541,7 @@ document.querySelectorAll('.gl-light-btn').forEach(btn => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hong Kong Vehicle Fleet Expansion Review (v4 — 18 Mocks) — Neon Bus: Hong Kong</title>
+<title>Hong Kong Vehicle Fleet Expansion Review (v5 — 18 Mocks) — Neon Bus: Hong Kong</title>
 <style>
 *{{box-sizing:border-box}}
 body{{margin:0;background:#101319;color:#e9e6de;font:16.5px/1.62 -apple-system,"PingFang HK","Noto Sans HK",Arial,sans-serif;overflow-x:hidden}}
@@ -610,12 +614,12 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 </head>
 <body>
 <main>
-<h1>Hong Kong Vehicle Fleet Expansion Review — v4 (18 Mocks)</h1>
-<p class="subtitle">6 categories × 3 significantly different silhouettes = <b>18 purchasable vehicles</b> for <i>Neon Bus: Hong Kong</i>. Every category pairs <b>2 authentic Hong Kong designs</b> (grounded in 22 Wikimedia Commons photos &amp; Cap. 374 statutes) with <b>1 imaginative or iconic world-style unlock</b>. Built in Blender 5.2.6 LTS (EEVEE + AgX) with interactive WebGL 2 orbit viewers. Prepared 25 December 2026.</p>
+<h1>Hong Kong Vehicle Fleet Expansion Review — v5 (18 Mocks)</h1>
+<p class="subtitle">6 categories × 3 significantly different silhouettes = <b>18 purchasable vehicles</b> for <i>Neon Bus: Hong Kong</i>. Every category pairs <b>2 authentic Hong Kong designs</b> (grounded in 22 HK + 4 half-cab/world Wikimedia Commons photos &amp; Cap. 374 statutes) with <b>1 imaginative or iconic world-style unlock</b>. Built in Blender 5.2.6 LTS (EEVEE + AgX) with interactive WebGL 2 orbit viewers. Updated 25 December 2026.</p>
 
 <nav class="toc" aria-label="Report sections">
   <a href="#summary">Summary</a>
-  <a href="#survey">1. HK Reference Survey (22 Photos)</a>
+  <a href="#survey">1. Reference Survey (26 Photos)</a>
   <a href="#ip-rules">2. Trademark &amp; IP Safety</a>
   <a href="#lineup">3. Fleet Scale Lineup</a>
   <a href="#mocks">4. 18 Blender 3D Mocks</a>
@@ -632,12 +636,12 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
     <div class="sum-card"><b>6. School Bus · 校巴</b><p>S1 13-Seat Yellow+Purple Nanny Van (HK) · S2 High-Deck 60-Seat Coach (HK) · S3 US Long-Nose School Bus (World).</p></div>
   </div>
   <div class="callout ok">
-    <b>Nothing in the playable game has been overwritten yet.</b> Clean v3 was committed as <code>0d22f680</code>. All 18 v4 mocks live in <code>captures/vehicle_design/vehicle_mocks.blend</code> and individual GLBs under <code>captures/vehicle_design/models/</code>, built modularly by <code>geom.py</code>, <code>decals.py</code>, <code>builders_minibus_taxi.py</code>, <code>builders_deckers.py</code>, <code>builders_sightseeing_school.py</code>, and <code>build_vehicle_mocks.py</code>. Every vehicle meets <code>z_min == 0.000</code> and <code>tris &lt;= 15,000</code>.
+    <b>Nothing has been imported into Godot yet.</b> Baseline v4 was committed as <code>77bf2166</code>. v5 fixes emissive night front windscreens (including <code>O1</code>'s previously buried upper glass), <code>K2</code> even offside windows, full <code>K3</code> RM8-style front head rebuild + nearside boarding door, stretched 4-door <code>T3</code> cabin, backward-reclined open-top seats (<code>O1–O3</code>), <code>O3</code> wheel/door clearance, and <code>S3</code> wheel-arch alignment. All 18 mocks pass <code>z_min == 0.000</code> and <code>tris &lt;= 15,000</code> and Neon visual QA review.
   </div>
 </section>
 
-<h2 id="survey">1. Hong Kong Reference Survey (Real Streets &amp; Cap. 374)</h2>
-<p>Per <code>AGENTS.md</code>, all Hong Kong silhouettes were researched using 22 dated, freely licensed Wikimedia Commons photographs (2005–2026) and Transport Department regulations (<b>Cap. 374</b> / <b>374A</b> / <b>374D</b>) before modeling.</p>
+<h2 id="survey">1. Reference Survey (Real Streets, Archive Half-Cabs &amp; Cap. 374)</h2>
+<p>Per <code>AGENTS.md</code>, all Hong Kong and world-classic silhouettes were researched using 26 dated, freely licensed Wikimedia Commons photographs (1962–2026) and Transport Department regulations (<b>Cap. 374</b> / <b>374A</b> / <b>374D</b>) before modeling.</p>
 
 <div class="wrap">
 <table>
@@ -683,7 +687,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 </table>
 </div>
 
-<h3>Inspected Hong Kong Reference Photographs (22 Wikimedia Commons Sources)</h3>
+<h3>Inspected Reference Photographs (26 Wikimedia Commons Sources)</h3>
 <p>Real photos stay strictly inside <code>docs/research/vehicles/</code> as reference evidence — real commercial marks are never shipped in game assets.</p>
 <div class="refs-grid">{ref_html}</div>
 

@@ -149,21 +149,24 @@ def render_object_views(scene, cam, obj, prefix, L, W, H, night_pass=True):
     dist = rad * 2.88
     target = (0.0, 0.0, H * 0.45)
 
-    setup_studio(scene, night=False)
+    night_only = os.environ.get("NIGHT_ONLY", "0") == "1"
     az_f = math.radians(38.0)
     el = math.radians(15.5)
     eye_front = (-dist * math.sin(az_f) * math.cos(el), dist * math.cos(az_f) * math.cos(el), target[2] + dist * math.sin(el))
-    point_camera(cam, eye_front, target, lens=44.0)
-    scene.render.filepath = str(RENDERS / f"{prefix}_front.png")
-    bpy.ops.render.render(write_still=True)
 
-    az_r = math.radians(38.0)
-    eye_rear = (dist * math.sin(az_r) * math.cos(el), -dist * math.cos(az_r) * math.cos(el), target[2] + dist * math.sin(el))
-    point_camera(cam, eye_rear, target, lens=44.0)
-    scene.render.filepath = str(RENDERS / f"{prefix}_rear.png")
-    bpy.ops.render.render(write_still=True)
+    if not night_only:
+        setup_studio(scene, night=False)
+        point_camera(cam, eye_front, target, lens=44.0)
+        scene.render.filepath = str(RENDERS / f"{prefix}_front.png")
+        bpy.ops.render.render(write_still=True)
 
-    if night_pass and os.environ.get("SKIP_NIGHT", "0") != "1":
+        az_r = math.radians(38.0)
+        eye_rear = (dist * math.sin(az_r) * math.cos(el), -dist * math.cos(az_r) * math.cos(el), target[2] + dist * math.sin(el))
+        point_camera(cam, eye_rear, target, lens=44.0)
+        scene.render.filepath = str(RENDERS / f"{prefix}_rear.png")
+        bpy.ops.render.render(write_still=True)
+
+    if night_pass and (night_only or os.environ.get("SKIP_NIGHT", "0") != "1"):
         setup_studio(scene, night=True)
         point_camera(cam, eye_front, target, lens=44.0)
         scene.render.filepath = str(RENDERS / f"{prefix}_night.png")
@@ -300,6 +303,9 @@ def main():
     for vid, (obj, L, W, H) in built.items():
         if not skip_mock_renders:
             render_object_views(scene, cam, obj, vid, L, W, H, night_pass=True)
+
+        if only_set and os.environ.get("NIGHT_ONLY", "0") == "1":
+            continue
 
         obj.hide_viewport = False
         obj.hide_render = False

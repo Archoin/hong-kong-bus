@@ -1280,7 +1280,7 @@ def _build_t3(vb, mats):
     L, W, H_belt, H_roof = 5.10, 1.84, 0.94, 1.66
     hw, hl = W / 2.0, L / 2.0
     z0 = 0.23
-    axles = [-1.58, 1.56]
+    axles = [-1.56, 1.62]
     r_wheel, w_wheel = 0.33, 0.22
 
     yellow_m = make_mat("T3_NYCYellow", "#f2b818", rough=0.20, coat=0.92)
@@ -1294,10 +1294,11 @@ def _build_t3(vb, mats):
     pf_m = make_decal_mat("T3_PF", DECALS / "plate_t3_f.png", fallback_hex="#f0f0e8", alpha=False)
     pr_m = make_decal_mat("T3_PR", DECALS / "plate_t3_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a", alpha=False)
 
-    hood_y = 0.74
-    boot_y = -0.96
-    roof_r0 = -0.60
-    roof_r1 = 0.40
+    # Full-size 4-door 1950s Checker Marathon proportions: 2.56m cabin base, 1.82m roof (fits 2 full rows + rear legroom)
+    hood_y = 1.10
+    boot_y = -1.46
+    roof_r0 = -1.06
+    roof_r1 = 0.76
     hw_nose = hw * 0.925
     hw_tail = hw * 0.935
 
@@ -1314,16 +1315,16 @@ def _build_t3(vb, mats):
     vb.loft(yellow_m, lower_st, bevel=0.034, name="T3_LowerHull")
 
     # Subtle sculpted center hood ridge + sleek chrome hood bullet ornament!
-    vb.box(yellow_m, 0.0, 1.58, 0.955, 0.56, 1.56, 0.048, bevel=0.022, name="T3_HoodRidge")
+    vb.box(yellow_m, 0.0, 1.78, 0.955, 0.56, 1.24, 0.048, bevel=0.022, name="T3_HoodRidge")
     _cyl_y(vb, mats["chrome"], 0.0, 2.34, 0.985, 0.024, 0.008, 0.22, segs=12, name="T3_HoodOrnament")
 
     # 2. Dramatic twin rear tailfins sweeping upward into chrome top spears & ruby bullet taillights!
     for s in (-1, 1):
         fin_st = [
             # (y, x_inner, x_outer, z_bot, z_top)
-            (-1.04, 0.68, 0.85, 0.84, 0.95),
-            (-1.55, 0.71, 0.88, 0.76, 1.04),
-            (-2.12, 0.73, 0.90, 0.66, 1.16),
+            (-1.42, 0.68, 0.85, 0.84, 0.95),
+            (-1.80, 0.71, 0.88, 0.76, 1.05),
+            (-2.18, 0.73, 0.90, 0.66, 1.16),
             (-2.52, 0.74, 0.91, 0.58, 1.25),
         ]
         bm = bmesh.new()
@@ -1349,7 +1350,7 @@ def _build_t3(vb, mats):
         vb._link(bpy.data.objects.new(f"T3_Tailfin_{s}", me), yellow_m, bevel=0.016, segs=2)
 
         # Chrome top spear molding crowning each fin
-        vb.rod(mats["chrome"], (s * 0.775, -1.04, 0.955), (s * 0.838, -2.54, 1.262), 0.022, name="T3_FinSpearTop")
+        vb.rod(mats["chrome"], (s * 0.775, -1.42, 0.955), (s * 0.838, -2.54, 1.262), 0.022, name="T3_FinSpearTop")
         # Vertical bullet ruby taillights inside gleaming chrome trailing bezel!
         vb.box(mats["chrome"], s * 0.825, -2.525, 1.01, 0.145, 0.075, 0.36, bevel=0.032, name="T3_TailFinBezel")
         _cyl_y(vb, mats["chrome"], s * 0.825, -2.555, 1.11, 0.056, 0.068, 0.085, segs=18, name="T3_BulletRingHi")
@@ -1384,12 +1385,15 @@ def _build_t3(vb, mats):
     ns_tr, ns_tl = Vector((-top_w, roof_r0, H_roof)), Vector((-top_w, roof_r1, H_roof))
     os_bl, os_br = Vector((bot_w, boot_y, H_belt)), Vector((bot_w, hood_y, H_belt))
     os_tr, os_tl = Vector((top_w, roof_r1, H_roof)), Vector((top_w, roof_r0, H_roof))
-    for u0, u1, nm in ((0.055, 0.470, "F"), (0.520, 0.925, "R")):
-        vb.face_inset_panel(mats["chrome"], ns_bl, ns_br, ns_tr, ns_tl, u0 - 0.010, u1 + 0.010, 0.04, 0.90, proud=0.004, thickness=0.012, name=f"T3_WinChrNS_{nm}")
+    for u0, u1, nm in ((0.045, 0.455, "F"), (0.495, 0.935, "R")):
+        vb.face_inset_panel(mats["chrome"], ns_bl, ns_br, ns_tr, ns_tl, u0 - 0.009, u1 + 0.009, 0.04, 0.90, proud=0.004, thickness=0.012, name=f"T3_WinChrNS_{nm}")
         vb.face_inset_panel(mats["glass_cab"], ns_bl, ns_br, ns_tr, ns_tl, u0, u1, 0.06, 0.87, proud=0.008, thickness=0.012, name=f"T3_SideGlassNS_{nm}")
-    for u0, u1, nm in ((0.075, 0.480, "R"), (0.530, 0.945, "F")):
-        vb.face_inset_panel(mats["chrome"], os_bl, os_br, os_tr, os_tl, u0 - 0.010, u1 + 0.010, 0.04, 0.90, proud=0.004, thickness=0.012, name=f"T3_WinChrOS_{nm}")
+    # Chrome front vent-window divider bar (per Checker Marathon reference)
+    vb.face_inset_panel(mats["chrome"], ns_bl, ns_br, ns_tr, ns_tl, 0.140, 0.151, 0.06, 0.87, proud=0.012, thickness=0.010, name="T3_VentBarNS")
+    for u0, u1, nm in ((0.065, 0.505, "R"), (0.545, 0.955, "F")):
+        vb.face_inset_panel(mats["chrome"], os_bl, os_br, os_tr, os_tl, u0 - 0.009, u1 + 0.009, 0.04, 0.90, proud=0.004, thickness=0.012, name=f"T3_WinChrOS_{nm}")
         vb.face_inset_panel(mats["glass_cab"], os_bl, os_br, os_tr, os_tl, u0, u1, 0.06, 0.87, proud=0.008, thickness=0.012, name=f"T3_SideGlassOS_{nm}")
+    vb.face_inset_panel(mats["chrome"], os_bl, os_br, os_tr, os_tl, 0.849, 0.860, 0.06, 0.87, proud=0.012, thickness=0.010, name="T3_VentBarOS")
 
     # 4. Crisp 3-panel seamless black-and-white checkered beltline band (exact 20x2 square checkers!)
     # taxi_checker_band.png is 1024x96 (21.333 cols x 2 rows) -> u in [0, 20/21.3333] gives 20 exact squares!
@@ -1411,17 +1415,17 @@ def _build_t3(vb, mats):
         # Slim chrome moldings framing checkered band + sleek lower sill molding
         vb.conformal_side_strip(mats["chrome"], lower_prof, s, -1.62, 1.62, zc_t, zc_t + 0.018, x_off=0.009, name="T3_BandTrimTop")
         vb.conformal_side_strip(mats["chrome"], lower_prof, s, -1.62, 1.62, zc_b - 0.018, zc_b, x_off=0.009, name="T3_BandTrimBot")
-        vb.conformal_side_strip(mats["chrome"], lower_prof, s, -1.20, 1.18, z0 + 0.04, z0 + 0.085, x_off=0.009, name="T3_SillChrome")
-        # Classic gloss-black door medallion plaque so white taxi_door.png pops vividly on yellow!
-        x_pl = lower_prof.x_at(-0.22, 0.54)
-        vb.box(mats["chrome"], s * (x_pl + 0.004), -0.22, 0.54, 0.016, 0.42, 0.34, bevel=0.008, name="T3_DoorPlaqueTrim")
-        vb.box(black_m, s * (x_pl + 0.009), -0.22, 0.54, 0.014, 0.39, 0.31, bevel=0.006, name="T3_DoorPlaque")
-        vb.decal(door_m, (s * (x_pl + 0.020), -0.22, 0.54), "-X" if s < 0 else "+X", 0.35, 0.292, name="T3_DoorTaxiText")
-        # Chrome door handles & round vintage wing mirrors
-        for hy in (-0.64, 0.22):
+        vb.conformal_side_strip(mats["chrome"], lower_prof, s, -1.16, 1.22, z0 + 0.04, z0 + 0.085, x_off=0.009, name="T3_SillChrome")
+        # Classic gloss-black door medallion plaque centered on rear passenger door (y=-0.45, clear of rear wheel!)
+        x_pl = lower_prof.x_at(-0.45, 0.54)
+        vb.box(mats["chrome"], s * (x_pl + 0.004), -0.45, 0.54, 0.016, 0.42, 0.34, bevel=0.008, name="T3_DoorPlaqueTrim")
+        vb.box(black_m, s * (x_pl + 0.009), -0.45, 0.54, 0.014, 0.39, 0.31, bevel=0.006, name="T3_DoorPlaque")
+        vb.decal(door_m, (s * (x_pl + 0.020), -0.45, 0.54), "-X" if s < 0 else "+X", 0.35, 0.292, name="T3_DoorTaxiText")
+        # Chrome door handles at rear edges of rear & front doors + round vintage wing mirrors
+        for hy in (-0.98, 0.06):
             vb.box(mats["chrome"], s * (lower_prof.x_at(hy, 0.875) + 0.014), hy, 0.875, 0.026, 0.13, 0.028, bevel=0.006, name="T3_Handle")
-        vb.rod(mats["chrome"], (s * (hw * 0.95), 0.62, 0.96), (s * (hw + 0.13), 0.60, 1.08), 0.015, name="T3_MirStalk")
-        _cyl_y(vb, mats["chrome"], s * (hw + 0.145), 0.59, 1.09, 0.072, 0.068, 0.028, segs=18, bevel=0.006, name="T3_MirHead")
+        vb.rod(mats["chrome"], (s * (hw * 0.95), 0.94, 0.96), (s * (hw + 0.13), 0.92, 1.08), 0.015, name="T3_MirStalk")
+        _cyl_y(vb, mats["chrome"], s * (hw + 0.145), 0.91, 1.09, 0.072, 0.068, 0.028, segs=18, bevel=0.006, name="T3_MirHead")
 
     # 5. Chrome egg-crate front grille + quad round chrome-bezel headlamps!
     vb.box(mats["chrome"], 0.0, hl + 0.008, 0.50, 0.98, 0.062, 0.25, bevel=0.022, name="T3_GrilleBezel")
@@ -1454,7 +1458,7 @@ def _build_t3(vb, mats):
         vb.decal(plate_m, (0.0, by + end_s * 0.074, z0 + 0.115), "+Y" if end_s > 0 else "-Y", 0.46, 0.145, name=p_nm)
 
     # 7. Backlit amber roof lantern (emit_day=0.35, emit_night=1.35 <= 1.40 so TAXI stays crisp!)
-    roof_sign_y, roof_sign_z = 0.14, H_roof + 0.095
+    roof_sign_y, roof_sign_z = 0.24, H_roof + 0.095
     sign_w, sign_h = 0.56, 0.19
     vb.box(lantern_m, 0.0, roof_sign_y, roof_sign_z, sign_w, 0.21, sign_h, bevel=0.028, name="T3_RoofLantern")
     vb.decal(roof_f_m, (0.0, roof_sign_y + 0.110, roof_sign_z), "+Y", 0.48, 0.180, name="T3_RoofFront")
@@ -1463,7 +1467,7 @@ def _build_t3(vb, mats):
         vb.decal(roof_s_m, (s * (sign_w * 0.5 + 0.005), roof_sign_y, roof_sign_z), "-X" if s < 0 else "+X", 0.18, 0.135, name="T3_RoofSide")
 
     # Rear whip antenna + flush windscreen wipers + FOR HIRE flag (clear of wipers!)
-    vb.rod(mats["chrome"], (0.62, -1.96, 0.90), (0.62, -2.06, 1.56), 0.011, name="T3_WhipAntenna")
+    vb.rod(mats["chrome"], (0.62, -2.02, 0.90), (0.62, -2.10, 1.56), 0.011, name="T3_WhipAntenna")
     fn_win = face_normal(f_bl, f_br, f_tr, f_tl)
     for u0, u1 in ((0.18, 0.40), (0.46, 0.59)):
         p_w0 = bilerp(f_bl, f_br, f_tr, f_tl, u0, 0.05)

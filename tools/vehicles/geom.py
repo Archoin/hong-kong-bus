@@ -77,8 +77,8 @@ def make_mat(name, hexcol, rough=0.28, metal=0.05, coat=0.0, emit_day=0.0, emit_
     return m
 
 
-def make_cabin_glass_mat(name, hexcol="#13222c", night_strength=1.45, warm_hex="#ffe1a4"):
-    """Glossy dark tinted glazing by day; subtle warm top-lit interior gradient by night."""
+def make_cabin_glass_mat(name, hexcol="#13222c", night_strength=1.45, warm_hex="#ffe1a4", low_warm_hex="#a67c46"):
+    """Glossy dark tinted glazing by day; warm interior cabin emission gradient by night."""
     if name in MAT_CACHE:
         return MAT_CACHE[name]
     m = bpy.data.materials.new(name)
@@ -94,9 +94,9 @@ def make_cabin_glass_mat(name, hexcol="#13222c", night_strength=1.45, warm_hex="
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.15
-    ramp.color_ramp.elements[0].color = (0.04, 0.05, 0.08, 1.0)
-    ramp.color_ramp.elements[1].position = 0.88
+    ramp.color_ramp.elements[0].position = 0.06
+    ramp.color_ramp.elements[0].color = srgb_to_lin(low_warm_hex)
+    ramp.color_ramp.elements[1].position = 0.86
     ramp.color_ramp.elements[1].color = srgb_to_lin(warm_hex)
     nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
     nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
@@ -158,9 +158,9 @@ def shared_mats():
         "chrome": make_mat("Chrome", "#d6dce0", rough=0.16, metal=0.90),
         "brass": make_mat("PolishedBrass", "#d4a846", rough=0.22, metal=0.86),
         "alloy": make_mat("AlloyRim", "#bcc4ca", rough=0.24, metal=0.80),
-        "glass": make_cabin_glass_mat("CabinGlass", "#14242f", night_strength=0.58, warm_hex="#efc278"),
-        "glass_dark": make_cabin_glass_mat("WindshieldGlass", "#111f29", night_strength=0.14, warm_hex="#e6be7a"),
-        "glass_cab": make_cabin_glass_mat("TaxiGlass", "#14222c", night_strength=0.05, warm_hex="#cfa870"),
+        "glass": make_cabin_glass_mat("CabinGlass", "#14242f", night_strength=0.62, warm_hex="#f5ca82", low_warm_hex="#b0844a"),
+        "glass_dark": make_cabin_glass_mat("WindshieldGlass", "#111f29", night_strength=0.44, warm_hex="#edc278", low_warm_hex="#9c7442"),
+        "glass_cab": make_cabin_glass_mat("TaxiGlass", "#14222c", night_strength=0.22, warm_hex="#e0b672", low_warm_hex="#8c683c"),
         "head": make_mat("Headlamp", "#fff8e4", rough=0.08, metal=0.1, emit_day=0.45, emit_night=8.0, emit_hex="#fff2cf"),
         "head_led": make_mat("HeadlampLED", "#eef6ff", rough=0.06, metal=0.1, emit_day=0.55, emit_night=9.0, emit_hex="#e6f3ff"),
         "tail": make_mat("Taillamp", "#cc1b18", rough=0.12, metal=0.05, emit_day=0.30, emit_night=5.0, emit_hex="#ff2818"),
@@ -546,8 +546,8 @@ def add_open_top_seats(vb, seat_m, back_m, frame_m, y_start, y_end, n_rows, z_fl
             # Seat pedestal & cushion
             vb.box(frame_m, cx, ry, z_floor + 0.16, seat_w * 0.72, 0.24, 0.32, name="SeatBase")
             vb.box(seat_m, cx, ry, z_floor + 0.35, seat_w, 0.42, 0.08, name="SeatCushion")
-            # Slightly raked backrest
-            vb.box(back_m, cx, ry - 0.18, z_floor + 0.64, seat_w, 0.08, 0.54, rot=(math.radians(-8), 0, 0), name="SeatBack")
+            # Ergonomically reclined backrest leaning BACKWARD toward -Y (+X right-hand rule: y' = -z*sin(theta))
+            vb.box(back_m, cx, ry - 0.22, z_floor + 0.63, seat_w, 0.08, 0.54, rot=(math.radians(+11), 0, 0), name="SeatBack")
 
 
 def add_perimeter_railing(vb, rail_m, hw_rail, y_rear, y_front, z_wall_top, rail_h=0.34,

@@ -28,6 +28,7 @@ from geom import (
     make_decal_mat,
     make_mat,
 )
+from builders_deckers import _arch_eyebrow, _prism_yz
 
 
 # ---------------------------------------------------------------------------
@@ -361,19 +362,16 @@ def _build_o1_harbourview(col, mats):
     for s in (-1, 1):
         vb.box(gold_m, s * (hw + 0.002), pav_cy + 0.06, 3.96, 0.024, pav_len + 0.16, 0.042, name="O1_PavRoofGold")
 
-    # Front black visor & twin deck windscreens + amber LED matrix
+    # Front black visor split cleanly into vertical lower frame + raked upper frame so O1_UpperWS is never occluded
     visor_w = hw_front * 1.88
-    vb.box(visor_m, 0.0, hl - 0.01, (z_lo_bot + z_pav_top) * 0.5, visor_w, 0.048, z_pav_top - z_lo_bot + 0.04, bevel=0.018, name="O1_VisorFrame")
+    vb.box(visor_m, 0.0, hl - 0.01, (z_lo_bot + 2.86) * 0.5, visor_w, 0.048, 2.86 - z_lo_bot + 0.04, bevel=0.018, name="O1_LowerVisorFrame")
     vb.box(mats["glass_dark"], 0.0, hl + 0.014, (z_lo_bot + z_lo_top) * 0.5, visor_w - 0.10, 0.026, z_lo_top - z_lo_bot - 0.02, bevel=0.008, name="O1_LowerWS")
-    # Upper windscreen slightly raked back to match A-pillars
-    vb.face_inset_panel(
-        mats["glass_dark"],
-        Vector((hw_front * 0.89, hl + 0.012, z_pav_sill - 0.18)),
-        Vector((-hw_front * 0.89, hl + 0.012, z_pav_sill - 0.18)),
-        Vector((-hw_front * 0.86, y_pav_f + 0.03, z_pav_top - 0.04)),
-        Vector((hw_front * 0.86, y_pav_f + 0.03, z_pav_top - 0.04)),
-        0.01, 0.99, 0.01, 0.99, proud=0.008, thickness=0.020, bevel=0.005, name="O1_UpperWS",
-    )
+    up_bl = Vector((hw_front * 0.93, hl - 0.01, 2.84))
+    up_br = Vector((-hw_front * 0.93, hl - 0.01, 2.84))
+    up_tr = Vector((-hw_front * 0.90, y_pav_f + 0.01, z_pav_top + 0.02))
+    up_tl = Vector((hw_front * 0.90, y_pav_f + 0.01, z_pav_top + 0.02))
+    vb.surface_panel(visor_m, up_bl, up_br, up_tr, up_tl, proud=0.004, thickness=0.024, bevel=0.006, name="O1_UpperVisorFrame")
+    vb.face_inset_panel(mats["glass"], up_bl, up_br, up_tr, up_tl, 0.03, 0.97, 0.03, 0.96, proud=0.022, thickness=0.020, bevel=0.005, name="O1_UpperWS")
     # Front LED display (aspect 1024/224 = 4.571 -> 1.88 x 0.411)
     vb.decal(led_m, (0.0, hl + 0.028, 2.52), "+Y", 1.88, 0.411, name="O1_FrontLED")
     # Side LED on bay 6 nearside
@@ -703,7 +701,7 @@ def _build_o3_pagoda_trolley(col, mats):
     z0 = 0.36
     z_deck = 2.46
     z_mod_top = 2.84
-    axles = [-2.95, 3.05]
+    axles = [-2.95, 2.35]
     r_wheel = 0.49
 
     jade_m = make_mat("O3_Jade", "#1c5642", rough=0.26, coat=0.80)
@@ -741,12 +739,14 @@ def _build_o3_pagoda_trolley(col, mats):
 
     vb.box(floor_m, 0.0, -0.01, z_deck + 0.015, W - 0.18, (y_body_f - y_body_r) - 0.14, 0.04, name="O3_TeakFloor")
 
-    # Heritage side windows (6 bays) + brass mullions & nearside open boarding arch
+    # Heritage side windows (6 offside bays; 5 equal nearside bays + front boarding door 46cm ahead of front tire!)
     n_win = 6
-    y_win_r = y_body_r + 0.24
-    y_win_f = y_body_f - 0.22
+    y_win_r = y_body_r + 0.24   # -4.72
+    y_win_f = y_body_f - 0.22   # +4.72
     bay_ys = [y_win_r + (y_win_f - y_win_r) * i / n_win for i in range(n_win + 1)]
-    door_idx = n_win - 1  # ahead of front axle (3.05 + 0.49 = 3.54)
+    door_y0, door_y1 = 3.30, 4.64  # front tire occupies [1.86, 2.84] -> 0.46 m clear body gap!
+    ns_win_end = 3.16
+    ns_bays = [y_win_r + (ns_win_end - y_win_r) * i / 5 for i in range(6)]
     z_lo_bot, z_lo_top = 1.22, 2.22
 
     for s in (-1, 1):
@@ -757,21 +757,26 @@ def _build_o3_pagoda_trolley(col, mats):
                 vb.conformal_side_strip(teak_m, hull_prof, s, wy - 0.045, wy + 0.045, z_lo_bot - 0.02, z_lo_top + 0.02, x_off=0.015, name="O3_PostOS")
                 vb.conformal_side_strip(mats["brass"], hull_prof, s, wy - 0.014, wy + 0.014, z0 + 0.36, z_lo_top + 0.02, x_off=0.018, name="O3_BrassTrimOS")
         else:
-            vb.conformal_side_strip(mats["glass"], hull_prof, s, y_win_r, bay_ys[door_idx], z_lo_bot, z_lo_top, x_off=0.010, name="O3_GlassNS")
-            for i in range(door_idx + 1):
-                wy = bay_ys[i]
+            vb.conformal_side_strip(mats["glass"], hull_prof, s, y_win_r, ns_win_end, z_lo_bot, z_lo_top, x_off=0.010, name="O3_GlassNS")
+            for i in range(len(ns_bays)):
+                wy = ns_bays[i]
                 vb.conformal_side_strip(teak_m, hull_prof, s, wy - 0.045, wy + 0.045, z_lo_bot - 0.02, z_lo_top + 0.02, x_off=0.015, name="O3_PostNS")
                 vb.conformal_side_strip(mats["brass"], hull_prof, s, wy - 0.014, wy + 0.014, z0 + 0.36, z_lo_top + 0.02, x_off=0.018, name="O3_BrassTrimNS")
-            # Nearside heritage glazed boarding door
-            dy = (bay_ys[door_idx] + bay_ys[door_idx + 1]) * 0.5
-            dw = (bay_ys[door_idx + 1] - bay_ys[door_idx]) - 0.06
+            # Nearside heritage glazed boarding door cleanly forward of front wheel arch
+            dy = (door_y0 + door_y1) * 0.5
+            dw = door_y1 - door_y0
             vb.box(teak_m, -hw - 0.008, dy, 1.32, 0.040, dw, 1.84, bevel=0.010, name="O3_DoorFrame")
             vb.box(mats["glass"], -hw - 0.022, dy, 1.66, 0.018, dw - 0.14, 0.98, bevel=0.005, name="O3_DoorGlass")
             vb.rod(mats["brass"], (-hw - 0.046, dy - dw * 0.38, 0.56), (-hw - 0.046, dy - dw * 0.38, 1.68), 0.026, name="O3_DoorGrab")
             vb.box(teak_m, -hw + 0.02, dy, z0 + 0.06, 0.12, dw, 0.07, name="O3_DoorStep")
 
         # Heritage upper transom sash bar
-        vb.conformal_side_strip(teak_m, hull_prof, s, y_win_r, bay_ys[door_idx] if s < 0 else y_win_f, 1.94, 1.98, x_off=0.016, name="O3_Transom")
+        vb.conformal_side_strip(teak_m, hull_prof, s, y_win_r, ns_win_end if s < 0 else y_win_f, 1.94, 1.98, x_off=0.016, name="O3_Transom")
+        # Framed teak/dark wheel-arch eyebrows framing whitewall wheels cleanly
+        for ay in axles:
+            x_in = s * (hw - 0.005)
+            x_out = s * (hw + 0.022)
+            _arch_eyebrow(vb, teak_m, min(x_in, x_out), max(x_in, x_out), ay, r_wheel, r_wheel + 0.018, r_wheel + 0.072, segs=12, name="O3_WheelArch")
 
     # Split vintage front windscreen with stout brass center divider
     for s in (-1, 1):
@@ -1302,13 +1307,14 @@ def _build_s3_us_schoolbus(col, mats):
     L, W, H = 10.20, 2.46, 3.16
     hw, hl = W / 2.0, L / 2.0
     z0 = 0.36
-    axles = [-3.10, 3.40]
+    axles = [-2.75, 3.92]
     r_wheel, w_wheel = 0.47, 0.28
 
     yellow_m = make_mat("S3_Yellow", "#f5b214", rough=0.24, coat=0.80)
     rub_m = make_mat("S3_RubBlack", "#16181c", rough=0.34, metal=0.14)
     steel_m = make_mat("S3_BlackSteel", "#1c1f24", rough=0.52, metal=0.28)
-    rim_m = make_mat("S3_BlackRim", "#1b1d21", rough=0.45, metal=0.25)
+    rim_m = make_mat("S3_SteelRim", "#383e48", rough=0.36, metal=0.50)
+    stop_red_m = make_mat("S3_StopRed", "#cc181c", rough=0.35, emit_day=0.0, emit_night=0.35, emit_hex="#cc181c")
     red_warn_m = make_mat("S3_RedWarn", "#d81c18", rough=0.18, emit_day=0.40, emit_night=4.5, emit_hex="#ff2a1e")
     amb_warn_m = make_mat("S3_AmbWarn", "#f29a12", rough=0.18, emit_day=0.35, emit_night=3.8, emit_hex="#ffa61a")
 
@@ -1339,7 +1345,7 @@ def _build_s3_us_schoolbus(col, mats):
     ]
     vb.loft(mats["white_roof"], roof_stations, bevel=0.020, name="S3_WhiteRoof")
 
-    # 2. Dramatic 1.95 m Projecting Conventional Truck Hood (y in [3.15, 4.96]) + Flared Fenders
+    # 2. Dramatic 1.95 m Projecting Conventional Truck Hood (y in [3.15, 4.96]) + Sculpted Curved-Arch Fenders
     hood_stations = [
         (y_cab_f - 0.04, [(0.0, 0.72), (0.76, 0.72), (0.76, 1.78), (0.64, 1.92), (0.0, 1.96)]),
         (4.10, [(0.0, 0.72), (0.72, 0.72), (0.72, 1.66), (0.60, 1.80), (0.0, 1.84)]),
@@ -1355,38 +1361,61 @@ def _build_s3_us_schoolbus(col, mats):
         vb.box(mats["chrome"], gx, y_hood_f + 0.032, 1.16, 0.032, 0.020, 0.68, name="S3_GrilleBar")
     vb.box(mats["chrome"], 0.0, y_hood_f + 0.036, 1.18, 1.08, 0.018, 0.030, name="S3_GrilleCross")
 
-    # Sculpted flared front fenders housing round headlamps & amber turn pods + crossing mirrors
+    # Sculpted curved-arch front fenders centered dead-square over front axle (y=3.92, z=0.47, r_arch=0.55)
+    fender_yz = [(3.14, 0.48), (3.14, 1.24), (3.88, 1.24), (4.48, 1.20), (4.92, 1.14), (4.94, 0.50), (4.47, 0.48)]
+    for k in range(13):
+        ang = math.pi * k / 12.0
+        fender_yz.append((axles[1] + math.cos(ang) * 0.55, r_wheel + math.sin(ang) * 0.55))
+
     for s in (-1, 1):
-        vb.box(yellow_m, s * 0.94, 3.84, 1.16, 0.50, 2.16, 0.24, bevel=0.045, name="S3_FenderTop")
-        vb.box(yellow_m, s * 0.94, 4.76, 0.92, 0.48, 0.34, 0.52, bevel=0.038, name="S3_FenderFront")
-        vb.box(yellow_m, s * 0.94, 2.86, 0.90, 0.48, 0.28, 0.54, bevel=0.028, name="S3_FenderRear")
+        x0, x1 = (0.62, hw) if s > 0 else (-hw, -0.62)
+        _prism_yz(vb, yellow_m, x0, x1, fender_yz, bevel=0.032, segs=2, name="S3_FenderArch", smooth=True)
         # Round chrome-rimmed headlamp on front fender face
         hx = s * 0.94
         bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=16, radius1=0.135, radius2=0.135, depth=0.05)
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=16, radius1=0.130, radius2=0.130, depth=0.05)
         bmesh.ops.rotate(bm, matrix=Matrix.Rotation(math.pi / 2, 3, "X"), verts=bm.verts)
-        bmesh.ops.translate(bm, vec=(hx, 4.93, 0.96), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(hx, 4.94, 0.88), verts=bm.verts)
         me = bpy.data.meshes.new("S3_HeadRim")
         bm.to_mesh(me)
         bm.free()
         vb._link(bpy.data.objects.new("S3_HeadRim", me), mats["chrome"])
         bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=14, radius1=0.105, radius2=0.105, depth=0.04)
+        bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=14, radius1=0.100, radius2=0.100, depth=0.04)
         bmesh.ops.rotate(bm, matrix=Matrix.Rotation(math.pi / 2, 3, "X"), verts=bm.verts)
-        bmesh.ops.translate(bm, vec=(hx, 4.955, 0.96), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(hx, 4.962, 0.88), verts=bm.verts)
         me = bpy.data.meshes.new("S3_HeadLens")
         bm.to_mesh(me)
         bm.free()
         vb._link(bpy.data.objects.new("S3_HeadLens", me), mats["head"])
         # Small amber turn pod
-        vb.box(mats["amber"], hx - s * 0.16, 4.94, 1.12, 0.11, 0.036, 0.085, bevel=0.012, name="S3_TurnPod")
+        vb.box(mats["amber"], hx - s * 0.16, 4.945, 1.06, 0.11, 0.036, 0.080, bevel=0.012, name="S3_TurnPod")
+
+        # Black rubber wheel-arch flare eyebrows over both front & rear wheels
+        x_in = s * (hw - 0.005)
+        x_out = s * (hw + 0.022)
+        _arch_eyebrow(vb, rub_m, min(x_in, x_out), max(x_in, x_out), axles[1], r_wheel, 0.515, 0.575, segs=12, a0=0.0, a1=math.pi, name="S3_FrontArchFlare")
+        _arch_eyebrow(vb, rub_m, min(x_in, x_out), max(x_in, x_out), axles[0], r_wheel, 0.515, 0.575, segs=12, a0=0.24, a1=math.pi - 0.24, name="S3_RearArchFlare")
+        # Dark recessed rear wheelhouse backing disc clipped flush at z_floor (0.60) so skirt shows a real wheel well
+        bm_ww = bmesh.new()
+        ww_pts = []
+        for k in range(13):
+            ang = 0.24 + (math.pi - 0.48) * k / 12.0
+            ww_pts.append((s * (hw + 0.005), axles[0] + math.cos(ang) * 0.525, r_wheel + math.sin(ang) * 0.525))
+        verts_ww = [bm_ww.verts.new(p) for p in ww_pts]
+        bm_ww.faces.new(verts_ww if s > 0 else list(reversed(verts_ww)))
+        bmesh.ops.recalc_face_normals(bm_ww, faces=bm_ww.faces)
+        me_ww = bpy.data.meshes.new("S3_RearWellCut")
+        bm_ww.to_mesh(me_ww)
+        bm_ww.free()
+        vb._link(bpy.data.objects.new("S3_RearWellCut", me_ww), mats["wheel_well"])
 
         # Twin convex front crossing-mirror stalks leaning forward from front fender tips
-        vb.rod(yellow_m, (s * 1.06, 4.78, 1.24), (s * 1.14, 5.02, 1.84), 0.026, name="S3_CrossMirArm")
+        vb.rod(yellow_m, (s * 1.06, 4.82, 1.15), (s * 1.14, 5.04, 1.82), 0.026, name="S3_CrossMirArm")
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=0.095)
         bmesh.ops.scale(bm, vec=(1.0, 0.55, 1.0), verts=bm.verts)
-        bmesh.ops.translate(bm, vec=(s * 1.14, 5.02, 1.88), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(s * 1.14, 5.04, 1.86), verts=bm.verts)
         me = bpy.data.meshes.new("S3_CrossMirror")
         bm.to_mesh(me)
         bm.free()
@@ -1423,14 +1452,20 @@ def _build_s3_us_schoolbus(col, mats):
                 bm.free()
                 vb._link(bpy.data.objects.new("S3_WarnLamp", me), lmat)
 
-    # 5. 3 Gloss-Black Horizontal Rub-Rails + Bi-Fold Door (-X) + 8 Square-Cornered Windows
-    door_y0, door_y1 = 1.82, 2.66  # behind front fender/wheel (3.40 - 0.47 = 2.93)
+    # 5. 3 Gloss-Black Horizontal Rub-Rails (lowest breaks cleanly around rear wheel arch [-3.36, -2.14]!) + Bi-Fold Door (-X)
+    door_y0, door_y1 = 1.82, 2.66  # cleanly behind front fender (3.14) and front tire (3.45)!
+    arch_r0, arch_r1 = axles[0] - 0.56, axles[0] + 0.56
     for rz in (0.81, 1.27, 1.69):
-        # Full length on offside (+X)
-        vb.box(rub_m, hw + 0.014, (y_body_r + y_cab_f) * 0.5, rz, 0.036, y_cab_f - y_body_r, 0.068, bevel=0.008, name="S3_RubOS")
-        # Broken cleanly across bi-fold door on nearside (-X)
-        vb.box(rub_m, -hw - 0.014, (y_body_r + door_y0) * 0.5, rz, 0.036, door_y0 - y_body_r, 0.068, bevel=0.008, name="S3_RubNSRear")
-        vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
+        if rz < 1.0:
+            vb.box(rub_m, hw + 0.014, (y_body_r + arch_r0) * 0.5, rz, 0.036, arch_r0 - y_body_r, 0.068, bevel=0.008, name="S3_RubOSRear")
+            vb.box(rub_m, hw + 0.014, (arch_r1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - arch_r1, 0.068, bevel=0.008, name="S3_RubOSMid")
+            vb.box(rub_m, -hw - 0.014, (y_body_r + arch_r0) * 0.5, rz, 0.036, arch_r0 - y_body_r, 0.068, bevel=0.008, name="S3_RubNSRear")
+            vb.box(rub_m, -hw - 0.014, (arch_r1 + door_y0) * 0.5, rz, 0.036, door_y0 - arch_r1, 0.068, bevel=0.008, name="S3_RubNSMid")
+            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
+        else:
+            vb.box(rub_m, hw + 0.014, (y_body_r + y_cab_f) * 0.5, rz, 0.036, y_cab_f - y_body_r, 0.068, bevel=0.008, name="S3_RubOS")
+            vb.box(rub_m, -hw - 0.014, (y_body_r + door_y0) * 0.5, rz, 0.036, door_y0 - y_body_r, 0.068, bevel=0.008, name="S3_RubNSRear")
+            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
         # Rear rub-rail ties
         vb.box(rub_m, -0.82, y_body_r - 0.012, rz, 0.78, 0.032, 0.068, bevel=0.008, name="S3_RubRearL")
         vb.box(rub_m, 0.82, y_body_r - 0.012, rz, 0.78, 0.032, 0.068, bevel=0.008, name="S3_RubRearR")
@@ -1467,7 +1502,7 @@ def _build_s3_us_schoolbus(col, mats):
         vb.box(mats["glass"], -hw - 0.022, ly, 1.12, 0.016, dw * 0.38, 0.68, name="S3_DoorGlassBot")
 
     # 6. Folding Red Octagonal STOP Sign Arm deployed perpendicular on left (-X) cab panel
-    # Opaque red octagonal core + backface culling prevent back decal bleeding through front in EEVEE BLENDED mode
+    # Non-blooming opaque red core + backface culling prevent back decal bleed and night neon halo
     stop_m.use_backface_culling = True
     vb.box(mats["trim"], -hw - 0.030, 2.86, 1.56, 0.06, 0.14, 0.18, bevel=0.008, name="S3_StopHinge")
     vb.rod(mats["trim"], (-hw - 0.04, 2.86, 1.56), (-hw - 0.26, 2.86, 1.56), 0.026, name="S3_StopArm")
@@ -1479,7 +1514,7 @@ def _build_s3_us_schoolbus(col, mats):
     me_oct = bpy.data.meshes.new("S3_StopCore")
     bm_oct.to_mesh(me_oct)
     bm_oct.free()
-    vb._link(bpy.data.objects.new("S3_StopCore", me_oct), mats["tail"])
+    vb._link(bpy.data.objects.new("S3_StopCore", me_oct), stop_red_m)
     vb.decal(stop_m, (-hw - 0.26, 2.874, 1.56), "+Y", 0.42, 0.42, name="S3_StopDecalF")
     vb.decal(stop_m, (-hw - 0.26, 2.846, 1.56), "-Y", 0.42, 0.42, name="S3_StopDecalR")
 
@@ -1506,10 +1541,10 @@ def _build_s3_us_schoolbus(col, mats):
     vb.decal(pf_m, (0.0, 5.106, 0.54), "+Y", 0.50, 0.156, name="S3_FrontPlate")
     vb.decal(pr_m, (0.0, -5.106, 0.56), "-Y", 0.50, 0.156, name="S3_RearPlate")
 
-    # Underbody chassis rails & black-rimmed wheels (front wheels tucked inside flared fenders!)
+    # Underbody chassis rails & matched full-width track gunmetal steel wheels centered inside arches!
     vb.box(mats["wheel_well"], 0.0, -0.35, 0.52, W * 0.72, 8.80, 0.24, name="S3_Chassis")
-    vb.wheel_pair(mats, hw - 0.06, axles[1], r_wheel, w_wheel, spoke_count=6, rim_mat=rim_m)
-    vb.wheel_pair(mats, hw - 0.02, axles[0], r_wheel, w_wheel, spoke_count=6, rim_mat=rim_m)
+    vb.wheel_pair(mats, hw, axles[1], r_wheel, w_wheel, spoke_count=6, rim_mat=rim_m)
+    vb.wheel_pair(mats, hw, axles[0], r_wheel, w_wheel, spoke_count=6, rim_mat=rim_m)
 
     return vb.join_all("Mock_S3"), (L, W, H)
 

@@ -126,7 +126,7 @@ def _build_hk_decker_v3(col, variant, mats):
 
     visor_w = hw_front * 1.90
     vb.box(visor_m, 0, hl - 0.01, (z_lo_bot + z_hi_top) * 0.5, visor_w, 0.045, z_hi_top - z_lo_bot + 0.04, bevel=0.018, name="FrontVisorFrame")
-    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_hi_bot + z_hi_top) * 0.5, visor_w - 0.10, 0.025, z_hi_top - z_hi_bot - 0.02, bevel=0.008, name="UpperWindscreen")
+    vb.box(mats["glass"], 0, hl + 0.014, (z_hi_bot + z_hi_top) * 0.5, visor_w - 0.10, 0.025, z_hi_top - z_hi_bot - 0.02, bevel=0.008, name="UpperWindscreen")
     vb.box(mats["glass_dark"], 0, hl + 0.014, (z_lo_bot + z_lo_top) * 0.5, visor_w - 0.10, 0.025, z_lo_top - z_lo_bot - 0.02, bevel=0.008, name="LowerWindscreen")
     vb.decal(led_m, (0, hl + 0.028, z_belt_c), "+Y", visor_w - 0.16, 0.36, name="FrontLED")
 
@@ -380,7 +380,7 @@ def _build_k2_hotdog(col, mats):
     for s in (-1, 1):
         px = s * (uw_w * 0.25 + 0.02)
         pw = uw_w * 0.5 - 0.04
-        vb.box(mats["glass_dark"], px, y_fr + 0.016, 3.42, pw, 0.020, 0.92, name="k2_UpPane")
+        vb.box(mats["glass"], px, y_fr + 0.016, 3.42, pw, 0.020, 0.92, name="k2_UpPane")
         vb.box(rubber_m, px, y_fr + 0.024, 3.58, pw, 0.016, 0.036, name="k2_UpTransom")
     vb.box(rubber_m, 0, y_fr + 0.022, 3.42, 0.068, 0.028, 0.98, name="k2_UpCenterDiv")
 
@@ -444,12 +444,12 @@ def _build_k2_hotdog(col, mats):
     _bifold_door(vb, rubber_m, beige_m, mats["glass"], red_m, -hw, -1.18, -0.14, 0.42, 2.18, name="k2_MidDoor")
     _bifold_door(vb, rubber_m, beige_m, mats["glass"], red_m, -hw, 3.92, 4.96, 0.42, 2.18, name="k2_FrontDoor")
 
-    # Lower deck offside (+X): matches S3BL438 photo (blank staircase bulkhead behind narrow front stair window)
+    # Lower deck offside (+X): 6 evenly distributed passenger bays aligned with upper deck rhythm + driver cab window
     _louver_panel(vb, mats["grille"], mats["trim"], +1, hw, -5.22, -4.62, 0.92, 1.88, n_slats=8, name="k2_SideLouverOS")
-    for ya, yb in ((-4.38, -3.38), (-3.18, -2.18), (-1.98, -0.98), (-0.78, -0.18), (2.00, 2.68)):
+    for ya, yb in ((-4.42, -3.25), (-3.07, -1.90), (-1.72, -0.55), (-0.37, 0.80), (0.98, 2.15), (2.33, 3.50)):
         _framed_window_side(vb, alu_m, rubber_m, mats["glass"], +1, hw, ya, yb, 1.24, 2.14, vent_frac=0.64, name="k2_LoWinOS")
     # Driver cab sliding window (+X)
-    _framed_window_side(vb, alu_m, rubber_m, mats["glass"], +1, hw, 3.92, 4.96, 1.28, 2.14, vent_frac=0.68, name="k2_DrvWin")
+    _framed_window_side(vb, alu_m, rubber_m, mats["glass"], +1, hw, 3.86, 4.96, 1.24, 2.14, vent_frac=0.68, name="k2_DrvWin")
 
     # Side beltline banner ads (moonmug 4.800:1 -> 2.784 x 0.580) & vintage MeowBus emblems (3.429:1 -> 1.303 x 0.380)
     for s, ax in ((-1, "-X"), (1, "+X")):
@@ -501,8 +501,8 @@ def _build_k3_routemaster(col, mats):
     L, W, H = 9.60, 2.44, 4.38
     hw, hl = W / 2.0, L / 2.0
     z0 = 0.36
-    axles = [-2.85, 3.12]
-    r = 0.50
+    axles = [-2.65, 3.28]
+    r = 0.48
 
     red_m = make_mat("k3_Scarlet", "#b81822", rough=0.22, coat=0.88)
     cream_m = make_mat("k3_Cream", "#f2ebd8", rough=0.28, coat=0.58)
@@ -510,6 +510,7 @@ def _build_k3_routemaster(col, mats):
     alu_m = make_mat("k3_AluFrame", "#cfd5da", rough=0.26, metal=0.82)
     charcoal_m = make_mat("k3_Charcoal", "#22252b", rough=0.54, metal=0.18)
     tread_m = make_mat("k3_TreadGrey", "#4a4f58", rough=0.80, metal=0.15)
+    plat_lamp_m = make_mat("k3_PlatLamp", "#ffe4a8", rough=0.25, emit_day=0.2, emit_night=2.0, emit_hex="#ffd488")
     led_m = make_decal_mat("k3_LED", DECALS / "led_k3_london.png", emit_day=0.45, emit_night=2.2, fallback_hex="#181818", alpha=False)
     emb_m = make_decal_mat("k3_Emb", DECALS / "emblem_meow_crown.png", rough=0.26, fallback_hex="#b81822", alpha=True)
     pf_m = make_decal_mat("k3_PF", DECALS / "plate_k3_f.png", fallback_hex="#f0f0e8")
@@ -518,9 +519,9 @@ def _build_k3_routemaster(col, mats):
     z_up_bot = 2.38
     z_roof_b = 3.74
     y_up_r = -hl + 0.14   # -4.66
-    y_up_f = hl - 0.16    # +4.64
+    y_up_f = 4.62         # clean classic overhang brow over cab windscreen at 4.38
 
-    # 1. Full-length overhanging upper deck with iconic deep rounded scarlet dome roof (NO A/C pod)
+    # 1. Full-length overhanging upper deck with rounded scarlet dome roof (NO A/C pod)
     up_stations = [
         (y_up_r - 0.10, [(0.0, z_up_bot + 0.04), (hw * 0.90, z_up_bot + 0.04), (hw * 0.93, z_roof_b - 0.04), (hw * 0.85, 4.08), (hw * 0.62, 4.26), (hw * 0.30, H - 0.07), (0.0, H - 0.05)]),
         (y_up_r + 0.24, [(0.0, z_up_bot), (hw, z_up_bot), (hw, z_roof_b), (hw * 0.92, 4.10), (hw * 0.68, 4.29), (hw * 0.34, H - 0.025), (0.0, H)]),
@@ -530,130 +531,152 @@ def _build_k3_routemaster(col, mats):
     up_prof = HullProfile(up_stations)
     vb.loft(red_m, up_stations, bevel=0.028, segs=2, name="k3_UpperDeck")
 
-    # Classic cream mid-waist band wrapping sides & rear (front stays pure scarlet for emblem contrast)
+    # Classic cream mid-waist band wrapping sides, rear & flanking front blind box
     for s in (-1, 1):
         vb.conformal_side_strip(cream_m, up_prof, s, y_up_r + 0.06, y_up_f - 0.22, 2.54, 2.74, x_off=0.007, inset=0.012, name="k3_CreamBand")
     vb.box(cream_m, 0, y_up_r - 0.088, 2.64, hw * 1.76, 0.045, 0.20, bevel=0.008, segs=1, name="k3_CreamRear")
-    # Cream inner ceiling soffit beneath rear overhang & front left overhang
+    for s in (-1, 1):
+        vb.box(cream_m, s * 0.98, y_up_f - 0.004, 2.64, 0.30, 0.032, 0.20, bevel=0.006, segs=1, name="k3_CreamFrontFlank")
+    # Cream ceiling soffit & warm night lamp beneath open rear boarding platform
     vb.box(cream_m, -0.56, -4.05, z_up_bot + 0.01, 1.24, 1.26, 0.032, name="k3_PlatformCeiling")
+    vb.box(plat_lamp_m, -0.60, -3.96, z_up_bot - 0.012, 0.42, 0.14, 0.026, name="k3_PlatformLamp")
 
-    # 2. Lower deck passenger saloon (cuts short at y=-3.45 for the open rear-left boarding platform!)
-    y_sal_r, y_sal_f = -3.45, 2.86
+    # 2. Lower deck passenger saloon (rear bulkhead -3.45, clear of front wheels past 2.72!)
+    y_sal_r, y_sal_arch = -3.45, 2.72
+    y_sal_f = 3.36
     lo_stations = [
         (y_sal_r, [(0.0, z0), (hw, z0), (hw, z_up_bot + 0.02), (0.0, z_up_bot + 0.02)]),
-        (y_sal_f, [(0.0, z0), (hw, z0), (hw, z_up_bot + 0.02), (0.0, z_up_bot + 0.02)]),
+        (y_sal_arch, [(0.0, z0), (hw, z0), (hw, z_up_bot + 0.02), (0.0, z_up_bot + 0.02)]),
     ]
     vb.loft(red_m, lo_stations, bevel=0.016, segs=1, name="k3_LowerSaloon")
+    # Dark wheelhouse core behind front wheel wells (inner tire face is 0.949 -> 0.88 clears both tires cleanly)
+    vb.box(charcoal_m, 0.0, (y_sal_arch + y_sal_f) * 0.5, (z0 + 1.16) * 0.5, 1.76, y_sal_f - y_sal_arch + 0.04, 1.16 - z0, name="k3_WheelhouseCore")
+    # Upper front saloon bulkhead spanning full width above front wheel arches (z=1.16..2.40)
+    vb.box(red_m, 0.0, (y_sal_arch + y_sal_f) * 0.5, (1.16 + z_up_bot + 0.02) * 0.5, W, y_sal_f - y_sal_arch + 0.02, (z_up_bot + 0.02) - 1.16, bevel=0.016, segs=1, name="k3_FrontSaloonUpper")
     # Rear-right (+X) enclosed staircase bay extending to rear tail
     vb.box(red_m, 0.65, -4.06, (z0 + z_up_bot) * 0.5, 1.14, 1.24, z_up_bot - z0 + 0.02, bevel=0.022, segs=1, name="k3_StairBay")
-    # Cream waist continuation across rear lower deck side? Keep lower flank scarlet so cream emblem pops!
 
-    # 3. OPEN REAR-LEFT BOARDING PLATFORM (-X, y in [-4.68, -3.45])
-    # Low grey anti-slip tread floor step + nosing + inner doorway frame + chrome conductor pole
+    # 3. OPEN REAR-LEFT BOARDING PLATFORM (-X, y in [-4.68, -3.45]) with warmly lit glazed interior door
     vb.box(tread_m, -0.54, -4.06, z0 + 0.06, 1.24, 1.22, 0.08, bevel=0.008, segs=1, name="k3_PlatformFloor")
     vb.box(alu_m, -1.16, -4.06, z0 + 0.095, 0.055, 1.18, 0.025, name="k3_StepNosing")
     for k in range(5):
         ty = -4.52 + k * 0.22
         vb.box(charcoal_m, -0.58, ty, z0 + 0.104, 1.06, 0.028, 0.010, name="k3_TreadRib")
-    # Recessed inner doorway opening on saloon rear bulkhead (y=-3.45)
-    vb.box(charcoal_m, -0.56, y_sal_r - 0.012, 1.32, 0.86, 0.036, 1.72, name="k3_SaloonDoorPortal")
+    # Inner rear doorway portal with warm glowing saloon glazing
+    vb.box(charcoal_m, -0.56, y_sal_r - 0.012, 1.32, 0.88, 0.036, 1.72, name="k3_SaloonDoorPortal")
+    vb.box(mats["glass"], -0.56, y_sal_r - 0.024, 1.60, 0.70, 0.020, 0.96, name="k3_SaloonDoorGlass")
     vb.box(cream_m, -0.56, y_sal_r - 0.004, 2.22, 0.96, 0.042, 0.10, name="k3_SaloonDoorHeader")
-    # Iconic vertical polished chrome conductor grab-pole right at the open doorway edge
-    vb.rod(mats["chrome"], (-1.06, -4.22, z0 + 0.10), (-1.06, -4.22, z_up_bot + 0.02), 0.044, name="k3_ConductorPole")
-    # Horizontal/curved chrome handrail inside staircase divider wall (+X side of alcove)
+    vb.rod(mats["chrome"], (-1.06, -4.24, z0 + 0.10), (-1.06, -4.24, z_up_bot + 0.02), 0.044, name="k3_ConductorPole")
     vb.rod(mats["chrome"], (0.04, -4.56, 1.18), (0.04, -3.50, 1.18), 0.030, name="k3_StairRail")
     vb.rod(mats["chrome"], (-0.02, -4.58, 0.44), (-0.02, -4.58, 2.38), 0.036, name="k3_RearStanchion")
     vb.rod(mats["chrome"], (-0.14, -3.48, 0.92), (-0.14, -3.48, 2.08), 0.026, name="k3_BulkheadGrab")
 
-    # 4. ASYMMETRIC ICONIC HALF-CAB FRONT NOSE (y in [+2.86, +4.80])
-    # 4a. Left/Nearside protruding rounded engine bonnet (x in [-0.66, +0.08], y to hl=+4.80)
-    bonnet_yz = [(2.84, 0.56), (4.74, 0.56), (4.78, 1.56), (4.70, 1.66), (4.20, 1.76), (3.40, 1.88), (2.84, 1.96)]
-    _prism_yz(vb, red_m, -0.66, 0.08, bonnet_yz, bevel=0.045, segs=2, name="k3_Bonnet")
-    # Side cooling louver vents along nearside (-X) of bonnet
-    _louver_panel(vb, charcoal_m, red_m, -1, -0.66, 3.30, 4.34, 1.04, 1.48, n_slats=6, name="k3_BonnetVent")
-    # Lower front bulkhead glass overlooking the bonnet on -X (authentic Routemaster sightline)
-    vb.box(charcoal_m, -0.90, y_sal_f + 0.008, 1.76, 0.56, 0.028, 0.80, name="k3_BulkheadFrame")
-    vb.box(mats["glass"], -0.90, y_sal_f + 0.016, 1.76, 0.46, 0.018, 0.70, name="k3_BulkheadGlass")
+    # 4. REBUILT HALF-CAB FRONT HEAD (grounded in RM8 AEC Routemaster photo)
+    # 4a. Broad, smoothly domed engine bonnet sloping gently down to rounded chrome radiator grille
+    gx = -0.11
+    bonnet_yz = [(3.28, 0.50), (4.72, 0.50), (4.76, 1.24), (4.68, 1.38), (4.20, 1.48), (3.32, 1.56)]
+    _prism_yz(vb, red_m, -0.52, 0.30, bonnet_yz, bevel=0.055, segs=3, name="k3_Bonnet", smooth=True)
+    # Subtle bonnet side vents above wing line
+    _louver_panel(vb, charcoal_m, red_m, -1, -0.52, 3.58, 4.40, 1.22, 1.42, n_slats=4, name="k3_BonnetVent")
 
-    # Iconic vertical chrome-slatted radiator grille on front face of bonnet
-    gx = -0.29
-    vb.box(mats["chrome"], gx, hl - 0.008, 1.12, 0.62, 0.048, 0.98, bevel=0.026, segs=2, name="k3_RadFrame")
-    vb.box(mats["grille"], gx, hl + 0.008, 1.12, 0.52, 0.028, 0.88, name="k3_RadCore")
-    for k in range(7):
-        sx = gx - 0.21 + k * 0.07
-        vb.box(mats["chrome"], sx, hl + 0.022, 1.12, 0.020, 0.018, 0.86, name="k3_RadSlat")
-    # Small heritage horizontal crossbar & crest above grille
-    vb.box(cream_m, gx, hl + 0.026, 1.62, 0.26, 0.016, 0.06, name="k3_RadCrest")
-    # Front plate under radiator nose (aspect 3.200 exact: 0.50 x 0.156)
-    vb.box(charcoal_m, gx, hl + 0.004, 0.50, 0.56, 0.042, 0.19, name="k3_PlatePad")
-    vb.decal(pf_m, (gx, hl + 0.028, 0.50), "+Y", 0.500, 0.156, name="k3_FrontPlate")
+    # Wide rounded-corner Routemaster radiator grille + mesh + center divider + crest
+    vb.box(mats["chrome"], gx, 4.752, 0.92, 0.78, 0.052, 0.68, bevel=0.040, segs=2, name="k3_RadFrame")
+    vb.box(mats["grille"], gx, 4.768, 0.92, 0.68, 0.032, 0.58, bevel=0.022, segs=1, name="k3_RadCore")
+    vb.box(mats["chrome"], gx, 4.782, 0.92, 0.024, 0.018, 0.56, name="k3_RadCenterBar")
+    for k in range(5):
+        rz = 0.72 + k * 0.10
+        vb.box(charcoal_m, gx, 4.780, rz, 0.64, 0.014, 0.018, name="k3_RadMeshH")
+    vb.box(cream_m, gx, 4.766, 1.33, 0.24, 0.020, 0.055, bevel=0.008, segs=1, name="k3_RadCrest")
+    vb.box(mats["chrome"], gx, 4.772, 1.33, 0.16, 0.020, 0.028, name="k3_RadCrestBar")
+    # Front plate neatly centered under radiator grille
+    vb.box(charcoal_m, gx, 4.756, 0.48, 0.56, 0.042, 0.19, name="k3_PlatePad")
+    vb.decal(pf_m, (gx, 4.780, 0.48), "+Y", 0.500, 0.156, name="k3_FrontPlate")
 
-    # 4b. Sculpted swept front fenders arching cleanly over front wheels (y=3.12, r=0.50)
-    def make_fender_yz():
-        pts = [(2.46, 0.48), (2.46, 1.10), (2.82, 1.24), (3.44, 1.24), (3.92, 1.16), (4.46, 1.06), (4.50, 0.58), (3.76, 0.58)]
-        # Cut smooth circular wheel arch centered at (3.12, 0.50), r=0.57
-        for k in range(9):
-            ang = math.pi * k / 8.0
-            pts.append((3.12 + math.cos(ang) * 0.57, 0.50 + math.sin(ang) * 0.57))
+    # 4b. Sculpted swept curved front wings blending seamlessly into bonnet & lower saloon
+    def make_wing_yz():
+        pts = [(2.58, 0.46), (2.58, 1.10), (2.88, 1.22), (3.68, 1.22), (4.24, 1.18), (4.62, 1.10), (4.68, 0.96), (4.68, 0.50), (3.84, 0.48)]
+        for k in range(13):
+            ang = math.pi * k / 12.0
+            pts.append((3.28 + math.cos(ang) * 0.56, 0.48 + math.sin(ang) * 0.56))
         return pts
 
-    fender_yz = make_fender_yz()
-    _prism_yz(vb, red_m, -hw, -0.64, fender_yz, bevel=0.028, segs=1, name="k3_FenderL")
-    _prism_yz(vb, red_m, 0.62, hw, fender_yz, bevel=0.028, segs=1, name="k3_FenderR")
-    # Classic protruding round chrome-bezel headlamps on left & right fender wings
+    wing_yz = make_wing_yz()
+    _prism_yz(vb, red_m, -hw, -0.48, wing_yz, bevel=0.032, segs=2, name="k3_FenderL", smooth=True)
+    _prism_yz(vb, red_m, 0.28, hw, wing_yz, bevel=0.032, segs=2, name="k3_FenderR", smooth=True)
+    # Flush round chrome headlamps, lower intake vents, amber indicators & split bumperettes
     for s in (-1, 1):
-        hx = s * 0.93
-        _cyl_y(vb, mats["chrome"], hx, 4.50, 0.88, 0.118, 0.09, segs=18, name="k3_HeadBezel")
-        _cyl_y(vb, mats["head"], hx, 4.545, 0.88, 0.096, 0.022, segs=18, name="k3_HeadLens")
-        _cyl_y(vb, mats["amber"], hx, 4.505, 0.67, 0.044, 0.036, segs=14, name="k3_FrontInd")
-        # Classic chrome split bumperettes
-        vb.box(mats["chrome"], hx, 4.58, 0.48, 0.46, 0.075, 0.095, bevel=0.018, segs=1, name="k3_Bumperette")
+        hx = s * 0.84
+        _cyl_y(vb, mats["chrome"], hx, 4.675, 0.90, 0.115, 0.056, segs=20, bevel=0.008, name="k3_HeadBezel")
+        _cyl_y(vb, mats["head"], hx, 4.702, 0.90, 0.092, 0.022, segs=18, name="k3_HeadLens")
+        vb.box(mats["grille"], hx, 4.686, 0.66, 0.26, 0.026, 0.13, bevel=0.008, segs=1, name="k3_WingVent")
+        for vz in (0.63, 0.69):
+            vb.box(charcoal_m, hx, 4.699, vz, 0.24, 0.014, 0.014, name="k3_WingVentBar")
+        _cyl_y(vb, mats["amber"], s * 1.05, 4.682, 0.70, 0.040, 0.032, segs=14, name="k3_FrontInd")
+        vb.box(mats["chrome"], s * 0.85, 4.73, 0.48, 0.56, 0.072, 0.090, bevel=0.018, segs=1, name="k3_Bumperette")
 
-    # 4c. Right/Offside (+X) raised half-cab driver cockpit overhanging beside the bonnet
-    vb.box(red_m, 0.62, 3.66, 1.76, 1.12, 1.62, 1.26, bevel=0.026, segs=1, name="k3_HalfCab")
-    # Flat split cab windscreen
-    vb.box(charcoal_m, 0.62, 4.478, 1.82, 1.00, 0.028, 0.84, name="k3_CabScreenGasket")
-    for ox in (0.38, 0.86):
-        vb.box(mats["glass_dark"], ox, 4.490, 1.82, 0.43, 0.018, 0.74, name="k3_CabPane")
-    vb.box(charcoal_m, 0.62, 4.494, 1.82, 0.046, 0.024, 0.80, name="k3_CabDiv")
-    vb.rod(charcoal_m, (0.48, 4.506, 1.44), (0.32, 4.506, 1.98), 0.020, name="k3_CabWiper")
-    # Side sliding driver cab window (+X)
-    _framed_window_side(vb, alu_m, charcoal_m, mats["glass_cab"], +1, 1.18, 3.24, 4.24, 1.44, 2.16, vent_frac=None, name="k3_CabSideWin")
+    # 4c. Integrated offside (+X) driver half-cab meeting upper deck flush (no floating gap!)
+    vb.box(red_m, 0.70, 3.85, 1.34, 1.04, 1.06, 0.36, bevel=0.020, segs=1, name="k3_CabWaist")
+    vb.box(red_m, 0.70, 3.85, 2.34, 1.04, 1.06, 0.12, bevel=0.016, segs=1, name="k3_CabHeader")
+    # Dark interior cab dashboard/seat silhouette so glowing night glass reads with depth
+    vb.box(charcoal_m, 0.70, 3.80, 1.38, 0.74, 0.62, 0.52, name="k3_CabInterior")
+    # Slim 0.08m scarlet corner pillars
+    for px, py in ((1.18, 4.34), (0.22, 4.34), (0.22, 3.36), (1.18, 3.36)):
+        vb.box(red_m, px, py, 1.91, 0.08, 0.08, 0.84, bevel=0.010, segs=1, name="k3_CabPillar")
+    # Split driver windscreen (y=4.38, glows softly at night!)
+    vb.box(charcoal_m, 0.70, 4.374, 1.91, 0.94, 0.028, 0.78, name="k3_CabScreenGasket")
+    for ox in (0.47, 0.93):
+        vb.box(mats["glass_dark"], ox, 4.386, 1.91, 0.41, 0.020, 0.70, name="k3_CabPane")
+    vb.box(charcoal_m, 0.70, 4.392, 1.91, 0.044, 0.024, 0.76, name="k3_CabDiv")
+    vb.rod(charcoal_m, (0.56, 4.404, 1.56), (0.40, 4.404, 2.08), 0.018, name="k3_CabWiper")
+    # Driver cab right side sliding window (+X) & inner left side window overlooking bonnet
+    _framed_window_side(vb, alu_m, charcoal_m, mats["glass_dark"], +1, hw, 3.44, 4.26, 1.54, 2.26, vent_frac=None, frame_t=0.030, name="k3_CabSideWin")
+    vb.box(charcoal_m, 0.20, 3.85, 1.91, 0.028, 0.84, 0.74, name="k3_CabInnerGasket")
+    vb.box(mats["glass_dark"], 0.19, 3.85, 1.91, 0.018, 0.76, 0.66, name="k3_CabInnerPane")
     # Front cab badge (cream/gold on scarlet apron, aspect 3.429 exact: 0.549 x 0.160)
-    vb.decal(emb_m, (0.62, 4.492, 1.26), "+Y", 0.549, 0.160, name="k3_CabEmb")
+    vb.decal(emb_m, (0.70, 4.395, 1.34), "+Y", 0.549, 0.160, name="k3_CabEmb")
 
-    # 5. Upper-deck front face: split rounded windscreen + roller blind box
-    vb.box(charcoal_m, 0, y_up_f + 0.008, 3.32, 1.96, 0.028, 0.82, name="k3_UpScreenGasket")
+    # 4d. Wide silver-framed nearside (-X) front passenger bulkhead window overlooking left wing
+    vb.box(charcoal_m, -0.49, y_sal_f + 0.008, 1.91, 1.20, 0.028, 0.76, name="k3_BulkheadFrame")
+    vb.box(mats["glass"], -0.49, y_sal_f + 0.016, 1.91, 1.10, 0.018, 0.68, name="k3_BulkheadGlass")
+    vb.box(alu_m, -0.49, y_sal_f + 0.022, 1.91, 0.036, 0.020, 0.70, name="k3_BulkheadDiv")
+
+    # 5. Upper-deck front face (y_up_f=4.62): bright emissive split windscreens, blind box & vent slats
+    vb.box(charcoal_m, 0, y_up_f + 0.008, 3.32, 1.98, 0.028, 0.82, name="k3_UpScreenGasket")
     for s in (-1, 1):
-        vb.box(mats["glass_dark"], s * 0.48, y_up_f + 0.016, 3.32, 0.88, 0.018, 0.72, name="k3_UpPane")
-    vb.box(charcoal_m, 0, y_up_f + 0.022, 3.32, 0.056, 0.026, 0.80, name="k3_UpCenterDiv")
-    vb.box(charcoal_m, 0, y_up_f + 0.008, 2.66, 1.48, 0.036, 0.38, name="k3_BlindBox")
+        vb.box(mats["glass"], s * 0.485, y_up_f + 0.016, 3.32, 0.89, 0.018, 0.74, name="k3_UpPane")
+    vb.box(charcoal_m, 0, y_up_f + 0.022, 3.32, 0.054, 0.026, 0.80, name="k3_UpCenterDiv")
+    vb.box(charcoal_m, 0, y_up_f + 0.008, 2.66, 1.48, 0.036, 0.36, name="k3_BlindBox")
     # Aspect 4.571 exact: 1.371 x 0.300
     vb.decal(led_m, (0, y_up_f + 0.028, 2.66), "+Y", 1.371, 0.300, name="k3_FrontLED")
+    for vz in (2.43, 2.47):
+        vb.box(mats["grille"], 0, y_up_f + 0.012, vz, 0.90, 0.018, 0.016, name="k3_BrowVent")
 
-    # 6. Individual silver-framed windows along flanks (upper 6 bays, lower 4 bays + stair window)
+    # 6. Flank glazing + CLEAR NEARSIDE FRONT BI-FOLD PASSENGER DOOR (y=1.56..2.52, clear of wheel [2.80,3.76]!)
     for s in (-1, 1):
         for i in range(6):
             step = (4.22 - (-4.22)) / 6.0
             ya = -4.22 + i * step + 0.08
             yb = -4.22 + (i + 1) * step - 0.08
             _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], s, s * hw, ya, yb, 2.90, 3.64, vent_frac=0.68, frame_t=0.032, name="k3_UpWin")
-        for i in range(4):
-            step = (2.56 - (-3.32)) / 4.0
-            ya = -3.32 + i * step + 0.08
-            yb = -3.32 + (i + 1) * step - 0.08
-            _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], s, s * hw, ya, yb, 1.34, 2.18, vent_frac=0.68, frame_t=0.032, name="k3_LoWin")
-        # Rear wheel-arch eyebrow (front arches already carved inside sculpted fenders)
+        # Rear wheel-arch eyebrow (front arches already carved inside sculpted wings)
         x_in = s * (hw - 0.005)
         x_out = s * (hw + 0.016)
-        _arch_eyebrow(vb, charcoal_m, min(x_in, x_out), max(x_in, x_out), -2.85, r, r + 0.015, r + 0.072, segs=10, name="k3_RearArch")
+        _arch_eyebrow(vb, charcoal_m, min(x_in, x_out), max(x_in, x_out), -2.65, r, r + 0.015, r + 0.072, segs=10, name="k3_RearArch")
 
-    # Offside rear staircase window
-    _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], +1, hw, -4.42, -3.80, 1.40, 2.18, vent_frac=None, frame_t=0.032, name="k3_StairWin")
+    # Nearside (-X): 3 evenly spaced saloon windows + unmistakable front glazed bi-fold boarding door
+    for ya, yb in ((-3.26, -1.86), (-1.68, -0.28), (-0.10, 1.30)):
+        _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], -1, -hw, ya, yb, 1.34, 2.18, vent_frac=0.68, frame_t=0.032, name="k3_LoWinNS")
+    _bifold_door(vb, charcoal_m, red_m, mats["glass"], cream_m, -hw, 1.56, 2.52, 0.42, 2.24, name="k3_FrontDoor")
+    vb.box(tread_m, -hw + 0.02, 2.04, 0.41, 0.12, 0.96, 0.05, name="k3_FrontDoorStep")
 
-    # Side crown roundel emblems directly on SCARLET lower panel (cream text pops brilliantly!)
-    for s, ax in ((-1, "-X"), (1, "+X")):
-        vb.decal(emb_m, (s * (hw + 0.013), 0.14, 0.88), ax, 1.543, 0.450, name="k3_SideEmb")
+    # Offside (+X): 4 evenly spaced saloon windows + rear staircase window
+    for ya, yb in ((-3.32, -1.86), (-1.68, -0.22), (-0.04, 1.42), (1.60, 3.06)):
+        _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], +1, hw, ya, yb, 1.34, 2.18, vent_frac=0.68, frame_t=0.032, name="k3_LoWinOS")
+    _framed_window_side(vb, alu_m, charcoal_m, mats["glass"], +1, hw, -4.42, -3.72, 1.40, 2.18, vent_frac=None, frame_t=0.032, name="k3_StairWin")
+
+    # Side crown roundel emblems directly on SCARLET lower panel
+    vb.decal(emb_m, (-hw - 0.013, -0.45, 0.84), "-X", 1.543, 0.450, name="k3_SideEmbNS")
+    vb.decal(emb_m, (hw + 0.013, 0.14, 0.84), "+X", 1.543, 0.450, name="k3_SideEmbOS")
 
     # 7. Rear fascia (upper deck window + blind + lower-right staircase panel lamps/plate)
     y_rr = y_up_r - 0.10
@@ -662,21 +685,19 @@ def _build_k3_routemaster(col, mats):
     vb.box(alu_m, 0, y_rr - 0.022, 3.66, 1.66, 0.014, 0.026, name="k3_RearWinT")
     vb.box(charcoal_m, 0, y_rr - 0.008, 2.62, 1.06, 0.028, 0.28, name="k3_RearBlindBox")
     vb.decal(led_m, (0, y_rr - 0.025, 2.62), "-Y", 0.960, 0.210, name="k3_RearLED")
-    # Rear-right enclosed lower panel decals & vintage round tail lamps
     vb.decal(emb_m, (0.64, -4.692, 1.50), "-Y", 0.754, 0.220, name="k3_RearEmb")
     vb.box(charcoal_m, 0.64, -4.685, 0.64, 0.56, 0.028, 0.19, name="k3_RearPlatePad")
     vb.decal(pr_m, (0.64, -4.702, 0.64), "-Y", 0.500, 0.156, name="k3_RearPlate")
     for tx in (0.28, 0.98):
         _cyl_y(vb, mats["tail"], tx, -4.695, 0.94, 0.056, 0.026, segs=14, name="k3_TailRed")
         _cyl_y(vb, mats["amber"], tx, -4.695, 0.78, 0.044, 0.026, segs=14, name="k3_TailAmb")
-    # Upper rear-left corner marker tail lamp above open platform
     _cyl_y(vb, mats["tail"], -0.96, y_rr - 0.018, 2.62, 0.048, 0.022, segs=12, name="k3_CornerMarker")
 
-    # Classic slim chrome stalk wing mirrors
-    vb.rod(mats["chrome"], (-hw * 0.92, y_up_f - 0.08, 2.34), (-hw - 0.16, y_up_f + 0.14, 2.18), 0.022, name="k3_MirArmL")
-    vb.box(charcoal_m, -hw - 0.17, y_up_f + 0.15, 2.02, 0.060, 0.11, 0.28, bevel=0.012, segs=1, name="k3_MirL")
-    vb.rod(mats["chrome"], (1.18, 4.30, 1.98), (hw + 0.20, 4.50, 1.96), 0.022, name="k3_MirArmR")
-    vb.box(charcoal_m, hw + 0.22, 4.52, 1.84, 0.060, 0.11, 0.28, bevel=0.012, segs=1, name="k3_MirR")
+    # Classic slim chrome stalk wing mirrors (left uses horizontal upper-corner bracket matching RM8, clear of bonnet)
+    vb.rod(mats["chrome"], (-hw * 0.94, 4.44, 2.52), (-hw - 0.24, 4.48, 2.50), 0.022, name="k3_MirArmL")
+    vb.box(charcoal_m, -hw - 0.25, 4.48, 2.38, 0.060, 0.11, 0.26, bevel=0.012, segs=1, name="k3_MirL")
+    vb.rod(mats["chrome"], (hw, 4.34, 1.98), (hw + 0.20, 4.48, 1.96), 0.022, name="k3_MirArmR")
+    vb.box(charcoal_m, hw + 0.22, 4.50, 1.84, 0.060, 0.11, 0.28, bevel=0.012, segs=1, name="k3_MirR")
 
     # 2-axle chassis & classic painted red steel dish wheels with chrome center hubcap
     vb.box(mats["wheel_well"], 0, -0.10, z0 - 0.04, W * 0.74, L - 2.10, 0.16, name="k3_Chassis")
@@ -954,7 +975,7 @@ def _build_b3_cyber_liner(col, mats):
     ubr = (-1.02, nose_y(2.96), 2.96)
     utr = (-0.98, nose_y(4.06), 4.06)
     utl = (0.98, nose_y(4.06), 4.06)
-    vb.surface_panel(mats["glass_dark"], ubl, ubr, utr, utl, proud=0.014, thickness=0.022, name="b3_UpScreen")
+    vb.surface_panel(mats["glass"], ubl, ubr, utr, utl, proud=0.014, thickness=0.022, name="b3_UpScreen")
     # Mid-belt flush LED destination sign strictly on planar lower slope (aspect 4.571 exact: 1.658 x 0.363)
     lbl = (0.829, nose_y(2.40), 2.40)
     lbr = (-0.829, nose_y(2.40), 2.40)
@@ -997,7 +1018,7 @@ def _build_b3_cyber_liner(col, mats):
         dw = dy1 - dy0
         x_d = -hull_prof.x_at(dyc, 1.30) - 0.008
         vb.box(slate_m, x_d, dyc, 1.32, 0.028, dw, 1.92, name="b3_PlugDoor")
-        vb.box(mats["glass_dark"], x_d - 0.010, dyc, 1.48, 0.018, dw - 0.14, 1.50, name="b3_PlugGlass")
+        vb.box(mats["glass"], x_d - 0.010, dyc, 1.48, 0.018, dw - 0.14, 1.50, name="b3_PlugGlass")
         vb.box(cyan_m, x_d - 0.014, dy0 + 0.025, 1.32, 0.016, 0.026, 1.88, name="b3_DoorGlowR")
         vb.box(cyan_m, x_d - 0.014, dy1 - 0.025, 1.32, 0.016, 0.026, 1.88, name="b3_DoorGlowF")
 
@@ -1006,7 +1027,7 @@ def _build_b3_cyber_liner(col, mats):
     vb.decal(emb_m, (hw + 0.013, 0.50, 0.76), "+X", 1.440, 0.420, name="b3_EmbOS")
 
     # Full-length glass rooftop observatory strip flanked by slim low-profile teal aero vents
-    vb.box(mats["glass_dark"], 0, -0.58, H + 0.012, 1.18, 9.45, 0.036, name="b3_SkyStrip")
+    vb.box(mats["glass"], 0, -0.58, H + 0.012, 1.18, 9.45, 0.036, name="b3_SkyStrip")
     for s in (-1, 1):
         vb.box(teal_m, s * 0.78, -0.58, H + 0.042, 0.24, 9.10, 0.085, bevel=0.018, segs=1, name="b3_AeroRib")
         vb.box(cyan_m, s * 0.78, 3.96, H + 0.06, 0.14, 0.16, 0.026, name="b3_RibGlow")
@@ -1021,7 +1042,7 @@ def _build_b3_cyber_liner(col, mats):
         vb.box(amber_m, s * 1.17, -hl + 0.01, 4.44, 0.048, 0.05, 0.24, name="b3_FinAmber")
 
     # Recessed rear upper glass deck, full-width horizontal LED light bar, diffuser & plate
-    vb.box(mats["glass_dark"], 0, y_tail - 0.012, 3.42, 1.98, 0.026, 0.98, name="b3_RearGlass")
+    vb.box(mats["glass"], 0, y_tail - 0.012, 3.42, 1.98, 0.026, 0.98, name="b3_RearGlass")
     vb.box(cyan_m, 0, y_tail - 0.024, 2.66, 2.24, 0.036, 0.058, name="b3_RearCyanBar")
     vb.box(mats["tail"], 0, y_tail - 0.024, 2.52, 2.12, 0.032, 0.068, name="b3_RearRedBar")
     vb.decal(led_m, (0, y_tail - 0.028, 3.06), "-Y", 1.097, 0.240, name="b3_RearLED")
