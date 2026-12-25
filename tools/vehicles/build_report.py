@@ -1,18 +1,12 @@
-"""Build self-contained HTML report: docs/VEHICLE_DESIGN_REVIEW.html.
+"""Build self-contained HTML report: docs/VEHICLE_DESIGN_REVIEW.html (v4).
 
-Combines:
-  - As-Is review of existing assets/models/minibus.glb & assets/city/roads/traffic.glb
-  - Dated, freely licensed Hong Kong reference photo survey (docs/research/vehicles/)
-  - Trademark & copyright safety clearance matrix (synced with docs/BRAND_ALTERNATIVES.md)
-  - Full fleet scale lineup (Day 3/4 + Ortho Side Elevation with 1.68m Ball-and-Cone person)
-  - All 12 original Blender 3D mocks (3 each for Minibus, MeowBus, BoroughBus, Urban Taxi)
-    with Day Front / Day Rear / Night Glow studio renders AND interactive WebGL 2 3D turntables!
-  - Grounded guide on Google Antigravity's Gemini Orchestrator and how it helps this pipeline.
+6 categories x 3 significantly different silhouettes = 18 purchasable vehicles:
+  - 2 authentic Hong Kong designs (grounded in dated Wikimedia Commons photos + Cap. 374)
+  - 1 imaginative or iconic world-style unlock (explicit creative departure, trademark-safe)
 """
 import base64
 import io
 import json
-import os
 from pathlib import Path
 from PIL import Image
 
@@ -22,8 +16,17 @@ RENDERS = CAP / "renders"
 REFS = ROOT / "docs/research/vehicles"
 OUT_HTML = ROOT / "docs/VEHICLE_DESIGN_REVIEW.html"
 
+ALL_IDS = (
+    "m1", "m2", "m3",
+    "k1", "k2", "k3",
+    "b1", "b2", "b3",
+    "t1", "t2", "t3",
+    "o1", "o2", "o3",
+    "s1", "s2", "s3",
+)
 
-def img_uri(path: Path, max_w: int = 960, quality: int = 86) -> str:
+
+def img_uri(path: Path, max_w: int = 800, quality: int = 82) -> str:
     im = Image.open(path).convert("RGB")
     if im.width > max_w:
         h = int(round(im.height * max_w / im.width))
@@ -43,162 +46,232 @@ def main():
         dt = r["date"][:10] if r["date"] else "undated"
         return f'<a href="{r["page"]}" target="_blank" rel="noopener">{dt}</a> · {r["by"]} · {r["licence"]}'
 
-    # Encode clean v3 renders
-    fleet_lineup = img_uri(RENDERS / "fleet_lineup.png", 1400, 88)
-    fleet_side = img_uri(RENDERS / "fleet_side.png", 1480, 88)
+    fleet_lineup = img_uri(RENDERS / "fleet_lineup.png", 1280, 84)
+    fleet_side = img_uri(RENDERS / "fleet_side.png", 1400, 84)
 
     mock_imgs = {}
-    for vid in ("m1", "m2", "m3", "k1", "k2", "k3", "b1", "b2", "b3", "t1", "t2", "t3"):
+    for vid in ALL_IDS:
         mock_imgs[vid] = {
-            "front": img_uri(RENDERS / f"{vid}_front.png", 880, 86),
-            "rear": img_uri(RENDERS / f"{vid}_rear.png", 880, 86),
-            "night": img_uri(RENDERS / f"{vid}_night.png", 880, 86),
+            "front": img_uri(RENDERS / f"{vid}_front.png", 800, 82),
+            "rear": img_uri(RENDERS / f"{vid}_rear.png", 800, 82),
+            "night": img_uri(RENDERS / f"{vid}_night.png", 800, 82),
         }
 
-    # Reference photo cards grouped cleanly by vehicle
+    # 22 dated HK Wikimedia Commons reference photo cards (12 existing + 10 new for v4)
     ref_cards = [
-        ("minibus_red_2026", "Red Minibus (RMB) — Dec 2026", "Modern 19-seat/16-seat proportions, projecting roof destination pod, white cantrail statutory text, bi-fold nearside door, compact wheel size."),
-        ("minibus_red_classic", "Classic Unwrapped Red Minibus — 2005", "Pure custard-cream lower body + red roof without full ad wrap; clear view of nearside dropped kerb-view quarter window & sliding panes."),
-        ("minibus_green_2026", "Hong Kong Island Green Minibus (GMB 33M) — May 2026", "Emerald-green roof + cream upper body, LED roof box, front route/fare card in windscreen, narrow 2.08 m street footprint."),
+        ("minibus_red_2026", "Red Minibus (RMB) — Dec 2026", "Modern 19-seat proportions, projecting roof destination pod, white cantrail statutory text, bi-fold nearside door, compact wheel size."),
+        ("minibus_red_classic", "Classic Unwrapped Red Minibus — 2005", "Pure custard-cream lower body + red roof without ad wrap; clear view of nearside dropped kerb-view quarter window & sliding panes."),
+        ("minibus_green_2026", "HK Island Green Minibus (GMB 33M) — May 2026", "Emerald-green roof + cream body, LED roof box, front fare card in windscreen, narrow 2.08 m street footprint."),
+        ("minibus_optare_2020", "Low-Floor Swept-Nose Minibus (Optare Solo SR) — 2020", "Reference for M2: steep curved panoramic windscreen, ultra-low floor, corner-tucked axles, flush brow matrix, dark wrap-around glazing."),
         ("kmb_red_night", "KMB Red Double-Decker at Night (Causeway Bay) — 2018", "Tri-axle HK Island cross-harbour presence, bright warm interior cabin lighting at night, upper/lower continuous window bands."),
         ("kmb_gold", "KMB Champagne Gold (Enviro500 MMC) — 2022", "Metallic champagne gold body, continuous dark glazing, glowing amber bilingual LED route matrix, between-deck rectangular side ad frame."),
-        ("kmb_ev_2023", "KMB Electric Double-Deckers (BYD B12D & E500EV) — 2023", "Contemporary electric lime-green fleet direction, full-height glossy black front visor, flush aero roof battery cowling."),
-        ("citybus_starferry", "Citybus Classic Yellow (Central Star Ferry) — 2017", "Iconic HK Island sunny chrome-yellow body, dual nearside doors, continuous upper glazing. Note: red headlamp 'smile' & C-arrow are excluded IP."),
-        ("citybus_rear_2024", "Citybus Unified Post-Merger Fleet (Route 101) — May 2024", "Modern yellow/blue/red colour-blocking and rear engine louvers + yellow rear HK plate. Note: diagonal red slash is excluded as Citybus trade dress."),
+        ("kmb_ev_2023", "KMB Electric Double-Deckers (BYD / E500EV) — 2023", "Contemporary electric fleet styling reference, full-height glossy black front visor, flush aero roof battery cowling."),
+        ("kmb_hotdog_s3bl_2024", "1980s Non-A/C 'Hot Dog' Decker (S3BL438) — Jun 2024", "Reference for K2: custard-beige body, crimson dome roof & lower valance, NO rooftop A/C, split windscreens, black slatted grille, round headlamps, silver half-drop windows."),
+        ("citybus_starferry", "Citybus Classic Yellow (Star Ferry Central) — 2017", "Iconic HK Island sunny yellow body, dual nearside doors, continuous upper glazing (red headlamp 'smile' & C-arrow excluded as IP)."),
+        ("citybus_rear_2024", "Citybus Unified Fleet Rear (Route 101) — May 2024", "Modern yellow/blue/red colour-blocking, rear engine louvers & yellow rear HK plate (diagonal red slash excluded as trade dress)."),
         ("citybus_evening", "Citybus on Des Voeux Road Central (Evening) — 2010", "Direct corridor context inside our game map: vertical presence next to Sheung Wan/Central podiums and tramway streetscape."),
-        ("taxi_sedan_2020", "HK Urban Red Taxi (Classic 3-Box Sedan) — 2020", "Statutory crimson body + metallic silver roof & A/B/C pillars, black wraparound bumpers, green semicircular '4 SEATS' badge, white '的士 TAXI' door text, red FOR HIRE flag."),
-        ("taxi_hybrid_2026", "HK Urban Red Taxi (Tall-Wagon Hybrid) — Dec 2026", "Dominant modern Central/Wan Chai silhouette: tall flat-roof MPV, matte charcoal front bumper, silver upper wrap, forward fender-mounted mirrors, rear sliding door."),
-        ("taxi_overhead_2026", "HK Urban Red Taxi (Elevated Chase Angle) — Jun 2026", "Exact gameplay chase-camera sightline: full silver roof crown, illuminated TAXI roof lantern, yellow rear licence plate, rear green seats plate, boot whip antenna."),
+        ("citybus_single_2026", "Citybus 12M Single-Decker (Queen's Rd Central) — Dec 2026", "Reference for B2: low twin-axle hillside single-decker, tall panoramic glass, cobalt rear engine bay, coral divider dash, louvered white roof A/C pod, V-cheek lamps."),
+        ("taxi_sedan_2020", "HK Urban Red Taxi (Classic 3-Box Sedan) — 2020", "Statutory crimson body + metallic silver roof & pillars, black wraparound bumpers, green '4 SEATS' badge, white '的士 TAXI' door text, red FOR HIRE flag."),
+        ("taxi_hybrid_2026", "HK Urban Red Taxi (Tall-Wagon Hybrid) — Dec 2026", "Dominant modern Central/Wan Chai silhouette: tall flat-roof MPV, matte charcoal bumper, silver upper wrap, forward fender mirrors, sliding door."),
+        ("taxi_overhead_2026", "HK Urban Red Taxi (Elevated Chase Angle) — Jun 2026", "Exact gameplay chase-camera sightline: full silver roof crown, illuminated TAXI roof lantern, yellow rear plate, rear seats plate, whip antenna."),
+        ("opentop_h1_rickshaw_2018", "Half-Open Sightseeing Bus (NWFB H1) — Jun 2018", "Reference for O1: 3-axle 12 m body, enclosed front ~36% glazed pavilion, open rear ~64% deck with painted modesty walls, chrome safety rails, stowed canvas canopy."),
+        ("opentop_hk1_2026", "Night Half-Open Sightseeing Bus (HK1) — Dec 2026", "Reference for O1 night pass: glowing amber/white matrix LED display, warm lit front pavilion grab poles, ambient edge lighting along the open upper deck."),
+        ("opentop_citybus_221", "Full Roofless Open-Top Decker (Citybus 221) — Nov 2014", "Reference for O2: completely roofless upper deck behind a curved front wind deflector with slim corner posts and open sky across the full length."),
+        ("opentop_vintage_22", "Heritage Open-Top Bus (#22 Cultural Centre) — Dec 2018", "Context reference for O3: compact heritage open-top proportions, upright posts/rails over enclosed lower saloon, bi-fold glazed nearside doors."),
+        ("school_nanny_van", "HK Yellow & Purple Nanny Van (Sheung Wan) — Nov 2014", "Reference for S1: compact sloped-nose commuter nanny van, sunflower yellow body/roof, statutory purple waist band wrapping across front hood."),
+        ("school_minibus_yellow", "HK School Private Light Bus (13 SEATS) — Jan 2022", "Reference for S1: straight purple band with white 'SCHOOL PRIVATE LIGHT BUS / 學校私家小巴' lettering, sliding door track, '13 SEATS' quarter decal."),
+        ("school_coach_2024", "HK High-Deck School Tour Coach (HK Island) — Apr 2024", "Reference for S2: elevated floor, huge panoramic windscreen, slim A-pillars, swept-forward 'rabbit-ear' wing mirrors, upward-sweeping window belt, route card."),
     ]
     ref_html = "".join(
-        f'<figure class="ref-card"><img src="{img_uri(REFS / f"{rid}.jpg", 560, 82)}" alt="{title}">'
-        f'<figcaption><b>{title}</b><p>{note}</p><small>Reference only (real marks stay out of game) · {cite(rid)}</small></figcaption></figure>'
+        f'<figure class="ref-card"><img src="{img_uri(REFS / f"{rid}.jpg", 480, 78)}" alt="{title}">'
+        f'<figcaption><b>{title}</b><p>{note}</p><small>Reference only · {cite(rid)}</small></figcaption></figure>'
         for rid, title, note in ref_cards
     )
 
-    # All 12 mock catalog specs
     categories = [
         {
             "id": "minibus",
             "title": "4.1 Hong Kong Minibus (公共小巴 · 卡波客車 Kapozen 19)",
-            "lead": "The player's hero vehicle and rival fleet. Our audit showed the current <code>minibus.glb</code> is 16% too wide (2.42 m vs real 2.08 m) with oversized 1.08 m tires and wrong amber front plates. All three mocks below fix the proportions, add the nearside dropped kerb-view window and proper white-front / yellow-rear HK plates, and use the vetted fictional maker <b>卡波客車 Kapozen 19</b> (zero Toyota badges or Coaster grille copy).",
+            "lead": "Two authentic Hong Kong silhouettes (classic slimline RMB + Optare-inspired low-floor electric GMB) plus one iconic retro world surf microbus unlock. All share slim A-pillars with unobstructed wing-mirror sightlines and statutory white-front / yellow-rear HK plates.",
             "items": [
                 {
-                    "id": "m1", "badge": "Recommended — Free Roam PBR",
-                    "name": "M1 · Authentic Slimline Classic (Red Roof)",
-                    "tagline": "True-to-survey 6.92 × 2.08 m Hong Kong 19-seat proportion for realistic Central & Sheung Wan lanes.",
-                    "for": "Slides cleanly down narrow Queen's Road / Hollywood Road lanes without scraping kerbs; unmistakable cream-and-red HK silhouette, dropped kerb-view window, dark green illuminated roof box, and realistic 0.73 m tires.",
-                    "against": "Slightly less cartoonishly chunky from very high diorama camera angles compared to M2.",
-                    "use": "Best default player & AI minibus for the active Free Roam PBR + Tilt-Shift experience.",
+                    "id": "m1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Starter · Free",
+                    "name": "M1 · Classic Slimline Red Roof (19-Seat)",
+                    "tagline": "True-to-survey 6.92 × 2.08 m Hong Kong red-roof public light bus with continuous conformal bi-fold door.",
+                    "for": "Slim ~11 cm A-pillars, dropped nearside kerb-view window, transparent cantrail lettering, wiper-clear fare card, and authentic narrow-lane proportions for Central & Sheung Wan.",
+                    "against": "Nostalgic high-floor boxy profile rather than low-floor modern EV styling.",
+                    "use": "Default starter player minibus and core Red Minibus (RMB) traffic.",
                 },
                 {
-                    "id": "m2", "badge": "Recommended — Stylized / Arcade Option",
-                    "name": "M2 · Tilt-Shift Hero Retro (Chunky Classic)",
-                    "tagline": "Slightly compressed 6.24 × 2.24 m playful silhouette tuned to harmonize with the Ball-and-Cone passengers.",
-                    "for": "Super readable under Tilt-Shift miniature optics; charming chrome bumper with overriders, twin retro rounded headlamps (zero Toyota resemblance), bright white-backed destination plaque, and bold shoulder bevels.",
-                    "against": "Slightly wider than real HK minibuses (2.24 m vs 2.08 m), though still noticeably trimmer than current 2.42 m.",
-                    "use": "Ideal if you want the player's minibus to lean slightly more stylized and toy-diorama to match Ball-and-Cone #11.",
+                    "id": "m2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$1,400",
+                    "name": "M2 · Low-Floor Swept-Nose E-Minibus (22S)",
+                    "tagline": "Optare Solo SR-inspired low-floor electric minibus (z0=0.22 m) with corner-tucked axles and swept panoramic nose.",
+                    "for": "Totally distinct silhouette from M1: dramatically raked curved windscreen, flush integrated LED brow, wide 1.20 m glazed wheelchair door between axles, triple LED projectors, and emerald/ivory/mint EV livery.",
+                    "against": "Longer 7.25 m wheelbase requires slightly wider sweeps on tight Mid-Levels hairpins.",
+                    "use": "Upgrade slot for the Jade Express / Green Minibus electric fleet.",
                 },
                 {
-                    "id": "m3", "badge": "Recommended — Jade Express / GMB Variant",
-                    "name": "M3 · Next-Gen E-Minibus / Jade Express (Green Roof)",
-                    "tagline": "Contemporary 2024–2026 low-floor electric green minibus with flush LED destination brow and mint EV trim.",
-                    "for": "Makes the purchasable Jade Express garage upgrade (and ambient Green Minibus traffic) a genuinely distinct modern silhouette rather than a plain green recolour of the red bus!",
-                    "against": "Sleeker aero nose feels less nostalgic than M1/M2 if used as the starter vehicle.",
-                    "use": "Perfect as the unlockable Jade Express (23-seat) vehicle AND scheduled Green Minibus AI traffic.",
+                    "id": "m3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$3,800",
+                    "name": "M3 · 1960s Panorama 'Samba' Surf Microbus",
+                    "tagline": "Two-tone mint-turquoise & cream retro microbus with split safari windscreen, roof skylights, and surfboard rack.",
+                    "for": "Unmistakable joyful garage unlock: V-chevron nose with round medallion, 8 curved roof clerestory skylights, chrome/wood roof rack carrying a coral surfboard, and whitewall dish-hubcap tires.",
+                    "against": "Intentional playful world departure from real HK public light buses — keep as player unlock rather than common AI traffic.",
+                    "use": "Signature coastal / Repulse Bay collector vehicle in the garage.",
                 },
             ],
         },
         {
             "id": "meowbus",
-            "title": "4.2 MeowBus / 貓巴 (KMB Cross-Harbour Double-Decker Analogue)",
-            "lead": "Cross-harbour KMB double-deckers pour through Connaught Road Central, Des Voeux Road, and Hennessy Road every minute. Following <code>docs/BRAND_ALTERNATIVES.md</code>, the in-game brand is <b>貓巴 / MeowBus</b> (never <code>MWB</code>). All mocks feature our original geometric cat-ears emblem, original front lamp pods (zero ADL Enviro500 / Volvo B8L smile copy), and original stripe geometry.",
+            "title": "4.2 MeowBus / 貓巴 (Cross-Harbour Double-Decker Fleet)",
+            "lead": "Two authentic Hong Kong cross-harbour double-deckers (modern crimson tri-axle + 1980s non-A/C 'Hot Dog' heritage) plus an iconic London-style half-cab rear-platform red decker. Original cat-ears crest per <code>docs/BRAND_ALTERNATIVES.md</code>.",
             "items": [
                 {
-                    "id": "k1", "badge": "Recommended — Primary Cross-Harbour Fleet",
-                    "name": "K1 · Vermilion City-Pulse (Red Tri-Axle 12 m)",
-                    "tagline": "Contemporary HK red double-decker presence with satin silver roof cap, twin crisp silver pinstripes, and stacked vertical LED pods.",
-                    "for": "Immediately reads as Hong Kong's flagship red cross-harbour double-decker at driving speed while avoiding KMB's parallelogram logo, Heartbeat wave, and cropped skirt typography.",
-                    "against": "Clean livery without side billboard looks tidy, though real HK buses often carry side ads (see K2).",
-                    "use": "Core ambient MeowBus model for Central, Sheung Wan, and Wan Chai cross-harbour corridors.",
+                    "id": "k1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 1 · Fleet Base",
+                    "name": "K1 · Vermilion City-Pulse (Modern 12 m Tri-Axle)",
+                    "tagline": "Contemporary Hong Kong red tri-axle double-decker with satin silver roof cap and vertical twin LED pods.",
+                    "for": "Instant HK cross-harbour readability, bay-snapped mullions/doors dead-level at 2.20 m, twin silver pinstripes, and slimmed A-pillars framing a wide flush visor.",
+                    "against": "Clean flank without side billboard is tidier than ad-wrapped real-world buses.",
+                    "use": "Core ambient MeowBus model across Des Voeux, Connaught & Hennessy roads.",
                 },
                 {
-                    "id": "k2", "badge": "Recommended — Heritage Fleet Variety",
-                    "name": "K2 · Champagne Heritage + Fictional Ad (Gold Tri-Axle 12 m)",
-                    "tagline": "Metallic champagne-gold body with espresso continuous window bands, brick-red valance, and framed 月光杯 Moonmug side banner.",
-                    "for": "Captures Hong Kong's nostalgic gold double-decker colour harmony and demonstrates how vetted fictional ads from BRAND_ALTERNATIVES.md sit cleanly on the between-deck belt without blocking doors or windows.",
-                    "against": "Slightly lower daylight contrast against pale granite Central podiums than K1's crimson.",
-                    "use": "Mix 30–40% K2 into MeowBus spawns (with swappable fictional ad banners) for authentic street variety.",
+                    "id": "k2", "origin": "hk", "origin_label": "HK Heritage", "tier": "Tier 2 · HK$2,600",
+                    "name": "K2 · 1980s 'Hot Dog' Non-A/C Decker (11 m Tri-Axle)",
+                    "tagline": "Nostalgic custard-beige & crimson non-A/C workhorse with NO rooftop A/C, split windscreens, and silver half-drop windows.",
+                    "for": "Grounded directly in S3BL438 reference: rounded crimson dome roof with pop-up vents, linen white-on-black roller blind, slatted black grille, round chrome headlamps, and framed 月光杯 Moonmug side banner.",
+                    "against": "Individual painted pillars look busier than flush modern glass (true to 1980s heritage!).",
+                    "use": "Heritage collector unlock & occasional nostalgic corridor spawn.",
                 },
                 {
-                    "id": "k3", "badge": "Recommended — Modern EV Accent",
-                    "name": "K3 · Volt-Cat E-Decker (Electric Green 11.3 m Tri-Axle)",
-                    "tagline": "Compact 11.3 m Island-friendly electric double-decker in vivid lime-jade, obsidian roof cap, LED blades, and flush roof battery pod.",
-                    "for": "Reflects 2023–2026 HK electric double-deckers, adds a fresh vivid green pop to busy Central traffic, and its shorter 11.3 m chassis handles tight HK Island turns more easily.",
-                    "against": "Bright electric green stands out strongly — best kept as a rarer (~15–20%) modern fleet sighting rather than the whole fleet.",
-                    "use": "Modern zero-emission variant in the MeowBus traffic pool.",
+                    "id": "k3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$5,400",
+                    "name": "K3 · London Half-Cab Rear-Platform Decker (9.6 m)",
+                    "tagline": "Scarlet & cream 2-axle classic featuring an asymmetric protruding engine bonnet and open rear-left boarding platform.",
+                    "for": "Radical silhouette contrast: exposed vertical chrome-slat radiator grille beside raised driver half-cab, sculpted swept fenders, open rear alcove with chrome conductor pole, and painted red dish wheels.",
+                    "against": "Open-platform British icon adapted creatively with bilingual HK roller blind — clearly a heritage/world special.",
+                    "use": "High-prestige garage unlock for heritage cross-harbour runs.",
                 },
             ],
         },
         {
             "id": "boroughbus",
-            "title": "4.3 BoroughBus / 埠巴 (Citybus Hong Kong Island Double-Decker Analogue)",
-            "lead": "The dominant Hong Kong Island franchised operator across Kennedy Town, Sheung Wan, Central, and Wan Chai. Following <code>docs/BRAND_ALTERNATIVES.md</code>, the in-game brand is <b>埠巴 / BoroughBus</b>. All mocks capture the joyful sunny yellow-and-blue HK Island transit energy while avoiding Citybus's red C-arrow, winged circle, sweeping lower S-wave, and 2023 diagonal red-slash split.",
+            "title": "4.3 BoroughBus / 埠巴 (HK Island Double & Single-Decker Fleet)",
+            "lead": "Two authentic Hong Kong Island vehicles (12 m sunny yellow/cobalt flagship + compact 10.4 m twin-axle hillside single-decker) plus one imaginative Neo-Tokyo bullet-nose cyber double-decker. Original hexagonal harbour-arch crest per <code>docs/BRAND_ALTERNATIVES.md</code>.",
             "items": [
                 {
-                    "id": "b1", "badge": "Recommended — Primary HK Island Fleet",
-                    "name": "B1 · Harbour Ribbon (Sunny Yellow / Cobalt / Coral 12 m)",
-                    "tagline": "Signature Hong Kong Island yellow hull anchored by a deep cobalt lower skirt, crisp horizontal coral stripe, and hexagonal 埠巴 crest.",
-                    "for": "Instant Hong Kong Island recognition from 100 m away; architectural horizontal banding + stepped rear blue pillar block is cleanly distinct from Citybus's S-wave and diagonal red slash.",
-                    "against": "12.0 m length requires careful path radius tuning on narrow Mid-Levels / Wyndham Street corners.",
-                    "use": "Flagship BoroughBus model for Des Voeux Road, Connaught Road, and Hennessy Road trunks.",
+                    "id": "b1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 1 · Fleet Base",
+                    "name": "B1 · Harbour Ribbon (12 m Tri-Axle Yellow/Cobalt)",
+                    "tagline": "Signature Hong Kong Island yellow hull anchored by a cobalt skirt, horizontal coral stripe, and stepped rear block.",
+                    "for": "High-visibility sunny presence along Central & Sheung Wan streets with zero Citybus C-arrow or S-wave IP overlap.",
+                    "against": "12 m length needs generous turning clearance on steep hillside junctions.",
+                    "use": "Flagship ambient BoroughBus on flat Island trunk corridors.",
                 },
                 {
-                    "id": "b2", "badge": "Recommended — Hillside / Tight-Street Cruiser",
-                    "name": "B2 · Peak Runner (Compact Twin-Axle 10.8 m + Ad Banner)",
-                    "tagline": "Shorter 10.8 m twin-axle hillside bus with two-tone yellow upper deck, deep harbour-navy lower body, coral waist, and 廿五時便利 Hour25 Mart banner.",
-                    "for": f"Purpose-built for tight Central/Mid-Levels curves (like real routes 12A/15), lowest triangle count of the deckers ({stats['b2']['tris']:,} tris), and playful twin-round headlamps read warmly in Tilt-Shift mode.",
-                    "against": "Twin-axle silhouette is slightly less iconic than Hong Kong's signature tri-axle 12 m workhorses if used alone.",
-                    "use": "Pair alongside B1 for hillside / inner-street Island routes and mid-tier LOD/traffic variety.",
+                    "id": "b2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$2,200",
+                    "name": "B2 · Peak Runner (10.4 m Twin-Axle Single-Decker)",
+                    "tagline": "Low, nimble single-deck hillside bus (3.22 m hull) with tall panoramic glass, cobalt rear bay, and coral diagonal divider.",
+                    "for": "Directly echoes Queen's Rd Central Route 12M reference: dramatically lower profile than K1/B1, louvered white A/C pod, V-cheek triple lamps, Hour25 Mart side ad, and ultra-lean triangle count.",
+                    "against": "Single-deck capacity trades passenger volume for hillside agility.",
+                    "use": "Mid-Levels / tight-street Island routes and agile mid-tier garage purchase.",
                 },
                 {
-                    "id": "b3", "badge": "Recommended — Zero-Emission Island Flagship",
-                    "name": "B3 · Harbour Breeze EV (Cyan-Yellow Geometric 12 m)",
-                    "tagline": "Contemporary 2025–2026 zero-emission livery pairing sunny yellow cab & upper crown with harbour-cyan body and rooftop skylight strip.",
-                    "for": "Fresh modern Island identity echoing Hong Kong's new electric/hydrogen bus rollouts while staying 100% original in colour blocking and LED blade face.",
-                    "against": "More blue/cyan than classic all-yellow Island buses — strongest as a ~20% modern showcase tier alongside B1.",
-                    "use": "Modern eco-flagship variant on waterfront Connaught Road and Wan Chai corridors.",
+                    "id": "b3", "origin": "world", "origin_label": "Imaginative", "tier": "Tier 3 · HK$6,800",
+                    "name": "B3 · Neo-Tokyo Bullet-Nose Cyber-Liner (12.4 m)",
+                    "tagline": "28° wedge-nose double-decker in obsidian slate & harbour teal with glowing neon-cyan LED blades and twin rear tail-fins.",
+                    "for": "Showstopper night silhouette matching Neon Bus's cyberpunk mood: semi-skirted 3-axle aero fairings, continuous neon-cyan & amber LED strips, glass rooftop observatory strip, and boomerang camera mirrors.",
+                    "against": "Purely speculative sci-fi design — keep strictly as a rare prestige player unlock.",
+                    "use": "Flagship night-express endgame garage unlock.",
                 },
             ],
         },
         {
             "id": "taxi",
-            "title": "4.4 Hong Kong Urban Red Taxi (市區的士)",
-            "lead": "Hong Kong Island is Urban Red Taxi territory. Every mock strictly preserves the <b>statutory HKSAR Transport Department markings</b> (crimson lower body, full metallic silver roof & A/B/C pillars, illuminated white/red <code>TAXI / 的士</code> roof lantern, white <code>的士 / TAXI</code> rear-door text, green <code>4/5 SEATS</code> bumper badges, glowing red <code>FOR HIRE / 空車</code> windscreen flag, white front / yellow rear plates) while using <b>100% original, unbadged body & grille geometry</b> (zero Toyota Crown / JPN Taxi logos or grilles).",
+            "title": "4.4 Taxi (市區的士 · HK Statutory Red & World Icon)",
+            "lead": "Two authentic Hong Kong Urban Red Taxis (classic 3-box sedan + tall-wagon hybrid MPV) plus an iconic 1950s NYC checkered tailfin cruiser. All HK taxis keep exact Cap. 374 statutory markings with zero automaker emblems.",
             "items": [
                 {
-                    "id": "t1", "badge": "Recommended — Classic Street Icon (50% Mix)",
-                    "name": "T1 · Classic 3-Box Heritage Sedan (LPG Icon)",
-                    "tagline": "Timeless 4.68 × 1.72 m boxy HK sedan with silver-wrapped pillars, black rub-strips, original twin-slot grille, 5 SEATS badge, and boot whip antenna.",
-                    "for": "Immediately evokes classic Hong Kong cinema & real Central streets from every angle — especially the elevated chase camera where the silver crown, TAXI lantern, yellow rear plate, and whip antenna shine.",
-                    "against": "Real 2025–2026 HK streets now feature both sedans and tall hybrids; using T1 alone misses modern street realism.",
-                    "use": "Half of the urban taxi traffic pool (classic nostalgic Hong Kong identity).",
+                    "id": "t1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Starter · Traffic Pool",
+                    "name": "T1 · Classic 3-Box Heritage Sedan (5 SEATS)",
+                    "tagline": "Timeless 4.68 × 1.72 m boxy red sedan with unified metallic silver greenhouse, black rub-strips, and whip antenna.",
+                    "for": "Instant classic Hong Kong cinema recognition from every chase angle; crisp wipers, balanced lantern glow, and unclipped FOR HIRE windscreen flag.",
+                    "against": "Real 2026 streets mix sedans with taller hybrids — pair with T2 for authenticity.",
+                    "use": "50% of ambient HK Island urban taxi traffic & starter taxi choice.",
                 },
                 {
-                    "id": "t2", "badge": "Recommended — Modern Central Standard (50% Mix)",
-                    "name": "T2 · Tall-Wagon Hybrid MPV (2018–2026 Street Standard)",
-                    "tagline": "Contemporary 4.42 × 1.72 × 1.75 m tall boxy wagon with matte charcoal utility bumpers, rear sliding door track, 4 SEATS badge, and iconic forward fender mirrors.",
-                    "for": "Matches our Dec 2026 Wikimedia reference photos of modern Central & Wan Chai streets; tall upright silhouette and fender-mounted stalk mirrors create unmistakable visual variety next to T1!",
-                    "against": "Higher roofline (1.95 m with lantern) reads slightly closer to a mini-van from dead-behind if the red/silver split isn't crisp (our silver D-pillar wrap solves this).",
-                    "use": "Other half of the urban taxi pool — mixing T1 + T2 looks effortlessly like real 2026 Hong Kong!",
+                    "id": "t2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$1,200",
+                    "name": "T2 · Tall-Wagon Hybrid MPV (4 SEATS)",
+                    "tagline": "Modern 2018–2026 Central standard (4.42 × 1.72 × 1.75 m) with flat roofline, sliding door track, and forward fender mirrors.",
+                    "for": "Directly matches Dec 2026 Wan Chai/Central references; tall upright silhouette and silver-wrapped D-pillars differentiate immediately beside T1.",
+                    "against": "Boxy upright rear reads taller than classic sedans from dead behind.",
+                    "use": "Other 50% of ambient urban taxi traffic & mid-tier unlock.",
                 },
                 {
-                    "id": "t3", "badge": "Optional — Stylized Cohesive Direction",
-                    "name": "T3 · Stylized Tilt-Shift Sedan (Ball-and-Cone Cohesive)",
-                    "tagline": "Slightly shorter, wider (4.46 × 1.80 m) friendly sedan with fuller chamfered shoulders, round-in-bezel headlamps, and oversized TAXI roof lantern.",
-                    "for": "Reads crisply from distant diorama / elevated camera angles and visually bridges realistic PBR streets with our stylized Ball-and-Cone passengers and Minibus M2.",
-                    "against": "Slightly less razor-accurate in real-world width (1.80 m vs 1.70 m) if you prefer strict 1:1 PBR architectural realism.",
-                    "use": "Choose T3 + M2 if you commit to a slightly chunkier stylized vehicle family across the whole game.",
+                    "id": "t3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$3,200",
+                    "name": "T3 · 1950s NYC Checkered Tailfin Cruiser",
+                    "tagline": "Sculpted 5.10 m amber-yellow cruiser with dramatic twin rear tailfins, egg-crate chrome grille, whitewalls, and checkered beltline.",
+                    "for": "Iconic movie-star silhouette: quad round chrome-bezel headlamps, Dagmar bumper overriders, crisp square-tile checkerboard band, ruby bullet taillights, and backlit amber roof lantern.",
+                    "against": "World classic unlock — intentionally larger and chrome-heavy compared to compact HK taxis.",
+                    "use": "Collector unlock in the Taxi bay.",
+                },
+            ],
+        },
+        {
+            "id": "sightseeing",
+            "title": "4.5 Open-Top Sightseeing Bus (開篷觀光巴士) — NEW Category",
+            "lead": "Added for panoramic Victoria Harbour tours: two authentic Hong Kong open-top typologies (half-open with enclosed front pavilion + full roofless SkyDeck) plus an imaginative HK × San Francisco Pagoda Lantern Trolley-Bus.",
+            "items": [
+                {
+                    "id": "o1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$3,500",
+                    "name": "O1 · HarbourView Half-Open Sightseeing Bus (12 m)",
+                    "tagline": "Crimson & champagne-gold tri-axle tourer with 36% enclosed front glazed pavilion, folded canvas canopy, and 7-row open rear deck.",
+                    "for": "Grounded directly in H1/HK1 references: open rear deck with painted modesty walls, chrome safety railings, stowed accordion canopy bellows, and warm amber edge lighting at night.",
+                    "against": "Slightly higher triangle count (~12.9k tris) due to open seating and railings.",
+                    "use": "Signature Central/Star Ferry/Peak sightseeing route bus & AI harbour tourer.",
+                },
+                {
+                    "id": "o2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$4,200",
+                    "name": "O2 · SkyDeck Full Roofless Panoramic Tourer (11.5 m)",
+                    "tagline": "Completely roofless burgundy & gold upper deck behind a curved tinted-acrylic wind deflector, with 10 rows and yellow stairwell rails.",
+                    "for": "Aerial/chase cameras see straight into the 2+2 navy seating, open sky, chrome side wind-wings, and visible descending stairwell — unmistakable silhouette!",
+                    "against": "Translucent acrylic deflector renders best in Forward+ / EEVEE alpha blending.",
+                    "use": "Premium clear-weather open-top harbour tour unlock.",
+                },
+                {
+                    "id": "o3", "origin": "world", "origin_label": "Imaginative", "tier": "Tier 3 · HK$7,200",
+                    "name": "O3 · Harbour Pagoda Lantern Trolley-Bus (10.2 m)",
+                    "tagline": "Teak, jade & lacquer-crimson 2-axle heritage trolley crowned with a double-eave upturned pagoda canopy and 10 glowing lanterns.",
+                    "for": "Unforgettable HK × SF cultural mashup: brass trolley bell, slatted cowcatcher fender, brass spoked whitewall wheels, illuminated clerestory frieze, and suspended warm festival lantern globes at night!",
+                    "against": "Whimsical festival centerpiece — keep strictly as a signature player unlock.",
+                    "use": "Mid-Autumn / Lunar New Year & harbour-promenade prestige unlock.",
+                },
+            ],
+        },
+        {
+            "id": "schoolbus",
+            "title": "4.6 School Bus (校巴 / 保姆車) — NEW Category",
+            "lead": "Two authentic Hong Kong statutory yellow school vehicles (13-seat yellow+purple nanny van + 60-seat high-deck school tour coach) plus an iconic American long-nose yellow school bus with folding STOP arm.",
+            "items": [
+                {
+                    "id": "s1", "origin": "hk", "origin_label": "HK Authentic", "tier": "Starter · HK$950",
+                    "name": "S1 · HK 13-Seat Yellow & Purple Nanny Van (保姆車)",
+                    "tagline": "Compact 5.25 × 1.88 m sloped-nose commuter van in statutory sunflower yellow with continuous purple waist stripe.",
+                    "for": "Matches Sheung Wan & Tuen Mun references down to the 'SCHOOL PRIVATE LIGHT BUS / 學校私家小巴' band text, rear slide-door track, '13 SEATS' quarter decals, and windscreen route card.",
+                    "against": "Modest passenger capacity vs full coach — authentic morning-run starter!",
+                    "use": "Daily HK Island school-run traffic & affordable starter school vehicle.",
+                },
+                {
+                    "id": "s2", "origin": "hk", "origin_label": "HK Authentic", "tier": "Tier 2 · HK$2,900",
+                    "name": "S2 · High-Deck 60-Seat School Tour Coach (HarbourSun)",
+                    "tagline": "Pearl-white, maritime-navy & gold elevated coach with 4 recessed luggage lockers, sweeping panoramic glass, and rabbit-ear mirrors.",
+                    "for": "Distinct elevated coach profile matching HK Island school-charter references: upward-sweeping side window band, full-length streamlined rooftop A/C spine, pneumatic front door, and emergency rear-right exit.",
+                    "against": "Long 11.4 m overhang ahead of front axle takes wider turns on Mid-Levels slopes.",
+                    "use": "Mid-tier high-capacity school charter unlock & ambient morning/afternoon coach.",
+                },
+                {
+                    "id": "s3", "origin": "world", "origin_label": "World Classic", "tier": "Tier 3 · HK$4,800",
+                    "name": "S3 · Classic American Long-Nose School Bus (10.2 m)",
+                    "tagline": "Amber-yellow conventional bus with 1.95 m projecting truck hood, white roof, 3 black rub-rails, and folding octagonal STOP arm.",
+                    "for": "Instantly recognizable pop-culture silhouette: chrome slatted nose grille, flared fenders with crossing-mirror stalks, alternating red/amber brow warning lamps, 8 square sliding windows, and black steel rims.",
+                    "against": "Adapted with left-side HK curb door alongside the iconic driver-side STOP arm; clearly a fun world unlock.",
+                    "use": "Iconic world-fleet collector unlock in the School Bus bay.",
                 },
             ],
         },
@@ -208,11 +281,13 @@ def main():
         vid = item["id"]
         st = stats[vid]
         imgs = mock_imgs[vid]
+        origin_cls = "hk" if item["origin"] == "hk" else "world"
         return f'''
 <article class="mock-card" data-vid="{vid}">
   <div class="mock-head">
     <div>
-      <span class="pill">{item["badge"]}</span>
+      <span class="pill {origin_cls}">{item["origin_label"]}</span>
+      <span class="tier-chip">{item["tier"]}</span>
       <h4>{item["name"]}</h4>
     </div>
     <div class="specs-chip">{st["length_m"]:.2f}m L × {st["width_m"]:.2f}m W × {st["height_m"]:.2f}m H · {st["tris"]:,} tris</div>
@@ -229,7 +304,7 @@ def main():
     <img class="render-img" data-role="rear" src="{imgs["rear"]}" alt="{item["name"]} rear 3/4 day render" hidden>
     <img class="render-img" data-role="night" src="{imgs["night"]}" alt="{item["name"]} night glow render" hidden>
     <div class="gl-wrap" data-role="3d" hidden>
-      <canvas class="gl-canvas" width="880" height="550" data-vid="{vid}" tabindex="0" aria-label="Interactive 3D model of {item["name"]}. Drag or use arrow keys to rotate."></canvas>
+      <canvas class="gl-canvas" width="800" height="500" data-vid="{vid}" tabindex="0" aria-label="Interactive 3D model of {item["name"]}. Drag or use arrow keys to rotate."></canvas>
       <div class="gl-hint">Drag to orbit · Arrow keys to turn · Toggle Day/Night in toolbar above</div>
     </div>
   </div>
@@ -251,7 +326,6 @@ def main():
   <div class="mock-grid">{cards}</div>
 </section>'''
 
-    # Compact WebGL 2 shader + turntable script (zero external dependencies, runs offline!)
     webgl_js = r'''
 const VS = `#version 300 es
 precision highp float;
@@ -281,7 +355,6 @@ void main(){
   vec3 c = pow(vCol, vec3(2.2));
   vec3 N = normalize(vN);
   vec3 V = normalize(uEye - vW);
-  // Day studio 3-point
   vec3 L1 = normalize(vec3(-0.55, 0.85, 0.72));
   vec3 L2 = normalize(vec3(0.75, 0.45, -0.4));
   vec3 hemi = mix(vec3(0.24, 0.25, 0.28), vec3(0.56, 0.60, 0.68), N.y * 0.5 + 0.5);
@@ -289,7 +362,6 @@ void main(){
   float diff2 = max(dot(N, L2), 0.0);
   float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 42.0) * 0.35;
   vec3 day = c * (hemi + vec3(1.0, 0.96, 0.88) * 0.82 * diff1 + vec3(0.76, 0.88, 1.0) * 0.35 * diff2) + vec3(spec);
-  // Night HK warm lamp + neon cyan/coral rim + self-emissive lights
   vec3 Ln = normalize(vec3(-0.3, 0.9, 0.45));
   vec3 Lc = normalize(vec3(0.85, 0.35, 0.5));
   vec3 Lp = normalize(vec3(-0.85, 0.3, -0.5));
@@ -312,7 +384,7 @@ const b64ToBuf = s => {
 
 let glNight = 0;
 const off = document.createElement('canvas');
-off.width = 880; off.height = 550;
+off.width = 800; off.height = 500;
 const gl = off.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
 const gpuMeshes = {};
 let prog = null, locs = {};
@@ -343,7 +415,6 @@ const getMesh = vid => {
   const ib = gl.createBuffer();
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, b64ToBuf(d.i), gl.STATIC_DRAW);
-  // Stride = 14 bytes: int16*3 (0..5), int8*4 (6..9), uint8*4 (10..13)
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.SHORT, false, 14, 0);
   gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.BYTE, true, 14, 6);
   gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.UNSIGNED_BYTE, true, 14, 10);
@@ -400,7 +471,7 @@ let lastT = 0;
 const tick = t => {
   t /= 1000; const dt = Math.min(0.05, t - lastT); lastT = t;
   if (gl) {
-    const P = persp(0.62, 880 / 550, 0.2, 80.0);
+    const P = persp(0.62, 800 / 500, 0.2, 80.0);
     for (const v of viewers) {
       if (!v.active) continue;
       v.yaw += v.spin * dt;
@@ -411,7 +482,7 @@ const tick = t => {
       const ez = Math.cos(v.yaw) * Math.cos(v.pitch) * v.dist;
       const V = lookAt([ex, ey, ez], [0, v.cy, 0], [0, 1, 0]);
       const mvp = mul4(P, V);
-      gl.viewport(0, 0, 880, 550);
+      gl.viewport(0, 0, 800, 500);
       const bg = glNight ? [0.04, 0.05, 0.09] : [0.18, 0.21, 0.26];
       gl.clearColor(bg[0], bg[1], bg[2], 1.0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -429,7 +500,6 @@ const tick = t => {
 };
 requestAnimationFrame(tick);
 
-// Per-card tab switching & global toolbar controls
 function setCardMode(card, mode) {
   card.querySelectorAll('.vtab').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode ? 'true' : 'false'));
   card.querySelectorAll('[data-role]').forEach(el => {
@@ -467,47 +537,44 @@ document.querySelectorAll('.gl-light-btn').forEach(btn => {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hong Kong Vehicle Design Review, 3D Blender Mocks &amp; Gemini Orchestrator Guide — Neon Bus: Hong Kong</title>
+<title>Hong Kong Vehicle Fleet Expansion Review (v4 — 18 Mocks) — Neon Bus: Hong Kong</title>
 <style>
 *{{box-sizing:border-box}}
 body{{margin:0;background:#101319;color:#e9e6de;font:16.5px/1.62 -apple-system,"PingFang HK","Noto Sans HK",Arial,sans-serif;overflow-x:hidden}}
-main{{max-width:1400px;margin:auto;padding:28px 24px 96px}}
+main{{max-width:1420px;margin:auto;padding:28px 24px 96px}}
 h1{{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:0 0 10px;letter-spacing:-0.015em}}
 h2{{font-size:27px;margin:58px 0 14px;padding-top:22px;border-top:1px solid #303848;color:#fff}}
 h3{{font-size:22px;margin:40px 0 8px;color:#ffd28a}}
-h4{{font-size:18.5px;margin:4px 0 4px;color:#fff}}
+h4{{font-size:18px;margin:6px 0 4px;color:#fff}}
 p,li{{max-width:78ch}}
 a{{color:#ffb35c;text-decoration:none}}
 a:hover{{text-decoration:underline}}
 code{{background:#1c222e;padding:2px 6px;border-radius:4px;font-size:0.9em;color:#ffd79a}}
 small{{color:#9aa3b2;font-size:13.5px}}
-.subtitle{{color:#b6becb;font-size:18px;max-width:80ch;margin:0 0 18px}}
+.subtitle{{color:#b6becb;font-size:18px;max-width:82ch;margin:0 0 18px}}
 nav.toc{{position:sticky;top:0;z-index:10;background:#101319f0;backdrop-filter:blur(8px);padding:11px 0;border-bottom:1px solid #262d3a;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}}
 nav.toc a{{font-size:14.5px;font-weight:600;color:#d6dce6}}
 nav.toc a:hover{{color:#ffb35c}}
-.summary-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0 28px}}
-.sum-card{{background:#171c26;border:1px solid #2a3242;border-radius:10px;padding:16px 18px}}
+.summary-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0 26px}}
+.sum-card{{background:#171c26;border:1px solid #2a3242;border-radius:10px;padding:15px 17px}}
 .sum-card b{{color:#ffb35c;display:block;font-size:15px;margin-bottom:4px}}
-.sum-card p{{margin:4px 0 0;font-size:14.5px;color:#cdd3de}}
-.callout{{background:#181f2c;border-left:4px solid #ffb35c;padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;max-width:90ch}}
-.callout.warn{{border-left-color:#ef5b5b;background:#22181c}}
+.sum-card p{{margin:4px 0 0;font-size:14px;color:#cdd3de}}
+.callout{{background:#181f2c;border-left:4px solid #ffb35c;padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;max-width:92ch}}
 .callout.ok{{border-left-color:#49c484;background:#15221d}}
 .wrap{{overflow-x:auto;margin:16px 0}}
-table{{border-collapse:collapse;width:100%;min-width:680px;font-size:15px;background:#151922;border:1px solid #283040;border-radius:8px;overflow:hidden}}
+table{{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px;background:#151922;border:1px solid #283040;border-radius:8px;overflow:hidden}}
 th,td{{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid #252c3a}}
 th{{background:#1d2330;color:#b8c2d2;font-weight:600}}
 td b{{color:#ffd28a}}
 .tag-safe{{display:inline-block;background:#183a2a;color:#72e0a4;padding:2px 8px;border-radius:99px;font-size:12.5px;font-weight:600}}
 .tag-ban{{display:inline-block;background:#3e1b20;color:#ff8b8b;padding:2px 8px;border-radius:99px;font-size:12.5px;font-weight:600}}
 .tag-draft{{display:inline-block;background:#3a2f18;color:#ffd070;padding:2px 8px;border-radius:99px;font-size:12.5px;font-weight:600}}
-.grid3{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin:18px 0}}
-.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin:18px 0}}
 figure{{margin:0;background:#171c26;border:1px solid #2a3242;border-radius:10px;overflow:hidden}}
 figure img{{display:block;width:100%;height:auto}}
-figcaption{{padding:11px 14px 13px;font-size:14.5px;color:#cdd3de}}
+figcaption{{padding:11px 14px 13px;font-size:14px;color:#cdd3de}}
 figcaption b{{color:#fff;display:block;margin-bottom:3px}}
-figcaption p{{margin:4px 0 6px;font-size:14px}}
-.refs-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0}}
+figcaption p{{margin:4px 0 6px;font-size:13.5px}}
+.refs-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:15px;margin:18px 0}}
 .ref-card img{{aspect-ratio:4/3;object-fit:cover}}
 .global-bar{{position:sticky;top:46px;z-index:9;background:#141923f2;border:1px solid #2c3546;border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:20px 0}}
 .global-bar .grp{{display:flex;align-items:center;gap:6px;flex-wrap:wrap}}
@@ -516,13 +583,16 @@ button{{font:inherit;font-size:14px;padding:6px 12px;border:1px solid #495468;bo
 button:hover{{border-color:#ffb35c}}
 button[aria-pressed=true]{{background:#ffb35c;color:#14161c;border-color:#ffb35c;font-weight:600}}
 button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-offset:2px}}
-.cat-section{{margin-top:42px}}
-.cat-lead{{color:#c4cbd8;max-width:86ch}}
-.mock-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,415px),1fr));gap:20px;margin:18px 0 36px}}
+.cat-section{{margin-top:44px}}
+.cat-lead{{color:#c4cbd8;max-width:88ch}}
+.mock-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:20px;margin:18px 0 36px}}
 .mock-card{{background:#171c26;border:1px solid #2b3344;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}}
 .mock-head{{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}}
-.pill{{display:inline-block;font-size:12px;font-weight:700;color:#14161c;background:#ffb35c;padding:2px 9px;border-radius:99px;margin-bottom:4px}}
-.specs-chip{{font-size:12.5px;color:#b4becf;background:#10141d;border:1px solid #2b3344;padding:4px 9px;border-radius:6px;font-variant-numeric:tabular-nums}}
+.pill{{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;margin-right:6px}}
+.pill.hk{{background:#1b4d38;color:#8ef0b8;border:1px solid #2f805e}}
+.pill.world{{background:#3b2654;color:#dfc2ff;border:1px solid #6a4499}}
+.tier-chip{{display:inline-block;font-size:11.5px;font-weight:600;color:#14161c;background:#ffb35c;padding:2px 9px;border-radius:99px}}
+.specs-chip{{font-size:12px;color:#b4becf;background:#10141d;border:1px solid #2b3344;padding:4px 9px;border-radius:6px;font-variant-numeric:tabular-nums}}
 .tagline{{margin:0;color:#d6dce6;font-size:14.5px}}
 .view-tabs{{display:flex;flex-wrap:wrap;gap:6px}}
 .view-tabs button{{font-size:13px;padding:5px 10px}}
@@ -531,183 +601,151 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 .gl-canvas{{display:block;width:100%;height:auto;cursor:grab;touch-action:pan-y}}
 .gl-canvas:active{{cursor:grabbing}}
 .gl-hint{{font-size:12.5px;color:#9aa3b2;padding:6px 10px;background:#121620;border-top:1px solid #222938;text-align:center}}
-.mock-notes p{{margin:5px 0;font-size:14px;color:#cdd3de}}
+.mock-notes p{{margin:5px 0;font-size:13.8px;color:#cdd3de}}
 .mock-notes b{{color:#f2e8d2}}
-.asset-path{{font-size:12.5px;color:#8e98a8;margin-top:8px!important}}
-.orch-box{{background:#151a25;border:1px solid #2f3a4f;border-radius:12px;padding:22px 24px;margin:18px 0}}
-.orch-svg{{width:100%;max-width:960px;height:auto;display:block;margin:16px auto}}
-.ba-grid{{display:grid;grid-template-columns:1fr;gap:20px;margin:18px 0 32px}}
-.ba-card{{background:#171c26;border:1px solid #2b3344;border-radius:12px;padding:16px}}
-.ba-card h4{{margin:0 0 10px;color:#ffd28a}}
-.ba-pair{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-.ba-pair figure{{position:relative}}
-.ba-tag{{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:0.01em}}
-.ba-tag.before{{background:#3e1b20e6;color:#ff9b9b;border:1px solid #ff6b6b55}}
-.ba-tag.after{{background:#143828e6;color:#72e0a4;border:1px solid #49c48466}}
-.ba-note{{margin:10px 0 0;font-size:14px;color:#cdd3de}}
+.asset-path{{font-size:12px;color:#8e98a8;margin-top:8px!important}}
 .decision-list li{{margin:10px 0}}
-@media(max-width:720px){{nav.toc,.global-bar{{position:static}}.ba-pair{{grid-template-columns:1fr}}}}
+@media(max-width:720px){{nav.toc,.global-bar{{position:static}}}}
 </style>
 </head>
 <body>
 <main>
-<h1>Hong Kong Vehicle Design Review &amp; 3D Blender Mocks (v3)</h1>
-<p class="subtitle">Survey-grounded review of <b>Minibus</b>, <b>MeowBus (KMB analogue)</b>, <b>BoroughBus (Citybus analogue)</b>, and <b>Urban Red Taxi</b> for <i>Neon Bus: Hong Kong</i> — clean v3 Blender 5.2.6 LTS 3D mocks with slim A-pillars, unobstructed driver mirror sightlines, conformal livery wraps, Day/Night lighting checks, and interactive WebGL 2 orbit viewers. Prepared 25 December 2026.</p>
+<h1>Hong Kong Vehicle Fleet Expansion Review — v4 (18 Mocks)</h1>
+<p class="subtitle">6 categories × 3 significantly different silhouettes = <b>18 purchasable vehicles</b> for <i>Neon Bus: Hong Kong</i>. Every category pairs <b>2 authentic Hong Kong designs</b> (grounded in 22 Wikimedia Commons photos &amp; Cap. 374 statutes) with <b>1 imaginative or iconic world-style unlock</b>. Built in Blender 5.2.6 LTS (EEVEE + AgX) with interactive WebGL 2 orbit viewers. Prepared 25 December 2026.</p>
 
 <nav class="toc" aria-label="Report sections">
   <a href="#summary">Summary</a>
-  <a href="#survey">1. HK Reference Survey</a>
+  <a href="#survey">1. HK Reference Survey (22 Photos)</a>
   <a href="#ip-rules">2. Trademark &amp; IP Safety</a>
   <a href="#lineup">3. Fleet Scale Lineup</a>
-  <a href="#mocks">4. 12 Blender 3D Mocks</a>
-  <a href="#orchestrator">5. Gemini Orchestrator Guide</a>
-  <a href="#decisions">6. Decisions Needed</a>
+  <a href="#mocks">4. 18 Blender 3D Mocks</a>
+  <a href="#decisions">5. Decisions Needed</a>
 </nav>
 
 <section id="summary">
   <div class="summary-grid">
-    <div class="sum-card">
-      <b>Minibus · 卡波客車 Kapozen 19</b>
-      <p>Slim ~11 cm A-pillars with raked wrap-around side glazing and horizontal C-bracket mirrors, continuous conformal bi-fold door (no yellow bar), seamless transparent cantrail text, and wiper-clear fare card.</p>
-    </div>
-    <div class="sum-card">
-      <b>MeowBus · 貓巴 (KMB Analogue)</b>
-      <p>Slimmer A-pillars and wider flush front visor below roof brow, door tops dead-level with lower windows (2.20 m), bay-snapped mullions/ads, clean pinstripe stops, and aligned rear louvers &amp; tail lamps.</p>
-    </div>
-    <div class="sum-card">
-      <b>BoroughBus · 埠巴 (Citybus Analogue)</b>
-      <p>Conformal <code>HullProfile</code> cab/skirt/crown wraps, slimmed front A-pillars, mullion-snapped livery splits, clear beltline below coral waist on B2, and separated B3 skylight.</p>
-    </div>
-    <div class="sum-card">
-      <b>HK Urban Taxi · 市區的士</b>
-      <p>Unified sculpted metallic silver greenhouse with exact coplanar window insets, flush twin windscreen wipers, balanced night lantern glow, tucked T2 tail lamps, unclipped <code>FOR HIRE</code> flag, and silk-screened <code>的士 TAXI</code> text.</p>
-    </div>
+    <div class="sum-card"><b>1. Minibus · 卡波客車</b><p>M1 Classic 19-Seat (HK) · M2 Low-Floor Swept-Nose E-Minibus (HK) · M3 1960s 'Samba' Surf Microbus (World).</p></div>
+    <div class="sum-card"><b>2. MeowBus · 貓巴</b><p>K1 Red Pulse 12 m (HK) · K2 1980s 'Hot Dog' Non-A/C (HK) · K3 London Half-Cab Rear-Platform (World).</p></div>
+    <div class="sum-card"><b>3. BoroughBus · 埠巴</b><p>B1 Harbour Ribbon 12 m (HK) · B2 10.4 m Twin-Axle Single-Decker (HK) · B3 Neo-Tokyo Cyber-Liner (Imaginative).</p></div>
+    <div class="sum-card"><b>4. Taxi · 市區的士</b><p>T1 Classic 3-Box Sedan (HK) · T2 Tall-Wagon Hybrid MPV (HK) · T3 1950s NYC Checkered Tailfin (World).</p></div>
+    <div class="sum-card"><b>5. Open-Top Sightseeing</b><p>O1 HarbourView Half-Open (HK) · O2 SkyDeck Full Roofless (HK) · O3 Pagoda Lantern Trolley-Bus (Imaginative).</p></div>
+    <div class="sum-card"><b>6. School Bus · 校巴</b><p>S1 13-Seat Yellow+Purple Nanny Van (HK) · S2 High-Deck 60-Seat Coach (HK) · S3 US Long-Nose School Bus (World).</p></div>
   </div>
   <div class="callout ok">
-    <b>Nothing in the playable game has been overwritten yet.</b> All 12 v3 3D mocks live in <code>captures/vehicle_design/vehicle_mocks.blend</code> and individual GLBs under <code>captures/vehicle_design/models/</code>, built reproducibly by <code>tools/vehicles/decals.py</code> and <code>tools/vehicles/build_vehicle_mocks.py</code>.
+    <b>Nothing in the playable game has been overwritten yet.</b> Clean v3 was committed as <code>0d22f680</code>. All 18 v4 mocks live in <code>captures/vehicle_design/vehicle_mocks.blend</code> and individual GLBs under <code>captures/vehicle_design/models/</code>, built modularly by <code>geom.py</code>, <code>decals.py</code>, <code>builders_minibus_taxi.py</code>, <code>builders_deckers.py</code>, <code>builders_sightseeing_school.py</code>, and <code>build_vehicle_mocks.py</code>. Every vehicle meets <code>z_min == 0.000</code> and <code>tris &lt;= 15,000</code>.
   </div>
 </section>
 
-<h2 id="survey">1. Hong Kong Reference Survey (Real Streets &amp; Regulations)</h2>
-<p>Per project rules (<code>AGENTS.md</code>), all 3D modeling began with dated, freely licensed Hong Kong photographs (2005–2026, focusing on Hong Kong Island: Kennedy Town, Sheung Wan, Central, Causeway Bay, and Wan Chai) and Hong Kong Transport Department legislation (<b>Cap. 374</b> Road Traffic Ordinance, <b>Cap. 374A</b> 2020 light-bus length amendment to 7.5 m / 8.5 t, and <b>Cap. 374D</b> Public Service Vehicles Regulations).</p>
+<h2 id="survey">1. Hong Kong Reference Survey (Real Streets &amp; Cap. 374)</h2>
+<p>Per <code>AGENTS.md</code>, all Hong Kong silhouettes were researched using 22 dated, freely licensed Wikimedia Commons photographs (2005–2026) and Transport Department regulations (<b>Cap. 374</b> / <b>374A</b> / <b>374D</b>) before modeling.</p>
 
 <div class="wrap">
 <table>
-  <thead><tr><th>Real HK Class</th><th>Typical Real Dimensions (L × W × H)</th><th>Axles &amp; Wheel Ø</th><th>Key Visual &amp; Statutory Cues Observed in Photos</th></tr></thead>
+  <thead><tr><th>Real HK Class</th><th>Typical Real Dimensions (L × W × H)</th><th>Axles &amp; Wheel Ø</th><th>Key Visual &amp; Statutory Cues Observed</th></tr></thead>
   <tbody>
     <tr>
-      <td><b>Public Light Bus (Minibus)</b><br><small>Red RMB &amp; Green GMB</small></td>
-      <td>6.99 × 2.08 × 2.63 m<br><small>(~2.95 m w/ roof pod; Cap. 374A max 7.5 m)</small></td>
-      <td>2 axles<br>Ø ~0.72 m (R 0.36 m)</td>
-      <td>Custard-cream body + <b>red roof</b> (non-scheduled RMB) or <b>emerald-green roof</b> (scheduled GMB); projecting front roof destination box; white cantrail lettering (<code>PUBLIC LIGHT BUS 19 SEATS 公共小型巴士十九座位</code>); <b>nearside dropped kerb-view window</b>; bi-fold left door; in-windscreen fare plaque; white front / yellow rear plate.</td>
+      <td><b>Public Light Bus (Minibus)</b><br><small>RMB, GMB &amp; Optare Solo SR</small></td>
+      <td>6.99–7.25 × 2.08–2.18 × 2.63–2.76 m</td>
+      <td>2 axles · Ø 0.70–0.73 m</td>
+      <td>Cream + red/green roof (Cap. 374), projecting pod (M1) or swept low-floor nose with flush brow (M2), white cantrail text, dropped kerb-view window, bi-fold or wide wheelchair door, white front / yellow rear plate.</td>
     </tr>
     <tr>
-      <td><b>KMB Cross-Harbour Double-Decker</b><br><small>Routes 101, 104, 115, 905, 960, 968 on HK Island</small></td>
-      <td>12.00 m (or 11.3 / 12.8 m) × 2.55 × 4.40 m</td>
-      <td><b>3 axles</b> (1 steer + twin rear bogie)<br>Ø ~1.00 m (R 0.50 m)</td>
-      <td>Contemporary deep crimson-red fleet + metallic champagne-gold older fleet + electric lime-green BYD/E500EV additions; chamfered tree-deflector roof crown; rooftop A/C fairing; dual nearside doors (front + mid); glowing amber bilingual LED route matrix; brightly lit warm cabin decks at night.</td>
+      <td><b>KMB Cross-Harbour Decker</b><br><small>Modern Tri-Axle &amp; 1980s S3BL</small></td>
+      <td>11.00–12.00 × 2.48–2.55 × 4.34–4.40 m</td>
+      <td>3 axles · Ø 0.98–1.00 m</td>
+      <td>Modern crimson tri-axle + warm night cabins (K1); 1980s custard-beige/crimson non-A/C 'Hot Dog' with NO roof A/C, split windscreens, roller blind, round headlamps &amp; silver half-drop frames (K2).</td>
     </tr>
     <tr>
-      <td><b>Citybus HK Island Double-Decker</b><br><small>Dominant HK Island operator post-2023 NWFB merger</small></td>
-      <td>12.00 m (11.3 / 10.8 m hillside) × 2.55 × 4.40 m</td>
-      <td>3 axles (12 m / 11.3 m) or 2 axles (short hillside)<br>Ø ~1.00 m</td>
-      <td>High-visibility sunny chrome-yellow presence paired with deep cobalt blue and coral-red accents (plus newer electric/hydrogen blue-yellow variants); continuous dark upper glazing; rectangular between-deck side ad frame; dual nearside doors.</td>
+      <td><b>Citybus HK Island Fleet</b><br><small>12 m Double-Decker &amp; 10.4 m Single-Decker</small></td>
+      <td>DD: 12.00 × 2.52 × 4.36 m<br>SD: 10.40 × 2.46 × 3.22 m</td>
+      <td>DD: 3 axles · SD: 2 axles</td>
+      <td>Sunny yellow + cobalt blue + coral accents, rear engine louvers, louvered white roof A/C pod on agile low-floor single-deckers (Route 12M).</td>
     </tr>
     <tr>
-      <td><b>HK Urban Red Taxi</b><br><small>Classic Sedan + Modern Hybrid MPV</small></td>
-      <td>Sedan: 4.695 × 1.695 × 1.525 m<br>Hybrid MPV: 4.40 × 1.695 × 1.75 m</td>
-      <td>2 axles<br>Ø ~0.62–0.64 m (R 0.31–0.32 m)</td>
-      <td>Statutory crimson lower body + <b>metallic silver roof wrapping all A/B/C(/D) pillars to the beltline</b>; illuminated white/red <code>TAXI / 的士</code> roof sign; white <code>的士 / TAXI</code> on rear doors; green semicircular <code>4 SEATS</code> / <code>5 SEATS</code> front &amp; rear plates; glowing red <code>FOR HIRE</code> dashboard flag; white front / yellow rear plates; forward fender mirrors on tall Hybrid MPVs.</td>
+      <td><b>HK Urban Red Taxi</b><br><small>Sedan &amp; Tall-Wagon Hybrid</small></td>
+      <td>Sedan: 4.68 × 1.72 × 1.51 m<br>Hybrid: 4.42 × 1.72 × 1.75 m</td>
+      <td>2 axles · Ø 0.62–0.64 m</td>
+      <td>Crimson lower + metallic silver roof &amp; pillars, TAXI/的士 roof lantern, white door text, green 4/5 SEATS badge, FOR HIRE flag, forward fender mirrors on tall hybrid MPVs.</td>
+    </tr>
+    <tr>
+      <td><b>Open-Top Sightseeing Bus</b><br><small>H1 / HK1 Half-Open &amp; Full Open-Top</small></td>
+      <td>11.50–12.00 × 2.52 × 4.18–4.26 m</td>
+      <td>3 axles · Ø 1.00 m</td>
+      <td>Half-open front ~36% glazed pavilion with stowed rain canopy + open rear ~64% deck with chrome rails (O1); full roofless upper deck behind curved acrylic wind deflector (O2); warm night edge strips.</td>
+    </tr>
+    <tr>
+      <td><b>School Bus (校巴 / 保姆車)</b><br><small>13-Seat Nanny Van &amp; 60-Seat Coach</small></td>
+      <td>Van: 5.25 × 1.88 × 2.34 m<br>Coach: 11.40 × 2.52 × 3.58 m</td>
+      <td>2 axles · Ø 0.66–1.00 m</td>
+      <td>Statutory sunflower-yellow + purple horizontal waist stripe ('SCHOOL PRIVATE LIGHT BUS / 學校私家小巴') with sliding track &amp; '13 SEATS' (S1); elevated high-deck school coach with luggage lockers &amp; rabbit-ear mirrors (S2).</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<h3>Inspected Hong Kong Reference Photographs (Wikimedia Commons)</h3>
-<p>All reference photos below are retained locally in <code>docs/research/vehicles/</code> (with <code>sources.json</code>) strictly as visual design evidence — real photos and commercial marks are <b>never</b> shipped into game assets.</p>
+<h3>Inspected Hong Kong Reference Photographs (22 Wikimedia Commons Sources)</h3>
+<p>Real photos stay strictly inside <code>docs/research/vehicles/</code> as reference evidence — real commercial marks are never shipped in game assets.</p>
 <div class="refs-grid">{ref_html}</div>
 
 <div class="callout">
-  <b>Evidence vs. Creative Departures (<code>AGENTS.md</code> Audit Record):</b>
+  <b>Evidence vs. Creative &amp; World Departures (<code>AGENTS.md</code> Audit Record):</b>
   <ul>
-    <li><b>Directly grounded in photos &amp; Cap. 374 statutes:</b> Vehicle dimensions, tri-axle double-decker wheel spacing, RHD nearside-left door layouts, minibus red/green roof &amp; cream lower split, dropped kerb-view window, taxi silver-pillar wrap, green 4/5 SEATS badges, white-front / yellow-rear HK plates, glowing amber bus LEDs, and brightly lit night bus decks.</li>
-    <li><b>Intentional creative departures &amp; trademark-safe inventions:</b> All 4 vehicle faces (grilles, headlamp pods, bumpers), all operator emblems (<code>貓巴 MeowBus</code> cat-ears, <code>埠巴 BoroughBus</code> harbour hexagon, <code>卡波客車 Kapozen 19</code> chevron), all bus stripe geometries, stylized proportion alternatives (<b>M2</b> and <b>T3</b>), simplified dark tinted glass (zero carved interior seats/passengers per <code>ART_STYLE_GUIDE.md</code>), and fictional side ads (<code>月光杯 Moonmug</code>, <code>廿五時便利 Hour25 Mart</code>).</li>
-    <li><b>Remaining gaps / uncertainties:</b> (1) Hong Kong's 2025–2026 licensed Premium Taxi Fleets introduced non-red custom fleet colours — we intentionally focused on statutory Urban Red taxis since they define iconic HK Island readability. (2) Dynamic destination text / scrolling LEDs and opening door animations are modeled structurally here and will be rigged in Godot once you choose the winning mock per class.</li>
+    <li><b>Directly grounded in HK photos &amp; Cap. 374 statutes (12 HK designs):</b> <code>M1, M2, K1, K2, B1, B2, T1, T2, O1, O2, S1, S2</code> — dimensions, axles, RHD nearside doors, low-floor Optare-inspired rake, 1980s Hot Dog non-A/C dome roof &amp; half-drop frames, single-deck 12M profile, half-open &amp; full open-top sightseeing decks, statutory yellow+purple school nanny van band, and high-deck school coach luggage bays.</li>
+    <li><b>Intentional Creative / World Unlocks (6 non-HK designs):</b> <b>M3</b> (1960s Panorama 'Samba' Surf Microbus), <b>K3</b> (London-style Half-Cab Rear-Platform Decker), <b>B3</b> (Neo-Tokyo Bullet-Nose Cyber-Liner), <b>T3</b> (1950s NYC Checkered Tailfin Cruiser), <b>O3</b> (HK×SF Harbour Pagoda Lantern Trolley-Bus), and <b>S3</b> (Classic American Long-Nose Yellow School Bus). Each is tagged <i>World Classic</i> or <i>Imaginative</i> so players earn them as distinctive garage unlocks without diluting street authenticity.</li>
+    <li><b>Minor structural adaptations &amp; remaining gaps:</b> (1) <code>M2</code> places its wide wheelchair door between the axles for clean wheel clearance rather than rear overhang. (2) <code>O1</code> parks its folded canvas canopy bellows at the pavilion rear edge. (3) <code>S3</code> pairs the iconic LHD driver-side <code>STOP</code> arm with a nearside <code>-X</code> boarding door to match HK kerbside gameplay. (4) Opening doors, scrolling LEDs, and spinning wheels are static here and will be rigged in Godot once approved.</li>
   </ul>
 </div>
 
 <h2 id="ip-rules">2. Trademark &amp; Copyright Safety Matrix</h2>
-<p>The core IP principle for Hong Kong street vehicles is distinguishing <b>non-exclusive government-mandated public transport identification</b> (safe and essential for Hong Kong authenticity) from <b>private operator trademarks, distinctive commercial trade dress, and automaker industrial design</b> (strictly excluded).</p>
-
 <div class="wrap">
 <table>
-  <thead><tr><th>Element</th><th>Status</th><th>Rule for <i>Neon Bus: Hong Kong</i></th><th>Verified Implementation in Our 12 Mocks</th></tr></thead>
+  <thead><tr><th>Category / Element</th><th>Status</th><th>Rule for <i>Neon Bus: Hong Kong</i></th><th>Verified Implementation (18 Mocks)</th></tr></thead>
   <tbody>
     <tr>
-      <td><b>HKSAR Statutory Livery &amp; Signage</b><br><small>Red/Green minibus roofs, Urban Red+Silver taxi, <code>TAXI / 的士</code>, <code>4/5 SEATS</code>, <code>PUBLIC LIGHT BUS 19 SEATS</code>, white front / yellow rear plates</small></td>
+      <td><b>HKSAR Statutory Markings</b><br><small>Red/green minibus roofs, Urban Red+Silver taxi, yellow+purple school bus band, <code>TAXI / 的士</code>, <code>13 SEATS</code>, white/yellow plates</small></td>
       <td><span class="tag-safe">SAFE · Statutory</span></td>
-      <td>Mandated under Cap. 374A/374D as public regulatory identification, not private corporate trademarks. Keep accurate for authentic HK street readability.</td>
-      <td>Preserved accurately across M1–M3 and T1–T3 (fixing the current game's amber front plate bug!).</td>
+      <td>Mandated under Cap. 374A/374D as public regulatory identification, not private trademarks.</td>
+      <td>Accurately reproduced across M1–M2, T1–T2, S1–S2 and all HK registration plates.</td>
     </tr>
     <tr>
-      <td><b>KMB → 貓巴 / MeowBus</b></td>
+      <td><b>KMB → 貓巴 / MeowBus · Citybus → 埠巴 / BoroughBus · Coaster → 卡波客車</b></td>
       <td><span class="tag-safe">VETTED · Brand Guide</span></td>
-      <td>Use <b>貓巴</b> (Traditional Chinese) and <b>MeowBus</b> per <code>docs/BRAND_ALTERNATIVES.md</code>. <span class="tag-ban">BAN:</span> <code>KMB</code>, <code>九巴</code>, <code>MWB</code>, KMB red/white parallelogram mark, Heartbeat wave graphic, giant cropped lower-skirt <code>KMB</code> text.</td>
-      <td>Original geometric cat-ears emblem + original twin silver pinstripes (K1), classic espresso bands (K2), and lime-jade EV stripe (K3).</td>
+      <td>Follows <code>docs/BRAND_ALTERNATIVES.md</code>. <span class="tag-ban">BAN:</span> real operator acronyms, Heartbeat wave, red C-arrow, S-wave, diagonal red slash, Toyota/ADL/Optare/Volvo badges.</td>
+      <td>Original cat-ears emblem (K1–K3), harbour hexagon (B1–B3), twin-chevron Kapozen 19 badge (M1–M3), original fascias &amp; fictional ads (<code>月光杯 Moonmug</code>, <code>廿五時便利 Hour25 Mart</code>).</td>
     </tr>
     <tr>
-      <td><b>Citybus → 埠巴 / BoroughBus</b></td>
-      <td><span class="tag-safe">VETTED · Brand Guide</span></td>
-      <td>Use <b>埠巴</b> and <b>BoroughBus</b> per <code>docs/BRAND_ALTERNATIVES.md</code>. <span class="tag-ban">BAN:</span> <code>Citybus</code>, <code>城巴</code>, <code>NWFB</code>, red C-arrow, winged-circle logo, curved S-wave, 2023 diagonal red-slash yellow-to-blue split.</td>
-      <td>Original hexagonal harbour-arch icon + original horizontal cobalt/coral ribbon (B1), two-tone navy lower deck (B2), and vertical cab colour-block EV (B3).</td>
+      <td><b>Sightseeing &amp; School Fleets</b><br><small><code>HarbourView 維港觀光</code>, <code>SkyDeck 天際觀光</code>, <code>Pavilion 彩燈涼亭</code>, <code>HarbourSun 港晴校巴</code></small></td>
+      <td><span class="tag-safe">ORIGINAL · Safe</span></td>
+      <td><span class="tag-ban">BAN:</span> Big Bus Tours, Rickshaw Sightseeing Bus brand marks, real HK school names (e.g. St. Clare's) or real coach operators.</td>
+      <td>All original crests &amp; fictional route cards (<code>港島線 A</code>, <code>海晴中學 E線</code>, <code>H1/S2/H8</code>).</td>
     </tr>
     <tr>
-      <td><b>Minibus Maker → 卡波客車 / Kapozen 19</b></td>
-      <td><span class="tag-safe">VETTED · Brand Guide</span></td>
-      <td>Use <b>卡波客車 / Kapozen 19</b> (19-seat Easter egg). <span class="tag-ban">BAN:</span> Toyota oval emblem, <code>Coaster</code>, <code>Hoko</code>/<code>鴻馳</code>, exact Coaster headlamp/grille mouldings.</td>
-      <td>Original twin-chevron <code>KAPOZEN 19</code> nose badge + original recessed dual-bar, retro-round, and EV-blade front fascias.</td>
-    </tr>
-    <tr>
-      <td><b>Automaker &amp; Bus Builder Chassis Design</b><br><small>Toyota Crown Comfort / JPN Taxi, ADL Enviro500 MMC, Volvo B8L, Wright, BYD</small></td>
-      <td><span class="tag-ban">EXCLUDE OEM IP</span></td>
-      <td>Never copy OEM badges, trademarked grille profiles (e.g. Crown crest, Toyota oval), ADL's curved red headlamp "smile", or distinctive proprietary bumper stampings.</td>
-      <td>Every chassis uses original architectural front masks, headlamp pods, wheel spoke patterns, and smooth clean silhouettes.</td>
-    </tr>
-    <tr>
-      <td><b>Taxi Maker / Fleet Branding</b></td>
-      <td><span class="tag-draft">DRAFT · Optional</span></td>
-      <td>Urban taxis need <b>no</b> automaker or private fleet logo to read 100% as Hong Kong. <span class="tag-ban">BAN:</span> Real taxi fleet brands (SynCab, Big Boss, Joie, etc.) and Toyota badges. If a fictional car badge is ever desired later, propose <code>維星 VicStar</code> or <code>港駿 HarbourMoto</code> pending clearance.</td>
-      <td>T1–T3 ship cleanly unbadged on the grille (zero third-party trademark surface area).</td>
-    </tr>
-    <tr>
-      <td><b>Bus-Side Advertisements</b></td>
-      <td><span class="tag-safe">FICTIONAL ONLY</span></td>
-      <td>Populate bus T-banners strictly from <code>docs/BRAND_ALTERNATIVES.md</code> (e.g. <code>月光杯 Moonmug</code>, <code>廿五時便利 Hour25 Mart</code>) or leave clean unpainted fleet panels.</td>
-      <td>Demonstrated on K2 (Moonmug), B2 (Hour25 Mart), and K3 (MeowBus EV); K1, B1, B3 stay clean-flank.</td>
+      <td><b>World Classics &amp; Imaginative Unlocks</b><br><small>M3, K3, B3, T3, O3, S3</small></td>
+      <td><span class="tag-draft">UNBADGED · Archetype</span></td>
+      <td><span class="tag-ban">BAN:</span> VW badge, Checker Motors logo, Routemaster/TfL roundel, Blue Bird / Thomas trademarks.</td>
+      <td>100% generic unbadged archetype geometry using fictional HK plates, original crests (<code>貓巴倫敦號</code>, <code>埠巴幻影 NEO</code>, <code>彩燈涼亭</code>), and Kapozen/generic plates.</td>
     </tr>
   </tbody>
 </table>
 </div>
-<p><small>Legal note: This matrix applies practical game-art trademark hygiene consistent with <code>docs/SIGNS_AND_BRANDS_REVIEW.html</code>. Before public commercial launch, have an IP lawyer perform a final clearance check on the chosen final liveries and fictional marks.</small></p>
 
-<h2 id="lineup">3. Fleet Scale Lineup &amp; Proportion Comparison</h2>
-<p>Both renders below place the clean v3 vehicle mocks beside a <b>true-scale 1.68 m Ball-and-Cone passenger (#11)</b> to verify the authentic Hong Kong street hierarchy: <b>Pedestrian → Taxi → Nimble Minibus → Towering Double-Decker</b>.</p>
-
+<h2 id="lineup">3. Fleet Scale Lineup (All 6 Categories + 1.68 m Passenger)</h2>
+<p>Both studio renders below place representative vehicles from all 6 categories beside the chosen <b>1.68 m Ball-and-Cone passenger (#11)</b> to verify authentic street-scale hierarchy.</p>
 <figure style="margin-bottom:18px">
-  <img src="{fleet_lineup}" alt="3/4 Fleet scale lineup">
-  <figcaption><b>3/4 Studio Scale Lineup (Left to Right):</b> MeowBus K1 (12.0 m) · BoroughBus B1 (12.0 m) · M1 Slimline Minibus (2.08 m W) · T2 Tall-Wagon Hybrid Taxi · T1 Classic Sedan Taxi · Chosen Ball-and-Cone Passenger (#11, 1.68 m).</figcaption>
+  <img src="{fleet_lineup}" alt="3/4 Fleet scale lineup across 6 categories">
+  <figcaption><b>3/4 Studio Scale Lineup (Left to Right):</b> MeowBus K1 (12.0 m) · Open-Top Sightseeing O1 (12.0 m) · High-Deck School Coach S2 (11.4 m) · Single-Decker B2 (10.4 m) · Minibus M1 (6.92 m) · Yellow Nanny Van S1 (5.25 m) · Urban Taxi T1 (4.68 m) · 1.68 m Passenger.</figcaption>
 </figure>
 <figure>
   <img src="{fleet_side}" alt="Orthographic side elevation scale comparison">
-  <figcaption><b>True Orthographic Side-Elevation Scale Chart (Left to Right):</b> 1.68 m Passenger · T1 Classic Sedan (4.68 m) · T2 Hybrid MPV (4.42 m) · M1 Minibus (6.92 m) · MeowBus K1 Tri-Axle Double-Decker (12.00 m).</figcaption>
+  <figcaption><b>True Orthographic Side-Elevation Scale Chart (Left to Right):</b> 1.68 m Passenger · T1 Sedan (4.68 m) · S1 Nanny Van (5.25 m) · M1 Minibus (6.92 m) · S3 US Long-Nose School Bus (10.20 m) · O1 Half-Open Sightseeing (12.00 m) · K1 MeowBus Double-Decker (12.00 m).</figcaption>
 </figure>
 
-<h2 id="mocks">4. All 12 Blender 3D Vehicle Mocks (3 Per Vehicle Class)</h2>
-<p>Every mock below was sculpted and rendered in <b>Blender 5.2.6 LTS (EEVEE + AgX)</b> with clean PBR materials, beveled hulls, UV-mapped Traditional Chinese / English signage, and Day + Hong Kong Night lighting passes. Use the tabs on any card — or the sticky global bar below — to flip between <b>Front 3/4</b>, <b>Rear 3/4</b>, <b>Night Glow</b>, and an <b>Interactive WebGL 2 3D Orbit Viewer</b>.</p>
+<h2 id="mocks">4. All 18 Blender 3D Vehicle Mocks (6 Categories × 3 Designs)</h2>
+<p>Use the tabs on any card — or the sticky global bar below — to flip between <b>Front 3/4</b>, <b>Rear 3/4</b>, <b>Night Glow</b>, and an <b>Interactive WebGL 2 3D Orbit Viewer</b>.</p>
 
 <div class="global-bar" role="region" aria-label="Global mock display controls">
   <div class="grp">
-    <span>Switch all 12 mocks:</span>
+    <span>Switch all 18 mocks:</span>
     <button class="global-mode" data-mode="front" aria-pressed="true">Front 3/4 (Day)</button>
     <button class="global-mode" data-mode="rear" aria-pressed="false">Rear 3/4 (Day)</button>
     <button class="global-mode" data-mode="night" aria-pressed="false">Night Glow</button>
@@ -722,109 +760,16 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 
 {sections_html}
 
-<h2 id="orchestrator">5. What Is the Gemini Orchestrator — And How It Can Help This Project</h2>
-<div class="orch-box">
-  <p><b>Gemini Orchestrator</b> (available in Google Antigravity App, CLI, and Mobile) is a <b>dynamic, bidirectional two-model mode inside a single conversation</b> — not a simple one-shot prompt router. Instead of paying flagship reasoning latency and token quota on every routine edit, or manually switching models back and forth, Orchestrator pairs a top-tier <b>Planner (Orchestrator Model)</b> with a fast <b>Executor Model</b> and hands off seamlessly within each turn.</p>
-
-  <svg class="orch-svg" viewBox="0 0 920 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gemini Orchestrator workflow diagram showing Planner and Executor handoff loop">
-    <defs>
-      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,1 L10,5 L0,9 z" fill="#ffb35c"/>
-      </marker>
-      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,1 L10,5 L0,9 z" fill="#6cc4ff"/>
-      </marker>
-    </defs>
-    <rect x="14" y="24" width="250" height="142" rx="12" fill="#1d2434" stroke="#ffb35c" stroke-width="2"/>
-    <text x="139" y="54" fill="#ffb35c" font-size="16" font-weight="700" text-anchor="middle">1. Planner (Orchestrator Model)</text>
-    <text x="139" y="78" fill="#e9e6de" font-size="13.5" text-anchor="middle">Gemini Neon (default) / Gemini Carbon</text>
-    <text x="139" y="102" fill="#b4becf" font-size="12.5" text-anchor="middle">• Read-only codebase &amp; asset survey</text>
-    <text x="139" y="122" fill="#b4becf" font-size="12.5" text-anchor="middle">• Writes concrete plan &amp; gates</text>
-    <text x="139" y="142" fill="#b4becf" font-size="12.5" text-anchor="middle">• Reviews progress &amp; settles design</text>
-
-    <rect x="340" y="24" width="250" height="142" rx="12" fill="#1b2632" stroke="#6cc4ff" stroke-width="2"/>
-    <text x="465" y="54" fill="#6cc4ff" font-size="16" font-weight="700" text-anchor="middle">2. Executor Model</text>
-    <text x="465" y="78" fill="#e9e6de" font-size="13.5" text-anchor="middle">Gemini Helium (default) / Hydrogen</text>
-    <text x="465" y="102" fill="#b4becf" font-size="12.5" text-anchor="middle">• Fast code &amp; Blender script edits</text>
-    <text x="465" y="122" fill="#b4becf" font-size="12.5" text-anchor="middle">• Runs Blender exports &amp; Godot tests</text>
-    <text x="465" y="142" fill="#b4becf" font-size="12.5" text-anchor="middle">• Verifies outputs against the plan</text>
-
-    <rect x="666" y="24" width="240" height="142" rx="12" fill="#182722" stroke="#49c484" stroke-width="2"/>
-    <text x="786" y="54" fill="#72e0a4" font-size="16" font-weight="700" text-anchor="middle">3. Verified Delivery</text>
-    <text x="786" y="78" fill="#e9e6de" font-size="13.5" text-anchor="middle">Single-conversation output</text>
-    <text x="786" y="102" fill="#b4becf" font-size="12.5" text-anchor="middle">• Near-frontier quality</text>
-    <text x="786" y="122" fill="#b4becf" font-size="12.5" text-anchor="middle">• Faster turnaround loops</text>
-    <text x="786" y="142" fill="#b4becf" font-size="12.5" text-anchor="middle">• Significantly lower token cost</text>
-
-    <line x1="264" y1="74" x2="336" y2="74" stroke="#ffb35c" stroke-width="2.5" marker-end="url(#arr)"/>
-    <text x="300" y="64" fill="#ffd28a" font-size="12" text-anchor="middle">Plan + gates</text>
-
-    <path d="M 465 166 C 465 212, 139 212, 139 170" fill="none" stroke="#6cc4ff" stroke-width="2.2" stroke-dasharray="6,4" marker-end="url(#arr2)"/>
-    <text x="302" y="218" fill="#9cd6ff" font-size="12.5" text-anchor="middle">Auto re-plan if verification fails 2×, interface surprises, or design is unsettled</text>
-
-    <line x1="590" y1="95" x2="662" y2="95" stroke="#ffb35c" stroke-width="2.5" marker-end="url(#arr)"/>
-    <text x="626" y="85" fill="#72e0a4" font-size="12" text-anchor="middle">Checks pass</text>
-  </svg>
-
-  <h3>How Roles &amp; Models Map (Verified from Live Antigravity Docs)</h3>
-  <div class="wrap">
-  <table>
-    <thead><tr><th>Role</th><th>Responsibilities</th><th>Supported Models</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><b>Orchestrator Model (Planner)</b></td>
-        <td>Explores repo in read-only mode, writes a concrete plan with re-planning triggers, answers design/review questions directly, and repairs the plan if friction hits.</td>
-        <td><b>Gemini Neon</b> (default), <b>Gemini Carbon</b>, <b>Gemini Argon</b> <i>(Enterprise only)</i>, or Claude Opus 5.5</td>
-      </tr>
-      <tr>
-        <td><b>Executor Model</b></td>
-        <td>Carries out searches, file edits, asset builds, Blender/Godot CLI runs, and test verification rapidly against the plan.</td>
-        <td><b>Gemini Helium</b> (default), <b>Gemini Hydrogen</b> <i>(fallback)</i>, <b>Gemini Neon</b>, or Claude Sonnet 5.5</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-
-  <h3>How to Select &amp; Configure It</h3>
-  <ul>
-    <li><b>Antigravity App:</b> Click the model selector under the prompt box and pick <b>Orchestrator</b> (or hover it to override the planner for one conversation). Configure defaults under <b>Settings → Models → Orchestrator Settings</b>.</li>
-    <li><b>Antigravity CLI (<code>agy</code>):</b> Run <code>/model</code>, highlight <b>Orchestrator</b>, use arrow keys + <code>Tab</code> to choose Planner, Executor, and effort levels — or launch directly via <code>agy --model gemini-pro-orchestrator</code>.</li>
-    <li><b>Antigravity Mobile:</b> Pick preset <b>Orchestrator (Neon)</b> or <b>Orchestrator (Carbon)</b> on Remote runs, or customize roles on paired Remote Control runs.</li>
-  </ul>
-
-  <h3>How Gemini Orchestrator Directly Helps <i>Neon Bus: Hong Kong</i></h3>
-  <p>Look at this repo's own history in <code>docs/WORK_PLAN_2026-12-23.md</code> — previously you had to manually split work as <i>"Planner reviews, cheaper worker implements, escalate back after 2 failed attempts."</i> <b>Orchestrator builds that exact discipline natively into a single conversation:</b></p>
-  <ol>
-    <li><b>Vehicle Production &amp; Rig Integration:</b> Once you pick your favourite mocks from Section 4, the <b>Planner (Neon/Carbon)</b> locks the exact collision box dimensions, Godot <code>Minibus</code> wheel-pivot/door-slide node names, PBR material slots, and trademark rules; the <b>Executor (Helium/Hydrogen)</b> then iterates rapidly through Blender script tweaks, LOD generation, GLB exports, <code>scripts/bus.gd</code> + <code>tools/pv/pv_traffic.gd</code> updates, and <code>./tests/run_checks.sh</code> — automatically escalating back to the Planner if a wheel pivot tilts or a clearance test fails twice!</li>
-    <li><b>Multi-Livery &amp; Fictional Ad Rollout:</b> Generating 8–12 bus-side fictional ad variants (<code>Hour25 Mart</code>, <code>Moonmug</code>, <code>GrinBurger</code>, <code>WDBK</code>, <code>ZOGU</code>) across MeowBus and BoroughBus meshes is ideal Executor grunt work supervised by Planner design rules, saving substantial quota compared to running a flagship reasoning model on every texture/JSON edit.</li>
-    <li><b>City Block + Traffic Verification Loops:</b> When rebuilding city blocks or adding live Free Roam AI traffic (taxis + MeowBus + BoroughBus yielding to trams and minibuses on surveyed roads), Orchestrator keeps architectural invariants (road clearance, left-hand lanes, triangle budgets) anchored in the Planner while the Executor iterates rapidly on fixes and Godot captures.</li>
-  </ol>
-
-  <h3>Quick Rule of Thumb: Orchestrator vs. Standalone vs. Parallel Agents</h3>
-  <div class="wrap">
-  <table>
-    <thead><tr><th>Choose...</th><th>Best For</th></tr></thead>
-    <tbody>
-      <tr><td><b>Orchestrator</b> <i>(recommended default)</i></td><td>Day-to-day multi-step feature work, vehicle/block asset pipelines, bug fixing, and refactoring where you want frontier planning + fast, quota-efficient execution inside one thread.</td></tr>
-      <tr><td><b>Standalone Gemini Neon / Carbon</b></td><td>Deep single-thread design challenges where every intermediate step needs maximum reasoning (e.g. subtle driving physics/slope math, complex architecture from scratch).</td></tr>
-      <tr><td><b>Standalone Gemini Helium / Hydrogen</b></td><td>Fast self-contained tasks needing no planning phase (quick utility scripts, boilerplate decals, doc updates).</td></tr>
-      <tr><td><b>Subagents / Swarm / Boost / Teamwork</b></td><td><b>Parallel</b> work across independent tracks (e.g. building 4 different vehicle rigs or auditing 10 city blocks simultaneously) — Orchestrator runs one agent at a time, whereas subagents/swarm fan out concurrently.</td></tr>
-    </tbody>
-  </table>
-  </div>
-</div>
-
-<h2 id="decisions">6. Decisions Needed to Move to Godot Production</h2>
-<p>To wire your chosen vehicles cleanly into Free Roam gameplay and PV traffic, let me know your preferences on these four choices:</p>
+<h2 id="decisions">5. Decisions Needed Before Godot Integration</h2>
 <ol class="decision-list">
-  <li><b>Minibus Hero Style:</b> Prefer <b>M1 Slimline Realistic (2.08 m W)</b> for 1:1 PBR Central streets, or <b>M2 Tilt-Shift Hero Retro (2.24 m W)</b> to harmonize with the stylized Ball-and-Cone passengers? (And confirm <b>M3 E-Minibus</b> for the Jade Express upgrade &amp; Green Minibuses!)</li>
-  <li><b>Double-Decker Fleet Mix:</b> Confirm spawning a mixed traffic pool of <b>MeowBus (K1 Red + K2 Gold + K3 EV)</b> and <b>BoroughBus (B1 Yellow/Cobalt + B2 Compact 10.8 m + B3 EV)</b>, or should we start with just one flagship each (<b>K1 + B1</b>)?</li>
-  <li><b>Taxi Street Mix:</b> Confirm a 50/50 mix of <b>T1 Classic Sedan</b> + <b>T2 Tall-Wagon Hybrid MPV</b> (most authentic to 2026 Central), or switch to <b>T3 Stylized Sedan</b> if pairing with M2?</li>
-  <li><b>Next Engineering Step:</b> Once approved, should we (a) replace <code>assets/models/minibus.glb</code> + update <code>scripts/bus.gd</code> for PBR clearcoat/night-glow + wheel/door rig, and (b) replace <code>assets/city/roads/traffic.glb</code> + add live ambient MeowBus, BoroughBus, and Taxi traffic into Free Roam?</li>
+  <li><b>Approve Silhouettes &amp; Mix:</b> Confirm which vehicles from the 6×3 lineup should ship as <b>Starter / Ambient HK Traffic</b> (recommended: <code>M1, M2, K1, K2, B1, B2, T1, T2, O1, S1, S2</code>) vs. <b>Player-Only Garage Unlocks</b> (recommended: <code>M3, K3, B3, T3, O2, O3, S3</code>).</li>
+  <li><b>Pricing &amp; Garage Tiers:</b> Confirm or adjust the draft HK$ unlock ladder shown on each card (extending the existing Jade Express HK$1,400 upgrade model).</li>
+  <li><b>Any Tweak Requests:</b> Flag any proportion, color, decal, or night-glow tweak on individual mocks before we rig wheels/doors and export final game GLBs.</li>
+  <li><b>Commit Sign-off:</b> Phase 2–5 changes are left uncommitted on <code>feat/vehicle-design-survey</code> for your review (clean v3 is safely committed at <code>0d22f680</code>). Reply to approve commit + Godot integration.</li>
 </ol>
 
 <hr style="border:0;border-top:1px solid #283040;margin:48px 0 18px">
-<p><small>Generated 25 December 2026 by <code>tools/vehicles/build_report.py</code> · Blender 5.2.6 LTS scene: <code>captures/vehicle_design/vehicle_mocks.blend</code> · Individual exports: <code>captures/vehicle_design/models/*.glb</code> · Reference metadata: <code>docs/research/vehicles/sources.json</code>.</small></p>
+<p><small>Generated 25 December 2026 by <code>tools/vehicles/build_report.py</code> · Blender 5.2.6 LTS scene: <code>captures/vehicle_design/vehicle_mocks.blend</code> · Individual GLBs: <code>captures/vehicle_design/models/*.glb</code> · Reference metadata: <code>docs/research/vehicles/sources.json</code>.</small></p>
 </main>
 
 <script>

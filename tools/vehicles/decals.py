@@ -288,50 +288,244 @@ def make_for_hire():
     return p
 
 
+def make_roller_blind(name, route, cn, en, bg=(18, 20, 22), fg=(246, 244, 236), route_bg=(34, 38, 44)):
+    """Classic white-on-black linen destination roller blind (vintage HK/London buses)."""
+    w, h = 1024, 224
+    img = Image.new("RGB", (w, h), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([6, 6, w - 7, h - 7], outline=(90, 96, 102), width=5)
+    d.rectangle([16, 16, 290, h - 16], fill=route_bg)
+    draw_centered(d, (153, h * 0.50), route, font_latin(132, narrow=True), fg)
+    draw_centered(d, (650, h * 0.36), cn, font_cjk(80, songti=True), fg)
+    draw_centered(d, (650, h * 0.78), en, font_latin(40), fg)
+    p = OUT / f"led_{name}.png"
+    img.save(p)
+    return p
+
+
+def make_emblem_rgba(name, cn, en, sub, fg, accent, badge_kind="diamond", bg_inner=(24, 28, 34)):
+    """Generic clean transparent RGBA operator crest for sightseeing, school, and world fleets."""
+    w, h = 768, 224
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    fg_a = (*fg, 255)
+    acc_a = (*accent, 255)
+    in_a = (*bg_inner, 255)
+    cx, cy, r = 112, 112, 64
+    if badge_kind == "diamond":
+        d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=acc_a)
+        d.polygon([(cx, cy - r * 0.62), (cx + r * 0.62, cy), (cx, cy + r * 0.62), (cx - r * 0.62, cy)], fill=in_a)
+    elif badge_kind == "sun":
+        d.ellipse([cx - r * 0.9, cy - r * 0.9, cx + r * 0.9, cy + r * 0.9], fill=acc_a)
+        d.ellipse([cx - r * 0.56, cy - r * 0.56, cx + r * 0.56, cy + r * 0.56], fill=in_a)
+    elif badge_kind == "lantern":
+        d.rounded_rectangle([cx - r * 0.7, cy - r * 0.82, cx + r * 0.7, cy + r * 0.82], radius=26, fill=acc_a)
+        d.rectangle([cx - r * 0.35, cy - r * 0.95, cx + r * 0.35, cy - r * 0.78], fill=fg_a)
+        d.rectangle([cx - r * 0.35, cy + r * 0.78, cx + r * 0.35, cy + r * 0.95], fill=fg_a)
+        d.line([(cx, cy - r * 0.55), (cx, cy + r * 0.55)], fill=in_a, width=8)
+    else:  # shield / cyber hex
+        pts = [(cx + r * math.cos(math.radians(60 * i - 30)), cy + r * math.sin(math.radians(60 * i - 30))) for i in range(6)]
+        d.polygon(pts, fill=acc_a)
+        pts2 = [(cx + r * 0.62 * math.cos(math.radians(60 * i - 30)), cy + r * 0.62 * math.sin(math.radians(60 * i - 30))) for i in range(6)]
+        d.polygon(pts2, fill=in_a)
+    draw_centered(d, (466, 82), f"{cn}  {en}", font_cjk(60), fg_a)
+    d.line([(224, 144), (716, 144)], fill=acc_a, width=6)
+    draw_centered(d, (466, 178), sub, font_latin(26), acc_a)
+    p = OUT / f"{name}.png"
+    img.save(p)
+    return p
+
+
+def make_checker_band():
+    """Crisp black-and-white 2-row checkered taxi beltline strip (transparent RGBA)."""
+    w, h = 1024, 96
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    sq = 48
+    for row in range(2):
+        for col in range(w // sq + 1):
+            is_black = (row + col) % 2 == 0
+            c = (20, 22, 26, 255) if is_black else (248, 248, 244, 255)
+            d.rectangle([col * sq, row * sq, (col + 1) * sq - 1, (row + 1) * sq - 1], fill=c)
+    p = OUT / "taxi_checker_band.png"
+    img.save(p)
+    return p
+
+
+def make_checker_taxi_roof():
+    """Amber-gold classic backlit TAXI / 的士 roof lantern for T3."""
+    w, h = 512, 192
+    img = Image.new("RGB", (w, h), (250, 206, 72))
+    d = ImageDraw.Draw(img)
+    d.rectangle([8, 8, w - 9, h - 9], outline=(24, 22, 20), width=12)
+    draw_centered(d, (w / 2, h / 2), "TAXI", font_latin(122), (20, 18, 18))
+    p = OUT / "taxi_checker_roof_f.png"
+    img.save(p)
+
+    w2, h2 = 256, 192
+    img2 = Image.new("RGB", (w2, h2), (250, 206, 72))
+    d2 = ImageDraw.Draw(img2)
+    d2.rectangle([8, 8, w2 - 9, h2 - 9], outline=(24, 22, 20), width=8)
+    draw_centered(d2, (w2 / 2, h2 / 2), "的士", font_cjk(86), (20, 18, 18))
+    p2 = OUT / "taxi_checker_roof_s.png"
+    img2.save(p2)
+    return p, p2
+
+
+def make_school_band_text():
+    """Statutory white 'SCHOOL PRIVATE LIGHT BUS   學校私家小巴' on transparent RGBA."""
+    w, h = 1536, 128
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_centered(d, (w / 2, h / 2), "SCHOOL PRIVATE LIGHT BUS     學校私家小巴", font_cjk(52), (252, 250, 244, 255))
+    p = OUT / "school_band_text.png"
+    img.save(p)
+    return p
+
+
+def make_school_seats(name, label):
+    w, h = 512, 160
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_centered(d, (w / 2, h * 0.34), label[0], font_latin(52, narrow=True), (28, 30, 44, 255))
+    draw_centered(d, (w / 2, h * 0.74), label[1], font_cjk(50), (28, 30, 44, 255))
+    p = OUT / f"{name}.png"
+    img.save(p)
+    return p
+
+
+def make_school_card(name, title, bg=(248, 246, 236), border=(125, 60, 141), fg=(28, 34, 52)):
+    w, h = 420, 180
+    img = Image.new("RGB", (w, h), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([6, 6, w - 7, h - 7], outline=border, width=10)
+    draw_centered(d, (w / 2, h / 2), title, font_cjk(64), fg)
+    p = OUT / f"{name}.png"
+    img.save(p)
+    return p
+
+
+def make_school_plaque():
+    """Statutory yellow/black 'SCHOOL BUS 校巴' front/rear plaque."""
+    w, h = 512, 160
+    img = Image.new("RGB", (w, h), (246, 194, 26))
+    d = ImageDraw.Draw(img)
+    d.rectangle([6, 6, w - 7, h - 7], outline=(20, 22, 26), width=8)
+    draw_centered(d, (w * 0.38, h / 2), "SCHOOL BUS", font_latin(48, narrow=True), (18, 20, 24))
+    draw_centered(d, (w * 0.80, h / 2), "校巴", font_cjk(58), (18, 20, 24))
+    p = OUT / "school_plaque.png"
+    img.save(p)
+    return p
+
+
+def make_us_school_header():
+    w, h = 1024, 192
+    img = Image.new("RGB", (w, h), (245, 178, 20))
+    d = ImageDraw.Draw(img)
+    d.rectangle([8, 8, w - 9, h - 9], outline=(22, 22, 24), width=8)
+    draw_centered(d, (w / 2, h / 2), "SCHOOL BUS   校巴", font_cjk(104), (16, 18, 20))
+    p = OUT / "school_us_header.png"
+    img.save(p)
+    return p
+
+
+def make_stop_sign():
+    w, h = 256, 256
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    cx, cy, r = 128, 128, 118
+    pts = [(cx + r * math.cos(math.radians(45 * i + 22.5)), cy + r * math.sin(math.radians(45 * i + 22.5))) for i in range(8)]
+    d.polygon(pts, fill=(248, 248, 248, 255))
+    r2 = 104
+    pts2 = [(cx + r2 * math.cos(math.radians(45 * i + 22.5)), cy + r2 * math.sin(math.radians(45 * i + 22.5))) for i in range(8)]
+    d.polygon(pts2, fill=(204, 24, 28, 255))
+    draw_centered(d, (cx, cy), "STOP", font_latin(68, narrow=True), (252, 252, 248, 255))
+    p = OUT / "school_stop_sign.png"
+    img.save(p)
+    return p
+
+
+def make_us_side_text():
+    w, h = 1536, 128
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    draw_centered(d, (w / 2, h / 2), "ISLAND SCHOLARS  •  港島校巴", font_cjk(64), (20, 22, 24, 255))
+    p = OUT / "school_us_side.png"
+    img.save(p)
+    return p
+
+
 def build_all():
+    # Category 1: Minibus (m1 HK classic, m2 HK low-floor E-minibus, m3 World Samba surf microbus)
     make_minibus_dest("m1", "中環 — 西營盤", "CENTRAL • SAI YING PUN", bg=(18, 42, 38), cn_col=(252, 242, 186), en_col=(224, 238, 232))
-    make_minibus_dest("m2", "上環 — 灣仔", "SHEUNG WAN • WAN CHAI", bg=(248, 244, 232), cn_col=(188, 28, 32), en_col=(22, 92, 74))
-    make_minibus_dest("m3", "堅尼地城", "KENNEDY TOWN", bg=(16, 20, 22), cn_col=(255, 186, 48), en_col=(255, 186, 48), badge="22S", badge_col=(24, 138, 86))
+    make_minibus_dest("m2_ev", "堅尼地城", "KENNEDY TOWN", bg=(16, 20, 22), cn_col=(255, 186, 48), en_col=(255, 186, 48), badge="22S", badge_col=(24, 138, 86))
+    make_minibus_dest("m3_samba", "海風遊 • 淺水灣", "REPULSE BAY SURF", bg=(248, 240, 218), cn_col=(24, 124, 114), en_col=(208, 72, 54))
 
     make_cantrail("red")
     make_cantrail("green")
     make_fare_card("m1", "$14", "中環")
-    make_fare_card("m2", "$12", "灣仔")
-    make_fare_card("m3", "$8.5", "22S")
+    make_fare_card("m2", "$8.5", "22S")
+    make_fare_card("m3", "$25", "海風")
     make_kapozen_badge()
 
+    # Category 2: MeowBus (k1 HK red, k2 HK 1980s Hot Dog, k3 World London Half-Cab)
     make_bus_led("k1", "101", "堅尼地城", "KENNEDY TOWN", led_col=(255, 178, 38))
-    make_bus_led("k2", "104", "白田", "PAK TIN", led_col=(255, 186, 52))
-    make_bus_led("k3", "960", "灣仔北", "WAN CHAI NORTH", led_col=(255, 206, 86))
+    make_roller_blind("k2", "104", "白田", "PAK TIN")
+    make_roller_blind("k3_london", "960", "灣仔北", "WAN CHAI NORTH", route_bg=(168, 24, 34))
+
+    # Category 3: BoroughBus (b1 HK Harbour Ribbon, b2 HK 10.4m Single-Decker, b3 Neo-Harbour Cyber-Liner)
     make_bus_led("b1", "5B", "銅鑼灣", "CAUSEWAY BAY", led_col=(255, 182, 42))
-    make_bus_led("b2", "12A", "金鐘站", "ADMIRALTY STN", led_col=(255, 186, 52))
-    make_bus_led("b3", "1", "堅尼地城", "KENNEDY TOWN", led_col=(255, 224, 120))
+    make_bus_led("b2", "12M", "柏道", "PARK ROAD", led_col=(255, 192, 56))
+    make_bus_led("b3_cyber", "1X", "維港快線", "NEO-EXPRESS", led_col=(62, 236, 255), route_col=(255, 188, 56))
 
     make_meowbus_emblem("red", (182, 28, 36), (250, 246, 238), (232, 234, 238))
-    make_meowbus_emblem("gold", (199, 173, 120), (44, 30, 22), (168, 30, 32))
-    make_meowbus_emblem("ev", (75, 180, 42), (18, 26, 22), (246, 248, 242))
+    make_meowbus_emblem("vintage", (228, 203, 126), (146, 22, 28), (92, 32, 22))
+    make_emblem_rgba("emblem_meow_crown", "貓巴倫敦號", "MeowBus", "HERITAGE REAR-PLATFORM TOUR", (250, 242, 214), (228, 184, 72), badge_kind="sun", bg_inner=(156, 22, 30))
 
     make_boroughbus_emblem("yellow", (242, 190, 26), (20, 68, 148), (216, 52, 44))
     make_boroughbus_emblem("navy", (244, 196, 36), (20, 56, 124), (224, 68, 46))
     make_boroughbus_emblem("navy_front", (23, 58, 120), (248, 206, 52), (242, 244, 246))
-    make_boroughbus_emblem("ev", (27, 140, 196), (24, 56, 108), (250, 250, 244))
-    make_boroughbus_emblem("ev_side", (245, 198, 38), (20, 64, 134), (20, 64, 134))
+    make_emblem_rgba("emblem_borough_cyber", "埠巴幻影", "NEO", "CYBER-HARBOUR EXPRESS", (226, 250, 255), (40, 232, 255), badge_kind="diamond", bg_inner=(18, 36, 48))
 
     make_bus_ad("moonmug", (26, 46, 74), (244, 198, 76), "月光杯", "MOONMUG", "深夜手沖 · 維港風味")
     make_bus_ad("hour25", (22, 112, 74), (246, 152, 38), "廿五時", "HOUR25 MART", "日夜亮燈 · 街角總有一間")
-    make_bus_ad("meow_ev", (24, 34, 30), (118, 214, 68), "貓巴電動", "MEOWBUS EV", "零排放穿梭維港兩岸")
 
+    # Category 4: Urban Taxi (t1 HK classic sedan, t2 HK tall hybrid MPV, t3 World NYC Checker tailfin)
     make_taxi_roof()
+    make_checker_band()
+    make_checker_taxi_roof()
     make_taxi_door()
     make_taxi_seats(5)
     make_taxi_seats(4)
     make_for_hire()
 
+    # Category 5: Open-Top Sightseeing (o1 HK half-open, o2 HK full open-top, o3 HKxSF Pagoda Lantern Trolley)
+    make_bus_led("o1", "H1", "維港觀光", "HARBOUR TOUR", led_col=(255, 202, 72))
+    make_bus_led("o2", "S2", "天際開篷", "SKYDECK TOUR", led_col=(255, 214, 112))
+    make_bus_led("o3", "H8", "彩燈涼亭", "PAVILION TOUR", led_col=(255, 204, 88), route_col=(255, 112, 72))
+    make_emblem_rgba("emblem_o1", "維港觀光", "HarbourView", "OPEN-TOP SIGHTSEEING", (252, 244, 218), (236, 182, 62), badge_kind="diamond", bg_inner=(148, 22, 36))
+    make_emblem_rgba("emblem_o2", "天際觀光", "SkyDeck", "PANORAMIC CITY TOUR", (248, 232, 196), (222, 184, 112), badge_kind="sun", bg_inner=(92, 20, 38))
+    make_emblem_rgba("emblem_o3", "彩燈涼亭", "Pavilion", "FESTIVAL LANTERN TROLLEY", (252, 238, 196), (234, 178, 64), badge_kind="lantern", bg_inner=(28, 86, 66))
+
+    # Category 6: School Bus (s1 HK yellow+purple nanny van, s2 HK high-deck school coach, s3 US long-nose yellow bus)
+    make_school_band_text()
+    make_school_seats("school_seats_13", ("13 SEATS", "十三座位"))
+    make_school_card("school_card_s1", "港島線 A")
+    make_school_card("school_card_s2", "海晴中學 E線", bg=(242, 246, 252), border=(27, 53, 92), fg=(27, 53, 92))
+    make_school_plaque()
+    make_emblem_rgba("emblem_school_coach", "港晴校巴", "HarbourSun", "SCHOOL CHARTER COACH", (27, 53, 92), (235, 169, 30), badge_kind="sun", bg_inner=(242, 242, 238))
+    make_us_school_header()
+    make_stop_sign()
+    make_us_side_text()
+
+    # Plates for all 18 vehicles (white front / yellow rear)
     for code, txt in [
-        ("m1", "HK 1988"), ("m2", "KZ 1901"), ("m3", "JD 2319"),
-        ("k1", "MB 1018"), ("k2", "MB 4022"), ("k3", "ME 9601"),
-        ("b1", "BB 5082"), ("b2", "BB 1210"), ("b3", "BE 8801"),
-        ("t1", "TX 2486"), ("t2", "TX 8848"), ("t3", "TX 5201"),
+        ("m1", "HK 1988"), ("m2", "EV 2219"), ("m3", "SB 1968"),
+        ("k1", "MB 1018"), ("k2", "MB 1984"), ("k3", "MC 1964"),
+        ("b1", "BB 5082"), ("b2", "BB 1210"), ("b3", "NB 2088"),
+        ("t1", "TX 2486"), ("t2", "TX 8848"), ("t3", "NY 1957"),
+        ("o1", "HV 1888"), ("o2", "SD 2026"), ("o3", "PV 1928"),
+        ("s1", "SC 1308"), ("s2", "SC 6028"), ("s3", "US 1988"),
     ]:
         make_plate(f"{code}_f", txt, yellow=False)
         make_plate(f"{code}_r", txt, yellow=True)
