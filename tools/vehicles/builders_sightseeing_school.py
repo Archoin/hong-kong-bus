@@ -1430,10 +1430,10 @@ def _build_s3_us_schoolbus(col, mats):
         vb.box(mats["trim"], s * 0.56, y_cab_f + 0.008, 2.38, 1.02, 0.032, 0.72, bevel=0.008, name="S3_WSFrame")
         vb.box(mats["glass_dark"], s * 0.56, y_cab_f + 0.022, 2.38, 0.92, 0.020, 0.62, bevel=0.004, name="S3_WSGlass")
         vb.rod(mats["trim"], (s * 0.36, y_cab_f + 0.038, 2.08), (s * 0.62, y_cab_f + 0.038, 2.60), 0.022, name="S3_Wiper")
-        # Classic side west-coast rectangular mirrors
-        vb.rod(mats["trim"], (s * hw, 2.98, 2.52), (s * (hw + 0.22), 3.04, 2.52), 0.024, name="S3_SideMirTop")
-        vb.rod(mats["trim"], (s * hw, 2.98, 2.06), (s * (hw + 0.22), 3.04, 2.06), 0.024, name="S3_SideMirBot")
-        vb.box(mats["chrome"], s * (hw + 0.23), 3.04, 2.29, 0.068, 0.13, 0.38, bevel=0.010, name="S3_SideMirHead")
+        # Classic side west-coast rectangular mirrors (mounted at front corner clear of cab window)
+        vb.rod(mats["trim"], (s * hw, 3.09, 2.52), (s * (hw + 0.22), 3.12, 2.52), 0.024, name="S3_SideMirTop")
+        vb.rod(mats["trim"], (s * hw, 3.09, 2.06), (s * (hw + 0.22), 3.12, 2.06), 0.024, name="S3_SideMirBot")
+        vb.box(mats["chrome"], s * (hw + 0.23), 3.12, 2.29, 0.068, 0.13, 0.38, bevel=0.010, name="S3_SideMirHead")
     vb.box(mats["trim"], 0.0, y_cab_f + 0.018, 2.38, 0.09, 0.044, 0.74, name="S3_WSDivider")
 
     # 4. Front & Rear Header Brow Warning Lights (red outer + amber inner) & SCHOOL BUS Header Sign
@@ -1452,20 +1452,20 @@ def _build_s3_us_schoolbus(col, mats):
                 bm.free()
                 vb._link(bpy.data.objects.new("S3_WarnLamp", me), lmat)
 
-    # 5. 3 Gloss-Black Horizontal Rub-Rails (lowest breaks cleanly around rear wheel arch [-3.36, -2.14]!) + Bi-Fold Door (-X)
-    door_y0, door_y1 = 1.82, 2.66  # cleanly behind front fender (3.14) and front tire (3.45)!
+    # 5. 3 Gloss-Black Horizontal Rub-Rails (lowest breaks cleanly around rear wheel arch [-3.31, -2.19]!) + Bi-Fold Door (-X)
+    door_y0, door_y1 = 1.76, 2.60  # generous clean B-pillar before cab window [2.72, 3.04] & clear of front fender (3.14)!
     arch_r0, arch_r1 = axles[0] - 0.56, axles[0] + 0.56
     for rz in (0.81, 1.27, 1.69):
         if rz < 1.0:
             vb.box(rub_m, hw + 0.014, (y_body_r + arch_r0) * 0.5, rz, 0.036, arch_r0 - y_body_r, 0.068, bevel=0.008, name="S3_RubOSRear")
-            vb.box(rub_m, hw + 0.014, (arch_r1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - arch_r1, 0.068, bevel=0.008, name="S3_RubOSMid")
+            vb.box(rub_m, hw + 0.014, (arch_r1 + y_cab_f - 0.02) * 0.5, rz, 0.036, (y_cab_f - 0.02) - arch_r1, 0.068, bevel=0.008, name="S3_RubOSMid")
             vb.box(rub_m, -hw - 0.014, (y_body_r + arch_r0) * 0.5, rz, 0.036, arch_r0 - y_body_r, 0.068, bevel=0.008, name="S3_RubNSRear")
             vb.box(rub_m, -hw - 0.014, (arch_r1 + door_y0) * 0.5, rz, 0.036, door_y0 - arch_r1, 0.068, bevel=0.008, name="S3_RubNSMid")
-            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
+            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f - 0.02) * 0.5, rz, 0.036, (y_cab_f - 0.02) - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
         else:
-            vb.box(rub_m, hw + 0.014, (y_body_r + y_cab_f) * 0.5, rz, 0.036, y_cab_f - y_body_r, 0.068, bevel=0.008, name="S3_RubOS")
+            vb.box(rub_m, hw + 0.014, (y_body_r + y_cab_f - 0.02) * 0.5, rz, 0.036, (y_cab_f - 0.02) - y_body_r, 0.068, bevel=0.008, name="S3_RubOS")
             vb.box(rub_m, -hw - 0.014, (y_body_r + door_y0) * 0.5, rz, 0.036, door_y0 - y_body_r, 0.068, bevel=0.008, name="S3_RubNSRear")
-            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f) * 0.5, rz, 0.036, y_cab_f - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
+            vb.box(rub_m, -hw - 0.014, (door_y1 + y_cab_f - 0.02) * 0.5, rz, 0.036, (y_cab_f - 0.02) - door_y1, 0.068, bevel=0.008, name="S3_RubNSFront")
         # Rear rub-rail ties
         vb.box(rub_m, -0.82, y_body_r - 0.012, rz, 0.78, 0.032, 0.068, bevel=0.008, name="S3_RubRearL")
         vb.box(rub_m, 0.82, y_body_r - 0.012, rz, 0.78, 0.032, 0.068, bevel=0.008, name="S3_RubRearR")
@@ -1484,39 +1484,44 @@ def _build_s3_us_schoolbus(col, mats):
             vb.box(mats["trim"], s * (hw + 0.006), wy, 2.41, 0.024, win_step - 0.08, 0.68, bevel=0.006, name="S3_WinFrame")
             vb.box(mats["glass"], s * (hw + 0.016), wy, 2.41, 0.016, win_step - 0.14, 0.60, name="S3_WinGlass")
             vb.box(mats["trim"], s * (hw + 0.024), wy, 2.48, 0.014, win_step - 0.12, 0.026, name="S3_WinSash")
-        # Cab side window beside windscreen
-        cab_wy = 2.86
-        vb.box(mats["trim"], s * (hw + 0.006), cab_wy, 2.41, 0.024, 0.36, 0.68, bevel=0.006, name="S3_CabWinFrame")
-        vb.box(mats["glass"], s * (hw + 0.016), cab_wy, 2.41, 0.016, 0.30, 0.60, name="S3_CabWin")
+        # Cab side window beside windscreen (clean 12 cm B-pillar from door, 11 cm A-pillar from corner)
+        cab_wy = 2.88
+        vb.box(mats["trim"], s * (hw + 0.006), cab_wy, 2.41, 0.024, 0.32, 0.68, bevel=0.006, name="S3_CabWinFrame")
+        vb.box(mats["glass"], s * (hw + 0.016), cab_wy, 2.41, 0.016, 0.26, 0.60, name="S3_CabWin")
     # Extra offside window where nearside door sits
     vb.box(mats["trim"], hw + 0.006, 2.18, 2.41, 0.024, 0.72, 0.68, bevel=0.006, name="S3_ExtraWinFrameOS")
     vb.box(mats["glass"], hw + 0.016, 2.18, 2.41, 0.016, 0.66, 0.60, name="S3_ExtraWinOS")
 
-    # Nearside bi-fold glazed passenger door (y in [1.82, 2.66])
+    # Nearside bi-fold glazed passenger door (top 2.75 aligns cleanly with all side windows; flush bottom sill)
     dcy = (door_y0 + door_y1) * 0.5
     dw = door_y1 - door_y0
-    vb.box(mats["trim"], -hw - 0.008, dcy, 1.66, 0.036, dw, 2.02, bevel=0.008, name="S3_DoorFrame")
+    vb.box(mats["trim"], -hw - 0.008, dcy, 1.685, 0.032, dw, 2.13, bevel=0.008, name="S3_DoorFrame")
+    # Clean horizontal center divider matching top rub-rail line (z=1.69) + slim center bi-fold seam
+    vb.box(mats["trim"], -hw - 0.026, dcy, 1.69, 0.018, dw - 0.04, 0.068, name="S3_DoorMidBar")
+    vb.box(mats["trim"], -hw - 0.026, dcy, 1.685, 0.018, 0.042, 2.08, name="S3_DoorCenterSeam")
+    # Lower aluminum anti-slip step threshold lip flush with body bottom (z=0.62)
+    vb.box(mats["chrome"], -hw - 0.020, dcy, 0.64, 0.028, dw - 0.04, 0.04, name="S3_DoorThreshold")
     for sl in (-1, 1):
         ly = dcy + sl * (dw * 0.24)
-        vb.box(mats["glass"], -hw - 0.022, ly, 2.08, 0.016, dw * 0.38, 0.94, name="S3_DoorGlassTop")
-        vb.box(mats["glass"], -hw - 0.022, ly, 1.12, 0.016, dw * 0.38, 0.68, name="S3_DoorGlassBot")
+        vb.box(mats["glass"], -hw - 0.020, ly, 2.21, 0.016, dw * 0.38, 0.96, name="S3_DoorGlassTop")
+        vb.box(mats["glass"], -hw - 0.020, ly, 1.22, 0.016, dw * 0.38, 0.80, name="S3_DoorGlassBot")
 
-    # 6. Folding Red Octagonal STOP Sign Arm deployed perpendicular on left (-X) cab panel
-    # Non-blooming opaque red core + backface culling prevent back decal bleed and night neon halo
+    # 6. Folding Red Octagonal STOP Sign Arm deployed perpendicular on offside (+X) driver/traffic side
+    # Moving STOP arm opposite the nearside (-X) boarding door matches HK RHD traffic & clears door clutter!
     stop_m.use_backface_culling = True
-    vb.box(mats["trim"], -hw - 0.030, 2.86, 1.56, 0.06, 0.14, 0.18, bevel=0.008, name="S3_StopHinge")
-    vb.rod(mats["trim"], (-hw - 0.04, 2.86, 1.56), (-hw - 0.26, 2.86, 1.56), 0.026, name="S3_StopArm")
+    vb.box(mats["trim"], hw + 0.030, 2.86, 1.56, 0.06, 0.14, 0.18, bevel=0.008, name="S3_StopHinge")
+    vb.rod(mats["trim"], (hw + 0.04, 2.86, 1.56), (hw + 0.26, 2.86, 1.56), 0.026, name="S3_StopArm")
     bm_oct = bmesh.new()
     bmesh.ops.create_cone(bm_oct, cap_ends=True, cap_tris=False, segments=8, radius1=0.195, radius2=0.195, depth=0.018)
     bmesh.ops.rotate(bm_oct, matrix=Matrix.Rotation(math.pi / 8.0, 3, "Z"), verts=bm_oct.verts)
     bmesh.ops.rotate(bm_oct, matrix=Matrix.Rotation(math.pi / 2.0, 3, "X"), verts=bm_oct.verts)
-    bmesh.ops.translate(bm_oct, vec=(-hw - 0.26, 2.86, 1.56), verts=bm_oct.verts)
+    bmesh.ops.translate(bm_oct, vec=(hw + 0.26, 2.86, 1.56), verts=bm_oct.verts)
     me_oct = bpy.data.meshes.new("S3_StopCore")
     bm_oct.to_mesh(me_oct)
     bm_oct.free()
     vb._link(bpy.data.objects.new("S3_StopCore", me_oct), stop_red_m)
-    vb.decal(stop_m, (-hw - 0.26, 2.874, 1.56), "+Y", 0.42, 0.42, name="S3_StopDecalF")
-    vb.decal(stop_m, (-hw - 0.26, 2.846, 1.56), "-Y", 0.42, 0.42, name="S3_StopDecalR")
+    vb.decal(stop_m, (hw + 0.26, 2.874, 1.56), "+Y", 0.42, 0.42, name="S3_StopDecalF")
+    vb.decal(stop_m, (hw + 0.26, 2.846, 1.56), "-Y", 0.42, 0.42, name="S3_StopDecalR")
 
     # 7. Rear Emergency Exit Door, Twin Red Brake Lamps & License Plates
     vb.box(mats["trim"], 0.0, y_body_r - 0.006, 1.58, 0.86, 0.018, 1.88, name="S3_EmDoorSeam")
