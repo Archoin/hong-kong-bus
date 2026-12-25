@@ -367,9 +367,19 @@ class VehicleBuilder:
 
     def conformal_side_strip(self, mat, profile, side, y0, y1, z_bot, z_top, x_off=0.006,
                              inset=0.014, z_mids=(), bevel=0.0, name="SideStrip"):
-        """Build a watertight conformal strip hugging one side (side=-1 or +1) of a HullProfile."""
+        """Build a watertight conformal strip hugging one side (side=-1 or +1) of a HullProfile.
+
+        Automatically samples all interior Z breakpoints of the HullProfile inside (z_bot, z_top)
+        so strips never cut linearly through lower rocker or shoulder chamfers.
+        """
         ys = profile.y_samples(y0, y1)
-        zs = [z_bot] + [zm for zm in z_mids if z_bot + 1e-4 < zm < z_top - 1e-4] + [z_top]
+        auto_z = []
+        for _, pts in profile.stations:
+            for _, pz in pts[1:-1]:
+                if z_bot + 1e-4 < pz < z_top - 1e-4:
+                    auto_z.append(pz)
+        merged_z = sorted(set([round(z, 5) for z in list(z_mids) + auto_z if z_bot + 1e-4 < z < z_top - 1e-4]))
+        zs = [z_bot] + merged_z + [z_top]
         bm = bmesh.new()
         rings = []
         for y in ys:
@@ -394,6 +404,31 @@ class VehicleBuilder:
         bm.free()
         obj = bpy.data.objects.new(name, me)
         return self._link(obj, mat, bevel=bevel)
+
+    def profile_strip(self, mat, side, y0, y1, xz_pts, x_off=0.008, inset=0.014, name="ProfileStrip"):
+        """Build ONE continuous watertight multi-segment panel from explicit (x, z) side profile points."""
+        bm = bmesh.new()
+        rings = []
+        for y in (y0, y1):
+            ring = []
+            for x, z in xz_pts:
+                ring.append(bm.verts.new((side * (x + x_off), y, z)))
+            for x, z in reversed(xz_pts):
+                ring.append(bm.verts.new((side * max(0.0, x - inset), y, z)))
+            rings.append(ring)
+        n = len(rings[0])
+        r0, r1 = rings[0], rings[1]
+        for j in range(n):
+            jn = (j + 1) % n
+            bm.faces.new((r0[j], r0[jn], r1[jn], r1[j]))
+        bm.faces.new(list(reversed(r0)))
+        bm.faces.new(r1)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        obj = bpy.data.objects.new(name, me)
+        return self._link(obj, mat)
 
     def surface_panel(self, mat, p00, p10, p11, p01, proud=0.005, thickness=0.012, bevel=0.0, name="SurfacePanel"):
         """Place a watertight thin solid panel flush on the plane of quad (p00, p10, p11, p01)."""
@@ -554,7 +589,7 @@ def build_minibus(col, variant, mats):
         body_m = make_mat("M2_Cream", "#f4dc94", rough=0.20, coat=0.92)
         roof_m = make_mat("M2_Red", "#cc222a", rough=0.18, coat=0.92)
         bumper_m = mats["chrome"]
-        dest_m = make_decal_mat("M2_Dest", DECALS / "dest_m2.png", emit_day=0.65, emit_night=3.0, fallback_hex="#f4f0e0")
+        dest_m = make_decal_mat("M2_Dest", DECALS / "dest_m2.png", emit_day=0.35, emit_night=1.35, fallback_hex="#f4f0e0")
         cant_m = make_decal_mat("M2_Cant", DECALS / "cantrail_red.png", fallback_hex="#cc222a", alpha=True)
         fare_m = make_decal_mat("M2_Fare", DECALS / "fare_m2.png", emit_day=0.15, emit_night=1.1, fallback_hex="#f4ecc8")
         pf_m = make_decal_mat("M2_PF", DECALS / "plate_m2_f.png", fallback_hex="#f0f0e8")
@@ -579,35 +614,34 @@ def build_minibus(col, variant, mats):
     hl = L / 2.0
     z0 = 0.36 if variant != "m3" else 0.30
     h_cant = H_roof - (0.34 if variant == "m2" else 0.30)
-    nose_rake = 0.30 if variant == "m3" else (0.18 if variant == "m2" else 0.16)
-    rear_rake = 0.06
+    nose_rake = 0.28 if variant == "m3" else (0.17 if variant == "m2" else 0.15)
+    rear_rake = 0.05
 
-    # Shared side-flank straight span (exact match across LowerHull, UpperCab, RoofCap!)
-    y_back_st = -hl + 0.18
-    y_front_st = hl - 0.36
-    hw_belt_f = hw * 0.91
-    hw_belt_r = hw * 0.95
-    hw_cant = hw * 0.91
-    hw_cant_f = hw * 0.85
-    hw_cant_r = hw * 0.88
+    # Tight automotive corner curves so A-pillars & D-pillars stay slim (~11 cm) with clear driver mirror sightlines!
+    y_back_st = -hl + 0.11
+    y_front_st = hl - 0.09
     roof_front = hl - nose_rake
     roof_rear = -hl + rear_rake
+    y_roof_f_in = roof_front - 0.09
+    hw_belt_f = hw * 0.955
+    hw_belt_r = hw * 0.96
+    hw_cant = hw * 0.91
+    hw_cant_f = hw * 0.885
+    hw_cant_r = hw * 0.89
 
     # 1. Lower Hull (z0 -> H_belt)
     lower_stations = [
         (-hl, [(0.0, z0 + 0.05), (hw * 0.93, z0 + 0.05), (hw_belt_r, z0 + 0.26), (hw_belt_r, H_belt), (0.0, H_belt)]),
         (y_back_st, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
         (y_front_st, [(0.0, z0), (hw * 0.97, z0), (hw, z0 + 0.26), (hw, H_belt), (0.0, H_belt)]),
-        (hl - 0.08, [(0.0, z0 + 0.02), (hw * 0.93, z0 + 0.02), (hw * 0.96, z0 + 0.28), (hw * 0.95, H_belt), (0.0, H_belt)]),
-        (hl, [(0.0, z0 + 0.06), (hw * 0.88, z0 + 0.06), (hw_belt_f, z0 + 0.30), (hw_belt_f, H_belt), (0.0, H_belt)]),
+        (hl - 0.04, [(0.0, z0 + 0.02), (hw * 0.95, z0 + 0.02), (hw * 0.985, z0 + 0.28), (hw * 0.985, H_belt), (0.0, H_belt)]),
+        (hl, [(0.0, z0 + 0.06), (hw * 0.91, z0 + 0.06), (hw_belt_f, z0 + 0.30), (hw_belt_f, H_belt), (0.0, H_belt)]),
     ]
     lower_prof = HullProfile(lower_stations)
-    vb.loft(body_m, lower_stations, bevel=0.045 if variant == "m2" else 0.030, name="LowerHull")
+    vb.loft(body_m, lower_stations, bevel=0.040 if variant == "m2" else 0.028, name="LowerHull")
 
     # 2. Unified Upper Cabin Body Shell (H_belt -> h_cant, EXACT shared edge coordinates at H_belt & h_cant!)
-    # Built as a single 2-ring frustum/extrusion so A/D pillars and cantrail meet LowerHull & RoofCap with zero step!
     bm = bmesh.new()
-    # Bottom ring at H_belt (matches LowerHull top cleanly: rear -> front along right, then front -> rear along left)
     u_bot_pts = [
         (hw_belt_r, -hl, H_belt - 0.005),
         (hw, y_back_st, H_belt - 0.005),
@@ -621,10 +655,10 @@ def build_minibus(col, variant, mats):
     u_top_pts = [
         (hw_cant_r, roof_rear, h_cant + 0.005),
         (hw_cant, y_back_st, h_cant + 0.005),
-        (hw_cant, y_front_st - nose_rake * 0.45, h_cant + 0.005),
+        (hw_cant, y_roof_f_in, h_cant + 0.005),
         (hw_cant_f, roof_front, h_cant + 0.005),
         (-hw_cant_f, roof_front, h_cant + 0.005),
-        (-hw_cant, y_front_st - nose_rake * 0.45, h_cant + 0.005),
+        (-hw_cant, y_roof_f_in, h_cant + 0.005),
         (-hw_cant, y_back_st, h_cant + 0.005),
         (-hw_cant_r, roof_rear, h_cant + 0.005),
     ]
@@ -639,10 +673,9 @@ def build_minibus(col, variant, mats):
     me = bpy.data.meshes.new("UpperCabShell")
     bm.to_mesh(me)
     bm.free()
-    vb._link(bpy.data.objects.new("UpperCabShell", me), body_m, bevel=0.022 if variant != "m2" else 0.032)
+    vb._link(bpy.data.objects.new("UpperCabShell", me), body_m, bevel=0.020 if variant != "m2" else 0.028)
 
     # 3. Seamless Roof Cap starting at the EXACT top ring of UpperCabShell (h_cant -> H_roof!)
-    y_roof_f_in = y_front_st - nose_rake * 0.45
     hw_crown = hw * 0.62
     hw_cant_mid = hw * 0.85
     roof_stations = [
@@ -651,71 +684,72 @@ def build_minibus(col, variant, mats):
         (y_roof_f_in, [(0.0, h_cant), (hw_cant, h_cant), (hw_cant_mid, H_roof - 0.06), (hw_crown, H_roof), (0.0, H_roof)]),
         (roof_front, [(0.0, h_cant), (hw_cant_f, h_cant), (hw_cant_f * 0.92, H_roof - 0.08), (hw_crown * 0.80, H_roof - 0.02), (0.0, H_roof - 0.015)]),
     ]
-    vb.loft(roof_m, roof_stations, bevel=0.035 if variant != "m2" else 0.048, name="RoofCap")
+    vb.loft(roof_m, roof_stations, bevel=0.032 if variant != "m2" else 0.044, name="RoofCap")
 
-    # 4. Exact Conformal Windscreen, Rear Window & Side Glazing directly on UpperCabShell faces!
-    # Front windscreen quad (viewer looking at +Y face: left is +X, right is -X)
+    # 4. Exact Conformal Windscreen (wide -> slim ~11 cm A-pillars!), Rear Window & Raked-Front Side Glazing!
     f_bl = Vector((hw_belt_f, hl, H_belt))
     f_br = Vector((-hw_belt_f, hl, H_belt))
     f_tr = Vector((-hw_cant_f, roof_front, h_cant))
     f_tl = Vector((hw_cant_f, roof_front, h_cant))
-    vb.face_inset_panel(mats["glass_dark"], f_bl, f_br, f_tr, f_tl, 0.065, 0.935, 0.03, 0.95, proud=0.006, thickness=0.014, bevel=0.004, name="FrontWindscreen")
+    vb.face_inset_panel(mats["glass_dark"], f_bl, f_br, f_tr, f_tl, 0.028, 0.972, 0.03, 0.95, proud=0.006, thickness=0.014, bevel=0.004, name="FrontWindscreen")
 
-    # Rear window quad (viewer looking at -Y face: left is -X, right is +X)
     r_bl = Vector((-hw_belt_r, -hl, H_belt))
     r_br = Vector((hw_belt_r, -hl, H_belt))
     r_tr = Vector((hw_cant_r, roof_rear, h_cant))
     r_tl = Vector((-hw_cant_r, roof_rear, h_cant))
-    vb.face_inset_panel(mats["glass"], r_bl, r_br, r_tr, r_tl, 0.075, 0.925, 0.04, 0.93, proud=0.006, thickness=0.014, bevel=0.004, name="RearWindow")
+    vb.face_inset_panel(mats["glass"], r_bl, r_br, r_tr, r_tl, 0.055, 0.945, 0.04, 0.93, proud=0.006, thickness=0.014, bevel=0.004, name="RearWindow")
 
-    # Helper to evaluate exact side tumblehome X(z) on straight flank
+    # Exact side tumblehome X(z) & raked front A-pillar edge Y_front(z) on straight side flank
     def side_x(z):
         t = max(0.0, min(1.0, (z - H_belt) / (h_cant - H_belt)))
         return hw + (hw_cant - hw) * t
 
-    # Nearside bi-fold door Y bounds (aligned cleanly between front & rear wheels)
+    def side_y_front(z):
+        t = max(0.0, min(1.0, (z - H_belt) / (h_cant - H_belt)))
+        return (y_front_st + (y_roof_f_in - y_front_st) * t) - 0.015
+
     door_y = 0.72 if variant != "m2" else 0.54
     door_w = 0.96
     door_y0 = door_y - door_w * 0.5
     door_y1 = door_y + door_w * 0.5
-    y_side_r = y_back_st + 0.06
-    y_side_f = y_roof_f_in - 0.06
-    # Front corner angled side glass (connects neatly to front taper)
-    # Build main straight side window bands on both sides
+    y_side_r = y_back_st + 0.03
+
     for s in (-1, 1):
-        # Define full straight side glass face (viewer looking from outside: BL -> BR -> TR -> TL)
+        # Supports optional raked front edge (yb_bot, yb_top) so front glass runs parallel to slim A-pillar!
         if s < 0:
-            # Nearside (-X): viewer left is +Y (front), viewer right is -Y (rear)
-            def mk_side_quad(ya, yb, za, zb):
-                return (Vector((-side_x(za), yb, za)), Vector((-side_x(za), ya, za)),
-                        Vector((-side_x(zb), ya, zb)), Vector((-side_x(zb), yb, zb)))
+            def mk_side_quad(ya, yb_bot, za, zb, yb_top=None):
+                ybt = yb_bot if yb_top is None else yb_top
+                return (Vector((-side_x(za), yb_bot, za)), Vector((-side_x(za), ya, za)),
+                        Vector((-side_x(zb), ya, zb)), Vector((-side_x(zb), ybt, zb)))
         else:
-            # Offside (+X): viewer left is -Y (rear), viewer right is +Y (front)
-            def mk_side_quad(ya, yb, za, zb):
-                return (Vector((side_x(za), ya, za)), Vector((side_x(za), yb, za)),
-                        Vector((side_x(zb), yb, zb)), Vector((side_x(zb), ya, zb)))
+            def mk_side_quad(ya, yb_bot, za, zb, yb_top=None):
+                ybt = yb_bot if yb_top is None else yb_top
+                return (Vector((side_x(za), ya, za)), Vector((side_x(za), yb_bot, za)),
+                        Vector((side_x(zb), ybt, zb)), Vector((side_x(zb), ya, zb)))
 
         z_gl_bot = H_belt + 0.03
         z_gl_top = h_cant - 0.04
         z_trans = H_belt + (h_cant - H_belt) * 0.68
+        yf_bot = side_y_front(z_gl_bot)
+        yf_top = side_y_front(z_gl_top)
+        yf_tr_b = side_y_front(z_trans - 0.014)
+        yf_tr_t = side_y_front(z_trans + 0.014)
 
         if s > 0:
-            # Offside (+X): continuous unbroken glazing band with evenly spaced mullions
+            # Offside (+X): full length up to slim raked A-pillar so driver has clear mirror sightline!
             n_bays = 5 if variant != "m2" else 4
-            vb.surface_panel(mats["glass"], *mk_side_quad(y_side_r, y_side_f, z_gl_bot, z_gl_top),
+            vb.surface_panel(mats["glass"], *mk_side_quad(y_side_r, yf_bot, z_gl_bot, z_gl_top, yb_top=yf_top),
                              proud=0.006, thickness=0.014, name="OffsideGlass")
             for i in range(1, n_bays):
-                yp = y_side_r + (y_side_f - y_side_r) * i / n_bays
+                yp = y_side_r + (yf_top - y_side_r) * i / n_bays
                 vb.surface_panel(mats["trim"], *mk_side_quad(yp - 0.022, yp + 0.022, z_gl_bot - 0.01, z_gl_top + 0.01),
                                  proud=0.011, thickness=0.012, name="OffsideMullion")
-            # Horizontal sliding-window transom bar flush on sloped glass
-            vb.surface_panel(mats["trim"], *mk_side_quad(y_side_r, y_side_f, z_trans - 0.014, z_trans + 0.014),
+            vb.surface_panel(mats["trim"], *mk_side_quad(y_side_r, yf_tr_b, z_trans - 0.014, z_trans + 0.014, yb_top=yf_tr_t),
                              proud=0.010, thickness=0.010, name="OffsideTransom")
         else:
-            # Nearside (-X): split cleanly around the passenger door!
-            # Rear section (behind door)
+            # Nearside (-X): rear windows behind door + wide front passenger window up to slim raked A-pillar!
             n_rear = 3 if variant != "m2" else 2
-            rear_end = door_y0 - 0.05
+            rear_end = door_y0 - 0.045
             vb.surface_panel(mats["glass"], *mk_side_quad(y_side_r, rear_end, z_gl_bot, z_gl_top),
                              proud=0.006, thickness=0.014, name="NearsideGlassRear")
             for i in range(1, n_rear):
@@ -725,14 +759,17 @@ def build_minibus(col, variant, mats):
             vb.surface_panel(mats["trim"], *mk_side_quad(y_side_r, rear_end, z_trans - 0.014, z_trans + 0.014),
                              proud=0.010, thickness=0.010, name="NearsideTransomRear")
 
-            # Front passenger window (ahead of door)
-            front_start = door_y1 + 0.05
-            vb.surface_panel(mats["glass"], *mk_side_quad(front_start, y_side_f, z_gl_bot, z_gl_top),
+            front_start = door_y1 + 0.045
+            vb.surface_panel(mats["glass"], *mk_side_quad(front_start, yf_bot, z_gl_bot, z_gl_top, yb_top=yf_top),
                              proud=0.006, thickness=0.014, name="NearsideGlassFront")
-            vb.surface_panel(mats["trim"], *mk_side_quad(front_start, y_side_f, z_trans - 0.014, z_trans + 0.014),
+            # Vertical cab divider behind front passenger seat + horizontal transom bar
+            yp_cab = (front_start + yf_top) * 0.5
+            vb.surface_panel(mats["trim"], *mk_side_quad(yp_cab - 0.022, yp_cab + 0.022, z_gl_bot - 0.01, z_gl_top + 0.01),
+                             proud=0.011, thickness=0.012, name="NearsideCabMullion")
+            vb.surface_panel(mats["trim"], *mk_side_quad(front_start, yf_tr_b, z_trans - 0.014, z_trans + 0.014, yb_top=yf_tr_t),
                              proud=0.010, thickness=0.010, name="NearsideTransomFront")
 
-        # 5. Conformal Sloped Cantrail Text directly on the sloped flank of RoofCap (ZERO floating board!)
+        # 5. Conformal Sloped Cantrail Text directly on the sloped flank of RoofCap
         cant_ya = y_back_st + 0.25
         cant_yb = y_roof_f_in - 0.20
         z_c0 = h_cant + 0.035
@@ -747,25 +784,32 @@ def build_minibus(col, variant, mats):
                      Vector((x_c1, cant_yb, z_c1)), Vector((x_c1, cant_ya, z_c1)))
         vb.surface_decal(cant_m, *c_pts, proud=0.006, name="CantrailText")
 
-    # 6. Conformal Bi-Fold Nearside Door (vertical lower + exact-tumblehome sloped upper!)
-    vb.conformal_side_strip(body_m, lower_prof, -1, door_y0, door_y1, z0 + 0.04, H_belt, x_off=0.010, inset=0.016, name="DoorLower")
-    # Dark door surround outline at bottom/sides
-    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y0 - 0.018, door_y0, z0 + 0.04, H_belt, x_off=0.012, inset=0.010, name="DoorEdgeR")
-    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y1, door_y1 + 0.018, z0 + 0.04, H_belt, x_off=0.012, inset=0.010, name="DoorEdgeF")
-    vb.conformal_side_strip(mats["trim"], lower_prof, -1, door_y - 0.014, door_y + 0.014, z0 + 0.05, H_belt, x_off=0.014, inset=0.008, name="DoorSeamLow")
-
-    # Upper sloped door frame & twin tall bi-fold panes matching exact cabin tumblehome!
-    def ns_door_quad(ya, yb, za, zb):
-        return (Vector((-side_x(za), yb, za)), Vector((-side_x(za), ya, za)),
-                Vector((-side_x(zb), ya, zb)), Vector((-side_x(zb), yb, zb)))
-    vb.surface_panel(body_m, *ns_door_quad(door_y0, door_y1, H_belt, h_cant - 0.03), proud=0.010, thickness=0.016, name="DoorUpperFrame")
-    for ly0, ly1 in ((door_y0 + 0.06, door_y - 0.025), (door_y + 0.025, door_y1 - 0.06)):
-        vb.surface_panel(mats["glass"], *ns_door_quad(ly0, ly1, H_belt + 0.05, h_cant - 0.08), proud=0.014, thickness=0.010, name="DoorGlassLeaf")
-    vb.surface_panel(mats["trim"], *ns_door_quad(door_y - 0.014, door_y + 0.014, H_belt, h_cant - 0.035), proud=0.016, thickness=0.008, name="DoorSeamHi")
-    # Grab rail neatly mounted on lower nearside door leaf
-    vb.conformal_side_strip(mats["rail_yellow"], lower_prof, -1, door_y - 0.14, door_y - 0.11, H_belt - 0.42, H_belt - 0.06, x_off=0.022, inset=0.010, name="DoorGrab")
-    # Flush recessed door step
-    vb.box(mats["trim"], -hw + 0.01, door_y, z0 + 0.02, 0.10, door_w + 0.04, 0.07, bevel=0.01, name="DoorStep")
+    # 6. Unified Continuous Conformal Bi-Fold Nearside Door (ZERO penetrating triangles, NO external yellow bar!)
+    # Follows the EXACT 4-point cross-section: step top -> rocker crease (z0+0.26) -> beltline -> upper tumblehome!
+    z_door_bot = z0 + 0.055
+    z_door_rock = z0 + 0.26
+    z_door_top = h_cant - 0.03
+    door_prof_pts = [
+        (lower_prof.x_at(door_y, z_door_bot), z_door_bot),
+        (hw, z_door_rock),
+        (hw, H_belt),
+        (side_x(z_door_top), z_door_top),
+    ]
+    # Single continuous cream/ivory door panel from step to header (zero seam/kink at H_belt!)
+    vb.profile_strip(body_m, -1, door_y0, door_y1, door_prof_pts, x_off=0.009, inset=0.016, name="DoorPanel")
+    # Continuous full-height dark rubber perimeter edges (rear, front, top) + center bi-fold seam!
+    vb.profile_strip(mats["trim"], -1, door_y0 - 0.016, door_y0, door_prof_pts, x_off=0.012, inset=0.012, name="DoorEdgeR")
+    vb.profile_strip(mats["trim"], -1, door_y1, door_y1 + 0.016, door_prof_pts, x_off=0.012, inset=0.012, name="DoorEdgeF")
+    vb.profile_strip(mats["trim"], -1, door_y0 - 0.016, door_y1 + 0.016,
+                     [(side_x(z_door_top - 0.016), z_door_top - 0.016), (side_x(z_door_top), z_door_top)],
+                     x_off=0.012, inset=0.012, name="DoorEdgeTop")
+    vb.profile_strip(mats["trim"], -1, door_y - 0.013, door_y + 0.013, door_prof_pts, x_off=0.014, inset=0.010, name="DoorSeam")
+    # Twin tall upper bi-fold glass panes cleanly proud of DoorPanel and flush with the center seam
+    door_glass_pts = [(side_x(H_belt + 0.05), H_belt + 0.05), (side_x(z_door_top - 0.05), z_door_top - 0.05)]
+    for ly0, ly1 in ((door_y0 + 0.055, door_y - 0.024), (door_y + 0.024, door_y1 - 0.055)):
+        vb.profile_strip(mats["glass"], -1, ly0, ly1, door_glass_pts, x_off=0.013, inset=0.010, name="DoorGlassLeaf")
+    # Flush recessed door step meeting DoorPanel cleanly at z_door_bot
+    vb.box(mats["trim"], -hw + 0.02, door_y, z0 + 0.02, 0.09, door_w + 0.04, 0.07, bevel=0.008, name="DoorStep")
 
     # 7. Conformal Waist Band & Livery Stripes (ZERO overhanging corners, cleanly interrupted at door & kerb-view!)
     wb_bot, wb_top = H_belt - 0.12, H_belt - 0.02
@@ -886,10 +930,17 @@ def build_minibus(col, variant, mats):
         p_w1 = bilerp(f_bl, f_br, f_tr, f_tl, u1, 0.34)
         vb.rod(mats["trim"], p_w0 + fn_win * 0.015, p_w1 + fn_win * 0.015, 0.022, name="Wiper")
     for s in (-1, 1):
-        my = y_front_st + 0.04
-        vb.rod(mats["trim"], (s * side_x(H_belt + 0.28), my, H_belt + 0.28), (s * (hw + 0.18), my + 0.14, H_belt + 0.26), 0.024, name="MirrorArmTop")
-        vb.rod(mats["trim"], (s * side_x(H_belt + 0.04), my, H_belt + 0.04), (s * (hw + 0.18), my + 0.14, H_belt + 0.06), 0.024, name="MirrorArmBot")
-        vb.box(mats["trim"], s * (hw + 0.19), my + 0.14, H_belt + 0.16, 0.065, 0.12, 0.26, bevel=0.018, name="WingMirror")
+        # Mount wing mirrors with clean horizontal C-brackets anchored squarely on the slim A-pillar
+        z_mt = H_belt + 0.28
+        z_mb = H_belt + 0.11
+        my_top = side_y_front(z_mt) + 0.048
+        my_bot = side_y_front(z_mb) + 0.048
+        mx_top = side_x(z_mt) - 0.015
+        mx_bot = side_x(z_mb) - 0.015
+        mir_y = hl + 0.02
+        vb.rod(mats["trim"], (s * mx_top, my_top, z_mt), (s * (hw + 0.16), mir_y, z_mt), 0.020, name="MirrorArmTop")
+        vb.rod(mats["trim"], (s * mx_bot, my_bot, z_mb), (s * (hw + 0.16), mir_y, z_mb), 0.020, name="MirrorArmBot")
+        vb.box(mats["trim"], s * (hw + 0.17), mir_y, (z_mt + z_mb) * 0.5, 0.062, 0.11, 0.26, bevel=0.018, name="WingMirror")
 
     # Conformal fare card flush on nearside lower windscreen (100% clear of wipers!)
     vb.face_decal(fare_m, f_bl, f_br, f_tr, f_tl, 0.69, 0.91, 0.07, 0.31, proud=0.012, name="FareCard")
@@ -960,21 +1011,21 @@ def build_double_decker(col, variant, mats):
     z_hi_bot, z_hi_top = 2.88, H - 0.40  # ~3.96 on 4.36m bus, strictly below roof chamfer!
     z_belt_c = (z_lo_top + z_hi_bot) * 0.5  # 2.54m exact centerline!
     z_crown_b = H - 0.36
-    hw_front = hw * 0.92
+    hw_front = hw * 0.94
     hw_rear = hw * 0.96
 
-    # 1. Clean 5-Station Bus Hull with Shared Straight Side Flanks & Gentle Tapered Corners
+    # 1. Clean 5-Station Bus Hull with Tight Front Corners (slim ~17 cm A-pillars for clear driver mirror sightline!)
     y_st_r = -hl + 0.22
-    y_st_f = hl - 0.32
+    y_st_f = hl - 0.16
     hull_stations = [
         (-hl, [(0.0, z0 + 0.06), (hw * 0.93, z0 + 0.06), (hw_rear, z0 + 0.34), (hw_rear, z_crown_b), (hw * 0.86, H - 0.05), (0.0, H - 0.03)]),
         (y_st_r, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.34), (hw, z_crown_b), (hw * 0.90, H - 0.02), (0.0, H)]),
         (y_st_f, [(0.0, z0), (hw * 0.98, z0), (hw, z0 + 0.34), (hw, z_crown_b), (hw * 0.90, H - 0.02), (0.0, H)]),
-        (hl - 0.06, [(0.0, z0 + 0.02), (hw * 0.95, z0 + 0.02), (hw * 0.97, z0 + 0.34), (hw * 0.96, z_crown_b), (hw * 0.86, H - 0.06), (0.0, H - 0.04)]),
-        (hl, [(0.0, z0 + 0.08), (hw * 0.89, z0 + 0.08), (hw_front, z0 + 0.36), (hw_front, z_crown_b), (hw * 0.80, H - 0.10), (0.0, H - 0.07)]),
+        (hl - 0.05, [(0.0, z0 + 0.02), (hw * 0.95, z0 + 0.02), (hw * 0.98, z0 + 0.34), (hw * 0.97, z_crown_b), (hw * 0.87, H - 0.06), (0.0, H - 0.04)]),
+        (hl, [(0.0, z0 + 0.08), (hw * 0.91, z0 + 0.08), (hw_front, z0 + 0.36), (hw_front, z_crown_b), (hw * 0.82, H - 0.10), (0.0, H - 0.07)]),
     ]
     hull_prof = HullProfile(hull_stations)
-    vb.loft(body_m, hull_stations, bevel=0.035, name="BusHull")
+    vb.loft(body_m, hull_stations, bevel=0.032, name="BusHull")
 
     # 2. Roof Cap + Rooftop A/C Pod (zero overlap with B3 skylight!)
     vb.box(roof_m, 0, -0.05, H - 0.025, W * 0.84, L - 0.56, 0.09, bevel=0.035, name="RoofCap")
@@ -989,8 +1040,8 @@ def build_double_decker(col, variant, mats):
 
     # 3. Unified Window Mullion Bay Grid (ALL doors, mullions, livery splits, LEDs, and ads snap to bay_ys!)
     n_win = 8 if L > 11.1 else 7
-    y_win_r = y_st_r + 0.08
-    y_win_f = y_st_f - 0.06
+    y_win_r = y_st_r + 0.06
+    y_win_f = y_st_f - 0.02
     bay_ys = [y_win_r + (y_win_f - y_win_r) * i / n_win for i in range(n_win + 1)]
     bay_w = bay_ys[1] - bay_ys[0]
 
@@ -1079,10 +1130,10 @@ def build_double_decker(col, variant, mats):
                         vb.conformal_side_strip(mats["trim"], hull_prof, s, wy - 0.036, wy + 0.036, z_lo_bot - 0.01, z_lo_top + 0.01, x_off=0.015, name="LowerMullionNS")
 
     # 6. Flush Front Visor Mask (strictly inside flat nose face & aligned DEAD LEVEL with side deck datums!)
-    visor_w = hw_front * 1.84  # strictly inside 2 * hw_front -> clean uniform painted A-pillars!
+    visor_w = hw_front * 1.90  # strictly inside 2 * hw_front -> clean slim painted A-pillars!
     vb.box(visor_m, 0, hl - 0.01, (z_lo_bot + z_hi_top) * 0.5, visor_w, 0.045, z_hi_top - z_lo_bot + 0.04, bevel=0.018, name="FrontVisorFrame")
-    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_hi_bot + z_hi_top) * 0.5, visor_w - 0.12, 0.025, z_hi_top - z_hi_bot - 0.02, bevel=0.008, name="UpperWindscreen")
-    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_lo_bot + z_lo_top) * 0.5, visor_w - 0.12, 0.025, z_lo_top - z_lo_bot - 0.02, bevel=0.008, name="LowerWindscreen")
+    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_hi_bot + z_hi_top) * 0.5, visor_w - 0.10, 0.025, z_hi_top - z_hi_bot - 0.02, bevel=0.008, name="UpperWindscreen")
+    vb.box(mats["glass_dark"], 0, hl + 0.014, (z_lo_bot + z_lo_top) * 0.5, visor_w - 0.10, 0.025, z_lo_top - z_lo_bot - 0.02, bevel=0.008, name="LowerWindscreen")
     vb.decal(led_m, (0, hl + 0.028, z_belt_c), "+Y", visor_w - 0.16, 0.36, name="FrontLED")
 
     # Nearside Side LED aligned to exact beltline center z_belt_c inside side_led_idx bay!
@@ -1174,7 +1225,7 @@ def build_double_decker(col, variant, mats):
         vb.rod(mats["trim"], (wx, hl + 0.035, z_lo_bot + 0.08), (wx - 0.22, hl + 0.035, z_lo_bot + 0.68), 0.026, name="Wiper")
     for s in (-1, 1):
         arm_z = 2.48 if s < 0 else 2.26
-        vb.rod(mats["trim"], (s * hw_front * 0.98, hl - 0.10, arm_z), (s * (hw + 0.22), hl + 0.18, arm_z - 0.04), 0.038, name="BusMirrorArm")
+        vb.rod(mats["trim"], (s * hw_front * 0.97, hl - 0.06, arm_z), (s * (hw + 0.22), hl + 0.18, arm_z - 0.04), 0.038, name="BusMirrorArm")
         vb.box(mats["trim"], s * (hw + 0.24), hl + 0.18, arm_z - 0.22, 0.095, 0.18, 0.44, bevel=0.022, name="BusMirror")
 
     vb.box(mats["wheel_well"], 0, 0, z0 - 0.04, W * 0.82, L - 0.65, 0.18, name="Chassis")
@@ -1192,10 +1243,10 @@ def build_taxi(col, variant, mats):
 
     red_m = make_mat(f"{variant}_Red", "#c21b22" if variant != "t3" else "#d0222a", rough=0.20, coat=0.92)
     silver_m = mats["silver_roof"]
-    roof_f_m = make_decal_mat("Taxi_RoofF", DECALS / "taxi_roof_front.png", emit_day=0.70, emit_night=3.2, fallback_hex="#f8f6f0")
-    roof_s_m = make_decal_mat("Taxi_RoofS", DECALS / "taxi_roof_side.png", emit_day=0.60, emit_night=2.8, fallback_hex="#f8f6f0")
+    roof_f_m = make_decal_mat("Taxi_RoofF", DECALS / "taxi_roof_front.png", emit_day=0.35, emit_night=1.55, fallback_hex="#f8f6f0")
+    roof_s_m = make_decal_mat("Taxi_RoofS", DECALS / "taxi_roof_side.png", emit_day=0.30, emit_night=1.40, fallback_hex="#f8f6f0")
     door_m = make_decal_mat("Taxi_Door", DECALS / "taxi_door.png", rough=0.22, fallback_hex="#c21b22", alpha=True)
-    hire_m = make_decal_mat("Taxi_Hire", DECALS / "taxi_for_hire.png", emit_day=0.55, emit_night=3.4, fallback_hex="#d81c20")
+    hire_m = make_decal_mat("Taxi_Hire", DECALS / "taxi_for_hire.png", emit_day=0.40, emit_night=1.90, fallback_hex="#d81c20")
     seats_m = make_decal_mat(f"{variant}_Seats", DECALS / ("taxi_seats_5.png" if variant == "t1" else "taxi_seats_4.png"), fallback_hex="#16804c")
     pf_m = make_decal_mat(f"{variant}_PF", DECALS / f"plate_{variant}_f.png", fallback_hex="#f0f0e8")
     pr_m = make_decal_mat(f"{variant}_PR", DECALS / f"plate_{variant}_r.png", emit_day=0.05, emit_night=0.6, fallback_hex="#efc62a")
@@ -1379,8 +1430,8 @@ def build_taxi(col, variant, mats):
             vb.box(mats["trim"], s * (hw + 0.004), -1.35, H_belt - 0.08, 0.018, 0.86, 0.022, name="SlideTrack")
             for hy in (-0.72, 0.10):
                 vb.box(mats["chrome"], s * (hw + 0.012), hy, H_belt - 0.14, 0.026, 0.13, 0.032, bevel=0.006, name="Handle")
-            vb.rod(mats["trim"], (s * hw * 0.88, hl - 0.54, H_belt - 0.08), (s * (hw + 0.05), hl - 0.46, H_belt + 0.14), 0.026, name="FenderMirrorStalk")
-            vb.box(mats["chrome"], s * (hw + 0.06), hl - 0.46, H_belt + 0.18, 0.13, 0.09, 0.11, bevel=0.022, name="FenderMirrorHead")
+            vb.rod(mats["trim"], (s * hw * 0.86, hl - 0.52, H_belt - 0.06), (s * (hw + 0.04), hl - 0.48, H_belt + 0.10), 0.028, name="FenderMirrorStalk")
+            vb.box(mats["chrome"], s * (hw + 0.05), hl - 0.48, H_belt + 0.13, 0.12, 0.085, 0.10, bevel=0.022, name="FenderMirrorHead")
             vb.decal(door_m, (s * (hw + 0.009), -0.45, H_belt - 0.36), "-X" if s < 0 else "+X", 0.34, 0.26, name="DoorTaxiText")
 
         # 5. Flush Utility Bumpers + Aligned Lamps (Rear tail lamps STRICTLY below H_belt!)
@@ -1420,6 +1471,13 @@ def build_taxi(col, variant, mats):
     vb.decal(seats_m, (seats_x, rb_face_y, badge_z), "-Y", 0.19, 0.145, name="RearSeatsBadge")
     vb.decal(pf_m, (0, fb_face_y, badge_z), "+Y", 0.45, 0.14, name="FrontPlate")
     vb.decal(pr_m, (0, rb_face_y, badge_z), "-Y", 0.45, 0.14, name="RearPlate")
+
+    # Sleek flush twin windscreen wipers (100% clear of FOR HIRE flag at u=[0.64, 0.84])
+    fn_win = face_normal(f_bl, f_br, f_tr, f_tl)
+    for u0, u1 in ((0.18, 0.42), (0.48, 0.61)):
+        p_w0 = bilerp(f_bl, f_br, f_tr, f_tl, u0, 0.04)
+        p_w1 = bilerp(f_bl, f_br, f_tr, f_tl, u1, 0.24)
+        vb.rod(mats["trim"], p_w0 + fn_win * 0.014, p_w1 + fn_win * 0.014, 0.014, name="TaxiWiper")
 
     # Conformal FOR HIRE / 空車 flag flush on the sloped front windscreen (ZERO clipping!)
     vb.face_decal(hire_m, f_bl, f_br, f_tr, f_tl, 0.64, 0.84, 0.09, 0.30, proud=0.011, name="ForHireFlag")
@@ -1717,8 +1775,6 @@ def main():
     skip_mock_renders = os.environ.get("SKIP_MOCK_RENDERS", "0") == "1"
 
     all_stats = {}
-    if not only_set:
-        all_stats.update(render_existing_vehicles(measure_only=skip_existing))
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     reset_materials()
@@ -1776,34 +1832,19 @@ def main():
         print("BATCH DONE!", sorted(built.keys()), flush=True)
         return
 
-    # FLEET SCALE LINEUP (Wide 3/4 + True Orthographic Side Elevation)
+    # FLEET SCALE LINEUP (Wide 3/4 + True Orthographic Side Elevation — clean v3 mocks only)
     lineup_col = bpy.data.collections.new("Fleet_Lineup")
     scene.collection.children.link(lineup_col)
-
-    bpy.ops.import_scene.gltf(filepath=str(ROOT / "assets/models/minibus.glb"))
-    old_meshes = [o for o in bpy.data.objects if o.type == "MESH" and not o.name.startswith("Mock_") and not o.name.startswith("Studio_")]
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in old_meshes:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = old_meshes[0]
-    bpy.ops.object.join()
-    old_bus = bpy.context.active_object
-    old_bus.name = "AsIs_Minibus_Ref"
-    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    bb = [Vector(c) for c in old_bus.bound_box]
-    old_bus.location = (-(min(v.x for v in bb)+max(v.x for v in bb))/2, -(min(v.y for v in bb)+max(v.y for v in bb))/2, -min(v.z for v in bb))
-    bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)
 
     person = build_scale_person(lineup_col)
 
     lineup_items = [
-        (person, -10.8, 3.8),
-        (built["t1"][0], -8.4, 2.2),
-        (built["t2"][0], -5.7, 2.2),
-        (built["m1"][0], -2.6, 1.0),
-        (old_bus, 1.0, 1.2),
-        (built["b1"][0], 5.1, -1.5),
-        (built["k1"][0], 9.2, -1.5),
+        (person, -9.6, 3.6),
+        (built["t1"][0], -7.2, 2.2),
+        (built["t2"][0], -4.5, 2.2),
+        (built["m1"][0], -1.4, 1.0),
+        (built["b1"][0], 2.6, -1.2),
+        (built["k1"][0], 6.7, -1.2),
     ]
     for obj, x, y in lineup_items:
         obj.hide_viewport = False
@@ -1813,7 +1854,7 @@ def main():
     setup_studio(scene, night=False)
     scene.render.resolution_x = 1520
     scene.render.resolution_y = 640
-    point_camera(cam, (-14.5, 24.5, 6.2), (-0.4, 0.0, 1.85), lens=38.0)
+    point_camera(cam, (-13.5, 23.5, 5.8), (-0.6, 0.2, 1.8), lens=38.0)
     scene.render.filepath = str(RENDERS / "fleet_lineup.png")
     bpy.ops.render.render(write_still=True)
 
@@ -1821,12 +1862,11 @@ def main():
         obj.hide_viewport = True
         obj.hide_render = True
     side_items = [
-        (person, 0.0, 16.5),
-        (built["t1"][0], 0.0, 12.6),
-        (built["t2"][0], 0.0, 6.6),
-        (built["m1"][0], 0.0, -0.8),
-        (old_bus, 0.0, -8.8),
-        (built["k1"][0], 0.0, -19.2),
+        (person, 0.0, 14.5),
+        (built["t1"][0], 0.0, 10.6),
+        (built["t2"][0], 0.0, 4.8),
+        (built["m1"][0], 0.0, -2.4),
+        (built["k1"][0], 0.0, -13.4),
     ]
     for obj, x, y in side_items:
         obj.hide_viewport = False
@@ -1834,12 +1874,11 @@ def main():
         obj.location = (x, y, 0.0)
     scene.render.resolution_x = 1600
     scene.render.resolution_y = 400
-    point_camera(cam, (-28.0, -4.0, 2.3), (0.0, -4.0, 2.3), ortho_scale=46.5)
+    point_camera(cam, (-26.0, -1.0, 2.3), (0.0, -1.0, 2.3), ortho_scale=42.0)
     scene.render.filepath = str(RENDERS / "fleet_side.png")
     bpy.ops.render.render(write_still=True)
 
     # 4x3 gallery arrangement inside vehicle_mocks.blend
-    old_bus.hide_viewport = True
     person.location = (-8.5, 16.0, 0.0)
     grid_rows = [["m1", "m2", "m3"], ["k1", "k2", "k3"], ["b1", "b2", "b3"], ["t1", "t2", "t3"]]
     for ri, row in enumerate(grid_rows):

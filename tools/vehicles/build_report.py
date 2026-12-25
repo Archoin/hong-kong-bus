@@ -43,11 +43,7 @@ def main():
         dt = r["date"][:10] if r["date"] else "undated"
         return f'<a href="{r["page"]}" target="_blank" rel="noopener">{dt}</a> · {r["by"]} · {r["licence"]}'
 
-    # Encode all renders
-    as_is_imgs = {
-        k: img_uri(RENDERS / f"{k}_front.png", 860, 86)
-        for k in ("current_minibus", "current_deck", "current_taxi")
-    }
+    # Encode clean v3 renders
     fleet_lineup = img_uri(RENDERS / "fleet_lineup.png", 1400, 88)
     fleet_side = img_uri(RENDERS / "fleet_side.png", 1480, 88)
 
@@ -58,67 +54,6 @@ def main():
             "rear": img_uri(RENDERS / f"{vid}_rear.png", 880, 86),
             "night": img_uri(RENDERS / f"{vid}_night.png", 880, 86),
         }
-
-    # Optional Before vs. After Line-Cleanup gallery (enabled when BEFORE_DIR is supplied)
-    before_dir_env = os.environ.get("BEFORE_DIR", "").strip()
-    before_after_html = ""
-    if before_dir_env and Path(before_dir_env).is_dir():
-        bdir = Path(before_dir_env)
-        ba_specs = [
-            (
-                "Minibus M1 · Conformal Waist, Tumblehome Door & Cantrail",
-                "17_M1_Authentic_Slimline_Classic_Red_Roof_front_3_4_day_render.jpeg",
-                RENDERS / "m1_front.png",
-                "Eliminated protruding front waist-band wings, matched the upper bi-fold door to the exact cabin tumblehome slope, replaced the floating dark-red cantrail box with seamless transparent lettering, refined the kerb-view window, and cleared the fare card from the wipers.",
-            ),
-            (
-                "MeowBus K1 · Grid-Aligned Bays, Flush Visor & Pinstripes",
-                "27_K1_Vermilion_City-Pulse_Red_Tri-Axle_12_m_rear_3_4_day_rende.jpeg",
-                RENDERS / "k1_rear.png",
-                "Tucked the front visor strictly below the roof brow, aligned front/mid door tops dead-level with lower-deck windows (2.20 m), stopped the offside silver pinstripes cleanly ahead of the transparent MeowBus emblem, and aligned rear tail clusters with engine louvers.",
-            ),
-            (
-                "BoroughBus B3 · Conformal Cab Wrap & Mullion-Snapped Split",
-                "41_B3_Harbour_Breeze_EV_Cyan-Yellow_Geometric_12_m_front_3_4_da.jpeg",
-                RENDERS / "b3_front.png",
-                "Replaced oversized boxy cab wraps with a conformal HullProfile loft (eliminating the protruding yellow front corner wings), snapped the yellow/cyan split cleanly to a window mullion, sealed the upper crown to the roof cap, and separated the skylight from the A/C pod.",
-            ),
-            (
-                "BoroughBus B2 · Clean Beltline Clearance & Front Contrast",
-                "38_B2_Peak_Runner_Compact_Twin-Axle_10_8_m_Ad_Banner_front_3_4_.jpeg",
-                RENDERS / "b2_front.png",
-                "Dropped the navy lower deck and coral waist ribbon cleanly below z = 2.31 m so the coral stripe no longer slices across the BoroughBus emblem, 12A side LED, or Hour25 Mart ad banner; switched the front nose emblem to high-contrast gold ink.",
-            ),
-            (
-                "Urban Taxi T2 · Unified Silver Greenhouse & Tucked Tail Lamps",
-                "48_T2_Tall-Wagon_Hybrid_MPV_2018_2026_Street_Standard_rear_3_4_.jpeg",
-                RENDERS / "t2_rear.png",
-                "Replaced glued-on pillar rods and overhanging roof cap with a single continuous metallic silver greenhouse + exact coplanar window insets (zero floating D-pillars), tucked rear tail lamps strictly below the red beltline, and switched '的士 TAXI' to transparent silk-screened lettering.",
-            ),
-            (
-                "Urban Taxi T3 · Seamless C-Pillar & Unclipped FOR HIRE Flag",
-                "50_T3_Stylized_Tilt-Shift_Sedan_Ball-and-Cone_Cohesive_front_3_.jpeg",
-                RENDERS / "t3_front.png",
-                "Unified the silver greenhouse so C-pillars never poke past the roof crown, aligned front grille/headlamps/indicators to one horizontal datum, matched bumper width to the tapered nose, and mapped the FOR HIRE flag parallel to the exact windscreen normal.",
-            ),
-        ]
-        ba_cards = []
-        for title, bfile, apath, note in ba_specs:
-            bp = bdir / bfile
-            if bp.is_file() and apath.is_file():
-                ba_cards.append(
-                    f'<article class="ba-card"><h4>{title}</h4>'
-                    f'<div class="ba-pair">'
-                    f'<figure><span class="ba-tag before">Before (v1)</span><img src="{img_uri(bp, 760, 84)}" alt="Before: {title}"></figure>'
-                    f'<figure><span class="ba-tag after">After (v2 Aligned)</span><img src="{img_uri(apath, 760, 86)}" alt="After: {title}"></figure>'
-                    f'</div><p class="ba-note">{note}</p></article>'
-                )
-        if ba_cards:
-            before_after_html = (
-                '<h2 id="cleanup">0. Line-Alignment Cleanup Pass (Before vs. After)</h2>'
-                '<p>This iteration rebuilt all 12 vehicles around shared geometric datums (<code>HullProfile</code> conformal wraps, unified sculpted greenhouse shells, grid-snapped window bays &amp; door heights, and transparent RGBA decals) to eliminate overhanging corners, crooked pillar rods, stripe collisions, and sticker patches.</p>'
-                '<div class="ba-grid">' + "".join(ba_cards) + '</div>'
-            )
 
     # Reference photo cards grouped cleanly by vehicle
     ref_cards = [
@@ -145,7 +80,7 @@ def main():
     categories = [
         {
             "id": "minibus",
-            "title": "5.1 Hong Kong Minibus (公共小巴 · 卡波客車 Kapozen 19)",
+            "title": "4.1 Hong Kong Minibus (公共小巴 · 卡波客車 Kapozen 19)",
             "lead": "The player's hero vehicle and rival fleet. Our audit showed the current <code>minibus.glb</code> is 16% too wide (2.42 m vs real 2.08 m) with oversized 1.08 m tires and wrong amber front plates. All three mocks below fix the proportions, add the nearside dropped kerb-view window and proper white-front / yellow-rear HK plates, and use the vetted fictional maker <b>卡波客車 Kapozen 19</b> (zero Toyota badges or Coaster grille copy).",
             "items": [
                 {
@@ -176,7 +111,7 @@ def main():
         },
         {
             "id": "meowbus",
-            "title": "5.2 MeowBus / 貓巴 (KMB Cross-Harbour Double-Decker Analogue)",
+            "title": "4.2 MeowBus / 貓巴 (KMB Cross-Harbour Double-Decker Analogue)",
             "lead": "Cross-harbour KMB double-deckers pour through Connaught Road Central, Des Voeux Road, and Hennessy Road every minute. Following <code>docs/BRAND_ALTERNATIVES.md</code>, the in-game brand is <b>貓巴 / MeowBus</b> (never <code>MWB</code>). All mocks feature our original geometric cat-ears emblem, original front lamp pods (zero ADL Enviro500 / Volvo B8L smile copy), and original stripe geometry.",
             "items": [
                 {
@@ -207,7 +142,7 @@ def main():
         },
         {
             "id": "boroughbus",
-            "title": "5.3 BoroughBus / 埠巴 (Citybus Hong Kong Island Double-Decker Analogue)",
+            "title": "4.3 BoroughBus / 埠巴 (Citybus Hong Kong Island Double-Decker Analogue)",
             "lead": "The dominant Hong Kong Island franchised operator across Kennedy Town, Sheung Wan, Central, and Wan Chai. Following <code>docs/BRAND_ALTERNATIVES.md</code>, the in-game brand is <b>埠巴 / BoroughBus</b>. All mocks capture the joyful sunny yellow-and-blue HK Island transit energy while avoiding Citybus's red C-arrow, winged circle, sweeping lower S-wave, and 2023 diagonal red-slash split.",
             "items": [
                 {
@@ -238,7 +173,7 @@ def main():
         },
         {
             "id": "taxi",
-            "title": "5.4 Hong Kong Urban Red Taxi (市區的士)",
+            "title": "4.4 Hong Kong Urban Red Taxi (市區的士)",
             "lead": "Hong Kong Island is Urban Red Taxi territory. Every mock strictly preserves the <b>statutory HKSAR Transport Department markings</b> (crimson lower body, full metallic silver roof & A/B/C pillars, illuminated white/red <code>TAXI / 的士</code> roof lantern, white <code>的士 / TAXI</code> rear-door text, green <code>4/5 SEATS</code> bumper badges, glowing red <code>FOR HIRE / 空車</code> windscreen flag, white front / yellow rear plates) while using <b>100% original, unbadged body & grille geometry</b> (zero Toyota Crown / JPN Taxi logos or grilles).",
             "items": [
                 {
@@ -616,114 +551,44 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 </head>
 <body>
 <main>
-<h1>Hong Kong Vehicle Design Review &amp; 3D Blender Mocks (v2 — Aligned Lines)</h1>
-<p class="subtitle">Survey-grounded review of <b>Minibus</b>, <b>MeowBus (KMB analogue)</b>, <b>BoroughBus (Citybus analogue)</b>, and <b>Urban Red Taxi</b> for <i>Neon Bus: Hong Kong</i> — updated with full geometric line-alignment cleanup across all 12 Blender 5.2.6 LTS 3D mocks, Before/After visual comparisons, Day/Night lighting checks, and interactive WebGL 2 orbit viewers. Prepared 25 December 2026.</p>
+<h1>Hong Kong Vehicle Design Review &amp; 3D Blender Mocks (v3)</h1>
+<p class="subtitle">Survey-grounded review of <b>Minibus</b>, <b>MeowBus (KMB analogue)</b>, <b>BoroughBus (Citybus analogue)</b>, and <b>Urban Red Taxi</b> for <i>Neon Bus: Hong Kong</i> — clean v3 Blender 5.2.6 LTS 3D mocks with slim A-pillars, unobstructed driver mirror sightlines, conformal livery wraps, Day/Night lighting checks, and interactive WebGL 2 orbit viewers. Prepared 25 December 2026.</p>
 
 <nav class="toc" aria-label="Report sections">
   <a href="#summary">Summary</a>
-  <a href="#cleanup">0. Line Cleanup (Before/After)</a>
-  <a href="#as-is">1. Current Assets Review</a>
-  <a href="#survey">2. HK Reference Survey</a>
-  <a href="#ip-rules">3. Trademark &amp; IP Safety</a>
-  <a href="#lineup">4. Fleet Scale Lineup</a>
-  <a href="#mocks">5. 12 Blender 3D Mocks</a>
-  <a href="#orchestrator">6. Gemini Orchestrator Guide</a>
-  <a href="#decisions">7. Decisions Needed</a>
+  <a href="#survey">1. HK Reference Survey</a>
+  <a href="#ip-rules">2. Trademark &amp; IP Safety</a>
+  <a href="#lineup">3. Fleet Scale Lineup</a>
+  <a href="#mocks">4. 12 Blender 3D Mocks</a>
+  <a href="#orchestrator">5. Gemini Orchestrator Guide</a>
+  <a href="#decisions">6. Decisions Needed</a>
 </nav>
 
 <section id="summary">
   <div class="summary-grid">
     <div class="sum-card">
       <b>Minibus · 卡波客車 Kapozen 19</b>
-      <p>Conformal waist &amp; EV stripes (zero nose wings), tumblehome-matched bi-fold door, seamless transparent cantrail text, refined kerb-view window, and wiper-clear fare card. Recommend <b>M1 Slimline</b> (or <b>M2 Retro</b>) + <b>M3 E-Minibus</b>.</p>
+      <p>Slim ~11 cm A-pillars with raked wrap-around side glazing and horizontal C-bracket mirrors, continuous conformal bi-fold door (no yellow bar), seamless transparent cantrail text, and wiper-clear fare card.</p>
     </div>
     <div class="sum-card">
       <b>MeowBus · 貓巴 (KMB Analogue)</b>
-      <p>Flush front visor below roof brow, door tops dead-level with lower windows (2.20 m), bay-snapped mullions/ads, clean pinstripe stops, and aligned rear louvers &amp; tail lamps. Recommend <b>K1 Red</b> + <b>K2 Gold</b> + <b>K3 EV</b> mix.</p>
+      <p>Slimmer A-pillars and wider flush front visor below roof brow, door tops dead-level with lower windows (2.20 m), bay-snapped mullions/ads, clean pinstripe stops, and aligned rear louvers &amp; tail lamps.</p>
     </div>
     <div class="sum-card">
       <b>BoroughBus · 埠巴 (Citybus Analogue)</b>
-      <p>Conformal <code>HullProfile</code> cab/skirt/crown wraps (zero protruding B3 yellow wings), mullion-snapped livery splits, clear beltline below coral waist on B2, and separated B3 skylight. Recommend <b>B1 12 m</b> + <b>B2 10.8 m</b>.</p>
+      <p>Conformal <code>HullProfile</code> cab/skirt/crown wraps, slimmed front A-pillars, mullion-snapped livery splits, clear beltline below coral waist on B2, and separated B3 skylight.</p>
     </div>
     <div class="sum-card">
       <b>HK Urban Taxi · 市區的士</b>
-      <p>Single continuous sculpted metallic silver greenhouse with exact coplanar window insets (zero floating pillar rods or roof overhangs), tucked T2 tail lamps below beltline, unclipped <code>FOR HIRE</code> flag, and silk-screened <code>的士 TAXI</code> text.</p>
+      <p>Unified sculpted metallic silver greenhouse with exact coplanar window insets, flush twin windscreen wipers, balanced night lantern glow, tucked T2 tail lamps, unclipped <code>FOR HIRE</code> flag, and silk-screened <code>的士 TAXI</code> text.</p>
     </div>
   </div>
   <div class="callout ok">
-    <b>Nothing in the playable game has been overwritten yet.</b> All 12 cleaned-up 3D mocks live in <code>captures/vehicle_design/vehicle_mocks.blend</code> and individual GLBs under <code>captures/vehicle_design/models/</code>, built reproducibly by <code>tools/vehicles/decals.py</code> and <code>tools/vehicles/build_vehicle_mocks.py</code>.
+    <b>Nothing in the playable game has been overwritten yet.</b> All 12 v3 3D mocks live in <code>captures/vehicle_design/vehicle_mocks.blend</code> and individual GLBs under <code>captures/vehicle_design/models/</code>, built reproducibly by <code>tools/vehicles/decals.py</code> and <code>tools/vehicles/build_vehicle_mocks.py</code>.
   </div>
 </section>
 
-{before_after_html}
-
-<h2 id="as-is">1. Review of Current In-Game Vehicles ("As-Is" Audit)</h2>
-<p>Before designing replacements, we inspected and re-rendered the existing vehicle assets on the same Blender 5.2 AgX studio stage (<code>assets/models/minibus.glb</code> from <code>tools/build_bus.py</code>, and <code>Deck</code> / <code>Taxi</code> from <code>assets/city/roads/traffic.glb</code> via <code>tools/city/build_traffic.py</code>, plus <code>scripts/bus.gd</code> and <code>scripts/ambient_trams.gd</code>).</p>
-
-<div class="grid3">
-  <figure>
-    <img src="{as_is_imgs["current_minibus"]}" alt="Existing minibus.glb rendered in Blender">
-    <figcaption><b>Current Player Minibus (<code>assets/models/minibus.glb</code>)</b>
-    <p>{stats["current_minibus"]["length_m"]:.2f}m L × {stats["current_minibus"]["width_m"]:.2f}m W (incl. mirrors; 2.42 m body) × {stats["current_minibus"]["height_m"]:.2f}m H · {stats["current_minibus"]["tris"]:,} tris.</p></figcaption>
-  </figure>
-  <figure>
-    <img src="{as_is_imgs["current_deck"]}" alt="Existing PV traffic Deck bus rendered in Blender">
-    <figcaption><b>Current PV Double-Decker (<code>traffic.glb :: Deck</code>)</b>
-    <p>{stats["current_deck"]["length_m"]:.2f}m L × {stats["current_deck"]["width_m"]:.2f}m W (2.46 m body) × {stats["current_deck"]["height_m"]:.2f}m H · {stats["current_deck"]["tris"]:,} tris. PV trailer only.</p></figcaption>
-  </figure>
-  <figure>
-    <img src="{as_is_imgs["current_taxi"]}" alt="Existing PV traffic Taxi rendered in Blender">
-    <figcaption><b>Current PV Urban Taxi (<code>traffic.glb :: Taxi</code>)</b>
-    <p>{stats["current_taxi"]["length_m"]:.2f}m L × {stats["current_taxi"]["width_m"]:.2f}m W (1.76 m body) × {stats["current_taxi"]["height_m"]:.2f}m H · {stats["current_taxi"]["tris"]:,} tris. PV trailer only.</p></figcaption>
-  </figure>
-</div>
-
-<div class="wrap">
-<table>
-  <thead><tr><th>Vehicle</th><th>Where it lives now</th><th>Key Strengths</th><th>Concrete Issues Found in Review</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><b>Minibus</b></td>
-      <td><code>tools/build_bus.py</code> → <code>assets/models/minibus.glb</code> + <code>scripts/bus.gd</code></td>
-      <td>Charming custard/red palette, dashboard lucky pineapple, working sliding door &amp; front steering rig in <code>bus.gd</code>, zero Toyota trademarks.</td>
-      <td>
-        1. <b>Oversized proportions:</b> 2.42 m body width is nearly full double-decker width (real Coaster is 2.08 m); 1.08 m diameter tires are 50% oversized (real ~0.72 m), making it tower over taxis.<br>
-        2. <b>Missing HK details:</b> No nearside dropped kerb-view quarter window; front number plate is amber instead of statutory HK <b>white front / yellow rear</b>; flat cube primitives with exposed floating window mullions.<br>
-        3. <b>Jade Express variant:</b> Only swaps roof colour in <code>bus.gd</code> rather than providing a distinct green-minibus / modern silhouette.<br>
-        4. <b>Material mismatch:</b> <code>bus.gd</code> overrides materials with <code>toon.gdshader</code>, then <code>render_modes.gd</code> converts them generically to roughness 0.35 in PBR mode instead of dedicated clearcoat paint, glossy glass, and matte rubber.
-      </td>
-    </tr>
-    <tr>
-      <td><b>MeowBus (KMB) &amp; BoroughBus (Citybus)</b></td>
-      <td>Only generic teal <code>Deck</code> in <code>tools/city/build_traffic.py</code> (PV-only)</td>
-      <td>Correct 3-axle HK footprint (11.4 × 2.46 × 4.4 m) and nearside twin-door placement in <code>traffic.glb</code>.</td>
-      <td>
-        1. <b>Zero operator identity:</b> Neither <code>MeowBus (貓巴)</code> nor <code>BoroughBus (埠巴)</code> exists as a model or livery.<br>
-        2. <b>No gameplay integration:</b> <code>traffic.glb</code> is only loaded by <code>tools/pv/pv_traffic.gd</code>, not in Free Roam.<br>
-        3. <b>Primitive construction:</b> Sharp extruded slab hull with no front brow sculpting, no side ad frames, and generic teal paint that matches neither real HK Island bus operator.
-      </td>
-    </tr>
-    <tr>
-      <td><b>HK Urban Taxi</b></td>
-      <td><code>Taxi</code> in <code>tools/city/build_traffic.py</code> (PV-only)</td>
-      <td>Reasonable 4.66 × 1.76 m footprint, correct white-front / yellow-rear HK plate colours, red body + silver roof cap.</td>
-      <td>
-        1. <b>Incomplete statutory HK markings:</b> Missing silver A/B/C pillars wrapping to beltline, missing white <code>的士 / TAXI</code> door lettering, missing green <code>4/5 SEATS</code> bumper plates, missing glowing red <code>FOR HIRE</code> flag.<br>
-        2. <b>Single silhouette only:</b> Lacks the tall-wagon Hybrid MPV taxi now ubiquitous across Central &amp; Wan Chai (2018–2026).<br>
-        3. <b>Primitive wheels &amp; glass:</b> Flat stacked cylinders and boxy unframed cabin.
-      </td>
-    </tr>
-    <tr>
-      <td><i>Context: Trams &amp; Van</i></td>
-      <td><code>scripts/ambient_trams.gd</code> &amp; <code>traffic.glb :: Van</code></td>
-      <td>Iconic Des Voeux Road ding-dings already run in gameplay.</td>
-      <td>Kept out of scope for this 4-vehicle pass, though their scale (2.15 m W × 4.35 m H trams) aligns cleanly with our new 2.08 m minibus and 2.52 m double-deckers.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h2 id="survey">2. Hong Kong Reference Survey (Real Streets &amp; Regulations)</h2>
+<h2 id="survey">1. Hong Kong Reference Survey (Real Streets &amp; Regulations)</h2>
 <p>Per project rules (<code>AGENTS.md</code>), all 3D modeling began with dated, freely licensed Hong Kong photographs (2005–2026, focusing on Hong Kong Island: Kennedy Town, Sheung Wan, Central, Causeway Bay, and Wan Chai) and Hong Kong Transport Department legislation (<b>Cap. 374</b> Road Traffic Ordinance, <b>Cap. 374A</b> 2020 light-bus length amendment to 7.5 m / 8.5 t, and <b>Cap. 374D</b> Public Service Vehicles Regulations).</p>
 
 <div class="wrap">
@@ -771,7 +636,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
   </ul>
 </div>
 
-<h2 id="ip-rules">3. Trademark &amp; Copyright Safety Matrix</h2>
+<h2 id="ip-rules">2. Trademark &amp; Copyright Safety Matrix</h2>
 <p>The core IP principle for Hong Kong street vehicles is distinguishing <b>non-exclusive government-mandated public transport identification</b> (safe and essential for Hong Kong authenticity) from <b>private operator trademarks, distinctive commercial trade dress, and automaker industrial design</b> (strictly excluded).</p>
 
 <div class="wrap">
@@ -825,20 +690,20 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 </div>
 <p><small>Legal note: This matrix applies practical game-art trademark hygiene consistent with <code>docs/SIGNS_AND_BRANDS_REVIEW.html</code>. Before public commercial launch, have an IP lawyer perform a final clearance check on the chosen final liveries and fictional marks.</small></p>
 
-<h2 id="lineup">4. Fleet Scale Lineup &amp; Proportion Comparison</h2>
-<p>Both renders below place our new mocks directly beside the <b>current <code>minibus.glb</code></b> and a <b>true-scale 1.68 m Ball-and-Cone passenger (#11)</b> so you can judge street scale immediately. Notice how shrinking the minibus width from 2.42 m down to true 2.08 m (<b>M1</b>) and fixing tire diameter from 1.08 m to 0.73 m immediately restores the unmistakable Hong Kong hierarchy: <b>Pedestrian → Taxi → Nimble Minibus → Towering Double-Decker</b>.</p>
+<h2 id="lineup">3. Fleet Scale Lineup &amp; Proportion Comparison</h2>
+<p>Both renders below place the clean v3 vehicle mocks beside a <b>true-scale 1.68 m Ball-and-Cone passenger (#11)</b> to verify the authentic Hong Kong street hierarchy: <b>Pedestrian → Taxi → Nimble Minibus → Towering Double-Decker</b>.</p>
 
 <figure style="margin-bottom:18px">
   <img src="{fleet_lineup}" alt="3/4 Fleet scale lineup">
-  <figcaption><b>3/4 Studio Scale Lineup (Left to Right):</b> MeowBus K1 (12.0 m) · BoroughBus B1 (12.0 m) · <i>Existing As-Is Minibus (oversized 2.42 m W / giant tires)</i> · New M1 Slimline Minibus (2.08 m W) · T2 Tall-Wagon Hybrid Taxi · T1 Classic Sedan Taxi · Chosen Ball-and-Cone Passenger (#11, 1.68 m).</figcaption>
+  <figcaption><b>3/4 Studio Scale Lineup (Left to Right):</b> MeowBus K1 (12.0 m) · BoroughBus B1 (12.0 m) · M1 Slimline Minibus (2.08 m W) · T2 Tall-Wagon Hybrid Taxi · T1 Classic Sedan Taxi · Chosen Ball-and-Cone Passenger (#11, 1.68 m).</figcaption>
 </figure>
 <figure>
   <img src="{fleet_side}" alt="Orthographic side elevation scale comparison">
-  <figcaption><b>True Orthographic Side-Elevation Scale Chart (Left to Right):</b> 1.68 m Passenger · T1 Classic Sedan (4.68 m) · T2 Hybrid MPV (4.42 m) · New M1 Minibus (6.92 m) · <i>Existing As-Is Minibus (bloated wheels &amp; squat 6.10 m hull)</i> · MeowBus K1 Tri-Axle Double-Decker (12.00 m).</figcaption>
+  <figcaption><b>True Orthographic Side-Elevation Scale Chart (Left to Right):</b> 1.68 m Passenger · T1 Classic Sedan (4.68 m) · T2 Hybrid MPV (4.42 m) · M1 Minibus (6.92 m) · MeowBus K1 Tri-Axle Double-Decker (12.00 m).</figcaption>
 </figure>
 
-<h2 id="mocks">5. All 12 Blender 3D Vehicle Mocks (3 Per Vehicle Class)</h2>
-<p>Every mock below was sculpted and rendered in <b>Blender 5.2.2 LTS (EEVEE + AgX)</b> with clean PBR materials, beveled hulls, UV-mapped Traditional Chinese / English signage, and Day + Hong Kong Night lighting passes. Use the tabs on any card — or the sticky global bar below — to flip between <b>Front 3/4</b>, <b>Rear 3/4</b>, <b>Night Glow</b>, and an <b>Interactive WebGL 2 3D Orbit Viewer</b>.</p>
+<h2 id="mocks">4. All 12 Blender 3D Vehicle Mocks (3 Per Vehicle Class)</h2>
+<p>Every mock below was sculpted and rendered in <b>Blender 5.2.6 LTS (EEVEE + AgX)</b> with clean PBR materials, beveled hulls, UV-mapped Traditional Chinese / English signage, and Day + Hong Kong Night lighting passes. Use the tabs on any card — or the sticky global bar below — to flip between <b>Front 3/4</b>, <b>Rear 3/4</b>, <b>Night Glow</b>, and an <b>Interactive WebGL 2 3D Orbit Viewer</b>.</p>
 
 <div class="global-bar" role="region" aria-label="Global mock display controls">
   <div class="grp">
@@ -857,7 +722,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 
 {sections_html}
 
-<h2 id="orchestrator">6. What Is the Gemini Orchestrator — And How It Can Help This Project</h2>
+<h2 id="orchestrator">5. What Is the Gemini Orchestrator — And How It Can Help This Project</h2>
 <div class="orch-box">
   <p><b>Gemini Orchestrator</b> (available in Google Antigravity App, CLI, and Mobile) is a <b>dynamic, bidirectional two-model mode inside a single conversation</b> — not a simple one-shot prompt router. Instead of paying flagship reasoning latency and token quota on every routine edit, or manually switching models back and forth, Orchestrator pairs a top-tier <b>Planner (Orchestrator Model)</b> with a fast <b>Executor Model</b> and hands off seamlessly within each turn.</p>
 
@@ -930,7 +795,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
   <h3>How Gemini Orchestrator Directly Helps <i>Neon Bus: Hong Kong</i></h3>
   <p>Look at this repo's own history in <code>docs/WORK_PLAN_2026-12-23.md</code> — previously you had to manually split work as <i>"Planner reviews, cheaper worker implements, escalate back after 2 failed attempts."</i> <b>Orchestrator builds that exact discipline natively into a single conversation:</b></p>
   <ol>
-    <li><b>Vehicle Production &amp; Rig Integration:</b> Once you pick your favourite mocks from Section 5, the <b>Planner (Neon/Carbon)</b> locks the exact collision box dimensions, Godot <code>Minibus</code> wheel-pivot/door-slide node names, PBR material slots, and trademark rules; the <b>Executor (Helium/Hydrogen)</b> then iterates rapidly through Blender script tweaks, LOD generation, GLB exports, <code>scripts/bus.gd</code> + <code>tools/pv/pv_traffic.gd</code> updates, and <code>./tests/run_checks.sh</code> — automatically escalating back to the Planner if a wheel pivot tilts or a clearance test fails twice!</li>
+    <li><b>Vehicle Production &amp; Rig Integration:</b> Once you pick your favourite mocks from Section 4, the <b>Planner (Neon/Carbon)</b> locks the exact collision box dimensions, Godot <code>Minibus</code> wheel-pivot/door-slide node names, PBR material slots, and trademark rules; the <b>Executor (Helium/Hydrogen)</b> then iterates rapidly through Blender script tweaks, LOD generation, GLB exports, <code>scripts/bus.gd</code> + <code>tools/pv/pv_traffic.gd</code> updates, and <code>./tests/run_checks.sh</code> — automatically escalating back to the Planner if a wheel pivot tilts or a clearance test fails twice!</li>
     <li><b>Multi-Livery &amp; Fictional Ad Rollout:</b> Generating 8–12 bus-side fictional ad variants (<code>Hour25 Mart</code>, <code>Moonmug</code>, <code>GrinBurger</code>, <code>WDBK</code>, <code>ZOGU</code>) across MeowBus and BoroughBus meshes is ideal Executor grunt work supervised by Planner design rules, saving substantial quota compared to running a flagship reasoning model on every texture/JSON edit.</li>
     <li><b>City Block + Traffic Verification Loops:</b> When rebuilding city blocks or adding live Free Roam AI traffic (taxis + MeowBus + BoroughBus yielding to trams and minibuses on surveyed roads), Orchestrator keeps architectural invariants (road clearance, left-hand lanes, triangle budgets) anchored in the Planner while the Executor iterates rapidly on fixes and Godot captures.</li>
   </ol>
@@ -949,7 +814,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
   </div>
 </div>
 
-<h2 id="decisions">7. Decisions Needed to Move to Godot Production</h2>
+<h2 id="decisions">6. Decisions Needed to Move to Godot Production</h2>
 <p>To wire your chosen vehicles cleanly into Free Roam gameplay and PV traffic, let me know your preferences on these four choices:</p>
 <ol class="decision-list">
   <li><b>Minibus Hero Style:</b> Prefer <b>M1 Slimline Realistic (2.08 m W)</b> for 1:1 PBR Central streets, or <b>M2 Tilt-Shift Hero Retro (2.24 m W)</b> to harmonize with the stylized Ball-and-Cone passengers? (And confirm <b>M3 E-Minibus</b> for the Jade Express upgrade &amp; Green Minibuses!)</li>
@@ -959,7 +824,7 @@ button:focus-visible,canvas:focus-visible{{outline:3px solid #6fc3ff;outline-off
 </ol>
 
 <hr style="border:0;border-top:1px solid #283040;margin:48px 0 18px">
-<p><small>Generated 25 December 2026 by <code>tools/vehicles/build_report.py</code> · Blender 5.2.2 LTS scene: <code>captures/vehicle_design/vehicle_mocks.blend</code> · Individual exports: <code>captures/vehicle_design/models/*.glb</code> · Reference metadata: <code>docs/research/vehicles/sources.json</code>.</small></p>
+<p><small>Generated 25 December 2026 by <code>tools/vehicles/build_report.py</code> · Blender 5.2.6 LTS scene: <code>captures/vehicle_design/vehicle_mocks.blend</code> · Individual exports: <code>captures/vehicle_design/models/*.glb</code> · Reference metadata: <code>docs/research/vehicles/sources.json</code>.</small></p>
 </main>
 
 <script>
