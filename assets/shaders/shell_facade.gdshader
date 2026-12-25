@@ -7,7 +7,8 @@ shader_type spatial;
 // Each opening is a shallow box traced per pixel, so windows look recessed without extra triangles.
 // ShellWall, ShellGround and ShellRoof use this same shader with openings_on = 0, so a wall looks the same
 // inside and outside a window run: same weathering from world position, same colour, same wet and roughness.
-render_mode cull_back, depth_draw_opaque;
+// Both sides are drawn: the survey has parapets, screens and frames with one side only, and from behind the sky showed through them.
+render_mode cull_disabled, depth_draw_opaque;
 
 uniform vec4 opening = vec4(0.12, 0.88, 0.28, 0.82); // left, right, sill, head, as shares of the cell
 uniform float reveal_m = 0.18;
@@ -130,10 +131,14 @@ vec3 wall_pattern(int id, vec3 base, vec2 m, vec2 arch) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	vec3 away = wpos - CAMERA_POSITION_WORLD;
+	if (dot(wnrm, away) > 0.0)   // a back, 1 cm further off, so that a front in the same place wins
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(normalize(away) * 0.01, 0.0)).xyz;
 }
 
 void fragment() {
-	vec3 n = normalize(wnrm);
+	vec3 n = normalize(wnrm) * (FRONT_FACING ? 1.0 : -1.0);
+	float windows_on = FRONT_FACING ? openings_on : 0.0;   // a back is plain wall
 	bool flat_up = abs(n.y) > 0.9;   // roofs have no "along the wall"
 	vec3 right = flat_up ? vec3(1.0, 0.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), n));
 	vec3 v = normalize(CAMERA_POSITION_WORLD - wpos);
@@ -172,15 +177,15 @@ void fragment() {
 		wall = wall_pattern(id, COLOR.rgb, mat_shape[id].x > 9.5 ? UV : m, cell_m);
 		dirt = 1.0;
 	}
-	float under = openings_on * step(f.y, lo.y) * smoothstep(lo.y - 0.22, lo.y, f.y) * step(lo.x, f.x) * step(f.x, hi.x);
+	float under = windows_on * step(f.y, lo.y) * smoothstep(lo.y - 0.22, lo.y, f.y) * step(lo.x, f.x) * step(f.x, hi.x);
 	wall *= 1.0 - (id > 0 ? 0.0 : 0.13) * under;
-	float panel = openings_on * step(lo.x, f.x) * step(f.x, hi.x) * step(f.y, lo.y - 0.02) * step(lo.y - rooms.x, f.y) * step(0.001, rooms.x);
+	float panel = windows_on * step(lo.x, f.x) * step(f.x, hi.x) * step(f.y, lo.y - 0.02) * step(lo.y - rooms.x, f.y) * step(0.001, rooms.x);
 	wall = mix(wall, tint_panel * dirt, panel);
-	wall *= 1.0 - openings_on * band * (1.0 - smoothstep(0.06, 0.09, f.y));
+	wall *= 1.0 - windows_on * band * (1.0 - smoothstep(0.06, 0.09, f.y));
 
 	vec2 fw = max(fwidth(UV), vec2(1e-5));
 	vec2 e = smoothstep(lo - fw, lo + fw, f) * (1.0 - smoothstep(hi - fw, hi + fw, f));
-	float in_open = e.x * e.y * openings_on;
+	float in_open = e.x * e.y * windows_on;
 
 	// Follow the eye ray from the wall surface to the glass, reveal_m further in.
 	vec3 ray = -v;
@@ -219,7 +224,7 @@ void fragment() {
 	vec3 col = side ? wall * (g.y > hi.y ? 0.42 : 0.62) : inner;
 	float is_glass = in_open * (side ? 0.0 : 1.0) * (1.0 - frame);
 	col = mix(wall, col, in_open);
-	if (cooler.x > 0.0 && openings_on > 0.5) {
+	if (cooler.x > 0.0 && windows_on > 0.5) {
 		// A window air conditioner: a pale box with a slatted grille, its shaded underside and the shadow it throws.
 		float r4 = hash12(cell * 1.7 + seed + 5.0);
 		vec2 d = (f - vec2(r4 > 0.5 * cooler.x ? cooler.y : 1.0 - cooler.y, cooler.z)) * cell_m;

@@ -22,7 +22,7 @@ import json
 import math
 import struct
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -109,7 +109,13 @@ def load(row, raw=False, lettered=False):
     base = float(json.loads((ROOT / row["file"]).read_text())["nodes"][0]["matrix"][13])
     v = np.array(verts, float)
     V = np.c_[row["x"] + v[:, 0], base + v[:, 2] - v[:, 2].min(), row["z"] - v[:, 1]]
+    if row["id"] in no_podium():                              # its lower storeys are missing: the feet of its walls go down to the ground
+        low = V[:, 1] < base + 2
+        base = row["terrain_min"] - 0.5
+        V[low, 1] = base
     T = V[np.array(idx).reshape(-1, 3)]
+    if row["id"] in no_podium():
+        T = T[(T[..., 1] > base).any(1)]                      # not the floor that now lies in the ground
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     T = T[np.linalg.norm(n, axis=1) > 1e-7]
     C = T - T.reshape(-1, 3).mean(0)
@@ -118,6 +124,11 @@ def load(row, raw=False, lettered=False):
     for e in [] if lettered else dropped().get(row["id"], []):
         T = T[~lettering(row, T, base, e)]
     return (T if raw is True else ground_floors.apply(row, T, cut=not raw)), base
+
+
+@functools.lru_cache(None)
+def no_podium():
+    return json.loads((ROOT / "tools/source/city/missing_podiums.json").read_text())["buildings"]
 
 
 @functools.lru_cache(None)
@@ -607,6 +618,68 @@ def smooth(M, start, angle):
         m.c[i], at = c, at + k // 3
 
 
+def undersides(row, T, gf, nb):
+    """What the survey leaves out: the underside of a part that hangs over the street or past the podium it stands on. Its walls simply end,
+    and from the pavement one looks up into an empty building. At every height where walls end in the air this closes the plan that
+    begins there, except where the survey has an underside, another building stands below, or the ground does."""
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    flat = np.abs(n[:, 1]) > 0.5 * np.linalg.norm(n, axis=1)               # facing up or down: the game draws both sides
+    V, count, on = np.round(T, 2).tolist(), Counter(), {}
+    for t in V:
+        for a, b, c in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
+            if abs(t[a][1] - t[b][1]) < 0.03 and t[a] != t[b]:
+                k = tuple(sorted((tuple(t[a]), tuple(t[b]))))
+                count[k] += 1
+                h = t[c][1] - t[a][1]
+                on[k] = h > 0.03
+    ends = [(p, q, on[p, q]) for (p, q), m in count.items() if m % 2]
+    at = np.array([[[p[0], p[2]], [(p[0] + q[0]) / 2, (p[2] + q[2]) / 2], [q[0], q[2]]] for p, q, _ in ends]).reshape(-1, 2)
+    g = np.asarray(gf.height(at[:, 0], at[:, 1]), float).reshape(-1, 3).min(1) if len(ends) else np.zeros(0)
+    ends = [e for e, h in zip(ends, g) if not e[0][1] < h + 0.3]             # walls that end at the ground need nothing
+    heights = []
+    for e in sorted(ends, key=lambda e: e[0][1] + e[1][1]):
+        if not heights or e[0][1] - heights[-1][-1][0][1] > 0.05:
+            heights.append([e])
+        else:
+            heights[-1].append(e)
+    todo = []
+    for h in heights:                                                        # a wall above, and neither wall nor floor that goes on from its foot
+        line = lambda up: shapely.union_all([LineString([(p[0], p[2]), (q[0], q[2])]) for p, q, above in h if above == up])
+        free = line(True).difference(line(False).buffer(0.03))
+        if free.length > 1:
+            y = [v for p, q, above in h if above for v in (p[1], q[1])]
+            todo.append((min(y), max(y), free))
+    out = []
+    for low, high, free in todo:
+        above = [slice_at(T, high + d).buffer(0) for d in (0.06, 0.6, 1.2)]     # an uneven foot has no closed section right above it
+        above = next(c for c in above if c.area >= 0.5 * max(v.area for v in above))
+        begins = above.difference(slice_at(T, low - 0.06).buffer(0.01))
+        near = T[flat & (np.abs(T[..., 1].mean(1) - low) < 0.3)]
+        if len(near):
+            begins = begins.difference(unary_union([Polygon(t[:, [0, 2]]).buffer(0.02) for t in near]))
+        begins = begins.buffer(-0.03, join_style="mitre").buffer(0.03, join_style="mitre")
+        for p in polys(begins):
+            if p.area < 0.3 or free.intersection(p.buffer(0.1)).length < min(1, 0.2 * p.length):
+                continue
+            q = p.representative_point()
+            ring = np.array(p.exterior.segmentize(2).coords)
+            g = np.r_[np.asarray(gf.height(ring[:, 0], ring[:, 1]), float), np.asarray(gf.height(q.x, q.y), float)]
+            if np.isfinite(g).any() and np.nanmin(g) > low - 1.5:             # below eye level nobody looks up into it
+                continue
+            for k in nb.tree.query(p, predicate="intersects"):
+                bid, _, base, _ = nb.items[k]
+                if bid != row["id"] and base < low - 0.5:
+                    p = p.difference(max((slice_at(load(nb.rows[k])[0], low - d).buffer(0) for d in (0.1, 0.4, 1.0)), key=lambda s: s.area).buffer(-0.3))
+            out += [np.c_[t[:, 0], np.full(3, low), t[:, 1]] for t in triangulate(p.simplify(0.1)) if len(t)]
+    if not out:
+        return np.zeros((0, 3, 3))
+    out = np.array(out)
+    n = np.cross(out[:, 1] - out[:, 0], out[:, 2] - out[:, 0])
+    out, n = out[np.abs(n[:, 1]) > 0.1], n[np.abs(n[:, 1]) > 0.1]            # no crumbs under 0.05 m2
+    out[n[:, 1] > 0] = out[n[:, 1] > 0][:, ::-1]
+    return out
+
+
 def triangulate(poly):
     """Triangles of a polygon with holes, counter-clockwise in (u, v)."""
     out = []
@@ -635,12 +708,15 @@ def runs(cells):
     return out
 
 
+HELD = 0.3       # a raised building with less of its plan on or among lower ones would float
+
+
 class Neighbours:
     """Every surveyed building near the block, to tell party walls from open walls."""
 
     def __init__(self, block):
         _, i, j = block.split("_")
-        self.items, low = [], {}
+        self.items, self.rows, low = [], [], {}
         for di in (-1, 0, 1):
             for dj in (-1, 0, 1):
                 f = BLOCKS / f"block_{int(i) + di}_{int(j) + dj}.json"
@@ -650,6 +726,7 @@ class Neighbours:
                     T, base = load(r)
                     top = T[:, :, 1].max()
                     self.items.append((r["id"], shape(r["footprint_geometry"]).buffer(0), base, main_roof(T, base, top)))
+                    self.rows.append(r)
                     if top - base < 6:
                         low[len(self.items) - 1] = top
         # A low shed with a sloping roof hides what is behind it up to its top; a podium with a tower on it only up to its roof.
@@ -658,6 +735,14 @@ class Neighbours:
             if not any(b > base + 1 and abs(b - roof) < 1.5 and h.intersects(g) for n, h, b, _ in self.items if n != bid):
                 self.items[k] = (bid, g, base, top)
         self.tree = STRtree([g for _, g, _, _ in self.items])
+
+    def held(self, bid):
+        """Share of a raised building's plan that lower buildings hold or close in. A podium whose survey leaves a hole where the tower stands counts."""
+        n = next(k for k, e in enumerate(self.items) if e[0] == bid)
+        plan, base = self.items[n][1], self.items[n][2]
+        under = [self.items[k][1].buffer(1) for k in self.tree.query(plan.buffer(2))
+                 if k != n and self.items[k][2] < base - 0.5 and load(self.rows[k])[0][..., 1].max() > base - 3]
+        return unary_union([Polygon(p.exterior) for p in polys(unary_union(under))]).intersection(plan).area / plan.area if under else 0.0
 
     def cover(self, bid, x, z, y):
         pt = Point(x, z)
@@ -1372,7 +1457,7 @@ def build(block: str, out_dir: Path):
             u, m, d = pl[:3]
             u0, v0, u1, v1 = poly.bounds
             at = lambda a, o, y=g_top: (d + pl[3] * y + o) * m[[0, 2]] + a * u[[0, 2]]
-            low = not on_podium and v0 < g_top - 0.3
+            low = not on_podium and v0 < g_top - 0.3 and not (bid in no_podium() and u1 - u0 < 1.5)      # nor on the slats of a round column
             zone = zone_of(k)
             wall_z, ground_z = (np.r_[srgb(zone["colour"]), seed],) * 2 if zone else (wall_c, ground_c)
             mat_w, mat_g = (MATERIALS[zone["material"]],) * 2 if zone and "material" in zone else (wall_m, ground_m)
@@ -1455,7 +1540,7 @@ def build(block: str, out_dir: Path):
                                     continue
                                 for x in socket(gf, nb, bid, pl, a0 if e0 == 0 else al[e0], a1 if e1 == len(across) else al[e1], b0, g_top, top):
                                     sockets += backed(x, below) if plinth else [x]
-                    if b0 < np.nanmax(gz) + STAND and q.area >= (0.3 if ov.get("exact") else 1.0):   # the wall stands on the ground (not a survey sliver): carry it below the pavement
+                    if bid not in no_podium() and b0 < np.nanmax(gz) + STAND and q.area >= (0.3 if ov.get("exact") else 1.0):   # the wall stands on the ground (not a survey sliver): carry it below the pavement
                         wp = np.array([at(a, 0) for a in al])
                         road = np.nan_to_num(np.asarray(gf.kerb_dist(wp[:, 0], wp[:, 1]), float)) < -0.3
 
@@ -1532,6 +1617,13 @@ def build(block: str, out_dir: Path):
             rest, rn = rest[~on], rn[~on]
             if not c_.hits:
                 print(f"  {bid}: no wall takes the glass on side {c_.e['face']} (axis {c_.e.get('axis_deg', 0)}), {c_.e['box']}")
+        hung = undersides(r, T, gf, nb)
+        if len(hung):
+            rest, rn = np.concatenate([rest, hung]), np.concatenate([rn, np.repeat([[0.0, -1.0, 0.0]], len(hung), 0)])
+        if bid in no_podium() or len(hung):                  # room for the new faces: roof slivers under 3 mm wide go
+            side = np.linalg.norm(rest - np.roll(rest, 1, 1), axis=-1).max(1)
+            keep = np.linalg.norm(np.cross(rest[:, 1] - rest[:, 0], rest[:, 2] - rest[:, 0]), axis=1) / side > 0.003
+            rest, rn = rest[keep], rn[keep]
         P = rest.reshape(-1, 3)
         found = [zones.of(t.mean(0), n) for t, n in zip(rest, rn)] if zones.zones else []
         for z in {id(z): z for z in found if z}.values():

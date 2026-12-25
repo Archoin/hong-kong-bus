@@ -202,6 +202,13 @@ Fill in `uncertain` and `departures`. A lobby, stair door or blank wall never be
 "$PY" tools/city/check_shells.py block_-7_-2
 ```
 
+Two lines of the report say whether the buildings are whole:
+
+- **`watertight`**: `tools/city/watertight.py` looks at the block from 20 sides, also up from the street, and fails if one can see into a building. It names the building, the size of the spot and where to look from. The survey often has no underside where a tower hangs over the street or past its podium. `undersides()` in `build_shells.py` closes those, so a failed line means a case it does not know. Do not patch it by hand with a plate: find out where the line of sight enters.
+- **`no building floats`**: the survey leaves out the podium of some towers. List such a tower in `tools/source/city/missing_podiums.json` with the evidence. Its walls then go down to the ground, on its own outline. That is a guess, so say so in the report.
+
+The game draws both sides of a wall. A parapet with one side only is therefore no hole.
+
 ```bash
 "$PY" tools/city/build_frontage.py block_-7_-2
 ```

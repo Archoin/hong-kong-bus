@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode specular_schlick_ggx;
+render_mode cull_disabled, specular_schlick_ggx;   // both sides, as in shell_facade.gdshader
 // A glass wall: reflective panes in a grid of metal bars, upright or sloping (tools/city/build_shells.py, "curtain").
 // UV: metres along the face and in height, from a point where two bars cross. UV2.x: which wall of assets/city/curtain_walls.json. COLOR.a: seed.
 

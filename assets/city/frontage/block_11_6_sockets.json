@@ -1,4 +1,49 @@
 {
  "block": "block_11_6",
- "sockets": []
+ "sockets": [
+  {
+   "socket_id": "B348211567301063C0:W",
+   "building": "B348211567301063C0",
+   "origin": [
+    1140.992,
+    5.263,
+    634.381
+   ],
+   "axis": [
+    -0.27473,
+    0.0,
+    0.96152
+   ],
+   "normal": [
+    -0.96152,
+    0.0,
+    -0.27473
+   ],
+   "width": 23.288,
+   "bays": [
+    0.0,
+    4.658,
+    9.315,
+    13.973,
+    18.63,
+    23.288
+   ],
+   "bays_from": "even split near 4.5 m; replace with the photographed columns in stage 3",
+   "z_base": [
+    5.263,
+    5.292,
+    5.373,
+    5.28,
+    5.286
+   ],
+   "shop_top": 10.111,
+   "kerb_dist": [
+    0.7,
+    0.67,
+    0.64,
+    0.61,
+    0.58
+   ]
+  }
+ ]
 }
