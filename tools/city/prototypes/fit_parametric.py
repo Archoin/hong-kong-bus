@@ -52,12 +52,38 @@ MATS = ["V4Wall", "V4Trim", "V4Accent", "V4Ground", "V4Roof", "V4Glass", "V4Glas
 def opened(g, r=SAME):
     """The parts of g wider than 2 r."""
     g = area(g)
-    return area(shapely.intersection(g.buffer(-r, join_style=2).buffer(r, join_style=2), g, grid_size=0.001)) if not g.is_empty else g
+    if g.is_empty:
+        return g
+    inner = g.buffer(-r, join_style=2).buffer(r, join_style=2)
+    try:
+        return area(shapely.intersection(inner, g, grid_size=0.001))
+    except shapely.errors.GEOSException:                 # an outline that touches itself: on the 1 mm grid first
+        return area(shapely.intersection(shapely.set_precision(shapely.make_valid(inner), 0.001), shapely.set_precision(shapely.make_valid(g), 0.001)))
 
 
 def area(g):
     """Only the surfaces of g, without the lines and points an overlay can leave."""
-    return shapely.unary_union(B.polys(g)) if not g.is_empty else Polygon()
+    if g.is_empty:
+        return Polygon()
+    try:
+        return shapely.unary_union(B.polys(g))
+    except shapely.errors.GEOSException:
+        return shapely.unary_union([q for p in B.polys(g) for q in B.polys(shapely.set_precision(shapely.make_valid(p), 0.001))])
+
+
+def held(plans):
+    """The outlines of storeys on top of each other without the pieces that hang in the air: what neither stands on the first one nor is joined to it
+    through the storeys between."""
+    parts = [B.polys(p) for p in plans]
+    ok = [[i == 0 for _ in q] for i, q in enumerate(parts)]
+    changed = True
+    while changed:
+        changed = False
+        for i, j in [(i, i + d) for i in range(len(parts)) for d in (-1, 1) if 0 <= i + d < len(parts)]:
+            for k, q in enumerate(parts[i]):
+                if not ok[i][k] and any(o and q.intersection(r).area > 0.05 for r, o in zip(parts[j], ok[j])):
+                    ok[i][k] = changed = True
+    return [shapely.unary_union([q for q, o in zip(a, b) if o]) if not all(b) else p for p, a, b in zip(plans, parts, ok)]
 
 
 def section(T, y, plan):
@@ -531,8 +557,8 @@ def facade_column_mix(w):
     """A wall divided into upright zones, each with a template of its own (t["columns"]: metres from the left end of the side, seen from outside)."""
     zones = w.t.get("columns") or []
     at = 0.0
-    cuts = sorted((max(0.0, w.left - z1), min(w.w, w.left - z0), kind) for z0, z1, kind in zones)       # u runs from right to left
-    for u0, u1, kind in cuts:
+    cuts = sorted(((max(0.0, w.left - z1), min(w.w, w.left - z0), kind, *more) for z0, z1, kind, *more in zones), key=lambda z: z[:2])       # u runs from right to left
+    for u0, u1, kind, *more in cuts:
         if u1 - max(u0, at) < 0.25:
             continue
         u0 = max(u0, at) if u0 - at > 0.25 else at
@@ -545,6 +571,8 @@ def facade_column_mix(w):
             ww, wh = float(size[1]), float(size[2])
             use, cols = "plain_punched_wall", 2 if "two " in kind else 1
             t |= {"win": {"w": ww, "h": wh, "sill": 0.95}, "bw": (u1 - u0) / cols}
+        if more:                                            # its window in numbers (describe_facades.py): size, sill and how many side by side in the whole zone
+            t |= {"win": more[0], "bw": (more[0].get("full") or u1 - u0) / max(1, more[0].get("n", 1)) if use == "plain_punched_wall" else t.get("bw")}
         if u1 > w.w - 0.25:
             u1 = w.w
         z = w.part(u0, u1, t)
@@ -704,6 +732,8 @@ def storey_grid(bs, tiers, b, gtop, roof, ledges=()):
             continue
         fh = tiers[tier((c + d) / 2)].get("fh") or 3.2
         n = max(1, round((d - c) / fh))
+        if n == 1 and d - c > 5.4:                      # one storey as high as two
+            n = 2
         out += [(c + (d - c) * i / n, c + (d - c) * (i + 1) / n, tier(c + (d - c) * (i + 0.5) / n)) for i in range(n)]
     y, fh = roof, tiers[-1].get("fh") or 3.2                     # stair houses and tank rooms
     while y + 2.2 < bs[-1][1]:
@@ -779,7 +809,7 @@ def template_outlines(a):
             return None
         cuts, sound = [upper] * len(ys), list(range(len(ys)))                  # the survey is too broken here to give an outline: the line of the floors above
     i0 = sound[0]                                                          # lower down the hill is before it
-    low = [i for i in range(i0, len(ys)) if ys[i] < ys[i0] + 1.8 and cuts[i].area > 0.35 * fp.area][::2]
+    low = [i for i in range(i0, len(ys)) if ys[i] < ys[i0] + 1.8 and cuts[i].area > 0.35 * fp.area][::2] or [i0]
     foot = min((cuts[i] for i in low), key=lambda c: sum(c.symmetric_difference(cuts[j]).area for j in low))
     top = min((c for y, c in zip(ys, cuts) if y > cut + 0.3 and c.area > 0.35 * fp.area), key=lambda c: abs(c.area - cuts[-1].area), default=foot).simplify(0.06).buffer(0)
     bs = []
@@ -799,7 +829,7 @@ def template_outlines(a):
     base = shapely.set_precision(area(foot.simplify(0.06)), 0.005)
     plans = [area(shapely.set_precision(area(base.union(template_parts(p.difference(base), top, True)).difference(template_parts(base.difference(p), top, False))), 0.005)) for *_, p, _ in bs]
     plans = [opened(shapely.unary_union([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 1]) for q in B.polys(p)]), 0.05) for p in plans]
-    return [(q[0], q[1], p) for q, p in zip(bs, plans)]
+    return [(q[0], q[1], p) for q, p in zip(bs, held(plans)) if not p.is_empty]
 
 
 def template_storey(M, own, rows, level, gf, upper):
@@ -922,11 +952,14 @@ def build(block, spec, out, mode, street=False):
     print("sloping fronts:", {k: [(round(w[0], 1), round(w[1], 1)) for w in v] for k, v in lean.items()})
     around = Around(fitted, lean)
     level = {}
+    keep = set(json.loads((ROOT / "tools/source/city/landmarks.json").read_text())["models"]) | set(spec.get("keep", []))
     if street:
         level, own, M = street_storey(block, man["buildings"])
         own, cleared = street_level.clear_shop_walls(M, own, man["buildings"], block)
         print("walls in front of shops removed:", *cleared, sep="\n  ")
         own, flat_ = street_level.flat_fronts(M, own, man["buildings"], block, gf, level)
+        for bid in keep:                                # its street storey stays as well
+            level.pop(bid, None)
         own, tops, made, kept = template_storey(M, own, man["buildings"], level, gf, {k: v[0][2] for k, v in fitted.items()})
         print("street storey from templates [(from, m2, pieces)]:", *made.items(), sep="\n  ")
         print("street storey as surveyed, too low for a template:", *kept)
@@ -943,6 +976,9 @@ def build(block, spec, out, mode, street=False):
             street_level.pergola(mb, r, *B.load(r), fp, gf, P.hex_to_rgb_lin)
             level[bid] = -1e9                           # nothing of the game's solid slab stays
             continue
+        if bid in keep:                                 # a landmark, or a building that no template suits
+            level[bid] = 1e9
+            continue
         if s["tiers"][-1]["y"][1] < 3:                  # a pergola, a shelter: as surveyed
             c = P.hex_to_rgb_lin(s["tiers"][0]["wall"])
             if street:
@@ -951,7 +987,7 @@ def build(block, spec, out, mode, street=False):
             for t in B.load(r)[0]:
                 mb.add_tri("V4Trim", *t, c)
             continue
-        mixed = any("columns" in t[k] and t[k]["use"] == "facade_column_mix" for t in spec_tiers(s, 0, mode) for k in "NESW")
+        mixed = any("bay" in z[2] for t in spec_tiers(s, 0, mode) for k in "NESW" if t[k]["use"] == "facade_column_mix" for z in t[k].get("columns") or [])
         plan = bs[0][2]
         ring = np.array(plan.convex_hull.buffer(0.4).exterior.segmentize(2).coords)
         g = np.asarray(gf.height(ring[:, 0], ring[:, 1]), float)
@@ -961,6 +997,8 @@ def build(block, spec, out, mode, street=False):
         foot = b - 0.2 if raised else min(b, gmin) - 0.3
         bs[0] = (foot, bs[0][1], bs[0][2])
         cut = level.get(bid)
+        while cut is not None and len(bs) > 1 and bs[-1][0] < cut + 1 and bs[-1][1] - bs[-1][0] < 2.2 and bs[-1][2].area < 0.4 * bs[-2][2].area:
+            bs.pop()                                    # a hatch or a rim on a building of one storey: it ends at its roof
         if cut is not None and bid in tops and not raised and cut > bs[-1][1] - 1.5:             # hardly more than one storey: the template ends just under its roof
             low = [y1 for (_, y1, p), (*_, q) in zip(bs, bs[1:]) if q.area < 0.8 * p.area and y1 > b + 2.5]
             cut = level[bid] = min([cut, *low, bs[-1][1]]) - 0.1
@@ -978,6 +1016,14 @@ def build(block, spec, out, mode, street=False):
             foot = cut
             bs = [(max(y0, cut), y1, p) for y0, y1, p in bs if y1 > cut + 0.02]
             extras[bid] = [x for x in extras[bid] if x[0] > cut]
+            if len(bs) > 1 and bs[0][1] - bs[0][0] < 0.5:                      # a sliver of the storey below: the upper floors start here
+                bs[:2] = [(bs[0][0], bs[1][1], bs[1][2])]
+        if cut is not None and bid in tops:             # nothing hangs in the air
+            alone = held([tops[bid], *(p for *_, p in bs)])[1:]
+            bs = [(y0, y1, p) for (y0, y1, _), p in zip(bs, alone) if not p.is_empty] or bs
+        else:
+            bs = [(y0, y1, p) for (y0, y1, _), p in zip(bs, held([p for *_, p in bs])) if not p.is_empty]
+        extras[bid] = [x for x in extras[bid] if x[2].buffer(0.05).intersection(shapely.unary_union([p for y0, y1, p in bs if y0 < x[1] and y1 > x[0]])).area > 0.04]
         T, fp = B.load(r)[0], shape(r["footprint_geometry"]).buffer(0)
         low = next((y for y in np.arange(b + 0.3, bs[0][1], 0.25) if section(T, y, fp).area > 1.2), b)
         if cut is None and low > b + 2 and not raised:                  # the survey is open below: what was filled in from above may not stand on the pavement
@@ -1010,12 +1056,12 @@ def build(block, spec, out, mode, street=False):
             a, c = np.array(key[:2]), np.array(key[2:])
             for y0, y1, n, o0, o1 in parts:
                 m = (a + c) / 2 + n * 3
-                street = bool(int(gf.cls([m[0]], [m[1]])[0])) or not around.hidden(bid, m, y0 + 1)
+                seen = bool(int(gf.cls([m[0]], [m[1]])[0])) or not around.hidden(bid, m, y0 + 1)
                 side = side_name(n, s["bearing"])
                 shop = side in (gr.get("sides") or []) and gr["h"]
                 foot3 = np.array([a * (1 - f) + c * f + n for f in (0.05, 0.5, 0.95)])
                 h = float(np.max(np.asarray(gf.height(foot3[:, 0], foot3[:, 1]), float)))
-                facade(mb, bid, a, c, n, y0, y1, o0, o1, b, tiers, gtop if shop and cut is None else y0, rgb["ground"], around, street, st, side,
+                facade(mb, bid, a, c, n, y0, y1, o0, o1, b, tiers, gtop if shop and cut is None else y0, rgb["ground"], around, seen, st, side,
                        float(a @ right[side] - zero[side]), b + 1.5 if raised else h if np.isfinite(h) else y0, s["bearing"], [x[:3] for x in extras[bid] if not (mixed and x[3] == "bay")])
         # floors, ledges and roofs
         flat(mb, "V4Roof", bs[0][2], foot, rgb["roof"], up=False)
@@ -1142,6 +1188,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--spec", type=Path)
     ap.add_argument("--street", action="store_true", help="a street storey from templates on the outlines of the game's finished one, with TODO panels")
+    ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--mode", choices=("fitted", "old-templates", "pilot"), default="fitted")
     a = ap.parse_args()
     sp = json.loads((a.spec or ROOT / f"tools/source/city/parametric/{a.block}.json").read_text())

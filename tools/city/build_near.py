@@ -90,8 +90,17 @@ def glass(surface, centre):
     return P, N, C, uv, np.zeros_like(uv)
 
 
-def middle(S):
-    """The middle level: no bars and pipes, no thin or small loose parts. The bars' colour goes into the glass, so a window keeps its tone."""
+def middle(S, budget=1e9):
+    """The middle level: no bars and pipes, no thin or small loose parts. The bars' colour goes into the glass, so a window keeps its tone.
+    Over the budget the limit for "small" rises, up to 2.5 times."""
+    for k in (1, 1.25, 1.5, 2, 2.5):
+        out = _middle(S, k)
+        if sum(len(s[0]) for s in out.values()) // 3 <= budget:
+            break
+    return out
+
+
+def _middle(S, k):
     out = {}
     bars = S["V4Frame"][2][:, :3].mean(0) if "V4Frame" in S else None
     for name, s in S.items():
@@ -105,7 +114,7 @@ def middle(S):
             d = np.sort(hi - lo, axis=1)
             face = parts(*s[:2])
             area = np.bincount(face, np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2)
-            keep = np.repeat(((d[:, 1] >= THIN) & (d[:, 2] >= SMALL))[lab] & (area[face] >= FACE), 3)
+            keep = np.repeat(((d[:, 1] >= THIN * k) & (d[:, 2] >= SMALL * k))[lab] & (area[face] >= FACE * k * k), 3)
             s = tuple(x[keep] for x in s)
         if name == "ArchGlassV4" and bars is not None:
             c = s[2].copy()
@@ -114,6 +123,19 @@ def middle(S):
         if len(s[0]):
             out[name] = s
     return out
+
+
+def lighter(S, budget):
+    """Very tall blocks: over a height the near level takes the middle level's walls, as low as it must to stay in the budget."""
+    size = lambda X: sum(len(s[0]) for s in X.values()) // 3
+    M, high = middle(S), None
+    over = lambda X, y, up: {k: tuple(x[m] for x in s) for k, s in X.items() for m in [np.repeat((s[0].reshape(-1, 3, 3)[..., 1].mean(1) > y) == up, 3)] if m.any()}
+    N = S
+    while size(N) > budget and (high is None or high > 25):
+        high = 120 if high is None else high - 10                              # m over the middle of the block's ground
+        low, top = over(S, high, False), over(M, high, True)
+        N = {k: tuple(np.concatenate(x) for x in zip(*[X[k] for X in (low, top) if k in X])) for k in {**low, **top}}
+    return N, high
 
 
 def far(block, S, centre):
@@ -249,7 +271,10 @@ def main(block, source, out):
         S["TodoMark"], shown, total = own_panels(block, S["TodoMark"], centre)
         if not shown:
             del S["TodoMark"]
-    levels = {"Near": S, "Mid": middle(S), "Far": far(block, S, centre)}
+    near, high = lighter(S, BUDGET["Near"])
+    if high:
+        print(f"{block}: no window bars and pipes over {high} m")
+    levels = {"Near": near, "Mid": middle(S, BUDGET["Mid"]), "Far": far(block, S, centre)}
     n = {k: sum(len(s[0]) for s in v.values()) // 3 for k, v in levels.items()}
     for k in n:
         if n[k] > BUDGET.get(k, 1e9):
@@ -273,4 +298,5 @@ if __name__ == "__main__":
         main(a.block, a.source or Path(t), a.out)
     if a.out == ROOT / "assets/city/near":                    # the shops and signs take their places on the new walls
         import build_frontage
-        build_frontage.build(a.block, build_frontage.FRONT)
+        if (build_frontage.FRONT / f"{a.block}_frontage.json").exists():      # a block without finished shops keeps its panels
+            build_frontage.build(a.block, build_frontage.FRONT)

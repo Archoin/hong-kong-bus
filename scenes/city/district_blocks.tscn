@@ -1,5 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-4_-2.glb" id="near_-4_-2"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-3_-1.glb" id="near_-3_-1"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-3_-2.glb" id="near_-3_-2"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-4_-1.glb" id="near_-4_-1"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-5_-1.glb" id="near_-5_-1"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-5_-2.glb" id="near_-5_-2"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-6_-3.glb" id="near_-6_-3"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-9_-3.glb" id="near_-9_-3"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-8_-3.glb" id="near_-8_-3"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-8_-2.glb" id="near_-8_-2"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-6_-2.glb" id="near_-6_-2"]
 [ext_resource type="PackedScene" path="res://assets/city/blocks/block_-13_-5.glb" id="1_dc3mx"]
 [ext_resource type="PackedScene" path="res://assets/city/collision/block_-13_-5.scn" id="2_3rvyw"]
 [ext_resource type="PackedScene" path="res://assets/city/blocks/block_-1_-1.glb" id="3_cxn2l"]
@@ -459,10 +470,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 118.739075, 550)
 [node name="block_-3_-1" type="Node3D" parent="." unique_id=884199750 instance=ExtResource("37_kw8jb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 4.581051, -50)
 
+[node name="Detail" type="Node3D" parent="block_-3_-1" unique_id=1843776761 instance=ExtResource("near_-3_-1")]
+script = ExtResource("city_lod")
+
 [node name="block_-3_-1_collision" type="StaticBody3D" parent="." unique_id=1851387217 instance=ExtResource("38_www3n")]
 
 [node name="block_-3_-2" type="Node3D" parent="." unique_id=1931623593 instance=ExtResource("39_b7evw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 2.6549137, -150)
+
+[node name="Detail" type="Node3D" parent="block_-3_-2" unique_id=1961663811 instance=ExtResource("near_-3_-2")]
+script = ExtResource("city_lod")
 
 [node name="block_-3_-2_collision" type="StaticBody3D" parent="." unique_id=1947228404 instance=ExtResource("40_2s1h1")]
 
@@ -499,10 +516,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 134.34499, 550)
 [node name="block_-4_-1" type="Node3D" parent="." unique_id=325266698 instance=ExtResource("53_q7hmn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 5.874792, -50)
 
+[node name="Detail" type="Node3D" parent="block_-4_-1" unique_id=1882387520 instance=ExtResource("near_-4_-1")]
+script = ExtResource("city_lod")
+
 [node name="block_-4_-1_collision" type="StaticBody3D" parent="." unique_id=1653678680 instance=ExtResource("54_67vme")]
 
 [node name="block_-4_-2" type="Node3D" parent="." unique_id=978965774 instance=ExtResource("55_y8u1h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 3.1060927, -150)
+
+[node name="Detail" type="Node3D" parent="block_-4_-2" unique_id=1765516794 instance=ExtResource("near_-4_-2")]
+script = ExtResource("city_lod")
 
 [node name="block_-4_-2_collision" type="StaticBody3D" parent="." unique_id=1508030582 instance=ExtResource("56_twbgx")]
 
@@ -519,10 +542,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -350, 36.6515, 150)
 [node name="block_-5_-1" type="Node3D" parent="." unique_id=1271331274 instance=ExtResource("61_c1rul")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 8.919474, -50)
 
+[node name="Detail" type="Node3D" parent="block_-5_-1" unique_id=1217303333 instance=ExtResource("near_-5_-1")]
+script = ExtResource("city_lod")
+
 [node name="block_-5_-1_collision" type="StaticBody3D" parent="." unique_id=1971007102 instance=ExtResource("62_vrp3a")]
 
 [node name="block_-5_-2" type="Node3D" parent="." unique_id=1984119674 instance=ExtResource("63_3wv5b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 3.973634, -150)
+
+[node name="Detail" type="Node3D" parent="block_-5_-2" unique_id=1367851679 instance=ExtResource("near_-5_-2")]
+script = ExtResource("city_lod")
 
 [node name="block_-5_-2_collision" type="StaticBody3D" parent="." unique_id=13387420 instance=ExtResource("64_7g7il")]
 
@@ -549,10 +578,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -450, 76.016975, 250)
 [node name="block_-6_-2" type="Node3D" parent="." unique_id=203915998 instance=ExtResource("73_0akfn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 3.499, -150)
 
+[node name="Detail" type="Node3D" parent="block_-6_-2" unique_id=1127378289 instance=ExtResource("near_-6_-2")]
+script = ExtResource("city_lod")
+
 [node name="block_-6_-2_collision" type="StaticBody3D" parent="." unique_id=138296719 instance=ExtResource("74_hjn5y")]
 
 [node name="block_-6_-3" type="Node3D" parent="." unique_id=1377886584 instance=ExtResource("75_1gg8a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 3.3809187, -250)
+
+[node name="Detail" type="Node3D" parent="block_-6_-3" unique_id=875912679 instance=ExtResource("near_-6_-3")]
+script = ExtResource("city_lod")
 
 [node name="block_-6_-3_collision" type="StaticBody3D" parent="." unique_id=1153656583 instance=ExtResource("76_gqprm")]
 
@@ -587,10 +622,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 3.4517815, -250)
 [node name="block_-8_-2" type="Node3D" parent="." unique_id=42143482 instance=ExtResource("88_5tr01")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 3.7910008, -150)
 
+[node name="Detail" type="Node3D" parent="block_-8_-2" unique_id=602741314 instance=ExtResource("near_-8_-2")]
+script = ExtResource("city_lod")
+
 [node name="block_-8_-2_collision" type="StaticBody3D" parent="." unique_id=1467530876 instance=ExtResource("89_crf4i")]
 
 [node name="block_-8_-3" type="Node3D" parent="." unique_id=447209600 instance=ExtResource("90_cnmjy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 3.1210012, -250)
+
+[node name="Detail" type="Node3D" parent="block_-8_-3" unique_id=1424632532 instance=ExtResource("near_-8_-3")]
+script = ExtResource("city_lod")
 
 [node name="block_-8_-3_collision" type="StaticBody3D" parent="." unique_id=1696652537 instance=ExtResource("91_ih0le")]
 
@@ -601,6 +642,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 4.657971, -450)
 
 [node name="block_-9_-3" type="Node3D" parent="." unique_id=2117554416 instance=ExtResource("94_1l2fc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -850, 3.688488, -250)
+
+[node name="Detail" type="Node3D" parent="block_-9_-3" unique_id=1817595313 instance=ExtResource("near_-9_-3")]
+script = ExtResource("city_lod")
 
 [node name="block_-9_-3_collision" type="StaticBody3D" parent="." unique_id=638984343 instance=ExtResource("95_e34hl")]
 

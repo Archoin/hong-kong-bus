@@ -337,7 +337,17 @@ Finished shops and signs stay at every level. A "TODO: ..." panel shows only whe
 
 **Free space** (owner request, 2026-12-28). Shop fronts, name boards, hanging signs, awnings, goods and TODO panels must not cut through anything or be hidden by anything. The generators place them that way from the start: `settle` in `build_frontage.py` and `todo_panels` in `street_level.py`, both on `free_space.py`. A piece that fits nowhere is left out and noted in the frontage record. `overlaps.py <block> --list` tests the finished files (exit code 1 if anything is found) and lists what small things still stand out. A block without a near model still has the survey's sign boxes in its walls; the sign art around those cuts into them until the block is built.
 
-To put a block in the game: run `build_near.py <block>`, let Godot import it, then run `tools/city/assemble_city.gd`.
+**Description of the facades** (2026-12-28). `describe_facades.py <block>` drafts what the templates need from the Lands Department models with photos: tiers, storey height, windows and colours per side, and where shops, name boards and hanging signs are. It writes `tools/source/city/parametric/<block>.json` and `marks/<block>.json`, and never overwrites a file made by hand. It works only where those models are on disk; the others would have to be downloaded first.
+
+**Changes by a person** go into `tools/source/city/parametric/edits/<block>.json`: `{"why": {"<building>": "what and which reference"}, "parametric": {"keep": [...], "buildings": {...}}, "marks": {"sides": {...}}}`. They are laid over the draft every time, so a new draft keeps them. A building under `keep`, and every landmark in `tools/source/city/landmarks.json`, stays as the game's own shell.
+
+To put a block in the game:
+1. `describe_facades.py <block>`, unless it is described by hand
+2. `build_near.py <block>`
+3. `install_near.py <block>`, which adds it to the scene and changes nothing else there
+4. let Godot import it, then run `write_collision.gd -- <block>`
+
+`assemble_city.gd` does steps 3 and 4 for the whole city, but gives every node a new id.
 
 ## 5. What we cannot reconstruct, and the replacement
 

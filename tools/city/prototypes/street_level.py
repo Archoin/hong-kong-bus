@@ -191,6 +191,8 @@ def flat_fronts(M, own, rows, block, gf, level):
                 if not wall[max(j - 5, 0):j + 1].any() and run[0][0] not in closed:
                     lo = min((j + 1) * st, run[0][0][1] - 0.5)
                     break
+            if hi - lo < 0.6:                                                  # no wall there at street level: nothing to put a front on
+                continue
             head = max(m[3] for m, _ in run)
             d = max(x for _, x in run)
             piers = np.array([mid(D[:38, k:k + 1]) if np.isfinite(D[:38, k]).any() else -9 for k in range(int(lo / st), min(D.shape[1], int(hi / st)))])
@@ -464,6 +466,7 @@ def todo_panels(block, T, rgb, gf, plain=()):
     centre = np.array(B.placements.manifest(block)["center"], float)
     import overlaps
     sp, bodies, left = FS.Space(np.concatenate([T, FS.surroundings(block, overlaps.walls, centre)[1] + centre])), [], []
+    placed = []
 
     def put(f, u0, u1, y0, y1, z, kind, walk=-9.0):
         """The panel at its measured place, or as near to it as there is room."""
@@ -498,6 +501,13 @@ def todo_panels(block, T, rgb, gf, plain=()):
             left.append((f["id"], kind, round(u0, 1), round(u1, 1)))
             return
         _, c, a, b, p, q, t = best
+        for c0, r0, n0, w0, h0 in placed:                                         # a side of the next house right behind this one: the first panel stays
+            d = c + r * (b - a) / 2 + UP * (q - p) / 2 - c0
+            if n @ n0 > 0.8 and 0.02 < d @ n0 < 3 and -(b - a) / 2 < d @ r0 < w0 + (b - a) / 2 and -(q - p) / 2 < d[1] < h0 + (q - p) / 2:
+                if min(w0, d @ r0 + (b - a) / 2) - max(0, d @ r0 - (b - a) / 2) > 0.15 * w0:
+                    left.append((f["id"], kind, round(u0, 1), round(u1, 1)))
+                    return
+        placed.append((c, r, n, b - a, q - p))
         sp.add(t)
         panel(c, r, n, b - a, q - p, kind)
     for f in frames(block):
@@ -515,7 +525,7 @@ def todo_panels(block, T, rgb, gf, plain=()):
         names, wall = [], []
         for kind, u0, u1, y0, y1 in ordered:
             d = D[cells(u0, u1, y0, y1)]
-            d = d[np.isfinite(d) & (d > -2)]
+            d = d[np.isfinite(d) & (d > -3.6)]                              # a shop can stand 3.5 m back under the floors above
             if not len(d):
                 print(f"  {f['id']} {kind}: no wall there")
                 continue

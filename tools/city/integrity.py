@@ -740,6 +740,8 @@ def judge(b):
     s_n /= np.linalg.norm(s_n, axis=1)[:, None]
     flat_b, flat_s = pn[:, 1] > 0.5, s_n[s_t][:, 1] > 0.5
     top, s_top = _top(p[flat_b, 1], pa[flat_b]), _top(s_p[flat_s, 1], s_a[flat_s])       # the highest square metre one could stand on, so no aerial counts
+    if not np.isfinite(s_top):                                                 # a survey model without a square metre of flat roof
+        s_top = float(sv[..., 1].max())
     raw["top_difference_m"] = float(top - s_top) if np.isfinite(top + s_top) else 0.0
     if sv[..., 1].min() < ghigh + 2.5:
         raw["sunk_m"] = float(max(0.0, min(-raw["top_difference_m"], glow - q[:, 1].min() - 1.5)))      # foundations go 0.5 to 1 m down
@@ -1170,10 +1172,11 @@ def frames(block):
     shops: the frontage record's shops in the same frame, [(left, right, foot, id)]; gates: its stair and lobby doors.
     marks: what tools/source/city/marks/<block>.json says is on the front, [(kind, left, right, bottom, top)] in metres from o."""
     d, src = B.ROOT / "assets/city/frontage", B.ROOT / f"tools/source/city/marks/{block}.json"
-    if not (d / f"{block}_frontage.json").exists() or not (d / f"{block}_sockets.json").exists():
+    if not (d / f"{block}_sockets.json").exists() or not (src.exists() or (d / f"{block}_frontage.json").exists()):
         return []
     marks = json.loads(src.read_text())["sides"] if src.exists() else {}
-    bays, out = json.loads((d / f"{block}_frontage.json").read_text())["bays"], []
+    record = d / f"{block}_frontage.json"                                     # a block without finished shops has only the marks, with its hanging signs
+    bays, out = json.loads(record.read_text())["bays"] if record.exists() else [], []
     for s in json.loads((d / f"{block}_sockets.json").read_text())["sockets"]:
         mine = [b for b in bays if b["side"] == s["socket_id"]]
         o, a, n = (np.array(s[k], float) for k in ("origin", "axis", "normal"))
@@ -1182,6 +1185,7 @@ def frames(block):
         turned = a @ right < 0                                                # the side is measured from its other end
         side = marks.get(s["socket_id"], {"marks": [], "pavement": 0})
         blades = [(*((w - q["u"][1], w - q["u"][0]) if turned else q["u"]), *q["v"], *q["w"]) for b in mine for q in b.get("survey", []) if q["kind"] == "blade" and not q.get("owner")]      # a shop's own signs are build_frontage.py's
+        blades += [tuple(q) for q in side.get("hanging", [])]
         shops, gates = ([(*((w - b["to"], w - b["from"]) if turned else (b["from"], b["to"])), b["ground"] - o[1], b["id"]) for b in mine if b["kind"] in kinds] for kinds in (("shop",), ("stair", "lobby")))
         out.append({"id": s["socket_id"], "shops": shops, "gates": gates, "building": s["building"], "o": o + a * w if turned else o, "right": right, "n": n, "w": w, "blades": sorted(blades),
                     "marks": [(m["kind"], max(m["box"][0], 0.0), min(m["box"][1], w), m["box"][2] - side["pavement"], m["box"][3] - side["pavement"]) for m in side["marks"]]})
@@ -1488,7 +1492,8 @@ def evaluate(M, rows, S, beside, gf, street, holes, jobs=6):
     for r in rows:
         ring = np.array(shapely.segmentize(r["fp"].buffer(0.5).convex_hull.exterior, 3).coords)
         g = np.asarray(gf.height(ring[:, 0], ring[:, 1]), float)
-        r["ground"] = (float(np.nanmin(g)), float(np.nanmax(g))) if np.isfinite(g).any() else (float(S[rows.index(r)][..., 1].min()),) * 2
+        g = g[np.isfinite(g)]
+        r["ground"] = (float(g.min()), float(g.max())) if len(g) else (float(S[rows.index(r)][..., 1].min()),) * 2
     shift = block_shift(M, S)
     own = owners(M, rows, S, shift)
     X = np.concatenate([s for _, s in beside]) if beside else np.zeros((0, 3, 3))
