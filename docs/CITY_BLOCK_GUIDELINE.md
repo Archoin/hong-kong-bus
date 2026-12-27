@@ -12,7 +12,16 @@ The player sees the city from the street, at bus speed. So the ground floor matt
 
 The priorities set **95 %+ for landmarks** and **75 %+ for regular buildings**. The owner agreed on 2026-12-21 to measure them with a score out of 100. A regular building needs 75, a landmark 95.
 
-Each building is compared with its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest.
+**First of all it must not look broken** (owner, 2026-12-27). A building that looks slightly different from the real one is fine; one that looks broken is not. So the score has two parts:
+
+| Part | Weight | Measured by |
+|---|---|---|
+| Not broken | **60 %** | [`tools/city/integrity.py`](../tools/city/integrity.py): holes, parts in the air, parts running through each other, flicker, cut or missing windows, crumpled surfaces, blocked pavement, wrong shape at any height; shop fronts that hang above the ground, have a wall or sign in front, or are missing |
+| Accurate | 40 % | the table below |
+
+A building with a serious fault of the first kind counts as **broken** and cannot score more than 50, so it always fails. The tool measures only the finished model, never how it was made, so every method is judged alike.
+
+For the accuracy part, each building is compared with its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest.
 
 | Item | Points | Regular building | Landmark |
 |---|---|---|---|

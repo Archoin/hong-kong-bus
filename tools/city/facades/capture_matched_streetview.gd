@@ -55,6 +55,12 @@ static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
 		var node := doc.generate_scene(state)
 		var installed := blocks.get_node_or_null(NodePath(name))      # the trial replaces the block the game has
 		if installed:
+			for layer in ["Shops", "Signs"] if not OS.get_cmdline_user_args().has("--no-shops") else []:      # its shops and signs stay
+				var kept := installed.get_node_or_null(NodePath(layer))
+				if kept:
+					installed.remove_child(kept)
+					kept.owner = null
+					node.add_child(kept)
 			blocks.remove_child(installed)
 			installed.free()
 		node.name = name

@@ -1,0 +1,4907 @@
+{
+ "block": "block_-7_-2",
+ "source": {
+  "data": "Lands Department 3D Visualisation Map, individualised textured models (glTF)",
+  "attribution": "Data © Lands Department, HKSAR Government, via DATA.GOV.HK / CSDI Portal",
+  "terms": "https://data.gov.hk/en/terms-and-conditions and the CSDI portal terms of use; see tools/map_source/landsd/SOURCE.md",
+  "sheets": ["11-SW-7B", "11-SW-8A"],
+  "date": "photo date not given in the files; the matching untextured sheets have index REVISIONDATE 20260717",
+  "models": "tools/map_source/landsd/ref_textured/extracted/<sheet>/BUILDING/<ID ending A0>/",
+  "other_evidence": "first wall colour of B329551645701063C0: tools/source/city/shells/block_-7_-2.json, evidence P1 (kaartcam / Mapillary, 2017-04-11, CC BY-SA 4.0). No Street View was opened."
+ },
+ "conventions": {
+  "y": "metres above the lowest point of the building's own model (base_hkpd). For towers on a podium this is the podium roof, not the street; the 'ground' value in the block file is street level and must not be used as their base.",
+  "sides": "N, E, S, W are the walls nearest to that compass point after turning the plan by axis_deg; the real bearings are in bearing. Most walls face 40 to 44 degrees off a compass point, close to the 45 degree switch in cardinal_dir, so choose the side with axis_deg and not with the raw normal.",
+  "ground": "y0 is where the shop floor starts above the base (the lane behind is up to 2.9 m lower); h is measured from y0; sides lists the walls with a shop front; in tiers a side with ground:true is drawn by the ground template between y0 and y0+h.",
+  "side_overrides": "any tier key can be overridden per side, including fit and want. blank: no openings. party: against a neighbour (small light wells and parts above the roof next door may show; keep them plain). unreadable: photo missing or smeared, value is an assumption. columns: zones [u0, u1, kind] in metres from the left as seen from outside. joint: thin line on a plain wall.",
+  "win": "typical window: width, height, sill above the storey floor; null where there is none. bw for strips is the pane width.",
+  "colours": "daylight colour of the material judged by eye from the photos, which are mostly in shade; saturation kept low.",
+  "fit": "3 right, 2 close, 1 poor, 0 wrong. Judged for the best existing template as coded, not after changes."
+ },
+ "buildings": {
+  "B329551645701063C0": {
+   "height": 22.5,
+   "base_hkpd": 7.17,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 14.8,
+    "E": 16.7,
+    "S": 14.8,
+    "W": 16.7
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.6,
+    "wall": "#9a948a",
+    "y0": 0,
+    "sides": ["N", "W"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.6],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aaa69d",
+     "trim": "#c2beb4",
+     "accent": "#8b9189",
+     "glass": "#39434a",
+     "fh": 4.6,
+     "bw": 4.2,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "W": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [4.6, 20.9],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aaa69d",
+     "trim": "#c2beb4",
+     "accent": "#8b9189",
+     "glass": "#39434a",
+     "fh": 2.9,
+     "bw": 0.6,
+     "win": {"w": 2.3, "h": 0.9, "sill": 1.1},
+     "sides": {
+      "E": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 0.9, "sill": 1.0},
+       "bw": 2.6
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.0, "sill": 1.0},
+       "bw": 1.6,
+       "wall": "#b5a684"
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.1, "h": 1.4, "sill": 0.9},
+       "bw": 1.9
+      }
+     }
+    },
+    {
+     "y": [20.9, 22.5],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aaa69d",
+     "trim": "#c2beb4",
+     "accent": "#8b9189",
+     "glass": "#39434a",
+     "fh": 1.6,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "corner building: north and west walls both meet the street",
+    "low 1-storey wings to y=7.7 at the two street ends",
+    "enclosed-balcony bay 2.7 m wide on the north and west walls",
+    "green sheet-roof huts"
+   ],
+   "confidence": "low",
+   "notes": "Upper street walls are smeared and dark; only the enclosed bays (rows at y 9.3, 12.2, 15.0, 17.9) and the 1/F wall are readable. East and south photos are smeared with other buildings.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329551645701063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329671645501063C0": {
+   "height": 23.26,
+   "base_hkpd": 6.97,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 9.5,
+    "E": 19.0,
+    "S": 9.5,
+    "W": 19.0
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 5.1,
+    "wall": "#77736d",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.1],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5b2aa",
+     "trim": "#cbc8bf",
+     "accent": "#8f8d86",
+     "glass": "#4a4f4c",
+     "fh": 5.1,
+     "bw": 4.4,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [5.1, 21.0],
+     "asm": "box_hood_pair",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#b5b2aa",
+     "trim": "#cbc8bf",
+     "accent": "#8f8d86",
+     "glass": "#4a4f4c",
+     "fh": 2.92,
+     "bw": 2.3,
+     "win": {"w": 1.85, "h": 0.95, "sill": 1.3},
+     "sides": {
+      "E": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.9, "h": 1.1, "sill": 1.0},
+       "bw": 3.0,
+       "unreadable": true,
+       "columns": [
+        [0, 11.5, "light well, punched, smeared"],
+        [11.5, 19, "party wall"]
+       ]
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.9, "h": 1.1, "sill": 1.0},
+       "bw": 3.0,
+       "unreadable": true,
+       "columns": [
+        [0, 7.5, "party wall"],
+        [7.5, 19, "light well, punched, smeared"]
+       ]
+      },
+      "S": {
+       "asm": "commercial_wide_ribbon",
+       "fit": 1,
+       "want": "tenement_strip_window",
+       "win": {"w": 4.4, "h": 1.4, "sill": 1.0},
+       "bw": 0.7
+      }
+     }
+    },
+    {
+     "y": [21.0, 23.26],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5b2aa",
+     "trim": "#cbc8bf",
+     "accent": "#8f8d86",
+     "glass": "#4a4f4c",
+     "fh": 2.26,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "stair door between two shops",
+    "thin slab hoods at y 8, 11, 14 and 20.2",
+    "rear extension to y=8.3",
+    "light wells on the east and west sides",
+    "green sheet-roof huts"
+   ],
+   "confidence": "high",
+   "notes": "Front is sharp: 5 storeys of 4 windows, four panes each. Rear strips are smeared; wall is weathered pale render.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329671645501063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329731644901063C0": {
+   "height": 23.47,
+   "base_hkpd": 6.97,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 4.8,
+    "E": 17.4,
+    "S": 4.8,
+    "W": 17.4
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 5.1,
+    "wall": "#8f877b",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.1],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#a8a194",
+     "trim": "#bdb7a8",
+     "accent": "#8b8577",
+     "glass": "#434845",
+     "fh": 5.1,
+     "bw": 4.5,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [5.1, 20.0],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#a8a194",
+     "trim": "#bdb7a8",
+     "accent": "#8b8577",
+     "glass": "#434845",
+     "fh": 2.95,
+     "bw": 0.7,
+     "win": {"w": 3.9, "h": 1.1, "sill": 1.2},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "asm": "commercial_wide_ribbon",
+       "fit": 1,
+       "want": "tenement_strip_window",
+       "win": {"w": 2.3, "h": 1.3, "sill": 1.0},
+       "bw": 0.7
+      }
+     }
+    },
+    {
+     "y": [20.0, 23.47],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#a8a194",
+     "trim": "#bdb7a8",
+     "accent": "#8b8577",
+     "glass": "#434845",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": ["one-bay tenement 4.5 m wide", "rear extension to y=8.7", "stepped roof huts"],
+   "confidence": "medium",
+   "notes": "Front is dark; strips with several window air conditioners read at y 18.9, 15.8, 12.8, 9.8, 6.5. Rear is smeared.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329731644901063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329771644501063C0": {
+   "height": 22.59,
+   "base_hkpd": 6.97,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.2,
+    "E": 17.4,
+    "S": 5.2,
+    "W": 17.4
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 5.1,
+    "wall": "#8f8676",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.1],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5ab92",
+     "trim": "#cfc9b8",
+     "accent": "#a08f6c",
+     "glass": "#40443f",
+     "fh": 5.1,
+     "bw": 4.8,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [5.1, 20.0],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#b5ab92",
+     "trim": "#cfc9b8",
+     "accent": "#a08f6c",
+     "glass": "#40443f",
+     "fh": 2.95,
+     "bw": 0.7,
+     "win": {"w": 4.2, "h": 1.0, "sill": 1.3},
+     "sides": {
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#a39f98",
+       "note": "plain render on the front 4.5 m; the rest is smeared"
+      },
+      "S": {
+       "asm": "commercial_wide_ribbon",
+       "fit": 1,
+       "want": "tenement_strip_window",
+       "win": {"w": 2.3, "h": 1.3, "sill": 1.0},
+       "bw": 0.7
+      }
+     }
+    },
+    {
+     "y": [20.0, 22.59],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5ab92",
+     "trim": "#cfc9b8",
+     "accent": "#a08f6c",
+     "glass": "#40443f",
+     "fh": 2.59,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "one-bay tenement 4.8 m wide",
+    "pale slab hood 0.5 m high above each strip",
+    "middle pier on the 4/F only",
+    "rear extension to y=8.7"
+   ],
+   "confidence": "medium",
+   "notes": "Front is readable; the open gap on the east side is smeared, so a few rear windows may be missing there.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329771644501063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329821646801063C0": {
+   "height": 23.05,
+   "base_hkpd": 6.95,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.2,
+    "E": 12.2,
+    "S": 5.2,
+    "W": 12.2
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 5.65,
+    "wall": "#c2beb4",
+    "y0": 0,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.65],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c9c5b8",
+     "trim": "#dcd9cf",
+     "accent": "#8a7a5e",
+     "glass": "#3f4444",
+     "fh": 5.65,
+     "bw": 4.8,
+     "win": null,
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#a9a89f"
+      }
+     }
+    },
+    {
+     "y": [5.65, 20.7],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c9c5b8",
+     "trim": "#dcd9cf",
+     "accent": "#8a7a5e",
+     "glass": "#3f4444",
+     "fh": 3.05,
+     "bw": 0.7,
+     "win": {"w": 3.7, "h": 1.3, "sill": 1.0},
+     "sides": {
+      "W": {
+       "blank": true,
+       "note": "party wall below y=12, plain render above"
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.6, "h": 0.9, "sill": 1.2},
+       "bw": 2.6,
+       "wall": "#a9aca6"
+      },
+      "E": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 1.1, "sill": 1.0},
+       "bw": 2.0
+      }
+     }
+    },
+    {
+     "y": [20.7, 23.05],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c9c5b8",
+     "trim": "#dcd9cf",
+     "accent": "#8a7a5e",
+     "glass": "#3f4444",
+     "fh": 2.35,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "one-bay tenement, east wall open to a lane",
+    "brown sheet panel 7.6 m long at y 15.2 to 17.8 on the east wall",
+    "external drain pipes",
+    "shop recessed 1.9 m under the upper floors"
+   ],
+   "confidence": "medium",
+   "notes": "Street front is slanted and blurred: strips and awnings, storey count from the bands (about 5). East wall is readable above y=12.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329821646801063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329881642902063C0": {
+   "height": 24.54,
+   "base_hkpd": 6.6,
+   "axis_deg": -43.5,
+   "bearing": {
+    "N": 43,
+    "E": 134,
+    "S": 224,
+    "W": 314
+   },
+   "width": {
+    "N": 28.0,
+    "E": 17.9,
+    "S": 28.0,
+    "W": 17.9
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 5.3,
+    "wall": "#5b5751",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.3],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#5b5751",
+     "trim": "#6e675d",
+     "accent": "#6e675d",
+     "glass": "#3a4449",
+     "fh": 5.3,
+     "bw": 5.8,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#7b7a5c"
+      }
+     }
+    },
+    {
+     "y": [5.3, 22.9],
+     "asm": "curtain_transom_grid",
+     "fit": 2,
+     "want": null,
+     "wall": "#5b5751",
+     "trim": "#6e675d",
+     "accent": "#6e675d",
+     "glass": "#3a4449",
+     "fh": 5.25,
+     "bw": 5.8,
+     "win": {"w": 5.3, "h": 4.8, "sill": 0.2},
+     "sides": {
+      "E": {
+       "blank": true,
+       "note": "dark smear, no opening visible"
+      },
+      "W": {
+       "blank": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#7b7a5c",
+       "note": "planted bank up to y=16.4, wall and trees above"
+      }
+     }
+    },
+    {
+     "y": [22.9, 24.54],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#5b5751",
+     "trim": "#6e675d",
+     "accent": "#6e675d",
+     "glass": "#3a4449",
+     "fh": 1.64,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: 1.6 m railing"
+    }
+   ],
+   "shape": [
+    "podium of the tower B329891642901063C0",
+    "full-height glazing in a dark metal frame 0.4 m wide, bays 5.3 to 6 m, not aligned between storeys",
+    "top storey recessed with planting",
+    "rear stands against a bank"
+   ],
+   "confidence": "medium",
+   "notes": "North front is sharp but shows reflections; the frame is drawn 0.1 m wide by the template instead of 0.4 m.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329881642902063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329891642901063C0": {
+   "height": 85.97,
+   "base_hkpd": 29.49,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 27.9,
+    "E": 13.0,
+    "S": 27.9,
+    "W": 13.0
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 0,
+    "wall": "#7b7770",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 70],
+     "asm": "recessed_balcony_stack",
+     "fit": 2,
+     "want": "balcony_band_rail",
+     "wall": "#7b7770",
+     "trim": "#b5a68f",
+     "accent": "#ad7a50",
+     "glass": "#3f5260",
+     "fh": 3.15,
+     "bw": 3.4,
+     "win": {"w": 3.2, "h": 2.3, "sill": 0},
+     "sides": {
+      "N": {
+       "columns": [
+        [0, 1.1, "curtain"],
+        [1.1, 4.6, "balcony tan"],
+        [4.6, 5.8, "dark pier with small window"],
+        [5.8, 9.1, "balcony orange"],
+        [9.1, 9.7, "dark pier"],
+        [9.7, 13, "balcony orange"],
+        [13, 14.8, "curtain recess"],
+        [14.8, 18.3, "balcony orange"],
+        [18.3, 18.8, "dark pier"],
+        [18.8, 22, "balcony orange"],
+        [22, 23.4, "dark pier with small window"],
+        [23.4, 26.8, "balcony tan"],
+        [26.8, 27.9, "curtain"]
+       ]
+      },
+      "S": {
+       "asm": "curtain_transom_grid",
+       "fit": 1,
+       "want": "facade_column_mix",
+       "bw": 0.85,
+       "columns": [
+        [0, 4.7, "curtain"],
+        [4.7, 7.6, "punched"],
+        [7.6, 9.6, "recess"],
+        [9.6, 17, "blank"],
+        [17, 21.8, "punched"],
+        [21.8, 23.2, "recess"],
+        [23.2, 27.9, "curtain"]
+       ],
+       "win": {"w": 0.8, "h": 1.3, "sill": 1.0}
+      },
+      "E": {
+       "blank": true,
+       "wall": "#7b7770",
+       "joint": {
+        "pitch": 6.3,
+        "h": 0.18,
+        "color": "#b08a4e"
+       }
+      },
+      "W": {
+       "blank": true,
+       "wall": "#7b7770",
+       "joint": {
+        "pitch": 6.3,
+        "h": 0.18,
+        "color": "#b08a4e"
+       }
+      }
+     }
+    },
+    {
+     "y": [70, 77.2],
+     "asm": "recessed_balcony_stack",
+     "fit": 2,
+     "want": "balcony_band_rail",
+     "wall": "#7b7770",
+     "trim": "#b5a68f",
+     "accent": "#ad7a50",
+     "glass": "#3f5260",
+     "fh": 3.15,
+     "bw": 3.4,
+     "win": {"w": 3.2, "h": 2.3, "sill": 0},
+     "sides": {
+      "N": {
+       "columns": [
+        [0, 1.1, "curtain"],
+        [1.1, 4.6, "balcony tan"],
+        [4.6, 5.8, "dark pier with small window"],
+        [5.8, 9.1, "balcony orange"],
+        [9.1, 9.7, "dark pier"],
+        [9.7, 13, "balcony orange"],
+        [13, 14.8, "curtain recess"],
+        [14.8, 18.3, "balcony orange"],
+        [18.3, 18.8, "dark pier"],
+        [18.8, 22, "balcony orange"],
+        [22, 23.4, "dark pier with small window"],
+        [23.4, 26.8, "balcony tan"],
+        [26.8, 27.9, "curtain"]
+       ]
+      },
+      "S": {
+       "asm": "curtain_transom_grid",
+       "fit": 1,
+       "want": "facade_column_mix",
+       "bw": 0.85,
+       "columns": [
+        [0, 4.7, "curtain"],
+        [4.7, 7.6, "punched"],
+        [7.6, 9.6, "recess"],
+        [9.6, 17, "blank"],
+        [17, 21.8, "punched"],
+        [21.8, 23.2, "recess"],
+        [23.2, 27.9, "curtain"]
+       ],
+       "win": {"w": 0.8, "h": 1.3, "sill": 1.0}
+      },
+      "E": {
+       "blank": true,
+       "wall": "#7b7770",
+       "joint": {
+        "pitch": 6.3,
+        "h": 0.18,
+        "color": "#b08a4e"
+       }
+      },
+      "W": {
+       "blank": true,
+       "wall": "#7b7770",
+       "joint": {
+        "pitch": 6.3,
+        "h": 0.18,
+        "color": "#b08a4e"
+       }
+      }
+     }
+    },
+    {
+     "y": [77.2, 85.97],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#7b7770",
+     "trim": "#b5a68f",
+     "accent": "#ad7a50",
+     "glass": "#3f5260",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: lift core with two ochre lines per wall, 1 m railing round the lower roofs"
+    }
+   ],
+   "shape": [
+    "tower standing on the roof of podium B329881642902063C0 (its y=0 is 29.5 m HKPD)",
+    "terrace step at y=70 at both ends",
+    "slab balconies between dark piers",
+    "solid lift core"
+   ],
+   "confidence": "high",
+   "notes": "Balconies are 22 storeys at 3.15 m. Side walls are plain grey tile with a thin ochre line every 2 storeys. Between y 0 and 44 the balcony bays differ slightly from those above.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329891642901063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329891646001063C0": {
+   "height": 26.56,
+   "base_hkpd": 4.17,
+   "axis_deg": -40.5,
+   "bearing": {
+    "N": 40,
+    "E": 130,
+    "S": 220,
+    "W": 310
+   },
+   "width": {
+    "N": 4.8,
+    "E": 15.5,
+    "S": 4.8,
+    "W": 15.5
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.3,
+    "wall": "#a69f9a",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.2],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#c2b59b",
+     "trim": "#d2c8b2",
+     "accent": "#9e927a",
+     "glass": "#3e4140",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.8, "h": 1.1, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#a7a899"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "wall": "#b5ab97",
+       "note": "dark, unreadable below y=6"
+      }
+     }
+    },
+    {
+     "y": [7.2, 23.95],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c2b59b",
+     "trim": "#d2c8b2",
+     "accent": "#9e927a",
+     "glass": "#3e4140",
+     "fh": 3.05,
+     "bw": 0.7,
+     "win": {"w": 3.4, "h": 1.3, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#a7a899"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.9, "h": 1.1, "sill": 1.1},
+       "bw": 2.2,
+       "wall": "#cdc3ac",
+       "pipes": true
+      }
+     }
+    },
+    {
+     "y": [23.95, 26.56],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c2b59b",
+     "trim": "#d2c8b2",
+     "accent": "#9e927a",
+     "glass": "#3e4140",
+     "fh": 2.61,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "upper floors overhang the shop by 1.5 m",
+    "west wall open: 6 to 7 small windows a storey and drain pipes",
+    "rear extension to y=9.6",
+    "roof terrace"
+   ],
+   "confidence": "high",
+   "notes": "The east photo is a smear of roofs but that side is a party wall. Shop front was under bamboo scaffolding.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329891646001063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329891649402063C0": {
+   "height": 31.29,
+   "base_hkpd": 3.37,
+   "axis_deg": -40.5,
+   "bearing": {
+    "N": 40,
+    "E": 130,
+    "S": 220,
+    "W": 310
+   },
+   "width": {
+    "N": 40.6,
+    "E": 43.8,
+    "S": 40.6,
+    "W": 43.8
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 5.8,
+    "wall": "#5a5c5b",
+    "y0": 1.5,
+    "sides": ["S", "W"]
+   },
+   "tiers": [
+    {
+     "y": [0, 15.6],
+     "asm": "curtain_transom_grid",
+     "fit": 1,
+     "want": "facade_column_mix",
+     "wall": "#cfc8b6",
+     "trim": "#dcd6c6",
+     "accent": "#b9c6b6",
+     "glass": "#71867c",
+     "fh": 4.6,
+     "bw": 1.6,
+     "win": {"w": 1.5, "h": 3.9, "sill": 0.4},
+     "sides": {
+      "S": {
+       "columns": [
+        [0, 17, "dark glass, two tall storeys with louvre bands at y 7.5-9.3 and 14-15.6"],
+        [17, 22.5, "ribbed metal wall"],
+        [22.5, 37, "white frame with glass shopfront and louvres"],
+        [37, 40.6, "blank stone"]
+       ],
+       "wall": "#4d4b48"
+      },
+      "W": {
+       "wall": "#4d4b48",
+       "columns": [
+        [0, 14.5, "planted wall"],
+        [14.5, 37.5, "dark glass, two tall storeys"],
+        [37.5, 43.8, "ribbed metal wall"]
+       ]
+      },
+      "N": {
+       "blank": true,
+       "wall": "#6f7462",
+       "unreadable": true
+      },
+      "E": {
+       "fit": 2,
+       "columns": [
+        [0, 16.8, "party wall"],
+        [16.8, 21.4, "blank stone"],
+        [21.4, 32.5, "green-tinted curtain wall"],
+        [32.5, 43.8, "blank stone panels, small windows"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [15.6, 27.1],
+     "asm": "curtain_transom_grid",
+     "fit": 2,
+     "want": null,
+     "wall": "#cfc8b6",
+     "trim": "#dcd6c6",
+     "accent": "#b9c6b6",
+     "glass": "#71867c",
+     "fh": 3.4,
+     "bw": 1.15,
+     "win": {"w": 1.05, "h": 2.0, "sill": 1.0},
+     "sides": {
+      "N": {
+       "blank": true,
+       "note": "stone band and one tall opening; set back behind the columns"
+      },
+      "W": {
+       "blank": true,
+       "note": "mostly open terrace"
+      }
+     }
+    },
+    {
+     "y": [27.1, 31.29],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#cfc8b6",
+     "trim": "#dcd6c6",
+     "accent": "#b9c6b6",
+     "glass": "#71867c",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stone-faced roof slab 4.2 m deep carried by round columns"
+    }
+   ],
+   "shape": [
+    "podium building of tower B329921648201063C0",
+    "free-standing round columns 2 m across carry a deep roof slab from y=15.6 to 27",
+    "curved glass drum on the west",
+    "roof garden and pool at y=15.6",
+    "street slopes about 3 m along the front"
+   ],
+   "confidence": "low",
+   "notes": "Irregular one-off building: a template can give only the glass and stone, not the columns and slab. North podium wall is a dark smear.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329891649402063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329921645701063C0": {
+   "height": 26.56,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.4,
+    "E": 15.4,
+    "S": 5.4,
+    "W": 15.4
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.3,
+    "wall": "#aca598",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.2],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#c6bba0",
+     "trim": "#d6cdb8",
+     "accent": "#9c9078",
+     "glass": "#3b3e3d",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.8, "h": 1.1, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#9da093"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.2, 23.95],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c6bba0",
+     "trim": "#d6cdb8",
+     "accent": "#9c9078",
+     "glass": "#3b3e3d",
+     "fh": 3.05,
+     "bw": 0.75,
+     "win": {"w": 3.9, "h": 1.3, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#9da093"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [23.95, 26.56],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c6bba0",
+     "trim": "#d6cdb8",
+     "accent": "#9c9078",
+     "glass": "#3b3e3d",
+     "fh": 2.61,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "upper floors overhang the shop by 1.5 m",
+    "window air conditioners set in the strips",
+    "rear light well and extension to y=9.6",
+    "roof terrace"
+   ],
+   "confidence": "high",
+   "notes": "Strip starts 1.2 m from the left edge; on one storey it is two windows with a post.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329921645701063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329921648201063C0": {
+   "height": 128.28,
+   "base_hkpd": 34.66,
+   "axis_deg": -39.5,
+   "bearing": {
+    "N": 40,
+    "E": 130,
+    "S": 220,
+    "W": 310
+   },
+   "width": {
+    "N": 30.8,
+    "E": 25.4,
+    "S": 30.8,
+    "W": 25.4
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 0,
+    "wall": "#cfcbc0",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 27.2],
+     "asm": "cantilever_bay_windows",
+     "fit": 1,
+     "want": "facade_column_mix",
+     "wall": "#cfcbc0",
+     "trim": "#c9b898",
+     "accent": "#4d4d52",
+     "glass": "#839792",
+     "fh": 3.37,
+     "bw": 3.5,
+     "win": {"w": 3.3, "h": 2.0, "sill": 0.95},
+     "sides": {
+      "N": {
+       "columns": [
+        [0, 1, "bay window"],
+        [1, 4.6, "bay window"],
+        [4.6, 5.2, "blank"],
+        [5.2, 6.6, "punched"],
+        [6.6, 8, "blank"],
+        [8, 12.2, "dark blank"],
+        [12.2, 14.4, "blank"],
+        [14.4, 17.3, "bay window"],
+        [17.3, 18, "dark blank"],
+        [18, 20.6, "bay window"],
+        [20.6, 21.3, "blank"],
+        [21.3, 26.7, "balcony, angled"],
+        [26.7, 27.4, "blank"],
+        [27.4, 30.8, "bay window"]
+       ]
+      },
+      "E": {
+       "columns": [
+        [0, 3.1, "bay window"],
+        [3.1, 3.9, "dark blank"],
+        [3.9, 7, "bay window"],
+        [7, 7.7, "blank"],
+        [7.7, 9.3, "punched, dark wall"],
+        [9.3, 13.2, "balcony pair"],
+        [13.2, 14.5, "punched, dark wall"],
+        [14.5, 15.4, "blank"],
+        [15.4, 18.9, "bay window"],
+        [18.9, 21.4, "blank"],
+        [21.4, 22.7, "punched"],
+        [22.7, 24.1, "dark blank"],
+        [24.1, 25.4, "bay window"]
+       ]
+      },
+      "S": {
+       "columns": [
+        [0, 2.4, "blank"],
+        [2.4, 3.4, "bay window"],
+        [3.4, 5.8, "dark blank"],
+        [5.8, 9.7, "bay window"],
+        [9.7, 12.3, "balcony, metal rail"],
+        [12.3, 21.2, "dark blank with two window columns 0.9 x 1.5 m"],
+        [21.2, 23.4, "balcony, metal rail"],
+        [23.4, 25.1, "punched"],
+        [25.1, 27.9, "blank"],
+        [27.9, 29.7, "bay window"],
+        [29.7, 30.8, "dark blank"]
+       ]
+      },
+      "W": {
+       "columns": [
+        [0, 1.4, "bay window"],
+        [1.4, 1.9, "dark blank"],
+        [1.9, 3.3, "bay window"],
+        [3.3, 6.6, "balcony, angled"],
+        [6.6, 7, "blank"],
+        [7, 9.8, "bay window"],
+        [9.8, 13.2, "blank"],
+        [13.2, 21.7, "dark blank"],
+        [21.7, 25.4, "punched, outside pipes"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [27.2, 30.6],
+     "asm": "refuge_louver_band",
+     "fit": 1,
+     "want": "facade_column_mix",
+     "wall": "#cfcbc0",
+     "trim": "#c9b898",
+     "accent": "#4d4d52",
+     "glass": "#839792",
+     "fh": 3.4,
+     "bw": 3.5,
+     "win": null,
+     "sides": {}
+    },
+    {
+     "y": [30.6, 103.3],
+     "asm": "cantilever_bay_windows",
+     "fit": 1,
+     "want": "facade_column_mix",
+     "wall": "#cfcbc0",
+     "trim": "#c9b898",
+     "accent": "#4d4d52",
+     "glass": "#839792",
+     "fh": 3.37,
+     "bw": 3.5,
+     "win": {"w": 3.3, "h": 2.0, "sill": 0.95},
+     "sides": {
+      "N": {
+       "columns": [
+        [0, 1, "bay window"],
+        [1, 4.6, "bay window"],
+        [4.6, 5.2, "blank"],
+        [5.2, 6.6, "punched"],
+        [6.6, 8, "blank"],
+        [8, 12.2, "dark blank"],
+        [12.2, 14.4, "blank"],
+        [14.4, 17.3, "bay window"],
+        [17.3, 18, "dark blank"],
+        [18, 20.6, "bay window"],
+        [20.6, 21.3, "blank"],
+        [21.3, 26.7, "balcony, angled"],
+        [26.7, 27.4, "blank"],
+        [27.4, 30.8, "bay window"]
+       ]
+      },
+      "E": {
+       "columns": [
+        [0, 3.1, "bay window"],
+        [3.1, 3.9, "dark blank"],
+        [3.9, 7, "bay window"],
+        [7, 7.7, "blank"],
+        [7.7, 9.3, "punched, dark wall"],
+        [9.3, 13.2, "balcony pair"],
+        [13.2, 14.5, "punched, dark wall"],
+        [14.5, 15.4, "blank"],
+        [15.4, 18.9, "bay window"],
+        [18.9, 21.4, "blank"],
+        [21.4, 22.7, "punched"],
+        [22.7, 24.1, "dark blank"],
+        [24.1, 25.4, "bay window"]
+       ]
+      },
+      "S": {
+       "columns": [
+        [0, 2.4, "blank"],
+        [2.4, 3.4, "bay window"],
+        [3.4, 5.8, "dark blank"],
+        [5.8, 9.7, "bay window"],
+        [9.7, 12.3, "balcony, metal rail"],
+        [12.3, 21.2, "dark blank with two window columns 0.9 x 1.5 m"],
+        [21.2, 23.4, "balcony, metal rail"],
+        [23.4, 25.1, "punched"],
+        [25.1, 27.9, "blank"],
+        [27.9, 29.7, "bay window"],
+        [29.7, 30.8, "dark blank"]
+       ]
+      },
+      "W": {
+       "columns": [
+        [0, 1.4, "bay window"],
+        [1.4, 1.9, "dark blank"],
+        [1.9, 3.3, "bay window"],
+        [3.3, 6.6, "balcony, angled"],
+        [6.6, 7, "blank"],
+        [7, 9.8, "bay window"],
+        [9.8, 13.2, "blank"],
+        [13.2, 21.7, "dark blank"],
+        [21.7, 25.4, "punched, outside pipes"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [103.3, 117],
+     "asm": "curtain_transom_grid",
+     "fit": 2,
+     "want": null,
+     "wall": "#4a5355",
+     "trim": "#5f6a6b",
+     "accent": "#4b5557",
+     "glass": "#4c6668",
+     "fh": 3.4,
+     "bw": 1.4,
+     "win": {"w": 1.3, "h": 2.9, "sill": 0.2},
+     "sides": {
+      "S": {
+       "fit": 1,
+       "want": "facade_column_mix",
+       "columns": [
+        [0, 3.1, "curtain"],
+        [3.1, 12.5, "mixed, terrace"],
+        [12.5, 23, "blank with two window columns 0.9 x 1.8 m"],
+        [23, 30.8, "curtain"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [117, 128.28],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#cfcbc0",
+     "trim": "#c9b898",
+     "accent": "#4d4d52",
+     "glass": "#839792",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#d6d0c4"
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: white lift core with vertical ribs at 1 m pitch"
+    }
+   ],
+   "shape": [
+    "tower standing on podium B329891649402063C0 (its y=0 is 34.7 m HKPD)",
+    "window bays, narrow balconies, plain tile strips and dark recesses side by side",
+    "plain refuge storey at y 27 to 30.6",
+    "dark glass top storeys at y 103 to 117",
+    "white core cladding from y=92 on the south side"
+   ],
+   "confidence": "high",
+   "notes": "30 storeys at 3.37 m up to y=103. Bay windows have a projecting beige sill panel 0.9 m high. Dark core tiles form a faint chequer 1.5 to 3 m wide.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329921648201063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B329961645401063C0": {
+   "height": 26.3,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 4.5,
+    "E": 14.3,
+    "S": 4.5,
+    "W": 14.3
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.8,
+    "wall": "#8f8878",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.7],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#c4a873",
+     "trim": "#d6c6a0",
+     "accent": "#a88c5c",
+     "glass": "#3b3a36",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.6, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.5, "h": 1.3, "sill": 1.0},
+       "bw": 1.3,
+       "wall": "#a39f8d",
+       "note": "trees hide y below 10"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.7, 23.95],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c4a873",
+     "trim": "#d6c6a0",
+     "accent": "#a88c5c",
+     "glass": "#3b3a36",
+     "fh": 3.2,
+     "bw": 0.7,
+     "win": {"w": 4.0, "h": 1.25, "sill": 1.2},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.5, "h": 1.3, "sill": 1.0},
+       "bw": 1.3,
+       "wall": "#a39f8d"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [23.95, 26.3],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c4a873",
+     "trim": "#d6c6a0",
+     "accent": "#a88c5c",
+     "glass": "#3b3a36",
+     "fh": 2.35,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "upper floors overhang the shop by 1.8 m",
+    "1/F has a pale beige parapet 1.7 m high instead of ochre",
+    "thin slab lip above each strip",
+    "rear light well"
+   ],
+   "confidence": "high",
+   "notes": "Ochre paint seen in sun, muted here.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B329961645401063C0.png",
+   "sheet": "11-SW-7B"
+  },
+  "B330001645101063C0": {
+   "height": 26.3,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.0,
+    "E": 17.5,
+    "S": 5.0,
+    "W": 17.5
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.8,
+    "wall": "#a39f94",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.7],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#c8b182",
+     "trim": "#d6c8a4",
+     "accent": "#a58d62",
+     "glass": "#3f3c3a",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.8, "h": 1.0, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#9a9681",
+       "unreadable": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.7, 23.95],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c8b182",
+     "trim": "#d6c8a4",
+     "accent": "#a58d62",
+     "glass": "#3f3c3a",
+     "fh": 3.2,
+     "bw": 0.8,
+     "win": {"w": 4.5, "h": 1.5, "sill": 1.1},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.75, "h": 1.15, "sill": 1.0},
+       "bw": 1.5,
+       "wall": "#8f8a72"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [23.95, 26.3],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c8b182",
+     "trim": "#d6c8a4",
+     "accent": "#a58d62",
+     "glass": "#3f3c3a",
+     "fh": 2.35,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "upper floors overhang the shop by 1.8 m",
+    "1/F painted white with one 6-pane window 4.6 x 1.8 m",
+    "rear extensions at y=5.9 and 10.8",
+    "roof terrace"
+   ],
+   "confidence": "medium",
+   "notes": "Upper front is slanted and blurred; strips read at y 13.5, 16.5, 19.5 and 23.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330001645101063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330031644801063C0": {
+   "height": 26.67,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 9.4,
+    "E": 15.3,
+    "S": 9.4,
+    "W": 15.3
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.8,
+    "wall": "#8f8a7c",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.7],
+     "asm": "recessed_utility_stack",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#aaa797",
+     "trim": "#c3c0b4",
+     "accent": "#b5a878",
+     "glass": "#393e3e",
+     "fh": 3.0,
+     "bw": 2.3,
+     "win": {"w": 1.4, "h": 1.1, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.3, "h": 1.0, "sill": 1.0},
+       "bw": 2.2
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.7, 22.9],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aaa797",
+     "trim": "#c3c0b4",
+     "accent": "#b5a878",
+     "glass": "#393e3e",
+     "fh": 2.95,
+     "bw": 0.7,
+     "win": {"w": 4.0, "h": 1.3, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.1, "h": 0.9, "sill": 1.1},
+       "bw": 1.9
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [22.9, 26.67],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aaa797",
+     "trim": "#c3c0b4",
+     "accent": "#b5a878",
+     "glass": "#393e3e",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "two flats a storey, 9.2 m wide",
+    "upper floors above y=10.5 overhang the 1/F by 1.4 m",
+    "folding awnings and drying racks over some windows",
+    "rear block to y=13.8",
+    "green sheet canopy on the roof"
+   ],
+   "confidence": "high",
+   "notes": "Rear upper wall has small windows at staggered heights.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330031644801063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330101644201063C0": {
+   "height": 22.62,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 4.6,
+    "E": 15.0,
+    "S": 4.6,
+    "W": 15.0
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 3.9,
+    "wall": "#857f76",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 6.8],
+     "asm": "recessed_utility_stack",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#96958e",
+     "trim": "#a9a8a0",
+     "accent": "#86857d",
+     "glass": "#3d4142",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 1.2, "h": 1.6, "sill": 0.8},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 1.6, "sill": 0.8},
+       "bw": 1.5
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [6.8, 21.4],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#96958e",
+     "trim": "#a9a8a0",
+     "accent": "#86857d",
+     "glass": "#3d4142",
+     "fh": 3.0,
+     "bw": 0.7,
+     "win": {"w": 3.6, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "commercial_wide_ribbon",
+       "fit": 1,
+       "want": "tenement_strip_window",
+       "win": {"w": 3.8, "h": 1.2, "sill": 1.0},
+       "bw": 0.7
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [21.4, 22.62],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#96958e",
+     "trim": "#a9a8a0",
+     "accent": "#86857d",
+     "glass": "#3d4142",
+     "fh": 1.22,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: parapet"
+    }
+   ],
+   "shape": ["one-bay tenement 4.4 m wide", "canopy over the pavement at y=6.5, 1.3 m deep"],
+   "confidence": "low",
+   "notes": "Both ends are very dark and noisy. Storeys inferred from air conditioners at y 20.5, 17.5, 14.5 and 11.7; colour is a guess at weathered grey render.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330101644201063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330141643901063C0": {
+   "height": 27.83,
+   "base_hkpd": 4.17,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.6,
+    "E": 15.5,
+    "S": 5.6,
+    "W": 15.5
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 3.8,
+    "wall": "#8f897c",
+    "y0": 2.9,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 6.7],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#a39d8e",
+     "trim": "#bcb8aa",
+     "accent": "#8c7f68",
+     "glass": "#4a5558",
+     "fh": 3.0,
+     "bw": 2.4,
+     "win": {"w": 1.2, "h": 1.1, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 1.1, "sill": 1.0},
+       "bw": 2.3,
+       "wall": "#989a94"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#b0ab82",
+       "note": "deep shade"
+      }
+     }
+    },
+    {
+     "y": [6.7, 22.3],
+     "asm": "box_hood_pair",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#a39d8e",
+     "trim": "#bcb8aa",
+     "accent": "#8c7f68",
+     "glass": "#4a5558",
+     "fh": 3.05,
+     "bw": 2.2,
+     "win": {"w": 3.2, "h": 1.3, "sill": 1.1},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 1.3, "sill": 1.0},
+       "bw": 1.7,
+       "wall": "#989a94"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.9, "h": 1.0, "sill": 1.1},
+       "bw": 2.6,
+       "wall": "#b7b387",
+       "pipes": true
+      }
+     }
+    },
+    {
+     "y": [22.3, 27.83],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#a39d8e",
+     "trim": "#bcb8aa",
+     "accent": "#8c7f68",
+     "glass": "#4a5558",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#b7b387"
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: huts with sheet roofs, 5 m stair house"
+    }
+   ],
+   "shape": [
+    "corner of a lane: east wall open for its whole length",
+    "stair column 3 m wide in the middle of the east wall, one 0.8 m window a storey",
+    "slab canopies at y 8.5 and 22.5",
+    "tall stair house to y=27.3"
+   ],
+   "confidence": "medium",
+   "notes": "Front changes from storey to storey: white 3/F, brown 1/F. East wall is slanted but shows yellow-green paint, windows and pipes.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330141643901063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330201643301063C0": {
+   "height": 23.07,
+   "base_hkpd": 4.93,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.1,
+    "E": 13.6,
+    "S": 5.1,
+    "W": 13.6
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 3.2,
+    "wall": "#8a8478",
+    "y0": 2.44,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.65],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#b9b29a",
+     "trim": "#cbc6b3",
+     "accent": "#9a927a",
+     "glass": "#3a3d3c",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.8, "h": 1.0, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 1.1, "sill": 1.0},
+       "bw": 1.8,
+       "wall": "#8f8c7a"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "wall": "#a59b74",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [5.65, 20.7],
+     "asm": "commercial_wide_ribbon",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#b9b29a",
+     "trim": "#cbc6b3",
+     "accent": "#9a927a",
+     "glass": "#3a3d3c",
+     "fh": 3.0,
+     "bw": 0.7,
+     "win": {"w": 4.5, "h": 1.4, "sill": 0.9},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 1.1, "sill": 1.0},
+       "bw": 1.8,
+       "wall": "#8f8c7a"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.1, "h": 1.2, "sill": 1.0},
+       "bw": 2.6,
+       "wall": "#b0a47a"
+      }
+     }
+    },
+    {
+     "y": [20.7, 23.07],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b9b29a",
+     "trim": "#cbc6b3",
+     "accent": "#9a927a",
+     "glass": "#3a3d3c",
+     "fh": 2.37,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "strip runs the whole width, 4.5 m",
+    "slab lip 0.4 m deep at y=17.6 and terrace steps at y 17.9 and 20.7",
+    "west wall open to a lane"
+   ],
+   "confidence": "medium",
+   "notes": "West wall is slanted and blurred: a yellow stair column and about 3 windows a storey. Shop was under bamboo scaffolding.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330201643301063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330241643001063C0": {
+   "height": 23.78,
+   "base_hkpd": 4.93,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.0,
+    "E": 16.4,
+    "S": 5.0,
+    "W": 16.4
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 3.85,
+    "wall": "#a39c8d",
+    "y0": 2.44,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 6.3],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#c4b99f",
+     "trim": "#d8d1c0",
+     "accent": "#8b8068",
+     "glass": "#3b3a39",
+     "fh": 3.0,
+     "bw": 2.0,
+     "win": {"w": 0.8, "h": 0.8, "sill": 1.1},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 0.8, "sill": 1.1},
+       "bw": 2.4,
+       "wall": "#aaa6a3"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [6.3, 21.0],
+     "asm": "box_hood_pair",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#c4b99f",
+     "trim": "#d8d1c0",
+     "accent": "#8b8068",
+     "glass": "#3b3a39",
+     "fh": 3.0,
+     "bw": 2.4,
+     "win": {"w": 2.0, "h": 1.15, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.7, "h": 0.9, "sill": 1.1},
+       "bw": 1.7,
+       "wall": "#aaa6a3"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [21.0, 23.78],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c4b99f",
+     "trim": "#d8d1c0",
+     "accent": "#8b8068",
+     "glass": "#3b3a39",
+     "fh": 2.78,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "two windows a storey with a narrow post between",
+    "upper floors overhang the shop by 2 m",
+    "thin eave at y=21",
+    "rear stair block and low extension to y=9.5",
+    "brown water stains above the windows"
+   ],
+   "confidence": "high",
+   "notes": "East and west photos show the neighbouring tower, not this building; both are party walls.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330241643001063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330261645301063C0": {
+   "height": 2.17,
+   "base_hkpd": 5.1,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 12.6,
+    "E": 8.3,
+    "S": 12.6,
+    "W": 8.3
+   },
+   "ground": {
+    "comp": "arcade_setback",
+    "h": 0,
+    "wall": "#c1a27a",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 2.17],
+     "asm": "recessed_utility_stack",
+     "fit": 0,
+     "want": null,
+     "wall": "#c1a27a",
+     "trim": "#6e7d55",
+     "accent": "#7a5a4a",
+     "glass": "#39434a",
+     "fh": 2.17,
+     "bw": 4.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "open structure: do not draw walls"
+    }
+   ],
+   "shape": [
+    "garden walkway, curved hairpin plan 12.6 x 8.3 m",
+    "flat planted and slatted roof 0.25 m thick at y 1.9 to 2.17",
+    "timber-coloured posts 0.2 to 0.35 m, no walls"
+   ],
+   "confidence": "high",
+   "notes": "Not a building: a pergola in the garden. Keep the surveyed mesh; no facade template.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330261645301063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330271652902063C0": {
+   "height": 17.1,
+   "base_hkpd": 3.45,
+   "axis_deg": -6.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 11.8,
+    "E": 17.8,
+    "S": 11.8,
+    "W": 17.8
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.1,
+    "wall": "#b8ab92",
+    "y0": 0,
+    "sides": ["N", "S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.1],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8b8a86",
+     "trim": "#9d9b95",
+     "accent": "#7d7a74",
+     "glass": "#3b444a",
+     "fh": 4.1,
+     "bw": 4.5,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "S": {
+       "ground": true,
+       "wall": "#8f7d6b"
+      },
+      "W": {
+       "blank": true,
+       "wall": "#8d857b"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [4.1, 16.0],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#8b8a86",
+     "trim": "#9d9b95",
+     "accent": "#7d7a74",
+     "glass": "#3b444a",
+     "fh": 3.05,
+     "bw": 1.2,
+     "win": {"w": 5.4, "h": 0.8, "sill": 1.2},
+     "sides": {
+      "W": {
+       "blank": true,
+       "wall": "#8d857b"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "note": "smear"
+      }
+     }
+    },
+    {
+     "y": [16.0, 17.1],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8b8a86",
+     "trim": "#9d9b95",
+     "accent": "#7d7a74",
+     "glass": "#3b444a",
+     "fh": 1.1,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "lower part of one building with B330271653301063C0 above",
+    "tiled plain west gable",
+    "rear entrance with brown tile and a red canopy",
+    "strip 5.4 m plus one 0.6 m window at the right end"
+   ],
+   "confidence": "medium",
+   "notes": "North front is very dark; four rows of windows were read after brightening. Rear upper wall is unreadable.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330271652902063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330271653301063C0": {
+   "height": 27.14,
+   "base_hkpd": 19.44,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 9.2,
+    "E": 10.0,
+    "S": 9.2,
+    "W": 10.0
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 0,
+    "wall": "#8a8880",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 21.3],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#8b8a86",
+     "trim": "#9d9b95",
+     "accent": "#7d7a74",
+     "glass": "#3b444a",
+     "fh": 2.93,
+     "bw": 1.3,
+     "win": {"w": 5.7, "h": 0.9, "sill": 0.5},
+     "sides": {
+      "W": {
+       "blank": true,
+       "wall": "#8d857b"
+      },
+      "E": {
+       "blank": true,
+       "wall": "#8b8a86",
+       "note": "smear, no opening seen"
+      },
+      "S": {
+       "fit": 1,
+       "want": "facade_column_mix",
+       "columns": [
+        [0, 3.7, "blank"],
+        [3.7, 7.5, "punched 0.9 x 1.2 m, one a storey"],
+        [7.5, 9.2, "pipes"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [21.3, 27.14],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8b8a86",
+     "trim": "#9d9b95",
+     "accent": "#7d7a74",
+     "glass": "#3b444a",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: upper storey block and tank room, plain tile"
+    }
+   ],
+   "shape": [
+    "upper part standing on B330271652902063C0 (its y=0 is 19.4 m HKPD)",
+    "strip 5.7 m wide plus one 0.9 m window at the right end",
+    "roof step at y=21.3, 24.4 and 26.4"
+   ],
+   "confidence": "medium",
+   "notes": "Seven window rows. Dark sheet; daylight colour of the grey tile is estimated.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330271653301063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330281642701063C0": {
+   "height": 25.44,
+   "base_hkpd": 4.93,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 9.3,
+    "E": 16.8,
+    "S": 9.3,
+    "W": 16.8
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.2,
+    "wall": "#9a8f7a",
+    "y0": 2.44,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.6],
+     "asm": "recessed_utility_stack",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#b3a98c",
+     "trim": "#c9c2ab",
+     "accent": "#8a7f66",
+     "glass": "#3a3a38",
+     "fh": 3.0,
+     "bw": 2.2,
+     "win": {"w": 1.2, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "unreadable": true,
+       "fit": 1
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.6, 9.45],
+     "asm": "shophouse_ribbon_10",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#b3a98c",
+     "trim": "#c9c2ab",
+     "accent": "#8a7f66",
+     "glass": "#3a3a38",
+     "fh": 1.85,
+     "bw": 3.9,
+     "win": {"w": 3.6, "h": 1.2, "sill": 0.3},
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [9.45, 22.5],
+     "asm": "box_hood_pair",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#b3a98c",
+     "trim": "#c9c2ab",
+     "accent": "#8a7f66",
+     "glass": "#3a3a38",
+     "fh": 2.95,
+     "bw": 2.2,
+     "win": {"w": 1.5, "h": 1.1, "sill": 1.2},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.9, "h": 0.95, "sill": 1.1},
+       "bw": 2.3,
+       "wall": "#a39a85"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [22.5, 25.44],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b3a98c",
+     "trim": "#c9c2ab",
+     "accent": "#8a7f66",
+     "glass": "#3a3a38",
+     "fh": 2.94,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "two flats a storey, 9.2 m wide",
+    "canopy 1 m high at y 6.6 to 7.6, 1.5 m deep",
+    "1/F projects as a window band",
+    "rusty flower racks and many air conditioners",
+    "rear stair column with one window a storey, rear block to y=9.3"
+   ],
+   "confidence": "high",
+   "notes": "Front is sharp enough to count: 4 to 5 windows a storey, widths 1.0 to 1.8 m.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330281642701063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330341642101063C0": {
+   "height": 27.41,
+   "base_hkpd": 4.93,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 9.2,
+    "E": 17.4,
+    "S": 9.2,
+    "W": 17.4
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 5.0,
+    "wall": "#8c4a3e",
+    "y0": 2.44,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.4],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#cdbb98",
+     "trim": "#dccfb4",
+     "accent": "#b27862",
+     "glass": "#42403d",
+     "fh": 3.0,
+     "bw": 2.4,
+     "win": {"w": 1.0, "h": 1.0, "sill": 1.0},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.0, "sill": 1.0},
+       "bw": 2.0,
+       "wall": "#a3957f"
+      },
+      "E": {
+       "blank": true,
+       "unreadable": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [7.4, 10.8],
+     "asm": "mezzanine_commercial_band",
+     "fit": 2,
+     "want": null,
+     "wall": "#cdbb98",
+     "trim": "#6f8f74",
+     "accent": "#6f8f74",
+     "glass": "#42403d",
+     "fh": 3.4,
+     "bw": 4.6,
+     "win": null,
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 1.3, "sill": 1.0},
+       "bw": 2.2,
+       "wall": "#a3957f"
+      },
+      "E": {
+       "blank": true,
+       "unreadable": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [10.8, 23.3],
+     "asm": "terracotta_boxed_hood",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#cdbb98",
+     "trim": "#dccfb4",
+     "accent": "#b27862",
+     "glass": "#42403d",
+     "fh": 2.95,
+     "bw": 4.6,
+     "win": {"w": 3.7, "h": 1.1, "sill": 1.0},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.3, "sill": 1.0},
+       "bw": 2.2,
+       "wall": "#a3957f"
+      },
+      "E": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 0.9, "sill": 1.1},
+       "bw": 3.6,
+       "wall": "#d3c3a8"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [23.3, 27.41],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#cdbb98",
+     "trim": "#dccfb4",
+     "accent": "#b27862",
+     "glass": "#42403d",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "two flats a storey, 9.2 m wide",
+    "thin terracotta hood 0.3 m deep over each window only, no frame or string course",
+    "two green sheet canopies at y 7.7 and 10.4, 2 m deep",
+    "rear stair column in ochre, one 1.2 m window a storey"
+   ],
+   "confidence": "high",
+   "notes": "East wall is exposed; its photo shows the scaffolded low building next door below y=20, so only the top row of 3 windows is real.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330341642101063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330341649301063C0": {
+   "height": 85.03,
+   "base_hkpd": 15.01,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 26.3,
+    "E": 16.7,
+    "S": 26.3,
+    "W": 16.7
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 0,
+    "wall": "#c6bfb3",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 76.2],
+     "asm": "cantilever_bay_windows",
+     "fit": 1,
+     "want": "facade_column_mix",
+     "wall": "#c6bfb3",
+     "trim": "#c9b797",
+     "accent": "#a5a19a",
+     "glass": "#4f7d70",
+     "fh": 2.79,
+     "bw": 3.1,
+     "win": {"w": 2.7, "h": 1.6, "sill": 0.9},
+     "sides": {
+      "N": {
+       "columns": [
+        [0, 0.8, "bay window"],
+        [0.8, 2, "recess, pipes"],
+        [2, 5.8, "bay window"],
+        [5.8, 7.5, "balcony, metal rail"],
+        [7.5, 9.7, "punched 2 x 1.5 m"],
+        [9.7, 12.5, "tan wall with window 2.2 x 1.5 m"],
+        [12.5, 13.9, "recess"],
+        [13.9, 16.6, "tan wall with window 2.2 x 1.5 m"],
+        [16.6, 18.8, "punched 2 x 1.5 m"],
+        [18.8, 20.1, "balcony, metal rail"],
+        [20.1, 24.2, "bay window"],
+        [24.2, 26.3, "recess, pipes, bay window"]
+       ]
+      },
+      "E": {
+       "columns": [
+        [0, 0.8, "blank"],
+        [0.8, 2, "balcony, metal rail"],
+        [2, 3.4, "recess"],
+        [3.4, 6.4, "bay window"],
+        [6.4, 8.5, "blank"],
+        [8.5, 9.7, "recess"],
+        [9.7, 12.7, "balcony, metal rail"],
+        [12.7, 15.4, "blank"],
+        [15.4, 16.7, "recess"]
+       ]
+      },
+      "S": {
+       "columns": [
+        [0, 1, "pier"],
+        [1, 5.5, "bay window, half of it a ledge with air conditioners"],
+        [5.5, 6.9, "recess"],
+        [6.9, 10, "balcony, metal rail"],
+        [10, 16.4, "blank with two window columns 0.9 x 0.8 m"],
+        [16.4, 19.6, "balcony, metal rail"],
+        [19.6, 21, "recess"],
+        [21, 25.8, "bay window, half of it a ledge with air conditioners"],
+        [25.8, 26.3, "pier"]
+       ]
+      },
+      "W": {
+       "columns": [
+        [0, 1.2, "recess"],
+        [1.2, 4.1, "blank"],
+        [4.1, 6.9, "balcony, metal rail"],
+        [6.9, 8.4, "recess"],
+        [8.4, 10.4, "blank"],
+        [10.4, 13.6, "bay window"],
+        [13.6, 14.7, "blank"],
+        [14.7, 16.7, "balcony, metal rail"]
+       ]
+      }
+     }
+    },
+    {
+     "y": [76.2, 85.03],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#c6bfb3",
+     "trim": "#c9b797",
+     "accent": "#a5a19a",
+     "glass": "#4f7d70",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: white lift core, four roof frames 3 m high, 1.2 m railing"
+    }
+   ],
+   "shape": [
+    "tower standing on podium B330351649402063C0 (its y=0 is 15.0 m HKPD)",
+    "cross-shaped plan with recesses",
+    "green-tinted bay windows with beige sill panels, balconies with pale metal rails 1.1 m high, plain strips 2 to 3 m wide",
+    "open concrete frames on the roof"
+   ],
+   "confidence": "high",
+   "notes": "27 storeys at 2.79 m. Horizontal fins on the north side every 2 storeys above y=50.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330341649301063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330341652801063C0": {
+   "height": 33.59,
+   "base_hkpd": 3.42,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 4.9,
+    "E": 23.6,
+    "S": 4.9,
+    "W": 23.6
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.05,
+    "wall": "#b0a48c",
+    "y0": 0,
+    "sides": ["N", "S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.45],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b9b6ab",
+     "trim": "#cac7bd",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 5.45,
+     "bw": 4.5,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "S": {
+       "ground": true,
+       "comp": "rolled_shutter_shop"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [5.45, 9.0],
+     "asm": "shophouse_ribbon_10",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#b9b6ab",
+     "trim": "#cac7bd",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 3.55,
+     "bw": 4.6,
+     "win": {"w": 3.8, "h": 1.7, "sill": 1.5},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [9.0, 29.4],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#b9b6ab",
+     "trim": "#cac7bd",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 2.93,
+     "bw": 0.75,
+     "win": {"w": 3.8, "h": 1.25, "sill": 1.0},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "wall": "#a9aba2",
+       "note": "plain render; windows in the light well are unreadable"
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 0.8, "sill": 1.1},
+       "bw": 1.9,
+       "wall": "#a3a5a3"
+      }
+     }
+    },
+    {
+     "y": [29.4, 33.59],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b9b6ab",
+     "trim": "#cac7bd",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "one-bay building 4.7 m wide, 25 m deep",
+    "floors above y=5.5 overhang the shop by 3 m",
+    "stair tower at the rear with two staggered window columns",
+    "two-storey rear block to y=6.7",
+    "sheet awnings over some strips"
+   ],
+   "confidence": "high",
+   "notes": "Nine storeys. The model shows no dark green panels here; the Mapillary note in the shells file (P2) puts them on this building with low certainty and they fit B330531652601063C0 better.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330341652801063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330351649402063C0": {
+   "height": 14.09,
+   "base_hkpd": 3.66,
+   "axis_deg": -41.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 31.6,
+    "E": 17.1,
+    "S": 31.6,
+    "W": 17.1
+   },
+   "ground": {
+    "comp": "rolled_shutter_shop",
+    "h": 4.7,
+    "wall": "#8f8878",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.7],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5aa98",
+     "trim": "#c8c0b2",
+     "accent": "#8c8474",
+     "glass": "#39434a",
+     "fh": 4.7,
+     "bw": 7.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 2,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 2.0, "sill": 0.6},
+       "bw": 4.0
+      },
+      "W": {
+       "blank": true,
+       "wall": "#c4bcb1"
+      }
+     }
+    },
+    {
+     "y": [4.7, 11.6],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": null,
+     "wall": "#b5aa98",
+     "trim": "#c8c0b2",
+     "accent": "#8c8474",
+     "glass": "#39434a",
+     "fh": 3.4,
+     "bw": 4.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true,
+       "wall": "#8f8b84",
+       "unreadable": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true,
+       "note": "pipes and two small louvres only"
+      },
+      "W": {
+       "blank": true,
+       "wall": "#c4bcb1"
+      }
+     }
+    },
+    {
+     "y": [11.6, 14.09],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b5aa98",
+     "trim": "#c8c0b2",
+     "accent": "#8c8474",
+     "glass": "#39434a",
+     "fh": 2.49,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: 1.1 m railing, sheet-roof huts, small post frame"
+    }
+   ],
+   "shape": [
+    "podium of tower B330341649301063C0",
+    "north edge follows the street line with a glazed lobby 4.5 m wide at the west end",
+    "thin curved canopy at y=8, about 4 m deep",
+    "plain rear and side walls with exposed drain pipes"
+   ],
+   "confidence": "medium",
+   "notes": "Upper north wall shows ground reflections and shadow only: solid or louvred is not certain.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330351649402063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330381653201063C0": {
+   "height": 33.49,
+   "base_hkpd": 3.42,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 4.7,
+    "E": 25.5,
+    "S": 4.7,
+    "W": 25.5
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 3.9,
+    "wall": "#a08d76",
+    "y0": 0,
+    "sides": ["N", "S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.45],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b7b4a9",
+     "trim": "#c9c6bc",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 5.45,
+     "bw": 4.4,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "S": {
+       "ground": true,
+       "comp": "rolled_shutter_shop"
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [5.45, 9.0],
+     "asm": "shophouse_ribbon_10",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#b7b4a9",
+     "trim": "#c9c6bc",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 3.55,
+     "bw": 4.4,
+     "win": {"w": 3.6, "h": 1.7, "sill": 1.5},
+     "sides": {
+      "E": {
+       "blank": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true
+      }
+     }
+    },
+    {
+     "y": [9.0, 29.4],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#b7b4a9",
+     "trim": "#c9c6bc",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 2.93,
+     "bw": 0.75,
+     "win": {"w": 3.7, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#c6c5bd",
+       "note": "plain render on the front 12 m; light well 4 m wide with windows behind it"
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 0.8, "h": 0.8, "sill": 1.1},
+       "bw": 1.8,
+       "wall": "#a0a3a2"
+      }
+     }
+    },
+    {
+     "y": [29.4, 33.49],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#b7b4a9",
+     "trim": "#c9c6bc",
+     "accent": "#5f6a63",
+     "glass": "#3d4443",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "twin of B330341652801063C0",
+    "floors above y=5.5 overhang the shop",
+    "rear stair tower with two staggered window columns",
+    "two-storey rear block to y=6.7",
+    "window air conditioners on almost every storey"
+   ],
+   "confidence": "high",
+   "notes": "Light well windows on the east side are unreadable.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330381653201063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330411641501063C0": {
+   "height": 20.63,
+   "base_hkpd": 4.93,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 5.8,
+    "E": 18.0,
+    "S": 5.8,
+    "W": 18.0
+   },
+   "ground": {
+    "comp": "arcade_setback",
+    "h": 5.2,
+    "wall": "#a9713f",
+    "y0": 2.44,
+    "sides": ["S"]
+   },
+   "tiers": [
+    {
+     "y": [0, 7.65],
+     "asm": "recessed_utility_stack",
+     "fit": 2,
+     "want": "plain_punched_wall",
+     "wall": "#4a4c4b",
+     "trim": "#c9c2ae",
+     "accent": "#cfc6ad",
+     "glass": "#4d625c",
+     "fh": 3.7,
+     "bw": 2.5,
+     "win": {"w": 1.2, "h": 2.4, "sill": 0.8},
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 2.4, "sill": 0.8},
+       "bw": 2.6,
+       "wall": "#b9b39f"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "blank": true,
+       "wall": "#b5ae9c",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [7.65, 18.3],
+     "asm": "veranda_tong_lau",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#4a4c4b",
+     "trim": "#c9c2ae",
+     "accent": "#cfc6ad",
+     "glass": "#4d625c",
+     "fh": 3.65,
+     "bw": 3.6,
+     "win": {"w": 2.9, "h": 2.2, "sill": 1.4},
+     "sides": {
+      "N": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.2, "h": 2.0, "sill": 0.9},
+       "bw": 2.6,
+       "wall": "#b9b39f"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "E": {
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "asm": "recessed_utility_stack",
+       "wall": "#b5ae9c",
+       "win": {"w": 1.2, "h": 1.6, "sill": 1.0},
+       "bw": 5.0,
+       "note": "only the rear 2.5 m is readable"
+      }
+     }
+    },
+    {
+     "y": [18.3, 20.63],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#cfc6ad",
+     "trim": "#c9c2ae",
+     "accent": "#cfc6ad",
+     "glass": "#4d625c",
+     "fh": 2.33,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stepped gable parapet dated 194x, sheet-roof hut"
+    }
+   ],
+   "shape": [
+    "1940s shophouse, front painted black",
+    "two pillars stand on the pavement edge and carry a frame 2.6 m deep up to y=15.3, with tall sign panels on its sides",
+    "full-width steel windows of 4 rows of small panes",
+    "cream name-board bands 1.0 to 1.3 m high between storeys",
+    "stepped gable parapet"
+   ],
+   "confidence": "medium",
+   "notes": "Only building of its kind in the block. Strip template covers the windows and name-board bands; the pillar frame and gable need their own shape pieces. Lettering must be fictional.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330411641501063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330441652701063C0": {
+   "height": 23.75,
+   "base_hkpd": 3.42,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 4.4,
+    "E": 23.7,
+    "S": 4.4,
+    "W": 23.7
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.5,
+    "wall": "#7d5148",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.5],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#a9a48f",
+     "trim": "#d5caad",
+     "accent": "#8f8a76",
+     "glass": "#5b5c50",
+     "fh": 4.5,
+     "bw": 4.3,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [4.5, 7.9],
+     "asm": "mezzanine_commercial_band",
+     "fit": 2,
+     "want": null,
+     "wall": "#8f8c7f",
+     "trim": "#a5a295",
+     "accent": "#77766d",
+     "glass": "#5b5c50",
+     "fh": 3.4,
+     "bw": 4.3,
+     "win": null,
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [7.9, 19.8],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#a9a48f",
+     "trim": "#d5caad",
+     "accent": "#8f8a76",
+     "glass": "#5b5c50",
+     "fh": 2.97,
+     "bw": 0.6,
+     "win": {"w": 4.1, "h": 1.15, "sill": 1.1},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "wall": "#a09f98",
+       "unreadable": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#9a9b98",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [19.8, 23.75],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#a9a48f",
+     "trim": "#d5caad",
+     "accent": "#8f8a76",
+     "glass": "#5b5c50",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": ["one-bay tenement 4.3 m wide", "slab lips 0.5 m deep at y 8.1 and 19.4", "rear steps at y 3.1 and 6.2"],
+   "confidence": "medium",
+   "notes": "Front is dark but countable: 4 strips. Rear and west light well are smeared or a few coarse pixels.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330441652701063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330471653101063C0": {
+   "height": 23.75,
+   "base_hkpd": 3.42,
+   "axis_deg": -6.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 5.2,
+    "E": 23.7,
+    "S": 5.2,
+    "W": 23.7
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.5,
+    "wall": "#6d655a",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.5],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aca793",
+     "trim": "#d0c8b1",
+     "accent": "#8b8874",
+     "glass": "#5d5f56",
+     "fh": 4.5,
+     "bw": 4.9,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [4.5, 7.9],
+     "asm": "mezzanine_commercial_band",
+     "fit": 3,
+     "want": null,
+     "wall": "#c9c0b0",
+     "trim": "#8f8a7e",
+     "accent": "#d2cbbd",
+     "glass": "#5d5f56",
+     "fh": 3.4,
+     "bw": 4.9,
+     "win": null,
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [7.9, 19.8],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aca793",
+     "trim": "#d0c8b1",
+     "accent": "#8b8874",
+     "glass": "#5d5f56",
+     "fh": 2.97,
+     "bw": 0.65,
+     "win": {"w": 4.0, "h": 1.2, "sill": 1.1},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#9a9b98",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [19.8, 23.75],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aca793",
+     "trim": "#d0c8b1",
+     "accent": "#8b8874",
+     "glass": "#5d5f56",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "twin of B330441652701063C0, 4.9 m wide",
+    "1/F covered by one large sign board 4.8 x 3.3 m",
+    "rear steps at y 3.1, 6.2 and 7.7"
+   ],
+   "confidence": "medium",
+   "notes": "The west 1.2 m of the front carries a slanted image of the neighbour. Rear is unreadable.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330471653101063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330491648202063C0": {
+   "height": 7.8,
+   "base_hkpd": 3.66,
+   "axis_deg": -40.5,
+   "bearing": {
+    "N": 40,
+    "E": 130,
+    "S": 220,
+    "W": 310
+   },
+   "width": {
+    "N": 11.6,
+    "E": 16.5,
+    "S": 11.6,
+    "W": 16.5
+   },
+   "ground": {
+    "comp": "rolled_shutter_shop",
+    "h": 4.6,
+    "wall": "#9a9284",
+    "y0": 0,
+    "sides": ["N", "E"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.6],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aba597",
+     "trim": "#c2bcae",
+     "accent": "#8a857a",
+     "glass": "#39434a",
+     "fh": 4.6,
+     "bw": 3.9,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "ground": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#66705a",
+       "note": "climbing plants"
+      }
+     }
+    },
+    {
+     "y": [4.6, 6.6],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aba597",
+     "trim": "#c2bcae",
+     "accent": "#8a857a",
+     "glass": "#39434a",
+     "fh": 2.0,
+     "bw": 4.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#66705a"
+      }
+     },
+     "part": "solid parapet"
+    },
+    {
+     "y": [6.6, 7.8],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aba597",
+     "trim": "#c2bcae",
+     "accent": "#8a857a",
+     "glass": "#39434a",
+     "fh": 1.2,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: railing and one post"
+    }
+   ],
+   "shape": [
+    "single row of shops with a swimming pool on the roof",
+    "parapet 2 m high above the fascias",
+    "corner building: 3 shops north, 2 east"
+   ],
+   "confidence": "high",
+   "notes": "Rear 7 m of the east wall carries a smeared photo; treated as plain.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330491648202063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330531652601063C0": {
+   "height": 22.25,
+   "base_hkpd": 3.42,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 4.5,
+    "E": 24.2,
+    "S": 4.5,
+    "W": 24.2
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.5,
+    "wall": "#5a564f",
+    "y0": 0,
+    "sides": ["N"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.5],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8a9494",
+     "trim": "#9ba4a3",
+     "accent": "#79a39e",
+     "glass": "#474f50",
+     "fh": 4.5,
+     "bw": 4.3,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#a59a89",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [4.5, 19.8],
+     "asm": "commercial_wide_ribbon",
+     "fit": 2,
+     "want": "tenement_strip_window",
+     "wall": "#8a9494",
+     "trim": "#9ba4a3",
+     "accent": "#79a39e",
+     "glass": "#474f50",
+     "fh": 3.05,
+     "bw": 1.1,
+     "win": {"w": 4.2, "h": 1.15, "sill": 1.3},
+     "sides": {
+      "E": {
+       "blank": true,
+       "party": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      },
+      "S": {
+       "blank": true,
+       "wall": "#8f9695",
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [19.8, 22.25],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8a9494",
+     "trim": "#9ba4a3",
+     "accent": "#79a39e",
+     "glass": "#474f50",
+     "fh": 2.45,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair house, water tank or roof hut"
+    }
+   ],
+   "shape": [
+    "one-bay building 4.3 m wide",
+    "top two storeys (y 13.7 to 19.8) project 2 m further over the pavement",
+    "sea-green panel 1.2 m high under each strip, grey band 0.6 m above",
+    "rear steps at y 3.1 and 6.2"
+   ],
+   "confidence": "medium",
+   "notes": "Panels read clearly on the upper storeys. Set accent as the panel colour. Rear unreadable.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330531652601063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330551650302063C0": {
+   "height": 15.59,
+   "base_hkpd": 3.57,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 21.6,
+    "E": 14.5,
+    "S": 21.6,
+    "W": 14.5
+   },
+   "ground": {
+    "comp": "rolled_shutter_shop",
+    "h": 5.7,
+    "wall": "#6d6a62",
+    "y0": 0,
+    "sides": ["S", "W"]
+   },
+   "tiers": [
+    {
+     "y": [0, 5.7],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8f8d88",
+     "trim": "#a3a19b",
+     "accent": "#7d6f69",
+     "glass": "#465056",
+     "fh": 5.7,
+     "bw": 4.0,
+     "win": null,
+     "sides": {
+      "S": {
+       "ground": true
+      },
+      "W": {
+       "ground": true
+      },
+      "N": {
+       "blank": true,
+       "unreadable": true
+      },
+      "E": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [5.7, 14.6],
+     "asm": "box_hood_pair",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#8f8d88",
+     "trim": "#a3a19b",
+     "accent": "#7d6f69",
+     "glass": "#465056",
+     "fh": 3.1,
+     "bw": 2.05,
+     "win": {"w": 1.55, "h": 1.6, "sill": 0.7},
+     "sides": {
+      "N": {
+       "blank": true,
+       "unreadable": true
+      },
+      "E": {
+       "blank": true,
+       "unreadable": true
+      }
+     }
+    },
+    {
+     "y": [14.6, 15.59],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#8f8d88",
+     "trim": "#a3a19b",
+     "accent": "#7d6f69",
+     "glass": "#465056",
+     "fh": 1.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: parapet"
+    }
+   ],
+   "shape": [
+    "podium of tower B330581650501063C0",
+    "wedge plan: long street wall faces south-west, narrow chamfer end 2 m wide with a green glass front",
+    "one ribbon 4.8 m wide with a dark red panel under it among single windows",
+    "thin canopy slab at y=5"
+   ],
+   "confidence": "medium",
+   "notes": "The long wall appears on both the S and W sheets because it runs diagonally; it is one wall. North and east walls are dark smears; four pale openings at ground level on the north. Shop floor was hoarded.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330551650302063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330571653001063C0": {
+   "height": 55.55,
+   "base_hkpd": 3.42,
+   "axis_deg": -5.5,
+   "bearing": {
+    "N": 6,
+    "E": 96,
+    "S": 186,
+    "W": 276
+   },
+   "width": {
+    "N": 9.6,
+    "E": 26.1,
+    "S": 9.6,
+    "W": 26.1
+   },
+   "ground": {
+    "comp": "retail_fascia_awning",
+    "h": 4.75,
+    "wall": "#8f8577",
+    "y0": 0,
+    "sides": ["N", "E"]
+   },
+   "tiers": [
+    {
+     "y": [0, 4.75],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aa9c8e",
+     "trim": "#bdb1a3",
+     "accent": "#805d55",
+     "glass": "#4a4a47",
+     "fh": 4.75,
+     "bw": 4.8,
+     "win": null,
+     "sides": {
+      "N": {
+       "ground": true
+      },
+      "E": {
+       "ground": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [4.75, 16.3],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aa9c8e",
+     "trim": "#bdb1a3",
+     "accent": "#805d55",
+     "glass": "#4a4a47",
+     "fh": 2.92,
+     "bw": 0.7,
+     "win": {"w": 4.0, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "E": {
+       "columns": [
+        [
+         0,
+         5,
+         "mauve render with one slot 1.7 x 0.35 m and one window 0.75 x 1.0 m a storey; from y 0 to 29.5 partly a flat with strips"
+        ],
+        [5, 17.5, "strips with hoods"],
+        [17.5, 22.2, "strips with hoods, below the setbacks only"]
+       ]
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.1, "sill": 1.0},
+       "bw": 4.0,
+       "wall": "#a39888",
+       "note": "slanted photo: one window column and one line of hoods"
+      },
+      "W": {
+       "blank": true,
+       "party": true
+      }
+     }
+    },
+    {
+     "y": [16.3, 33.4],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aa9c8e",
+     "trim": "#bdb1a3",
+     "accent": "#805d55",
+     "glass": "#4a4a47",
+     "fh": 2.92,
+     "bw": 0.7,
+     "win": {"w": 4.0, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "E": {
+       "columns": [
+        [
+         0,
+         5,
+         "mauve render with one slot 1.7 x 0.35 m and one window 0.75 x 1.0 m a storey; from y 0 to 29.5 partly a flat with strips"
+        ],
+        [5, 17.5, "strips with hoods"],
+        [17.5, 22.2, "strips with hoods, below the setbacks only"]
+       ]
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.1, "sill": 1.0},
+       "bw": 4.0,
+       "wall": "#a39888",
+       "note": "slanted photo: one window column and one line of hoods"
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.85, "h": 1.5, "sill": 1.0},
+       "bw": 3.8,
+       "wall": "#9d9486",
+       "note": "party wall below y=20.8"
+      }
+     }
+    },
+    {
+     "y": [33.4, 48.2],
+     "asm": "commercial_wide_ribbon",
+     "fit": 1,
+     "want": "tenement_strip_window",
+     "wall": "#aa9c8e",
+     "trim": "#bdb1a3",
+     "accent": "#805d55",
+     "glass": "#4a4a47",
+     "fh": 2.92,
+     "bw": 0.7,
+     "win": {"w": 4.0, "h": 1.2, "sill": 1.0},
+     "sides": {
+      "E": {
+       "columns": [
+        [
+         0,
+         5,
+         "mauve render with one slot 1.7 x 0.35 m and one window 0.75 x 1.0 m a storey; from y 0 to 29.5 partly a flat with strips"
+        ],
+        [5, 17.5, "strips with hoods"],
+        [17.5, 22.2, "strips with hoods, below the setbacks only"]
+       ]
+      },
+      "S": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.0, "h": 1.1, "sill": 1.0},
+       "bw": 4.0,
+       "wall": "#a39888",
+       "note": "slanted photo: one window column and one line of hoods"
+      },
+      "W": {
+       "asm": "recessed_utility_stack",
+       "fit": 1,
+       "want": "plain_punched_wall",
+       "win": {"w": 1.85, "h": 1.5, "sill": 1.0},
+       "bw": 3.8,
+       "wall": "#9d9486"
+      }
+     }
+    },
+    {
+     "y": [48.2, 55.55],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#aa9c8e",
+     "trim": "#bdb1a3",
+     "accent": "#805d55",
+     "glass": "#4a4a47",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: stair and tank tower with railing"
+    }
+   ],
+   "shape": [
+    "corner building: north and east walls on streets",
+    "setbacks on the north at y=16.3 and 33.4, then a raking profile from y=39 to 48",
+    "brown-red hoods 0.5 m deep over the strips and brown-red parapet bands at the setbacks",
+    "rear stair tower rises to y=54.6",
+    "red water pipe on the roof",
+    "sheet awnings and air conditioners at random"
+   ],
+   "confidence": "high",
+   "notes": "About 15 storeys at 2.92 m. The model shows mauve-beige render, not the pale yellow that the Mapillary note (P2) gives this building; repainting between the two photo dates is possible.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330571653001063C0.png",
+   "sheet": "11-SW-8A"
+  },
+  "B330581650501063C0": {
+   "height": 69.98,
+   "base_hkpd": 18.15,
+   "axis_deg": -42.5,
+   "bearing": {
+    "N": 42,
+    "E": 132,
+    "S": 222,
+    "W": 312
+   },
+   "width": {
+    "N": 15.4,
+    "E": 11.8,
+    "S": 15.4,
+    "W": 11.8
+   },
+   "ground": {
+    "comp": "commercial_lobby",
+    "h": 0,
+    "wall": "#928a7d",
+    "y0": 0,
+    "sides": []
+   },
+   "tiers": [
+    {
+     "y": [0, 64.2],
+     "asm": "recessed_utility_stack",
+     "fit": 1,
+     "want": "plain_punched_wall",
+     "wall": "#928a7d",
+     "trim": "#a59d90",
+     "accent": "#8c7d7b",
+     "glass": "#47504f",
+     "fh": 3.13,
+     "bw": 3.6,
+     "win": {"w": 1.6, "h": 1.35, "sill": 0.9},
+     "sides": {
+      "S": {
+       "columns": [
+        [0, 1.9, "neighbouring wing"],
+        [1.9, 5.6, "punched 1.6 x 1.35 m"],
+        [5.6, 11.8, "mauve panel wall with ribbon 5.2 x 1.4 m"],
+        [11.8, 15.4, "punched 1.5 x 1.35 m"]
+       ]
+      },
+      "E": {
+       "win": {"w": 0.75, "h": 1.5, "sill": 0.9},
+       "columns": [
+        [0, 5.5, "one window 0.75 x 1.5 m"],
+        [5.5, 7, "recess with balconies"],
+        [7, 11.8, "three windows 0.45 x 0.6 m"]
+       ]
+      },
+      "N": {
+       "win": {"w": 0.45, "h": 0.6, "sill": 1.5},
+       "bw": 1.6,
+       "columns": [
+        [0, 1.3, "recess with balconies"],
+        [1.3, 4.7, "three windows 0.45 x 0.6 m"],
+        [4.7, 11, "blank, one 0.4 m window at the right end"],
+        [11, 13.5, "smear"]
+       ]
+      },
+      "W": {
+       "win": {"w": 0.8, "h": 1.4, "sill": 0.9},
+       "bw": 5.0
+      }
+     }
+    },
+    {
+     "y": [64.2, 69.98],
+     "asm": "recessed_utility_stack",
+     "fit": 3,
+     "want": null,
+     "wall": "#928a7d",
+     "trim": "#a59d90",
+     "accent": "#8c7d7b",
+     "glass": "#47504f",
+     "fh": 3.0,
+     "bw": 3.0,
+     "win": null,
+     "sides": {
+      "N": {
+       "blank": true
+      },
+      "E": {
+       "blank": true
+      },
+      "S": {
+       "blank": true
+      },
+      "W": {
+       "blank": true
+      }
+     },
+     "part": "roof: plant room, triangular beam frame, satellite dish"
+    }
+   ],
+   "shape": [
+    "tower standing on podium B330551650302063C0 (its y=0 is 18.2 m HKPD)",
+    "five-sided plan",
+    "mostly plain wall with few openings",
+    "inverted-V beam frame between the two south wings on the roof"
+   ],
+   "confidence": "high",
+   "notes": "20 storeys at 3.13 m, no storey is taller at the base. West wall is dark; one window column is visible.",
+   "sheet_png": "captures/parametric/refs_-7_-2/B330581650501063C0.png",
+   "sheet": "11-SW-8A"
+  }
+ },
+ "proposed_templates": [
+  {
+   "name": "tenement_strip_window",
+   "buildings": [
+    "B329551645701063C0",
+    "B329671645501063C0",
+    "B329731644901063C0",
+    "B329771644501063C0",
+    "B329821646801063C0",
+    "B329891646001063C0",
+    "B329921645701063C0",
+    "B329961645401063C0",
+    "B330001645101063C0",
+    "B330031644801063C0",
+    "B330101644201063C0",
+    "B330141643901063C0",
+    "B330201643301063C0",
+    "B330241643001063C0",
+    "B330271652902063C0",
+    "B330271653301063C0",
+    "B330281642701063C0",
+    "B330341642101063C0",
+    "B330341652801063C0",
+    "B330381653201063C0",
+    "B330411641501063C0",
+    "B330441652701063C0",
+    "B330471653101063C0",
+    "B330531652601063C0",
+    "B330571653001063C0"
+   ],
+   "what": "Plain rendered wall; each storey has one wide strip of steel or aluminium casements per flat. Strip w 2.0-5.7 m (or full width less a 0.2-0.35 m end pier), h 0.8-1.4 m (2.2 m for the 1940s case), sill 1.0-1.3 m above the floor, glass 0.05-0.10 m behind the wall face. Split into panes 0.55-0.8 m wide by 0.05 m frames, optional transom at 0.3 of the height, optional post 0.3-0.6 m between two flats (strips per storey 1 or 2). Solid parapet between strips is wall colour or an accent panel (0-1.3 m high: name board, sea-green or red-brown panel). Hood: continuous or per-strip slab 0.08-0.15 m thick, 0-0.5 m deep, own colour (render, cream, terracotta, brown-red). Extras by seed: air conditioners 0.6x0.4x0.35 m inside the strip or under the sill (0-3 per strip), folding awnings 0.8 m deep, drying racks, one storey in ten infilled or with a different window. Params: strips, win, pane_w, post_w, hood_d, hood_mode, panel_h, ac_prob, awning_prob. The colours that vary are wall, hood, panel and frame.",
+   "why the closest existing one is wrong": "commercial_wide_ribbon draws office glazing: the solid band is only 42% of the storey (here 55-70%), glass runs from pier to pier, bay lines are 0.08 m dark posts through all storeys, and there is no hood, sill, air conditioner or parapet panel. shophouse_ribbon_10 has the right look but stretches a single strip over the whole tier, so it cannot repeat per storey."
+  },
+  {
+   "name": "plain_punched_wall",
+   "buildings": [
+    "B329551645701063C0",
+    "B329671645501063C0",
+    "B329821646801063C0",
+    "B329891642901063C0",
+    "B329891646001063C0",
+    "B329921645701063C0",
+    "B329921648201063C0",
+    "B329961645401063C0",
+    "B330001645101063C0",
+    "B330031644801063C0",
+    "B330101644201063C0",
+    "B330141643901063C0",
+    "B330201643301063C0",
+    "B330241643001063C0",
+    "B330271653301063C0",
+    "B330281642701063C0",
+    "B330341642101063C0",
+    "B330341649301063C0",
+    "B330341652801063C0",
+    "B330351649402063C0",
+    "B330381653201063C0",
+    "B330411641501063C0",
+    "B330551650302063C0",
+    "B330571653001063C0",
+    "B330581650501063C0"
+   ],
+   "what": "Plain wall with separate openings and nothing projecting by default. A list of window columns per bay, each with w 0.45-1.85 m, h 0.6-1.6 m, sill 0.9-1.5 m; bays 1.3-5 m; optional half-storey offset for a stair column; columns are kept or left out for the full height, not per window. Glass 0.10-0.15 m behind the face with 0.05 m frame and 1-4 panes. Optional thin sill (0.05 m) and hood (0.08 m thick, 0.2-0.3 m deep). Extras: air conditioner boxes on brackets under the window, 1-3 drain pipes 0.11 m across running full height between columns with branches at each floor. Params: columns, win, offset, frame, sill, hood_d, ac_prob, pipes. The colours that vary are wall, frame and pipes.",
+   "why the closest existing one is wrong": "recessed_utility_stack has a fixed window of 40% of a 3.8 m bay (about 1.5 m) and 38% of the storey, at most 3 columns, and drops columns at random, so 0.5 m bathroom windows, 7-window side walls and countable fronts are impossible. box_hood_pair and paired_eyebrow_sill put projecting frames or hoods on every window."
+  },
+  {
+   "name": "facade_column_mix",
+   "buildings": [
+    "B329891642901063C0",
+    "B329891649402063C0",
+    "B329921648201063C0",
+    "B330271653301063C0",
+    "B330341649301063C0"
+   ],
+   "what": "Not a new drawing but a layout: splits one side into vertical zones given as [u0, u1, kind] in metres from the left as seen from outside, and calls a template or a plain wall for each zone, with its own colour and depth (recess -0.3 to -1.5 m). Kinds needed: blank, dark blank, bay window (cantilever_bay_windows with a 0.9 m projecting sill panel and an optional air conditioner ledge 1.2 m wide), balcony (balcony_band_rail), curtain (curtain_transom_grid), punched (plain_punched_wall), recess. Blank zones take an optional thin joint line (pitch 3-6.5 m, 0.05-0.2 m high, own colour). The zone lists are in the sides.<side>.columns fields of this file.",
+   "why the closest existing one is wrong": "Every existing template fills the whole side with one repeated bay. Hong Kong residential towers place 1-4 m wide plain strips, bay windows, balconies and dark recesses side by side; one repeated bay turns 30-50% plain wall into windows."
+  },
+  {
+   "name": "balcony_band_rail",
+   "buildings": ["B329891642901063C0", "B329921648201063C0", "B330341649301063C0", "B330581650501063C0"],
+   "what": "Balconies between piers: slab edge band 0.3-0.8 m high in its own colour, balustrade 1.0-1.1 m high of kind glass (pale green, white 0.06 m top rail), metal (0.02-0.03 m bars at 0.11 m) or solid; glazed doors 2.3 m high set 1.0-1.3 m behind the balustrade; pier 0.4-1.2 m wide between bays; bay 2.0-3.5 m. Params: slab_h, rail_kind, depth, pier_w, slab_colour per bay group. The colours that vary are slab band, pier, rail.",
+   "why the closest existing one is wrong": "recessed_balcony_stack has a fixed 0.18 m slab edge and a solid coloured parapet, only 0.6 m in front of the doors; slab_balcony_grille runs one rail over the full width without piers. The coloured slab bands and see-through rails are what identifies these towers."
+  }
+ ]
+}

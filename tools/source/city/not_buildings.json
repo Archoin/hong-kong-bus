@@ -1,0 +1,12 @@
+{
+ "about": "Models in the Lands Department building set that are no buildings. They are not scored as buildings (tools/city/integrity.py) and get no walls or windows (tools/city/prototypes/fit_parametric.py).",
+ "models": {
+  "B330261645301063C0": {
+   "block": "block_-7_-2",
+   "kind": "pergola",
+   "what": "Garden pergola behind the tenements of Queen's Road West, at the Li Sing Street playground: slats on posts, 2.2 m high, overgrown with climbers",
+   "evidence": ["Lands Department 3D Visualisation Map, individualised model with photos (green slats on ten posts; photo date unknown)", "Google Street View 2021-11, sv_3300316448_N_driveF: hedge, low wall and lattice fence, no house (checked by eye only)"],
+   "uncertain": "The Lands Department aerial photo (date unknown) shows a rebuilt playground here without the pergola, so it may be gone today."
+  }
+ }
+}
