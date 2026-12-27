@@ -26,6 +26,14 @@ func build():
 			geometry.visibility_range_end=clampf(1400+18*top,1600,7000)
 			geometry.visibility_range_end_margin=120
 			geometry.visibility_range_fade_mode=GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		# Detailed meshes for the levels near the player (tools/city/build_near.py); the shell above is then the far level.
+		var near_path: String = "res://assets/city/near/%s.glb" % block.name
+		if ResourceLoader.exists(near_path):
+			var detail: Node3D = load(near_path).instantiate()
+			detail.set_script(load("res://scripts/city_lod.gd"))
+			instance.add_child(detail)
+			detail.name = "Detail"
+			detail.owner = city
 		# Shopfront and sign layers (tools/city/build_frontage.py). The index entry may be rewritten by build_shells.py
 		# without these keys, so the files beside the shells count too. They hide sooner than the shells: shops beyond
 		# 350 m, street goods beyond 170 m, measured from the middle of the block (up to 70 m from its corners).
@@ -60,7 +68,8 @@ func build():
 		solid.owner=city
 		# Convex pieces from build_shells.py, in world metres: the street storeys follow the real cross-section
 		# and stay off the carriageway; the full outline starts 5.1 m above the pavement.
-		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(block.collision))
+		var near_pieces: String = "res://assets/city/near/%s_collision.json" % block.name      # the same pieces, with the shop fronts of the detailed mesh
+		var pieces: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(near_pieces if FileAccess.file_exists(near_pieces) else String(block.collision)))
 		for part in ["sites", "walls"]:
 			var part_pieces := "res://assets/city/%s/%s_collision.json" % [part, block.name]
 			if FileAccess.file_exists(part_pieces):

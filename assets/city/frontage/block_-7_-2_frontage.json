@@ -2,33 +2,48 @@
  "bays": [
   {
    "awning_depth": 1.0,
-   "canopy": {
-    "v0": 2.32,
-    "v1": 3.28,
-    "w": 0.149
-   },
+   "blades": [
+    {
+     "at": 3.83,
+     "thick": 0.3,
+     "tile_px": [
+      157,
+      350
+     ],
+     "v": [
+      3.65,
+      5.4
+     ],
+     "w": [
+      1.664,
+      2.45
+     ],
+     "wall": 1.564
+    }
+   ],
    "fascia": {
+    "back": -0.001,
     "board": "#ece9e4",
     "px_per_m": 200.0,
     "text": "#b3282c",
     "tile_px": [
      800,
-     184
+     220
     ],
     "u": [
      0,
      4.0
     ],
     "v": [
-     2.34,
-     3.26
+     2.5,
+     3.6
     ],
-    "w": 0.199
+    "w": 0.249
    },
-   "fascia_depth": 0.199,
+   "fascia_depth": 0.25,
    "from": 0,
    "gag": null,
-   "ground": 7.403,
+   "ground": 7.475,
    "hours": [
     9.62,
     21.25
@@ -41,22 +56,21 @@
    "name_zh": "永順海味",
    "nodes": {
     "front": "B329551645701063C0_N_00_shop",
-    "sign": "B329551645701063C0_N_00_sign",
-    "survey": "B329551645701063C0_N_00_survey"
+    "sign": "B329551645701063C0_N_00_sign"
    },
    "notes": [
-    "awning sits on top of the surveyed canopy",
-    "fascia mounted on the surveyed canopy face (0.15 m from the wall, v 2.32 to 3.28); board cut to 0.92 m; kerb room 2.75 m"
+    "hanging sign left out: no room for it",
+    "hanging sign moved +0.50 m along and -0.60 m up, to where there is room"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     3041
+     1897,
+     3050
     ],
     "tile_px": [
      425,
-     224
+     242
     ],
     "u": [
      0.07,
@@ -64,9 +78,9 @@
     ],
     "v": [
      0.3,
-     2.34
+     2.5
     ],
-    "w": 0.045
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -85,18 +99,18 @@
      "size_m": [
       0.05,
       1.75,
-      0.23
+      0.24
      ],
      "u": [
       0.05,
       0.1
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.235
      ]
     },
@@ -104,22 +118,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       0.08,
-       0.17
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.412
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -133,11 +133,11 @@
       0.15
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.392
      ]
     },
@@ -145,22 +145,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       0.13,
-       0.22
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.569
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -174,11 +160,11 @@
       0.2
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.549
      ]
     },
@@ -186,22 +172,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       0.18,
-       0.27
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.726
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -215,11 +187,11 @@
       0.25
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.706
      ]
     },
@@ -227,22 +199,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       0.23,
-       0.32
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.883
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -256,11 +214,11 @@
       0.3
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.863
      ]
     },
@@ -268,22 +226,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       0.28,
-       0.37
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       1.04
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -297,11 +241,11 @@
       0.35
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.02
      ]
     },
@@ -315,7 +259,7 @@
      "side": "B329551645701063C0:N",
      "size_m": [
       2.72,
-      1.15,
+      1.14,
       1.2
      ],
      "u": [
@@ -323,11 +267,11 @@
       3.101
      ],
      "v": [
-      4.341,
-      5.487
+      4.269,
+      5.414
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.2
      ]
     },
@@ -335,22 +279,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.13,
-       3.22
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.598
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -364,11 +294,11 @@
       3.2
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.578
      ]
     },
@@ -376,22 +306,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.18,
-       3.27
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.756
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -405,11 +321,11 @@
       3.25
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.736
      ]
     },
@@ -417,22 +333,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.23,
-       3.32
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       0.913
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -446,11 +348,11 @@
       3.3
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       0.893
      ]
     },
@@ -458,22 +360,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.28,
-       3.37
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       1.07
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -487,11 +375,11 @@
       3.35
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.05
      ]
     },
@@ -499,22 +387,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.33,
-       3.42
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       1.228
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -528,11 +402,11 @@
       3.4
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.208
      ]
     },
@@ -540,40 +414,26 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.38,
-       3.47
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       1.385
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
      "size_m": [
       0.05,
       1.75,
-      1.36
+      1.37
      ],
      "u": [
       3.4,
       3.45
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.365
      ]
     },
@@ -581,22 +441,8 @@
      "bay": "B329551645701063C0_N_00",
      "bay_kind": "shop",
      "cells": 35,
-     "cover_box": {
-      "u": [
-       3.43,
-       3.52
-      ],
-      "v": [
-       4.315,
-       6.105
-      ],
-      "w": [
-       -0.01,
-       1.542
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329551645701063C0_N_00",
      "reason": "",
      "side": "B329551645701063C0:N",
@@ -610,11 +456,11 @@
       3.5
      ],
      "v": [
-      4.335,
-      6.085
+      4.247,
+      5.997
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.522
      ]
     }
@@ -624,13 +470,13 @@
    "tris": {
     "front": 40,
     "goods": 0,
-    "sign": 130
+    "sign": 26
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.001
   },
   {
    "from": 4.0,
-   "ground": 7.338,
+   "ground": 7.372,
    "id": "B329551645701063C0_N_01",
    "index": 1,
    "kerb": 2.75,
@@ -642,8 +488,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2319,
-     2231
+     3267,
+     2496
     ],
     "tile_px": [
      95,
@@ -671,7 +517,7 @@
      "side": "B329551645701063C0:N",
      "size_m": [
       2.2,
-      1.15,
+      1.14,
       1.66
      ],
      "u": [
@@ -679,8 +525,8 @@
       5.723
      ],
      "v": [
-      4.406,
-      5.552
+      4.372,
+      5.517
      ],
      "w": [
       -0.0,
@@ -694,15 +540,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.0
   },
   {
-   "canopy": {
-    "v0": 1.96,
-    "v1": 3.52,
-    "w": 0.409
-   },
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#f0d11e",
     "px_per_m": 200.0,
     "text": "#1f262d",
@@ -715,15 +558,15 @@
      9.87
     ],
     "v": [
-     1.98,
-     3.18
+     2.6,
+     3.8
     ],
-    "w": 0.459
+    "w": 0.251
    },
-   "fascia_depth": 0.196,
+   "fascia_depth": 0.25,
    "from": 5.0,
    "gag": null,
-   "ground": 7.338,
+   "ground": 7.372,
    "hours": [
     7.5,
     22.0
@@ -738,18 +581,16 @@
     "front": "B329551645701063C0_N_02_shop",
     "sign": "B329551645701063C0_N_02_sign"
    },
-   "notes": [
-    "fascia mounted on the surveyed canopy face (0.41 m from the wall, v 1.96 to 3.52); board cut to 1.20 m; kerb room 3.04 m"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     1697,
-     3498
+     3,
+     3050
     ],
     "tile_px": [
      520,
-     185
+     253
     ],
     "u": [
      5.07,
@@ -757,9 +598,9 @@
     ],
     "v": [
      0.3,
-     1.98
+     2.6
     ],
-    "w": 0.308
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -770,27 +611,53 @@
     {
      "bay": "B329551645701063C0_N_02",
      "bay_kind": "shop",
-     "cells": 50,
+     "cells": 2200,
      "kind": "large",
      "owner": "B329551645701063C0_N_02",
-     "reason": "shallow ledge or canopy slab",
+     "reason": "wider than a sign or an air conditioner",
      "side": "B329551645701063C0:N",
      "size_m": [
-      0.1,
-      1.25,
-      0.16
+      4.46,
+      1.08,
+      0.42
      ],
      "u": [
-      9.75,
+      5.408,
+      9.87
+     ],
+     "v": [
+      2.35,
+      3.431
+     ],
+     "w": [
+      0.001,
+      0.419
+     ]
+    },
+    {
+     "bay": "B329551645701063C0_N_02",
+     "bay_kind": "shop",
+     "cells": 2067,
+     "kind": "large",
+     "owner": "B329551645701063C0_N_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B329551645701063C0:N",
+     "size_m": [
+      1.95,
+      2.65,
+      0.27
+     ],
+     "u": [
+      7.9,
       9.85
      ],
      "v": [
-      2.2,
-      3.45
+      3.45,
+      6.1
      ],
      "w": [
-      0.263,
-      0.419
+      0.001,
+      0.269
      ]
     }
    ],
@@ -801,11 +668,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.263
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 7.385,
+   "ground": 7.516,
    "id": "B329551645701063C0_N2_00",
    "index": 0,
    "kerb": 3.29,
@@ -817,8 +684,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2117,
-     2231
+     3065,
+     2496
     ],
     "tile_px": [
      95,
@@ -832,7 +699,7 @@
      0.12,
      2.55
     ],
-    "w": 0.037
+    "w": 0.047
    },
    "side": "B329551645701063C0:N2",
    "to": 1.0,
@@ -841,10 +708,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.008
+   "wall_offset": 0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#5a3c2e",
     "px_per_m": 200.0,
     "text": "#d9b45a",
@@ -860,12 +729,12 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 1.0,
    "gag": null,
-   "ground": 7.385,
+   "ground": 7.516,
    "hours": [
     9.5,
     21.0
@@ -884,8 +753,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     3,
-     2512
+     205,
+     2777
     ],
     "tile_px": [
      475,
@@ -899,7 +768,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -913,11 +782,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 7.354,
+   "ground": 7.452,
    "id": "B329551645701063C0_N3_00",
    "index": 0,
    "kerb": 3.45,
@@ -929,8 +798,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2218,
-     2231
+     3166,
+     2496
     ],
     "tile_px": [
      95,
@@ -957,33 +826,30 @@
   },
   {
    "awning_depth": 1.0,
-   "canopy": {
-    "v0": 2.56,
-    "v1": 3.4,
-    "w": 0.157
-   },
+   "blades": [],
    "fascia": {
+    "back": 0.002,
     "board": "#c0272b",
     "px_per_m": 200.0,
     "text": "#f2e8c8",
     "tile_px": [
      782,
-     160
+     220
     ],
     "u": [
      1.0,
      4.91
     ],
     "v": [
-     2.58,
-     3.38
+     2.5,
+     3.6
     ],
-    "w": 0.207
+    "w": 0.252
    },
-   "fascia_depth": 0.207,
+   "fascia_depth": 0.25,
    "from": 1.0,
    "gag": null,
-   "ground": 7.354,
+   "ground": 7.452,
    "hours": [
     10.0,
     20.0
@@ -998,19 +864,16 @@
     "front": "B329551645701063C0_N3_01_shop",
     "sign": "B329551645701063C0_N3_01_sign"
    },
-   "notes": [
-    "awning sits on top of the surveyed canopy",
-    "fascia mounted on the surveyed canopy face (0.16 m from the wall, v 2.56 to 3.40); board cut to 0.80 m; kerb room 3.45 m"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     655,
-     2782
+     1055,
+     3050
     ],
     "tile_px": [
      415,
-     251
+     242
     ],
     "u": [
      1.07,
@@ -1018,9 +881,9 @@
     ],
     "v": [
      0.3,
-     2.58
+     2.5
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -1039,18 +902,18 @@
      "size_m": [
       3.43,
       0.84,
-      0.16
+      0.15
      ],
      "u": [
       -0.0,
       3.425
      ],
      "v": [
-      2.528,
-      3.367
+      2.43,
+      3.269
      ],
      "w": [
-      0.0,
+      0.002,
       0.157
      ]
     },
@@ -1064,7 +927,7 @@
      "side": "B329551645701063C0:N3",
      "size_m": [
       4.91,
-      1.15,
+      1.14,
       0.66
      ],
      "u": [
@@ -1072,11 +935,11 @@
       4.908
      ],
      "v": [
-      4.39,
-      5.536
+      4.293,
+      5.437
      ],
      "w": [
-      0.0,
+      0.002,
       0.664
      ]
     }
@@ -1088,10 +951,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#1c1c1c",
     "px_per_m": 200.0,
     "text": "#7ac943",
@@ -1107,12 +972,12 @@
      2.6,
      3.8
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 0.1,
    "gag": null,
-   "ground": 7.317,
+   "ground": 7.469,
    "hours": [
     7.75,
     21.0
@@ -1131,8 +996,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     3,
-     2782
+     3421,
+     2777
     ],
     "tile_px": [
      320,
@@ -1146,7 +1011,7 @@
      0.3,
      2.6
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -1157,14 +1022,14 @@
     {
      "bay": "B329551645701063C0_N4_00",
      "bay_kind": "shop",
-     "cells": 2074,
+     "cells": 2135,
      "kind": "large",
      "owner": "B329551645701063C0_N4_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329551645701063C0:N4",
      "size_m": [
       1.91,
-      1.15,
+      1.14,
       1.35
      ],
      "u": [
@@ -1172,11 +1037,11 @@
       2.561
      ],
      "v": [
-      4.427,
-      5.573
+      4.275,
+      5.42
      ],
      "w": [
-      0.0,
+      0.001,
       1.349
      ]
     }
@@ -1188,11 +1053,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 7.386,
+   "ground": 7.52,
    "id": "B329551645701063C0_W_00",
    "index": 0,
    "kerb": 3.4,
@@ -1212,18 +1077,18 @@
      "size_m": [
       1.05,
       1.75,
-      0.73
+      0.74
      ],
      "u": [
       0.0,
       1.05
      ],
      "v": [
-      4.35,
-      6.1
+      4.2,
+      5.95
      ],
      "w": [
-      -0.0,
+      -0.003,
       0.734
      ]
     }
@@ -1234,11 +1099,13 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.003
   },
   {
    "awning_depth": 1.0,
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#d9b44a",
@@ -1254,7 +1121,7 @@
      2.5,
      3.6
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -1263,7 +1130,7 @@
     "cartons"
    ],
    "goods_depth": 0.75,
-   "ground": 7.25,
+   "ground": 7.407,
    "hours": [
     9.5,
     19.0
@@ -1283,8 +1150,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2852,
-     461
+     2330,
+     720
     ],
     "tile_px": [
      337,
@@ -1298,7 +1165,7 @@
      0.3,
      2.5
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -1312,10 +1179,12 @@
     "goods": 40,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#e8e6e0",
     "px_per_m": 200.0,
     "text": "#a8262a",
@@ -1331,7 +1200,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 3.2,
@@ -1340,7 +1209,7 @@
     "ladders"
    ],
    "goods_depth": 0.75,
-   "ground": 7.246,
+   "ground": 7.407,
    "hours": [
     8.75,
     18.0
@@ -1360,8 +1229,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     965,
-     2512
+     1167,
+     2777
     ],
     "tile_px": [
      315,
@@ -1375,7 +1244,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -1386,7 +1255,7 @@
     {
      "bay": "B329671645501063C0_N_01",
      "bay_kind": "shop",
-     "cells": 12880,
+     "cells": 13064,
      "kind": "large",
      "owner": "B329671645501063C0_N_01",
      "reason": "wider than a sign or an air conditioner",
@@ -1394,18 +1263,18 @@
      "size_m": [
       9.24,
       3.19,
-      1.12
+      1.11
      ],
      "u": [
       -0.015,
       9.223
      ],
      "v": [
-      4.797,
-      7.988
+      4.636,
+      7.827
      ],
      "w": [
-      0.0,
+      0.001,
       1.115
      ]
     }
@@ -1417,36 +1286,33 @@
     "goods": 144,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
-   "canopy": {
-    "v0": 2.32,
-    "v1": 3.28,
-    "w": 0.195
-   },
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#1b2a5e",
     "px_per_m": 200.0,
     "text": "#d9c24a",
     "tile_px": [
      604,
-     184
+     220
     ],
     "u": [
      6.2,
      9.22
     ],
     "v": [
-     2.34,
-     3.26
+     2.7,
+     3.8
     ],
-    "w": 0.245
+    "w": 0.251
    },
-   "fascia_depth": 0.245,
+   "fascia_depth": 0.25,
    "from": 6.2,
    "gag": 3,
-   "ground": 7.246,
+   "ground": 7.42,
    "hours": [
     8.12,
     23.25
@@ -1461,18 +1327,16 @@
     "front": "B329671645501063C0_N_02_shop",
     "sign": "B329671645501063C0_N_02_sign"
    },
-   "notes": [
-    "fascia mounted on the surveyed canopy face (0.20 m from the wall, v 2.32 to 3.28); board cut to 0.92 m; kerb room 3.07 m"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     865,
-     3041
+     1809,
+     2777
     ],
     "tile_px": [
      317,
-     224
+     264
     ],
     "u": [
      6.27,
@@ -1480,9 +1344,9 @@
     ],
     "v": [
      0.3,
-     2.34
+     2.7
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -1508,11 +1372,11 @@
       9.215
      ],
      "v": [
-      2.331,
-      3.312
+      2.157,
+      3.138
      ],
      "w": [
-      0.0,
+      0.001,
       0.195
      ]
     }
@@ -1524,15 +1388,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
-   "canopy": {
-    "v0": 2.32,
-    "v1": 3.64,
-    "w": 0.101
-   },
+   "blades": [],
    "fascia": {
+    "back": 0.004,
     "board": "#6a2b57",
     "px_per_m": 200.0,
     "text": "#efe9e0",
@@ -1545,15 +1406,15 @@
      4.48
     ],
     "v": [
-     2.34,
-     3.44
+     2.7,
+     3.8
     ],
-    "w": 0.151
+    "w": 0.254
    },
-   "fascia_depth": 0.151,
+   "fascia_depth": 0.25,
    "from": 0,
    "gag": 1,
-   "ground": 7.255,
+   "ground": 7.4,
    "hours": [
     9.25,
     20.5
@@ -1568,18 +1429,16 @@
     "front": "B329731644901063C0_N_00_shop",
     "sign": "B329731644901063C0_N_00_sign"
    },
-   "notes": [
-    "fascia mounted on the surveyed canopy face (0.10 m from the wall, v 2.32 to 3.64); board cut to 1.10 m; kerb room 3.01 m"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     1511,
-     3041
+     2455,
+     2777
     ],
     "tile_px": [
      477,
-     224
+     264
     ],
     "u": [
      0.07,
@@ -1587,9 +1446,9 @@
     ],
     "v": [
      0.3,
-     2.34
+     2.7
     ],
-    "w": 0.045
+    "w": 0.049
    },
    "same_as": null,
    "shutter_census": true,
@@ -1600,14 +1459,14 @@
     {
      "bay": "B329731644901063C0_N_00",
      "bay_kind": "shop",
-     "cells": 1080,
+     "cells": 1170,
      "kind": "large",
      "owner": "B329731644901063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329731644901063C0:N",
      "size_m": [
       4.5,
-      0.01,
+      0.11,
       1.13
      ],
      "u": [
@@ -1615,11 +1474,11 @@
       4.484
      ],
      "v": [
-      4.788,
-      4.795
+      4.643,
+      4.757
      ],
      "w": [
-      0.0,
+      0.004,
       1.133
      ]
     }
@@ -1631,16 +1490,13 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.004
   },
   {
    "awning_depth": 1.0,
-   "canopy": {
-    "v0": 2.2,
-    "v1": 3.88,
-    "w": 0.177
-   },
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#8b2a22",
     "px_per_m": 200.0,
     "text": "#d9b44a",
@@ -1653,15 +1509,15 @@
      3.7
     ],
     "v": [
-     2.22,
-     3.32
+     2.5,
+     3.6
     ],
-    "w": 0.227
+    "w": 0.251
    },
-   "fascia_depth": 0.227,
+   "fascia_depth": 0.25,
    "from": 0,
    "gag": 3,
-   "ground": 7.251,
+   "ground": 7.38,
    "hours": [
     9.25,
     20.5
@@ -1676,19 +1532,16 @@
     "front": "B329771644501063C0_N_00_shop",
     "sign": "B329771644501063C0_N_00_sign"
    },
-   "notes": [
-    "awning sits on top of the surveyed canopy",
-    "fascia mounted on the surveyed canopy face (0.18 m from the wall, v 2.20 to 3.88); board cut to 1.10 m; kerb room 2.99 m"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1048,
-     804
+     3140,
+     720
     ],
     "tile_px": [
      392,
-     211
+     242
     ],
     "u": [
      0.07,
@@ -1696,9 +1549,9 @@
     ],
     "v": [
      0.3,
-     2.22
+     2.5
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": true,
@@ -1709,14 +1562,14 @@
     {
      "bay": "B329771644501063C0_N_00",
      "bay_kind": "shop",
-     "cells": 2656,
+     "cells": 2573,
      "kind": "large",
      "owner": "B329771644501063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329771644501063C0:N",
      "size_m": [
       4.17,
-      1.64,
+      0.0,
       0.18
      ],
      "u": [
@@ -1724,25 +1577,25 @@
       4.166
      ],
      "v": [
-      2.236,
-      3.873
+      3.744,
+      3.744
      ],
      "w": [
-      0.0,
+      0.001,
       0.177
      ]
     },
     {
      "bay": "B329771644501063C0_N_00",
      "bay_kind": "shop",
-     "cells": 1176,
+     "cells": 1470,
      "kind": "large",
      "owner": "B329771644501063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329771644501063C0:N",
      "size_m": [
       4.93,
-      0.01,
+      0.11,
       1.12
      ],
      "u": [
@@ -1750,11 +1603,11 @@
       4.925
      ],
      "v": [
-      4.792,
-      4.799
+      4.663,
+      4.777
      ],
      "w": [
-      0.0,
+      0.001,
       1.116
      ]
     }
@@ -1766,11 +1619,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 3.7,
-   "ground": 7.251,
+   "ground": 7.38,
    "id": "B329771644501063C0_N_01",
    "index": 1,
    "kerb": 2.99,
@@ -1782,8 +1635,8 @@
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     2420,
-     2231
+     3368,
+     2496
     ],
     "tile_px": [
      119,
@@ -1797,7 +1650,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "side": "B329771644501063C0:N",
    "to": 4.92,
@@ -1806,11 +1659,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 6.311,
+   "ground": 6.283,
    "id": "B329821646801063C0_E_00",
    "index": 0,
    "kerb": -0.78,
@@ -1824,10 +1677,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.059
+   "wall_offset": -0.052
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.013,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -1843,12 +1698,12 @@
      2.8,
      3.8
     ],
-    "w": 0.238
+    "w": 0.237
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.305,
+   "ground": 7.33,
    "hours": [
     9.0,
     20.0
@@ -1869,8 +1724,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     2076,
-     1333
+     434,
+     1319
     ],
     "tile_px": [
      517,
@@ -1884,7 +1739,7 @@
      0.3,
      2.8
     ],
-    "w": 0.033
+    "w": 0.032
    },
    "same_as": null,
    "shutter_census": false,
@@ -1895,14 +1750,14 @@
     {
      "bay": "B329821646801063C0_S_00",
      "bay_kind": "shop",
-     "cells": 485,
+     "cells": 97,
      "kind": "large",
      "owner": "B329821646801063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329821646801063C0:S",
      "size_m": [
       4.85,
-      0.25,
+      0.05,
       1.91
      ],
      "u": [
@@ -1911,11 +1766,11 @@
      ],
      "v": [
       5.3,
-      5.55
+      5.35
      ],
      "w": [
-      -0.012,
-      1.896
+      -0.013,
+      1.897
      ]
     }
    ],
@@ -1926,11 +1781,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.012
+   "wall_offset": -0.013
   },
   {
    "from": 0,
-   "ground": 7.389,
+   "ground": 7.246,
    "id": "B329881642902063C0_N_00",
    "index": 0,
    "kerb": 3.57,
@@ -1944,11 +1799,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "from": 11.9,
-   "ground": 7.5,
+   "ground": 7.246,
    "id": "B329881642902063C0_N_01",
    "index": 1,
    "kerb": 3.52,
@@ -1960,8 +1815,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     803,
-     1333
+     3,
+     1319
     ],
     "tile_px": [
      425,
@@ -1975,7 +1830,7 @@
      0.12,
      3.1
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "side": "B329881642902063C0:N",
    "to": 15.9,
@@ -1984,11 +1839,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 15.9,
-   "ground": 7.429,
+   "ground": 7.279,
    "id": "B329881642902063C0_N_02",
    "index": 2,
    "kerb": 3.44,
@@ -2002,10 +1857,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.002,
     "board": "#3a2a22",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2021,12 +1878,12 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0.248
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.356,
+   "ground": 7.197,
    "hours": [
     10.25,
     22.0
@@ -2047,7 +1904,7 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     1000,
+     34,
      34
     ],
     "tile_px": [
@@ -2062,7 +1919,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
@@ -2073,14 +1930,14 @@
     {
      "bay": "B329891646001063C0_S_00",
      "bay_kind": "shop",
-     "cells": 2294,
+     "cells": 1850,
      "kind": "large",
      "owner": "B329891646001063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329891646001063C0:S",
      "size_m": [
       3.7,
-      1.55,
+      1.25,
       1.56
      ],
      "u": [
@@ -2088,11 +1945,11 @@
       3.85
      ],
      "v": [
-      4.0,
-      5.55
+      4.15,
+      5.4
      ],
      "w": [
-      0.0,
+      -0.002,
       1.559
      ]
     }
@@ -2104,11 +1961,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.002
   },
   {
    "from": 0,
-   "ground": 5.892,
+   "ground": 5.783,
    "id": "B329891646001063C0_W_00",
    "index": 0,
    "kerb": 0.28,
@@ -2122,11 +1979,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.007
+   "wall_offset": -0.0
   },
   {
    "from": 0,
-   "ground": 3.749,
+   "ground": 3.954,
    "id": "B329891649402063C0_E_00",
    "index": 0,
    "kerb": 2.18,
@@ -2138,14 +1995,14 @@
     {
      "bay": "B329891649402063C0_E_00",
      "bay_kind": "wall",
-     "cells": 31647,
+     "cells": 30030,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B329891649402063C0:E",
      "size_m": [
       11.55,
-      6.85,
+      6.5,
       1.1
      ],
      "u": [
@@ -2154,10 +2011,10 @@
      ],
      "v": [
       2.2,
-      9.05
+      8.7
      ],
      "w": [
-      -0.0,
+      0.001,
       1.097
      ]
     }
@@ -2168,11 +2025,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 3.712,
+   "ground": 3.811,
    "id": "B329891649402063C0_N_00",
    "index": 0,
    "kerb": 21.15,
@@ -2186,11 +2043,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.002
   },
   {
    "from": 0,
-   "ground": 3.86,
+   "ground": 3.994,
    "id": "B329891649402063C0_N2_00",
    "index": 0,
    "kerb": 3.84,
@@ -2204,10 +2061,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.003
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.002,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -2223,12 +2082,12 @@
      2.8,
      3.8
     ],
-    "w": 0.249
+    "w": 0.248
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.27,
+   "ground": 7.245,
    "hours": [
     9.25,
     20.5
@@ -2249,7 +2108,7 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     1916,
+     950,
      34
     ],
     "tile_px": [
@@ -2264,7 +2123,7 @@
      0.3,
      2.8
     ],
-    "w": 0.044
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
@@ -2278,11 +2137,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.002
   },
   {
    "from": 3.72,
-   "ground": 7.27,
+   "ground": 7.245,
    "id": "B329891649402063C0_S_01",
    "index": 1,
    "kerb": 3.05,
@@ -2294,8 +2153,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2545,
-     2231
+     3493,
+     2496
     ],
     "tile_px": [
      95,
@@ -2309,7 +2168,7 @@
      0.12,
      2.55
     ],
-    "w": 0.044
+    "w": 0.043
    },
    "side": "B329891649402063C0:S",
    "to": 4.72,
@@ -2318,10 +2177,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.002,
     "board": "#5d4034",
     "px_per_m": 200.0,
     "text": "#c9a24a",
@@ -2337,12 +2198,12 @@
      2.8,
      3.8
     ],
-    "w": 0.249
+    "w": 0.248
    },
    "fascia_depth": 0.25,
    "from": 4.72,
    "gag": null,
-   "ground": 7.276,
+   "ground": 7.308,
    "hours": [
     9.0,
     20.0
@@ -2363,8 +2224,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     3122,
-     1333
+     1480,
+     1319
     ],
     "tile_px": [
      395,
@@ -2378,7 +2239,7 @@
      0.3,
      2.8
     ],
-    "w": 0.044
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
@@ -2392,10 +2253,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.002,
     "board": "#e8b318",
     "px_per_m": 200.0,
     "text": "#a81818",
@@ -2411,12 +2274,12 @@
      2.8,
      3.8
     ],
-    "w": 0.249
+    "w": 0.248
    },
    "fascia_depth": 0.25,
    "from": 8.45,
    "gag": 1,
-   "ground": 7.287,
+   "ground": 7.338,
    "hours": [
     7.75,
     22.5
@@ -2437,8 +2300,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     1669
+     2282,
+     1319
     ],
     "tile_px": [
      394,
@@ -2452,7 +2315,7 @@
      0.3,
      2.8
     ],
-    "w": 0.044
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
@@ -2478,11 +2341,11 @@
       16.39
      ],
      "v": [
-      4.959,
-      5.425
+      4.908,
+      5.374
      ],
      "w": [
-      -0.001,
+      -0.002,
       1.31
      ]
     }
@@ -2494,11 +2357,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.002
   },
   {
    "from": 12.17,
-   "ground": 7.287,
+   "ground": 7.338,
    "id": "B329891649402063C0_S_04",
    "index": 4,
    "kerb": 3.7,
@@ -2510,8 +2373,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2646,
-     2231
+     3594,
+     2496
     ],
     "tile_px": [
      95,
@@ -2525,7 +2388,7 @@
      0.12,
      2.55
     ],
-    "w": 0.044
+    "w": 0.042
    },
    "side": "B329891649402063C0:S",
    "to": 13.17,
@@ -2534,10 +2397,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.003
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.003,
     "board": "#24382f",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2553,12 +2418,12 @@
      2.8,
      3.8
     ],
-    "w": 0.249
+    "w": 0.247
    },
    "fascia_depth": 0.25,
    "from": 13.17,
    "gag": 1,
-   "ground": 7.42,
+   "ground": 7.361,
    "hours": [
     10.25,
     20.5
@@ -2579,7 +2444,7 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     2806,
+     1840,
      34
     ],
     "tile_px": [
@@ -2594,7 +2459,7 @@
      0.3,
      2.8
     ],
-    "w": 0.044
+    "w": 0.042
    },
    "same_as": null,
    "shutter_census": false,
@@ -2608,11 +2473,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.001
+   "wall_offset": -0.003
   },
   {
    "from": 0,
-   "ground": 4.149,
+   "ground": 4.202,
    "id": "B329891649402063C0_W_00",
    "index": 0,
    "kerb": 1.82,
@@ -2629,7 +2494,27 @@
    "wall_offset": 0.0
   },
   {
+   "blades": [
+    {
+     "at": 4.848,
+     "thick": 0.1,
+     "tile_px": [
+      200,
+      174
+     ],
+     "v": [
+      2.759,
+      3.627
+     ],
+     "w": [
+      0.33,
+      1.33
+     ],
+     "wall": -0.001
+    }
+   ],
    "fascia": {
+    "back": 0.0,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -2650,7 +2535,7 @@
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.304,
+   "ground": 7.063,
    "hours": [
     9.0,
     18.5
@@ -2663,8 +2548,7 @@
    "name_zh": "萬成五金",
    "nodes": {
     "front": "B329921645701063C0_S_00_shop",
-    "sign": "B329921645701063C0_S_00_sign",
-    "survey": "B329921645701063C0_S_00_survey"
+    "sign": "B329921645701063C0_S_00_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented"
@@ -2672,8 +2556,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     803,
-     1669
+     3,
+     1653
     ],
     "tile_px": [
      513,
@@ -2698,14 +2582,14 @@
     {
      "bay": "B329921645701063C0_S_00",
      "bay_kind": "shop",
-     "cells": 2688,
+     "cells": 2112,
      "kind": "large",
      "owner": "B329921645701063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329921645701063C0:S",
      "size_m": [
       4.8,
-      1.4,
+      1.1,
       1.56
      ],
      "u": [
@@ -2713,11 +2597,11 @@
       4.95
      ],
      "v": [
-      4.05,
-      5.45
+      4.3,
+      5.4
      ],
      "w": [
-      0.0,
+      -0.0,
       1.56
      ]
     },
@@ -2725,22 +2609,8 @@
      "bay": "B329921645701063C0_S_00",
      "bay_kind": "shop",
      "cells": 36,
-     "cover_box": {
-      "u": [
-       4.827,
-       4.868
-      ],
-      "v": [
-       2.498,
-       3.406
-      ],
-      "w": [
-       -0.01,
-       1.579
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329921645701063C0_S_00",
      "reason": "",
      "side": "B329921645701063C0:S",
@@ -2754,11 +2624,11 @@
       4.848
      ],
      "v": [
-      2.518,
-      3.386
+      2.759,
+      3.627
      ],
      "w": [
-      0.0,
+      -0.0,
       1.559
      ]
     }
@@ -2768,12 +2638,14 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
    "wall_offset": 0.0
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#0b6e4f",
     "px_per_m": 200.0,
     "text": "#fff3c4",
@@ -2789,12 +2661,12 @@
      2.8,
      3.8
     ],
-    "w": 0.48
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": 0,
-   "ground": 7.297,
+   "ground": 6.946,
    "hours": [
     9.75,
     21.5
@@ -2815,8 +2687,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1841,
-     1669
+     1041,
+     1653
     ],
     "tile_px": [
      447,
@@ -2830,7 +2702,7 @@
      0.3,
      2.8
     ],
-    "w": 0.275
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -2841,27 +2713,27 @@
     {
      "bay": "B329961645401063C0_S_00",
      "bay_kind": "shop",
-     "cells": 1428,
+     "cells": 3998,
      "kind": "large",
      "owner": "B329961645401063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B329961645401063C0:S",
      "size_m": [
-      4.2,
-      0.85,
-      1.8
+      2.54,
+      0.0,
+      0.23
      ],
      "u": [
-      0.15,
-      4.35
+      0.814,
+      3.357
      ],
      "v": [
-      4.6,
-      5.45
+      2.667,
+      2.667
      ],
      "w": [
-      0.23,
-      2.027
+      0.001,
+      0.23
      ]
     }
    ],
@@ -2872,10 +2744,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.23
+   "wall_offset": 0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.652,
     "board": "#7d2226",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2891,12 +2765,12 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 0.652,
    "from": 0.15,
    "gag": null,
-   "ground": 7.33,
+   "ground": 6.865,
    "hours": [
     9.75,
     21.5
@@ -2917,8 +2791,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     2747,
-     1669
+     1947,
+     1653
     ],
     "tile_px": [
      486,
@@ -2932,7 +2806,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": -0.607
    },
    "same_as": null,
    "shutter_census": false,
@@ -2943,27 +2817,27 @@
     {
      "bay": "B330001645101063C0_S_00",
      "bay_kind": "shop",
-     "cells": 1564,
+     "cells": 3997,
      "kind": "large",
      "owner": "B330001645101063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330001645101063C0:S",
      "size_m": [
-      4.6,
-      0.85,
-      1.8
+      2.69,
+      0.0,
+      0.65
      ],
      "u": [
-      0.15,
-      4.75
+      1.62,
+      4.308
      ],
      "v": [
-      4.55,
-      5.4
+      2.971,
+      2.971
      ],
      "w": [
-      0.0,
-      1.799
+      -0.652,
+      0.0
      ]
     }
    ],
@@ -2974,11 +2848,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.652
   },
   {
    "from": 0,
-   "ground": 4.21,
+   "ground": 4.74,
    "id": "B330031644801063C0_N_00",
    "index": 0,
    "kerb": 11.85,
@@ -2992,10 +2866,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.003
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.7,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#1c5c9a",
@@ -3011,12 +2887,12 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 0.7,
    "from": 0.15,
    "gag": null,
-   "ground": 7.227,
+   "ground": 6.775,
    "hours": [
     7.75,
     22.5
@@ -3037,8 +2913,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     1950
+     2931,
+     1653
     ],
     "tile_px": [
      416,
@@ -3052,13 +2928,41 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": -0.655
    },
    "same_as": null,
    "shutter_census": false,
    "side": "B330031644801063C0:S",
    "sign_invented": true,
    "style": "sticker",
+   "survey": [
+    {
+     "bay": "B330031644801063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 972,
+     "kind": "large",
+     "owner": "B330031644801063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330031644801063C0:S",
+     "size_m": [
+      2.7,
+      0.9,
+      0.3
+     ],
+     "u": [
+      0.65,
+      3.35
+     ],
+     "v": [
+      2.178,
+      3.078
+     ],
+     "w": [
+      -0.7,
+      -0.402
+     ]
+    }
+   ],
    "to": 4.07,
    "trade": "grocery",
    "tris": {
@@ -3066,11 +2970,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.7
   },
   {
    "from": 4.07,
-   "ground": 7.207,
+   "ground": 6.703,
    "id": "B330031644801063C0_S_01",
    "index": 1,
    "kerb": 3.29,
@@ -3082,8 +2986,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2747,
-     2231
+     3695,
+     2496
     ],
     "tile_px": [
      95,
@@ -3097,34 +3001,60 @@
      0.12,
      2.55
     ],
-    "w": -0.356
+    "w": -0.655
    },
    "side": "B330031644801063C0:S",
    "survey": [
     {
      "bay": "B330031644801063C0_S_01",
      "bay_kind": "stair",
-     "cells": 1020,
+     "cells": 8425,
      "kind": "large",
      "owner": "B330031644801063C0_S_00",
-     "reason": "taller than a sign",
+     "reason": "wider than a sign or an air conditioner",
      "side": "B330031644801063C0:S",
      "size_m": [
-      1.0,
-      2.55,
-      0.4
+      7.65,
+      0.14,
+      0.7
      ],
      "u": [
-      4.05,
+      0.632,
+      8.284
+     ],
+     "v": [
+      3.133,
+      3.27
+     ],
+     "w": [
+      -0.7,
+      -0.0
+     ]
+    },
+    {
+     "bay": "B330031644801063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 500,
+     "kind": "large",
+     "owner": "B330031644801063C0_S_00",
+     "reason": "shallow ledge or canopy slab",
+     "side": "B330031644801063C0:S",
+     "size_m": [
+      1.2,
+      1.05,
+      0.3
+     ],
+     "u": [
+      3.85,
       5.05
      ],
      "v": [
-      2.75,
-      5.3
+      2.2,
+      3.25
      ],
      "w": [
-      -0.401,
-      -0.0
+      -0.7,
+      -0.401
      ]
     }
    ],
@@ -3134,10 +3064,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.401
+   "wall_offset": -0.7
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.699,
     "board": "#7d2226",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -3153,12 +3085,12 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 0.699,
    "from": 5.07,
    "gag": null,
-   "ground": 7.207,
+   "ground": 6.703,
    "hours": [
     9.62,
     21.25
@@ -3179,8 +3111,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     847,
-     1950
+     3,
+     1934
     ],
     "tile_px": [
      416,
@@ -3194,7 +3126,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": -0.654
    },
    "same_as": null,
    "shutter_census": false,
@@ -3208,36 +3140,33 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.699
   },
   {
-   "canopy": {
-    "v0": 3.28,
-    "v1": 3.88,
-    "w": 1.282
-   },
+   "blades": [],
    "fascia": {
+    "back": -0.438,
     "board": "#5d4034",
     "px_per_m": 200.0,
     "text": "#c9a24a",
     "tile_px": [
      744,
-     120
+     200
     ],
     "u": [
      0.15,
      3.87
     ],
     "v": [
-     3.3,
-     3.9
+     2.76,
+     3.76
     ],
-    "w": 1.332
+    "w": 0
    },
-   "fascia_depth": 1.328,
+   "fascia_depth": 0.438,
    "from": 0.15,
    "gag": null,
-   "ground": 7.181,
+   "ground": 6.642,
    "hours": [
     9.75,
     21.5
@@ -3253,18 +3182,17 @@
     "sign": "B330101644201063C0_S_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (1.28 m from the wall, v 3.28 to 3.88); board cut to 0.60 m; kerb room 3.34 m"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     1333
+     2265,
+     2496
     ],
     "tile_px": [
      394,
-     330
+     271
     ],
     "u": [
      0.22,
@@ -3272,9 +3200,9 @@
     ],
     "v": [
      0.3,
-     3.3
+     2.76
     ],
-    "w": 0.049
+    "w": -0.393
    },
    "same_as": null,
    "shutter_census": false,
@@ -3282,6 +3210,32 @@
    "sign_invented": true,
    "style": "shadow",
    "survey": [
+    {
+     "bay": "B330101644201063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1302,
+     "kind": "large",
+     "owner": "B330101644201063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330101644201063C0:S",
+     "size_m": [
+      3.75,
+      1.65,
+      0.44
+     ],
+     "u": [
+      0.15,
+      3.9
+     ],
+     "v": [
+      2.2,
+      3.85
+     ],
+     "w": [
+      -0.438,
+      0.002
+     ]
+    },
     {
      "bay": "B330101644201063C0_S_00",
      "bay_kind": "shop",
@@ -3293,19 +3247,45 @@
      "size_m": [
       3.75,
       0.5,
-      1.28
+      1.72
      ],
      "u": [
       0.15,
       3.9
      ],
      "v": [
-      3.3,
-      3.8
+      3.85,
+      4.35
      ],
      "w": [
-      0.004,
-      1.282
+      -0.438,
+      1.281
+     ]
+    },
+    {
+     "bay": "B330101644201063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1425,
+     "kind": "large",
+     "owner": "B330101644201063C0_S_00",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330101644201063C0:S",
+     "size_m": [
+      3.75,
+      0.95,
+      0.44
+     ],
+     "u": [
+      0.15,
+      3.9
+     ],
+     "v": [
+      4.35,
+      5.3
+     ],
+     "w": [
+      -0.438,
+      0.002
      ]
     }
    ],
@@ -3316,11 +3296,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.004
+   "wall_offset": -0.438
   },
   {
    "from": 0,
-   "ground": 5.343,
+   "ground": 5.215,
    "id": "B330141643901063C0_E_00",
    "index": 0,
    "kerb": -0.54,
@@ -3347,11 +3327,11 @@
       2.19
      ],
      "v": [
-      4.347,
-      5.587
+      4.475,
+      5.715
      ],
      "w": [
-      0.0,
+      0.001,
       0.353
      ]
     }
@@ -3362,11 +3342,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 4.524,
+   "ground": 4.693,
    "id": "B330141643901063C0_N_00",
    "index": 0,
    "kerb": 2.44,
@@ -3380,15 +3360,30 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
-   "canopy": {
-    "v0": 2.56,
-    "v1": 3.88,
-    "w": 0.687
-   },
+   "blades": [
+    {
+     "at": 0.3,
+     "thick": 0.3,
+     "tile_px": [
+      90,
+      160
+     ],
+     "v": [
+      2.35,
+      3.15
+     ],
+     "w": [
+      0.548,
+      0.998
+     ],
+     "wall": -0.001
+    }
+   ],
    "fascia": {
+    "back": 0.002,
     "board": "#e8b318",
     "px_per_m": 200.0,
     "text": "#a81818",
@@ -3401,15 +3396,15 @@
      4.46
     ],
     "v": [
-     2.58,
-     3.58
+     2.8,
+     3.8
     ],
-    "w": 0.737
+    "w": 0.468
    },
-   "fascia_depth": 0.319,
+   "fascia_depth": 0.466,
    "from": 0.15,
    "gag": null,
-   "ground": 7.094,
+   "ground": 6.681,
    "hours": [
     7.75,
     22.5
@@ -3425,18 +3420,17 @@
     "sign": "B330141643901063C0_S_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.69 m from the wall, v 2.56 to 3.88); board cut to 1.00 m; kerb room 2.36 m"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1497,
-     2782
+     847,
+     1934
     ],
     "tile_px": [
      459,
-     251
+     275
     ],
     "u": [
      0.22,
@@ -3444,9 +3438,9 @@
     ],
     "v": [
      0.3,
-     2.58
+     2.8
     ],
-    "w": 0.463
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -3454,6 +3448,33 @@
    "sign_invented": true,
    "style": "sticker",
    "survey": [
+    {
+     "bay": "B330141643901063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 96,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": "B330141643901063C0_S_00",
+     "reason": "",
+     "side": "B330141643901063C0:S",
+     "size_m": [
+      0.3,
+      0.8,
+      0.42
+     ],
+     "u": [
+      0.15,
+      0.45
+     ],
+     "v": [
+      2.2,
+      3.0
+     ],
+     "w": [
+      0.002,
+      0.418
+     ]
+    },
     {
      "bay": "B330141643901063C0_S_00",
      "bay_kind": "shop",
@@ -3465,45 +3486,72 @@
      "size_m": [
       4.35,
       1.25,
-      0.27
+      0.69
      ],
      "u": [
       0.15,
       4.5
      ],
      "v": [
-      2.6,
-      3.85
+      3.0,
+      4.25
      ],
      "w": [
-      0.418,
+      0.002,
       0.687
      ]
     },
     {
      "bay": "B330141643901063C0_S_00",
      "bay_kind": "shop",
-     "cells": 87,
+     "cells": 1914,
      "kind": "large",
      "owner": "B330141643901063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330141643901063C0:S",
      "size_m": [
       4.35,
-      0.05,
-      1.28
+      1.1,
+      0.42
      ],
      "u": [
       0.15,
       4.5
      ],
      "v": [
-      5.25,
-      5.3
+      4.25,
+      5.35
      ],
      "w": [
-      0.418,
-      1.697
+      0.002,
+      0.418
+     ]
+    },
+    {
+     "bay": "B330141643901063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 192,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": "B330141643901063C0_S_00",
+     "reason": "",
+     "side": "B330141643901063C0:S",
+     "size_m": [
+      0.6,
+      0.8,
+      0.42
+     ],
+     "u": [
+      1.5,
+      2.1
+     ],
+     "v": [
+      2.2,
+      3.0
+     ],
+     "w": [
+      0.002,
+      0.418
      ]
     }
    ],
@@ -3512,13 +3560,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 10
+    "sign": 26
    },
-   "wall_offset": 0.418
+   "wall_offset": 0.002
   },
   {
    "from": 0,
-   "ground": 4.938,
+   "ground": 5.133,
    "id": "B330201643301063C0_N_00",
    "index": 0,
    "kerb": 3.08,
@@ -3535,28 +3583,35 @@
    "wall_offset": -0.0
   },
   {
+   "blades": [],
+   "canopy": {
+    "v0": 3.4,
+    "v1": 4.12,
+    "w": 1.603
+   },
    "fascia": {
+    "back": 1.603,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
     "tile_px": [
      870,
-     192
+     136
     ],
     "u": [
      0.15,
      4.5
     ],
     "v": [
-     2.15,
-     3.11
+     2.68,
+     3.36
     ],
-    "w": 0.25
+    "w": 1.653
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 1.652,
    "from": 0.15,
    "gag": null,
-   "ground": 7.391,
+   "ground": 7.11,
    "hours": [
     10.12,
     20.25
@@ -3572,17 +3627,18 @@
     "sign": "B330201643301063C0_S_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented"
+    "census has no sign: fascia colours invented",
+    "name board on the canopy's front, 1.60 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1968,
-     804
+     34,
+     720
     ],
     "tile_px": [
      463,
-     203
+     262
     ],
     "u": [
      0.22,
@@ -3590,9 +3646,9 @@
     ],
     "v": [
      0.3,
-     2.15
+     2.68
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -3603,14 +3659,14 @@
     {
      "bay": "B330201643301063C0_S_00",
      "bay_kind": "shop",
-     "cells": 3567,
+     "cells": 3219,
      "kind": "large",
      "owner": "B330201643301063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330201643301063C0:S",
      "size_m": [
       4.35,
-      2.05,
+      1.85,
       1.97
      ],
      "u": [
@@ -3618,11 +3674,11 @@
       4.5
      ],
      "v": [
-      3.15,
-      5.2
+      3.45,
+      5.3
      ],
      "w": [
-      -0.0,
+      0.001,
       1.975
      ]
     }
@@ -3634,11 +3690,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 5.611,
+   "ground": 5.651,
    "id": "B330201643301063C0_W_00",
    "index": 0,
    "kerb": 0.51,
@@ -3652,23 +3708,25 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.039
+   "wall_offset": 0.037
   },
   {
    "from": 0,
-   "ground": 7.245,
+   "ground": 7.063,
    "id": "B330241643001063C0_E_00",
    "index": 0,
    "kerb": 4.74,
    "kind": "wall",
    "nodes": {},
-   "notes": [],
+   "notes": [
+    "no shell wall found behind the bay: front stands on the socket plane"
+   ],
    "side": "B330241643001063C0:E",
    "survey": [
     {
      "bay": "B330241643001063C0_E_00",
      "bay_kind": "wall",
-     "cells": 1472,
+     "cells": 1469,
      "kind": "large",
      "owner": null,
      "reason": "taller than a sign",
@@ -3676,7 +3734,7 @@
      "size_m": [
       1.15,
       3.2,
-      0.5
+      1.57
      ],
      "u": [
       0.0,
@@ -3687,8 +3745,8 @@
       5.4
      ],
      "w": [
-      0.974,
-      1.478
+      0.0,
+      1.571
      ]
     }
    ],
@@ -3698,11 +3756,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.974
+   "wall_offset": 0.0
   },
   {
    "from": 0,
-   "ground": 4.935,
+   "ground": 5.126,
    "id": "B330241643001063C0_N_00",
    "index": 0,
    "kerb": 8.03,
@@ -3714,14 +3772,14 @@
     {
      "bay": "B330241643001063C0_N_00",
      "bay_kind": "wall",
-     "cells": 110,
+     "cells": 103,
      "kind": "large",
      "owner": null,
      "reason": "taller than a sign",
      "side": "B330241643001063C0:N",
      "size_m": [
       0.05,
-      5.5,
+      5.15,
       0.63
      ],
      "u": [
@@ -3730,10 +3788,10 @@
      ],
      "v": [
       2.2,
-      7.7
+      7.35
      ],
      "w": [
-      -0.0,
+      0.002,
       0.635
      ]
     }
@@ -3744,11 +3802,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.002
   },
   {
    "from": 0,
-   "ground": 7.32,
+   "ground": 7.13,
    "id": "B330241643001063C0_N2_00",
    "index": 0,
    "kerb": 4.54,
@@ -3760,27 +3818,81 @@
     {
      "bay": "B330241643001063C0_N2_00",
      "bay_kind": "wall",
-     "cells": 25,
+     "cells": 758,
      "kind": "large",
      "owner": null,
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330241643001063C0:N2",
      "size_m": [
-      0.25,
-      0.25,
-      0.31
+      1.3,
+      1.55,
+      1.49
      ],
      "u": [
-      1.05,
+      0.0,
       1.3
      ],
      "v": [
       2.2,
-      2.45
+      3.75
      ],
      "w": [
-      0.957,
-      1.265
+      -0.521,
+      0.965
+     ]
+    },
+    {
+     "bay": "B330241643001063C0_N2_00",
+     "bay_kind": "wall",
+     "cells": 156,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330241643001063C0:N2",
+     "size_m": [
+      1.3,
+      0.3,
+      0.58
+     ],
+     "u": [
+      0.0,
+      1.3
+     ],
+     "v": [
+      3.75,
+      4.05
+     ],
+     "w": [
+      -0.521,
+      0.057
+     ]
+    },
+    {
+     "bay": "B330241643001063C0_N2_00",
+     "bay_kind": "wall",
+     "cells": 48,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330241643001063C0:N2",
+     "size_m": [
+      0.3,
+      0.4,
+      1.79
+     ],
+     "u": [
+      1.0,
+      1.3
+     ],
+     "v": [
+      2.2,
+      2.6
+     ],
+     "w": [
+      -0.521,
+      1.268
      ]
     }
    ],
@@ -3790,15 +3902,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.957
+   "wall_offset": -0.521
   },
   {
-   "canopy": {
-    "v0": 2.32,
-    "v1": 3.76,
-    "w": 0.588
-   },
+   "blades": [],
    "fascia": {
+    "back": -0.001,
     "board": "#24382f",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -3811,15 +3920,15 @@
      4.54
     ],
     "v": [
-     2.34,
-     3.34
+     2.8,
+     3.8
     ],
-    "w": 0.638
+    "w": 0.249
    },
-   "fascia_depth": 0.273,
+   "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.453,
+   "ground": 7.291,
    "hours": [
     9.25,
     20.5
@@ -3835,18 +3944,17 @@
     "sign": "B330241643001063C0_S_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.59 m from the wall, v 2.32 to 3.76); board cut to 1.00 m; kerb room 3.38 m"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2477,
-     3041
+     1777,
+     1934
     ],
     "tile_px": [
      468,
-     224
+     275
     ],
     "u": [
      0.22,
@@ -3854,9 +3962,9 @@
     ],
     "v": [
      0.3,
-     2.34
+     2.8
     ],
-    "w": 0.41
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -3867,53 +3975,81 @@
     {
      "bay": "B330241643001063C0_S_00",
      "bay_kind": "shop",
-     "cells": 1833,
+     "cells": 50,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": "B330241643001063C0_S_00",
+     "reason": "",
+     "side": "B330241643001063C0:S",
+     "size_m": [
+      0.5,
+      0.25,
+      0.37
+     ],
+     "u": [
+      0.15,
+      0.65
+     ],
+     "v": [
+      2.2,
+      2.45
+     ],
+     "w": [
+      -0.001,
+      0.365
+     ]
+    },
+    {
+     "bay": "B330241643001063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 2176,
      "kind": "large",
      "owner": "B330241643001063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330241643001063C0:S",
      "size_m": [
-      2.57,
+      3.52,
       1.46,
-      0.22
+      0.59
      ],
      "u": [
       0.664,
-      3.233
+      4.181
      ],
      "v": [
-      2.295,
-      3.751
+      2.457,
+      3.913
      ],
      "w": [
-      0.365,
+      -0.001,
       0.588
      ]
     },
     {
      "bay": "B330241643001063C0_S_00",
      "bay_kind": "shop",
-     "cells": 2552,
-     "kind": "large",
+     "cells": 40,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330241643001063C0_S_00",
-     "reason": "wider than a sign or an air conditioner",
+     "reason": "",
      "side": "B330241643001063C0:S",
      "size_m": [
-      4.4,
-      1.45,
-      1.97
+      0.4,
+      0.25,
+      0.37
      ],
      "u": [
-      0.15,
-      4.55
+      2.85,
+      3.25
      ],
      "v": [
-      3.75,
-      5.2
+      2.2,
+      2.45
      ],
      "w": [
-      0.365,
-      2.338
+      -0.001,
+      0.365
      ]
     }
    ],
@@ -3924,10 +4060,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.365
+   "wall_offset": -0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.0,
     "board": "#24382f",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -3940,15 +4078,15 @@
      5.28
     ],
     "v": [
-     2.66,
-     3.66
+     2.51,
+     3.51
     ],
     "w": 0.25
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.504,
+   "ground": 3.651,
    "hours": [
     9.0,
     20.0
@@ -3969,12 +4107,12 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1618,
-     461
+     1096,
+     720
     ],
     "tile_px": [
      549,
-     260
+     243
     ],
     "u": [
      0.22,
@@ -3982,7 +4120,7 @@
     ],
     "v": [
      0.3,
-     2.66
+     2.51
     ],
     "w": 0.045
    },
@@ -3991,34 +4129,6 @@
    "side": "B330271652902063C0:N",
    "sign_invented": true,
    "style": "parallax",
-   "survey": [
-    {
-     "bay": "B330271652902063C0_N_00",
-     "bay_kind": "shop",
-     "cells": 721,
-     "kind": "large",
-     "owner": "B330271652902063C0_N_00",
-     "reason": "wider than a sign or an air conditioner",
-     "side": "B330271652902063C0:N",
-     "size_m": [
-      5.15,
-      0.35,
-      1.79
-     ],
-     "u": [
-      0.15,
-      5.3
-     ],
-     "v": [
-      3.7,
-      4.05
-     ],
-     "w": [
-      0.0,
-      1.793
-     ]
-    }
-   ],
    "to": 5.28,
    "trade": "dried_seafood",
    "tris": {
@@ -4030,7 +4140,7 @@
   },
   {
    "from": 5.28,
-   "ground": 3.515,
+   "ground": 3.686,
    "id": "B330271652902063C0_N_01",
    "index": 1,
    "kerb": 3.81,
@@ -4042,8 +4152,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2848,
-     2231
+     3796,
+     2496
     ],
     "tile_px": [
      95,
@@ -4057,73 +4167,21 @@
      0.12,
      2.55
     ],
-    "w": -0.404
+    "w": 0.045
    },
    "side": "B330271652902063C0:N",
-   "survey": [
-    {
-     "bay": "B330271652902063C0_N_01",
-     "bay_kind": "stair",
-     "cells": 360,
-     "kind": "large",
-     "owner": "B330271652902063C0_N_02",
-     "reason": "not a sign or an air conditioner by shape",
-     "side": "B330271652902063C0:N",
-     "size_m": [
-      1.0,
-      0.9,
-      0.45
-     ],
-     "u": [
-      5.3,
-      6.3
-     ],
-     "v": [
-      2.789,
-      3.689
-     ],
-     "w": [
-      -0.449,
-      0.001
-     ]
-    },
-    {
-     "bay": "B330271652902063C0_N_01",
-     "bay_kind": "stair",
-     "cells": 600,
-     "kind": "large",
-     "owner": "B330271652902063C0_N_02",
-     "reason": "not a sign or an air conditioner by shape",
-     "side": "B330271652902063C0:N",
-     "size_m": [
-      1.0,
-      1.5,
-      0.45
-     ],
-     "u": [
-      5.3,
-      6.3
-     ],
-     "v": [
-      4.039,
-      5.539
-     ],
-     "w": [
-      -0.449,
-      0.0
-     ]
-    }
-   ],
    "to": 6.28,
    "tris": {
     "front": 34,
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.449
+   "wall_offset": 0.0
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.002,
     "board": "#0b6e4f",
     "px_per_m": 200.0,
     "text": "#fff3c4",
@@ -4136,15 +4194,15 @@
      11.41
     ],
     "v": [
-     2.66,
-     3.66
+     2.46,
+     3.46
     ],
-    "w": 0.251
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 6.28,
    "gag": null,
-   "ground": 3.515,
+   "ground": 3.686,
    "hours": [
     9.0,
     20.0
@@ -4157,8 +4215,7 @@
    "name_zh": "高陞堂藥行",
    "nodes": {
     "front": "B330271652902063C0_N_02_shop",
-    "sign": "B330271652902063C0_N_02_sign",
-    "survey": "B330271652902063C0_N_02_survey"
+    "sign": "B330271652902063C0_N_02_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented"
@@ -4166,12 +4223,12 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     2435,
-     2512
+     2759,
+     3050
     ],
     "tile_px": [
      549,
-     260
+     238
     ],
     "u": [
      6.35,
@@ -4179,9 +4236,9 @@
     ],
     "v": [
      0.3,
-     2.66
+     2.46
     ],
-    "w": 0.046
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -4192,42 +4249,28 @@
     {
      "bay": "B330271652902063C0_N_02",
      "bay_kind": "shop",
-     "cells": 406,
-     "cover_box": {
-      "u": [
-       9.17,
-       9.223
-      ],
-      "v": [
-       3.683,
-       4.081
-      ],
-      "w": [
-       -0.009,
-       1.803
-      ]
-     },
-     "cover_tris": 10,
+     "cells": 1267,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330271652902063C0_N_02",
      "reason": "",
      "side": "B330271652902063C0:N",
      "size_m": [
       0.01,
       0.36,
-      1.78
+      1.79
      ],
      "u": [
       9.19,
       9.203
      ],
      "v": [
-      3.703,
-      4.061
+      3.532,
+      3.89
      ],
      "w": [
-      0.001,
-      1.783
+      0.002,
+      1.793
      ]
     }
    ],
@@ -4236,12 +4279,14 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": 0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.001,
     "board": "#3a2a22",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -4257,12 +4302,12 @@
      2.8,
      3.8
     ],
-    "w": 0.251
+    "w": 0.249
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.806,
+   "ground": 3.919,
    "hours": [
     9.5,
     20.5
@@ -4284,7 +4329,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      34,
-     461
+     377
     ],
     "tile_px": [
      724,
@@ -4298,7 +4343,7 @@
      0.3,
      2.8
     ],
-    "w": 0.046
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -4312,10 +4357,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": -0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.001,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#8a2a2a",
@@ -4331,12 +4378,12 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0.249
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.796,
+   "ground": 3.933,
    "hours": [
     9.62,
     21.25
@@ -4357,8 +4404,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1691,
-     1950
+     2725,
+     1934
     ],
     "tile_px": [
      462,
@@ -4372,7 +4419,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -4386,11 +4433,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 3.495,
+   "ground": 3.742,
    "id": "B330271652902063C0_S3_00",
    "index": 0,
    "kerb": 2.72,
@@ -4402,14 +4449,14 @@
     {
      "bay": "B330271652902063C0_S3_00",
      "bay_kind": "wall",
-     "cells": 2703,
+     "cells": 2760,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330271652902063C0:S3",
      "size_m": [
       2.55,
-      3.35,
+      3.2,
       1.15
      ],
      "u": [
@@ -4418,10 +4465,10 @@
      ],
      "v": [
       2.2,
-      5.55
+      5.4
      ],
      "w": [
-      0.536,
+      0.544,
       1.69
      ]
     }
@@ -4432,10 +4479,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.536
+   "wall_offset": 0.544
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.002,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
@@ -4444,26 +4493,26 @@
      200
     ],
     "u": [
-     0.15,
-     3.27
+     -0.01,
+     3.11
     ],
     "v": [
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0.248
    },
    "fascia_depth": 0.25,
-   "from": 0.15,
+   "from": -0.01,
    "gag": null,
-   "ground": 3.452,
+   "ground": 3.652,
    "hours": [
     9.75,
     21.5
    ],
    "id": "B330271652902063C0_W_00",
    "index": 0,
-   "kerb": 5.08,
+   "kerb": 5.06,
    "kind": "shop",
    "name_en": "KAM SHING SEAFOOD",
    "name_zh": "金城海味",
@@ -4477,43 +4526,43 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2627,
-     1950
+     3,
+     2215
     ],
     "tile_px": [
      328,
      275
     ],
     "u": [
-     0.22,
-     3.2
+     0.06,
+     3.04
     ],
     "v": [
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
    "side": "B330271652902063C0:W",
    "sign_invented": true,
    "style": "display",
-   "to": 3.27,
+   "to": 3.11,
    "trade": "dried_seafood",
    "tris": {
     "front": 30,
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.002
   },
   {
-   "from": 3.27,
-   "ground": 3.452,
+   "from": 3.11,
+   "ground": 3.652,
    "id": "B330271652902063C0_W_01",
    "index": 1,
-   "kerb": 5.08,
+   "kerb": 5.06,
    "kind": "stair",
    "nodes": {
     "front": "B330271652902063C0_W_01_stair"
@@ -4522,62 +4571,68 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2949,
-     2231
+     3897,
+     2496
     ],
     "tile_px": [
      95,
      267
     ],
     "u": [
-     3.34,
-     4.2
+     3.18,
+     4.04
     ],
     "v": [
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.04
    },
    "side": "B330271652902063C0:W",
-   "to": 4.27,
+   "to": 4.11,
    "tris": {
     "front": 34,
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.005
   },
   {
+   "blades": [],
+   "built": [
+    4.11,
+    7.66
+   ],
    "fascia": {
+    "back": -0.006,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#8a2a2a",
     "tile_px": [
-     950,
+     710,
      200
     ],
     "u": [
-     4.27,
-     9.02
+     4.11,
+     7.66
     ],
     "v": [
      2.8,
      3.8
     ],
-    "w": 0.635
+    "w": 0.244
    },
    "fascia_depth": 0.25,
-   "from": 4.27,
+   "from": 4.11,
    "gag": null,
-   "ground": 3.452,
+   "ground": 3.652,
    "hours": [
     9.0,
     20.0
    ],
    "id": "B330271652902063C0_W_02",
    "index": 2,
-   "kerb": 3.14,
+   "kerb": 3.12,
    "kind": "shop",
    "name_en": "HOI CHUN TONG HERBS",
    "name_zh": "海珍堂藥行",
@@ -4586,45 +4641,46 @@
     "sign": "B330271652902063C0_W_02_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented"
+    "census has no sign: fascia colours invented",
+    "3.55 m of the bay's 4.75 m wide: something stands before or in the rest"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     3,
-     2231
+     671,
+     2215
     ],
     "tile_px": [
-     507,
+     375,
      275
     ],
     "u": [
-     4.34,
-     8.95
+     4.18,
+     7.59
     ],
     "v": [
      0.3,
      2.8
     ],
-    "w": 0.43
+    "w": 0.039
    },
    "same_as": null,
    "shutter_census": false,
    "side": "B330271652902063C0:W",
    "sign_invented": true,
    "style": "shadow",
-   "to": 9.02,
+   "to": 8.86,
    "trade": "herbs",
    "tris": {
     "front": 30,
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.385
+   "wall_offset": -0.006
   },
   {
    "from": 0,
-   "ground": 3.49,
+   "ground": 3.738,
    "id": "B330271652902063C0_W2_00",
    "index": 0,
    "kerb": 2.74,
@@ -4636,14 +4692,14 @@
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "large",
      "owner": null,
      "reason": "shallow ledge or canopy slab",
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
+      0.6,
       0.27
      ],
      "u": [
@@ -4652,17 +4708,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       0.813
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4670,7 +4726,7 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
+      0.6,
       0.45
      ],
      "u": [
@@ -4679,17 +4735,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       0.993
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4697,8 +4753,8 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
-      0.63
+      0.6,
+      0.64
      ],
      "u": [
       0.3,
@@ -4706,17 +4762,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       1.174
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4724,8 +4780,8 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
-      0.81
+      0.6,
+      0.82
      ],
      "u": [
       0.35,
@@ -4733,17 +4789,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       1.355
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4751,8 +4807,8 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
-      0.99
+      0.6,
+      1.0
      ],
      "u": [
       0.4,
@@ -4760,17 +4816,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       1.535
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4778,8 +4834,8 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
-      1.17
+      0.6,
+      1.18
      ],
      "u": [
       0.45,
@@ -4787,17 +4843,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       1.716
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4805,8 +4861,8 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
-      1.35
+      0.6,
+      1.36
      ],
      "u": [
       0.5,
@@ -4814,17 +4870,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       1.897
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4832,7 +4888,7 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
+      0.6,
       1.54
      ],
      "u": [
@@ -4841,17 +4897,17 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       2.077
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 17,
+     "cells": 12,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -4859,7 +4915,7 @@
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.05,
-      0.85,
+      0.6,
       1.72
      ],
      "u": [
@@ -4868,25 +4924,25 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       2.258
      ]
     },
     {
      "bay": "B330271652902063C0_W2_00",
      "bay_kind": "wall",
-     "cells": 306,
+     "cells": 216,
      "kind": "large",
      "owner": null,
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330271652902063C0:W2",
      "size_m": [
       0.9,
-      0.85,
-      1.9
+      0.6,
+      1.91
      ],
      "u": [
       0.65,
@@ -4894,10 +4950,10 @@
      ],
      "v": [
       2.2,
-      3.05
+      2.8
      ],
      "w": [
-      0.542,
+      0.539,
       2.446
      ]
     }
@@ -4908,11 +4964,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.542
+   "wall_offset": 0.539
   },
   {
    "from": 0,
-   "ground": 5.1,
+   "ground": 5.042,
    "id": "B330281642701063C0_N_00",
    "index": 0,
    "kerb": 12.71,
@@ -4926,36 +4982,51 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.003
   },
   {
-   "canopy": {
-    "v0": 3.88,
-    "v1": 4.24,
-    "w": 0.197
-   },
+   "blades": [
+    {
+     "at": 3.89,
+     "thick": 0.1,
+     "tile_px": [
+      200,
+      150
+     ],
+     "v": [
+      3.85,
+      4.598
+     ],
+     "w": [
+      1.609,
+      2.609
+     ],
+     "wall": 1.509
+    }
+   ],
    "fascia": {
+    "back": -0.591,
     "board": "#79312a",
     "px_per_m": 200.0,
     "text": "#f0e0b8",
     "tile_px": [
      782,
-     120
+     200
     ],
     "u": [
      0.05,
      3.96
     ],
     "v": [
-     3.56,
-     4.16
+     2.8,
+     3.8
     ],
-    "w": 0.247
+    "w": 0
    },
-   "fascia_depth": 0.247,
+   "fascia_depth": 0.591,
    "from": 0.05,
    "gag": null,
-   "ground": 7.28,
+   "ground": 7.193,
    "hours": [
     10.0,
     21.5
@@ -4968,22 +5039,21 @@
    "name_zh": "海珍茶莊",
    "nodes": {
     "front": "B330281642701063C0_S_00_shop",
-    "sign": "B330281642701063C0_S_00_sign",
-    "survey": "B330281642701063C0_S_00_survey"
+    "sign": "B330281642701063C0_S_00_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.20 m from the wall, v 3.88 to 4.24); board cut to 0.60 m; kerb room 3.33 m"
+    "hanging sign moved +0.52 m along and +1.50 m up, to where there is room"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     34,
-     34
+     1618,
+     377
     ],
     "tile_px": [
      415,
-     359
+     275
     ],
     "u": [
      0.12,
@@ -4991,9 +5061,9 @@
     ],
     "v": [
      0.3,
-     3.56
+     2.8
     ],
-    "w": 0.045
+    "w": -0.546
    },
    "same_as": null,
    "shutter_census": false,
@@ -5004,67 +5074,53 @@
     {
      "bay": "B330281642701063C0_S_00",
      "bay_kind": "shop",
-     "cells": 1560,
+     "cells": 4472,
      "kind": "large",
      "owner": "B330281642701063C0_S_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330281642701063C0:S",
      "size_m": [
-      3.9,
-      1.0,
-      1.51
+      5.38,
+      1.76,
+      0.59
      ],
      "u": [
-      0.05,
-      3.95
+      -0.0,
+      5.383
      ],
      "v": [
-      4.255,
-      5.255
+      2.237,
+      3.999
      ],
      "w": [
-      -0.0,
-      1.511
+      -0.591,
+      -0.0
      ]
     },
     {
      "bay": "B330281642701063C0_S_00",
      "bay_kind": "shop",
-     "cells": 14,
-     "cover_box": {
-      "u": [
-       3.32,
-       3.426
-      ],
-      "v": [
-       2.13,
-       2.918
-      ],
-      "w": [
-       -0.01,
-       0.923
-      ]
-     },
-     "cover_tris": 10,
+     "cells": 15,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330281642701063C0_S_00",
      "reason": "",
      "side": "B330281642701063C0:S",
      "size_m": [
       0.07,
       0.75,
-      0.9
+      1.49
      ],
      "u": [
       3.34,
       3.406
      ],
      "v": [
-      2.15,
-      2.898
+      2.237,
+      2.985
      ],
      "w": [
-      -0.0,
+      -0.591,
       0.903
      ]
     }
@@ -5074,13 +5130,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.591
   },
   {
    "from": 3.96,
-   "ground": 7.085,
+   "ground": 7.123,
    "id": "B330281642701063C0_S_01",
    "index": 1,
    "kerb": 3.28,
@@ -5092,8 +5148,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     3050,
-     2231
+     3998,
+     2496
     ],
     "tile_px": [
      95,
@@ -5129,64 +5185,12 @@
       5.384
      ],
      "v": [
-      2.835,
-      4.108
+      2.798,
+      4.07
      ],
      "w": [
       -0.591,
       0.221
-     ]
-    },
-    {
-     "bay": "B330281642701063C0_S_01",
-     "bay_kind": "stair",
-     "cells": 589,
-     "kind": "large",
-     "owner": "B330281642701063C0_S_00",
-     "reason": "not a sign or an air conditioner by shape",
-     "side": "B330281642701063C0:S",
-     "size_m": [
-      1.0,
-      1.9,
-      0.59
-     ],
-     "u": [
-      3.95,
-      4.95
-     ],
-     "v": [
-      2.2,
-      4.1
-     ],
-     "w": [
-      -0.591,
-      -0.0
-     ]
-    },
-    {
-     "bay": "B330281642701063C0_S_01",
-     "bay_kind": "stair",
-     "cells": 20,
-     "kind": "large",
-     "owner": "B330281642701063C0_S_00",
-     "reason": "not a sign or an air conditioner by shape",
-     "side": "B330281642701063C0:S",
-     "size_m": [
-      1.0,
-      0.05,
-      0.59
-     ],
-     "u": [
-      3.95,
-      4.95
-     ],
-     "v": [
-      5.45,
-      5.5
-     ],
-     "w": [
-      -0.591,
-      0.004
      ]
     }
    ],
@@ -5199,12 +5203,9 @@
    "wall_offset": -0.591
   },
   {
-   "canopy": {
-    "v0": 2.8,
-    "v1": 4.24,
-    "w": 0.221
-   },
+   "blades": [],
    "fascia": {
+    "back": -0.589,
     "board": "#24382f",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -5217,15 +5218,15 @@
      8.87
     ],
     "v": [
-     2.82,
-     3.82
+     2.8,
+     3.8
     ],
-    "w": 0.271
+    "w": 0
    },
-   "fascia_depth": 0.271,
+   "fascia_depth": 0.589,
    "from": 4.96,
    "gag": null,
-   "ground": 7.085,
+   "ground": 7.123,
    "hours": [
     9.25,
     19.0
@@ -5241,18 +5242,17 @@
     "sign": "B330281642701063C0_S_02_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.22 m from the wall, v 2.80 to 4.24); board cut to 1.00 m; kerb room 3.28 m"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1234,
-     1333
+     1433,
+     2215
     ],
     "tile_px": [
      415,
-     277
+     275
     ],
     "u": [
      5.03,
@@ -5260,43 +5260,15 @@
     ],
     "v": [
      0.3,
-     2.82
+     2.8
     ],
-    "w": 0.045
+    "w": -0.544
    },
    "same_as": null,
    "shutter_census": false,
    "side": "B330281642701063C0:S",
    "sign_invented": true,
    "style": "sticker",
-   "survey": [
-    {
-     "bay": "B330281642701063C0_S_02",
-     "bay_kind": "shop",
-     "cells": 1580,
-     "kind": "large",
-     "owner": "B330281642701063C0_S_02",
-     "reason": "wider than a sign or an air conditioner",
-     "side": "B330281642701063C0:S",
-     "size_m": [
-      3.95,
-      1.0,
-      1.51
-     ],
-     "u": [
-      4.95,
-      8.9
-     ],
-     "v": [
-      4.45,
-      5.45
-     ],
-     "w": [
-      -0.0,
-      1.512
-     ]
-    }
-   ],
    "to": 8.87,
    "trade": "hardware",
    "tris": {
@@ -5304,11 +5276,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.589
   },
   {
    "from": 0,
-   "ground": 5.052,
+   "ground": 4.932,
    "id": "B330281642701063C0_W_00",
    "index": 0,
    "kerb": 10.09,
@@ -5326,7 +5298,7 @@
   },
   {
    "from": 0,
-   "ground": 5.057,
+   "ground": 4.943,
    "id": "B330341642101063C0_E_00",
    "index": 0,
    "kerb": 18.56,
@@ -5340,11 +5312,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.003
+   "wall_offset": 0.002
   },
   {
    "from": 0,
-   "ground": 5.022,
+   "ground": 5.086,
    "id": "B330341642101063C0_N_00",
    "index": 0,
    "kerb": 18.57,
@@ -5356,15 +5328,15 @@
     {
      "bay": "B330341642101063C0_N_00",
      "bay_kind": "wall",
-     "cells": 144,
+     "cells": 72,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330341642101063C0:N",
      "size_m": [
       3.6,
-      0.1,
-      0.46
+      0.05,
+      0.43
      ],
      "u": [
       0.0,
@@ -5372,11 +5344,11 @@
      ],
      "v": [
       2.2,
-      2.3
+      2.25
      ],
      "w": [
-      0.576,
-      1.041
+      0.577,
+      1.004
      ]
     },
     {
@@ -5390,19 +5362,19 @@
      "size_m": [
       3.6,
       0.05,
-      0.3
+      0.25
      ],
      "u": [
       0.0,
       3.6
      ],
      "v": [
-      2.3,
-      2.35
+      2.25,
+      2.3
      ],
      "w": [
-      0.576,
-      0.874
+      0.577,
+      0.823
      ]
     }
    ],
@@ -5412,36 +5384,68 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.576
+   "wall_offset": 0.577
   },
   {
-   "canopy": {
-    "v0": 2.68,
-    "v1": 3.64,
-    "w": 0.255
-   },
+   "blades": [
+    {
+     "at": 3.877,
+     "thick": 0.207,
+     "tile_px": [
+      153,
+      215
+     ],
+     "v": [
+      2.737,
+      3.813
+     ],
+     "w": [
+      0.08,
+      0.845
+     ],
+     "wall": -0.511
+    },
+    {
+     "at": 4.116,
+     "thick": 0.172,
+     "tile_px": [
+      200,
+      350
+     ],
+     "v": [
+      3.85,
+      5.598
+     ],
+     "w": [
+      1.5,
+      2.5
+     ],
+     "wall": 1.4
+    }
+   ],
    "fascia": {
+    "back": -0.51,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#8a2a2a",
     "tile_px": [
      770,
-     184
+     200
     ],
     "u": [
      0.15,
      4.0
     ],
     "v": [
-     2.7,
-     3.62
+     2.8,
+     3.8
     ],
-    "w": 0.305
+    "w": 0
    },
-   "fascia_depth": 0.305,
+   "fascia_depth": 0.51,
    "from": 0.15,
    "gag": null,
-   "ground": 7.337,
+   "ground": 7.221,
    "hours": [
     9.0,
     20.0
@@ -5458,17 +5462,18 @@
    },
    "notes": [
     "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.26 m from the wall, v 2.68 to 3.64); board cut to 0.92 m; kerb room 3.25 m"
+    "hanging sign moved +0.10 m along and +0.00 m up, to where there is room",
+    "hanging sign moved -0.35 m along and +0.92 m up, to where there is room"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1607,
-     2512
+     2275,
+     2215
     ],
     "tile_px": [
      408,
-     264
+     275
     ],
     "u": [
      0.22,
@@ -5476,9 +5481,9 @@
     ],
     "v": [
      0.3,
-     2.7
+     2.8
     ],
-    "w": 0.045
+    "w": -0.465
    },
    "same_as": null,
    "shutter_census": false,
@@ -5489,26 +5494,54 @@
     {
      "bay": "B330341642101063C0_S_00",
      "bay_kind": "shop",
-     "cells": 1650,
-     "kind": "large",
+     "cells": 121,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330341642101063C0_S_00",
-     "reason": "shallow ledge or canopy slab",
+     "reason": "",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      0.55,
+      0.55,
+      0.51
+     ],
+     "u": [
+      0.15,
+      0.7
+     ],
+     "v": [
+      2.2,
+      2.75
+     ],
+     "w": [
+      -0.51,
+      -0.0
+     ]
+    },
+    {
+     "bay": "B330341642101063C0_S_00",
+     "bay_kind": "shop",
+     "cells": 1575,
+     "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": "B330341642101063C0_S_00",
+     "reason": "",
      "side": "B330341642101063C0:S",
      "size_m": [
       0.21,
       1.08,
-      0.25
+      0.76
      ],
      "u": [
       3.678,
       3.885
      ],
      "v": [
-      2.621,
-      3.697
+      2.737,
+      3.813
      ],
      "w": [
-      0.0,
+      -0.51,
       0.255
      ]
     }
@@ -5518,27 +5551,26 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 10
+    "sign": 42
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.51
   },
   {
    "from": 4.0,
-   "ground": 7.337,
+   "ground": 7.221,
    "id": "B330341642101063C0_S_01",
    "index": 1,
    "kerb": 3.24,
    "kind": "stair",
    "nodes": {
-    "front": "B330341642101063C0_S_01_stair",
-    "survey": "B330341642101063C0_S_01_survey"
+    "front": "B330341642101063C0_S_01_stair"
    },
    "notes": [],
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     3151,
-     2231
+     3,
+     2777
     ],
     "tile_px": [
      95,
@@ -5552,21 +5584,47 @@
      0.12,
      2.55
     ],
-    "w": -0.463
+    "w": -0.466
    },
    "side": "B330341642101063C0:S",
    "survey": [
     {
      "bay": "B330341642101063C0_S_01",
      "bay_kind": "stair",
-     "cells": 1566,
+     "cells": 6627,
+     "kind": "large",
+     "owner": "B330341642101063C0_S_02",
+     "reason": "wider than a sign or an air conditioner",
+     "side": "B330341642101063C0:S",
+     "size_m": [
+      8.04,
+      1.08,
+      0.51
+     ],
+     "u": [
+      0.7,
+      8.739
+     ],
+     "v": [
+      2.737,
+      3.813
+     ],
+     "w": [
+      -0.511,
+      0.001
+     ]
+    },
+    {
+     "bay": "B330341642101063C0_S_01",
+     "bay_kind": "stair",
+     "cells": 870,
      "kind": "large",
      "owner": "B330341642101063C0_S_02",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330341642101063C0:S",
      "size_m": [
       8.7,
-      0.45,
+      0.25,
       1.91
      ],
      "u": [
@@ -5574,11 +5632,11 @@
       8.85
      ],
      "v": [
-      4.95,
-      5.4
+      5.1,
+      5.35
      ],
      "w": [
-      -0.508,
+      -0.511,
       1.4
      ]
     },
@@ -5586,22 +5644,8 @@
      "bay": "B330341642101063C0_S_01",
      "bay_kind": "stair",
      "cells": 105,
-     "cover_box": {
-      "u": [
-       4.364,
-       4.576
-      ],
-      "v": [
-       2.795,
-       4.583
-      ],
-      "w": [
-       -0.518,
-       1.508
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330341642101063C0_S_00",
      "reason": "",
      "side": "B330341642101063C0:S",
@@ -5615,11 +5659,11 @@
       4.556
      ],
      "v": [
-      2.815,
-      4.563
+      2.931,
+      4.679
      ],
      "w": [
-      -0.508,
+      -0.511,
       1.488
      ]
     }
@@ -5628,17 +5672,14 @@
    "tris": {
     "front": 34,
     "goods": 0,
-    "sign": 10
+    "sign": 0
    },
-   "wall_offset": -0.508
+   "wall_offset": -0.511
   },
   {
-   "canopy": {
-    "v0": 2.56,
-    "v1": 4.24,
-    "w": 0.0
-   },
+   "blades": [],
    "fascia": {
+    "back": -0.511,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -5651,15 +5692,15 @@
      8.84
     ],
     "v": [
-     2.51,
-     3.51
+     2.8,
+     3.8
     ],
-    "w": 0.05
+    "w": 0
    },
-   "fascia_depth": 0.558,
+   "fascia_depth": 0.511,
    "from": 5.0,
    "gag": null,
-   "ground": 7.433,
+   "ground": 7.297,
    "hours": [
     9.25,
     20.5
@@ -5672,22 +5713,21 @@
    "name_zh": "華昌海味",
    "nodes": {
     "front": "B330341642101063C0_S_02_shop",
-    "sign": "B330341642101063C0_S_02_sign",
-    "survey": "B330341642101063C0_S_02_survey"
+    "sign": "B330341642101063C0_S_02_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented",
-    "fascia mounted on the surveyed canopy face (0.00 m from the wall, v 2.56 to 4.24); board cut to 1.00 m; kerb room 3.75 m"
+    "hanging sign left out: no room for it"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     2427,
-     2782
+     3103,
+     2215
     ],
     "tile_px": [
      407,
-     243
+     275
     ],
     "u": [
      5.07,
@@ -5695,9 +5735,9 @@
     ],
     "v": [
      0.3,
-     2.51
+     2.8
     ],
-    "w": -0.463
+    "w": -0.466
    },
    "same_as": null,
    "shutter_census": false,
@@ -5708,49 +5748,9 @@
     {
      "bay": "B330341642101063C0_S_02",
      "bay_kind": "shop",
-     "cells": 4469,
-     "kind": "large",
-     "owner": "B330341642101063C0_S_02",
-     "reason": "wider than a sign or an air conditioner",
-     "side": "B330341642101063C0:S",
-     "size_m": [
-      4.65,
-      0.0,
-      0.51
-     ],
-     "u": [
-      4.088,
-      8.739
-     ],
-     "v": [
-      2.526,
-      2.526
-     ],
-     "w": [
-      -0.508,
-      0.0
-     ]
-    },
-    {
-     "bay": "B330341642101063C0_S_02",
-     "bay_kind": "shop",
      "cells": 85,
-     "cover_box": {
-      "u": [
-       8.586,
-       8.85
-      ],
-      "v": [
-       3.569,
-       4.483
-      ],
-      "w": [
-       -0.518,
-       1.463
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330341642101063C0_S_02",
      "reason": "",
      "side": "B330341642101063C0:S",
@@ -5764,11 +5764,11 @@
       8.83
      ],
      "v": [
-      3.589,
-      4.463
+      3.725,
+      4.599
      ],
      "w": [
-      -0.508,
+      -0.511,
       1.443
      ]
     }
@@ -5778,13 +5778,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 10
    },
-   "wall_offset": -0.508
+   "wall_offset": -0.511
   },
   {
    "from": 0,
-   "ground": 5.084,
+   "ground": 5.135,
    "id": "B330341642101063C0_W_00",
    "index": 0,
    "kerb": 18.62,
@@ -5798,16 +5798,18 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.976
+   "wall_offset": 0.984
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.022,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
     "tile_px": [
      842,
-     132
+     102
     ],
     "u": [
      0.15,
@@ -5815,14 +5817,14 @@
     ],
     "v": [
      2.15,
-     2.81
+     2.66
     ],
-    "w": 0.25
+    "w": 0.272
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.549,
    "hours": [
     9.5,
     21.0
@@ -5843,8 +5845,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     893,
-     3271
+     1831,
+     3309
     ],
     "tile_px": [
      448,
@@ -5858,7 +5860,7 @@
      0.3,
      2.15
     ],
-    "w": 0.045
+    "w": 0.067
    },
    "same_as": null,
    "shutter_census": false,
@@ -5872,31 +5874,33 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.022
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.001,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
     "tile_px": [
      1128,
-     182
+     200
     ],
     "u": [
      0.15,
      5.79
     ],
     "v": [
-     2.15,
-     3.06
+     2.8,
+     3.8
     ],
     "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.776,
+   "ground": 3.899,
    "hours": [
     9.62,
     21.25
@@ -5917,12 +5921,12 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     34,
-     1093
+     2584,
+     377
     ],
     "tile_px": [
      605,
-     203
+     275
     ],
     "u": [
      0.22,
@@ -5930,7 +5934,7 @@
     ],
     "v": [
      0.3,
-     2.15
+     2.8
     ],
     "w": 0.046
    },
@@ -5958,8 +5962,8 @@
       0.704
      ],
      "v": [
-      3.11,
-      3.31
+      2.987,
+      3.187
      ],
      "w": [
       0.001,
@@ -5978,7 +5982,7 @@
   },
   {
    "from": 0,
-   "ground": 3.875,
+   "ground": 3.842,
    "id": "B330351649402063C0_N_00",
    "index": 0,
    "kerb": 1.28,
@@ -6006,25 +6010,25 @@
       7.563
      ],
      "v": [
-      3.165,
-      3.769
+      3.198,
+      3.802
      ],
      "w": [
-      0.001,
+      -0.001,
       0.528
      ]
     },
     {
      "bay": "B330351649402063C0_N_00",
      "bay_kind": "wall",
-     "cells": 297,
+     "cells": 305,
      "kind": "large",
      "owner": null,
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330351649402063C0:N",
      "size_m": [
       0.5,
-      0.93,
+      1.0,
       0.46
      ],
      "u": [
@@ -6032,18 +6036,18 @@
       11.694
      ],
      "v": [
-      4.455,
-      5.388
+      4.488,
+      5.488
      ],
      "w": [
-      0.001,
+      -0.001,
       0.464
      ]
     },
     {
      "bay": "B330351649402063C0_N_00",
      "bay_kind": "wall",
-     "cells": 217,
+     "cells": 224,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -6051,7 +6055,7 @@
      "side": "B330351649402063C0:N",
      "size_m": [
       0.35,
-      0.93,
+      1.0,
       0.46
      ],
      "u": [
@@ -6059,18 +6063,18 @@
       13.357
      ],
      "v": [
-      4.455,
-      5.388
+      4.488,
+      5.488
      ],
      "w": [
-      0.001,
+      -0.001,
       0.463
      ]
     },
     {
      "bay": "B330351649402063C0_N_00",
      "bay_kind": "wall",
-     "cells": 217,
+     "cells": 224,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -6078,7 +6082,7 @@
      "side": "B330351649402063C0:N",
      "size_m": [
       0.34,
-      0.93,
+      1.0,
       0.46
      ],
      "u": [
@@ -6086,18 +6090,18 @@
       14.962
      ],
      "v": [
-      4.455,
-      5.388
+      4.488,
+      5.488
      ],
      "w": [
-      0.001,
+      -0.001,
       0.463
      ]
     },
     {
      "bay": "B330351649402063C0_N_00",
      "bay_kind": "wall",
-     "cells": 124,
+     "cells": 128,
      "kind": "blade",
      "note": "no shop on this side owns it: left as surveyed",
      "owner": null,
@@ -6105,19 +6109,19 @@
      "side": "B330351649402063C0:N",
      "size_m": [
       0.24,
-      0.93,
-      0.37
+      1.0,
+      0.38
      ],
      "u": [
       16.139,
       16.374
      ],
      "v": [
-      4.455,
-      5.388
+      4.488,
+      5.488
      ],
      "w": [
-      0.001,
+      -0.001,
       0.374
      ]
     },
@@ -6140,11 +6144,11 @@
       21.346
      ],
      "v": [
-      3.165,
-      4.106
+      3.198,
+      4.139
      ],
      "w": [
-      0.001,
+      -0.001,
       0.573
      ]
     },
@@ -6167,11 +6171,11 @@
       21.35
      ],
      "v": [
-      3.15,
-      4.1
+      3.2,
+      4.15
      ],
      "w": [
-      0.001,
+      -0.001,
       0.432
      ]
     }
@@ -6182,11 +6186,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.001
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 4.165,
+   "ground": 4.196,
    "id": "B330351649402063C0_S_00",
    "index": 0,
    "kerb": 3.21,
@@ -6200,11 +6204,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 3.984,
+   "ground": 3.937,
    "id": "B330351649402063C0_W_00",
    "index": 0,
    "kerb": 0.27,
@@ -6218,16 +6222,18 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.05
+   "wall_offset": 0.042
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.024,
     "board": "#e8b318",
     "px_per_m": 200.0,
     "text": "#a81818",
     "tile_px": [
      748,
-     132
+     122
     ],
     "u": [
      0.15,
@@ -6235,14 +6241,14 @@
     ],
     "v": [
      2.15,
-     2.81
+     2.76
     ],
-    "w": 0.25
+    "w": 0.274
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.501,
    "hours": [
     8.25,
     23.5
@@ -6263,8 +6269,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1801,
-     3271
+     2739,
+     3309
     ],
     "tile_px": [
      396,
@@ -6278,7 +6284,7 @@
      0.3,
      2.15
     ],
-    "w": 0.045
+    "w": 0.069
    },
    "same_as": null,
    "shutter_census": false,
@@ -6292,31 +6298,33 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.024
   },
   {
+   "blades": [],
    "fascia": {
+    "back": -0.001,
     "board": "#0b6e4f",
     "px_per_m": 200.0,
     "text": "#fff3c4",
     "tile_px": [
      744,
-     162
+     200
     ],
     "u": [
      0.15,
      3.87
     ],
     "v": [
-     2.15,
-     2.96
+     2.8,
+     3.8
     ],
-    "w": 0.22
+    "w": 0.249
    },
-   "fascia_depth": 0.221,
+   "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.843,
+   "ground": 3.939,
    "hours": [
     9.0,
     20.0
@@ -6337,12 +6345,12 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2605,
-     3271
+     3,
+     2496
     ],
     "tile_px": [
      394,
-     203
+     275
     ],
     "u": [
      0.22,
@@ -6350,7 +6358,7 @@
     ],
     "v": [
      0.3,
-     2.15
+     2.8
     ],
     "w": 0.044
    },
@@ -6378,8 +6386,8 @@
       3.9
      ],
      "v": [
-      3.05,
-      3.25
+      2.95,
+      3.15
      ],
      "w": [
       -0.001,
@@ -6398,7 +6406,7 @@
   },
   {
    "from": 0,
-   "ground": 3.493,
+   "ground": 3.702,
    "id": "B330381653201063C0_S2_00",
    "index": 0,
    "kerb": 1.95,
@@ -6412,11 +6420,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.94
+   "wall_offset": 0.934
   },
   {
    "from": 0,
-   "ground": 7.447,
+   "ground": 7.308,
    "id": "B330411641501063C0_E_00",
    "index": 0,
    "kerb": 2.65,
@@ -6428,27 +6436,54 @@
     {
      "bay": "B330411641501063C0_E_00",
      "bay_kind": "wall",
-     "cells": 207,
+     "cells": 888,
      "kind": "large",
      "owner": null,
-     "reason": "not a sign or an air conditioner by shape",
+     "reason": "wider than a sign or an air conditioner",
      "side": "B330411641501063C0:E",
      "size_m": [
-      1.16,
-      0.0,
-      1.95
+      1.81,
+      1.22,
+      0.22
      ],
      "u": [
-      3.161,
-      4.316
+      0.264,
+      2.077
      ],
      "v": [
-      2.631,
-      2.631
+      2.49,
+      3.714
      ],
      "w": [
-      0.72,
-      2.666
+      -0.001,
+      0.22
+     ]
+    },
+    {
+     "bay": "B330411641501063C0_E_00",
+     "bay_kind": "wall",
+     "cells": 253,
+     "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
+     "owner": null,
+     "reason": "",
+     "side": "B330411641501063C0:E",
+     "size_m": [
+      1.15,
+      0.55,
+      0.72
+     ],
+     "u": [
+      3.15,
+      4.3
+     ],
+     "v": [
+      2.2,
+      2.75
+     ],
+     "w": [
+      -0.001,
+      0.72
      ]
     }
    ],
@@ -6458,11 +6493,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.72
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 7.435,
+   "ground": 7.305,
    "id": "B330411641501063C0_E2_00",
    "index": 0,
    "kerb": 2.36,
@@ -6474,7 +6509,7 @@
     {
      "bay": "B330411641501063C0_E2_00",
      "bay_kind": "wall",
-     "cells": 646,
+     "cells": 684,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
@@ -6489,8 +6524,8 @@
       1.889
      ],
      "v": [
-      3.587,
-      4.461
+      3.717,
+      4.591
      ],
      "w": [
       0.615,
@@ -6508,7 +6543,7 @@
   },
   {
    "from": 0,
-   "ground": 4.989,
+   "ground": 4.866,
    "id": "B330411641501063C0_N_00",
    "index": 0,
    "kerb": 18.49,
@@ -6522,11 +6557,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 7.129,
+   "ground": 7.099,
    "id": "B330411641501063C0_N2_00",
    "index": 0,
    "kerb": 1.28,
@@ -6538,7 +6573,7 @@
     {
      "bay": "B330411641501063C0_N2_00",
      "bay_kind": "wall",
-     "cells": 416,
+     "cells": 415,
      "kind": "large",
      "owner": null,
      "reason": "not a sign or an air conditioner by shape",
@@ -6553,11 +6588,11 @@
       0.977
      ],
      "v": [
-      2.669,
-      3.893
+      2.699,
+      3.923
      ],
      "w": [
-      0.0,
+      0.002,
       1.538
      ]
     }
@@ -6568,20 +6603,26 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
+   "blades": [],
+   "built": [
+    1.019,
+    4.311
+   ],
    "fascia": {
+    "back": 0.0,
     "board": "#e8b318",
-    "px_per_m": 200.0,
+    "px_per_m": 199.9,
     "text": "#a81818",
     "tile_px": [
-     1006,
+     658,
      200
     ],
     "u": [
-     0.15,
-     5.18
+     1.019,
+     4.311
     ],
     "v": [
      2.8,
@@ -6592,7 +6633,7 @@
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 7.458,
+   "ground": 7.309,
    "hours": [
     7.5,
     22.0
@@ -6605,25 +6646,26 @@
    "name_zh": "萬成雜貨",
    "nodes": {
     "front": "B330411641501063C0_S_00_shop",
-    "sign": "B330411641501063C0_S_00_sign",
-    "survey": "B330411641501063C0_S_00_survey"
+    "sign": "B330411641501063C0_S_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented"
+    "census has no sign: fascia colours invented",
+    "3.29 m of the bay's 5.03 m wide: something stands before or in the rest",
+    "hanging sign left out: no room for it"
    ],
    "panel": {
-    "px_per_m": 110.0,
+    "px_per_m": 110.1,
     "sheet_xy": [
-     1029,
-     2231
+     803,
+     2496
     ],
     "tile_px": [
-     538,
+     347,
      275
     ],
     "u": [
-     0.22,
-     5.11
+     1.089,
+     4.241
     ],
     "v": [
      0.3,
@@ -6640,14 +6682,14 @@
     {
      "bay": "B330411641501063C0_S_00",
      "bay_kind": "shop",
-     "cells": 42,
+     "cells": 84,
      "kind": "large",
      "owner": "B330411641501063C0_S_00",
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330411641501063C0:S",
      "size_m": [
       0.7,
-      0.15,
+      0.3,
       1.52
      ],
      "u": [
@@ -6656,10 +6698,10 @@
      ],
      "v": [
       2.2,
-      2.35
+      2.5
      ],
      "w": [
-      0.0,
+      -0.0,
       1.52
      ]
     },
@@ -6667,22 +6709,8 @@
      "bay": "B330411641501063C0_S_00",
      "bay_kind": "shop",
      "cells": 120,
-     "cover_box": {
-      "u": [
-       0.835,
-       1.095
-      ],
-      "v": [
-       2.32,
-       3.584
-      ],
-      "w": [
-       -0.01,
-       1.105
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330411641501063C0_S_00",
      "reason": "",
      "side": "B330411641501063C0:S",
@@ -6696,25 +6724,25 @@
       1.075
      ],
      "v": [
-      2.34,
-      3.564
+      2.489,
+      3.713
      ],
      "w": [
-      0.0,
+      -0.0,
       1.085
      ]
     },
     {
      "bay": "B330411641501063C0_S_00",
      "bay_kind": "shop",
-     "cells": 42,
+     "cells": 84,
      "kind": "large",
      "owner": "B330411641501063C0_S_00",
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330411641501063C0:S",
      "size_m": [
       0.7,
-      0.15,
+      0.3,
       1.5
      ],
      "u": [
@@ -6723,24 +6751,24 @@
      ],
      "v": [
       2.2,
-      2.35
+      2.5
      ],
      "w": [
-      0.0,
+      -0.0,
       1.499
      ]
     },
     {
      "bay": "B330411641501063C0_S_00",
      "bay_kind": "shop",
-     "cells": 580,
+     "cells": 550,
      "kind": "large",
      "owner": "B330411641501063C0_S_00",
      "reason": "taller than a sign",
      "side": "B330411641501063C0:S",
      "size_m": [
       0.5,
-      2.9,
+      2.75,
       1.27
      ],
      "u": [
@@ -6748,11 +6776,11 @@
       5.2
      ],
      "v": [
-      2.35,
+      2.5,
       5.25
      ],
      "w": [
-      0.0,
+      -0.0,
       1.272
      ]
     }
@@ -6762,13 +6790,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 10
    },
    "wall_offset": 0.0
   },
   {
    "from": 0,
-   "ground": 6.596,
+   "ground": 6.728,
    "id": "B330411641501063C0_S2_00",
    "index": 0,
    "kerb": 0.01,
@@ -6795,11 +6823,11 @@
       0.95
      ],
      "v": [
-      4.45,
-      5.3
+      4.3,
+      5.15
      ],
      "w": [
-      0.0,
+      -0.001,
       0.389
      ]
     }
@@ -6810,11 +6838,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "from": 0,
-   "ground": 6.722,
+   "ground": 6.846,
    "id": "B330411641501063C0_S3_00",
    "index": 0,
    "kerb": -0.09,
@@ -6841,12 +6869,12 @@
       0.9
      ],
      "v": [
-      4.3,
-      5.15
+      4.2,
+      5.05
      ],
      "w": [
-      0.0,
-      0.322
+      0.001,
+      0.321
      ]
     }
    ],
@@ -6856,11 +6884,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 7.427,
+   "ground": 7.297,
    "id": "B330411641501063C0_W_00",
    "index": 0,
    "kerb": 2.58,
@@ -6872,27 +6900,53 @@
     {
      "bay": "B330411641501063C0_W_00",
      "bay_kind": "wall",
-     "cells": 207,
+     "cells": 276,
      "kind": "large",
      "owner": null,
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330411641501063C0:W",
      "size_m": [
       1.15,
-      0.0,
-      1.95
+      0.6,
+      0.96
      ],
      "u": [
-      -0.001,
-      1.154
+      0.0,
+      1.15
      ],
      "v": [
-      2.651,
-      2.651
+      2.2,
+      2.8
      ],
      "w": [
-      0.959,
-      2.905
+      0.001,
+      0.959
+     ]
+    },
+    {
+     "bay": "B330411641501063C0_W_00",
+     "bay_kind": "wall",
+     "cells": 31,
+     "kind": "large",
+     "owner": null,
+     "reason": "shallow ledge or canopy slab",
+     "side": "B330411641501063C0:W",
+     "size_m": [
+      0.09,
+      0.93,
+      0.21
+     ],
+     "u": [
+      4.316,
+      4.405
+     ],
+     "v": [
+      3.725,
+      4.65
+     ],
+     "w": [
+      0.001,
+      0.208
      ]
     }
    ],
@@ -6902,31 +6956,33 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.959
+   "wall_offset": 0.001
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.024,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
     "tile_px": [
      704,
-     182
+     200
     ],
     "u": [
      0.15,
      3.67
     ],
     "v": [
-     2.15,
-     3.06
+     2.8,
+     3.8
     ],
-    "w": 0.25
+    "w": 0.274
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.45,
    "hours": [
     9.25,
     20.5
@@ -6947,12 +7003,12 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     3498
+     1509,
+     2496
     ],
     "tile_px": [
      372,
-     203
+     275
     ],
     "u": [
      0.22,
@@ -6960,9 +7016,9 @@
     ],
     "v": [
      0.3,
-     2.15
+     2.8
     ],
-    "w": 0.045
+    "w": 0.069
    },
    "same_as": null,
    "shutter_census": false,
@@ -6981,44 +7037,44 @@
      "size_m": [
       3.55,
       1.35,
-      1.71
+      1.68
      ],
      "u": [
       0.15,
       3.7
      ],
      "v": [
-      3.15,
-      4.5
+      3.1,
+      4.45
      ],
      "w": [
-      -0.0,
+      0.024,
       1.706
      ]
     },
     {
      "bay": "B330441652701063C0_N_00",
      "bay_kind": "shop",
-     "cells": 1491,
+     "cells": 1704,
      "kind": "large",
      "owner": "B330441652701063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330441652701063C0:N",
      "size_m": [
       3.55,
-      1.05,
-      1.23
+      1.2,
+      1.2
      ],
      "u": [
       0.15,
       3.7
      ],
      "v": [
-      4.5,
-      5.55
+      4.45,
+      5.65
      ],
      "w": [
-      -0.0,
+      0.024,
       1.225
      ]
     }
@@ -7030,11 +7086,11 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.024
   },
   {
    "from": 0,
-   "ground": 3.64,
+   "ground": 3.811,
    "id": "B330441652701063C0_S_00",
    "index": 0,
    "kerb": 2.96,
@@ -7046,14 +7102,14 @@
     {
      "bay": "B330441652701063C0_S_00",
      "bay_kind": "wall",
-     "cells": 441,
+     "cells": 427,
      "kind": "large",
      "owner": null,
      "reason": "taller than a sign",
      "side": "B330441652701063C0:S",
      "size_m": [
       0.35,
-      3.15,
+      3.05,
       1.97
      ],
      "u": [
@@ -7062,24 +7118,24 @@
      ],
      "v": [
       2.2,
-      5.35
+      5.25
      ],
      "w": [
-      0.0,
+      -0.0,
       1.969
      ]
     },
     {
      "bay": "B330441652701063C0_S_00",
      "bay_kind": "wall",
-     "cells": 2583,
+     "cells": 2501,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330441652701063C0:S",
      "size_m": [
       2.05,
-      3.15,
+      3.05,
       1.71
      ],
      "u": [
@@ -7088,10 +7144,10 @@
      ],
      "v": [
       2.2,
-      5.35
+      5.25
      ],
      "w": [
-      0.0,
+      -0.0,
       1.712
      ]
     }
@@ -7102,31 +7158,56 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.0
   },
   {
+   "blades": [
+    {
+     "at": 4.588,
+     "thick": 0.115,
+     "tile_px": [
+      200,
+      272
+     ],
+     "v": [
+      3.148,
+      4.509
+     ],
+     "w": [
+      1.322,
+      2.322
+     ],
+     "wall": 1.222
+    }
+   ],
+   "canopy": {
+    "v0": 2.92,
+    "v1": 4.24,
+    "w": 1.228
+   },
    "fascia": {
+    "back": 1.228,
     "board": "#0b6e4f",
     "px_per_m": 200.0,
     "text": "#fff3c4",
     "tile_px": [
      870,
-     142
+     127
     ],
     "u": [
      0.15,
      4.5
     ],
     "v": [
-     2.15,
-     2.86
+     2.423,
+     3.06
     ],
-    "w": 0.252
+    "w": 1.278
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 1.257,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.397,
    "hours": [
     9.25,
     20.5
@@ -7139,21 +7220,22 @@
    "name_zh": "同發堂藥行",
    "nodes": {
     "front": "B330471653101063C0_N_00_shop",
-    "sign": "B330471653101063C0_N_00_sign",
-    "survey": "B330471653101063C0_N_00_survey"
+    "sign": "B330471653101063C0_N_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented"
+    "census has no sign: fascia colours invented",
+    "hanging sign moved +0.80 m along and +0.00 m up, to where there is room",
+    "name board on the canopy's front, 1.21 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     759,
-     3498
+     893,
+     3309
     ],
     "tile_px": [
      463,
-     203
+     234
     ],
     "u": [
      0.22,
@@ -7161,9 +7243,9 @@
     ],
     "v": [
      0.3,
-     2.15
+     2.423
     ],
-    "w": 0.047
+    "w": 0.066
    },
    "same_as": null,
    "shutter_census": false,
@@ -7175,55 +7257,41 @@
      "bay": "B330471653101063C0_N_00",
      "bay_kind": "shop",
      "cells": 1998,
-     "cover_box": {
-      "u": [
-       3.715,
-       3.87
-      ],
-      "v": [
-       3.106,
-       4.507
-      ],
-      "w": [
-       -0.008,
-       1.726
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330471653101063C0_N_00",
      "reason": "",
      "side": "B330471653101063C0:N",
      "size_m": [
       0.12,
       1.36,
-      1.7
+      1.68
      ],
      "u": [
       3.735,
       3.85
      ],
      "v": [
-      3.126,
-      4.487
+      3.148,
+      4.509
      ],
      "w": [
-      0.002,
+      0.021,
       1.706
      ]
     },
     {
      "bay": "B330471653101063C0_N_00",
      "bay_kind": "shop",
-     "cells": 2107,
+     "cells": 2355,
      "kind": "large",
      "owner": "B330471653101063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330471653101063C0:N",
      "size_m": [
       4.35,
-      3.25,
-      1.22
+      3.4,
+      1.21
      ],
      "u": [
       0.15,
@@ -7231,10 +7299,10 @@
      ],
      "v": [
       2.2,
-      5.45
+      5.6
      ],
      "w": [
-      0.002,
+      0.021,
       1.227
      ]
     }
@@ -7244,13 +7312,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": 0.002
+   "wall_offset": 0.021
   },
   {
    "from": 0,
-   "ground": 3.643,
+   "ground": 3.776,
    "id": "B330471653101063C0_S_00",
    "index": 0,
    "kerb": 5.67,
@@ -7262,14 +7330,14 @@
     {
      "bay": "B330471653101063C0_S_00",
      "bay_kind": "wall",
-     "cells": 5820,
+     "cells": 5917,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330471653101063C0:S",
      "size_m": [
       4.85,
-      3.0,
+      3.05,
       1.67
      ],
      "u": [
@@ -7278,7 +7346,7 @@
      ],
      "v": [
       2.2,
-      5.2
+      5.25
      ],
      "w": [
       0.0,
@@ -7296,7 +7364,7 @@
   },
   {
    "from": 0,
-   "ground": 3.696,
+   "ground": 3.545,
    "id": "B330491648202063C0_E_00",
    "index": 0,
    "kerb": 0.01,
@@ -7323,8 +7391,8 @@
       16.35
      ],
      "v": [
-      3.344,
-      4.924
+      3.495,
+      5.075
      ],
      "w": [
       0.001,
@@ -7342,7 +7410,7 @@
   },
   {
    "from": 0,
-   "ground": 3.858,
+   "ground": 3.729,
    "id": "B330491648202063C0_N_00",
    "index": 0,
    "kerb": 1.04,
@@ -7356,11 +7424,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.003
   },
   {
    "from": 0,
-   "ground": 4.16,
+   "ground": 4.2,
    "id": "B330491648202063C0_S_00",
    "index": 0,
    "kerb": 2.37,
@@ -7374,16 +7442,18 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.002
   },
   {
+   "blades": [],
    "fascia": {
+    "back": 0.034,
     "board": "#79312a",
     "px_per_m": 200.0,
     "text": "#f0e0b8",
     "tile_px": [
      790,
-     182
+     192
     ],
     "u": [
      0.15,
@@ -7391,14 +7461,14 @@
     ],
     "v": [
      2.15,
-     3.06
+     3.11
     ],
-    "w": 0.25
+    "w": 0.284
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.343,
    "hours": [
     10.12,
     21.75
@@ -7411,17 +7481,18 @@
    "name_zh": "永順茶莊",
    "nodes": {
     "front": "B330531652601063C0_N_00_shop",
-    "sign": "B330531652601063C0_N_00_sign",
-    "survey": "B330531652601063C0_N_00_survey"
+    "sign": "B330531652601063C0_N_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented"
+    "census has no sign: fascia colours invented",
+    "hanging sign left out: no room for it",
+    "hanging sign left out: no room for it"
    ],
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     1380,
-     1093
+     1048,
+     1050
     ],
     "tile_px": [
      419,
@@ -7435,7 +7506,7 @@
      0.3,
      2.15
     ],
-    "w": 0.045
+    "w": 0.079
    },
    "same_as": null,
    "shutter_census": false,
@@ -7447,96 +7518,68 @@
      "bay": "B330531652601063C0_N_00",
      "bay_kind": "shop",
      "cells": 1701,
-     "cover_box": {
-      "u": [
-       3.063,
-       3.311
-      ],
-      "v": [
-       3.106,
-       4.507
-      ],
-      "w": [
-       -0.01,
-       1.723
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330531652601063C0_N_00",
      "reason": "",
      "side": "B330531652601063C0:N",
      "size_m": [
       0.21,
       1.36,
-      1.7
+      1.67
      ],
      "u": [
       3.083,
       3.291
      ],
      "v": [
-      3.126,
-      4.487
+      3.202,
+      4.563
      ],
      "w": [
-      -0.0,
+      0.034,
       1.703
      ]
     },
     {
      "bay": "B330531652601063C0_N_00",
      "bay_kind": "shop",
-     "cells": 1775,
+     "cells": 2012,
      "kind": "large",
      "owner": "B330531652601063C0_N_00",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330531652601063C0:N",
      "size_m": [
       3.95,
-      2.2,
-      1.2
+      2.35,
+      1.16
      ],
      "u": [
       0.15,
       4.1
      ],
      "v": [
-      3.15,
-      5.35
+      3.2,
+      5.55
      ],
      "w": [
-      -0.0,
+      0.034,
       1.199
      ]
     },
     {
      "bay": "B330531652601063C0_N_00",
      "bay_kind": "shop",
-     "cells": 76,
-     "cover_box": {
-      "u": [
-       3.08,
-       3.32
-      ],
-      "v": [
-       2.18,
-       3.17
-      ],
-      "w": [
-       -0.01,
-       1.219
-      ]
-     },
-     "cover_tris": 10,
+     "cells": 80,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330531652601063C0_N_00",
      "reason": "",
      "side": "B330531652601063C0:N",
      "size_m": [
       0.2,
-      0.95,
-      1.2
+      1.0,
+      1.16
      ],
      "u": [
       3.1,
@@ -7544,10 +7587,10 @@
      ],
      "v": [
       2.2,
-      3.15
+      3.2
      ],
      "w": [
-      -0.0,
+      0.034,
       1.199
      ]
     }
@@ -7557,13 +7600,13 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 30
+    "sign": 10
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.034
   },
   {
    "from": 0,
-   "ground": 3.637,
+   "ground": 3.501,
    "id": "B330551650302063C0_E_00",
    "index": 0,
    "kerb": 0.82,
@@ -7577,11 +7620,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.047
+   "wall_offset": 0.052
   },
   {
    "from": 0,
-   "ground": 3.524,
+   "ground": 3.63,
    "id": "B330551650302063C0_N_00",
    "index": 0,
    "kerb": 3.14,
@@ -7593,14 +7636,14 @@
     {
      "bay": "B330551650302063C0_N_00",
      "bay_kind": "wall",
-     "cells": 1350,
+     "cells": 1170,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330551650302063C0:N",
      "size_m": [
       4.5,
-      0.75,
+      0.65,
       1.67
      ],
      "u": [
@@ -7609,7 +7652,7 @@
      ],
      "v": [
       2.2,
-      2.95
+      2.85
      ],
      "w": [
       0.001,
@@ -7619,14 +7662,14 @@
     {
      "bay": "B330551650302063C0_N_00",
      "bay_kind": "wall",
-     "cells": 825,
+     "cells": 715,
      "kind": "large",
      "owner": null,
      "reason": "wider than a sign or an air conditioner",
      "side": "B330551650302063C0:N",
      "size_m": [
       2.75,
-      0.75,
+      0.65,
       1.72
      ],
      "u": [
@@ -7635,7 +7678,7 @@
      ],
      "v": [
       2.2,
-      2.95
+      2.85
      ],
      "w": [
       0.001,
@@ -7653,7 +7696,7 @@
   },
   {
    "from": 0,
-   "ground": 3.825,
+   "ground": 3.768,
    "id": "B330551650302063C0_S_00",
    "index": 0,
    "kerb": 1.15,
@@ -7680,11 +7723,11 @@
       23.717
      ],
      "v": [
-      3.076,
-      4.792
+      3.133,
+      4.849
      ],
      "w": [
-      -0.0,
+      0.002,
       0.393
      ]
     }
@@ -7695,11 +7738,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.002
   },
   {
    "from": 0,
-   "ground": 3.595,
+   "ground": 3.568,
    "id": "B330551650302063C0_S2_00",
    "index": 0,
    "kerb": 2.26,
@@ -7713,11 +7756,11 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.001
   },
   {
    "from": 0,
-   "ground": 3.252,
+   "ground": 3.186,
    "id": "B330571653001063C0_E_00",
    "index": 0,
    "kerb": 0.68,
@@ -7731,10 +7774,30 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.001
   },
   {
+   "blades": [
+    {
+     "at": 0.3,
+     "thick": 0.3,
+     "tile_px": [
+      140,
+      182
+     ],
+     "v": [
+      2.35,
+      3.26
+     ],
+     "w": [
+      0.35,
+      1.05
+     ],
+     "wall": 0.02
+    }
+   ],
    "fascia": {
+    "back": 0.02,
     "board": "#7d2226",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -7747,15 +7810,15 @@
      4.28
     ],
     "v": [
-     2.31,
-     3.31
+     2.46,
+     3.46
     ],
-    "w": 0.25
+    "w": 0.27
    },
    "fascia_depth": 0.25,
    "from": 0.15,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.259,
    "hours": [
     9.25,
     20.5
@@ -7768,8 +7831,7 @@
    "name_zh": "雙龍海味",
    "nodes": {
     "front": "B330571653001063C0_N_00_shop",
-    "sign": "B330571653001063C0_N_00_sign",
-    "survey": "B330571653001063C0_N_00_survey"
+    "sign": "B330571653001063C0_N_00_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented"
@@ -7778,11 +7840,11 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      3,
-     3271
+     3309
     ],
     "tile_px": [
      439,
-     221
+     238
     ],
     "u": [
      0.22,
@@ -7790,9 +7852,9 @@
     ],
     "v": [
      0.3,
-     2.31
+     2.46
     ],
-    "w": 0.045
+    "w": 0.065
    },
    "same_as": null,
    "shutter_census": false,
@@ -7803,30 +7865,16 @@
     {
      "bay": "B330571653001063C0_N_00",
      "bay_kind": "shop",
-     "cells": 138,
-     "cover_box": {
-      "u": [
-       0.13,
-       0.47
-      ],
-      "v": [
-       2.18,
-       3.37
-      ],
-      "w": [
-       -0.01,
-       1.276
-      ]
-     },
-     "cover_tris": 10,
+     "cells": 156,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330571653001063C0_N_00",
      "reason": "",
      "side": "B330571653001063C0:N",
      "size_m": [
       0.3,
-      1.15,
-      1.26
+      1.3,
+      1.24
      ],
      "u": [
       0.15,
@@ -7834,10 +7882,10 @@
      ],
      "v": [
       2.2,
-      3.35
+      3.5
      ],
      "w": [
-      -0.0,
+      0.02,
       1.256
      ]
     }
@@ -7847,29 +7895,26 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.02
   },
   {
    "from": 4.28,
-   "ground": 3.419,
+   "ground": 3.259,
    "id": "B330571653001063C0_N_01",
    "index": 1,
    "kerb": 3.56,
    "kind": "stair",
    "nodes": {
-    "front": "B330571653001063C0_N_01_stair",
-    "survey": "B330571653001063C0_N_01_survey"
+    "front": "B330571653001063C0_N_01_stair"
    },
-   "notes": [
-    "no shell wall found behind the bay: front stands on the socket plane"
-   ],
+   "notes": [],
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     3252,
-     2231
+     104,
+     2777
     ],
     "tile_px": [
      95,
@@ -7883,7 +7928,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.064
    },
    "side": "B330571653001063C0:N",
    "survey": [
@@ -7891,81 +7936,67 @@
      "bay": "B330571653001063C0_N_01",
      "bay_kind": "stair",
      "cells": 5215,
-     "cover_box": {
-      "u": [
-       4.818,
-       4.946
-      ],
-      "v": [
-       2.995,
-       3.385
-      ],
-      "w": [
-       -0.01,
-       1.741
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330571653001063C0_N_02",
      "reason": "",
      "side": "B330571653001063C0:N",
      "size_m": [
       0.09,
       0.35,
-      1.72
+      1.7
      ],
      "u": [
       4.838,
       4.926
      ],
      "v": [
-      3.015,
-      3.365
+      3.175,
+      3.525
      ],
      "w": [
-      0.0,
+      0.019,
       1.721
      ]
     },
     {
      "bay": "B330571653001063C0_N_01",
      "bay_kind": "stair",
-     "cells": 2418,
+     "cells": 2046,
      "kind": "large",
      "owner": "B330571653001063C0_N_02",
      "reason": "wider than a sign or an air conditioner",
      "side": "B330571653001063C0:N",
      "size_m": [
       9.3,
-      0.65,
-      1.26
+      0.55,
+      1.24
      ],
      "u": [
       0.15,
       9.45
      ],
      "v": [
-      4.75,
-      5.4
+      4.9,
+      5.45
      ],
      "w": [
-      0.0,
+      0.019,
       1.256
      ]
     },
     {
      "bay": "B330571653001063C0_N_01",
      "bay_kind": "stair",
-     "cells": 377,
+     "cells": 428,
      "kind": "large",
      "owner": "B330571653001063C0_N_00",
      "reason": "not a sign or an air conditioner by shape",
      "side": "B330571653001063C0:N",
      "size_m": [
       0.85,
-      1.15,
-      1.26
+      1.3,
+      1.24
      ],
      "u": [
       4.35,
@@ -7973,10 +8004,10 @@
      ],
      "v": [
       2.2,
-      3.35
+      3.5
      ],
      "w": [
-      0.0,
+      0.019,
       1.256
      ]
     }
@@ -7985,12 +8016,32 @@
    "tris": {
     "front": 34,
     "goods": 0,
-    "sign": 10
+    "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.019
   },
   {
+   "blades": [
+    {
+     "at": 9.275,
+     "thick": 0.3,
+     "tile_px": [
+      100,
+      130
+     ],
+     "v": [
+      2.35,
+      3.0
+     ],
+     "w": [
+      0.349,
+      0.849
+     ],
+     "wall": 0.019
+    }
+   ],
    "fascia": {
+    "back": 0.019,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -8003,15 +8054,15 @@
      9.41
     ],
     "v": [
-     2.31,
-     3.31
+     2.41,
+     3.41
     ],
-    "w": 0.25
+    "w": 0.269
    },
    "fascia_depth": 0.25,
    "from": 5.28,
    "gag": null,
-   "ground": 3.419,
+   "ground": 3.282,
    "hours": [
     9.25,
     20.5
@@ -8024,8 +8075,7 @@
    "name_zh": "海珍海味",
    "nodes": {
     "front": "B330571653001063C0_N_02_shop",
-    "sign": "B330571653001063C0_N_02_sign",
-    "survey": "B330571653001063C0_N_02_survey"
+    "sign": "B330571653001063C0_N_02_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented"
@@ -8034,11 +8084,11 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      34,
-     804
+     1050
     ],
     "tile_px": [
      439,
-     221
+     232
     ],
     "u": [
      5.35,
@@ -8046,9 +8096,9 @@
     ],
     "v": [
      0.3,
-     2.31
+     2.41
     ],
-    "w": 0.045
+    "w": 0.064
    },
    "same_as": null,
    "shutter_census": false,
@@ -8059,41 +8109,27 @@
     {
      "bay": "B330571653001063C0_N_02",
      "bay_kind": "shop",
-     "cells": 161,
-     "cover_box": {
-      "u": [
-       9.08,
-       9.47
-      ],
-      "v": [
-       2.18,
-       3.37
-      ],
-      "w": [
-       -0.01,
-       1.276
-      ]
-     },
-     "cover_tris": 10,
+     "cells": 182,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330571653001063C0_N_02",
      "reason": "",
      "side": "B330571653001063C0:N",
      "size_m": [
       0.35,
-      1.15,
-      1.26
+      1.3,
+      1.24
      ],
      "u": [
       9.1,
       9.45
      ],
      "v": [
-      2.2,
-      3.35
+      2.177,
+      3.477
      ],
      "w": [
-      -0.0,
+      0.019,
       1.256
      ]
     }
@@ -8103,9 +8139,9 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.019
   }
  ],
  "block": "block_-7_-2",
@@ -8117,15 +8153,15 @@
  "sheets": {
   "deep": [
    4096,
-   1332
+   1316
   ],
   "shops": [
    4096,
-   3704
+   3552
   ],
   "signs": [
    4096,
-   2628
+   2408
   ]
  },
  "shops_glb": "block_-7_-2_shops.glb",
@@ -8137,7 +8173,170 @@
   "sticker": 10
  },
  "survey": {
-  "air_conditioners": [],
+  "air_conditioners": [
+   {
+    "bay": "B330141643901063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 192,
+    "id": "B330141643901063C0:S#44",
+    "kind": "ac",
+    "owner": "B330141643901063C0_S_00",
+    "reason": "",
+    "side": "B330141643901063C0:S",
+    "size_m": [
+     0.6,
+     0.8,
+     0.42
+    ],
+    "u": [
+     1.5,
+     2.1
+    ],
+    "v": [
+     2.2,
+     3.0
+    ],
+    "w": [
+     0.002,
+     0.418
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_N2_00",
+    "bay_kind": "wall",
+    "cells": 156,
+    "id": "B330241643001063C0:N2#49",
+    "kind": "ac",
+    "owner": null,
+    "reason": "",
+    "side": "B330241643001063C0:N2",
+    "size_m": [
+     1.3,
+     0.3,
+     0.58
+    ],
+    "u": [
+     0.0,
+     1.3
+    ],
+    "v": [
+     3.75,
+     4.05
+    ],
+    "w": [
+     -0.521,
+     0.057
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 50,
+    "id": "B330241643001063C0:S#51",
+    "kind": "ac",
+    "owner": "B330241643001063C0_S_00",
+    "reason": "",
+    "side": "B330241643001063C0:S",
+    "size_m": [
+     0.5,
+     0.25,
+     0.37
+    ],
+    "u": [
+     0.15,
+     0.65
+    ],
+    "v": [
+     2.2,
+     2.45
+    ],
+    "w": [
+     -0.001,
+     0.365
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 40,
+    "id": "B330241643001063C0:S#53",
+    "kind": "ac",
+    "owner": "B330241643001063C0_S_00",
+    "reason": "",
+    "side": "B330241643001063C0:S",
+    "size_m": [
+     0.4,
+     0.25,
+     0.37
+    ],
+    "u": [
+     2.85,
+     3.25
+    ],
+    "v": [
+     2.2,
+     2.45
+    ],
+    "w": [
+     -0.001,
+     0.365
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 121,
+    "id": "B330341642101063C0:S#71",
+    "kind": "ac",
+    "owner": "B330341642101063C0_S_00",
+    "reason": "",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     0.55,
+     0.55,
+     0.51
+    ],
+    "u": [
+     0.15,
+     0.7
+    ],
+    "v": [
+     2.2,
+     2.75
+    ],
+    "w": [
+     -0.51,
+     -0.0
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_E_00",
+    "bay_kind": "wall",
+    "cells": 253,
+    "id": "B330411641501063C0:E#87",
+    "kind": "ac",
+    "owner": null,
+    "reason": "",
+    "side": "B330411641501063C0:E",
+    "size_m": [
+     1.15,
+     0.55,
+     0.72
+    ],
+    "u": [
+     3.15,
+     4.3
+    ],
+    "v": [
+     2.2,
+     2.75
+    ],
+    "w": [
+     -0.001,
+     0.72
+    ]
+   }
+  ],
   "blades": [
    {
     "bay": "B329551645701063C0_N_00",
@@ -8158,11 +8357,11 @@
      0.15
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.392
     ]
    },
@@ -8185,11 +8384,11 @@
      0.2
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.549
     ]
    },
@@ -8212,11 +8411,11 @@
      0.25
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.706
     ]
    },
@@ -8239,11 +8438,11 @@
      0.3
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.863
     ]
    },
@@ -8266,11 +8465,11 @@
      0.35
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.02
     ]
    },
@@ -8293,11 +8492,11 @@
      3.2
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.578
     ]
    },
@@ -8320,11 +8519,11 @@
      3.25
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.736
     ]
    },
@@ -8347,11 +8546,11 @@
      3.3
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.893
     ]
    },
@@ -8374,11 +8573,11 @@
      3.35
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.05
     ]
    },
@@ -8401,11 +8600,11 @@
      3.4
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.208
     ]
    },
@@ -8421,18 +8620,18 @@
     "size_m": [
      0.05,
      1.75,
-     1.36
+     1.37
     ],
     "u": [
      3.4,
      3.45
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.365
     ]
    },
@@ -8455,11 +8654,11 @@
      3.5
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.522
     ]
    },
@@ -8467,7 +8666,7 @@
     "bay": "B329921645701063C0_S_00",
     "bay_kind": "shop",
     "cells": 36,
-    "id": "B329921645701063C0:S#30",
+    "id": "B329921645701063C0:S#31",
     "kind": "blade",
     "owner": "B329921645701063C0_S_00",
     "reason": "",
@@ -8482,19 +8681,73 @@
      4.848
     ],
     "v": [
-     2.518,
-     3.386
+     2.759,
+     3.627
     ],
     "w": [
-     0.0,
+     -0.0,
      1.559
+    ]
+   },
+   {
+    "bay": "B330141643901063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 96,
+    "id": "B330141643901063C0:S#41",
+    "kind": "blade",
+    "owner": "B330141643901063C0_S_00",
+    "reason": "",
+    "side": "B330141643901063C0:S",
+    "size_m": [
+     0.3,
+     0.8,
+     0.42
+    ],
+    "u": [
+     0.15,
+     0.45
+    ],
+    "v": [
+     2.2,
+     3.0
+    ],
+    "w": [
+     0.002,
+     0.418
+    ]
+   },
+   {
+    "bay": "B330241643001063C0_N2_00",
+    "bay_kind": "wall",
+    "cells": 48,
+    "id": "B330241643001063C0:N2#50",
+    "kind": "blade",
+    "owner": null,
+    "reason": "",
+    "side": "B330241643001063C0:N2",
+    "size_m": [
+     0.3,
+     0.4,
+     1.79
+    ],
+    "u": [
+     1.0,
+     1.3
+    ],
+    "v": [
+     2.2,
+     2.6
+    ],
+    "w": [
+     -0.521,
+     1.268
     ]
    },
    {
     "bay": "B330271652902063C0_N_02",
     "bay_kind": "shop",
-    "cells": 406,
-    "id": "B330271652902063C0:N#47",
+    "cells": 1267,
+    "id": "B330271652902063C0:N#54",
     "kind": "blade",
     "owner": "B330271652902063C0_N_02",
     "reason": "",
@@ -8502,33 +8755,33 @@
     "size_m": [
      0.01,
      0.36,
-     1.78
+     1.79
     ],
     "u": [
      9.19,
      9.203
     ],
     "v": [
-     3.703,
-     4.061
+     3.532,
+     3.89
     ],
     "w": [
-     0.001,
-     1.783
+     0.002,
+     1.793
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#50",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#57",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
+     0.6,
      0.45
     ],
     "u": [
@@ -8537,26 +8790,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      0.993
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#51",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#58",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
-     0.63
+     0.6,
+     0.64
     ],
     "u": [
      0.3,
@@ -8564,26 +8817,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      1.174
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#52",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#59",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
-     0.81
+     0.6,
+     0.82
     ],
     "u": [
      0.35,
@@ -8591,26 +8844,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      1.355
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#53",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#60",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
-     0.99
+     0.6,
+     1.0
     ],
     "u": [
      0.4,
@@ -8618,26 +8871,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      1.535
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#54",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#61",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
-     1.17
+     0.6,
+     1.18
     ],
     "u": [
      0.45,
@@ -8645,26 +8898,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      1.716
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#55",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#62",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
-     1.35
+     0.6,
+     1.36
     ],
     "u": [
      0.5,
@@ -8672,25 +8925,25 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      1.897
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#56",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#63",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
+     0.6,
      1.54
     ],
     "u": [
@@ -8699,25 +8952,25 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      2.077
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#57",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#64",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
+     0.6,
      1.72
     ],
     "u": [
@@ -8726,18 +8979,18 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      2.258
     ]
    },
    {
     "bay": "B330281642701063C0_S_00",
     "bay_kind": "shop",
-    "cells": 14,
-    "id": "B330281642701063C0:S#60",
+    "cells": 15,
+    "id": "B330281642701063C0:S#67",
     "kind": "blade",
     "owner": "B330281642701063C0_S_00",
     "reason": "",
@@ -8745,26 +8998,53 @@
     "size_m": [
      0.07,
      0.75,
-     0.9
+     1.49
     ],
     "u": [
      3.34,
      3.406
     ],
     "v": [
-     2.15,
-     2.898
+     2.237,
+     2.985
     ],
     "w": [
-     -0.0,
+     -0.591,
      0.903
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1575,
+    "id": "B330341642101063C0:S#72",
+    "kind": "blade",
+    "owner": "B330341642101063C0_S_00",
+    "reason": "",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     0.21,
+     1.08,
+     0.76
+    ],
+    "u": [
+     3.678,
+     3.885
+    ],
+    "v": [
+     2.737,
+     3.813
+    ],
+    "w": [
+     -0.51,
+     0.255
     ]
    },
    {
     "bay": "B330341642101063C0_S_01",
     "bay_kind": "stair",
     "cells": 105,
-    "id": "B330341642101063C0:S#69",
+    "id": "B330341642101063C0:S#75",
     "kind": "blade",
     "owner": "B330341642101063C0_S_00",
     "reason": "",
@@ -8779,11 +9059,11 @@
      4.556
     ],
     "v": [
-     2.815,
-     4.563
+     2.931,
+     4.679
     ],
     "w": [
-     -0.508,
+     -0.511,
      1.488
     ]
    },
@@ -8791,7 +9071,7 @@
     "bay": "B330341642101063C0_S_02",
     "bay_kind": "shop",
     "cells": 85,
-    "id": "B330341642101063C0:S#71",
+    "id": "B330341642101063C0:S#76",
     "kind": "blade",
     "owner": "B330341642101063C0_S_02",
     "reason": "",
@@ -8806,11 +9086,11 @@
      8.83
     ],
     "v": [
-     3.589,
-     4.463
+     3.725,
+     4.599
     ],
     "w": [
-     -0.508,
+     -0.511,
      1.443
     ]
    },
@@ -8818,7 +9098,7 @@
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
     "cells": 12,
-    "id": "B330351649402063C0:N#73",
+    "id": "B330351649402063C0:N#78",
     "kind": "blade",
     "owner": null,
     "reason": "",
@@ -8833,26 +9113,26 @@
      7.563
     ],
     "v": [
-     3.165,
-     3.769
+     3.198,
+     3.802
     ],
     "w": [
-     0.001,
+     -0.001,
      0.528
     ]
    },
    {
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
-    "cells": 217,
-    "id": "B330351649402063C0:N#75",
+    "cells": 224,
+    "id": "B330351649402063C0:N#80",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330351649402063C0:N",
     "size_m": [
      0.35,
-     0.93,
+     1.0,
      0.46
     ],
     "u": [
@@ -8860,26 +9140,26 @@
      13.357
     ],
     "v": [
-     4.455,
-     5.388
+     4.488,
+     5.488
     ],
     "w": [
-     0.001,
+     -0.001,
      0.463
     ]
    },
    {
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
-    "cells": 217,
-    "id": "B330351649402063C0:N#76",
+    "cells": 224,
+    "id": "B330351649402063C0:N#81",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330351649402063C0:N",
     "size_m": [
      0.34,
-     0.93,
+     1.0,
      0.46
     ],
     "u": [
@@ -8887,38 +9167,38 @@
      14.962
     ],
     "v": [
-     4.455,
-     5.388
+     4.488,
+     5.488
     ],
     "w": [
-     0.001,
+     -0.001,
      0.463
     ]
    },
    {
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
-    "cells": 124,
-    "id": "B330351649402063C0:N#77",
+    "cells": 128,
+    "id": "B330351649402063C0:N#82",
     "kind": "blade",
     "owner": null,
     "reason": "",
     "side": "B330351649402063C0:N",
     "size_m": [
      0.24,
-     0.93,
-     0.37
+     1.0,
+     0.38
     ],
     "u": [
      16.139,
      16.374
     ],
     "v": [
-     4.455,
-     5.388
+     4.488,
+     5.488
     ],
     "w": [
-     0.001,
+     -0.001,
      0.374
     ]
    },
@@ -8926,7 +9206,7 @@
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
     "cells": 76,
-    "id": "B330351649402063C0:N#78",
+    "id": "B330351649402063C0:N#83",
     "kind": "blade",
     "owner": null,
     "reason": "",
@@ -8941,11 +9221,11 @@
      21.346
     ],
     "v": [
-     3.165,
-     4.106
+     3.198,
+     4.139
     ],
     "w": [
-     0.001,
+     -0.001,
      0.573
     ]
    },
@@ -8953,7 +9233,7 @@
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
     "cells": 19,
-    "id": "B330351649402063C0:N#79",
+    "id": "B330351649402063C0:N#84",
     "kind": "blade",
     "owner": null,
     "reason": "",
@@ -8968,11 +9248,11 @@
      21.35
     ],
     "v": [
-     3.15,
-     4.1
+     3.2,
+     4.15
     ],
     "w": [
-     0.001,
+     -0.001,
      0.432
     ]
    },
@@ -8980,7 +9260,7 @@
     "bay": "B330411641501063C0_S_00",
     "bay_kind": "shop",
     "cells": 120,
-    "id": "B330411641501063C0:S#85",
+    "id": "B330411641501063C0:S#91",
     "kind": "blade",
     "owner": "B330411641501063C0_S_00",
     "reason": "",
@@ -8995,11 +9275,11 @@
      1.075
     ],
     "v": [
-     2.34,
-     3.564
+     2.489,
+     3.713
     ],
     "w": [
-     0.0,
+     -0.0,
      1.085
     ]
    },
@@ -9007,7 +9287,7 @@
     "bay": "B330471653101063C0_N_00",
     "bay_kind": "shop",
     "cells": 1998,
-    "id": "B330471653101063C0:N#95",
+    "id": "B330471653101063C0:N#102",
     "kind": "blade",
     "owner": "B330471653101063C0_N_00",
     "reason": "",
@@ -9015,18 +9295,18 @@
     "size_m": [
      0.12,
      1.36,
-     1.7
+     1.68
     ],
     "u": [
      3.735,
      3.85
     ],
     "v": [
-     3.126,
-     4.487
+     3.148,
+     4.509
     ],
     "w": [
-     0.002,
+     0.021,
      1.706
     ]
    },
@@ -9034,7 +9314,7 @@
     "bay": "B330531652601063C0_N_00",
     "bay_kind": "shop",
     "cells": 1701,
-    "id": "B330531652601063C0:N#99",
+    "id": "B330531652601063C0:N#106",
     "kind": "blade",
     "owner": "B330531652601063C0_N_00",
     "reason": "",
@@ -9042,34 +9322,34 @@
     "size_m": [
      0.21,
      1.36,
-     1.7
+     1.67
     ],
     "u": [
      3.083,
      3.291
     ],
     "v": [
-     3.126,
-     4.487
+     3.202,
+     4.563
     ],
     "w": [
-     -0.0,
+     0.034,
      1.703
     ]
    },
    {
     "bay": "B330531652601063C0_N_00",
     "bay_kind": "shop",
-    "cells": 76,
-    "id": "B330531652601063C0:N#101",
+    "cells": 80,
+    "id": "B330531652601063C0:N#108",
     "kind": "blade",
     "owner": "B330531652601063C0_N_00",
     "reason": "",
     "side": "B330531652601063C0:N",
     "size_m": [
      0.2,
-     0.95,
-     1.2
+     1.0,
+     1.16
     ],
     "u": [
      3.1,
@@ -9077,26 +9357,26 @@
     ],
     "v": [
      2.2,
-     3.15
+     3.2
     ],
     "w": [
-     -0.0,
+     0.034,
      1.199
     ]
    },
    {
     "bay": "B330571653001063C0_N_00",
     "bay_kind": "shop",
-    "cells": 138,
-    "id": "B330571653001063C0:N#105",
+    "cells": 156,
+    "id": "B330571653001063C0:N#112",
     "kind": "blade",
     "owner": "B330571653001063C0_N_00",
     "reason": "",
     "side": "B330571653001063C0:N",
     "size_m": [
      0.3,
-     1.15,
-     1.26
+     1.3,
+     1.24
     ],
     "u": [
      0.15,
@@ -9104,10 +9384,10 @@
     ],
     "v": [
      2.2,
-     3.35
+     3.5
     ],
     "w": [
-     -0.0,
+     0.02,
      1.256
     ]
    },
@@ -9115,7 +9395,7 @@
     "bay": "B330571653001063C0_N_01",
     "bay_kind": "stair",
     "cells": 5215,
-    "id": "B330571653001063C0:N#106",
+    "id": "B330571653001063C0:N#113",
     "kind": "blade",
     "owner": "B330571653001063C0_N_02",
     "reason": "",
@@ -9123,45 +9403,45 @@
     "size_m": [
      0.09,
      0.35,
-     1.72
+     1.7
     ],
     "u": [
      4.838,
      4.926
     ],
     "v": [
-     3.015,
-     3.365
+     3.175,
+     3.525
     ],
     "w": [
-     0.0,
+     0.019,
      1.721
     ]
    },
    {
     "bay": "B330571653001063C0_N_02",
     "bay_kind": "shop",
-    "cells": 161,
-    "id": "B330571653001063C0:N#109",
+    "cells": 182,
+    "id": "B330571653001063C0:N#116",
     "kind": "blade",
     "owner": "B330571653001063C0_N_02",
     "reason": "",
     "side": "B330571653001063C0:N",
     "size_m": [
      0.35,
-     1.15,
-     1.26
+     1.3,
+     1.24
     ],
     "u": [
      9.1,
      9.45
     ],
     "v": [
-     2.2,
-     3.35
+     2.177,
+     3.477
     ],
     "w": [
-     -0.0,
+     0.019,
      1.256
     ]
    }
@@ -9179,18 +9459,18 @@
     "size_m": [
      0.05,
      1.75,
-     0.23
+     0.24
     ],
     "u": [
      0.05,
      0.1
     ],
     "v": [
-     4.335,
-     6.085
+     4.247,
+     5.997
     ],
     "w": [
-     -0.0,
+     -0.001,
      0.235
     ]
    },
@@ -9205,7 +9485,7 @@
     "side": "B329551645701063C0:N",
     "size_m": [
      2.72,
-     1.15,
+     1.14,
      1.2
     ],
     "u": [
@@ -9213,11 +9493,11 @@
      3.101
     ],
     "v": [
-     4.341,
-     5.487
+     4.269,
+     5.414
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.2
     ]
    },
@@ -9232,7 +9512,7 @@
     "side": "B329551645701063C0:N",
     "size_m": [
      2.2,
-     1.15,
+     1.14,
      1.66
     ],
     "u": [
@@ -9240,8 +9520,8 @@
      5.723
     ],
     "v": [
-     4.406,
-     5.552
+     4.372,
+     5.517
     ],
     "w": [
      -0.0,
@@ -9251,35 +9531,62 @@
    {
     "bay": "B329551645701063C0_N_02",
     "bay_kind": "shop",
-    "cells": 50,
+    "cells": 2200,
     "id": "B329551645701063C0:N#15",
     "kind": "large",
     "owner": "B329551645701063C0_N_02",
-    "reason": "shallow ledge or canopy slab",
+    "reason": "wider than a sign or an air conditioner",
     "side": "B329551645701063C0:N",
     "size_m": [
-     0.1,
-     1.25,
-     0.16
+     4.46,
+     1.08,
+     0.42
     ],
     "u": [
-     9.75,
+     5.408,
+     9.87
+    ],
+    "v": [
+     2.35,
+     3.431
+    ],
+    "w": [
+     0.001,
+     0.419
+    ]
+   },
+   {
+    "bay": "B329551645701063C0_N_02",
+    "bay_kind": "shop",
+    "cells": 2067,
+    "id": "B329551645701063C0:N#16",
+    "kind": "large",
+    "owner": "B329551645701063C0_N_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B329551645701063C0:N",
+    "size_m": [
+     1.95,
+     2.65,
+     0.27
+    ],
+    "u": [
+     7.9,
      9.85
     ],
     "v": [
-     2.2,
-     3.45
+     3.45,
+     6.1
     ],
     "w": [
-     0.263,
-     0.419
+     0.001,
+     0.269
     ]
    },
    {
     "bay": "B329551645701063C0_N3_01",
     "bay_kind": "shop",
     "cells": 1088,
-    "id": "B329551645701063C0:N3#16",
+    "id": "B329551645701063C0:N3#17",
     "kind": "large",
     "owner": "B329551645701063C0_N3_01",
     "reason": "wider than a sign or an air conditioner",
@@ -9287,18 +9594,18 @@
     "size_m": [
      3.43,
      0.84,
-     0.16
+     0.15
     ],
     "u": [
      -0.0,
      3.425
     ],
     "v": [
-     2.528,
-     3.367
+     2.43,
+     3.269
     ],
     "w": [
-     0.0,
+     0.002,
      0.157
     ]
    },
@@ -9306,14 +9613,14 @@
     "bay": "B329551645701063C0_N3_01",
     "bay_kind": "shop",
     "cells": 3465,
-    "id": "B329551645701063C0:N3#17",
+    "id": "B329551645701063C0:N3#18",
     "kind": "large",
     "owner": "B329551645701063C0_N3_01",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329551645701063C0:N3",
     "size_m": [
      4.91,
-     1.15,
+     1.14,
      0.66
     ],
     "u": [
@@ -9321,26 +9628,26 @@
      4.908
     ],
     "v": [
-     4.39,
-     5.536
+     4.293,
+     5.437
     ],
     "w": [
-     0.0,
+     0.002,
      0.664
     ]
    },
    {
     "bay": "B329551645701063C0_N4_00",
     "bay_kind": "shop",
-    "cells": 2074,
-    "id": "B329551645701063C0:N4#18",
+    "cells": 2135,
+    "id": "B329551645701063C0:N4#19",
     "kind": "large",
     "owner": "B329551645701063C0_N4_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329551645701063C0:N4",
     "size_m": [
      1.91,
-     1.15,
+     1.14,
      1.35
     ],
     "u": [
@@ -9348,11 +9655,11 @@
      2.561
     ],
     "v": [
-     4.427,
-     5.573
+     4.275,
+     5.42
     ],
     "w": [
-     0.0,
+     0.001,
      1.349
     ]
    },
@@ -9360,7 +9667,7 @@
     "bay": "B329551645701063C0_W_00",
     "bay_kind": "wall",
     "cells": 735,
-    "id": "B329551645701063C0:W#19",
+    "id": "B329551645701063C0:W#20",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
@@ -9368,26 +9675,26 @@
     "size_m": [
      1.05,
      1.75,
-     0.73
+     0.74
     ],
     "u": [
      0.0,
      1.05
     ],
     "v": [
-     4.35,
-     6.1
+     4.2,
+     5.95
     ],
     "w": [
-     -0.0,
+     -0.003,
      0.734
     ]
    },
    {
     "bay": "B329671645501063C0_N_01",
     "bay_kind": "shop",
-    "cells": 12880,
-    "id": "B329671645501063C0:N#20",
+    "cells": 13064,
+    "id": "B329671645501063C0:N#21",
     "kind": "large",
     "owner": "B329671645501063C0_N_01",
     "reason": "wider than a sign or an air conditioner",
@@ -9395,18 +9702,18 @@
     "size_m": [
      9.24,
      3.19,
-     1.12
+     1.11
     ],
     "u": [
      -0.015,
      9.223
     ],
     "v": [
-     4.797,
-     7.988
+     4.636,
+     7.827
     ],
     "w": [
-     0.0,
+     0.001,
      1.115
     ]
    },
@@ -9414,7 +9721,7 @@
     "bay": "B329671645501063C0_N_02",
     "bay_kind": "shop",
     "cells": 1444,
-    "id": "B329671645501063C0:N#21",
+    "id": "B329671645501063C0:N#22",
     "kind": "large",
     "owner": "B329671645501063C0_N_02",
     "reason": "wider than a sign or an air conditioner",
@@ -9429,26 +9736,26 @@
      9.215
     ],
     "v": [
-     2.331,
-     3.312
+     2.157,
+     3.138
     ],
     "w": [
-     0.0,
+     0.001,
      0.195
     ]
    },
    {
     "bay": "B329731644901063C0_N_00",
     "bay_kind": "shop",
-    "cells": 1080,
-    "id": "B329731644901063C0:N#22",
+    "cells": 1170,
+    "id": "B329731644901063C0:N#23",
     "kind": "large",
     "owner": "B329731644901063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329731644901063C0:N",
     "size_m": [
      4.5,
-     0.01,
+     0.11,
      1.13
     ],
     "u": [
@@ -9456,26 +9763,26 @@
      4.484
     ],
     "v": [
-     4.788,
-     4.795
+     4.643,
+     4.757
     ],
     "w": [
-     0.0,
+     0.004,
      1.133
     ]
    },
    {
     "bay": "B329771644501063C0_N_00",
     "bay_kind": "shop",
-    "cells": 2656,
-    "id": "B329771644501063C0:N#23",
+    "cells": 2573,
+    "id": "B329771644501063C0:N#24",
     "kind": "large",
     "owner": "B329771644501063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329771644501063C0:N",
     "size_m": [
      4.17,
-     1.64,
+     0.0,
      0.18
     ],
     "u": [
@@ -9483,26 +9790,26 @@
      4.166
     ],
     "v": [
-     2.236,
-     3.873
+     3.744,
+     3.744
     ],
     "w": [
-     0.0,
+     0.001,
      0.177
     ]
    },
    {
     "bay": "B329771644501063C0_N_00",
     "bay_kind": "shop",
-    "cells": 1176,
-    "id": "B329771644501063C0:N#24",
+    "cells": 1470,
+    "id": "B329771644501063C0:N#25",
     "kind": "large",
     "owner": "B329771644501063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329771644501063C0:N",
     "size_m": [
      4.93,
-     0.01,
+     0.11,
      1.12
     ],
     "u": [
@@ -9510,26 +9817,26 @@
      4.925
     ],
     "v": [
-     4.792,
-     4.799
+     4.663,
+     4.777
     ],
     "w": [
-     0.0,
+     0.001,
      1.116
     ]
    },
    {
     "bay": "B329821646801063C0_S_00",
     "bay_kind": "shop",
-    "cells": 485,
-    "id": "B329821646801063C0:S#25",
+    "cells": 97,
+    "id": "B329821646801063C0:S#26",
     "kind": "large",
     "owner": "B329821646801063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329821646801063C0:S",
     "size_m": [
      4.85,
-     0.25,
+     0.05,
      1.91
     ],
     "u": [
@@ -9538,25 +9845,25 @@
     ],
     "v": [
      5.3,
-     5.55
+     5.35
     ],
     "w": [
-     -0.012,
-     1.896
+     -0.013,
+     1.897
     ]
    },
    {
     "bay": "B329891646001063C0_S_00",
     "bay_kind": "shop",
-    "cells": 2294,
-    "id": "B329891646001063C0:S#26",
+    "cells": 1850,
+    "id": "B329891646001063C0:S#27",
     "kind": "large",
     "owner": "B329891646001063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329891646001063C0:S",
     "size_m": [
      3.7,
-     1.55,
+     1.25,
      1.56
     ],
     "u": [
@@ -9564,26 +9871,26 @@
      3.85
     ],
     "v": [
-     4.0,
-     5.55
+     4.15,
+     5.4
     ],
     "w": [
-     0.0,
+     -0.002,
      1.559
     ]
    },
    {
     "bay": "B329891649402063C0_E_00",
     "bay_kind": "wall",
-    "cells": 31647,
-    "id": "B329891649402063C0:E#27",
+    "cells": 30030,
+    "id": "B329891649402063C0:E#28",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B329891649402063C0:E",
     "size_m": [
      11.55,
-     6.85,
+     6.5,
      1.1
     ],
     "u": [
@@ -9592,10 +9899,10 @@
     ],
     "v": [
      2.2,
-     9.05
+     8.7
     ],
     "w": [
-     -0.0,
+     0.001,
      1.097
     ]
    },
@@ -9603,7 +9910,7 @@
     "bay": "B329891649402063C0_S_03",
     "bay_kind": "shop",
     "cells": 2520,
-    "id": "B329891649402063C0:S#28",
+    "id": "B329891649402063C0:S#29",
     "kind": "large",
     "owner": "B329891649402063C0_S_03",
     "reason": "wider than a sign or an air conditioner",
@@ -9618,26 +9925,26 @@
      16.39
     ],
     "v": [
-     4.959,
-     5.425
+     4.908,
+     5.374
     ],
     "w": [
-     -0.001,
+     -0.002,
      1.31
     ]
    },
    {
     "bay": "B329921645701063C0_S_00",
     "bay_kind": "shop",
-    "cells": 2688,
-    "id": "B329921645701063C0:S#29",
+    "cells": 2112,
+    "id": "B329921645701063C0:S#30",
     "kind": "large",
     "owner": "B329921645701063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329921645701063C0:S",
     "size_m": [
      4.8,
-     1.4,
+     1.1,
      1.56
     ],
     "u": [
@@ -9645,100 +9952,181 @@
      4.95
     ],
     "v": [
-     4.05,
-     5.45
+     4.3,
+     5.4
     ],
     "w": [
-     0.0,
+     -0.0,
      1.56
     ]
    },
    {
     "bay": "B329961645401063C0_S_00",
     "bay_kind": "shop",
-    "cells": 1428,
-    "id": "B329961645401063C0:S#31",
+    "cells": 3998,
+    "id": "B329961645401063C0:S#32",
     "kind": "large",
     "owner": "B329961645401063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B329961645401063C0:S",
     "size_m": [
-     4.2,
-     0.85,
-     1.8
+     2.54,
+     0.0,
+     0.23
     ],
     "u": [
-     0.15,
-     4.35
+     0.814,
+     3.357
     ],
     "v": [
-     4.6,
-     5.45
+     2.667,
+     2.667
     ],
     "w": [
-     0.23,
-     2.027
+     0.001,
+     0.23
     ]
    },
    {
     "bay": "B330001645101063C0_S_00",
     "bay_kind": "shop",
-    "cells": 1564,
-    "id": "B330001645101063C0:S#32",
+    "cells": 3997,
+    "id": "B330001645101063C0:S#33",
     "kind": "large",
     "owner": "B330001645101063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330001645101063C0:S",
     "size_m": [
-     4.6,
-     0.85,
-     1.8
+     2.69,
+     0.0,
+     0.65
     ],
     "u": [
-     0.15,
-     4.75
+     1.62,
+     4.308
     ],
     "v": [
-     4.55,
-     5.4
+     2.971,
+     2.971
     ],
     "w": [
-     0.0,
-     1.799
+     -0.652,
+     0.0
+    ]
+   },
+   {
+    "bay": "B330031644801063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 972,
+    "id": "B330031644801063C0:S#34",
+    "kind": "large",
+    "owner": "B330031644801063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330031644801063C0:S",
+    "size_m": [
+     2.7,
+     0.9,
+     0.3
+    ],
+    "u": [
+     0.65,
+     3.35
+    ],
+    "v": [
+     2.178,
+     3.078
+    ],
+    "w": [
+     -0.7,
+     -0.402
     ]
    },
    {
     "bay": "B330031644801063C0_S_01",
     "bay_kind": "stair",
-    "cells": 1020,
-    "id": "B330031644801063C0:S#33",
+    "cells": 8425,
+    "id": "B330031644801063C0:S#35",
     "kind": "large",
     "owner": "B330031644801063C0_S_00",
-    "reason": "taller than a sign",
+    "reason": "wider than a sign or an air conditioner",
     "side": "B330031644801063C0:S",
     "size_m": [
-     1.0,
-     2.55,
-     0.4
+     7.65,
+     0.14,
+     0.7
     ],
     "u": [
-     4.05,
+     0.632,
+     8.284
+    ],
+    "v": [
+     3.133,
+     3.27
+    ],
+    "w": [
+     -0.7,
+     -0.0
+    ]
+   },
+   {
+    "bay": "B330031644801063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 500,
+    "id": "B330031644801063C0:S#36",
+    "kind": "large",
+    "owner": "B330031644801063C0_S_00",
+    "reason": "shallow ledge or canopy slab",
+    "side": "B330031644801063C0:S",
+    "size_m": [
+     1.2,
+     1.05,
+     0.3
+    ],
+    "u": [
+     3.85,
      5.05
     ],
     "v": [
-     2.75,
-     5.3
+     2.2,
+     3.25
     ],
     "w": [
-     -0.401,
-     -0.0
+     -0.7,
+     -0.401
+    ]
+   },
+   {
+    "bay": "B330101644201063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1302,
+    "id": "B330101644201063C0:S#37",
+    "kind": "large",
+    "owner": "B330101644201063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330101644201063C0:S",
+    "size_m": [
+     3.75,
+     1.65,
+     0.44
+    ],
+    "u": [
+     0.15,
+     3.9
+    ],
+    "v": [
+     2.2,
+     3.85
+    ],
+    "w": [
+     -0.438,
+     0.002
     ]
    },
    {
     "bay": "B330101644201063C0_S_00",
     "bay_kind": "shop",
     "cells": 750,
-    "id": "B330101644201063C0:S#34",
+    "id": "B330101644201063C0:S#38",
     "kind": "large",
     "owner": "B330101644201063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
@@ -9746,26 +10134,53 @@
     "size_m": [
      3.75,
      0.5,
-     1.28
+     1.72
     ],
     "u": [
      0.15,
      3.9
     ],
     "v": [
-     3.3,
-     3.8
+     3.85,
+     4.35
     ],
     "w": [
-     0.004,
-     1.282
+     -0.438,
+     1.281
+    ]
+   },
+   {
+    "bay": "B330101644201063C0_S_00",
+    "bay_kind": "shop",
+    "cells": 1425,
+    "id": "B330101644201063C0:S#39",
+    "kind": "large",
+    "owner": "B330101644201063C0_S_00",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330101644201063C0:S",
+    "size_m": [
+     3.75,
+     0.95,
+     0.44
+    ],
+    "u": [
+     0.15,
+     3.9
+    ],
+    "v": [
+     4.35,
+     5.3
+    ],
+    "w": [
+     -0.438,
+     0.002
     ]
    },
    {
     "bay": "B330141643901063C0_E_00",
     "bay_kind": "wall",
     "cells": 1100,
-    "id": "B330141643901063C0:E#35",
+    "id": "B330141643901063C0:E#40",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -9780,11 +10195,11 @@
      2.19
     ],
     "v": [
-     4.347,
-     5.587
+     4.475,
+     5.715
     ],
     "w": [
-     0.0,
+     0.001,
      0.353
     ]
    },
@@ -9792,7 +10207,7 @@
     "bay": "B330141643901063C0_S_00",
     "bay_kind": "shop",
     "cells": 2175,
-    "id": "B330141643901063C0:S#36",
+    "id": "B330141643901063C0:S#42",
     "kind": "large",
     "owner": "B330141643901063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
@@ -9800,60 +10215,60 @@
     "size_m": [
      4.35,
      1.25,
-     0.27
+     0.69
     ],
     "u": [
      0.15,
      4.5
     ],
     "v": [
-     2.6,
-     3.85
+     3.0,
+     4.25
     ],
     "w": [
-     0.418,
+     0.002,
      0.687
     ]
    },
    {
     "bay": "B330141643901063C0_S_00",
     "bay_kind": "shop",
-    "cells": 87,
-    "id": "B330141643901063C0:S#37",
+    "cells": 1914,
+    "id": "B330141643901063C0:S#43",
     "kind": "large",
     "owner": "B330141643901063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330141643901063C0:S",
     "size_m": [
      4.35,
-     0.05,
-     1.28
+     1.1,
+     0.42
     ],
     "u": [
      0.15,
      4.5
     ],
     "v": [
-     5.25,
-     5.3
+     4.25,
+     5.35
     ],
     "w": [
-     0.418,
-     1.697
+     0.002,
+     0.418
     ]
    },
    {
     "bay": "B330201643301063C0_S_00",
     "bay_kind": "shop",
-    "cells": 3567,
-    "id": "B330201643301063C0:S#38",
+    "cells": 3219,
+    "id": "B330201643301063C0:S#45",
     "kind": "large",
     "owner": "B330201643301063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330201643301063C0:S",
     "size_m": [
      4.35,
-     2.05,
+     1.85,
      1.97
     ],
     "u": [
@@ -9861,19 +10276,19 @@
      4.5
     ],
     "v": [
-     3.15,
-     5.2
+     3.45,
+     5.3
     ],
     "w": [
-     -0.0,
+     0.001,
      1.975
     ]
    },
    {
     "bay": "B330241643001063C0_E_00",
     "bay_kind": "wall",
-    "cells": 1472,
-    "id": "B330241643001063C0:E#39",
+    "cells": 1469,
+    "id": "B330241643001063C0:E#46",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
@@ -9881,7 +10296,7 @@
     "size_m": [
      1.15,
      3.2,
-     0.5
+     1.57
     ],
     "u": [
      0.0,
@@ -9892,22 +10307,22 @@
      5.4
     ],
     "w": [
-     0.974,
-     1.478
+     0.0,
+     1.571
     ]
    },
    {
     "bay": "B330241643001063C0_N_00",
     "bay_kind": "wall",
-    "cells": 110,
-    "id": "B330241643001063C0:N#40",
+    "cells": 103,
+    "id": "B330241643001063C0:N#47",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
     "side": "B330241643001063C0:N",
     "size_m": [
      0.05,
-     5.5,
+     5.15,
      0.63
     ],
     "u": [
@@ -9916,187 +10331,79 @@
     ],
     "v": [
      2.2,
-     7.7
+     7.35
     ],
     "w": [
-     -0.0,
+     0.002,
      0.635
     ]
    },
    {
     "bay": "B330241643001063C0_N2_00",
     "bay_kind": "wall",
-    "cells": 25,
-    "id": "B330241643001063C0:N2#41",
+    "cells": 758,
+    "id": "B330241643001063C0:N2#48",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330241643001063C0:N2",
     "size_m": [
-     0.25,
-     0.25,
-     0.31
+     1.3,
+     1.55,
+     1.49
     ],
     "u": [
-     1.05,
+     0.0,
      1.3
     ],
     "v": [
      2.2,
-     2.45
+     3.75
     ],
     "w": [
-     0.957,
-     1.265
+     -0.521,
+     0.965
     ]
    },
    {
     "bay": "B330241643001063C0_S_00",
     "bay_kind": "shop",
-    "cells": 1833,
-    "id": "B330241643001063C0:S#42",
+    "cells": 2176,
+    "id": "B330241643001063C0:S#52",
     "kind": "large",
     "owner": "B330241643001063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330241643001063C0:S",
     "size_m": [
-     2.57,
+     3.52,
      1.46,
-     0.22
+     0.59
     ],
     "u": [
      0.664,
-     3.233
+     4.181
     ],
     "v": [
-     2.295,
-     3.751
+     2.457,
+     3.913
     ],
     "w": [
-     0.365,
+     -0.001,
      0.588
-    ]
-   },
-   {
-    "bay": "B330241643001063C0_S_00",
-    "bay_kind": "shop",
-    "cells": 2552,
-    "id": "B330241643001063C0:S#43",
-    "kind": "large",
-    "owner": "B330241643001063C0_S_00",
-    "reason": "wider than a sign or an air conditioner",
-    "side": "B330241643001063C0:S",
-    "size_m": [
-     4.4,
-     1.45,
-     1.97
-    ],
-    "u": [
-     0.15,
-     4.55
-    ],
-    "v": [
-     3.75,
-     5.2
-    ],
-    "w": [
-     0.365,
-     2.338
-    ]
-   },
-   {
-    "bay": "B330271652902063C0_N_00",
-    "bay_kind": "shop",
-    "cells": 721,
-    "id": "B330271652902063C0:N#44",
-    "kind": "large",
-    "owner": "B330271652902063C0_N_00",
-    "reason": "wider than a sign or an air conditioner",
-    "side": "B330271652902063C0:N",
-    "size_m": [
-     5.15,
-     0.35,
-     1.79
-    ],
-    "u": [
-     0.15,
-     5.3
-    ],
-    "v": [
-     3.7,
-     4.05
-    ],
-    "w": [
-     0.0,
-     1.793
-    ]
-   },
-   {
-    "bay": "B330271652902063C0_N_01",
-    "bay_kind": "stair",
-    "cells": 360,
-    "id": "B330271652902063C0:N#45",
-    "kind": "large",
-    "owner": "B330271652902063C0_N_02",
-    "reason": "not a sign or an air conditioner by shape",
-    "side": "B330271652902063C0:N",
-    "size_m": [
-     1.0,
-     0.9,
-     0.45
-    ],
-    "u": [
-     5.3,
-     6.3
-    ],
-    "v": [
-     2.789,
-     3.689
-    ],
-    "w": [
-     -0.449,
-     0.001
-    ]
-   },
-   {
-    "bay": "B330271652902063C0_N_01",
-    "bay_kind": "stair",
-    "cells": 600,
-    "id": "B330271652902063C0:N#46",
-    "kind": "large",
-    "owner": "B330271652902063C0_N_02",
-    "reason": "not a sign or an air conditioner by shape",
-    "side": "B330271652902063C0:N",
-    "size_m": [
-     1.0,
-     1.5,
-     0.45
-    ],
-    "u": [
-     5.3,
-     6.3
-    ],
-    "v": [
-     4.039,
-     5.539
-    ],
-    "w": [
-     -0.449,
-     0.0
     ]
    },
    {
     "bay": "B330271652902063C0_S3_00",
     "bay_kind": "wall",
-    "cells": 2703,
-    "id": "B330271652902063C0:S3#48",
+    "cells": 2760,
+    "id": "B330271652902063C0:S3#55",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330271652902063C0:S3",
     "size_m": [
      2.55,
-     3.35,
+     3.2,
      1.15
     ],
     "u": [
@@ -10105,25 +10412,25 @@
     ],
     "v": [
      2.2,
-     5.55
+     5.4
     ],
     "w": [
-     0.536,
+     0.544,
      1.69
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 17,
-    "id": "B330271652902063C0:W2#49",
+    "cells": 12,
+    "id": "B330271652902063C0:W2#56",
     "kind": "large",
     "owner": null,
     "reason": "shallow ledge or canopy slab",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.05,
-     0.85,
+     0.6,
      0.27
     ],
     "u": [
@@ -10132,26 +10439,26 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      0.813
     ]
    },
    {
     "bay": "B330271652902063C0_W2_00",
     "bay_kind": "wall",
-    "cells": 306,
-    "id": "B330271652902063C0:W2#58",
+    "cells": 216,
+    "id": "B330271652902063C0:W2#65",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330271652902063C0:W2",
     "size_m": [
      0.9,
-     0.85,
-     1.9
+     0.6,
+     1.91
     ],
     "u": [
      0.65,
@@ -10159,45 +10466,45 @@
     ],
     "v": [
      2.2,
-     3.05
+     2.8
     ],
     "w": [
-     0.542,
+     0.539,
      2.446
     ]
    },
    {
     "bay": "B330281642701063C0_S_00",
     "bay_kind": "shop",
-    "cells": 1560,
-    "id": "B330281642701063C0:S#59",
+    "cells": 4472,
+    "id": "B330281642701063C0:S#66",
     "kind": "large",
     "owner": "B330281642701063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330281642701063C0:S",
     "size_m": [
-     3.9,
-     1.0,
-     1.51
+     5.38,
+     1.76,
+     0.59
     ],
     "u": [
-     0.05,
-     3.95
+     -0.0,
+     5.383
     ],
     "v": [
-     4.255,
-     5.255
+     2.237,
+     3.999
     ],
     "w": [
-     -0.0,
-     1.511
+     -0.591,
+     -0.0
     ]
    },
    {
     "bay": "B330281642701063C0_S_01",
     "bay_kind": "stair",
     "cells": 2989,
-    "id": "B330281642701063C0:S#61",
+    "id": "B330281642701063C0:S#68",
     "kind": "large",
     "owner": "B330281642701063C0_S_02",
     "reason": "wider than a sign or an air conditioner",
@@ -10212,8 +10519,8 @@
      5.384
     ],
     "v": [
-     2.835,
-     4.108
+     2.798,
+     4.07
     ],
     "w": [
      -0.591,
@@ -10221,99 +10528,18 @@
     ]
    },
    {
-    "bay": "B330281642701063C0_S_01",
-    "bay_kind": "stair",
-    "cells": 589,
-    "id": "B330281642701063C0:S#62",
-    "kind": "large",
-    "owner": "B330281642701063C0_S_00",
-    "reason": "not a sign or an air conditioner by shape",
-    "side": "B330281642701063C0:S",
-    "size_m": [
-     1.0,
-     1.9,
-     0.59
-    ],
-    "u": [
-     3.95,
-     4.95
-    ],
-    "v": [
-     2.2,
-     4.1
-    ],
-    "w": [
-     -0.591,
-     -0.0
-    ]
-   },
-   {
-    "bay": "B330281642701063C0_S_01",
-    "bay_kind": "stair",
-    "cells": 20,
-    "id": "B330281642701063C0:S#63",
-    "kind": "large",
-    "owner": "B330281642701063C0_S_00",
-    "reason": "not a sign or an air conditioner by shape",
-    "side": "B330281642701063C0:S",
-    "size_m": [
-     1.0,
-     0.05,
-     0.59
-    ],
-    "u": [
-     3.95,
-     4.95
-    ],
-    "v": [
-     5.45,
-     5.5
-    ],
-    "w": [
-     -0.591,
-     0.004
-    ]
-   },
-   {
-    "bay": "B330281642701063C0_S_02",
-    "bay_kind": "shop",
-    "cells": 1580,
-    "id": "B330281642701063C0:S#64",
-    "kind": "large",
-    "owner": "B330281642701063C0_S_02",
-    "reason": "wider than a sign or an air conditioner",
-    "side": "B330281642701063C0:S",
-    "size_m": [
-     3.95,
-     1.0,
-     1.51
-    ],
-    "u": [
-     4.95,
-     8.9
-    ],
-    "v": [
-     4.45,
-     5.45
-    ],
-    "w": [
-     -0.0,
-     1.512
-    ]
-   },
-   {
     "bay": "B330341642101063C0_N_00",
     "bay_kind": "wall",
-    "cells": 144,
-    "id": "B330341642101063C0:N#65",
+    "cells": 72,
+    "id": "B330341642101063C0:N#69",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330341642101063C0:N",
     "size_m": [
      3.6,
-     0.1,
-     0.46
+     0.05,
+     0.43
     ],
     "u": [
      0.0,
@@ -10321,18 +10547,18 @@
     ],
     "v": [
      2.2,
-     2.3
+     2.25
     ],
     "w": [
-     0.576,
-     1.041
+     0.577,
+     1.004
     ]
    },
    {
     "bay": "B330341642101063C0_N_00",
     "bay_kind": "wall",
     "cells": 72,
-    "id": "B330341642101063C0:N#66",
+    "id": "B330341642101063C0:N#70",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -10340,60 +10566,60 @@
     "size_m": [
      3.6,
      0.05,
-     0.3
+     0.25
     ],
     "u": [
      0.0,
      3.6
     ],
     "v": [
-     2.3,
-     2.35
+     2.25,
+     2.3
     ],
     "w": [
-     0.576,
-     0.874
-    ]
-   },
-   {
-    "bay": "B330341642101063C0_S_00",
-    "bay_kind": "shop",
-    "cells": 1650,
-    "id": "B330341642101063C0:S#67",
-    "kind": "large",
-    "owner": "B330341642101063C0_S_00",
-    "reason": "shallow ledge or canopy slab",
-    "side": "B330341642101063C0:S",
-    "size_m": [
-     0.21,
-     1.08,
-     0.25
-    ],
-    "u": [
-     3.678,
-     3.885
-    ],
-    "v": [
-     2.621,
-     3.697
-    ],
-    "w": [
-     0.0,
-     0.255
+     0.577,
+     0.823
     ]
    },
    {
     "bay": "B330341642101063C0_S_01",
     "bay_kind": "stair",
-    "cells": 1566,
-    "id": "B330341642101063C0:S#68",
+    "cells": 6627,
+    "id": "B330341642101063C0:S#73",
+    "kind": "large",
+    "owner": "B330341642101063C0_S_02",
+    "reason": "wider than a sign or an air conditioner",
+    "side": "B330341642101063C0:S",
+    "size_m": [
+     8.04,
+     1.08,
+     0.51
+    ],
+    "u": [
+     0.7,
+     8.739
+    ],
+    "v": [
+     2.737,
+     3.813
+    ],
+    "w": [
+     -0.511,
+     0.001
+    ]
+   },
+   {
+    "bay": "B330341642101063C0_S_01",
+    "bay_kind": "stair",
+    "cells": 870,
+    "id": "B330341642101063C0:S#74",
     "kind": "large",
     "owner": "B330341642101063C0_S_02",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330341642101063C0:S",
     "size_m": [
      8.7,
-     0.45,
+     0.25,
      1.91
     ],
     "u": [
@@ -10401,46 +10627,19 @@
      8.85
     ],
     "v": [
-     4.95,
-     5.4
+     5.1,
+     5.35
     ],
     "w": [
-     -0.508,
+     -0.511,
      1.4
-    ]
-   },
-   {
-    "bay": "B330341642101063C0_S_02",
-    "bay_kind": "shop",
-    "cells": 4469,
-    "id": "B330341642101063C0:S#70",
-    "kind": "large",
-    "owner": "B330341642101063C0_S_02",
-    "reason": "wider than a sign or an air conditioner",
-    "side": "B330341642101063C0:S",
-    "size_m": [
-     4.65,
-     0.0,
-     0.51
-    ],
-    "u": [
-     4.088,
-     8.739
-    ],
-    "v": [
-     2.526,
-     2.526
-    ],
-    "w": [
-     -0.508,
-     0.0
     ]
    },
    {
     "bay": "B330341652801063C0_S_00",
     "bay_kind": "shop",
     "cells": 408,
-    "id": "B330341652801063C0:S#72",
+    "id": "B330341652801063C0:S#77",
     "kind": "large",
     "owner": "B330341652801063C0_S_00",
     "reason": "not a sign or an air conditioner by shape",
@@ -10455,8 +10654,8 @@
      0.704
     ],
     "v": [
-     3.11,
-     3.31
+     2.987,
+     3.187
     ],
     "w": [
      0.001,
@@ -10466,15 +10665,15 @@
    {
     "bay": "B330351649402063C0_N_00",
     "bay_kind": "wall",
-    "cells": 297,
-    "id": "B330351649402063C0:N#74",
+    "cells": 305,
+    "id": "B330351649402063C0:N#79",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330351649402063C0:N",
     "size_m": [
      0.5,
-     0.93,
+     1.0,
      0.46
     ],
     "u": [
@@ -10482,11 +10681,11 @@
      11.694
     ],
     "v": [
-     4.455,
-     5.388
+     4.488,
+     5.488
     ],
     "w": [
-     0.001,
+     -0.001,
      0.464
     ]
    },
@@ -10494,7 +10693,7 @@
     "bay": "B330381653201063C0_S_00",
     "bay_kind": "shop",
     "cells": 300,
-    "id": "B330381653201063C0:S#80",
+    "id": "B330381653201063C0:S#85",
     "kind": "large",
     "owner": "B330381653201063C0_S_00",
     "reason": "wider than a sign or an air conditioner",
@@ -10509,8 +10708,8 @@
      3.9
     ],
     "v": [
-     3.05,
-     3.25
+     2.95,
+     3.15
     ],
     "w": [
      -0.001,
@@ -10520,35 +10719,35 @@
    {
     "bay": "B330411641501063C0_E_00",
     "bay_kind": "wall",
-    "cells": 207,
-    "id": "B330411641501063C0:E#81",
+    "cells": 888,
+    "id": "B330411641501063C0:E#86",
     "kind": "large",
     "owner": null,
-    "reason": "not a sign or an air conditioner by shape",
+    "reason": "wider than a sign or an air conditioner",
     "side": "B330411641501063C0:E",
     "size_m": [
-     1.16,
-     0.0,
-     1.95
+     1.81,
+     1.22,
+     0.22
     ],
     "u": [
-     3.161,
-     4.316
+     0.264,
+     2.077
     ],
     "v": [
-     2.631,
-     2.631
+     2.49,
+     3.714
     ],
     "w": [
-     0.72,
-     2.666
+     -0.001,
+     0.22
     ]
    },
    {
     "bay": "B330411641501063C0_E2_00",
     "bay_kind": "wall",
-    "cells": 646,
-    "id": "B330411641501063C0:E2#82",
+    "cells": 684,
+    "id": "B330411641501063C0:E2#88",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -10563,8 +10762,8 @@
      1.889
     ],
     "v": [
-     3.587,
-     4.461
+     3.717,
+     4.591
     ],
     "w": [
      0.615,
@@ -10574,8 +10773,8 @@
    {
     "bay": "B330411641501063C0_N2_00",
     "bay_kind": "wall",
-    "cells": 416,
-    "id": "B330411641501063C0:N2#83",
+    "cells": 415,
+    "id": "B330411641501063C0:N2#89",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
@@ -10590,26 +10789,26 @@
      0.977
     ],
     "v": [
-     2.669,
-     3.893
+     2.699,
+     3.923
     ],
     "w": [
-     0.0,
+     0.002,
      1.538
     ]
    },
    {
     "bay": "B330411641501063C0_S_00",
     "bay_kind": "shop",
-    "cells": 42,
-    "id": "B330411641501063C0:S#84",
+    "cells": 84,
+    "id": "B330411641501063C0:S#90",
     "kind": "large",
     "owner": "B330411641501063C0_S_00",
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330411641501063C0:S",
     "size_m": [
      0.7,
-     0.15,
+     0.3,
      1.52
     ],
     "u": [
@@ -10618,25 +10817,25 @@
     ],
     "v": [
      2.2,
-     2.35
+     2.5
     ],
     "w": [
-     0.0,
+     -0.0,
      1.52
     ]
    },
    {
     "bay": "B330411641501063C0_S_00",
     "bay_kind": "shop",
-    "cells": 42,
-    "id": "B330411641501063C0:S#86",
+    "cells": 84,
+    "id": "B330411641501063C0:S#92",
     "kind": "large",
     "owner": "B330411641501063C0_S_00",
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330411641501063C0:S",
     "size_m": [
      0.7,
-     0.15,
+     0.3,
      1.5
     ],
     "u": [
@@ -10645,25 +10844,25 @@
     ],
     "v": [
      2.2,
-     2.35
+     2.5
     ],
     "w": [
-     0.0,
+     -0.0,
      1.499
     ]
    },
    {
     "bay": "B330411641501063C0_S_00",
     "bay_kind": "shop",
-    "cells": 580,
-    "id": "B330411641501063C0:S#87",
+    "cells": 550,
+    "id": "B330411641501063C0:S#93",
     "kind": "large",
     "owner": "B330411641501063C0_S_00",
     "reason": "taller than a sign",
     "side": "B330411641501063C0:S",
     "size_m": [
      0.5,
-     2.9,
+     2.75,
      1.27
     ],
     "u": [
@@ -10671,11 +10870,11 @@
      5.2
     ],
     "v": [
-     2.35,
+     2.5,
      5.25
     ],
     "w": [
-     0.0,
+     -0.0,
      1.272
     ]
    },
@@ -10683,7 +10882,7 @@
     "bay": "B330411641501063C0_S2_00",
     "bay_kind": "wall",
     "cells": 323,
-    "id": "B330411641501063C0:S2#88",
+    "id": "B330411641501063C0:S2#94",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
@@ -10698,11 +10897,11 @@
      0.95
     ],
     "v": [
-     4.45,
-     5.3
+     4.3,
+     5.15
     ],
     "w": [
-     0.0,
+     -0.001,
      0.389
     ]
    },
@@ -10710,7 +10909,7 @@
     "bay": "B330411641501063C0_S3_00",
     "bay_kind": "wall",
     "cells": 306,
-    "id": "B330411641501063C0:S3#89",
+    "id": "B330411641501063C0:S3#95",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
@@ -10725,46 +10924,73 @@
      0.9
     ],
     "v": [
-     4.3,
-     5.15
+     4.2,
+     5.05
     ],
     "w": [
-     0.0,
-     0.322
+     0.001,
+     0.321
     ]
    },
    {
     "bay": "B330411641501063C0_W_00",
     "bay_kind": "wall",
-    "cells": 207,
-    "id": "B330411641501063C0:W#90",
+    "cells": 276,
+    "id": "B330411641501063C0:W#96",
     "kind": "large",
     "owner": null,
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330411641501063C0:W",
     "size_m": [
      1.15,
-     0.0,
-     1.95
+     0.6,
+     0.96
     ],
     "u": [
-     -0.001,
-     1.154
+     0.0,
+     1.15
     ],
     "v": [
-     2.651,
-     2.651
+     2.2,
+     2.8
     ],
     "w": [
-     0.959,
-     2.905
+     0.001,
+     0.959
+    ]
+   },
+   {
+    "bay": "B330411641501063C0_W_00",
+    "bay_kind": "wall",
+    "cells": 31,
+    "id": "B330411641501063C0:W#97",
+    "kind": "large",
+    "owner": null,
+    "reason": "shallow ledge or canopy slab",
+    "side": "B330411641501063C0:W",
+    "size_m": [
+     0.09,
+     0.93,
+     0.21
+    ],
+    "u": [
+     4.316,
+     4.405
+    ],
+    "v": [
+     3.725,
+     4.65
+    ],
+    "w": [
+     0.001,
+     0.208
     ]
    },
    {
     "bay": "B330441652701063C0_N_00",
     "bay_kind": "shop",
     "cells": 1917,
-    "id": "B330441652701063C0:N#91",
+    "id": "B330441652701063C0:N#98",
     "kind": "large",
     "owner": "B330441652701063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
@@ -10772,60 +10998,60 @@
     "size_m": [
      3.55,
      1.35,
-     1.71
+     1.68
     ],
     "u": [
      0.15,
      3.7
     ],
     "v": [
-     3.15,
-     4.5
+     3.1,
+     4.45
     ],
     "w": [
-     -0.0,
+     0.024,
      1.706
     ]
    },
    {
     "bay": "B330441652701063C0_N_00",
     "bay_kind": "shop",
-    "cells": 1491,
-    "id": "B330441652701063C0:N#92",
+    "cells": 1704,
+    "id": "B330441652701063C0:N#99",
     "kind": "large",
     "owner": "B330441652701063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330441652701063C0:N",
     "size_m": [
      3.55,
-     1.05,
-     1.23
+     1.2,
+     1.2
     ],
     "u": [
      0.15,
      3.7
     ],
     "v": [
-     4.5,
-     5.55
+     4.45,
+     5.65
     ],
     "w": [
-     -0.0,
+     0.024,
      1.225
     ]
    },
    {
     "bay": "B330441652701063C0_S_00",
     "bay_kind": "wall",
-    "cells": 441,
-    "id": "B330441652701063C0:S#93",
+    "cells": 427,
+    "id": "B330441652701063C0:S#100",
     "kind": "large",
     "owner": null,
     "reason": "taller than a sign",
     "side": "B330441652701063C0:S",
     "size_m": [
      0.35,
-     3.15,
+     3.05,
      1.97
     ],
     "u": [
@@ -10834,25 +11060,25 @@
     ],
     "v": [
      2.2,
-     5.35
+     5.25
     ],
     "w": [
-     0.0,
+     -0.0,
      1.969
     ]
    },
    {
     "bay": "B330441652701063C0_S_00",
     "bay_kind": "wall",
-    "cells": 2583,
-    "id": "B330441652701063C0:S#94",
+    "cells": 2501,
+    "id": "B330441652701063C0:S#101",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330441652701063C0:S",
     "size_m": [
      2.05,
-     3.15,
+     3.05,
      1.71
     ],
     "u": [
@@ -10861,26 +11087,26 @@
     ],
     "v": [
      2.2,
-     5.35
+     5.25
     ],
     "w": [
-     0.0,
+     -0.0,
      1.712
     ]
    },
    {
     "bay": "B330471653101063C0_N_00",
     "bay_kind": "shop",
-    "cells": 2107,
-    "id": "B330471653101063C0:N#96",
+    "cells": 2355,
+    "id": "B330471653101063C0:N#103",
     "kind": "large",
     "owner": "B330471653101063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330471653101063C0:N",
     "size_m": [
      4.35,
-     3.25,
-     1.22
+     3.4,
+     1.21
     ],
     "u": [
      0.15,
@@ -10888,25 +11114,25 @@
     ],
     "v": [
      2.2,
-     5.45
+     5.6
     ],
     "w": [
-     0.002,
+     0.021,
      1.227
     ]
    },
    {
     "bay": "B330471653101063C0_S_00",
     "bay_kind": "wall",
-    "cells": 5820,
-    "id": "B330471653101063C0:S#97",
+    "cells": 5917,
+    "id": "B330471653101063C0:S#104",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330471653101063C0:S",
     "size_m": [
      4.85,
-     3.0,
+     3.05,
      1.67
     ],
     "u": [
@@ -10915,7 +11141,7 @@
     ],
     "v": [
      2.2,
-     5.2
+     5.25
     ],
     "w": [
      0.0,
@@ -10926,7 +11152,7 @@
     "bay": "B330491648202063C0_E_00",
     "bay_kind": "wall",
     "cells": 8325,
-    "id": "B330491648202063C0:E#98",
+    "id": "B330491648202063C0:E#105",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -10941,8 +11167,8 @@
      16.35
     ],
     "v": [
-     3.344,
-     4.924
+     3.495,
+     5.075
     ],
     "w": [
      0.001,
@@ -10952,42 +11178,42 @@
    {
     "bay": "B330531652601063C0_N_00",
     "bay_kind": "shop",
-    "cells": 1775,
-    "id": "B330531652601063C0:N#100",
+    "cells": 2012,
+    "id": "B330531652601063C0:N#107",
     "kind": "large",
     "owner": "B330531652601063C0_N_00",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330531652601063C0:N",
     "size_m": [
      3.95,
-     2.2,
-     1.2
+     2.35,
+     1.16
     ],
     "u": [
      0.15,
      4.1
     ],
     "v": [
-     3.15,
-     5.35
+     3.2,
+     5.55
     ],
     "w": [
-     -0.0,
+     0.034,
      1.199
     ]
    },
    {
     "bay": "B330551650302063C0_N_00",
     "bay_kind": "wall",
-    "cells": 1350,
-    "id": "B330551650302063C0:N#102",
+    "cells": 1170,
+    "id": "B330551650302063C0:N#109",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330551650302063C0:N",
     "size_m": [
      4.5,
-     0.75,
+     0.65,
      1.67
     ],
     "u": [
@@ -10996,7 +11222,7 @@
     ],
     "v": [
      2.2,
-     2.95
+     2.85
     ],
     "w": [
      0.001,
@@ -11006,15 +11232,15 @@
    {
     "bay": "B330551650302063C0_N_00",
     "bay_kind": "wall",
-    "cells": 825,
-    "id": "B330551650302063C0:N#103",
+    "cells": 715,
+    "id": "B330551650302063C0:N#110",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
     "side": "B330551650302063C0:N",
     "size_m": [
      2.75,
-     0.75,
+     0.65,
      1.72
     ],
     "u": [
@@ -11023,7 +11249,7 @@
     ],
     "v": [
      2.2,
-     2.95
+     2.85
     ],
     "w": [
      0.001,
@@ -11034,7 +11260,7 @@
     "bay": "B330551650302063C0_S_00",
     "bay_kind": "wall",
     "cells": 13872,
-    "id": "B330551650302063C0:S#104",
+    "id": "B330551650302063C0:S#111",
     "kind": "large",
     "owner": null,
     "reason": "wider than a sign or an air conditioner",
@@ -11049,54 +11275,54 @@
      23.717
     ],
     "v": [
-     3.076,
-     4.792
+     3.133,
+     4.849
     ],
     "w": [
-     -0.0,
+     0.002,
      0.393
     ]
    },
    {
     "bay": "B330571653001063C0_N_01",
     "bay_kind": "stair",
-    "cells": 2418,
-    "id": "B330571653001063C0:N#107",
+    "cells": 2046,
+    "id": "B330571653001063C0:N#114",
     "kind": "large",
     "owner": "B330571653001063C0_N_02",
     "reason": "wider than a sign or an air conditioner",
     "side": "B330571653001063C0:N",
     "size_m": [
      9.3,
-     0.65,
-     1.26
+     0.55,
+     1.24
     ],
     "u": [
      0.15,
      9.45
     ],
     "v": [
-     4.75,
-     5.4
+     4.9,
+     5.45
     ],
     "w": [
-     0.0,
+     0.019,
      1.256
     ]
    },
    {
     "bay": "B330571653001063C0_N_01",
     "bay_kind": "stair",
-    "cells": 377,
-    "id": "B330571653001063C0:N#108",
+    "cells": 428,
+    "id": "B330571653001063C0:N#115",
     "kind": "large",
     "owner": "B330571653001063C0_N_00",
     "reason": "not a sign or an air conditioner by shape",
     "side": "B330571653001063C0:N",
     "size_m": [
      0.85,
-     1.15,
-     1.26
+     1.3,
+     1.24
     ],
     "u": [
      4.35,
@@ -11104,10 +11330,10 @@
     ],
     "v": [
      2.2,
-     3.35
+     3.5
     ],
     "w": [
-     0.0,
+     0.019,
      1.256
     ]
    }
@@ -11115,6 +11341,6 @@
  },
  "triangles": {
   "shops": 2072,
-  "signs": 690
+  "signs": 594
  }
 }

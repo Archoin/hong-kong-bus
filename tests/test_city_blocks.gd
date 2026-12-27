@@ -4,6 +4,9 @@ const D=preload("res://scripts/district.gd")
 # Blocks the owner let in over the budget; the last three on 2026-12-24, 4 to 11 % over.
 const OVER_BUDGET:={"block_3_-1":10000,"block_11_6":2166,"block_13_7":6761,"block_9_4":9243}
 
+# Triangles of the detailed levels of a block (tools/city/build_near.py, BUDGET). The survey-based limit below is for the far level only.
+const LEVEL_BUDGET:={"Near":250000,"Mid":90000}
+
 var checks:=0
 var failures:=0
 func check(ok:bool,message:String):
@@ -20,7 +23,23 @@ func run():
 		var instance:Node3D=city.get_node(block.name)
 		check(instance.position.distance_to(D.vector(block.center))<.05,"Block origin differs")
 		check(block.bytes==FileAccess.get_file_as_bytes(block.path).size(),"Stale GLB size metadata")
-		for mesh in instance.find_children("*","MeshInstance3D",true,false):check(mesh.visibility_range_end==0,"Skyline distance culling")
+		var levels:={}
+		for mesh in instance.find_children("*","MeshInstance3D",true,false):
+			if mesh.name in ["Near","Mid","Far"]: levels[String(mesh.name)]=mesh
+			elif mesh.name!="Shade": check(mesh.visibility_range_end==0,"Skyline distance culling")
+		check(levels.size()==(3 if ResourceLoader.exists("res://assets/city/near/%s.glb"%block.name) else 0),"Levels of detail missing: "+block.name)
+		if levels.size()==3:
+			for part in LEVEL_BUDGET:
+				var count:=0
+				for i in levels[part].mesh.get_surface_count(): count+=levels[part].mesh.surface_get_array_index_len(i)/3
+				check(count>0 and count<=LEVEL_BUDGET[part],"Triangle budget exceeded: %s %s %d"%[block.name,part,count])
+				check(levels[part].mesh.get_surface_count()<=12,"Too many draw calls: %s %s"%[block.name,part])
+			# One level at any distance: no gap, no overlap, no end to the skyline, and the same middle to measure from.
+			check(levels.Near.visibility_range_begin==0 and levels.Near.visibility_range_end>0,"Near level does not start at the player")
+			check(levels.Mid.visibility_range_begin==levels.Near.visibility_range_end and levels.Far.visibility_range_begin==levels.Mid.visibility_range_end,"Gap between levels of detail: "+block.name)
+			check(levels.Far.visibility_range_end==0,"Skyline distance culling")
+			check(levels.Near.custom_aabb==levels.Mid.custom_aabb and levels.Mid.custom_aabb==levels.Far.custom_aabb,"Levels measured from different places")
+			check(not instance.get_node("Shells").visible,"Plain shell drawn over the levels of detail")
 		var shells:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
 		var pieces:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.collision))
 		check(int(block.buildings)==shells.buildings.size(),"Index building count differs from the shells file")
@@ -34,6 +53,7 @@ func run():
 		# One surface per material: wall, ground, roof and one per window style (7) for the shells; fronts, fittings, goods and signs for the shops.
 		var surfaces:={"shell":0,"shop":0,"site":0}
 		for mesh in instance.find_children("*","MeshInstance3D",true,false):
+			if mesh.name in ["Near","Mid","Far","Shade"]: continue      # counted above
 			var mat_name:=String(mesh.mesh.surface_get_material(0).resource_name)
 			surfaces["shop" if mat_name.begins_with("Shop") else "site" if mat_name.begins_with("Site") else "shell"]+=mesh.mesh.get_surface_count()
 		var extra:=0      # building sites (build_sites.py) and stone street walls (build_street_walls.py) share one material

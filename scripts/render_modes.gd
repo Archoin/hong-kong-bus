@@ -813,6 +813,7 @@ func _get_v4_glass_material() -> ShaderMaterial:
 		return _v4_glass
 	_v4_glass = ShaderMaterial.new()
 	_v4_glass.shader = ARCH_GLASS_V4_SHADER
+	_v4_glass.set_shader_parameter("emission_gain", 0.36) # as bright as the windows of the far level (shell_facade)
 	_v4_glass.set_shader_parameter("night", _night)
 	_v4_glass.set_shader_parameter("lit_fraction", _lit_fraction(hour))
 	_v4_glass.set_shader_parameter("wet", wet)

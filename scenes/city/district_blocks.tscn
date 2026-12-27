@@ -82,6 +82,8 @@
 [ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_shops.glb" id="80_le1ae"]
 [ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-2_signs.glb" id="81_yeamw"]
 [ext_resource type="PackedScene" path="res://assets/city/collision/block_-7_-2.scn" id="82_17lql"]
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-7_-2.glb" id="near_-7_-2"]
+[ext_resource type="Script" path="res://scripts/city_lod.gd" id="city_lod"]
 [ext_resource type="PackedScene" path="res://assets/city/blocks/block_-7_-3.glb" id="83_qugkp"]
 [ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_shops.glb" id="84_v18hv"]
 [ext_resource type="PackedScene" path="res://assets/city/frontage/block_-7_-3_signs.glb" id="85_bd6ap"]
@@ -561,6 +563,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -550, 4.1577225, -450)
 
 [node name="block_-7_-2" type="Node3D" parent="." unique_id=2040134563 instance=ExtResource("79_xu6f3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -650, 5.0130277, -150)
+
+[node name="Detail" type="Node3D" parent="block_-7_-2" unique_id=1730462719 instance=ExtResource("near_-7_-2")]
+script = ExtResource("city_lod")
 
 [node name="Shops" type="Node3D" parent="block_-7_-2" unique_id=846000459 instance=ExtResource("80_le1ae")]
 

@@ -240,7 +240,7 @@ Run one block at a time, or 3–6 in parallel as [hk-block-build](../.agents/ski
    - base within 0.1 m of the ground facts all round;
    - no building on carriageway (stage 1 polygons);
    - socket count equals the number of street-facing sides;
-   - triangle and atlas budgets.
+   - triangle and atlas budgets (next section for the detailed levels).
 
    All of these are in `tools/city/check_shells.py`. It reports survey geometry under 5.1 m above a carriageway and never cuts it; collision always stays off the carriageway.
 
@@ -319,6 +319,25 @@ The licence records are kept as references (dataset, floor, street and number), 
 - **Never a wall across a pavement** (owner decision, 2026-12-23). People walk under buildings, between the columns and under overhanging floors. The builder may carry a wall down to the ground only where the survey itself stops, never into an opening the survey shows over the mapped street. The collision leaves the same space free, and no shopfront is placed across it. `check_shells.py` fails a block that breaks this. The whole pavement workflow is the skill [hk-open-pavements](../.agents/skills/hk-open-pavements/SKILL.md).
 - **Street walls** (layer L1c, `build_street_walls.py`): rough stone walls that hold up a street, where a photo shows one.
 - **Parts list.** `part_census.py` and the skill `hk-identify-parts` list each building's big parts before anyone builds them.
+
+## Levels of detail
+
+Owner, 2026-12-27: raise the triangle budget and use LOD meshes. A block with detailed buildings has three levels, made by
+[`tools/city/build_near.py`](../tools/city/build_near.py) and switched by [`scripts/city_lod.gd`](../scripts/city_lod.gd).
+
+| Level | Distance from the middle of the block | Triangles per block, at most | What it is |
+|---|---|---|---|
+| Near | 0–180 m | 250,000 | everything `fit_parametric.py --street` builds |
+| Mid | 180–420 m | 90,000 | without window bars, pipes and parts too small to see; also casts the shadow of Near |
+| Far | from 420 m, no end | the old limit (1.3 × survey + 150 per building) | the surveyed shell in the wall colours of the detailed building |
+
+Finished shops and signs stay at every level. A "TODO: ..." panel shows only where the game has no shop or door yet.
+
+**Shop storey from templates** (owner decision, 2026-12-28). The survey has sign boxes, brackets and bits of canopy baked into its walls as lumps, so its triangles are never copied. `template_storey` in `fit_parametric.py` reads only the outlines and draws upright extrusions of four kinds: walls and pillars that stand on the ground, overhangs and recesses that the house above shares, and canopies or set-backs at least 2.6 m long. Anything else is not built.
+
+**Free space** (owner request, 2026-12-28). Shop fronts, name boards, hanging signs, awnings, goods and TODO panels must not cut through anything or be hidden by anything. The generators place them that way from the start: `settle` in `build_frontage.py` and `todo_panels` in `street_level.py`, both on `free_space.py`. A piece that fits nowhere is left out and noted in the frontage record. `overlaps.py <block> --list` tests the finished files (exit code 1 if anything is found) and lists what small things still stand out. A block without a near model still has the survey's sign boxes in its walls; the sign art around those cuts into them until the block is built.
+
+To put a block in the game: run `build_near.py <block>`, let Godot import it, then run `tools/city/assemble_city.gd`.
 
 ## 5. What we cannot reconstruct, and the replacement
 

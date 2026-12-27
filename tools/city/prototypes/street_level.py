@@ -3,6 +3,8 @@
   clear_shop_walls  the survey carries the side walls of many houses out to the line of the overhanging upper floors, up to 2.8 m in front of
                     the shops. Photos show none there. They go, up to the underside of the overhang; the shop's wall and the ceiling are closed.
   flat_fronts       behind marked shops and doors: one flat wall down into the pavement, nothing hanging down in front of it
+  clear_bumps       only for a storey too low for a template (fit_parametric.template_storey builds all others, without the survey's boxes and stubs):
+                    its small boxes and stubs on the walls go, if no marked sign or ad is on them
   paving            the bare strip between such a front and the mapped pavement
   todo_panels       "TODO: ..." panels where the real fronts have a shop, name board, sign, ad, door or awning (tools/source/city/marks/<block>.json)
   pergola           a garden pergola with planting, for a model that tools/source/city/not_buildings.json lists as one
@@ -15,6 +17,7 @@ import shapely
 from shapely.geometry import LineString, Point, shape
 
 import build_shells as B
+import free_space as FS
 import integrity as I
 
 UP, frames, pavement = I.UP, I.frames, I.pavement
@@ -261,6 +264,75 @@ def flat_fronts(M, own, rows, block, gf, level):
     return own, done
 
 
+def small_things(T, f, high, st=0.05):
+    """What stands out from the wall of side f between 0.3 m and high: under 2.6 m wide and 2.2 m high, 8 cm or more in front of what is round it, not
+    standing on the ground, without a marked sign, ad, name board or awning on it. T: the triangles of the house.
+    Gives (place in the maps, its cells, map of the wall without it, depth map, from, to, bottom, top)."""
+    from scipy import ndimage as nd
+    w = f["w"]
+    D = I.depth_map(T, f["o"], f["right"], f["n"], (-0.6, w + 0.6), (0.3, high), near=5, back=-3)       # 0.6 m past the corners: a stub may go round
+    Z, side = np.where(np.isfinite(D), D, -3.0), int(round(0.6 / st))
+    Y = Z[:, side:-side]
+    E = np.pad(np.pad(Y, ((60, 0), (0, 0)), mode="edge"), ((0, 60), (60, 60)), constant_values=-3.0)       # down it goes on; a stub under an overhang ends with the storey
+    wide, tall = (nd.grey_opening(E, size=k)[60:-60, 60:-60] for k in ((1, int(2.6 / st)), (int(2.2 / st), 1)))
+    base = np.pad(np.maximum(wide, tall), ((0, 0), (side, side)), mode="edge")
+    lab, _ = nd.label(Z - base > 0.08)
+    for k, s in enumerate(nd.find_objects(lab), 1):
+        m = lab[s] == k
+        y0, y1, u0, u1 = (0.3 + s[0].start * st, 0.3 + s[0].stop * st, s[1].start * st - 0.6, s[1].stop * st - 0.6)
+        if m.sum() * st * st < 0.01 or y0 < 0.65 or np.median(base[s][m]) < -2.5:
+            continue
+        if (u1 <= 0.02 or u0 >= w - 0.02) and (u0 < -0.57 or u1 > w + 0.57):        # past the corner, and it goes on: the next side of the house
+            continue
+        on = sum(max(0, min(u1, q[2]) - max(u0, q[1])) * max(0, min(y1, q[4]) - max(y0, q[3])) for q in f["marks"] if q[0] not in ("shopfronts", "doors"))
+        if on <= 0.4 * (u1 - u0) * (y1 - y0):
+            yield s, m, base, Z, u0, u1, y0, y1
+
+
+def clear_bumps(M, own, rows, block, level, only=None):
+    """Takes the small things off the walls of the street storey that the survey left standing out: boxes, stubs of brackets, bits of boards. Almost
+    none is part of a house; the signs among them come back as signs of their own (build_frontage.py, todo_panels). Small: under 2.6 m wide and
+    2.2 m high, 8 cm or more in front of what is round it, and not standing on the ground. What carries a marked sign, ad, name board or awning stays.
+    Returns the owner list and [(side, from, to, bottom, top, how far it stood out)]."""
+    number, done, st = {r["id"]: k for k, r in enumerate(rows)}, [], 0.05
+    A, mat = M.corners, M.mat.copy()
+    for f in frames(block):
+        if f["building"] not in number or only is not None and f["building"] not in only:
+            continue
+        o, r, n, w, b = f["o"], f["right"], f["n"], f["w"], number[f["building"]]
+        at = lambda u, y, out: o + r * u + UP * y + n * out
+        high = level.get(f["building"], o[1] + 5.0) - o[1] + 0.3
+        for _ in range(2):                                                    # one thing may stand on another
+            near = np.linalg.norm(A[..., :3].mean(1) - at(w / 2, 0, 0), axis=1) < w / 2 + 25
+            mine = near & (own == b)
+            bodies = []
+            for s, m, base, Z, u0, u1, y0, y1 in small_things(A[mine][..., :3], f, high):
+                # What is behind it changes along it (the head of a pillar reaches past the pillar on both sides): one cut for each stretch.
+                cols = np.where(m.any(0))[0]
+                deep = np.array([float(np.quantile(base[s][:, k][m[:, k]], 0.9)) for k in cols])
+                far = float(Z[s][m].max())
+                deep = np.where(far - deep > 1.5, -99.0, deep)
+                ends = np.r_[0, np.where(np.abs(np.diff(deep)) > 0.12)[0] + 1, len(cols)]
+                for a_, b_ in zip(ends, ends[1:]):
+                    back = float(np.median(deep[a_:b_]))
+                    e0, e1 = u0 + cols[a_] * st - (0.04 if a_ == 0 else 0), u0 + (cols[b_ - 1] + 1) * st + (0.04 if b_ == len(cols) else 0)
+                    bodies.append((e0, e1, y0 - 0.04, y1 + 0.04, back if back > -50 else far - 1.5, far, back > -50))
+            if not bodies:
+                break
+            for u0, u1, y0, y1, back, far, wall in bodies:
+                here = A[np.linalg.norm(A[..., :3].mean(1) - at((u0 + u1) / 2, (y0 + y1) / 2, 0), axis=1) < 15]
+                like = here[I.cast(here[..., :3], at((u0 + u1) / 2, (y0 + y1) / 2, far + 0.5), -n)[1]]
+                body = [(-r, -at(u0, 0, 0) @ r), (r, at(u1, 0, 0) @ r), (-UP, -at(0, y0, 0)[1]), (UP, at(0, y1, 0)[1]), (-n, -at(0, 0, back + 0.03) @ n), (n, at(0, 0, far + 0.1) @ n)]
+                A, mat, own = carve(A, mat, own, body, at((u0 + u1) / 2, (y0 + y1) / 2, back), 12)
+                X = I.depth_map(A[np.linalg.norm(A[..., :3].mean(1) - at((u0 + u1) / 2, (y0 + y1) / 2, 0), axis=1) < 15][..., :3], o, r, n, (u0, u1), (y0, y1), near=5, back=-5)
+                if wall and (X[:, max(0, int(-u0 / st) + 1):max(1, int((min(u1, w) - u0) / st))] < back - 0.06).any():                                   # the thing was the wall: close it
+                    q = square(like, [(at(u, y, back + 0.028), (u, y)) for u, y in ((max(u0, 0), y0), (min(u1, w), y0), (min(u1, w), y1), (max(u0, 0), y1))], n)
+                    A, mat, own = np.concatenate([A, q]), np.r_[mat, [M.names.index(GROUND)] * len(q)], np.r_[own, [b] * len(q)]
+                done.append((f["id"], round(u0, 2), round(u1, 2), round(y0, 2), round(y1, 2), round(far - back, 2)))
+    M.corners, M.T, M.mat = A, A[..., :3], mat
+    return own, done
+
+
 PAVING = {"C": "#9c6a5b"}                                                       # clay brick; else slabs (colours: scripts/city_ground.gd)
 
 
@@ -370,10 +442,13 @@ def fit_board(D, z, box, st, u_, y_, taken, w):
     return max(u_ + k[0] * st, 0.0), min(u_ + k[1] * st, w), y_ + k[2] * st, y_ + k[3] * st
 
 
-def todo_panels(block, T, rgb, gf):
+def todo_panels(block, T, rgb, gf, plain=()):
     """Surfaces of the "TODO: ..." panels in the form of fit_parametric.join. T: everything built.
     A shop or door panel stands on the pavement (its foot runs into a sloping one), a name board, sign or ad covers the whole face of the board
-    it is on, a board beside a name board without a mark of its own gets a sign, a hanging sign keeps clear of the shops."""
+    it is on, a board beside a name board without a mark of its own gets a sign (not in the plain buildings, whose storey comes from templates and has no
+    boards), a hanging sign keeps clear of the shops.
+    Each goes where there is room for it (free_space.py): it moves out from the wall or gives up a strip at its edge until it cuts through nothing and
+    nothing hides it. One that fits nowhere is left out."""
     P, N, UV, UV2, C, count = [], [], [], [], [], {}
     st, u_, y_ = 0.05, -1.0, -1.5
 
@@ -386,10 +461,50 @@ def todo_panels(block, T, rgb, gf):
         UV2.append(np.tile([B.STEP_ID * k + w, h], (6, 1)))
         C.append(np.tile([*rgb(colour), 1.0], (6, 1)))
         count[kind] = count.get(kind, 0) + 1
+    centre = np.array(B.placements.manifest(block)["center"], float)
+    import overlaps
+    sp, bodies, left = FS.Space(np.concatenate([T, FS.surroundings(block, overlaps.walls, centre)[1] + centre])), [], []
+
+    def put(f, u0, u1, y0, y1, z, kind, walk=-9.0):
+        """The panel at its measured place, or as near to it as there is room."""
+        o, r, n = f["o"], f["right"], f["n"]
+        at, best = lambda u, y, out: o + r * u + UP * y + n * out, None
+        stands = kind in ("shopfronts", "doors")
+        spans = [(u0, u1)]
+        run = sp.open_run(at(u0, y0 + 0.4 * stands, z + 0.02), r, n, u1 - u0, y1 - y0 - 0.4 * stands)
+        if run and run[1] - run[0] < u1 - u0 - 0.05 and run[1] - run[0] > 0.5 * (u1 - u0):
+            spans.insert(0, (u0 + run[0], u0 + run[1]))
+        ups = [(0, k) for k in (0, 0.06, 0.12, 0.2, 0.35, 0.6)] if stands else [(0, 0), (0.1, 0), (0, 0.1), (0.2, 0), (0, 0.2), (0.35, 0), (0, 0.35)]
+        for s0, s1 in spans:
+            for c0, c1 in ((0, 0), (0.06, 0), (0, 0.06), (0.06, 0.06), (0.15, 0), (0, 0.15), (0.15, 0.15), (0.35, 0), (0, 0.35), (0.35, 0.35), (0.7, 0), (0, 0.7)):
+                for b0, b1 in ups:
+                    a, b, p, q = s0 + c0, s1 - c1, y0 + b0, y1 - b1
+                    lost = 1 - (b - a) * (q - p) / ((u1 - u0) * (y1 - y0))
+                    if b - a < 0.4 or q - p < 0.3 or lost > 0.6 or best and best[0] <= lost:
+                        continue
+                    for out in (0, 0.03, 0.07, 0.12, 0.2, 0.3, 0.45):
+                        c = at(a, p, z + out)
+                        t = np.array([c, c + r * (b - a), c + r * (b - a) + UP * (q - p), c + UP * (q - p)])[[0, 1, 2, 0, 2, 3]].reshape(2, 3, 3)
+                        if best and best[0] <= lost + 0.4 * out:
+                            break
+                        if len(sp.crosses(t, r, n, foot=o[1] + max(p, walk) if stands else None)):
+                            continue
+                        lift = 0.35 if stands else 0.0                          # paving and a step may stand before its foot
+                        if sp.hidden(c + UP * lift, r, n, b - a, q - p - lift)[0] > 0.03:
+                            continue
+                        best = (lost + 0.4 * out, c, a, b, p, q, t)
+                        break
+        if best is None:
+            left.append((f["id"], kind, round(u0, 1), round(u1, 1)))
+            return
+        _, c, a, b, p, q, t = best
+        sp.add(t)
+        panel(c, r, n, b - a, q - p, kind)
     for f in frames(block):
         o, r, n, w = f["o"], f["right"], f["n"], f["w"]
         if not f["marks"] and not f["blades"]:
             continue
+        hung = []
         near = T[np.linalg.norm(T.mean(1) - (o + r * w / 2), axis=1) < w / 2 + 30]
         D = I.depth_map(near, o, r, n, (u_, w + 1.0), (y_, max([8.0, *(m[4] + 1.5 for m in f["marks"])])), near=7.0)
         cells = lambda u0, u1, y0, y1: (slice(max(0, int((y0 - y_) / st)), max(1, int((y1 - y_) / st))), slice(max(0, int((u0 - u_) / st)), max(1, int((u1 - u_) / st))))
@@ -410,6 +525,7 @@ def todo_panels(block, T, rgb, gf):
                 seen = np.where((np.isfinite(X) & (X < z + 0.5)).any(0))[0]
                 u0, u1 = (u0 + seen[0] * st, u1 - (X.shape[1] - 1 - seen[-1]) * st) if len(seen) else (u0, u1)
                 y0 = pavement(f, gf, u0, u1, z)[0] - 0.05
+                walk = max(pavement(f, gf, u0, u1, z + k)[1] for k in (0, 0.4))
                 wall.append((u0, u1, z, y1))
             elif y0 > 1:
                 taken[cells(u0, u1, y0, y1)] = False
@@ -419,9 +535,9 @@ def todo_panels(block, T, rgb, gf):
                 if kind in ("shop name", "awnings", "signs"):                  # no name hangs down before a shop
                     wall.append((u0, u1, z, y1))
             near_z = d[d <= z + 0.5]
-            panel(o + r * u0 + UP * y0 + n * (max(z, float(near_z.max()) if kind not in ("shopfronts", "doors") else z) + 0.06), r, n, u1 - u0, y1 - y0, kind)
+            put(f, u0, u1, y0, y1, max(z, float(near_z.max()) if kind not in ("shopfronts", "doors") else z) + 0.06, kind, walk if kind in ("shopfronts", "doors") and y0 < 1 else -9.0)
         # A board beside a name board, at the same height and as far out, that has no mark.
-        for u0, u1, y0, y1, z, kind in [x for x in names if x[5] == "shop name"]:
+        for u0, u1, y0, y1, z, kind in [x for x in names if x[5] == "shop name" and f["building"] not in plain]:
             for a, b in ((u0 - 1.6, u0), (u1, u1 + 1.6)):
                 rows_ = cells(0, 1, y0 - 0.4, y1 + 0.4)
                 a, b = max(a, 0), min(b, w)
@@ -441,29 +557,57 @@ def todo_panels(block, T, rgb, gf):
                 if abs(g - y0) < 0.15 and abs(h - y1) < 0.15 and abs(float(np.median(X[lines][:, cols])) - z) < 0.05:       # the name board itself
                     continue
                 zz = float(np.median(X[lines][:, cols]))
-                panel(o + r * p + UP * g + n * (zz + 0.06), r, n, q - p, h - g, "signs")
+                put(f, p, q, g, h, zz + 0.06, "signs")
                 taken[cells(p, q, g, h)] = True
         fronts = [(a, b, top) for a, b, _, top in wall]
         for g, u0, u1, v0, v1, w0, w1 in hanging_signs(f, D, st, u_, y_):
-            u = (u0 + u1) / 2
-            to = beside_shops(u, v0, fronts, w) if fronts else u
-            far = max(g, key=lambda c: c[5])
-            p = o + r * (g[0][0] if len(g) > 2 else u) + n * w0
-            q = o + r * ((far[0] + far[1]) / 2 if len(g) > 2 else u) + n * w1
-            p, q = p + r * (to - u), q + r * (to - u)
-            L, along = np.linalg.norm(q - p), (q - p) / np.linalg.norm(q - p)
-            m, t = np.cross(along, UP), max(0.06, (u1 - u0) / 2 + 0.03 if len(g) <= 2 else 0.12)
-            for sign in (1, -1):
-                nn = m * sign
-                right = np.cross(-nn, UP)
-                panel((p if right @ along > 0 else q) + UP * v0 + nn * t, right, nn, L, v1 - v0, "signs")
-            if t > 0.12:                                                       # a thick one has a front as well
-                panel(q - np.cross(-along, UP) * (t - 0.04) + UP * v0 + along * 0.06, np.cross(-along, UP), along, 2 * t - 0.08, v1 - v0, "signs")
-                count["signs"] -= 1
+            u, half, best = (u0 + u1) / 2, min(max(0.06, (u1 - u0) / 2), 0.2), None
+            far = o + r * u + n * w0
+            wall = I.cast(near, far + UP * (v0 + v1) / 2 + n * 3.0, -n)[0]
+            wall = w0 + 3.0 - wall if np.isfinite(wall) and wall < 4.5 else w0
+            a, e = max(w0, wall) + 0.12, max(w0, wall) + 0.12 + min(max(w1 - w0, 0.4), 1.2)
+            spots = [beside_shops(u, v0, fronts, w) if fronts else u, u]
+            spots += [k + d for x in fronts for k, d in ((x[0], -half - 0.05), (x[1], half + 0.05))]
+            for to in sorted(dict.fromkeys(spots), key=lambda k: abs(k - spots[0])):
+                if abs(to - u) > 2.5 or not 0 <= to <= w or any(abs(to - k) < 0.9 and v0 < h1 and v1 > h0 for k, h0, h1 in hung):        # two side by side would hide each other
+                    continue
+                for up in (0.0, 0.2, 0.4, 0.8):
+                    body = FS.box(o, r, n, (to - half, to + half), (v0 + up, v1 + up), (a, e))
+                    if fronts and any(x[0] + 0.25 < to < x[1] - 0.25 and v0 + up < x[2] for x in fronts) or len(sp.crosses(body, r, n)):
+                        continue
+                    side = [(o + r * (to + k * (half + 0.012)) + UP * (v0 + up) + n * (a if np.cross(-r * k, UP) @ n > 0 else e), np.cross(-r * k, UP), r * k) for k in (1, -1)]
+                    if any(sp.hidden(c, x, m, e - a, v1 - v0, ahead=0.6)[0] > 0.03 for c, x, m in side):
+                        continue
+                    best = side, body
+                    break
+                if best:
+                    break
+            if best is None:
+                left.append((f["id"], "hanging sign", round(u, 1), round(v0, 1)))
+                continue
+            hung.append((to, v0 + up, v1 + up))
+            for c, x, m in best[0]:
+                panel(c, x, m, e - a, v1 - v0, "signs")
             count["signs"] -= 1
+            sp.add(best[1])
+            bodies.append(best[1])
+            arm = [FS.box(o, r, n, (to - 0.015, to + 0.015), (v1 + up - 0.12, v1 + up - 0.09), (k, a)) for k in (a - 0.12, a - 0.05)]      # its bracket, from the wall or from the board there
+            bodies += [k for k in arm if not len(sp.crosses(k, r, n))][:1]
+    if left:
+        print("panels left out, no room for them:", *left, sep="\n  ")
     if not P:
         return [], count
-    return [("TodoMark", np.concatenate(P), *(np.concatenate(x).astype(np.float32) for x in (N, UV, UV2)), np.concatenate(C), np.arange(6 * len(P)))], count
+    more = []
+    if bodies:
+        X = np.concatenate(bodies)
+        m = np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])
+        inside = (m * (X.mean(1) - np.repeat([b.reshape(-1, 3).mean(0) for b in bodies], 12, axis=0))).sum(1) < 0
+        X[inside] = X[inside][:, ::-1]
+        m = np.where(inside[:, None], -m, m)
+        m = np.repeat(m / np.linalg.norm(m, axis=1, keepdims=True), 3, axis=0).astype(np.float32)
+        k = 3 * len(X)
+        more = [("V4Trim", X.reshape(-1, 3), m, np.zeros((k, 2), np.float32), np.zeros((k, 2), np.float32), np.tile([*rgb("#6f6d69"), 1.0], (k, 1)), np.arange(k))]
+    return more + [("TodoMark", np.concatenate(P), *(np.concatenate(x).astype(np.float32) for x in (N, UV, UV2)), np.concatenate(C), np.arange(6 * len(P)))], count
 
 
 # ---------------------------------------------------------------- the garden

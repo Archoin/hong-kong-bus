@@ -11,8 +11,8 @@ Templates, colours and storey heights come from tools/source/city/parametric/<bl
 models, never from Street View). Without --street the ground floors are plain. Nothing in the game is changed.
 
 usage: .venv-city/bin/python tools/city/prototypes/fit_parametric.py <block> --out DIR [--spec FILE] [--mode fitted|old-templates|pilot] [--street]
-  --street       keep the game's finished street storey (assets/city/blocks) and build only what stands above it, without the walls that hide
-                 its shops, and put "TODO: ..." panels where shops, name boards, signs, ads, doors and awnings are marked (street_level.py)
+  --street       build the street storey from templates too (template_storey): straight walls, pillars, overhangs and canopies on the outlines of
+                 the game's finished street storey (assets/city/blocks), without the walls that hide its shops and without the survey's lumps, and put "TODO: ..." panels where shops, name boards, signs, ads, doors and awnings are marked (street_level.py)
   fitted         storeys follow the survey, with the added templates
   old-templates  the same shape, but only the pilot's own templates
   pilot          the pilot's generator as it is, fed with the same descriptions
@@ -753,6 +753,114 @@ def street_storey(block, rows):
     return top, own, M
 
 
+LONG, THIN = 2.6, 0.06                                                         # m, see template_storey
+
+
+def template_parts(g, top, joined):
+    """What of g, a difference between two outlines, is a part of its own: where the house above goes on in the same way (joined: it is there; else: it is
+    missing there too), and of the rest only pieces that are long enough. Judged apart, so that nothing small comes along on the edge of an overhang."""
+    out = []
+    for h, like_above in ((g.intersection(top), joined), (g.difference(top), not joined)):
+        for q in B.polys(opened(h, 0.1)):
+            e = np.diff(np.array(q.minimum_rotated_rectangle.exterior.coords)[:3], axis=0)
+            if like_above or float(np.hypot(*e.T).max()) >= LONG:
+                out.append(q)
+    return shapely.unary_union(out) if out else Polygon()
+
+
+def template_outlines(a):
+    """The outlines of one street storey, [(from, to, outline)], from the ground to well over the cut; None where the survey gives none."""
+    T, fp, cut, g, upper = a
+    ys = np.arange((float(g.min()) if len(g) else T[..., 1].min()) + 0.4, cut + 1.6, 0.1) + 0.013
+    cuts = [opened(section(T, y, fp), 0.08) for y in ys]
+    sound = [i for i, c in enumerate(cuts) if c.area > 0.35 * fp.area]
+    if cut - (g.max() if len(g) else T[..., 1].min()) < 2.3 or not sound or ys[sound[0]] > cut - 2:
+        if upper is None or cut - (g.max() if len(g) else T[..., 1].min()) < 2.3:
+            return None
+        cuts, sound = [upper] * len(ys), list(range(len(ys)))                  # the survey is too broken here to give an outline: the line of the floors above
+    i0 = sound[0]                                                          # lower down the hill is before it
+    low = [i for i in range(i0, len(ys)) if ys[i] < ys[i0] + 1.8 and cuts[i].area > 0.35 * fp.area][::2]
+    foot = min((cuts[i] for i in low), key=lambda c: sum(c.symmetric_difference(cuts[j]).area for j in low))
+    top = min((c for y, c in zip(ys, cuts) if y > cut + 0.3 and c.area > 0.35 * fp.area), key=lambda c: abs(c.area - cuts[-1].area), default=foot).simplify(0.06).buffer(0)
+    bs = []
+    for y, c in zip(ys[i0:], cuts[i0:]):
+        c = c if c.area > 0.35 * fp.area else bs[-1][2] if bs else foot
+        p = foot.union(template_parts(c.difference(foot), top, True)).difference(template_parts(foot.difference(c), top, False))
+        if bs and opened(p.symmetric_difference(bs[-1][3]), THIN).area < 0.25:
+            bs[-1][1] = y + 0.05
+        else:
+            bs.append([y - 0.05, y + 0.05, p, p])
+    bs = [q for q in bs if q[1] - q[0] > 0.15] or bs[:1]                   # a single cut between two shapes
+    for a, b in zip(bs, bs[1:]):
+        a[1] = b[0] = (a[1] + b[0]) / 2
+    bs[0][0] = min(ys[i0], float(g.min()) if len(g) else ys[i0]) - 0.6
+    bs[-1][1] = cut + 3.0                                                  # cut_below ends it
+    # one clean outline each; the lines of the wall are the same in all of them
+    base = shapely.set_precision(area(foot.simplify(0.06)), 0.005)
+    plans = [area(shapely.set_precision(area(base.union(template_parts(p.difference(base), top, True)).difference(template_parts(base.difference(p), top, False))), 0.005)) for *_, p, _ in bs]
+    plans = [opened(shapely.unary_union([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area > 1]) for q in B.polys(p)]), 0.05) for p in plans]
+    return [(q[0], q[1], p) for q, p in zip(bs, plans)]
+
+
+def template_storey(M, own, rows, level, gf, upper):
+    """The street storey built from templates: straight walls on clean outlines, never the survey's own triangles, so its lumps cannot come along.
+    There are four parts, each an upright extrusion with a flat top and underside:
+      wall and pillars   what stands on the ground (the outline most cuts between 0.4 and 2.2 m agree on)
+      overhang, recess   what belongs to the house above as well, however small
+      canopy, set-back   anything else only if it runs for LONG metres or more
+    A box, bracket, pillar head or bit of a board is none of these and is not built; signs and ads are models of their own.
+    level: {building: top of its street storey}. upper: {building: outline of the floors above}, taken where the cuts give none. A storey too low
+    for a template keeps the survey (returned as "kept").
+    Returns the owner list, {building: outline at the top of the storey}, {building: what was built} and the kept ones."""
+    A, mat, new, new_o, tops, made, kept = M.corners, M.mat, [], [], {}, {}, []
+    drop, ground = np.zeros(len(A), bool), M.names.index(street_level.GROUND)
+    jobs = []
+    for k, r in enumerate(rows):
+        bid, mine = r["id"], own == k
+        if bid not in level or bid in integrity.not_buildings():
+            continue
+        T, fp, cut = A[mine][..., :3].astype(float), shape(r["footprint_geometry"]).buffer(0), level[bid]
+        ring = np.array(fp.buffer(0.4).exterior.segmentize(2).coords) if fp.geom_type == "Polygon" else np.array(fp.convex_hull.buffer(0.4).exterior.segmentize(2).coords)
+        g = np.asarray(gf.height(ring[:, 0], ring[:, 1]), float)
+        g = g[np.isfinite(g)]
+        jobs.append((k, mine, (T, fp, cut, g, upper.get(bid))))
+    with multiprocessing.get_context("fork").Pool(6) as pool:
+        done = pool.map(template_outlines, [j[2] for j in jobs], chunksize=1)
+    for (k, mine, (_, _, cut, *_)), found in zip(jobs, done):
+        bid = rows[k]["id"]
+        if found is None:
+            kept.append(bid)
+            continue
+        bs, plans = [q[:2] for q in found], [q[2] for q in found]
+        like = A[mine & (mat == ground)]
+        like = like[np.linalg.norm(np.cross(like[:, 1, :3] - like[:, 0, :3], like[:, 2, :3] - like[:, 0, :3]), axis=1).argmax()]
+        walls = {}
+        for (y0, y1), p in zip(bs, plans):
+            for a, c, n, *_ in sides(p):
+                walls.setdefault((*a.round(3), *c.round(3)), []).append([y0, y1, n]) if not (q := walls.get((*a.round(3), *c.round(3)))) or abs(q[-1][1] - y0) > 1e-6 else q[-1].__setitem__(1, y1)
+        for key, L in walls.items():
+            a, c = np.array(key[:2]), np.array(key[2:])
+            w = float(np.hypot(*(c - a)))
+            for y0, y1, n in L:
+                new.append(street_level.square(like, [(v3(a, y0), (0, y0)), (v3(c, y0), (w, y0)), (v3(c, y1), (w, y1)), (v3(a, y1), (0, y1))], v3(n)))
+                new_o += [k, k]
+        for (_, y), p, q in [((0, bs[0][0]), Polygon(), plans[0]), *zip(bs, plans, plans[1:])]:              # the first: its floor, under the pavement
+            for g_, up in ((p.difference(q), 1.0), (q.difference(p), -1.0)):
+                for t in B.triangulate(shapely.set_precision(opened(g_, 0.01), 0.001)):
+                    x = np.array([like[0]] * 3)
+                    x[:, :3], x[:, 3:6], x[:, 6:8] = [(a, y, b) for a, b in t], (0, up, 0), t
+                    new.append((x if np.cross(x[1, :3] - x[0, :3], x[2, :3] - x[0, :3])[1] * up > 0 else x[::-1])[None])
+                    new_o.append(k)
+        drop |= mine
+        tops[bid] = next(p for (y0, y1, *_), p in zip(bs, plans) if y0 < cut <= y1)
+        made[bid] = [(round(y0 - bs[0][0] - 0.6, 1), round(p.area, 1), len(B.polys(p))) for (y0, *_), p in zip(bs, plans) if y0 < cut]
+    if new:
+        X = np.concatenate(new)
+        A, mat, own = np.concatenate([A[~drop], X]), np.r_[mat[~drop], np.full(len(X), ground)], np.r_[own[~drop], new_o]
+    M.corners, M.T, M.mat = A, A[..., :3], mat
+    return own, tops, made, kept
+
+
 def cut_below(block, M, own, rows, level):
     """[(material, positions, normals, uv, uv2, colour, index)] of the shells below level[id]; buildings without a level are left out."""
     lim = np.array([level.get(r["id"], -1e9) for r in rows])[own]
@@ -819,6 +927,11 @@ def build(block, spec, out, mode, street=False):
         own, cleared = street_level.clear_shop_walls(M, own, man["buildings"], block)
         print("walls in front of shops removed:", *cleared, sep="\n  ")
         own, flat_ = street_level.flat_fronts(M, own, man["buildings"], block, gf, level)
+        own, tops, made, kept = template_storey(M, own, man["buildings"], level, gf, {k: v[0][2] for k, v in fitted.items()})
+        print("street storey from templates [(from, m2, pieces)]:", *made.items(), sep="\n  ")
+        print("street storey as surveyed, too low for a template:", *kept)
+        own, bumps = street_level.clear_bumps(M, own, man["buildings"], block, level, kept)
+        print("small things taken off the walls:", *bumps, sep="\n  ")
         print("fronts made flat:", *({k: v for k, v in q.items() if k != "plan"} for q in flat_), sep="\n  ")
     mb = P.MeshBuilder(MATS)
     facts = []
@@ -848,7 +961,10 @@ def build(block, spec, out, mode, street=False):
         foot = b - 0.2 if raised else min(b, gmin) - 0.3
         bs[0] = (foot, bs[0][1], bs[0][2])
         cut = level.get(bid)
-        if cut is not None and raised or cut is not None and cut > bs[-1][1] - 1.5:
+        if cut is not None and bid in tops and not raised and cut > bs[-1][1] - 1.5:             # hardly more than one storey: the template ends just under its roof
+            low = [y1 for (_, y1, p), (*_, q) in zip(bs, bs[1:]) if q.area < 0.8 * p.area and y1 > b + 2.5]
+            cut = level[bid] = min([cut, *low, bs[-1][1]]) - 0.1
+        elif cut is not None and raised or cut is not None and cut > bs[-1][1] - 1.5:
             cut = level[bid] = None if raised else 1e9  # it stands on a podium: no street storey; or it is hardly more than one: the game's own
         if cut == 1e9:
             continue
@@ -904,8 +1020,8 @@ def build(block, spec, out, mode, street=False):
         # floors, ledges and roofs
         flat(mb, "V4Roof", bs[0][2], foot, rgb["roof"], up=False)
         if cut is not None:                             # where the street storey stands out a little beyond the wall above, it gets a top
-            lid = section(T, cut - 0.03, fp).difference(bs[0][2])
-            if level.get(bid) is not None:              # not over a front that street_level.flat_fronts has made flat
+            lid = (tops[bid] if bid in tops else section(T, cut - 0.03, fp)).difference(bs[0][2])
+            if bid not in tops and level.get(bid) is not None:              # not over a front that street_level.flat_fronts has made flat
                 lid = lid.difference(shapely.union_all([q["plan"] for q in flat_ if q["side"].startswith(bid)]))
             flat(mb, "V4Trim", opened(area(lid), 0.02), cut, rgb["ground"])
         trim = P.hex_to_rgb_lin(tiers[-1]["trim"])
@@ -979,10 +1095,10 @@ def build(block, spec, out, mode, street=False):
         parts = cut_below(block, M, own, man["buildings"], level)
         join(out / f"{block}.glb", parts + street_level.paving(block, flat_, gf, P.hex_to_rgb_lin), centre)
         T = integrity.read(out / f"{block}.glb", centre).T
-        panels, count = street_level.todo_panels(block, T, P.hex_to_rgb_lin, gf)
+        panels, count = street_level.todo_panels(block, T, P.hex_to_rgb_lin, gf, tops)
         join(out / f"{block}.glb", panels, centre)
         print("TODO panels:", count)
-        print("street storey of the game kept:", len(level), "buildings,", sum(len(q[-1]) // 3 for q in parts), "triangles")
+        print("street storey:", len(level), "buildings,", sum(len(q[-1]) // 3 for q in parts), "triangles")
     (out / f"{block}_facts.json").write_text(json.dumps({"block": block, "mode": mode, "buildings": facts}, indent=1))
     print(block, mode, mb.stats()["tris"], "triangles,", sum(len(f["bands"]) for f in facts), "storey bands")
 
@@ -1025,7 +1141,7 @@ if __name__ == "__main__":
     ap.add_argument("block")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--spec", type=Path)
-    ap.add_argument("--street", action="store_true", help="keep the game's finished street storey and build only what is above it")
+    ap.add_argument("--street", action="store_true", help="a street storey from templates on the outlines of the game's finished one, with TODO panels")
     ap.add_argument("--mode", choices=("fitted", "old-templates", "pilot"), default="fitted")
     a = ap.parse_args()
     sp = json.loads((a.spec or ROOT / f"tools/source/city/parametric/{a.block}.json").read_text())

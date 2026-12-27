@@ -1167,7 +1167,7 @@ def shop_fronts(block):
 
 def frames(block):
     """The street sides of a block, each as one sees it from the street: [{id, building, o (left end at pavement height), right, n, w, marks}].
-    shops: the frontage record's shops in the same frame, [(left, right, foot, id)].
+    shops: the frontage record's shops in the same frame, [(left, right, foot, id)]; gates: its stair and lobby doors.
     marks: what tools/source/city/marks/<block>.json says is on the front, [(kind, left, right, bottom, top)] in metres from o."""
     d, src = B.ROOT / "assets/city/frontage", B.ROOT / f"tools/source/city/marks/{block}.json"
     if not (d / f"{block}_frontage.json").exists() or not (d / f"{block}_sockets.json").exists():
@@ -1181,9 +1181,9 @@ def frames(block):
         right, w = np.cross(-n, UP), s["width"]
         turned = a @ right < 0                                                # the side is measured from its other end
         side = marks.get(s["socket_id"], {"marks": [], "pavement": 0})
-        blades = [(*((w - q["u"][1], w - q["u"][0]) if turned else q["u"]), *q["v"], *q["w"]) for b in mine for q in b.get("survey", []) if q["kind"] == "blade"]
-        shops = [(*((w - b["to"], w - b["from"]) if turned else (b["from"], b["to"])), b["ground"] - o[1], b["id"]) for b in mine if b["kind"] == "shop"]
-        out.append({"id": s["socket_id"], "shops": shops, "building": s["building"], "o": o + a * w if turned else o, "right": right, "n": n, "w": w, "blades": sorted(blades),
+        blades = [(*((w - q["u"][1], w - q["u"][0]) if turned else q["u"]), *q["v"], *q["w"]) for b in mine for q in b.get("survey", []) if q["kind"] == "blade" and not q.get("owner")]      # a shop's own signs are build_frontage.py's
+        shops, gates = ([(*((w - b["to"], w - b["from"]) if turned else (b["from"], b["to"])), b["ground"] - o[1], b["id"]) for b in mine if b["kind"] in kinds] for kinds in (("shop",), ("stair", "lobby")))
+        out.append({"id": s["socket_id"], "shops": shops, "gates": gates, "building": s["building"], "o": o + a * w if turned else o, "right": right, "n": n, "w": w, "blades": sorted(blades),
                     "marks": [(m["kind"], max(m["box"][0], 0.0), min(m["box"][1], w), m["box"][2] - side["pavement"], m["box"][3] - side["pavement"]) for m in side["marks"]]})
     return out
 

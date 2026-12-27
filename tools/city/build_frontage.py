@@ -5,11 +5,14 @@ usage: .venv-city/bin/python tools/city/build_frontage.py <block> [--out DIR]
 
 Reads   tools/source/city/frontage/<block>.json   (the census: bays along each socket's axis, never changed here)
         assets/city/frontage/<block>_sockets.json (where each street side is in the world)
-        assets/city/blocks/<block>.glb            (the shell, only to find how far each wall really stands out)
+        assets/city/blocks/<block>.glb            (the shell: how far each wall really stands out, and the signs the survey found)
+        assets/city/near/<block>.glb              (the walls the game shows from close by, where the block has them: used in place of the shell)
 Writes  <block>_shops.glb  fronts, awnings, doors, goods; one node per census bay (goods in their own node)
         <block>_signs.glb  fascia boards and blade signs
         <block>_shops_sheet.png / _shops_deep.png / _signs_sheet.png   texture sheets, beside the GLBs
         <block>_frontage.json   what was built and why (read by check_frontage.py)
+Every front, board, awning, hanging sign and heap of goods goes where there is room for it (settle, free_space.py): it cuts through nothing and nothing
+hides it. What fits nowhere is left out, with a note. overlaps.py tests the result.
 and adds "shops" and "signs" to the block's entry in assets/city/city_index.json.
 Same input, same output, byte for byte.
 
@@ -35,6 +38,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/city"))
+import free_space as FS  # noqa: E402
 import frontage_paint as P  # noqa: E402
 
 CENSUS = ROOT / "tools/source/city/frontage"
@@ -205,6 +209,12 @@ def shell_triangles(block, base=BLOCKS):
 
 def ray_hits(tris, origins, d):
     """Distance along d from each origin to the first triangle it meets (inf if none). Moeller-Trumbore."""
+    if len(tris) and len(origins):                         # nothing further off than 8 m matters to any caller
+        o = np.array(origins, float)
+        lo, hi = np.minimum(o.min(0), (o + 8 * np.asarray(d)).min(0)), np.maximum(o.max(0), (o + 8 * np.asarray(d)).max(0))
+        tris = tris[np.all((tris.min(1) <= hi) & (tris.max(1) >= lo), axis=1)]
+    if not len(tris):
+        return np.full(len(origins), np.inf)
     v0, v1, v2 = tris[:, 0], tris[:, 1], tris[:, 2]
     e1, e2 = v1 - v0, v2 - v0
     pv = np.cross(d, e2)
@@ -492,7 +502,8 @@ def plan(block):
     census = load_census(block, socks)
     shells = json.loads((FRONT / f"{block}_shells.json").read_text())
     centre = np.array(shells["center"], float)
-    tris = shell_triangles(block)
+    shell, near = shell_triangles(block), (ROOT / f"assets/city/near/{block}.glb")
+    tris = near_walls(near) if near.exists() else shell
     bays, used = [], {}
     for side_key in sorted(census["sides"]):
         side = census["sides"][side_key]
@@ -544,7 +555,7 @@ def plan(block):
     survey = []
     for sk, bs in sides.items():
         if len(tris):
-            survey += [dict(s, side=sk) for s in survey_boxes(tris, socks[sk], centre, bs)]
+            survey += [dict(s, side=sk) for s in survey_boxes(shell, socks[sk], centre, bs)]
     for b in bays:
         b["survey"] = [s for s in survey if s["bay"] == b["id"]]
         b["ac"] = [s for s in b["survey"] if s["kind"] == "ac"]
@@ -589,7 +600,269 @@ def plan(block):
     for sh in shops:
         if sh["same_as"]:
             sh["name"], sh["hours"] = ref[sh["same_as"]]["name"], ref[sh["same_as"]]["hours"]
+    settle(block, bays, tris, centre, near.exists())
     return census, bays, shops, counts, centre
+
+
+def near_walls(path):
+    import overlaps
+    return overlaps.walls(path)
+
+
+def signs_of_survey(b, bays):
+    """The projecting signs the survey found that belong to shop b, in b's own heights: [(from, to, bottom, top, out from, out to)].
+    The survey cuts one thick sign into slices; a block over 0.7 m thick is no sign but the end of a canopy or board."""
+    groups = []
+    for q in bays:
+        dy = q["y0"] - b["y0"]
+        for sv in sorted((s for s in q["survey"] if s["kind"] == "blade" and s["owner"] == b["id"]), key=lambda s: s["u"][0]):
+            c = [*sv["u"], sv["v"][0] + dy, sv["v"][1] + dy, *sv["w"]]
+            g = next((g for g in groups if c[0] - g[1] < 0.06 and abs(g[2] - c[2]) < 0.05 and abs(g[3] - c[3]) < 0.05), None)
+            if g:
+                g[1], g[5] = max(g[1], c[1]), max(g[5], c[5])
+            else:
+                groups.append(c)
+    return [g for g in groups if g[1] - g[0] <= 0.7 and g[3] - g[2] >= 0.5]
+
+
+def settle(block, bays, tris, centre, detailed):
+    """Finds each piece its place, the most important first: fronts and name boards, then hanging signs, awnings, goods. Every place that is tried is
+    tested against the building, the next blocks and all that is placed already (free_space.Space). Leaves in every bay
+      lay    from, to, w (the front's plane), dims, board (from, to, back, face), signs, awning, goods
+    detailed: the walls are those of assets/city/near, without the survey's boxes for signs; else a sign is art around such a box."""
+    own, others = FS.surroundings(block, lambda f: near_walls(f), centre)
+    todo = todo_triangles(block)
+    sp = FS.Space(np.concatenate([tris, others, todo]), np.r_[np.full(len(tris), -2), np.full(len(others), -1), np.full(len(todo), -3)])
+    boxed = [-4]                                            # what a front may cut through if there is no other way (see below)
+    if not detailed:                                        # art goes round the survey's boxes for signs and air conditioners: nothing else may stand there
+        for q in bays:
+            for sv in q["survey"]:
+                if sv["kind"] == "ac" or sv["kind"] == "blade" and sv["owner"]:
+                    sp.add(FS.box(q["fr"].p(0, 0, 0), q["fr"].a, q["fr"].n, (sv["u"][0] - 0.02, sv["u"][1] + 0.02), (sv["v"][0] - 0.02, sv["v"][1] + 0.02), (q["wp"] - 0.01, sv["w"][1] + 0.02)), -4)
+        lo, hi = (np.array([f(t.reshape(-1, 3), 0) for t in sp.new]).reshape(-1, 3) for f in (np.min, np.max))
+        k = np.zeros(len(sp.T), bool)
+        for a_, b_ in zip(lo, hi):                          # the box itself is under the art
+            k |= np.all((sp.T.min(1) > a_ - 0.03) & (sp.T.max(1) < b_ + 0.03), axis=1)
+        sp.tags = np.where(k, -4, sp.tags)
+
+    def fits(fr, parts, faces, own_tag, foot=None, hide=0.03, but=()):
+        """parts: boxes; faces: (from, to, bottom, top, out) that must be seen."""
+        for q in parts:
+            if len(sp.crosses(q, fr.a, fr.n, skip=(own_tag, *but), foot=foot)):
+                return False
+        return all(sp.hidden(fr.p(u0, v0, w), fr.a, fr.n, u1 - u0, v1 - v0, skip=(own_tag, GOODS_TAG, *but))[0] <= hide for u0, u1, v0, v1, w in faces)
+
+    def solid(fr, u0, u1, v0, v1, w0, w1):
+        return FS.box(fr.p(0, 0, 0), fr.a, fr.n, (u0, u1), (v0, v1), (w0, w1))
+    order = sorted(range(len(bays)), key=lambda i: (bays[i]["kind"] != "shop", i))
+    for i in order:
+        b, tag = bays[i], i + 1
+        fr, d, k = b["fr"], dims(b), b["kind"]
+        b["lay"] = lay = {"from": b["from"], "to": b["to"], "w": b["wp"], "dims": d, "lift": 0.0, "signs": [], "awning": None, "goods": None, "how": []}
+        det = b["census"].get("detail") if k == "wall" else None
+        if k == "wall" and not det:
+            continue
+        # Where the pavement lies higher than the record says, the front starts there and not under it.
+        low, _ = sp.view(fr.p(b["from"], 0.0, b["wp"] + 0.08), fr.a, fr.n, b["to"] - b["from"], 0.75, skip=())
+        rows = low.mean(0) > 0.5
+        lift = lay["lift"] = round(0.75 * (0.04 + 0.92 * (int(np.argmin(rows)) - 0.5) / (len(rows) - 1)), 2) if rows[:2].any() and not rows.all() and rows[1] else 0.0
+        lift = lay["lift"] = lift if lift > 0.05 else 0.0
+        if lift:
+            d = {k_: v_ + lift if k_ in ("ft", "fb", "hd") else v_ for k_, v_ in d.items()}
+            lay["dims"] = d
+            lay["how"].append(f"starts {lift:.2f} m higher, on the pavement")
+        foot = fr.y0 + lift
+        top = d["fb"] if k == "shop" else d["hd"] + 0.3 if "hd" in d else 2.2
+        # Between two pillars, or up to the wall of the house next door: the longest stretch that can be seen.
+        W = b["to"] - b["from"]
+        run = sp.open_run(fr.p(b["from"], 0.4, b["wp"] + 0.08), fr.a, fr.n, W, max(top, 2.2) - 0.5)
+        spans = [(b["from"], b["to"])]
+        if run and run[1] - run[0] < W - 0.05 and run[1] - run[0] >= min(1.0, 0.6 * W):
+            spans.append((b["from"] + run[0], b["from"] + run[1]))
+        least = min(0.9 if k != "shop" else 1.2, 0.5 * W)
+        best = None
+        for but, (s0, s1) in [((), x) for x in spans[::-1]] + ([(boxed, x) for x in spans[::-1]] if not detailed else []):
+            if but and best:
+                break
+            for cut in ((0, 0), (0.05, 0.05), (0.15, 0), (0, 0.15), (0.15, 0.15), (0.3, 0), (0, 0.3), (0.3, 0.3), (0.5, 0), (0, 0.5), (0.5, 0.5), (0.8, 0), (0, 0.8), (1.2, 0), (0, 1.2)):
+                u0, u1 = s0 + cut[0], s1 - cut[1]
+                if u1 - u0 < least:
+                    continue
+                for out in (0, 0.04, 0.08, 0.12, 0.18, 0.25, 0.35, 0.5, 0.7):
+                    w = b["wp"] + out
+                    if b["kerb"] - w < 0.6 and out > 0.12:
+                        break
+                    got = try_front(b, d, fr, u0, u1, w, solid, lambda *x, but=but: fits(*x, but=but), tag, foot)
+                    if got and but:
+                        got["over"] = True
+                    if got:
+                        # what it costs: width that is lost, distance from the wall, height of the board that is lost, a board that hangs lower
+                        cost = (W - (u1 - u0)) + 1.5 * out + 2 * got["lost"]
+                        if best is None or cost < best[0] - 1e-9:
+                            best = (cost, u0, u1, w, got)
+                        break
+                if best and best[0] <= cut[0] + cut[1] + W - (s1 - s0) + 1e-9:
+                    break
+        if best is None:
+            lay["left_out"] = True
+            lay["how"].append("left out: no place where it neither cuts through something nor is hidden")
+            continue
+        _, u0, u1, w, got = best
+        lay.update({"from": round(u0, 3), "to": round(u1, 3), "w": round(w, 3), "dims": got["dims"], "board": got["board"]})
+        if got.get("over"):
+            lay["how"].append("a sign the survey found is part of the wall here and stands in the shop: it goes when the block gets detailed walls (build_near.py)")
+        if u0 > b["from"] + 0.01 or u1 < b["to"] - 0.01:
+            lay["how"].append(f"{u1 - u0:.2f} m of the bay's {W:.2f} m wide: something stands before or in the rest")
+        if w > b["wp"] + 0.01:
+            lay["how"].append(f"stands {w - b['wp']:.2f} m out, in front of what the wall has there")
+        for q in got["parts"]:
+            sp.add(q, tag)
+    shown = []                                              # the faces of the hanging signs: what comes later may not hide them
+    for i in order:                                         # hanging signs, once all fronts and boards have their place
+        b, tag = bays[i], i + 1
+        if b["kind"] != "shop" or b["lay"].get("left_out"):
+            continue
+        fr, lay = b["fr"], b["lay"]
+        d, bd = lay["dims"], lay["board"]
+        want = [(q, True) for q in signs_of_survey(b, bays)] if detailed else []
+        bl = b["census"].get("blade")
+        if bl and not b["svb"]:
+            top = max(min(b["H"] - 0.05, 4.2), 3.65)
+            want.append(((bl["at"] - 0.06, bl["at"] + 0.06, top - 1.25, top, b["wp"] + 0.3, b["wp"] + 0.9), False))
+        for (p, q, v0, v1, w0, w1), surveyed in want:
+            t, h, reach = min(max(q - p, 0.1), 0.3) / 2, min(v1 - v0, 2.0), min(max(w1 - w0, 0.45), 1.0)
+            at, found = (p + q) / 2, None
+            edge = [lay["from"] - t - 0.03, lay["to"] + t + 0.03, lay["from"] + t + 0.02, lay["to"] - t - 0.02]
+            v0 = max(v0, 2.35)                              # over people's heads
+            spots = [(at, v0)] if not lay["from"] + 0.35 < at < lay["to"] - 0.35 or v0 > d["ft"] else []      # not in the middle of a shop
+            spots += [(u, v) for v in dict.fromkeys((v0, d["ft"] + 0.05, d["ft"] + 0.3, d["ft"] + 0.7)) if v >= 2.4 for u in sorted(edge, key=lambda e: abs(e - at))]
+            spots += [(at, d["ft"] + 0.05), (at, d["ft"] + 0.3)]
+            for u, v, h, reach in [(*q, h * k_, max(0.4, reach * k_)) for k_ in (1.0, 0.7, 0.5) for q in spots if abs(q[0] - at) < 3 and h * k_ >= 0.5]:
+                hit = ray_hits(tris, [fr.p(u, v + f * h, 3.0) for f in (0.1, 0.5, 0.9)], -np.array(fr.n))
+                wall = 3.0 - hit.min() if np.isfinite(hit).any() else None
+                if wall is None or wall > 1.6:
+                    continue
+                for a in (wall + 0.1, max(wall, bd["face"]) + 0.08):
+                    e = min(a + reach, b["kerb"] - KERB_GAP)
+                    if e - a < 0.4:
+                        continue
+                    body = solid(fr, u - t, u + t, v, v + h, a, e)
+                    if len(sp.crosses(body, fr.a, fr.n)):
+                        continue
+                    both = [(fr.p(u + s * t, v, a if np.cross(-(s * fr.a), FS.UP) @ fr.n > 0 else e), np.cross(-(s * fr.a), FS.UP), s * fr.a, e - a, h) for s in (1, -1)]
+                    if any(sp.hidden(o_ - r_ * 0.04 - n_ * 0.015, r_, n_, w_ + 0.08, h_, ahead=0.65)[0] > 0.03 for o_, r_, n_, w_, h_ in both):      # and 4 cm round it; a wall flush with it counts
+                        continue
+                    n0 = len(sp.new)
+                    sp.add(body, 1000 + tag)
+                    if any(sp.hidden(fr.p(x["lay"]["board"]["from"], x["lay"]["dims"]["fb"], x["lay"]["board"]["face"]), x["fr"].a, x["fr"].n, x["lay"]["board"]["to"] - x["lay"]["board"]["from"], x["lay"]["dims"]["h"], skip=GOODS_TAG)[0] > 0.05
+                           for x in bays if x["kind"] == "shop" and x["side_key"] == b["side_key"] and not x["lay"].get("left_out") and x["lay"]["from"] - 0.3 < u < x["lay"]["to"] + 0.3):
+                        del sp.new[n0:], sp.new_tags[n0:]
+                        continue
+                    found = {"at": round(u, 3), "thick": round(2 * t, 3), "v": [round(v, 3), round(v + h, 3)], "w": [round(a, 3), round(e, 3)], "wall": round(wall, 3), "surveyed": surveyed}
+                    break
+                if found:
+                    break
+            if found:
+                if abs(found["at"] - at) > 0.05 or abs(found["v"][0] - v0) > 0.05:
+                    lay["how"].append(f"hanging sign moved {found['at'] - at:+.2f} m along and {found['v'][0] - v0:+.2f} m up, to where there is room")
+                lay["signs"].append(found)
+                shown += both
+            else:
+                lay["how"].append("hanging sign left out: no room for it")
+    for i in order:
+        b, tag = bays[i], i + 1
+        aw = b["census"].get("awning")
+        if b["kind"] != "shop" or b["lay"].get("left_out") or not aw:
+            continue
+        fr, lay = b["fr"], b["lay"]
+        d, base = lay["dims"], lay["board"]["back"] if b["canopy"] else lay["w"]
+        room = b["kerb"] - base - KERB_GAP
+        for depth in (1.0, 0.8, 0.6, 0.45, 0.3):
+            depth = min(aw["depth"], MAX_PROJ if not b["canopy"] else MAX_PROJ + 0.5, room) * depth
+            if depth < 0.3:
+                break
+            for up in (0.0, 0.1, 0.2, 0.35):
+                for rise in (0.35, 0.22):
+                    for cut in (0.0, 0.05, 0.2):
+                        lo = d["ft"] + 0.25 + up                        # its valance hangs 0.22 m and ends above the board
+                        u0, u1 = lay["from"] + cut, lay["to"] - cut
+                        m = Mesh()
+                        build_awning(m, fr, u0, u1, base, depth, lo + rise, lo, aw["colour"], None)
+                        if lay["awning"] or len(sp.crosses(np.array(m.p).reshape(-1, 3, 3), fr.a, fr.n)):
+                            continue
+                        n0 = len(sp.new)
+                        sp.add(np.array(m.p).reshape(-1, 3, 3), 2000 + tag)
+                        if any(sp.hidden(*face, ahead=0.6)[0] > 0.05 for face in shown):
+                            del sp.new[n0:], sp.new_tags[n0:]
+                            continue
+                        lay["awning"] = {"from": u0, "to": u1, "w": base, "depth": depth, "hi": lo + rise, "lo": lo}
+        if not lay["awning"]:
+            lay["how"].append("awning left out: no room for it")
+    for i in order:
+        b, tag = bays[i], i + 1
+        if b["kind"] == "shop" and not b["lay"].get("left_out") and b["census"].get("goods"):
+            fr, lay = b["fr"], b["lay"]
+            wa = lay["w"] + 0.14
+            for depth in (0.75, 0.6, 0.5, 0.4):
+                if depth <= b["kerb"] - GOODS_CLEAR - wa and not len(sp.crosses(solid(fr, lay["from"] + 0.05, lay["to"] - 0.05, 0.05, 1.2, wa, wa + depth), fr.a, fr.n, foot=fr.y0)):
+                    lay["goods"] = depth
+                    sp.add(solid(fr, lay["from"] + 0.05, lay["to"] - 0.05, 0.05, 1.2, wa, wa + depth), GOODS_TAG)
+                    break
+
+
+GOODS_TAG = 9000
+
+
+def todo_triangles(block):
+    """The "TODO: ..." panels the block's detailed walls carry: they hold their place."""
+    import overlaps
+    f = ROOT / f"assets/city/near/{block}.glb"
+    T = overlaps.level(f).get("TodoMark") if f.exists() else None
+    return T[0].reshape(-1, 3, 3) if T is not None else np.zeros((0, 3, 3))
+
+
+def try_front(b, d, fr, u0, u1, w, solid, fits, tag, foot):
+    """A front (and a shop's name board over it) between u0 and u1 on the plane w: {parts, dims, board, lost}, or None if it does not fit there."""
+    k, z = b["kind"], b["lay"]["lift"]
+    if k != "shop":
+        W = u1 - u0
+        if k == "wall":
+            pw, v0, h = detail_size(b, W)
+            p = u0 + (W - pw) / 2
+            parts, face, foot = [solid(fr, p - 0.08, p + pw + 0.08, v0 - 0.08, v0 + h + 0.08, w, w + PANEL)], (p, p + pw, v0, v0 + h, w + PANEL + 0.005), None
+        else:
+            parts, face = [solid(fr, u0, u1, z, d["hd"] + 0.3, w, w + 0.1)], (u0 + PIER, u1 - PIER, z + 0.12, d["hd"], w + 0.102)
+        return {"parts": parts, "dims": d, "board": None, "lost": 0.0} if fits(fr, parts, [face], tag, foot) else None
+    cn, kerb = b["canopy"], b["kerb"]
+    for drop, cut in ((0, 1), (0.1, 1), (0, 0.85), (0.2, 1), (0.1, 0.85), (0.3, 0.85), (0, 0.7), (0.2, 0.7), (0.4, 0.7), (0.6, 0.7), (0.3, 0.55), (0.6, 0.55), (0.9, 0.55)):
+        h = max(0.45, d["h"] * cut)
+        ft = d["ft"] - drop
+        fb = ft - h
+        if fb < z + 2.1:
+            continue
+        depth = min(FASCIA_DEPTH, max(0.06, kerb - w - (0.5 if fb < 2.3 else KERB_GAP)))
+        ways = [(w, max(w + depth, d.get("front", 0)))]
+        if cn and cn["w"] > w:
+            ways.insert(0, (cn["w"], cn["w"] + 0.05))
+        ways += [(w, w + x) for x in (0.12, 0.35, 0.5, 0.7) if x < kerb - w - KERB_GAP]
+        front = solid(fr, u0, u1, z, fb, w, w + PANEL + 0.03)
+        for back, face in ways:
+            if fb < 2.3 and face - w > MAX_PROJ:                            # nothing at head height stands out over a metre
+                continue
+            parts = [front, solid(fr, u0, u1, fb, ft, back, face)]
+            if fits(fr, parts, [(u0 + PIER, u1 - PIER, z + PLINTH, fb, w + PANEL + 0.032), (u0, u1, fb, ft, face)], tag, foot):
+                return {"parts": parts, "dims": {**d, "ft": round(ft, 3), "fb": round(fb, 3), "h": round(h, 3)}, "board": {"from": u0, "to": u1, "back": round(back, 3), "face": round(face, 3)}, "lost": (d["h"] - h) + 0.3 * drop}
+    return None
+
+
+def detail_size(b, W):
+    """(width, foot, height) of what hangs on a plain wall."""
+    det = b["census"]["detail"]
+    if det == "cash_machine":
+        return min(0.8, W - 0.3), 0.25, 1.65
+    if det == "stone_plaque":
+        return min(1.4, W - 0.4), 1.25, 0.9
+    return W - 0.4, 0.5, min(2.4, max(1.2, b["H"] - 1.4))
 
 
 def beam_in_front(b, tris):
@@ -781,17 +1054,20 @@ def build_awning(m, fr, u0, u1, wp, depth, v0, v1, colour, stripe):
 
 def build(block: str, out_dir: Path):
     census, bays, shops, style_counts, centre = plan(block)
+    detailed = (ROOT / f"assets/city/near/{block}.glb").exists()
     # --- decide dimensions and paint every tile -------------------------------------------------------------
     tiles_f = {}     # key -> dict(open, closed, back, mid, w, h, pad)
     tiles_s = {}
     for b in bays:
-        d = dims(b)
-        b["dims"] = d
+        lay = b["lay"]
+        d = b["dims"] = lay["dims"]
         k = b["kind"]
         c = b["census"]
-        W = b["to"] - b["from"]
+        W = lay["to"] - lay["from"]
+        if lay.get("left_out"):
+            continue
         if k == "shop":
-            Wp, Hp = W - 2 * PIER, d["fb"] - PLINTH
+            Wp, Hp = W - 2 * PIER, d["fb"] - PLINTH - lay["lift"]
             o, back, mid = P.paint_open(b["trade"], b["style"], Wp, Hp, hsh(b["id"], "open"))
             cl = P.paint_closed(b["trade"], Wp, Hp, hsh(b["id"], "closed"), gag=b["gag"], grille=b["grille"])
             tiles_f[b["id"]] = {"open": o, "closed": cl, "back": back, "mid": mid, "pw": Wp, "ph": Hp}
@@ -800,26 +1076,23 @@ def build(block: str, out_dir: Path):
             font = P.FONT_FOR.get(b["trade"], "heiti")
             tag = P.TRADES[b["trade"]]["tag"]
             tiles_s[b["id"] + "_fascia"] = {"im": P.paint_fascia(zh, en, sg["board"], sg["text"], W, d["h"], font, tag, free=board_free(b, d, W)), "kind": "fascia"}
-            bl = c.get("blade")
-            if bl and not b["svb"]:   # a surveyed projecting sign in this shop's bay replaces the blade read from photos
-                tiles_s[b["id"] + "_blade"] = {"im": P.paint_blade(zh, bl["board"], bl["text"], 0.5, 1.25, "heiti"), "kind": "blade"}
+            bl = c.get("blade") or sg
+            for j, q in enumerate(lay["signs"]):
+                tiles_s[f"{b['id']}_blade{j}"] = {"im": P.paint_blade(zh, bl["board"], bl["text"], q["w"][1] - q["w"][0], q["v"][1] - q["v"][0], font if q["surveyed"] else "heiti"), "kind": "blade", "board": bl["board"]}
         elif k in ("stair", "lobby", "garage"):
-            Wp, Hp = W - 2 * PIER, d["hd"] - 0.12
+            Wp, Hp = W - 2 * PIER, d["hd"] - 0.12 - lay["lift"]
             tiles_f[b["id"]] = {"open": P.paint_gate(k, Wp, Hp, hsh(b["id"], k)), "closed": None, "back": None, "mid": None, "pw": Wp, "ph": Hp}
         elif k == "wall" and c.get("detail"):
             det = c["detail"]
-            if det == "cash_machine":
-                Wp, Hp = min(0.8, W - 0.3), 1.65
-            elif det == "stone_plaque":
-                Wp, Hp = min(1.4, W - 0.4), 0.9
-            else:
-                Wp, Hp = W - 0.4, min(2.4, max(1.2, b["H"] - 1.4))
+            Wp, _, Hp = detail_size(b, W)
             board = (c.get("sign") or {}).get("board")
             tiles_f[b["id"]] = {"open": P.paint_detail(det, Wp, Hp, hsh(b["id"], det), board, c.get("name")), "closed": None, "back": None, "mid": None, "pw": Wp, "ph": Hp}
     by_id = {b["id"]: b for b in bays}
     for b in bays:
         for j, sv in enumerate(b["survey"]):
             wd, hd = sv["w"][1] - sv["w"][0] + 0.02, sv["size_m"][1] + 0.04
+            if detailed:                                                       # no such boxes on these walls: settle has given the signs their place
+                continue
             if sv["kind"] == "blade" and sv["owner"]:
                 ow = by_id[sv["owner"]]
                 bl = ow["census"].get("blade")
@@ -904,25 +1177,32 @@ def build(block: str, out_dir: Path):
     records = []
     for b in bays:
         fr, k, c, d = b["fr"], b["kind"], b["census"], b["dims"]
-        u0, u1, wp = b["from"], b["to"], b["wp"]
+        lay = b["lay"]
+        u0, u1, wp = lay["from"], lay["to"], lay["w"]
         W = u1 - u0
-        rec = {"id": b["id"], "side": b["side_key"], "index": b["idx"], "kind": k, "from": u0, "to": u1, "wall_offset": wp, "ground": round(b["y0"], 3),
-               "kerb": b["kerb"], "notes": list(b["notes"]), "nodes": {}}
+        rec = {"id": b["id"], "side": b["side_key"], "index": b["idx"], "kind": k, "from": b["from"], "to": b["to"], "wall_offset": wp, "ground": round(b["y0"], 3),
+               "kerb": b["kerb"], "notes": list(b["notes"]) + lay["how"], "nodes": {}}
+        if lay.get("left_out"):
+            rec["left_out"] = True
+        if lay["lift"]:
+            rec["lift"] = lay["lift"]
+        if (u0, u1) != (b["from"], b["to"]):
+            rec["built"] = [u0, u1]
         stone = rgba(STONE[hsh(b["id"], "stone") % 3])
         frame_col = rgba(FRAME[hsh(b["id"], "frame") % 3])
         shop_mesh, goods_mesh, sign_mesh = {}, {}, {}
         sm = shop_mesh.setdefault("ShopProp", Mesh())
         kerb_room = b["kerb"] - wp
-        if k in ("shop", "stair", "lobby", "garage") or (k == "wall" and c.get("detail")):
+        if not lay.get("left_out") and (k in ("shop", "stair", "lobby", "garage") or (k == "wall" and c.get("detail"))):
             t = tiles_f[b["id"]]
             ox, oy, cx = place[b["id"]]
             pw, ph = t["pw"], t["ph"]
             tw, th = t["open"].size
             if k == "shop":
-                v0, v1 = PLINTH, d["fb"]
-                abox(sm, fr, u0, u1, -0.12, PLINTH, wp, wp + PANEL + 0.03, frame_col)
+                v0, v1 = lay["lift"] + PLINTH, d["fb"]
+                abox(sm, fr, u0, u1, lay["lift"] - 0.12, v0, wp, wp + PANEL + 0.03, frame_col)
                 for pu in ((u0, u0 + PIER), (u1 - PIER, u1)):
-                    abox(sm, fr, pu[0], pu[1], PLINTH, d["fb"], wp, wp + PANEL + 0.03, frame_col, skip_bottom=False)
+                    abox(sm, fr, pu[0], pu[1], v0, d["fb"], wp, wp + PANEL + 0.03, frame_col, skip_bottom=False)
                 pu0, pu1 = u0 + PIER, u1 - PIER
                 rec.update({"trade": b["trade"], "style": b["style"], "same_as": b["same_as"], "name_zh": b["name"][0], "name_en": b["name"][1], "hours": b["hours"],
                             "gag": b["gag"], "shutter_census": bool(c.get("shutter")), "sign_invented": b["sign"]["invented"]})
@@ -937,11 +1217,11 @@ def build(block: str, out_dir: Path):
                     abox(sm, fr, pu0 - 0.04, pu1 + 0.04, v0 - 0.04, v1 + 0.04, wp, wp + 0.03, frame_col if c["detail"] == "poster" else stone)
                 rec["detail"] = c["detail"]
             else:
-                v0, v1 = 0.12, d["hd"]
+                v0, v1 = lay["lift"] + 0.12, d["hd"]
                 step = min(0.25, max(0.04, kerb_room - 0.5))
-                abox(sm, fr, u0, u1, 0, 0.12, wp, wp + step, stone)                        # a step
+                abox(sm, fr, u0, u1, v0 - 0.12, v0, wp, wp + step, stone)                        # a step
                 for pu in ((u0, u0 + PIER), (u1 - PIER, u1)):
-                    abox(sm, fr, pu[0], pu[1], 0.12, v1 + 0.3, wp, wp + 0.1, stone)
+                    abox(sm, fr, pu[0], pu[1], v0, v1 + 0.3, wp, wp + 0.1, stone)
                 abox(sm, fr, u0 + PIER, u1 - PIER, v1, v1 + 0.3, wp, wp + 0.1, stone)    # lintel
                 pu0, pu1 = u0 + PIER, u1 - PIER
             if k != "wall":
@@ -968,26 +1248,14 @@ def build(block: str, out_dir: Path):
                 abox(sm, fr, u0 + 0.35, u0 + 0.5, 0.0, 1.15, wp + 0.33, wp + 0.45, rgba("#3a3e44"))
                 rec["notes"].append("barrier arm drawn lowered")
             # awning
-            aw = c.get("awning")
-            if k == "shop" and aw:
-                cn = b["canopy"]
-                base = cn["w"] if cn else wp
-                depth = min(aw["depth"], MAX_PROJ if not cn else MAX_PROJ + 0.5, kerb_room - KERB_GAP - (base - wp))
-                if d.get("moved") == "under the beam in front":
-                    rec["notes"].append("awning omitted: a surveyed beam or overhang already covers the shop")
-                elif depth < 0.3:
-                    rec["notes"].append(f"awning omitted: only {kerb_room:.2f} m to the kerb")
-                else:
-                    v_hi = (cn["v1"] + 0.5) if cn else max(d["ft"] + 0.42, min(d["ft"] + 0.75, b["H"]))
-                    v_lo = (cn["v1"] if cn else d["ft"]) + 0.12
-                    build_awning(sm, fr, u0, u1, base, depth, v_hi, v_lo, aw["colour"], aw.get("stripe"))
-                    rec["awning_depth"] = round(depth, 3)
-                    if cn:
-                        rec["notes"].append("awning sits on top of the surveyed canopy")
+            aw = lay["awning"]
+            if aw:
+                build_awning(sm, fr, aw["from"], aw["to"], aw["w"], aw["depth"], aw["hi"], aw["lo"], c["awning"]["colour"], c["awning"].get("stripe"))
+                rec["awning_depth"] = round(aw["depth"], 3)
             nodes_f.append((f"{b['id']}_{k}", shop_mesh, {"bay": b["id"], "kind": k}))
             rec["nodes"]["front"] = f"{b['id']}_{k}"
         # sign layer
-        if k == "shop":
+        if k == "shop" and not lay.get("left_out"):
             sg = b["sign"]
             sm2 = sign_mesh.setdefault("ShopSign", Mesh())
             x, y, tw_, th_ = splace[b["id"] + "_fascia"]
@@ -996,53 +1264,29 @@ def build(block: str, out_dir: Path):
             ub, vb = (x + tw_) / SHEET_W, (y + th_) / SSH
             sx, sy = splace["solid" + sg["board"]][:2]
             su, sv = sx / SHEET_W, sy / SSH
-            # a board that hangs below 2.3 m keeps 0.5 m from the kerb, like everything else at head height
-            fd = min(FASCIA_DEPTH, max(0.06, kerb_room - (0.5 if fa < 2.3 else KERB_GAP)))
-            if kerb_room - KERB_GAP < 0.06:
-                rec['notes'].append(f'fascia kept to 6 cm: only {kerb_room:.2f} m from the wall to the kerb')
-            rec['fascia_depth'] = round(fd, 3)
-            wf, wb = wp + fd, wp
-            if d.get("front"):
-                wf = max(wf, d["front"])
-                rec["notes"].append(f"fascia stands in front of a surveyed air conditioner (to w {d['front']:.2f} m)")
-            if d.get("moved") == "under":
-                rec["notes"].append("fascia moved under a surveyed air conditioner")
+            wb, wf = lay["board"]["back"], lay["board"]["face"]
+            rec["fascia_depth"] = round(wf - wp, 3)
             if b["canopy"]:
-                wb, wf = b["canopy"]["w"], b["canopy"]["w"] + 0.05
-                fd = wf - wp
-                rec["fascia_depth"] = round(fd, 3)
-                rec["notes"].append(f"fascia mounted on the surveyed canopy face ({b['canopy']['w']:.2f} m from the wall, v {b['canopy']['v0']:.2f} to {b['canopy']['v1']:.2f}); "
-                                    f"board cut to {d['h']:.2f} m; kerb room {kerb_room:.2f} m")
                 rec["canopy"] = b["canopy"]
+                if wb > wp + 0.01:
+                    rec["notes"].append(f"name board on the canopy's front, {wb - wp:.2f} m from the wall")
             quad(sm2, [fr.p(u0, fa, wf), fr.p(u1, fa, wf), fr.p(u1, fb_, wf), fr.p(u0, fb_, wf)], [(ua, vb), (ub, vb), (ub, va), (ua, va)], (0, 0), np.ones(4))
             solid = [(su, sv)] * 4
             quad(sm2, [fr.p(u0, fb_, wf), fr.p(u1, fb_, wf), fr.p(u1, fb_, wb), fr.p(u0, fb_, wb)], solid, (0, 0), np.ones(4))
             quad(sm2, [fr.p(u0, fa, wb), fr.p(u1, fa, wb), fr.p(u1, fa, wf), fr.p(u0, fa, wf)], solid, (0, 0), np.ones(4))
             quad(sm2, [fr.p(u0, fa, wb), fr.p(u0, fa, wf), fr.p(u0, fb_, wf), fr.p(u0, fb_, wb)], solid, (0, 0), np.ones(4))
             quad(sm2, [fr.p(u1, fa, wf), fr.p(u1, fa, wb), fr.p(u1, fb_, wb), fr.p(u1, fb_, wf)], solid, (0, 0), np.ones(4))
-            rec["fascia"] = {"u": [u0, u1], "v": [round(fa, 3), round(fb_, 3)], "w": round(wf, 3), "tile_px": [tw_, th_], "px_per_m": round(tw_ / W, 1),
+            rec["fascia"] = {"u": [u0, u1], "v": [round(fa, 3), round(fb_, 3)], "w": round(wf, 3), "back": round(wb, 3), "tile_px": [tw_, th_], "px_per_m": round(tw_ / W, 1),
                              "board": sg["board"], "text": sg["text"]}
-            bl = c.get("blade")
-            if bl and b["svb"]:
-                rec["notes"].append("census blade sign replaced by %d surveyed projecting sign(s)" % len(b["svb"]))
-            if bl and not b["svb"]:
-                x, y, tw2, th2 = splace[b["id"] + "_blade"]
-                cn = b["canopy"]
-                wa_ = (cn["w"] + 0.08) if cn else wp + 0.3
-                P_ = min(0.6, kerb_room - KERB_GAP - (wa_ - wp))
-                if P_ < 0.3 or (kerb_room < 0.9 and not cn):
-                    rec["notes"].append(f"blade sign omitted: only {kerb_room:.2f} m to the kerb")
-                else:
-                    top = min(b["H"] - 0.05, 4.2)
-                    bot = top - 1.25
-                    if bot < 2.4:
-                        bot, top = 2.4, 3.65
+            rec["blades"] = []
+            for j, q in enumerate(lay["signs"]):
+                if True:
+                    x, y, tw2, th2 = splace[f"{b['id']}_blade{j}"]
+                    (bot, top), (wa_, wb_), at, th_ = q["v"], q["w"], q["at"], q["thick"] / 2
                     ua, va = x / SHEET_W, y / SSH
                     ub, vb = (x + tw2) / SHEET_W, (y + th2) / SSH
-                    sx, sy = splace["solid" + bl["board"]][:2]
+                    sx, sy = splace["solid" + tiles_s[f"{b['id']}_blade{j}"]["board"]][:2]
                     solid = [(sx / SHEET_W, sy / SSH)] * 4
-                    at, th_ = bl["at"], 0.06
-                    wb_ = wa_ + P_
                     # the face whose normal is +axis reads with u toward the wall; the other with u away from it
                     quad(sm2, [fr.p(at + th_, bot, wb_), fr.p(at + th_, bot, wa_), fr.p(at + th_, top, wa_), fr.p(at + th_, top, wb_)],
                          [(ua, vb), (ub, vb), (ub, va), (ua, va)], (0, 0), np.ones(4))
@@ -1053,9 +1297,9 @@ def build(block: str, out_dir: Path):
                     quad(sm2, [fr.p(at + th_, bot, wb_), fr.p(at - th_, bot, wb_), fr.p(at - th_, top, wb_), fr.p(at + th_, top, wb_)], solid, (0, 0), np.ones(4))
                     quad(sm2, [fr.p(at - th_, bot, wa_), fr.p(at + th_, bot, wa_), fr.p(at + th_, top, wa_), fr.p(at - th_, top, wa_)], solid, (0, 0), np.ones(4))
                     br = sm2   # bracket: a thin bar from the wall to the board, same solid colour
-                    quad(br, [fr.p(at - 0.015, top - 0.08, wp), fr.p(at + 0.015, top - 0.08, wp), fr.p(at + 0.015, top - 0.08, wa_), fr.p(at - 0.015, top - 0.08, wa_)], solid, (0, 0), np.ones(4))
-                    quad(br, [fr.p(at - 0.015, top - 0.05, wa_), fr.p(at + 0.015, top - 0.05, wa_), fr.p(at + 0.015, top - 0.05, wp), fr.p(at - 0.015, top - 0.05, wp)], solid, (0, 0), np.ones(4))
-                    rec["blade"] = {"at": at, "v": [round(bot, 3), round(top, 3)], "w": [round(wa_, 3), round(wb_, 3)], "tile_px": [tw2, th2]}
+                    quad(br, [fr.p(at - 0.015, top - 0.08, q["wall"]), fr.p(at + 0.015, top - 0.08, q["wall"]), fr.p(at + 0.015, top - 0.08, wa_), fr.p(at - 0.015, top - 0.08, wa_)], solid, (0, 0), np.ones(4))
+                    quad(br, [fr.p(at - 0.015, top - 0.05, wa_), fr.p(at + 0.015, top - 0.05, wa_), fr.p(at + 0.015, top - 0.05, q["wall"]), fr.p(at - 0.015, top - 0.05, q["wall"])], solid, (0, 0), np.ones(4))
+                    rec["blades"].append({"at": at, "thick": q["thick"], "wall": q["wall"], "v": [round(bot, 3), round(top, 3)], "w": [round(wa_, 3), round(wb_, 3)], "tile_px": [tw2, th2]})
             nodes_s.append((f"{b['id']}_sign", sign_mesh, {"bay": b["id"]}))
             rec["nodes"]["sign"] = f"{b['id']}_sign"
         # surveyed boxes in this bay: sign art over blades, casings over air conditioners
@@ -1085,11 +1329,11 @@ def build(block: str, out_dir: Path):
             rec["nodes"]["survey"] = f"{b['id']}_survey"
         # goods
         goods = c.get("goods") or []
-        if k == "shop" and goods:
+        if k == "shop" and goods and not lay.get("left_out"):
             wa = wp + 0.14
-            depth = min(0.75, b["kerb"] - GOODS_CLEAR - wa)
-            if depth < 0.4:
-                rec["notes"].append(f"goods {goods} left out: pavement would be under {GOODS_CLEAR} m wide ({b['kerb']:.2f} m to the kerb)")
+            depth = lay["goods"]
+            if depth is None:
+                rec["notes"].append(f"goods {goods} left out: no room, or the pavement would be under {GOODS_CLEAR} m wide ({b['kerb']:.2f} m to the kerb)")
             else:
                 slot = (W - 0.1) / len(goods)
                 budget = 260 - sum(mm.tris() for mm in shop_mesh.values()) - sum(mm.tris() for mm in sign_mesh.values()) - sum(mm.tris() for mm in survey_mesh.values())
@@ -1106,7 +1350,6 @@ def build(block: str, out_dir: Path):
                     rec["nodes"]["goods"] = f"{b['id']}_goods"
                     rec["goods"] = list(goods)
                     rec["goods_depth"] = round(depth, 3)
-        rec["tris"] = {n: sum(m.tris() for m in {**shop_mesh, **sign_mesh}.values()) for n in ("bay",)}
         rec["tris"] = {"front": sum(m.tris() for m in shop_mesh.values()), "sign": sum(m.tris() for m in sign_mesh.values()) + sum(m.tris() for m in survey_mesh.values()),
                        "goods": next((sum(m.tris() for m in nm[1].values()) for nm in nodes_g if nm[0] == f"{b['id']}_goods"), 0)}
         records.append(rec)
