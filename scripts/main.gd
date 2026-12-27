@@ -114,7 +114,7 @@ func _ready():
 	player.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	add_child(player)
 	player.reset_at(D.SPAWN_POSITION,D.SPAWN_HEADING)
-	player.apply_livery(Color("348b72") if premium_equipped else Color("c43d38"),capacity())
+	player.apply_livery(Color("348b72") if premium_equipped else Minibus.DESIGN_RED)
 	player.bumped.connect(_on_bump)
 	render.player_anchor = player
 	trams = AmbientTrams.new()
@@ -380,7 +380,7 @@ func start_race(roam := false):
 	race.active = false
 	player.set_physics_process(true)
 	player.reset_at(D.SPAWN_POSITION,D.SPAWN_HEADING)
-	player.apply_livery(Color("348b72") if premium_equipped else Color("c43d38"),capacity())
+	player.apply_livery(Color("348b72") if premium_equipped else Minibus.DESIGN_RED)
 	player.max_speed = (26.0 if premium_equipped else 23.0) + upgrades.engine*2
 	player.acceleration = 11.0+upgrades.engine*1.7
 	player.distance_driven = 0
@@ -677,7 +677,7 @@ func purchase(kind: String):
 			return
 		wallet -= cost
 		upgrades[kind] += 1
-	player.apply_livery(Color("348b72") if premium_equipped else Color("c43d38"),capacity())
+	player.apply_livery(Color("348b72") if premium_equipped else Minibus.DESIGN_RED)
 	play_sound("coin")
 	notify("GARAGE SORTED  •  Ready for another shift.",Color("a9df90"))
 	save_progress()

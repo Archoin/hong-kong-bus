@@ -264,7 +264,6 @@ def build_minibus(col, variant, mats):
     vb.box(roof_m, 0, pod_y, H_roof + pod_h * 0.36, pod_w, 0.54, pod_h, bevel=0.065, name="RoutePod")
     vb.box(mats["trim"], 0, pod_y + 0.265, H_roof + pod_h * 0.36, pod_w - 0.12, 0.04, pod_h - 0.08, bevel=0.01, name="RouteBezel")
     vb.decal(dest_m, (0, pod_y + 0.292, H_roof + pod_h * 0.36), "+Y", pod_w - 0.18, pod_h - 0.11, name="RouteSignFront")
-    vb.box(mats["white_roof"], 0, -0.85, H_roof + 0.08, W * 0.56, 1.72, 0.17, bevel=0.045, name="RoofAC")
 
     # 9. Flush Bumpers + Front Grille & Lamps
     fb_w, rb_w = hw_belt_f * 2.04, hw_belt_r * 2.02

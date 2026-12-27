@@ -11,20 +11,20 @@ var distance_driven := 0.0
 var visual: Node3D
 var bump_cooldown := 0.0
 var engine: AudioStreamPlayer
-var body_color := Color("c43d38")
+var body_color := DESIGN_RED
 var wheels: Array[Node3D] = []
 var controlled := true
 var door_open := false
 var door_slide := 0.0
 var sliding_door: Node3D
+var doorway: Node3D
 var brake_material: StandardMaterial3D
 var headlight_material: StandardMaterial3D
 var headlight_spot: SpotLight3D
-var route_plaque_mat: StandardMaterial3D
+var sign_mat: StandardMaterial3D
+var route_panel: Node3D
 var hull: CollisionShape3D
-var rear_label: Label3D
 var route_display: Label3D
-var side_labels: Array[Label3D] = []
 var front_wheel_pivots: Array[Node3D] = []
 var steering_angle := 0.0
 var lateral_accel := 0.0
@@ -41,6 +41,11 @@ var _was_moving := false
 var _last_braking := false
 
 const WHEELBASE := 3.8
+# M1 classic red-roof minibus (docs/VEHICLE_DESIGN_REVIEW.html), tools/vehicles/export_game_bus.py
+const MODEL := preload("res://assets/models/minibus_m1.glb")
+const DESIGN_RED := Color("bd1c24")
+const DESIGN_ROUTE := "中環 · 西營盤" # also painted on the model's destination sign
+const WHEEL_RADIUS := 0.365
 const SERVICE_BRAKE := 24.0
 const REVERSE_LIMIT := 8.0
 
@@ -54,66 +59,16 @@ func _ready():
 	max_slides = 6
 	var col := CollisionShape3D.new()
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(2.5,2.6,5.9)
+	shape.size = Vector3(2.2,2.6,6.9)
 	col.shape = shape
 	col.position.y = 1.32
 	add_child(col)
 	hull = col
-	visual = preload("res://assets/models/minibus.glb").instantiate()
+	visual = MODEL.instantiate()
 	add_child(visual)
 	_style(visual)
 	build_wheel_rig()
-	build_door_and_brakelights()
-	var plate := Label3D.new()
-	plate.text = "HK  1988"
-	plate.font_size = 34
-	plate.pixel_size = .006
-	plate.modulate = Color("172f3a")
-	plate.outline_size = 0
-	plate.position = Vector3(0,.96,3.20)
-	visual.add_child(plate)
-	var route_label := Label3D.new()
-	route_label.text = "中環 · 西營盤"
-	route_label.font_size = 26
-	route_label.pixel_size = .0065
-	route_label.modulate = Color("fff0ba")
-	route_label.outline_size = 0
-	route_label.shaded = false
-	route_label.position = Vector3(0,3.12,-2.33)
-	route_label.rotation.y = PI
-	visual.add_child(route_label)
-	route_display=route_label
-	var rear := Label3D.new()
-	rear.text = "PUBLIC LIGHT BUS\n19 SEATS  •  BIG DREAMS"
-	rear.font_size = 26
-	rear.pixel_size = .006
-	rear.outline_size = 0
-	rear.modulate = Color("fff0ba")
-	rear.position = Vector3(0,2.18,3.09)
-	visual.add_child(rear)
-	rear_label = rear
-	for side in [-1,1]:
-		var lettering := Label3D.new()
-		lettering.text="PUBLIC LIGHT BUS  19 SEATS"
-		lettering.font_size=26
-		lettering.pixel_size=.009
-		lettering.modulate=Color("fff2cd")
-		lettering.outline_size=0
-		lettering.position=Vector3(side*1.252,2.86,.12)
-		lettering.rotation.y=side*PI/2
-		visual.add_child(lettering)
-		side_labels.append(lettering)
-	# The hand-written-style fare card is an iconic minibus detail, not a HUD duplicate.
-	little_box(visual,Vector3(.62,2.08,-2.98),Vector3(.45,.29,.025),Color("f4e6bf"))
-	var fare_card := Label3D.new()
-	fare_card.text="$14"
-	fare_card.font_size=32
-	fare_card.pixel_size=.006
-	fare_card.outline_size=0
-	fare_card.modulate=Color("b5342f")
-	fare_card.position=Vector3(.62,2.08,-3.0)
-	fare_card.rotation.y=PI
-	visual.add_child(fare_card)
+	build_door_and_lights()
 	if controlled and DisplayServer.get_name() != "headless":
 		engine = AudioStreamPlayer.new()
 		engine.stream = load("res://assets/audio/engine.wav")
@@ -126,21 +81,20 @@ func _style(n: Node):
 		var mesh_node := n as MeshInstance3D
 		for i in mesh_node.mesh.get_surface_count():
 			var source := mesh_node.get_active_material(i)
-			if source is StandardMaterial3D:
+			# Printed surfaces (signs, plates, lettering) keep their imported texture.
+			if source is StandardMaterial3D and source.albedo_texture == null:
 				var m := ShaderMaterial.new()
 				m.shader = preload("res://assets/shaders/toon.gdshader")
 				var color: Color = source.albedo_color
-				if "Chilli" in source.resource_name: color = body_color
+				if "M1_Red" in source.resource_name: color = body_color
 				m.set_shader_parameter("paint",color)
 				mesh_node.set_surface_override_material(i,m)
-	if str(n.name).begins_with("Tire"): wheels.append(n)
 	for child in n.get_children(): _style(child)
 
 func _physics_process(delta: float):
 	door_slide = move_toward(door_slide,1.0 if door_open and absf(speed)<1.2 else 0.0,delta*3)
-	if sliding_door: sliding_door.position.z = -1.55+door_slide*1.35
-	if brake_material:
-		brake_material.albedo_color = Color("ff674b") if _last_braking or absf(speed)<.4 else Color("8f2828")
+	pose_door()
+	pose_brake_lamps(_last_braking or absf(speed)<.4)
 	if not controlled: return
 	bump_cooldown = maxf(0,bump_cooldown-delta)
 	seconds_since_impact += delta
@@ -209,7 +163,7 @@ func _physics_process(delta: float):
 	_update_ground_pose(delta)
 	var travelled := Vector2(global_position.x-previous_position.x,global_position.z-previous_position.z).length()
 	distance_driven += travelled
-	for wheel in wheels: wheel.rotate_object_local(Vector3.UP,travelled*signf(speed)/.54)
+	roll_wheels(travelled*signf(speed))
 	for pivot in front_wheel_pivots: pivot.rotation.y=steering_angle
 	var longitudinal_accel := (speed-previous_speed)/maxf(delta,.001)
 	_brake_peak=maxf(_brake_peak,-longitudinal_accel)
@@ -274,68 +228,71 @@ func reset_at(p: Vector3, heading := 0.0):
 	if visual: visual.rotation=Vector3.ZERO
 	reset_physics_interpolation() # a teleport is not a glide
 
-func apply_livery(color: Color, seat_count: int):
+func apply_livery(color: Color):
 	body_color = color
 	_recolor(visual)
-	if is_instance_valid(rear_label):
-		rear_label.text = "PUBLIC LIGHT BUS\n%d SEATS  •  BIG DREAMS"%seat_count
-	for label in side_labels: label.text="PUBLIC LIGHT BUS  %d SEATS"%seat_count
 
 func _recolor(n: Node):
 	if n is MeshInstance3D:
 		for i in n.mesh.get_surface_count():
 			var original: Material = n.mesh.surface_get_material(i)
-			if original and "Chilli" in original.resource_name:
+			if original and "M1_Red" in original.resource_name:
 				var current: Material = n.get_surface_override_material(i)
 				if current is ShaderMaterial: current.set_shader_parameter("paint",body_color)
 				elif current is BaseMaterial3D: current.albedo_color = body_color
 	for child in n.get_children(): _recolor(child)
 
-func little_box(parent: Node3D, where: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
-	var node := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = dimensions
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://assets/shaders/toon.gdshader")
-	mat.set_shader_parameter("paint",color)
-	mesh.material = mat
-	node.mesh = mesh
-	parent.add_child(node)
-	node.position = where
-	return node
+func _surfaces_named(part: String) -> Array:
+	var found := []
+	for mesh_node: MeshInstance3D in visual.find_children("*","MeshInstance3D",true,false):
+		for i in mesh_node.mesh.get_surface_count():
+			var material: Material = mesh_node.mesh.surface_get_material(i)
+			if material and material.resource_name == part: found.append([mesh_node,i])
+	return found
 
-func build_door_and_brakelights():
-	little_box(visual,Vector3(-1.255,1.58,-1.55),Vector3(.05,1.9,1.25),Color("173840"))
-	sliding_door = Node3D.new()
-	visual.add_child(sliding_door)
-	sliding_door.position = Vector3(-1.3,1.58,-1.55)
-	little_box(sliding_door,Vector3.ZERO,Vector3(.08,1.9,1.23),Color("eed49c"))
-	little_box(sliding_door,Vector3(-.05,.4,0),Vector3(.02,.86,1.02),Color("164c59"))
-	little_box(sliding_door,Vector3(-.07,-.2,.4),Vector3(.05,.15,.08),Color("20383e"))
-	brake_material = StandardMaterial3D.new()
-	brake_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	brake_material.albedo_color = Color("8f2828")
-	for x in [-.88,.88]:
-		var lamp := little_box(visual,Vector3(x,1.39,3.13),Vector3(.36,.23,.04),Color("ff674b"))
-		lamp.material_override = brake_material
-	# Warm night-emissive headlights + illuminated front destination plaque box
-	headlight_material = StandardMaterial3D.new()
-	headlight_material.albedo_color = Color("fff4d6")
-	headlight_material.emission_enabled = true
-	headlight_material.emission = Color("ffe6ad")
-	headlight_material.emission_energy_multiplier = 0.0
-	for x in [-.84,.84]:
-		var hl := little_box(visual,Vector3(x,1.02,-3.04),Vector3(.38,.22,.05),Color("fff4d6"))
-		hl.material_override = headlight_material
-	route_plaque_mat = StandardMaterial3D.new()
-	route_plaque_mat.albedo_color = Color("22343a")
-	route_plaque_mat.emission_enabled = true
-	route_plaque_mat.emission = Color("ffd98a")
-	route_plaque_mat.emission_energy_multiplier = 0.0
-	var plaque_bg := little_box(visual,Vector3(0,3.12,-2.31),Vector3(1.18,.28,.04),Color("22343a"))
-	plaque_bg.material_override = route_plaque_mat
+func _lamp(part: String, color: Color, glow: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.emission_enabled = true
+	material.emission = glow
+	material.emission_energy_multiplier = 0.0
+	for surface in _surfaces_named(part): surface[0].set_surface_override_material(surface[1],material)
+	return material
+
+func build_door_and_lights():
+	sliding_door = visual.find_child("Door",true,false)
+	doorway = visual.find_child("Doorway",true,false)
+	doorway.visible = false
+	brake_material = _lamp("Taillamp",Color("8f2828"),Color("ff2818"))
+	headlight_material = _lamp("Headlamp",Color("fff4d6"),Color("ffe6ad"))
+	for surface in _surfaces_named("M1_Dest"):
+		sign_mat = surface[0].mesh.surface_get_material(surface[1]).duplicate()
+		surface[0].set_surface_override_material(surface[1],sign_mat)
+	# Other destinations cover the painted sign with their own panel.
+	route_panel = Node3D.new()
+	route_panel.visible = false
+	visual.add_child(route_panel)
+	route_panel.position = Vector3(0,2.77,-3.29)
+	var backing := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(1.2,.25,.008)
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = Color("122825")
+	box.material = paint
+	backing.mesh = box
+	route_panel.add_child(backing)
+	route_display = Label3D.new()
+	route_display.text = DESIGN_ROUTE
+	route_display.font_size = 26
+	route_display.pixel_size = .0065
+	route_display.modulate = Color("fff0ba")
+	route_display.outline_size = 0
+	route_display.shaded = false
+	route_display.position.z = -.012
+	route_display.rotation.y = PI
+	route_panel.add_child(route_display)
 	headlight_spot = SpotLight3D.new()
-	headlight_spot.position = Vector3(0,1.15,-3.12)
+	headlight_spot.position = Vector3(0,.88,-3.56)
 	headlight_spot.light_color = Color("ffe8b8")
 	headlight_spot.light_energy = 0.0
 	headlight_spot.spot_range = 36.0
@@ -345,12 +302,25 @@ func build_door_and_brakelights():
 	headlight_spot.visible = false
 	visual.add_child(headlight_spot)
 
+func pose_door():
+	if not sliding_door: return
+	# Out first, then back along the body.
+	sliding_door.position = Vector3(-.05*minf(1.0,door_slide*4.0),0,door_slide*.98)
+	doorway.visible = door_slide > .01
+
+func pose_brake_lamps(lit: bool):
+	if not brake_material: return
+	brake_material.albedo_color = Color("ff674b") if lit else Color("8f2828")
+
+func roll_wheels(distance: float):
+	for wheel in wheels: wheel.rotate_object_local(Vector3.UP,-distance/WHEEL_RADIUS)
+
 func set_night_factor(night: float):
 	var n := clampf(night, 0.0, 1.0)
 	if headlight_material:
 		headlight_material.emission_energy_multiplier = n * 5.5
-	if route_plaque_mat:
-		route_plaque_mat.emission_energy_multiplier = n * 0.9
+	if sign_mat:
+		sign_mat.emission_energy_multiplier = 0.6 + n * 2.2
 	if route_display:
 		route_display.modulate = Color("fff0ba").lerp(Color(1.4, 1.28, 0.92), n)
 	if headlight_spot:
@@ -358,13 +328,8 @@ func set_night_factor(night: float):
 		headlight_spot.light_energy = n * 14.0
 
 func build_wheel_rig():
-	var tire_meshes: Array[Node3D] = wheels.duplicate()
-	var wheel_parts: Array[Node3D] = []
-	for child in visual.get_children():
-		if str(child.name).begins_with("Tire") or str(child.name).begins_with("Cylinder"):
-			wheel_parts.append(child)
 	wheels.clear()
-	for tire in tire_meshes:
+	for tire: Node3D in visual.find_children("Wheel_*","MeshInstance3D",true,false):
 		var center := tire.position
 		var pivot := Node3D.new()
 		pivot.name="SteeringPivot"
@@ -375,9 +340,7 @@ func build_wheel_rig():
 		pivot.add_child(spin)
 		# Keep the established wheels API: rotate around local UP to spin the axle.
 		spin.rotation.z=-PI/2
-		for part in wheel_parts:
-			if part.get_parent()==visual and part.position.distance_to(center)<.45:
-				part.reparent(spin,true)
+		tire.reparent(spin,true)
 		wheels.append(spin)
 		if center.z<0: front_wheel_pivots.append(pivot)
 
@@ -394,10 +357,12 @@ func set_remote_motion(direction: Vector3, travel_speed: float, delta: float):
 		var local_direction := global_transform.basis.inverse()*travel_direction
 		steering_angle=clampf(atan2(-local_direction.x,-local_direction.z),-.6,.6)
 	_update_ground_pose(delta)
-	for wheel in wheels: wheel.rotate_object_local(Vector3.UP,speed*delta/.54)
+	roll_wheels(speed*delta)
 	for pivot in front_wheel_pivots: pivot.rotation.y=steering_angle
 	visual.rotation.x=lerpf(visual.rotation.x,ground_pitch,1.0-exp(-delta*7.0))
 	visual.rotation.z=lerpf(visual.rotation.z,ground_roll,1.0-exp(-delta*7.0))
 
 func set_route_display(text: String):
-	if route_display: route_display.text=text
+	if not route_display: return
+	route_display.text = text
+	route_panel.visible = text != DESIGN_ROUTE

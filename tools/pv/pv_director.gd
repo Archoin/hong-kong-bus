@@ -128,11 +128,9 @@ func _setup_world():
 	for label in bus.find_children("*", "Label3D", true, false):
 		label.alpha_cut = Label3D.ALPHA_CUT_DISCARD
 		label.alpha_scissor_threshold = .4
-	bus.route_display.position.z = -2.355
 	bus.route_display.pixel_size = .0052
-	bus.rear_label.pixel_size = .00435
 	bus.reset_at(D.SPAWN_POSITION, D.SPAWN_HEADING)
-	bus.apply_livery(Color("c43d38"), 19)
+	bus.apply_livery(Minibus.DESIGN_RED)
 	# Keep the finite streetlamp pool stationary for the entire take.
 	render.player_anchor = Node3D.new()
 	world.add_child(render.player_anchor)

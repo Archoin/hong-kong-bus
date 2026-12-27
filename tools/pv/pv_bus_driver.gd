@@ -445,14 +445,11 @@ func apply_to_bus(bus: Minibus, t: float, dt: float) -> Dictionary:
 	bus.speed = sv
 	bus._last_braking = bool(st.braking) or sv < 0.35
 	bus.door_slide = move_toward(bus.door_slide, 1.0 if bool(st.door_open) else 0.0, dt * 3.0)
-	if bus.sliding_door:
-		bus.sliding_door.position.z = -1.55 + bus.door_slide * 1.35
-	if bus.brake_material:
-		bus.brake_material.albedo_color = Color("ff674b") if bus._last_braking else Color("8f2828")
+	bus.pose_door()
+	bus.pose_brake_lamps(bus._last_braking)
 
 	var steer: float = clampf(scurv * 3.8, -0.55, 0.55)
-	for wheel in bus.wheels:
-		wheel.rotate_object_local(Vector3.UP, sv * dt / 0.54)
+	bus.roll_wheels(sv * dt)
 	for pivot in bus.front_wheel_pivots:
 		pivot.rotation.y = lerpf(pivot.rotation.y, steer, 1.0 - exp(-dt * 10.0))
 
