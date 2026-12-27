@@ -757,9 +757,41 @@ def street_marks(block, jobs=8):
     for s in json.loads(f.read_text())["sockets"] if f.exists() else []:
         by.setdefault(s["building"], []).append(s)
     shell, centre, out = F.shell_triangles(block), np.array(man["center"], float), {}
+    by_hand = hand_marks(block, [s for q in by.values() for s in q], centre)
+    if by_hand:                                                                # a person has marked this block: that counts, not the reader
+        return by_hand
+    census = ROOT / f"assets/city/frontage/{block}_frontage.json"              # these buildings have finished shops in the game
+    by = {k: v for k, v in by.items() if not census.exists() or k not in {q["side"].split(":")[0] for q in json.loads(census.read_text())["bays"]}}
     with multiprocessing.get_context("fork").Pool(jobs) as p:
         for q in p.map(marks_of, [(r, by[r["id"]], model, shell, centre) for r in man["buildings"] if r["id"] in by], chunksize=1):
             out |= q
+    return out
+
+
+def hand_marks(block, socks, centre):
+    """The panels a person marked in the block's shell rules (tools/source/city/shells, "marks"), per street side; {} where there are none."""
+    import integrity
+    out = {}
+    for kind, c, n in integrity.placeholders(B.OUT / f"{block}.glb", centre):
+        m, best = c.reshape(-1, 3).mean(0), None
+        for s in socks:
+            a, sn, o, w = np.array(s["axis"], float), np.array(s["normal"], float), np.array(s["origin"], float), s["width"]
+            hung = abs(n @ sn) < 0.3 and kind == "signs"
+            out_, u = float((m - o) @ sn), (c.reshape(-1, 3) - o) @ a
+            if (n @ sn > 0.9 or hung) and -4.5 < out_ < 4 and 0 < u.mean() < w and (best is None or abs(out_) < best[0]):
+                best = (abs(out_), s, u, hung, (c.reshape(-1, 3) - o) @ sn)
+        if best:
+            _, s, u, hung, deep = best
+            w, y0 = s["width"], min(s["z_base"])
+            if np.array(s["axis"], float) @ np.cross(UP, np.array(s["normal"], float)) < 0:
+                u = w - u
+            v = c.reshape(-1, 3)[:, 1] - y0
+            q = out.setdefault(s["socket_id"], {"pavement": round(float(s["origin"][1] - y0), 3), "marks": []})
+            lo, hi = max(0.0, u.min()), min(w, u.max())
+            if hung:
+                q.setdefault("hanging", []).append([round(float(x), 3) for x in (u.mean() - 0.06, u.mean() + 0.06, v.min(), v.max(), deep.min(), deep.max())])
+            elif hi - lo > 0.4:
+                q["marks"].append({"kind": kind, "box": [round(float(x), 2) for x in (lo, hi, v.min() if v.min() > 1 else 0, v.max())]})
     return out
 
 

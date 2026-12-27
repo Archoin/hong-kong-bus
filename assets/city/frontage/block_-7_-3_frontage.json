@@ -4,7 +4,7 @@
    "awning_depth": 1.0,
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": -0.001,
     "board": "#e6e2d8",
     "px_per_m": 200.0,
     "text": "#a8262a",
@@ -20,7 +20,7 @@
      2.7,
      3.6
     ],
-    "w": 0.25
+    "w": 0.249
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -51,7 +51,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      3,
-     1943
+     1633
     ],
     "tile_px": [
      546,
@@ -65,7 +65,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -84,7 +84,7 @@
      "size_m": [
       5.09,
       0.0,
-      1.88
+      1.89
      ],
      "u": [
       -0.009,
@@ -95,7 +95,7 @@
       5.406
      ],
      "w": [
-      -0.0,
+      -0.001,
       1.884
      ]
     }
@@ -107,7 +107,7 @@
     "goods": 160,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "from": 0,
@@ -141,8 +141,8 @@
    "panel": {
     "px_per_m": 110.4,
     "sheet_xy": [
-     2721,
-     1662
+     2765,
+     1352
     ],
     "tile_px": [
      106,
@@ -183,7 +183,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.008
   },
   {
    "from": 5.2,
@@ -202,7 +202,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      3,
-     2753
+     2443
     ],
     "tile_px": [
      447,
@@ -216,7 +216,7 @@
      0.12,
      2.404
     ],
-    "w": 0.395
+    "w": 0.402
    },
    "side": "B329811659602063C0:N",
    "survey": [
@@ -231,7 +231,7 @@
      "size_m": [
       3.44,
       0.97,
-      0.46
+      0.45
      ],
      "u": [
       3.899,
@@ -242,7 +242,7 @@
       3.463
      ],
      "w": [
-      -0.0,
+      0.007,
       0.455
      ]
     }
@@ -253,7 +253,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.35
+   "wall_offset": 0.357
   },
   {
    "from": 9.6,
@@ -271,7 +271,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": 0.006
   },
   {
    "from": 0,
@@ -289,7 +289,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.035
   },
   {
    "from": 12,
@@ -305,8 +305,8 @@
    "panel": {
     "px_per_m": 110.3,
     "sheet_xy": [
-     456,
-     2753
+     1406,
+     2443
     ],
     "tile_px": [
      139,
@@ -320,7 +320,7 @@
      0.12,
      2.343
     ],
-    "w": 0.045
+    "w": 0.084
    },
    "side": "B329811659602063C0:W",
    "to": 13.4,
@@ -329,7 +329,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.039
   },
   {
    "from": 13.4,
@@ -353,7 +353,7 @@
      "size_m": [
       4.47,
       0.93,
-      0.38
+      0.37
      ],
      "u": [
       15.514,
@@ -364,7 +364,7 @@
       3.489
      ],
      "w": [
-      0.07,
+      0.076,
       0.449
      ]
     },
@@ -379,7 +379,7 @@
      "size_m": [
       4.58,
       0.63,
-      0.4
+      0.39
      ],
      "u": [
       22.44,
@@ -390,7 +390,7 @@
       3.281
      ],
      "w": [
-      0.07,
+      0.076,
       0.47
      ]
     }
@@ -401,12 +401,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.07
+   "wall_offset": 0.076
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.005,
     "board": "#a8262a",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -422,7 +422,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.255
    },
    "fascia_depth": 0.25,
    "from": 0.2,
@@ -447,7 +447,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      1107,
-     1943
+     1633
     ],
     "tile_px": [
      469,
@@ -461,7 +461,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.05
    },
    "same_as": null,
    "shutter_census": false,
@@ -475,7 +475,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.005
   },
   {
    "from": 4.8,
@@ -491,8 +491,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1481,
-     975
+     2277,
+     667
     ],
     "tile_px": [
      447,
@@ -506,7 +506,7 @@
      0.12,
      3.1
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "side": "B329821652802063C0:N",
    "to": 9.0,
@@ -515,7 +515,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "blades": [],
@@ -561,7 +561,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      2057,
-     1943
+     1633
     ],
     "tile_px": [
      491,
@@ -607,35 +607,53 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.003
   },
   {
-   "blades": [],
+   "blades": [
+    {
+     "at": 0.072,
+     "thick": 0.104,
+     "tile_px": [
+      200,
+      195
+     ],
+     "v": [
+      3.19,
+      4.164
+     ],
+     "w": [
+      0.106,
+      1.106
+     ],
+     "wall": 0.006
+    }
+   ],
    "canopy": {
-    "v0": 2.08,
-    "v1": 3.28,
-    "w": 0.268
+    "v0": 2.32,
+    "v1": 3.16,
+    "w": 0.278
    },
    "fascia": {
-    "back": 0.35,
+    "back": 0.278,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
     "tile_px": [
      820,
-     220
+     160
     ],
     "u": [
      0,
      4.1
     ],
     "v": [
-     2.1,
-     3.2
+     2.34,
+     3.14
     ],
-    "w": 0.6
+    "w": 0.328
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 0.322,
    "from": 0,
    "gag": 0,
    "ground": 3.943,
@@ -651,22 +669,21 @@
    "name_zh": "金通找換行",
    "nodes": {
     "front": "B329841657001063C0_S_00_shop",
-    "sign": "B329841657001063C0_S_00_sign",
-    "survey": "B329841657001063C0_S_00_survey"
+    "sign": "B329841657001063C0_S_00_sign"
    },
    "notes": [
-    "a sign the survey found is part of the wall here and stands in the shop: it goes when the block gets detailed walls (build_near.py)",
-    "stands 0.35 m out, in front of what the wall has there"
+    "hanging sign moved -1.59 m along and +0.84 m up, to where there is room",
+    "name board on the canopy's front, 0.27 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2887,
-     3010
+     3,
+     2700
     ],
     "tile_px": [
      436,
-     198
+     224
     ],
     "u": [
      0.07,
@@ -674,9 +691,9 @@
     ],
     "v": [
      0.3,
-     2.1
+     2.34
     ],
-    "w": 0.395
+    "w": 0.051
    },
    "same_as": null,
    "shutter_census": false,
@@ -695,7 +712,7 @@
      "size_m": [
       1.71,
       0.97,
-      0.27
+      0.26
      ],
      "u": [
       0.001,
@@ -706,7 +723,7 @@
       3.229
      ],
      "w": [
-      0.0,
+      0.006,
       0.268
      ]
     },
@@ -714,29 +731,15 @@
      "bay": "B329841657001063C0_S_00",
      "bay_kind": "shop",
      "cells": 40,
-     "cover_box": {
-      "u": [
-       1.587,
-       1.731
-      ],
-      "v": [
-       2.235,
-       3.249
-      ],
-      "w": [
-       0.34,
-       1.458
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_S_00",
      "reason": "",
      "side": "B329841657001063C0:S",
      "size_m": [
       0.1,
       0.97,
-      1.44
+      1.43
      ],
      "u": [
       1.607,
@@ -747,7 +750,7 @@
       3.229
      ],
      "w": [
-      0.0,
+      0.006,
       1.438
      ]
     },
@@ -755,29 +758,15 @@
      "bay": "B329841657001063C0_S_00",
      "bay_kind": "shop",
      "cells": 9,
-     "cover_box": {
-      "u": [
-       3.81,
-       3.9
-      ],
-      "v": [
-       2.238,
-       2.707
-      ],
-      "w": [
-       0.34,
-       0.998
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_S_00",
      "reason": "",
      "side": "B329841657001063C0:S",
      "size_m": [
       0.05,
       0.43,
-      0.98
+      0.97
      ],
      "u": [
       3.83,
@@ -788,7 +777,7 @@
       2.687
      ],
      "w": [
-      0.0,
+      0.006,
       0.978
      ]
     }
@@ -798,9 +787,9 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 30
+    "sign": 26
    },
-   "wall_offset": 0.35
+   "wall_offset": 0.006
   },
   {
    "blades": [
@@ -816,37 +805,37 @@
       4.2
      ],
      "w": [
-      0.368,
-      0.968
+      0.362,
+      0.962
      ],
-     "wall": 0.268
+     "wall": 0.262
     }
    ],
    "canopy": {
     "v0": 2.32,
-    "v1": 3.28,
-    "w": 0.268
+    "v1": 3.16,
+    "w": 0.269
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.269,
     "board": "#e9e6de",
     "px_per_m": 200.0,
     "text": "#a8262a",
     "tile_px": [
      420,
-     184
+     160
     ],
     "u": [
      4.1,
      6.2
     ],
     "v": [
-     2.24,
-     3.16
+     2.34,
+     3.14
     ],
-    "w": 0.318
+    "w": 0.319
    },
-   "fascia_depth": 0.318,
+   "fascia_depth": 0.314,
    "from": 4.1,
    "gag": null,
    "ground": 3.932,
@@ -865,17 +854,17 @@
     "sign": "B329841657001063C0_S_01_sign"
    },
    "notes": [
-    "name board on the canopy's front, 0.27 m from the wall"
+    "name board on the canopy's front, 0.26 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     34,
-     725
+     2860,
+     377
     ],
     "tile_px": [
      216,
-     213
+     224
     ],
     "u": [
      4.17,
@@ -883,9 +872,9 @@
     ],
     "v": [
      0.3,
-     2.24
+     2.34
     ],
-    "w": 0.045
+    "w": 0.05
    },
    "same_as": null,
    "shutter_census": false,
@@ -899,40 +888,36 @@
     "goods": 0,
     "sign": 26
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.005
   },
   {
-   "awning_depth": 0.45,
+   "awning_depth": 0.3,
    "blades": [],
-   "built": [
-    6.2,
-    7.7
-   ],
    "canopy": {
     "v0": 1.96,
-    "v1": 3.28,
-    "w": 0.268
+    "v1": 3.16,
+    "w": 0.265
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.265,
     "board": "#d9d4c8",
     "px_per_m": 200.0,
     "text": "#a8262a",
     "tile_px": [
-     300,
+     460,
      187
     ],
     "u": [
      6.2,
-     7.7
+     8.5
     ],
     "v": [
      2.145,
      3.08
     ],
-    "w": 0.318
+    "w": 0.315
    },
-   "fascia_depth": 0.318,
+   "fascia_depth": 0.06,
    "from": 6.2,
    "gag": null,
    "goods": [
@@ -957,29 +942,28 @@
     "sign": "B329841657001063C0_S_02_sign"
    },
    "notes": [
-    "1.50 m of the bay's 2.30 m wide: something stands before or in the rest",
-    "name board on the canopy's front, 0.27 m from the wall",
+    "stands 0.25 m out, in front of what the wall has there",
     "sacks cut to 1 per slot to keep the bay within 260 triangles"
    ],
    "panel": {
-    "px_per_m": 110.3,
+    "px_per_m": 110.2,
     "sheet_xy": [
-     1929,
-     3010
+     2461,
+     2700
     ],
     "tile_px": [
-     150,
+     238,
      203
     ],
     "u": [
      6.27,
-     7.63
+     8.43
     ],
     "v": [
      0.3,
      2.145
     ],
-    "w": 0.045
+    "w": 0.3
    },
    "same_as": null,
    "shutter_census": false,
@@ -989,21 +973,17 @@
    "to": 8.5,
    "trade": "dried_seafood",
    "tris": {
-    "front": 64,
-    "goods": 150,
+    "front": 76,
+    "goods": 174,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.255
   },
   {
    "blades": [],
-   "built": [
-    8.5,
-    9.7
-   ],
    "canopy": {
-    "v0": 1.96,
-    "v1": 3.28,
+    "v0": 2.08,
+    "v1": 3.16,
     "w": 0.268
    },
    "fascia": {
@@ -1012,20 +992,20 @@
     "px_per_m": 200.0,
     "text": "#a8262a",
     "tile_px": [
-     240,
-     187
+     400,
+     208
     ],
     "u": [
      8.5,
-     9.7
+     10.5
     ],
     "v": [
-     2.145,
-     3.08
+     2.1,
+     3.14
     ],
     "w": 0.318
    },
-   "fascia_depth": 0.068,
+   "fascia_depth": 0.063,
    "from": 8.5,
    "gag": null,
    "goods": [
@@ -1046,33 +1026,31 @@
    "nodes": {
     "front": "B329841657001063C0_S_03_shop",
     "goods": "B329841657001063C0_S_03_goods",
-    "sign": "B329841657001063C0_S_03_sign",
-    "survey": "B329841657001063C0_S_03_survey"
+    "sign": "B329841657001063C0_S_03_sign"
    },
    "notes": [
-    "1.20 m of the bay's 2.00 m wide: something stands before or in the rest",
     "stands 0.25 m out, in front of what the wall has there",
-    "name board on the canopy's front, 0.02 m from the wall"
+    "name board on the canopy's front, 0.01 m from the wall"
    ],
    "panel": {
-    "px_per_m": 110.4,
+    "px_per_m": 110.2,
     "sheet_xy": [
-     2241,
-     3010
+     2949,
+     2700
     ],
     "tile_px": [
-     117,
-     203
+     205,
+     198
     ],
     "u": [
      8.57,
-     9.63
+     10.43
     ],
     "v": [
      0.3,
-     2.145
+     2.1
     ],
-    "w": 0.295
+    "w": 0.3
    },
    "same_as": null,
    "shutter_census": false,
@@ -1091,7 +1069,7 @@
      "size_m": [
       19.69,
       1.26,
-      1.45
+      1.44
      ],
      "u": [
       0.001,
@@ -1102,7 +1080,7 @@
       5.006
      ],
      "w": [
-      0.0,
+      0.005,
       1.449
      ]
     },
@@ -1110,22 +1088,8 @@
      "bay": "B329841657001063C0_S_03",
      "bay_kind": "shop",
      "cells": 16,
-     "cover_box": {
-      "u": [
-       9.726,
-       9.866
-      ],
-      "v": [
-       2.709,
-       3.137
-      ],
-      "w": [
-       0.24,
-       0.794
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_S_03",
      "reason": "",
      "side": "B329841657001063C0:S",
@@ -1143,7 +1107,7 @@
       3.117
      ],
      "w": [
-      0.0,
+      0.005,
       0.774
      ]
     }
@@ -1153,9 +1117,9 @@
    "tris": {
     "front": 30,
     "goods": 144,
-    "sign": 20
+    "sign": 10
    },
-   "wall_offset": 0.25
+   "wall_offset": 0.255
   },
   {
    "blades": [
@@ -1171,37 +1135,37 @@
       4.2
      ],
      "w": [
-      0.368,
-      0.968
+      0.364,
+      0.964
      ],
-     "wall": 0.268
+     "wall": 0.264
     }
    ],
    "canopy": {
-    "v0": 1.96,
+    "v0": 2.08,
     "v1": 3.16,
-    "w": 0.268
+    "w": 0.265
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.265,
     "board": "#e6dc35",
     "px_per_m": 200.0,
     "text": "#b3282c",
     "tile_px": [
      380,
-     187
+     208
     ],
     "u": [
      10.5,
      12.4
     ],
     "v": [
-     2.145,
-     3.08
+     2.1,
+     3.14
     ],
-    "w": 0.318
+    "w": 0.315
    },
-   "fascia_depth": 0.068,
+   "fascia_depth": 0.06,
    "from": 10.5,
    "gag": null,
    "ground": 3.915,
@@ -1220,18 +1184,17 @@
     "sign": "B329841657001063C0_S_04_sign"
    },
    "notes": [
-    "stands 0.25 m out, in front of what the wall has there",
-    "name board on the canopy's front, 0.02 m from the wall"
+    "stands 0.25 m out, in front of what the wall has there"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     2487,
-     3010
+     3371,
+     2700
     ],
     "tile_px": [
      194,
-     203
+     198
     ],
     "u": [
      10.57,
@@ -1239,9 +1202,9 @@
     ],
     "v": [
      0.3,
-     2.145
+     2.1
     ],
-    "w": 0.295
+    "w": 0.3
    },
    "same_as": null,
    "shutter_census": false,
@@ -1260,7 +1223,7 @@
      "size_m": [
       17.98,
       1.13,
-      0.27
+      0.26
      ],
      "u": [
       1.71,
@@ -1271,7 +1234,7 @@
       3.257
      ],
      "w": [
-      0.0,
+      0.005,
       0.268
      ]
     }
@@ -1283,35 +1246,53 @@
     "goods": 0,
     "sign": 26
    },
-   "wall_offset": 0.25
+   "wall_offset": 0.255
   },
   {
-   "blades": [],
+   "blades": [
+    {
+     "at": 14.63,
+     "thick": 0.1,
+     "tile_px": [
+      200,
+      146
+     ],
+     "v": [
+      3.117,
+      3.849
+     ],
+     "w": [
+      0.405,
+      1.405
+     ],
+     "wall": 0.004
+    }
+   ],
    "canopy": {
-    "v0": 1.96,
+    "v0": 2.08,
     "v1": 3.16,
-    "w": 0.268
+    "w": 0.275
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.275,
     "board": "#b9b4b4",
     "px_per_m": 200.0,
     "text": "#6a2a5a",
     "tile_px": [
      460,
-     187
+     208
     ],
     "u": [
      12.4,
      14.7
     ],
     "v": [
-     2.145,
-     3.08
+     2.1,
+     3.14
     ],
-    "w": 0.318
+    "w": 0.325
    },
-   "fascia_depth": 0.068,
+   "fascia_depth": 0.07,
    "from": 12.4,
    "gag": null,
    "ground": 3.915,
@@ -1327,22 +1308,22 @@
    "name_zh": "文華文儀",
    "nodes": {
     "front": "B329841657001063C0_S_05_shop",
-    "sign": "B329841657001063C0_S_05_sign",
-    "survey": "B329841657001063C0_S_05_survey"
+    "sign": "B329841657001063C0_S_05_sign"
    },
    "notes": [
     "stands 0.25 m out, in front of what the wall has there",
+    "hanging sign moved +1.51 m along and +0.00 m up, to where there is room",
     "name board on the canopy's front, 0.02 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     602,
-     725
+     3428,
+     377
     ],
     "tile_px": [
      238,
-     203
+     198
     ],
     "u": [
      12.47,
@@ -1350,9 +1331,9 @@
     ],
     "v": [
      0.3,
-     2.145
+     2.1
     ],
-    "w": 0.295
+    "w": 0.3
    },
    "same_as": null,
    "shutter_census": false,
@@ -1364,29 +1345,15 @@
      "bay": "B329841657001063C0_S_05",
      "bay_kind": "shop",
      "cells": 14,
-     "cover_box": {
-      "u": [
-       13.063,
-       13.181
-      ],
-      "v": [
-       3.097,
-       3.869
-      ],
-      "w": [
-       0.24,
-       1.037
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_S_05",
      "reason": "",
      "side": "B329841657001063C0:S",
      "size_m": [
       0.08,
       0.73,
-      1.02
+      1.01
      ],
      "u": [
       13.083,
@@ -1397,7 +1364,7 @@
       3.849
      ],
      "w": [
-      0.0,
+      0.005,
       1.017
      ]
     }
@@ -1407,19 +1374,37 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": 0.25
+   "wall_offset": 0.255
   },
   {
-   "blades": [],
+   "blades": [
+    {
+     "at": 14.797,
+     "thick": 0.154,
+     "tile_px": [
+      200,
+      121
+     ],
+     "v": [
+      2.531,
+      3.137
+     ],
+     "w": [
+      0.375,
+      1.375
+     ],
+     "wall": 0.275
+    }
+   ],
    "canopy": {
     "v0": 1.84,
     "v1": 3.16,
-    "w": 0.268
+    "w": 0.278
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.278,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
@@ -1435,9 +1420,9 @@
      2.19,
      2.96
     ],
-    "w": 0.318
+    "w": 0.328
    },
-   "fascia_depth": 0.068,
+   "fascia_depth": 0.074,
    "from": 14.7,
    "gag": null,
    "goods": [
@@ -1458,19 +1443,18 @@
    "nodes": {
     "front": "B329841657001063C0_S_06_shop",
     "goods": "B329841657001063C0_S_06_goods",
-    "sign": "B329841657001063C0_S_06_sign",
-    "survey": "B329841657001063C0_S_06_survey"
+    "sign": "B329841657001063C0_S_06_sign"
    },
    "notes": [
-    "a sign the survey found is part of the wall here and stands in the shop: it goes when the block gets detailed walls (build_near.py)",
     "stands 0.25 m out, in front of what the wall has there",
+    "hanging sign moved -1.04 m along and +0.00 m up, to where there is room",
     "name board on the canopy's front, 0.02 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     865,
-     3010
+     1397,
+     2700
     ],
     "tile_px": [
      260,
@@ -1484,7 +1468,7 @@
      0.3,
      2.19
     ],
-    "w": 0.295
+    "w": 0.299
    },
    "same_as": null,
    "shutter_census": false,
@@ -1496,22 +1480,8 @@
      "bay": "B329841657001063C0_S_06",
      "bay_kind": "shop",
      "cells": 36,
-     "cover_box": {
-      "u": [
-       15.737,
-       15.931
-      ],
-      "v": [
-       2.511,
-       3.157
-      ],
-      "w": [
-       0.24,
-       1.515
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_S_06",
      "reason": "",
      "side": "B329841657001063C0:S",
@@ -1529,7 +1499,7 @@
       3.137
      ],
      "w": [
-      0.0,
+      0.004,
       1.495
      ]
     }
@@ -1539,9 +1509,9 @@
    "tris": {
     "front": 30,
     "goods": 40,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": 0.25
+   "wall_offset": 0.254
   },
   {
    "blades": [
@@ -1557,19 +1527,19 @@
       4.2
      ],
      "w": [
-      0.368,
-      0.968
+      0.378,
+      0.978
      ],
-     "wall": 0.268
+     "wall": 0.278
     }
    ],
    "canopy": {
     "v0": 1.84,
     "v1": 3.16,
-    "w": 0.268
+    "w": 0.277
    },
    "fascia": {
-    "back": 0.268,
+    "back": 0.277,
     "board": "#5d4034",
     "px_per_m": 200.0,
     "text": "#c9a24a",
@@ -1585,9 +1555,9 @@
      2.19,
      2.96
     ],
-    "w": 0.318
+    "w": 0.327
    },
-   "fascia_depth": 0.068,
+   "fascia_depth": 0.073,
    "from": 17.2,
    "gag": 2,
    "ground": 3.895,
@@ -1612,8 +1582,8 @@
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     1397,
-     3010
+     1929,
+     2700
     ],
     "tile_px": [
      260,
@@ -1627,7 +1597,7 @@
      0.3,
      2.19
     ],
-    "w": 0.295
+    "w": 0.299
    },
    "same_as": null,
    "shutter_census": true,
@@ -1641,12 +1611,13 @@
     "goods": 0,
     "sign": 26
    },
-   "wall_offset": 0.25
+   "wall_offset": 0.254
   },
   {
+   "awning_depth": 0.95,
    "blades": [],
    "fascia": {
-    "back": 0.001,
+    "back": 0.0,
     "board": "#3a2a22",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -1659,10 +1630,10 @@
      3.2
     ],
     "v": [
-     2.46,
-     3.46
+     2.6,
+     3.6
     ],
-    "w": 0.251
+    "w": 0.25
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -1683,18 +1654,17 @@
     "sign": "B329841657001063C0_W_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "awning left out: no room for it"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1130,
-     406
+     2050,
+     34
     ],
     "tile_px": [
      337,
-     238
+     253
     ],
     "u": [
      0.07,
@@ -1702,9 +1672,9 @@
     ],
     "v": [
      0.3,
-     2.46
+     2.6
     ],
-    "w": 0.046
+    "w": 0.045
    },
    "same_as": null,
    "shutter_census": false,
@@ -1734,7 +1704,7 @@
       3.559
      ],
      "w": [
-      0.001,
+      0.0,
       0.495
      ]
     },
@@ -1760,7 +1730,7 @@
       4.512
      ],
      "w": [
-      0.001,
+      0.0,
       0.968
      ]
     }
@@ -1768,11 +1738,11 @@
    "to": 3.2,
    "trade": "tea",
    "tris": {
-    "front": 30,
+    "front": 40,
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": 0.0
   },
   {
    "from": 3.2,
@@ -1788,8 +1758,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1934,
-     975
+     2730,
+     667
     ],
     "tile_px": [
      359,
@@ -1803,7 +1773,7 @@
      0.12,
      3.1
     ],
-    "w": 0.046
+    "w": 0.037
    },
    "side": "B329841657001063C0:W",
    "to": 6.6,
@@ -1812,12 +1782,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.001
+   "wall_offset": -0.008
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.001,
+    "back": 0.002,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#a8262a",
@@ -1833,7 +1803,7 @@
      2.7,
      3.8
     ],
-    "w": 0.251
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 6.6,
@@ -1858,7 +1828,7 @@
     "px_per_m": 110.2,
     "sheet_xy": [
      3051,
-     1943
+     1633
     ],
     "tile_px": [
      271,
@@ -1872,7 +1842,7 @@
      0.3,
      2.7
     ],
-    "w": 0.046
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": true,
@@ -1886,35 +1856,35 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": 0.002
   },
   {
    "blades": [],
    "canopy": {
-    "v0": 2.44,
+    "v0": 2.32,
     "v1": 3.16,
-    "w": 0.425
+    "w": 0.427
    },
    "fascia": {
-    "back": 0.425,
+    "back": 0.427,
     "board": "#d8c22e",
     "px_per_m": 200.0,
     "text": "#a8262a",
     "tile_px": [
      480,
-     136
+     160
     ],
     "u": [
      9.2,
      11.6
     ],
     "v": [
-     2.36,
-     3.04
+     2.34,
+     3.14
     ],
-    "w": 0.475
+    "w": 0.477
    },
-   "fascia_depth": 0.474,
+   "fascia_depth": 0.476,
    "from": 9.2,
    "gag": null,
    "ground": 3.93,
@@ -1933,17 +1903,17 @@
     "sign": "B329841657001063C0_W_03_sign"
    },
    "notes": [
-    "name board on the canopy's front, 0.42 m from the wall"
+    "name board on the canopy's front, 0.43 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     2215,
-     2753
+     887,
+     2700
     ],
     "tile_px": [
      249,
-     227
+     224
     ],
     "u": [
      9.27,
@@ -1951,7 +1921,7 @@
     ],
     "v": [
      0.3,
-     2.36
+     2.34
     ],
     "w": 0.046
    },
@@ -1974,10 +1944,10 @@
    "canopy": {
     "v0": 2.44,
     "v1": 3.4,
-    "w": 0.424
+    "w": 0.428
    },
    "fascia": {
-    "back": 0.424,
+    "back": 0.428,
     "board": "#c0282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -1993,9 +1963,9 @@
      2.36,
      3.28
     ],
-    "w": 0.474
+    "w": 0.478
    },
-   "fascia_depth": 0.473,
+   "fascia_depth": 0.48,
    "from": 11.6,
    "gag": 3,
    "ground": 3.91,
@@ -2014,13 +1984,13 @@
     "sign": "B329841657001063C0_W_04_sign"
    },
    "notes": [
-    "name board on the canopy's front, 0.42 m from the wall"
+    "name board on the canopy's front, 0.43 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     2725,
-     2753
+     2215,
+     2443
     ],
     "tile_px": [
      293,
@@ -2034,7 +2004,7 @@
      0.3,
      2.36
     ],
-    "w": 0.046
+    "w": 0.043
    },
    "same_as": null,
    "shutter_census": false,
@@ -2053,7 +2023,7 @@
      "size_m": [
       8.49,
       0.97,
-      0.42
+      0.43
      ],
      "u": [
       9.935,
@@ -2064,7 +2034,7 @@
       3.4
      ],
      "w": [
-      0.001,
+      -0.002,
       0.425
      ]
     }
@@ -2076,17 +2046,17 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": -0.002
   },
   {
    "blades": [],
    "canopy": {
     "v0": 2.44,
     "v1": 3.4,
-    "w": 0.424
+    "w": 0.431
    },
    "fascia": {
-    "back": 0.424,
+    "back": 0.431,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -2102,9 +2072,9 @@
      2.36,
      3.28
     ],
-    "w": 0.474
+    "w": 0.481
    },
-   "fascia_depth": 0.473,
+   "fascia_depth": 0.486,
    "from": 14.4,
    "gag": null,
    "ground": 3.91,
@@ -2120,17 +2090,16 @@
    "name_zh": "金通找換行",
    "nodes": {
     "front": "B329841657001063C0_W_05_shop",
-    "sign": "B329841657001063C0_W_05_sign",
-    "survey": "B329841657001063C0_W_05_survey"
+    "sign": "B329841657001063C0_W_05_sign"
    },
    "notes": [
-    "name board on the canopy's front, 0.42 m from the wall"
+    "name board on the canopy's front, 0.44 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     3010
+     2813,
+     2443
     ],
     "tile_px": [
      425,
@@ -2144,7 +2113,7 @@
      0.3,
      2.36
     ],
-    "w": 0.046
+    "w": 0.04
    },
    "same_as": "B329841657001063C0:S/0",
    "shutter_census": false,
@@ -2156,29 +2125,15 @@
      "bay": "B329841657001063C0_W_05",
      "bay_kind": "shop",
      "cells": 480,
-     "cover_box": {
-      "u": [
-       16.875,
-       18.443
-      ],
-      "v": [
-       4.196,
-       5.031
-      ],
-      "w": [
-       -0.009,
-       0.361
-      ]
-     },
-     "cover_tris": 10,
      "kind": "ac",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B329841657001063C0_W_05",
      "reason": "",
      "side": "B329841657001063C0:W",
      "size_m": [
       1.53,
       0.8,
-      0.34
+      0.35
      ],
      "u": [
       16.895,
@@ -2189,7 +2144,7 @@
       5.011
      ],
      "w": [
-      0.001,
+      -0.005,
       0.341
      ]
     }
@@ -2199,9 +2154,9 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 10
    },
-   "wall_offset": 0.001
+   "wall_offset": -0.005
   },
   {
    "from": 0,
@@ -2217,8 +2172,8 @@
    "panel": {
     "px_per_m": 110.4,
     "sheet_xy": [
-     2833,
-     1662
+     2877,
+     1352
     ],
     "tile_px": [
      106,
@@ -2232,7 +2187,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.043
    },
    "side": "B329911653201063C0:N",
    "to": 1.1,
@@ -2241,12 +2196,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.002
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.006,
     "board": "#c0282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -2262,7 +2217,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.256
    },
    "fascia_depth": 0.25,
    "from": 1.1,
@@ -2286,7 +2241,7 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2182,
+     1108,
      34
     ],
     "tile_px": [
@@ -2301,7 +2256,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.051
    },
    "same_as": null,
    "shutter_census": false,
@@ -2315,12 +2270,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.006
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.002,
     "board": "#2c2a26",
     "px_per_m": 200.0,
     "text": "#c9a24a",
@@ -2336,7 +2291,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -2361,7 +2316,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      3,
-     2213
+     1903
     ],
     "tile_px": [
      502,
@@ -2375,7 +2330,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": true,
@@ -2389,7 +2344,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "built": [
@@ -2411,8 +2366,8 @@
    "panel": {
     "px_per_m": 110.5,
     "sheet_xy": [
-     2945,
-     1662
+     2989,
+     1352
     ],
     "tile_px": [
      95,
@@ -2426,7 +2381,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.052
    },
    "side": "B330011653501063C0:N",
    "to": 1.1,
@@ -2435,12 +2390,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.007
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.004,
     "board": "#2c2a26",
     "px_per_m": 200.0,
     "text": "#c9a24a",
@@ -2456,7 +2411,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.254
    },
    "fascia_depth": 0.25,
    "from": 1.1,
@@ -2474,15 +2429,16 @@
    "name_zh": "回春堂參茸",
    "nodes": {
     "front": "B330011653501063C0_N_01_shop",
-    "sign": "B330011653501063C0_N_01_sign",
-    "survey": "B330011653501063C0_N_01_survey"
+    "sign": "B330011653501063C0_N_01_sign"
    },
-   "notes": [],
+   "notes": [
+    "hanging sign left out: no room for it"
+   ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
      1019,
-     2213
+     1903
     ],
     "tile_px": [
      370,
@@ -2496,7 +2452,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.049
    },
    "same_as": null,
    "shutter_census": false,
@@ -2508,22 +2464,8 @@
      "bay": "B330011653501063C0_N_01",
      "bay_kind": "shop",
      "cells": 12,
-     "cover_box": {
-      "u": [
-       4.48,
-       4.57
-      ],
-      "v": [
-       4.23,
-       4.87
-      ],
-      "w": [
-       -0.01,
-       1.032
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330011653501063C0_N_01",
      "reason": "",
      "side": "B330011653501063C0:N",
@@ -2541,7 +2483,7 @@
       4.85
      ],
      "w": [
-      0.0,
+      0.004,
       1.012
      ]
     }
@@ -2551,14 +2493,14 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.004
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.04,
+    "back": 0.042,
     "board": "#7d2226",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2574,7 +2516,7 @@
      2.7,
      3.8
     ],
-    "w": 0.29
+    "w": 0.292
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -2601,7 +2543,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      1771,
-     2213
+     1903
     ],
     "tile_px": [
      502,
@@ -2615,7 +2557,7 @@
      0.3,
      2.7
     ],
-    "w": 0.085
+    "w": 0.087
    },
    "same_as": null,
    "shutter_census": true,
@@ -2629,7 +2571,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.04
+   "wall_offset": 0.042
   },
   {
    "awning_depth": 1.0,
@@ -2646,14 +2588,14 @@
       4.2
      ],
      "w": [
-      0.33,
-      0.93
+      0.332,
+      0.932
      ],
-     "wall": 0.0
+     "wall": 0.001
     }
    ],
    "fascia": {
-    "back": 0.0,
+    "back": 0.002,
     "board": "#7d2226",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2669,7 +2611,7 @@
      2.4,
      3.6
     ],
-    "w": 0.25
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -2701,8 +2643,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1940,
-     406
+     1108,
+     377
     ],
     "tile_px": [
      447,
@@ -2716,7 +2658,7 @@
      0.3,
      2.4
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -2730,13 +2672,13 @@
     "goods": 94,
     "sign": 26
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "awning_depth": 1.0,
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.001,
     "board": "#24382f",
     "px_per_m": 200.0,
     "text": "#d8b04a",
@@ -2752,7 +2694,7 @@
      2.6,
      3.6
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 4.2,
@@ -2777,7 +2719,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      1291,
-     2483
+     2173
     ],
     "tile_px": [
      309,
@@ -2791,7 +2733,7 @@
      0.3,
      2.6
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -2805,7 +2747,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "from": 7.15,
@@ -2821,8 +2763,8 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     3046,
-     1662
+     3090,
+     1352
     ],
     "tile_px": [
      144,
@@ -2897,8 +2839,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     601,
-     2753
+     1551,
+     2443
     ],
     "tile_px": [
      326,
@@ -2932,7 +2874,7 @@
    "awning_depth": 1.0,
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": -0.001,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -2948,7 +2890,7 @@
      2.4,
      3.6
     ],
-    "w": 0.25
+    "w": 0.249
    },
    "fascia_depth": 0.25,
    "from": 11.7,
@@ -2980,8 +2922,8 @@
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     2970,
-     406
+     2138,
+     377
     ],
     "tile_px": [
      293,
@@ -2995,7 +2937,7 @@
      0.3,
      2.4
     ],
-    "w": 0.045
+    "w": 0.044
    },
    "same_as": null,
    "shutter_census": false,
@@ -3009,12 +2951,12 @@
     "goods": 184,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.001,
     "board": "#5d4034",
     "px_per_m": 200.0,
     "text": "#c9a24a",
@@ -3030,7 +2972,7 @@
      2.7,
      3.8
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 0.3,
@@ -3055,7 +2997,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      2787,
-     2213
+     1903
     ],
     "tile_px": [
      436,
@@ -3069,7 +3011,7 @@
      0.3,
      2.7
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -3083,13 +3025,13 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "awning_depth": 1.0,
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.001,
     "board": "#2f7a3a",
     "px_per_m": 200.0,
     "text": "#fff2c0",
@@ -3105,7 +3047,7 @@
      2.6,
      3.6
     ],
-    "w": 0.25
+    "w": 0.251
    },
    "fascia_depth": 0.25,
    "from": 4.8,
@@ -3133,7 +3075,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      1921,
-     2483
+     2173
     ],
     "tile_px": [
      469,
@@ -3147,7 +3089,7 @@
      0.3,
      2.6
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -3161,13 +3103,13 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "awning_depth": 1.0,
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.002,
     "board": "#a8262a",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -3183,7 +3125,7 @@
      2.8,
      3.6
     ],
-    "w": 0.25
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 0,
@@ -3212,8 +3154,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     1662
+     2803,
+     1018
     ],
     "tile_px": [
      458,
@@ -3227,7 +3169,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -3241,17 +3183,35 @@
     "goods": 40,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
-   "blades": [],
+   "blades": [
+    {
+     "at": 3.95,
+     "thick": 0.1,
+     "tile_px": [
+      120,
+      158
+     ],
+     "v": [
+      3.77,
+      4.558
+     ],
+     "w": [
+      0.351,
+      0.952
+     ],
+     "wall": 0.251
+    }
+   ],
    "canopy": {
     "v0": 2.56,
     "v1": 4.24,
-    "w": 0.353
+    "w": 0.251
    },
    "fascia": {
-    "back": 0.353,
+    "back": 0.261,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#8a2a2a",
@@ -3264,12 +3224,12 @@
      4.6
     ],
     "v": [
-     2.48,
-     3.48
+     2.58,
+     3.58
     ],
-    "w": 0.403
+    "w": 0.511
    },
-   "fascia_depth": 0.143,
+   "fascia_depth": 0.25,
    "from": 0.2,
    "gag": null,
    "ground": 3.752,
@@ -3285,24 +3245,22 @@
    "name_zh": "和安藥行",
    "nodes": {
     "front": "B330121652401063C0_E_00_shop",
-    "sign": "B330121652401063C0_E_00_sign",
-    "survey": "B330121652401063C0_E_00_survey"
+    "sign": "B330121652401063C0_E_00_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented",
     "stands 0.25 m out, in front of what the wall has there",
-    "awning left out: no room for it",
-    "name board on the canopy's front, 0.09 m from the wall"
+    "awning left out: no room for it"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1265,
-     2753
+     456,
+     2443
     ],
     "tile_px": [
      469,
-     240
+     251
     ],
     "u": [
      0.27,
@@ -3310,9 +3268,9 @@
     ],
     "v": [
      0.3,
-     2.48
+     2.58
     ],
-    "w": 0.305
+    "w": 0.306
    },
    "same_as": null,
    "shutter_census": false,
@@ -3324,22 +3282,8 @@
      "bay": "B330121652401063C0_E_00",
      "bay_kind": "shop",
      "cells": 32,
-     "cover_box": {
-      "u": [
-       3.903,
-       3.997
-      ],
-      "v": [
-       3.75,
-       4.578
-      ],
-      "w": [
-       0.25,
-       0.632
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330121652401063C0_E_00",
      "reason": "",
      "side": "B330121652401063C0:E",
@@ -3357,7 +3301,7 @@
       4.558
      ],
      "w": [
-      0.01,
+      0.011,
       0.612
      ]
     }
@@ -3367,19 +3311,37 @@
    "tris": {
     "front": 30,
     "goods": 0,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": 0.26
+   "wall_offset": 0.261
   },
   {
-   "blades": [],
+   "blades": [
+    {
+     "at": 5.07,
+     "thick": 0.1,
+     "tile_px": [
+      90,
+      250
+     ],
+     "v": [
+      3.65,
+      4.902
+     ],
+     "w": [
+      0.332,
+      0.782
+     ],
+     "wall": 0.232
+    }
+   ],
    "canopy": {
-    "v0": 2.56,
+    "v0": 2.68,
     "v1": 4.24,
-    "w": 0.369
+    "w": 0.251
    },
    "fascia": {
-    "back": 0.5,
+    "back": 0.251,
     "board": "#b3282c",
     "px_per_m": 200.0,
     "text": "#f4ead2",
@@ -3392,18 +3354,18 @@
      9.5
     ],
     "v": [
-     2.58,
-     3.58
+     2.6,
+     3.6
     ],
-    "w": 0.75
+    "w": 0.301
    },
-   "fascia_depth": 0.25,
+   "fascia_depth": 0.299,
    "from": 5.0,
    "gag": 1,
    "goods": [
     "jars"
    ],
-   "goods_depth": 0.5,
+   "goods_depth": 0.75,
    "ground": 3.684,
    "hours": [
     9.5,
@@ -3418,22 +3380,22 @@
    "nodes": {
     "front": "B330121652401063C0_E_01_shop",
     "goods": "B330121652401063C0_E_01_goods",
-    "sign": "B330121652401063C0_E_01_sign",
-    "survey": "B330121652401063C0_E_01_survey"
+    "sign": "B330121652401063C0_E_01_sign"
    },
    "notes": [
     "census has no sign: fascia colours invented",
-    "stands 0.50 m out, in front of what the wall has there"
+    "hanging sign moved -0.55 m along and +1.06 m up, to where there is room",
+    "name board on the canopy's front, 0.25 m from the wall"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     34,
-     406
+     2860,
+     34
     ],
     "tile_px": [
      480,
-     251
+     253
     ],
     "u": [
      5.07,
@@ -3441,9 +3403,9 @@
     ],
     "v": [
      0.3,
-     2.58
+     2.6
     ],
-    "w": 0.545
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -3454,7 +3416,7 @@
     {
      "bay": "B330121652401063C0_E_01",
      "bay_kind": "shop",
-     "cells": 10514,
+     "cells": 10513,
      "kind": "large",
      "owner": "B330121652401063C0_E_01",
      "reason": "wider than a sign or an air conditioner",
@@ -3473,7 +3435,7 @@
       5.325
      ],
      "w": [
-      0.0,
+      0.002,
       0.353
      ]
     },
@@ -3481,22 +3443,8 @@
      "bay": "B330121652401063C0_E_01",
      "bay_kind": "shop",
      "cells": 1974,
-     "cover_box": {
-      "u": [
-       5.6,
-       5.642
-      ],
-      "v": [
-       2.566,
-       3.858
-      ],
-      "w": [
-       0.49,
-       0.39
-      ]
-     },
-     "cover_tris": 10,
      "kind": "blade",
+     "note": "no shop on this side owns it: left as surveyed",
      "owner": "B330121652401063C0_E_01",
      "reason": "",
      "side": "B330121652401063C0:E",
@@ -3514,7 +3462,7 @@
       3.838
      ],
      "w": [
-      0.0,
+      0.002,
       0.37
      ]
     }
@@ -3524,9 +3472,9 @@
    "tris": {
     "front": 30,
     "goods": 120,
-    "sign": 20
+    "sign": 26
    },
-   "wall_offset": 0.5
+   "wall_offset": 0.002
   },
   {
    "from": 0.3,
@@ -3544,7 +3492,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "blades": [],
@@ -3591,7 +3539,7 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1108,
+     34,
      34
     ],
     "tile_px": [
@@ -3636,8 +3584,8 @@
    "panel": {
     "px_per_m": 110.4,
     "sheet_xy": [
-     3196,
-     1662
+     3240,
+     1352
     ],
     "tile_px": [
      117,
@@ -3665,7 +3613,7 @@
   {
    "blades": [],
    "fascia": {
-    "back": 0.006,
+    "back": 0.007,
     "board": "#79312a",
     "px_per_m": 200.0,
     "text": "#f0e0b8",
@@ -3681,7 +3629,7 @@
      2.6,
      3.6
     ],
-    "w": 0.066
+    "w": 0.067
    },
    "fascia_depth": 0.06,
    "from": 6.6,
@@ -3709,7 +3657,7 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      2871,
-     2483
+     2173
     ],
     "tile_px": [
      491,
@@ -3723,7 +3671,7 @@
      0.3,
      2.6
     ],
-    "w": 0.051
+    "w": 0.052
    },
    "same_as": null,
    "shutter_census": false,
@@ -3737,12 +3685,12 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.006
+   "wall_offset": 0.007
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.006,
+    "back": 0.007,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
@@ -3758,7 +3706,7 @@
      2.8,
      3.8
     ],
-    "w": 0.066
+    "w": 0.067
    },
    "fascia_depth": 0.06,
    "from": 11.6,
@@ -3785,8 +3733,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     931,
-     1662
+     3,
+     1352
     ],
     "tile_px": [
      491,
@@ -3800,7 +3748,7 @@
      0.3,
      2.8
     ],
-    "w": 0.051
+    "w": 0.052
    },
    "same_as": null,
    "shutter_census": false,
@@ -3814,18 +3762,13 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.006
+   "wall_offset": 0.007
   },
   {
    "awning_depth": 1.0,
    "blades": [],
-   "canopy": {
-    "v0": 3.04,
-    "v1": 4.24,
-    "w": 0.096
-   },
    "fascia": {
-    "back": 0.096,
+    "back": 0.002,
     "board": "#0b6e4f",
     "px_per_m": 200.0,
     "text": "#fff3c4",
@@ -3838,12 +3781,12 @@
      4.6
     ],
     "v": [
-     3.06,
-     4.06
+     2.6,
+     3.6
     ],
-    "w": 0.146
+    "w": 0.252
    },
-   "fascia_depth": 0.146,
+   "fascia_depth": 0.25,
    "from": 0.2,
    "gag": null,
    "ground": 3.958,
@@ -3862,18 +3805,17 @@
     "sign": "B330191651701063C0_N_00_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "name board on the canopy's front, 0.10 m from the wall"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
      34,
-     34
+     377
     ],
     "tile_px": [
      469,
-     304
+     253
     ],
     "u": [
      0.27,
@@ -3881,9 +3823,9 @@
     ],
     "v": [
      0.3,
-     3.06
+     2.6
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -3897,35 +3839,30 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "blades": [],
-   "canopy": {
-    "v0": 3.04,
-    "v1": 4.0,
-    "w": 0.098
-   },
    "fascia": {
-    "back": 0.098,
+    "back": 0.002,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#b3282c",
     "tile_px": [
      900,
-     184
+     200
     ],
     "u": [
      5.0,
      9.5
     ],
     "v": [
-     3.06,
-     3.98
+     2.8,
+     3.8
     ],
-    "w": 0.148
+    "w": 0.252
    },
-   "fascia_depth": 0.146,
+   "fascia_depth": 0.25,
    "from": 5.0,
    "gag": null,
    "ground": 3.972,
@@ -3944,18 +3881,17 @@
     "sign": "B330191651701063C0_N_01_sign"
    },
    "notes": [
-    "census has no sign: fascia colours invented",
-    "name board on the canopy's front, 0.10 m from the wall"
+    "census has no sign: fascia colours invented"
    ],
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     2523,
-     1337
+     997,
+     1352
     ],
     "tile_px": [
      480,
-     304
+     275
     ],
     "u": [
      5.07,
@@ -3963,7 +3899,7 @@
     ],
     "v": [
      0.3,
-     3.06
+     2.8
     ],
     "w": 0.047
    },
@@ -4025,12 +3961,12 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "blades": [],
    "fascia": {
-    "back": 0.0,
+    "back": 0.002,
     "board": "#e6e4e0",
     "px_per_m": 200.0,
     "text": "#1c5c9a",
@@ -4046,7 +3982,7 @@
      2.8,
      3.8
     ],
-    "w": 0.25
+    "w": 0.252
    },
    "fascia_depth": 0.25,
    "from": 5.2,
@@ -4072,8 +4008,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1925,
-     1662
+     1969,
+     1352
     ],
     "tile_px": [
      392,
@@ -4087,7 +4023,7 @@
      0.3,
      2.8
     ],
-    "w": 0.045
+    "w": 0.047
    },
    "same_as": null,
    "shutter_census": false,
@@ -4101,7 +4037,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.002
   },
   {
    "from": 0.6,
@@ -4117,8 +4053,8 @@
    "panel": {
     "px_per_m": 110.0,
     "sheet_xy": [
-     2299,
-     975
+     3095,
+     667
     ],
     "tile_px": [
      887,
@@ -4132,7 +4068,7 @@
      0.12,
      3.1
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "side": "B330281656902063C0:S",
    "survey": [
@@ -4147,7 +4083,7 @@
      "size_m": [
       8.2,
       0.6,
-      0.31
+      0.3
      ],
      "u": [
       0.6,
@@ -4158,7 +4094,7 @@
       5.2
      ],
      "w": [
-      -0.0,
+      0.001,
       0.305
      ]
     }
@@ -4169,7 +4105,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "detail": "cash_machine",
@@ -4187,7 +4123,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      3771,
-     3010
+     2700
     ],
     "tile_px": [
      88,
@@ -4201,7 +4137,7 @@
      0.25,
      1.9
     ],
-    "w": 0.045
+    "w": 0.041
    },
    "side": "B330361655801063C0:S",
    "to": 1.8,
@@ -4210,17 +4146,17 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.004
   },
   {
    "blades": [],
    "canopy": {
     "v0": 3.52,
     "v1": 4.24,
-    "w": 1.587
+    "w": 1.59
    },
    "fascia": {
-    "back": 1.587,
+    "back": 1.59,
     "board": "#565866",
     "px_per_m": 200.0,
     "text": "#e8d9a0",
@@ -4233,12 +4169,12 @@
      8.6
     ],
     "v": [
-     3.54,
-     4.22
+     3.44,
+     4.12
     ],
-    "w": 1.637
+    "w": 1.64
    },
-   "fascia_depth": 1.637,
+   "fascia_depth": 1.644,
    "from": 1.8,
    "gag": null,
    "ground": 3.687,
@@ -4263,11 +4199,11 @@
     "px_per_m": 110.1,
     "sheet_xy": [
      3,
-     975
+     667
     ],
     "tile_px": [
      733,
-     356
+     345
     ],
     "u": [
      1.87,
@@ -4275,9 +4211,9 @@
     ],
     "v": [
      0.3,
-     3.54
+     3.44
     ],
-    "w": 0.045
+    "w": 0.041
    },
    "same_as": null,
    "shutter_census": false,
@@ -4307,7 +4243,7 @@
       4.336
      ],
      "w": [
-      0.0,
+      -0.004,
       1.587
      ]
     }
@@ -4319,7 +4255,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.004
   },
   {
    "from": 8.6,
@@ -4335,8 +4271,8 @@
    "panel": {
     "px_per_m": 110.2,
     "sheet_xy": [
-     3192,
-     975
+     3,
+     1018
     ],
     "tile_px": [
      249,
@@ -4350,7 +4286,7 @@
      0.12,
      3.1
     ],
-    "w": 0.045
+    "w": 0.04
    },
    "side": "B330361655801063C0:S",
    "to": 11.0,
@@ -4359,7 +4295,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.005
   },
   {
    "detail": "stone_plaque",
@@ -4377,7 +4313,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      3865,
-     3010
+     2700
     ],
     "tile_px": [
      154,
@@ -4391,7 +4327,7 @@
      1.25,
      2.15
     ],
-    "w": 0.045
+    "w": 0.04
    },
    "side": "B330361655801063C0:S",
    "to": 14.2,
@@ -4400,7 +4336,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.005
   },
   {
    "detail": "poster",
@@ -4418,7 +4354,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      3,
-     2483
+     2173
     ],
     "tile_px": [
      770,
@@ -4432,7 +4368,7 @@
      0.5,
      2.9
     ],
-    "w": 0.278
+    "w": 0.28
    },
    "side": "B330521655701063C0:E",
    "to": 7.44,
@@ -4441,7 +4377,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.233
+   "wall_offset": 0.235
   },
   {
    "from": 7.44,
@@ -4475,8 +4411,8 @@
    "panel": {
     "px_per_m": 110.3,
     "sheet_xy": [
-     3319,
-     1662
+     3363,
+     1352
     ],
     "tile_px": [
      139,
@@ -4490,7 +4426,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.043
    },
    "side": "B330521655701063C0:E",
    "to": 14.84,
@@ -4499,7 +4435,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.002
   },
   {
    "from": 14.84,
@@ -4517,33 +4453,33 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.002
   },
   {
    "blades": [],
    "canopy": {
-    "v0": 3.16,
+    "v0": 3.28,
     "v1": 4.24,
-    "w": 0.557
+    "w": 0.558
    },
    "fascia": {
-    "back": 0.557,
+    "back": 0.558,
     "board": "#24407e",
     "px_per_m": 200.0,
     "text": "#e9ecef",
     "tile_px": [
      760,
-     200
+     184
     ],
     "u": [
      0.6,
      4.4
     ],
     "v": [
-     3.18,
-     4.18
+     3.2,
+     4.12
     ],
-    "w": 0.607
+    "w": 0.608
    },
    "fascia_depth": 0.607,
    "from": 0.6,
@@ -4569,12 +4505,12 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     1705,
-     1337
+     518,
+     1018
     ],
     "tile_px": [
      403,
-     317
+     319
     ],
     "u": [
      0.67,
@@ -4582,9 +4518,9 @@
     ],
     "v": [
      0.3,
-     3.18
+     3.2
     ],
-    "w": 0.045
+    "w": 0.046
    },
    "same_as": null,
    "shutter_census": false,
@@ -4598,7 +4534,7 @@
     "goods": 0,
     "sign": 10
    },
-   "wall_offset": 0.0
+   "wall_offset": 0.001
   },
   {
    "detail": "poster",
@@ -4616,7 +4552,7 @@
     "px_per_m": 110.0,
     "sheet_xy": [
      779,
-     2483
+     2173
     ],
     "tile_px": [
      506,
@@ -4646,10 +4582,10 @@
    "canopy": {
     "v0": 3.28,
     "v1": 4.24,
-    "w": 0.559
+    "w": 0.557
    },
    "fascia": {
-    "back": 0.559,
+    "back": 0.557,
     "board": "#d5dbe2",
     "px_per_m": 200.0,
     "text": "#24407e",
@@ -4665,9 +4601,9 @@
      3.2,
      4.12
     ],
-    "w": 0.609
+    "w": 0.607
    },
-   "fascia_depth": 0.609,
+   "fascia_depth": 0.607,
    "from": 9.4,
    "gag": null,
    "ground": 3.662,
@@ -4691,8 +4627,8 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     3,
-     1337
+     1336,
+     1018
     ],
     "tile_px": [
      447,
@@ -4736,7 +4672,7 @@
       4.422
      ],
      "w": [
-      -0.0,
+      0.0,
       0.56
      ]
     }
@@ -4755,10 +4691,10 @@
    "canopy": {
     "v0": 3.28,
     "v1": 4.24,
-    "w": 0.559
+    "w": 0.557
    },
    "fascia": {
-    "back": 0.559,
+    "back": 0.557,
     "board": "#8e8f9c",
     "px_per_m": 200.0,
     "text": "#e8d9a0",
@@ -4771,12 +4707,12 @@
      17.3
     ],
     "v": [
-     3.2,
-     4.12
+     3.3,
+     4.22
     ],
-    "w": 0.609
+    "w": 0.607
    },
-   "fascia_depth": 0.609,
+   "fascia_depth": 0.607,
    "from": 13.6,
    "gag": null,
    "ground": 3.634,
@@ -4801,12 +4737,12 @@
    "panel": {
     "px_per_m": 110.1,
     "sheet_xy": [
-     909,
-     1337
+     1481,
+     667
     ],
     "tile_px": [
      392,
-     319
+     330
     ],
     "u": [
      13.67,
@@ -4814,7 +4750,7 @@
     ],
     "v": [
      0.3,
-     3.2
+     3.3
     ],
     "w": 0.045
    },
@@ -4846,8 +4782,8 @@
    "panel": {
     "px_per_m": 110.3,
     "sheet_xy": [
-     3464,
-     1662
+     3508,
+     1352
     ],
     "tile_px": [
      150,
@@ -4861,7 +4797,7 @@
      0.12,
      2.55
     ],
-    "w": 0.045
+    "w": 0.044
    },
    "side": "B330521655701063C0:S",
    "to": 18.9,
@@ -4870,7 +4806,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.001
   },
   {
    "built": [
@@ -4893,8 +4829,8 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     3495,
-     1337
+     2242,
+     1018
     ],
     "tile_px": [
      555,
@@ -5104,7 +5040,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.238
      ]
     },
@@ -5119,7 +5055,7 @@
      "size_m": [
       0.05,
       3.45,
-      1.46
+      1.47
      ],
      "u": [
       2.4,
@@ -5130,7 +5066,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.464
      ]
     },
@@ -5156,7 +5092,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.989
      ]
     },
@@ -5182,7 +5118,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.5
      ]
     },
@@ -5208,7 +5144,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.377
      ]
     },
@@ -5223,7 +5159,7 @@
      "size_m": [
       0.05,
       3.45,
-      1.25
+      1.26
      ],
      "u": [
       4.05,
@@ -5234,7 +5170,7 @@
       5.65
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.253
      ]
     }
@@ -5245,7 +5181,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": -0.0
+   "wall_offset": -0.002
   },
   {
    "built": [
@@ -5267,8 +5203,8 @@
    "panel": {
     "px_per_m": 109.9,
     "sheet_xy": [
-     3447,
-     975
+     258,
+     1018
     ],
     "tile_px": [
      254,
@@ -5282,7 +5218,7 @@
      0.12,
      3.1
     ],
-    "w": 0.045
+    "w": 0.043
    },
    "side": "B330581659002063C0:N",
    "survey": [
@@ -5308,7 +5244,7 @@
       5.547
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.25
      ]
     },
@@ -5323,7 +5259,7 @@
      "size_m": [
       0.05,
       3.35,
-      1.47
+      1.48
      ],
      "u": [
       13.55,
@@ -5334,7 +5270,7 @@
       5.547
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.475
      ]
     },
@@ -5360,7 +5296,7 @@
       5.547
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.987
      ]
     },
@@ -5386,7 +5322,7 @@
       5.547
      ],
      "w": [
-      -0.0,
+      -0.002,
       1.152
      ]
     }
@@ -5397,7 +5333,7 @@
     "goods": 0,
     "sign": 0
    },
-   "wall_offset": 0.0
+   "wall_offset": -0.002
   }
  ],
  "block": "block_-7_-3",
@@ -5409,15 +5345,15 @@
  "sheets": {
   "deep": [
    4096,
-   972
+   664
   ],
   "shops": [
    4096,
-   3240
+   2928
   ],
   "signs": [
    4096,
-   1844
+   1828
   ]
  },
  "shops_glb": "block_-7_-3_shops.glb",
@@ -5442,7 +5378,7 @@
     "size_m": [
      1.53,
      0.8,
-     0.34
+     0.35
     ],
     "u": [
      16.895,
@@ -5453,7 +5389,7 @@
      5.011
     ],
     "w": [
-     0.001,
+     -0.005,
      0.341
     ]
    }
@@ -5471,7 +5407,7 @@
     "size_m": [
      0.1,
      0.97,
-     1.44
+     1.43
     ],
     "u": [
      1.607,
@@ -5482,7 +5418,7 @@
      3.229
     ],
     "w": [
-     0.0,
+     0.006,
      1.438
     ]
    },
@@ -5498,7 +5434,7 @@
     "size_m": [
      0.05,
      0.43,
-     0.98
+     0.97
     ],
     "u": [
      3.83,
@@ -5509,7 +5445,7 @@
      2.687
     ],
     "w": [
-     0.0,
+     0.006,
      0.978
     ]
    },
@@ -5536,7 +5472,7 @@
      3.117
     ],
     "w": [
-     0.0,
+     0.005,
      0.774
     ]
    },
@@ -5552,7 +5488,7 @@
     "size_m": [
      0.08,
      0.73,
-     1.02
+     1.01
     ],
     "u": [
      13.083,
@@ -5563,7 +5499,7 @@
      3.849
     ],
     "w": [
-     0.0,
+     0.005,
      1.017
     ]
    },
@@ -5590,7 +5526,7 @@
      3.137
     ],
     "w": [
-     0.0,
+     0.004,
      1.495
     ]
    },
@@ -5617,7 +5553,7 @@
      4.85
     ],
     "w": [
-     0.0,
+     0.004,
      1.012
     ]
    },
@@ -5644,7 +5580,7 @@
      4.558
     ],
     "w": [
-     0.01,
+     0.011,
      0.612
     ]
    },
@@ -5671,7 +5607,7 @@
      3.838
     ],
     "w": [
-     0.0,
+     0.002,
      0.37
     ]
    }
@@ -5689,7 +5625,7 @@
     "size_m": [
      5.09,
      0.0,
-     1.88
+     1.89
     ],
     "u": [
      -0.009,
@@ -5700,7 +5636,7 @@
      5.406
     ],
     "w": [
-     -0.0,
+     -0.001,
      1.884
     ]
    },
@@ -5716,7 +5652,7 @@
     "size_m": [
      3.44,
      0.97,
-     0.46
+     0.45
     ],
     "u": [
      3.899,
@@ -5727,7 +5663,7 @@
      3.463
     ],
     "w": [
-     -0.0,
+     0.007,
      0.455
     ]
    },
@@ -5743,7 +5679,7 @@
     "size_m": [
      4.47,
      0.93,
-     0.38
+     0.37
     ],
     "u": [
      15.514,
@@ -5754,7 +5690,7 @@
      3.489
     ],
     "w": [
-     0.07,
+     0.076,
      0.449
     ]
    },
@@ -5770,7 +5706,7 @@
     "size_m": [
      4.58,
      0.63,
-     0.4
+     0.39
     ],
     "u": [
      22.44,
@@ -5781,7 +5717,7 @@
      3.281
     ],
     "w": [
-     0.07,
+     0.076,
      0.47
     ]
    },
@@ -5797,7 +5733,7 @@
     "size_m": [
      1.71,
      0.97,
-     0.27
+     0.26
     ],
     "u": [
      0.001,
@@ -5808,7 +5744,7 @@
      3.229
     ],
     "w": [
-     0.0,
+     0.006,
      0.268
     ]
    },
@@ -5824,7 +5760,7 @@
     "size_m": [
      19.69,
      1.26,
-     1.45
+     1.44
     ],
     "u": [
      0.001,
@@ -5835,7 +5771,7 @@
      5.006
     ],
     "w": [
-     0.0,
+     0.005,
      1.449
     ]
    },
@@ -5851,7 +5787,7 @@
     "size_m": [
      17.98,
      1.13,
-     0.27
+     0.26
     ],
     "u": [
      1.71,
@@ -5862,7 +5798,7 @@
      3.257
     ],
     "w": [
-     0.0,
+     0.005,
      0.268
     ]
    },
@@ -5889,7 +5825,7 @@
      3.559
     ],
     "w": [
-     0.001,
+     0.0,
      0.495
     ]
    },
@@ -5916,7 +5852,7 @@
      4.512
     ],
     "w": [
-     0.001,
+     0.0,
      0.968
     ]
    },
@@ -5932,7 +5868,7 @@
     "size_m": [
      8.49,
      0.97,
-     0.42
+     0.43
     ],
     "u": [
      9.935,
@@ -5943,14 +5879,14 @@
      3.4
     ],
     "w": [
-     0.001,
+     -0.002,
      0.425
     ]
    },
    {
     "bay": "B330121652401063C0_E_01",
     "bay_kind": "shop",
-    "cells": 10514,
+    "cells": 10513,
     "id": "B330121652401063C0:E#18",
     "kind": "large",
     "owner": "B330121652401063C0_E_01",
@@ -5970,7 +5906,7 @@
      5.325
     ],
     "w": [
-     0.0,
+     0.002,
      0.353
     ]
    },
@@ -6013,7 +5949,7 @@
     "size_m": [
      8.2,
      0.6,
-     0.31
+     0.3
     ],
     "u": [
      0.6,
@@ -6024,7 +5960,7 @@
      5.2
     ],
     "w": [
-     -0.0,
+     0.001,
      0.305
     ]
    },
@@ -6051,7 +5987,7 @@
      4.336
     ],
     "w": [
-     0.0,
+     -0.004,
      1.587
     ]
    },
@@ -6078,7 +6014,7 @@
      4.422
     ],
     "w": [
-     -0.0,
+     0.0,
      0.56
     ]
    },
@@ -6240,7 +6176,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.238
     ]
    },
@@ -6256,7 +6192,7 @@
     "size_m": [
      0.05,
      3.45,
-     1.46
+     1.47
     ],
     "u": [
      2.4,
@@ -6267,7 +6203,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.464
     ]
    },
@@ -6294,7 +6230,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.989
     ]
    },
@@ -6321,7 +6257,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.5
     ]
    },
@@ -6348,7 +6284,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.377
     ]
    },
@@ -6364,7 +6300,7 @@
     "size_m": [
      0.05,
      3.45,
-     1.25
+     1.26
     ],
     "u": [
      4.05,
@@ -6375,7 +6311,7 @@
      5.65
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.253
     ]
    },
@@ -6402,7 +6338,7 @@
      5.547
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.25
     ]
    },
@@ -6418,7 +6354,7 @@
     "size_m": [
      0.05,
      3.35,
-     1.47
+     1.48
     ],
     "u": [
      13.55,
@@ -6429,7 +6365,7 @@
      5.547
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.475
     ]
    },
@@ -6456,7 +6392,7 @@
      5.547
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.987
     ]
    },
@@ -6483,14 +6419,14 @@
      5.547
     ],
     "w": [
-     -0.0,
+     -0.002,
      1.152
     ]
    }
   ]
  },
  "triangles": {
-  "shops": 3110,
-  "signs": 544
+  "shops": 3156,
+  "signs": 534
  }
 }

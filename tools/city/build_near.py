@@ -155,6 +155,7 @@ def far(block, S, centre):
             c[:, :3] = np.repeat(np.median(colour[i], axis=1), 3, axis=0)
             s = (*s[:2], c, *s[3:])
         out[name] = s
+    out.pop("TodoMark", None)                                                  # too far away to read; the shell's stand where the old walls were
     return out
 
 
