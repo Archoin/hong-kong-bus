@@ -1,10 +1,22 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/city/near/block_-1_5.glb" id="near_-1_5"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_1_7.glb" id="shell_1_7"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_1_7.scn" id="solid_1_7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_18_10.glb" id="shell_18_10"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_18_10.scn" id="solid_18_10"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_14_9.glb" id="shell_14_9"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_14_9.scn" id="solid_14_9"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_14_7.glb" id="shell_14_7"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_14_7.scn" id="solid_14_7"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_-3_4.glb" id="shell_-3_4"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_-3_4.scn" id="solid_-3_4"]
+[ext_resource type="PackedScene" path="res://assets/city/blocks/block_0_-3.glb" id="shell_0_-3"]
+[ext_resource type="PackedScene" path="res://assets/city/collision/block_0_-3.scn" id="solid_0_-3"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_11_6.glb" id="near_11_6"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_5_6.glb" id="near_5_6"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_6_6.glb" id="near_6_6"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_8_7.glb" id="near_8_7"]
-[ext_resource type="PackedScene" path="res://assets/city/near/block_-1_5.glb" id="near_-1_5"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_19_6.glb" id="near_19_6"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_-2_4.glb" id="near_-2_4"]
 [ext_resource type="PackedScene" path="res://assets/city/near/block_22_10.glb" id="near_22_10"]
@@ -1692,3 +1704,33 @@ script = ExtResource("city_lod")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 950, 17.19542, 850)
 
 [node name="block_9_8_collision" type="StaticBody3D" parent="." unique_id=208650200 instance=ExtResource("361_5a172")]
+
+[node name="block_0_-3" type="Node3D" parent="." unique_id=1491185 instance=ExtResource("shell_0_-3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 4.17525196, -250)
+
+[node name="block_0_-3_collision" type="StaticBody3D" parent="." unique_id=1163074521 instance=ExtResource("solid_0_-3")]
+
+[node name="block_-3_4" type="Node3D" parent="." unique_id=1623585568 instance=ExtResource("shell_-3_4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -250, 115.918243, 450)
+
+[node name="block_-3_4_collision" type="StaticBody3D" parent="." unique_id=629155848 instance=ExtResource("solid_-3_4")]
+
+[node name="block_14_7" type="Node3D" parent="." unique_id=1716280376 instance=ExtResource("shell_14_7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1450, 5.67299461, 750)
+
+[node name="block_14_7_collision" type="StaticBody3D" parent="." unique_id=587826960 instance=ExtResource("solid_14_7")]
+
+[node name="block_14_9" type="Node3D" parent="." unique_id=32796991 instance=ExtResource("shell_14_9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1450, 21.0408211, 950)
+
+[node name="block_14_9_collision" type="StaticBody3D" parent="." unique_id=1152494103 instance=ExtResource("solid_14_9")]
+
+[node name="block_18_10" type="Node3D" parent="." unique_id=1085486045 instance=ExtResource("shell_18_10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1850, 5.6765871, 1050)
+
+[node name="block_18_10_collision" type="StaticBody3D" parent="." unique_id=1975770876 instance=ExtResource("solid_18_10")]
+
+[node name="block_1_7" type="Node3D" parent="." unique_id=1695158872 instance=ExtResource("shell_1_7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 150, 107.522156, 750)
+
+[node name="block_1_7_collision" type="StaticBody3D" parent="." unique_id=451577056 instance=ExtResource("solid_1_7")]

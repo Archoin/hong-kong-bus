@@ -19,6 +19,8 @@ The priorities set **95 %+ for landmarks** and **75 %+ for regular buildings**. 
 | Not broken | **60 %** | [`tools/city/integrity.py`](../tools/city/integrity.py): holes, parts in the air, parts running through each other, flicker, cut or missing windows, crumpled surfaces, blocked pavement, wrong shape at any height; shop fronts that hang above the ground, have a wall or sign in front, or are missing |
 | Accurate | 40 % | the table below |
 
+**Nothing hangs in the air** (owner, 2026-12-28). A building is also checked against what the game really holds, neighbouring blocks included, not only against the survey: a tower and its podium can be two models in two blocks, and the tower alone matches the survey perfectly. Run `integrity.py --support --jobs 7` (whole game, under a minute) after adding or removing any block; it must report that 0 buildings float. If the survey has the missing part, put its block in the game: `build_shells.py <block>`, `write_collision.gd`, `install_near.py --shell <block>`, import. If the survey has nothing there, list the tower in `tools/source/city/missing_podiums.json`.
+
 A building with a serious fault of the first kind counts as **broken** and cannot score more than 50, so it always fails. The tool measures only the finished model, never how it was made, so every method is judged alike.
 
 For the accuracy part, each building is compared with its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest.
