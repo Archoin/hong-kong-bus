@@ -17,6 +17,7 @@ import warnings
 from pathlib import Path
 
 import numpy as np
+from scipy.signal import savgol_filter
 import shapely
 from scipy.interpolate import CubicSpline
 from shapely.affinity import affine_transform
@@ -212,6 +213,23 @@ def meet(ends, blend=12.0):
                             d[key] = keep + [[s + away] + own, [s, v]] if away < 0 else [[s, v], [s + away] + own] + keep
 
 
+def smooth(v, metres=30.0, jump=0.5):
+    """A deck's edge along the road. The survey draws it in short straight pieces a hand's breadth apart, which reads as a wobbling wall: fit a gentle curve. Real steps (a ramp's slanted mouth) stay."""
+    v = steady(v, 25)
+    k, n = 6, len(v)
+    if n < 20:
+        return v
+    slope = np.array([np.polyfit(range(b - a), v[a:b], 1)[0] for a, b in ((max(0, i - 40), min(n, i + 40)) for i in range(n))])
+    step = np.zeros(n)
+    step[k:-k] = np.abs(v[2 * k:] - v[:-2 * k] - 2 * k * slope[k:-k])
+    cuts = [0] + [int(a + step[a:b].argmax()) for a, b in runs(step > jump)] + [n]
+    out = []
+    for a, b in zip(cuts, cuts[1:]):
+        w = min(int(metres / STEP) | 1, (b - a - 1) | 1 if (b - a) % 2 else (b - a - 1))
+        out.append(savgol_filter(v[a:b], w, 2) if w > 5 else v[a:b])
+    return np.concatenate(out)
+
+
 def soffit(t, lo):
     """The underside as four corners: outer edge, web foot, web foot, outer edge."""
     ok = np.isfinite(lo)
@@ -355,7 +373,7 @@ def main():
         for key, col in (("z_left", 0), ("z_right", 1)):
             E[key], e = grade(S, R[:, col]); errors["height"] += e.tolist()
         for key, col in (("left", d["l"]), ("right", d["r"])):
-            E[key] = thin(S, steady(col), 0.04)
+            E[key] = thin(S, smooth(col), 0.015)
         E["parapet"] = [round(float(np.nanmedian(R[:, 2])), 2), round(float(np.nanmedian(R[:, 3])), 2)]
         for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):
             v = steady(R[:, col], 41)
@@ -380,7 +398,7 @@ def main():
         print("between carriageways: deck s %.0f to %.0f, %d cuts, %d with a barrier" % (S[0], S[-1], len(gap), len(crest)))
         if len(crest) > 0.7 * len(gap) > 10:
             c = np.array(crest)
-            E["barrier"] = {"line": thin(c[:, 0], steady(c[:, 1], 41), 0.05), "height": round(float(np.median(c[:, 2])), 2), "width": round(float(np.median(c[:, 3])), 2)}
+            E["barrier"] = {"line": thin(c[:, 0], smooth(steady(c[:, 1], 41)), 0.015), "height": round(float(np.median(c[:, 2])), 2), "width": round(float(np.median(c[:, 3])), 2)}
             E["median"] = None
             print("  %.2f m high, %.2f m wide above 0.6 m" % (E["barrier"]["height"], E["barrier"]["width"]))
         E["solid"] = [[float(S[a]), float(S[b - 1])] for a, b in runs(steady(R[:, 10], 9) > 0.5) if b - a > 6 / STEP]
