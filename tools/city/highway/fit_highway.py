@@ -189,7 +189,9 @@ def follow(tracks, live, s, now):
 
 def meet(ends, blend=12.0):
     """Decks fitted apart end centimetres apart. Where two share an edge at a joint, both take the mean there and return to their own fit within `blend`.
-    Edges and lips are read 3 m inside: a joint cut at a slant throws the last cuts off by a metre."""
+    Edges and lips are read 3 m inside: a joint cut at a slant throws the last cuts off by a metre.
+    Heights only where one deck runs into one deck: where decks merge or part they keep their own, and the builder eases from one to the other (Deck.take_over)."""
+    single = sum(k == "to" for _, k in ends) == 1 == sum(k == "from" for _, k in ends)
     for a, ka in ends:
         for b, kb in ends:
             if ka != "to" or kb != "from":
@@ -198,7 +200,7 @@ def meet(ends, blend=12.0):
                 s = a["to"]
                 if abs(at(a[side], s - 3) - at(b[side], s + 3)) > 1.0:
                     continue
-                for key in (side, "z_" + side, "lip_" + side):
+                for key in (side, "z_" + side, "lip_" + side) if single else (side, "lip_" + side):
                     f = curve if key[0] == "z" else at
                     v = round(float(f(a[key], s - 3 * (key[0] != "z")) + f(b[key], s + 3 * (key[0] != "z"))) / 2, 3)
                     for d, away in ((a, -blend), (b, blend)):
@@ -294,7 +296,7 @@ def main():
     for sheet, name in site["survey"]:
         V, F = model(sheet, name)
         t = V[F]
-        T.append(t[np.abs(t[:, :, [0, 2]] - np.array(window.centroid.coords[0])).max((1, 2)) < 450])
+        T.append(t[np.abs(t[:, :, [0, 2]] - np.array(window.centroid.coords[0])).max((1, 2)) < axis.length / 2 + 200])
     T = np.concatenate(T)
     ground = GroundFacts()
     strips = carriageways(axis, window)
@@ -359,6 +361,7 @@ def main():
             v = steady(R[:, col], 41)
             ok = np.isfinite(v)
             E[key] = thin(S[ok], v[ok], 0.12) if ok.any() else None
+        crest, last = [], None                                 # a narrow barrier between two carriageways: its middle and height, followed along the road
         gap = []                                               # raised median between two carriageways on one deck
         for s, l, r_, zl, zr in zip(d["s"], d["l"], d["r"], R[:, 0], R[:, 1]):
             on = sorted((np.interp(s, q["s"], q["l"]), np.interp(s, q["s"], q["r"])) for q in strips if q["s"][0] <= s <= q["s"][-1] and l < np.interp(s, q["s"], q["l"]) + 1 and np.interp(s, q["s"], q["r"]) - 1 < r_)
@@ -366,7 +369,20 @@ def main():
                 if b[0] - a[1] > 0.3:
                     m = (a[1] + b[0]) / 2
                     gap.append(np.interp(m, grid, raw[s][1]) - np.interp(m, [l, r_], [zl, zr]))
+                    w = (grid > a[1] - 0.5) & (grid < b[0] + 0.5) if last is None else np.abs(grid - last) < 0.9
+                    h = raw[s][1][w] - np.interp(grid[w], [l, r_], [zl, zr])
+                    top = [(j - i, i, j) for i, j in runs((h > 0.6) & (h < 1.5))]
+                    if top and 0.15 < max(top)[0] * GRID < 1.3:
+                        _, i, j = max(top)
+                        last = float(grid[w][i:j].mean())
+                        crest.append((s, last, float(np.median(h[i:j])), (j - i) * GRID))
         E["median"] = round(float(np.nanmedian(gap)), 2) if len(gap) > 10 else None
+        print("between carriageways: deck s %.0f to %.0f, %d cuts, %d with a barrier" % (S[0], S[-1], len(gap), len(crest)))
+        if len(crest) > 0.7 * len(gap) > 10:
+            c = np.array(crest)
+            E["barrier"] = {"line": thin(c[:, 0], steady(c[:, 1], 41), 0.05), "height": round(float(np.median(c[:, 2])), 2), "width": round(float(np.median(c[:, 3])), 2)}
+            E["median"] = None
+            print("  %.2f m high, %.2f m wide above 0.6 m" % (E["barrier"]["height"], E["barrier"]["width"]))
         E["solid"] = [[float(S[a]), float(S[b - 1])] for a, b in runs(steady(R[:, 10], 9) > 0.5) if b - a > 6 / STEP]
         E["solid"] = [[E["from"] if a - E["from"] < 10 else a, E["to"] if E["to"] - b < 10 else b] for a, b in E["solid"]]
         for q in strips:                                       # official map against survey: carriageway edge to deck edge
@@ -375,6 +391,13 @@ def main():
                     if S[0] <= s <= S[-1]:
                         errors["edge"].append(min((abs(np.interp(s, S, d[e]) - v) for e in ("l", "r"))))
         decks.append(E)
+    for d in decks:                                             # no cut shows the underside (columns or banks all along): the other side's, or a plain 1.5 m deep deck
+        for k, usual in (("lip", 0.6), ("web", 1.5), ("depth", 1.5)):
+            l, r = k + "_left", k + "_right"
+            if not d[l] and not d[r]:
+                print("no underside in the survey, usual %s: deck s %.0f to %.0f" % (k, d["from"], d["to"]))
+            d[l] = d[l] or d[r] or [[d["from"], usual], [d["to"], usual]]
+            d[r] = d[r] or d[l]
     ends = sorted((d[k], i, k) for i, d in enumerate(decks) for k in ("from", "to"))
     groups = [[ends[0]]]                                        # decks that take over from one another share one joint
     for e in ends[1:]:

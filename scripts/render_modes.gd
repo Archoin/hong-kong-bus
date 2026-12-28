@@ -559,7 +559,7 @@ func _ground_material(key: String) -> Material:
 	if key == "survey_ground":
 		_set_shore(m)
 		m.set_shader_parameter("sea_level", preload("res://scripts/district.gd").water_level())
-	if CityGround.PATTERNS.has(key): _ground_maps(m)
+	if CityGround.PATTERNS.has(key) and key != "deck_asphalt": _ground_maps(m)
 	_surfaces["ground:"+key] = m # receives wet updates with the other surfaces
 	return m
 

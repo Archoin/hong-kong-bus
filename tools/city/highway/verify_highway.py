@@ -20,7 +20,7 @@ for e in spec["edits"]:
 axis, grid = Axis(spec["site"]["axis"]), np.arange(-45, 45, F.GRID)
 T = np.concatenate([(lambda V, t: V[t])(*F.model(*m)) for m in spec["site"]["survey"]])
 mid = axis.frame(axis.length / 2)[0]
-T = T[np.abs(T[:, :, [0, 2]] - mid).max((1, 2)) < 330]
+T = T[np.abs(T[:, :, [0, 2]] - mid).max((1, 2)) < axis.length / 2 + 80]
 decks = [Deck(d, GroundFacts(), axis) for d in spec["fit"]["decks"]]
 err, sections = {"road height": [], "deck edge": [], "underside": [], "parapet top": []}, {}
 for s in np.arange(3.3, axis.length - 3, 7.0):
@@ -33,7 +33,9 @@ for s in np.arange(3.3, axis.length - 3, 7.0):
         lanes = [q for q in spec["fit"]["carriageways"] if q["from"] <= s <= q["to"] and l < (at(q["left"], s) + at(q["right"], s)) / 2 < rr]
         for q in lanes:
             for t in np.linspace(max(at(q["left"], s), l) + 0.8, min(at(q["right"], s), rr) - 0.8, 5):      # a mapped road can run on over the next deck
-                err["road height"].append(np.interp(t, grid, hi) - D.road(s, t))
+                over = np.interp(t, grid, hi) - D.road(s, t)
+                if not over > 3:                                 # higher than that is a sign gantry over the deck
+                    err["road height"].append(over)
         ok = np.isfinite(hi) & (grid > l - 1.5) & (grid < rr + 1.5)
         inner = grid[ok]
         for edge, k, z in ((l, 0, D.road(s, l)), (rr, 1, D.road(s, rr))):

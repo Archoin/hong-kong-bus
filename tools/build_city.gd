@@ -401,7 +401,7 @@ func highways():
 		var scene:Node=load("%s/%s.glb"%[HIGHWAYS,site]).instantiate()
 		for node in scene.find_children("Near_*","MeshInstance3D",true,false):
 			for s in node.mesh.get_surface_count():
-				var kind:String={"cw_asphalt":"road","retaining_concrete":"walls"}.get(node.mesh.surface_get_material(s).resource_name,"")
+				var kind:String={"deck_asphalt":"road","highway_concrete":"walls"}.get(node.mesh.surface_get_material(s).resource_name,"")
 				if kind=="":continue
 				var arrays:Array=node.mesh.surface_get_arrays(s)
 				if arrays[Mesh.ARRAY_INDEX]==null:faces[kind].append_array(arrays[Mesh.ARRAY_VERTEX])
