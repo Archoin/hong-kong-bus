@@ -1,5 +1,5 @@
 extends SceneTree
-# Bakes scenes/district.tscn: harbour, lamps, tram rails, flyovers, underpass, stops and region walls.
+# Bakes scenes/district.tscn: harbour, tram rails, flyovers, underpass, stops and region walls.
 # Run with a renderer, not --headless.
 # The land, roads, pavements, kerbs, road paint and retaining walls are NOT here: they are the surveyed tiles in
 # assets/city/ground/, which scripts/city_ground.gd puts in the scene. This tool writes what that script needs:
@@ -228,34 +228,9 @@ func harbour():
 			if Vector2(near.point.x-(a.x+c.x)*.5,near.point.z-(a.z+c.z)*.5).length()<float(near.edge.width)*.5+3:continue
 			box((a+c)*.5+Vector3(0,1.2,0),Vector3(.3,2.6,Vector2(t.x,t.z).length()+.3),"718b7e",true,atan2(t.x,t.z))
 
-# Lamp posts, tram rails and wires. The road itself is in the ground tiles.
+# Tram rails and wires. The road itself is in the ground tiles.
+# Street lamps are left out: they need their own pass that places them on the surveyed kerbs (TODO.md).
 func roads():
-	var count:=0
-	for e in D.road_segments():
-		if e.get("underpass",false):continue
-		var a:Vector3=e.a
-		var b:Vector3=e.b
-		var tangent:=(b-a).normalized()
-		tangent.y=0
-		var left:=Vector3.UP.cross(tangent).normalized()
-		if count%6==0 and (b-a).length()>7:
-			# A lamp on one carriageway's verge can sit in the next carriageway or a
-			# junction: try both verges along the segment, else leave it out.
-			var p:=Vector3.INF
-			var out:=left
-			for along in [.5,.3,.7]:
-				for s in [1.0,-1.0]:
-					var q:Vector3=a.lerp(b,along)+left*s*(e.width*.5+1)
-					if p==Vector3.INF and not D.on_carriageway(q,.8) and not in_cut(Vector2(q.x,q.z),2.5):
-						p=q
-						out=left*s
-			if p!=Vector3.INF:
-				p.y=D.road_height(p)
-				box(p+Vector3(0,3.8,0),Vector3(.12,7.6,.12),"66746c")
-				beam(p+Vector3(0,7.6,0),p-out*2+Vector3(0,7.6,0),.15,"66746c")
-				box(p-out*2+Vector3(0,7.5,0),Vector3(.6,.17,1.1),"e8ddae")
-
-		count+=1
 	# Static rails and moving trams share the same actual OSM railway spine.
 	var rail_path:Array=D.tram_routes()[0]
 	var pole_distance:=0.0

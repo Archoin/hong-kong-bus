@@ -43,7 +43,7 @@ The PV sets the order of work: what its cameras see comes first (owner, 2026-12-
   - [x] **White road markings (2026-12-23).** Sizes from Cap. 374G: [ROAD_MARKINGS.md](docs/ROAD_MARKINGS.md).
   - [ ] **Markings still missing:** parking bays, striped areas, white zebra crossings, LOOK LEFT and LOOK RIGHT.
   - [x] **Bus stop locations (2026-12-23).** 38 of 40 stops stand at the surveyed kerb. Waterfront Park and Pacific Place are at their old places.
-  - [ ] **Lamp posts on the new streets.** Some stand on the carriageway. Waits for the design phase.
+  - [ ] **Lamp posts, second pass.** All 1,184 were taken out on 2026-12-28 (owner decision): 442 stood on the surveyed carriageway, because the bake placed them beside the old street lines. Place them again in a pass of their own, on the surveyed pavement and clear of flyovers. Positions are in the Highways Department records ([L8](docs/CITY_BLOCK_GUIDELINE.md)); the look waits for the design phase. Until then night streets are nearly black, since the street light came from the lamps.
   - [ ] **Free-roam lanes.** The bus still sticks on 3 of the 40 trips: Upper Albert Road (608, 903), where the route has no surveyed road; Wyndham Street (340, 499), where it picks the wrong level; Staunton Street (37, 326), a tight turn after a drop.
   - [ ] **Survey edge in the harbour opening shot:** a jagged green edge in the foreground of the last seconds.
 
