@@ -6,8 +6,9 @@ extends SceneTree
 #
 # Usage (no --headless):
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_bus_drive.gd -- \
-#     --route harbour|hillside [--buildings] [--max-frames N] [--start-frame N]
-#   --buildings   keep the existing building blocks (built before stage 1); without it all are hidden
+#     --route harbour|hillside|sheungwan|wanchai [--buildings] [--max-frames N] [--start-frame N]
+#   --buildings   keep the building blocks; without it all are hidden
+#   --max-frames  the frame number to stop at, not a count
 # Output: captures/ground_checks/drives/<route>_<buildings|ground>/frame_%05d.jpg, drive_seconds.csv,
 #   drive_frames.csv, summary.txt; stills (every 10th second) in captures/ground_checks/drives/stills/.
 # Route lengths and the CSV are printed at the end. Encode with ffmpeg afterwards (see the task notes).
@@ -39,6 +40,18 @@ const ROUTES := {
 		"points": [[-109.0, 100.0, "Queen's Road Central"], [-418.0, 485.0, "Conduit Road"]],
 		"prefer": ["Ladder Street", "Caine Road", "Robinson Road", "Conduit Road", "Queen's Road Central", "Pok Fu Lam Road", "Hollywood Road", "Shelley Street", "Old Bailey Street", "Peel Street", "Aberdeen Street", "Wyndham Street", "Glenealy", "Kennedy Road", "Garden Road", "Upper Albert Road", "Bonham Road", "Park Road", "Seymour Road", "Hospital Road"],
 		"penalty": 1.5,
+	},
+	"sheungwan": {
+		"desc": "Des Voeux Road West from Sai Ying Pun through Sheung Wan to the east end of Des Voeux Road Central",
+		"points": [[-880.0, -230.0, "Des Voeux Road West"], [935.0, 640.0, "Des Voeux Road Central"]],
+		"prefer": ["Des Voeux Road West", "Des Voeux Road Central"],
+		"penalty": 6.0,
+	},
+	"wanchai": {
+		"desc": "Hennessy Road through Wan Chai, Fleming Road, back along Lockhart Road",
+		"points": [[1790.0, 868.0, "Hennessy Road"], [2300.0, 898.0, "Hennessy Road"], [2300.0, 832.0, "Lockhart Road"], [1790.0, 829.0, "Lockhart Road"]],
+		"prefer": ["Hennessy Road", "Fleming Road", "Lockhart Road"],
+		"penalty": 6.0,
 	},
 }
 
@@ -408,6 +421,9 @@ func run_record():
 		# One frame behind: the texture now holds what was rendered for frame f-1's transforms.
 		if f > start_frame:
 			var fi := f - 1
+			# macOS stops drawing a window that is covered: draw the frame ourselves then.
+			if not DisplayServer.window_can_draw():
+				RenderingServer.force_draw(false)
 			var path := "%s/frame_%05d.jpg" % [frames_dir, fi]
 			root.get_texture().get_image().save_jpg(path, 0.88)
 			if fi % 300 == 0:
