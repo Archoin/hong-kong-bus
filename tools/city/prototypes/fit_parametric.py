@@ -44,6 +44,7 @@ UP = P.Y_AXIS
 STEP = 0.5        # m between two cuts
 SAME = 0.16       # m: outlines closer than twice this are one wall, not two
 LEAST = 1.5       # m2 by which two storeys must differ to count as different shapes
+HEAVY = 60000                # a survey model with more triangles than this (HSBC, 178,000) is a landmark that keeps its shape: its footprint is enough here
 PARAPET = 0.95    # m
 MATS = ["V4Wall", "V4Trim", "V4Accent", "V4Ground", "V4Roof", "V4Glass", "V4GlassGold", "V4Frame", "V4Grille", "V4Awning", "V4Fascia", "V4AC", "V4Pipe"]
 
@@ -256,7 +257,11 @@ def fit(row):
         d = json.loads(keep.read_text())
         bs, base = [(a, b, shapely.from_wkt(g)) for a, b, g in d["bands"]], d["base"]
     else:
-        bs, _, base = bands(row)
+        if row["tris"] > HEAVY:
+            T, base = B.load(row)
+            bs = [(base, float(T[..., 1].max()), clean(shape(row["footprint_geometry"])))]
+        else:
+            bs, _, base = bands(row)
         bs = [(float(a), float(b), g) for a, b, g in bs]
         keep.parent.mkdir(parents=True, exist_ok=True)
         keep.write_text(json.dumps({"base": base, "bands": [(a, b, shapely.to_wkt(g, rounding_precision=6)) for a, b, g in bs]}))
@@ -798,6 +803,12 @@ def template_parts(g, top, joined):
     return shapely.unary_union(out) if out else Polygon()
 
 
+def floor_plan(bs, cut):
+    """The lowest outline of a building that is a floor of it, not a sliver of a ledge or step at its foot."""
+    low = [g for y0, _, g in bs if y0 < cut + 1] or [bs[0][2]]
+    return next(g for g in low if g.area >= 0.5 * max(q.area for q in low))
+
+
 def template_outlines(a):
     """The outlines of one street storey, [(from, to, outline)], from the ground to well over the cut; None where the survey gives none."""
     T, fp, cut, g, upper = a
@@ -960,7 +971,7 @@ def build(block, spec, out, mode, street=False):
         own, flat_ = street_level.flat_fronts(M, own, man["buildings"], block, gf, level)
         for bid in keep:                                # its street storey stays as well
             level.pop(bid, None)
-        own, tops, made, kept = template_storey(M, own, man["buildings"], level, gf, {k: v[0][2] for k, v in fitted.items()})
+        own, tops, made, kept = template_storey(M, own, man["buildings"], level, gf, {k: floor_plan(v, level.get(k, base[k] + 5)) for k, v in fitted.items()})
         print("street storey from templates [(from, m2, pieces)]:", *made.items(), sep="\n  ")
         print("street storey as surveyed, too low for a template:", *kept)
         own, bumps = street_level.clear_bumps(M, own, man["buildings"], block, level, kept)
