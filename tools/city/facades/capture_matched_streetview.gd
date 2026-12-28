@@ -16,6 +16,7 @@ extends SceneTree
 #     [--hide-target-block]  streets-only: hide legacy road meshes AND the block's buildings
 #     [--survey-streets]     hide legacy road meshes, keep buildings (compare with Street View)
 #     [--extra-shells DIR]   show the trial shells in DIR (build_shells.py --out) in place of the game's
+#     [--highway FILE]       show an elevated road built by tools/city/highway/build_highway.py in place of the game's flat flyover plates
 #     [--hide-block <name>]  also hide another block's buildings (repeatable)
 # Both street modes add the focus tile and its neighbours from assets/city/ground/*.glb.
 
@@ -69,6 +70,30 @@ static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
 		print("EXTRA_SHELLS ", name)
 	return true
 
+# An elevated road straight from its GLB, in the ground tiles' materials. The old flyovers (build_city.gd, flyovers()) are hidden city-wide.
+static func add_highway(world: Node3D, file: String) -> bool:
+	for old in ["Surface_8b9993", "Detail_9baba3", "Detail_99a69c"]:
+		var node := world.get_node_or_null(NodePath(old))
+		if node: node.visible = false
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(file, state) != OK:
+		push_error("Cannot read " + file)
+		return false
+	var road := doc.generate_scene(state)
+	var ground = load("res://scripts/city_ground.gd").new()
+	for mi in road.find_children("*", "MeshInstance3D", true, false):
+		if String(mi.name) != "Near":
+			mi.visible = false
+			continue
+		mi.set_meta("ground_surface", true)
+		for i in mi.mesh.get_surface_count():
+			mi.set_surface_override_material(i, ground.material(mi.mesh.surface_get_material(i).resource_name))
+	ground.free()
+	world.add_child(road)
+	print("HIGHWAY ", file)
+	return true
+
 func run_capture():
 	if DisplayServer.get_name() == "headless":
 		push_error("capture_matched_streetview.gd requires rendering (do not pass --headless)")
@@ -84,6 +109,7 @@ func run_capture():
 	var extra_hidden: Array[String] = []
 	var csdi_obj_path := ""
 	var extra_shells := ""
+	var highway := ""
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():
@@ -103,6 +129,9 @@ func run_capture():
 			i += 1
 		elif args[i] == "--extra-shells" and i + 1 < args.size():
 			extra_shells = args[i + 1]
+			i += 2
+		elif args[i] == "--highway" and i + 1 < args.size():
+			highway = args[i + 1]
 			i += 2
 		elif args[i] == "--hide-block" and i + 1 < args.size():
 			extra_hidden.append(args[i + 1])
@@ -157,6 +186,9 @@ func run_capture():
 	var blocks: Node3D = load("res://scenes/city/district_blocks.tscn").instantiate()
 	world.add_child(blocks)
 	if not extra_shells.is_empty() and not add_extra_shells(blocks, extra_shells):
+		quit(1)
+		return
+	if not highway.is_empty() and not add_highway(world, highway):
 		quit(1)
 		return
 	if not csdi_obj_path.is_empty():

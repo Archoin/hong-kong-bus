@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Measure an elevated road and write it down as parameters. No survey triangle leaves this file: build_highway.py sees only the JSON.
+
+  plan      Highways Department Pavement Polygons with LVL > 0: the edges of every carriageway
+  shape     Lands Department INFRASTRUCTURE models, cut every 0.5 m across the road's axis: deck, crossfall, soffit, parapets, columns
+  ground    stage 1 ground facts, for the feet of columns and ramps
+
+Everything is stored along one axis: s = metres along it, t = metres to its right. A curve is a list of [s, value] knots.
+
+usage: .venv-city/bin/python tools/city/highway/fit_highway.py <site>      reads and rewrites tools/source/city/highways/<site>.json
+The file's "site" part (name, window, survey models) is written by hand; "edits" by hand too and is laid over the fit by the builder.
+"""
+import json
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+import shapely
+from scipy.interpolate import CubicSpline
+from shapely.affinity import affine_transform
+from shapely.geometry import LineString, MultiLineString, Point, box, shape
+from shapely.ops import polygonize, unary_union
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT / "tools/city"), str(Path(__file__).parent)]
+import landsd_index as L  # noqa: E402
+from alignment import Axis, at, curve  # noqa: E402
+from ground_facts import GroundFacts  # noqa: E402
+from placements import DATUM  # noqa: E402
+
+STEP, GRID = 0.5, 0.05          # m between cuts, m between samples across a cut
+KNOT = 20.0                     # m between the knots of a height curve: a spline, so no kinks in the grade
+SURVEY = ROOT / "tools/map_source/landsd/extracted"
+PROJ = json.loads((ROOT / "assets/map_data/district.json").read_text())["projection"]
+
+
+def model(sheet, name):
+    """A survey model's corners in game metres (x, height, z) and its triangles."""
+    path = SURVEY / sheet / "INFRASTRUCTURE" / name / (name + ".gltf")
+    g = json.loads(path.read_text())
+    m = np.array(g["nodes"][0]["matrix"]).reshape(4, 4).T
+    blobs = [(path.parent / b["uri"]).read_bytes() for b in g["buffers"]]
+
+    def get(i):
+        a = g["accessors"][i]
+        v, w = g["bufferViews"][a["bufferView"]], {"SCALAR": 1, "VEC3": 3}[a["type"]]
+        kind = {5121: "u1", 5123: "<u2", 5125: "<u4", 5126: "<f4"}[a["componentType"]]
+        return np.frombuffer(blobs[v["buffer"]], kind, a["count"] * w, v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, w)
+    V, F, k = [], [], 0
+    for q in (q for me in g["meshes"] for q in me["primitives"]):
+        v = get(q["attributes"]["POSITION"])
+        V.append(v); F.append(get(q["indices"]).reshape(-1, 3).astype(int) + k); k += len(v)
+    W = (m[:3, :3] @ np.vstack(V).astype(float).T).T + m[:3, 3]
+    e0, n0 = W[:, 0].mean(), -W[:, 2].mean()
+    to = lambda e, n: np.array(L.to_game(*L.hk80_to_wgs84(e, n), PROJ))
+    c = to(e0, n0)
+    xz = c + (W[:, :1] - e0) / 100 * (to(e0 + 100, n0) - c) + (-W[:, 2:] - n0) / 100 * (to(e0, n0 + 100) - c) + DATUM
+    return np.c_[xz[:, 0], W[:, 1], xz[:, 1]], np.vstack(F)
+
+
+def cut(T, o, n):
+    """Segments where the plane through o with normal n meets the triangles T."""
+    d = (T - o) @ n
+    T, d = T[np.ptp(np.sign(d), axis=1) > 0], d[np.ptp(np.sign(d), axis=1) > 0]
+    out = []
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        a, b = d[:, i], d[:, j]
+        hit = (a < 0) != (b < 0)
+        k = np.where(hit, a / np.where(hit, a - b, 1), 0)[:, None]
+        out.append(np.where(hit[:, None], T[:, i] + k * (T[:, j] - T[:, i]), np.nan))
+    P = np.stack(out, 1)
+    keep = np.isfinite(P[..., 0]).sum(1) == 2
+    P = P[keep]
+    return P[np.isfinite(P[..., 0])].reshape(-1, 2, 3)
+
+
+def section(S, axis_point, right, grid):
+    """Lowest and highest survey surface over each point of the grid, NaN where there is none."""
+    lo, hi = np.full(len(grid), np.nan), np.full(len(grid), np.nan)
+    if not len(S):
+        return lo, hi
+    t = (S[..., [0, 2]] - axis_point) @ right
+    for (ta, tb), (ya, yb) in zip(t, S[..., 1]):
+        if ta > tb:
+            ta, tb, ya, yb = tb, ta, yb, ya
+        i, j = np.searchsorted(grid, (ta, tb))
+        if j > i:
+            y = ya + (grid[i:j] - ta) / max(tb - ta, 1e-9) * (yb - ya)
+            lo[i:j], hi[i:j] = np.fmin(lo[i:j], y), np.fmax(hi[i:j], y)
+    return lo, hi
+
+
+def runs(mask):
+    e = np.flatnonzero(np.diff(np.r_[0, mask.astype(int), 0]))
+    return list(zip(e[::2], e[1::2]))
+
+
+def thin(s, v, tol):
+    """Fewest [s, v] knots that keep a measured line within tol."""
+    if len(s) < 2:
+        return [[round(float(a), 2), round(float(b), 3)] for a, b in zip(s, v)]
+    keep, todo = {0, len(s) - 1}, [(0, len(s) - 1)]
+    while todo:
+        a, b = todo.pop()
+        if b - a > 1:
+            e = np.abs(v[a + 1:b] - np.interp(s[a + 1:b], s[[a, b]], v[[a, b]]))
+            if e.max() > tol:
+                k = a + 1 + int(e.argmax()); keep.add(k); todo += [(a, k), (k, b)]
+    return [[round(float(s[k]), 2), round(float(v[k]), 3)] for k in sorted(keep)]
+
+
+def grade(s, v):
+    """Height curve: least-squares cubic spline with a knot every KNOT metres, outliers dropped twice."""
+    n = max(1, round((s[-1] - s[0]) / KNOT))
+    k = np.linspace(s[0], s[-1], n + 1) if n > 1 else np.array([s[0], (s[0] + s[-1]) / 2, s[-1]])
+    basis = lambda q: np.stack([CubicSpline(k, e, bc_type="natural")(q) for e in np.eye(len(k))], 1)
+    A, good = basis(s), np.isfinite(v)
+    for _ in range(3):
+        x = np.linalg.lstsq(np.r_[A[good], 1e-3 * np.eye(len(k))], np.r_[v[good], 1e-3 * np.full(len(k), np.nanmedian(v))], rcond=None)[0]
+        r = np.abs(A @ x - v)
+        good = np.isfinite(v) & (r < max(0.05, 3 * np.nanmedian(r)))
+    return [[round(float(a), 2), round(float(b), 3)] for a, b in zip(k, x)], np.abs(A @ x - v)[np.isfinite(v)]
+
+
+def steady(v, n=9):
+    """Running median that ignores gaps."""
+    p = np.pad(np.asarray(v, float), n // 2, mode="edge")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        return np.nanmedian(np.lib.stride_tricks.sliding_window_view(p, n), axis=1)
+
+
+def carriageways(axis, window):
+    """Edges of every elevated carriageway across the axis, as strips that begin and end where the map says so."""
+    sx, _, _, sz = PROJ["x_m_per_deg"], 0, 0, PROJ["z_m_per_deg"]
+    a = [sx, 0, 0, -sz, -PROJ["origin"][0] * sx, PROJ["origin"][1] * sz]
+    rows = json.loads((ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson").read_text())["features"]
+    P = [affine_transform(shape(f["geometry"]), a).buffer(0) for f in rows if (f["properties"]["LVL"] or 0) > 0 and f["properties"]["FEAT_TYPE"] == 1]
+    U = unary_union([p for p in P if p.intersects(window)]).buffer(0.05, join_style=2).buffer(-0.05, join_style=2)
+    tracks, live = [], []
+    for s in axis.stations(STEP):
+        o, _, r = axis.frame(s)
+        hit = U.intersection(LineString([o - 60 * r, o + 60 * r]))
+        now = sorted(sorted(((np.array(g.coords) - o) @ r).tolist()) for g in getattr(hit, "geoms", [hit]) if g.length > 1)
+        live = follow(tracks, live, s, now)
+    return tracks
+
+
+def follow(tracks, live, s, now):
+    """Carry each track on while exactly one interval overlaps it and only it; else end it and start new ones."""
+    over = lambda a, b: min(a[1], b[1]) - max(a[0], b[0]) > 1
+    out = []
+    for iv in now:
+        old = [t for t in live if over(t["iv"], iv)]
+        if len(old) == 1 and sum(over(old[0]["iv"], o) for o in now) == 1 and abs((iv[1] - iv[0]) - (old[0]["iv"][1] - old[0]["iv"][0])) < 1.5:
+            t = old[0]
+        else:
+            t = {"s": [], "l": [], "r": []}
+            tracks.append(t)
+        t["iv"] = iv; t["s"].append(s); t["l"].append(iv[0]); t["r"].append(iv[1])
+        out.append(t)
+    return out
+
+
+def meet(ends, blend=12.0):
+    """Decks fitted apart end centimetres apart. Where two share an edge at a joint, both take the mean there and return to their own fit within `blend`."""
+    for a, ka in ends:
+        for b, kb in ends:
+            if ka != "to" or kb != "from":
+                continue
+            for side in ("left", "right"):
+                s = a["to"]
+                if abs(at(a[side], s) - at(b[side], s)) > 1.0:
+                    continue
+                for key in (side, "z_" + side, "lip_" + side):
+                    f = curve if key[0] == "z" else at
+                    v = round(float(f(a[key], s) + f(b[key], s)) / 2, 3)
+                    for d, away in ((a, -blend), (b, blend)):
+                        if key[0] == "z":                      # a spline: moving its end knot is enough
+                            d[key][-1 if away < 0 else 0] = [s, v]
+                        else:
+                            own = [round(float(at(d[key], s + away)), 3)]
+                            keep = [k for k in d[key] if (k[0] < s + away if away < 0 else k[0] > s + away)]
+                            d[key] = keep + [[s + away] + own, [s, v]] if away < 0 else [[s, v], [s + away] + own] + keep
+
+
+def soffit(t, lo):
+    """The underside as four corners: outer edge, web foot, web foot, outer edge."""
+    ok = np.isfinite(lo)
+    t, lo = t[ok], lo[ok]
+    if len(t) < 40:
+        return None
+    k = np.arange(0, len(t), 4)
+    best, W = (np.inf, 0, 0), t[-1] - t[0]
+    ends = (np.median(lo[1:4]), np.median(lo[-4:-1]))
+    ia = [i for i in k if 0.1 < t[i] - t[0] < W * 0.4]
+    ib = [i for i in k if 0.1 < t[-1] - t[i] < W * 0.4]
+    for i in ia:
+        for j in ib:
+            e = np.abs(np.interp(t[k], [t[0], t[i], t[j], t[-1]], [ends[0], lo[i], lo[j], ends[1]]) - lo[k]).sum()
+            if e < best[0]:
+                best = (e, i, j)
+    _, i, j = best
+    return ends[0], t[i] - t[0], lo[i], t[-1] - t[j], lo[j], ends[1]
+
+
+def columns(T, decks_at, axis, ground):
+    """Every column in the survey: place, turn, stem, flared head."""
+    flat = lambda y: [p for p in polygonize(unary_union(MultiLineString([q for q in cut(T, np.array([0, y, 0]), np.array([0, 1.0, 0]))[..., [0, 2]].round(3) if np.ptp(q, axis=0).any()])))]
+
+    def size(p, s):
+        c = np.array(p.minimum_rotated_rectangle.exterior.coords)
+        e = c[1:3] - c[:2]
+        n = np.hypot(*e.T)
+        _, _, r = axis.frame(s)
+        k = int(abs(e[1] @ r) / n[1] > abs(e[0] @ r) / n[0])          # the side that runs across the road
+        d = e[k] / n[k] * np.sign(e[k] @ r)
+        return n[k], n[1 - k], np.degrees(np.arctan2(d[1], d[0]))
+    levels = {y: flat(y) for y in np.arange(3.77, 16, 0.25)}
+    found = {}
+    for y in sorted(levels):
+        for p in levels[y]:
+            if 1 < p.area < 14 and p.area > 0.85 * p.minimum_rotated_rectangle.area:
+                c = p.centroid
+                if not any(np.hypot(c.x - a, c.y - b) < 2 for a, b in found):
+                    found[c.x, c.y] = (y, p)
+    out, C = [], T.reshape(-1, 3)
+    for (x, z), (y0, p) in found.items():
+        s, t = axis.locate(np.array([[x, z]]))[0]
+        if not 1 < s < axis.length - 1:
+            continue
+        deck = decks_at(s, t)
+        if deck is None:
+            continue
+        w, d, turn = size(p, s)
+        if d > 3.2 or w > 4.2:
+            continue
+        r = np.array([np.cos(np.radians(turn)), np.sin(np.radians(turn))])
+        q = C[(np.abs(C[:, [0, 2]] - (x, z)) < 6).all(1)]
+        u, v = (q[:, [0, 2]] - (x, z)) @ r, (q[:, [0, 2]] - (x, z)) @ np.array([-r[1], r[0]])
+        face = np.abs(np.abs(v) - d / 2) < 0.04               # corners of the two faces that look along the road
+        flare = sorted({(round(float(y), 2), round(float(2 * abs(k)), 2)) for y, k in zip(q[face, 1], u[face]) if 2 * abs(k) > w - 0.1 and 2 * abs(k) < 9})
+        rings = [(y, k) for y, k in flare if y > ground.height([x], [z])[0] + 1.5]
+        most = max((k for _, k in rings), default=w)
+        head, start, end = w, None, None
+        if most > w + 1:                                       # the head opens in a quarter ellipse from the first ring to the widest one
+            head = float(np.median([k for _, k in rings if k > 0.9 * most]))
+            start, end = min(y for y, _ in rings), min(y for y, k in rings if k > 0.95 * head)
+        g = ground.height([x], [z])[0]
+        cls = int(ground.cls([x], [z])[0])
+        out.append({"s": round(float(s), 2), "t": round(float(t), 2), "turn": round(float(turn), 1), "stem": [round(float(w), 2), round(float(d), 2)],
+                    "head": round(float(head), 2) if start else None, "flare": [start, end] if start else None,
+                    "ground": round(float(g), 2), "on": {1: "carriageway", 2: "footway"}.get(cls, "ground"), "deck": deck})
+    return sorted(out, key=lambda c: (c["s"], c["t"]))
+
+
+def main():
+    file = ROOT / "tools/source/city/highways" / (sys.argv[1] + ".json")
+    spec = json.loads(file.read_text())
+    site = spec["site"]
+    axis = Axis(site["axis"])
+    window = LineString([axis.frame(s)[0] for s in axis.stations(5)]).buffer(60)
+    T = []
+    for sheet, name in site["survey"]:
+        V, F = model(sheet, name)
+        t = V[F]
+        T.append(t[np.abs(t[:, :, [0, 2]] - np.array(window.centroid.coords[0])).max((1, 2)) < 450])
+    T = np.concatenate(T)
+    ground = GroundFacts()
+    strips = carriageways(axis, window)
+
+    grid = np.arange(-45, 45, GRID)
+    tracks, live, raw = [], [], {}
+    for s in axis.stations(STEP):
+        o, f, r = axis.frame(s)
+        lo, hi = section(cut(T, np.array([o[0], 0, o[1]]), np.array([f[0], 0, f[1]])), o, r, grid)
+        raw[s] = lo, hi
+        live = follow(tracks, live, s, [[grid[a], grid[b - 1]] for a, b in runs(np.isfinite(hi)) if b - a > 3 / GRID])
+    tracks = [d for d in tracks if len(d["s"]) >= 3 / STEP]
+    for d in sorted(tracks, key=lambda d: d["s"][0]):          # the same deck again after a cut or two where it touched its neighbour
+        for e in tracks:
+            if e is not d and e["s"] and 0 < d["s"][0] - e["s"][-1] <= 14 and abs(d["l"][0] - e["l"][-1]) < 0.9 and abs(d["r"][0] - e["r"][-1]) < 0.9:
+                for k in "slr":
+                    e[k] += d[k]
+                d["s"] = []; break
+    tracks = [d for d in tracks if d["s"]]
+    decks, errors = [], {"height": [], "edge": []}
+    for d in tracks:
+        if len(d["s"]) < 8 / STEP:
+            continue
+        S, rows = np.array(d["s"]), []
+        for s, l, r_ in zip(d["s"], d["l"], d["r"]):
+            lo, hi = raw[s]
+            i, j = np.searchsorted(grid, (l - GRID / 2, r_ + GRID / 2))
+            t, a, b = grid[i:j], lo[i:j], hi[i:j]
+            in_ = np.zeros(len(t), bool)                      # road surface: inside a carriageway of the official map, away from its edges
+            for q in strips:
+                if q["s"][0] <= s <= q["s"][-1]:
+                    in_ |= (t > np.interp(s, q["s"], q["l"]) + 0.8) & (t < np.interp(s, q["s"], q["r"]) - 0.8)
+            if in_.sum() < 20:
+                rows.append([np.nan] * 12); continue
+            k = np.polyfit(t[in_], b[in_], 1)
+            for _ in range(2):
+                e = np.abs(np.polyval(k, t) - b)
+                k = np.polyfit(t[in_ & (e < 0.08)], b[in_ & (e < 0.08)], 1) if (in_ & (e < 0.08)).sum() > 10 else k
+            zl, zr = np.polyval(k, [l, r_])
+            wall = lambda q: np.nanmedian(q)
+            pl, pr = wall(b[1:5]) - zl, wall(b[-5:-1]) - zr
+            o, _, r = axis.frame(s)
+            g = ground.height(*(o + r * ((l + r_) / 2)).reshape(2, 1))[0]
+            u = soffit(t, a)
+            solid = float(np.nanmedian(a) < g + 1.2) if np.isfinite(g) else 0.0
+            if u is None:
+                rows.append([zl, zr, pl, pr] + [np.nan] * 6 + [solid, g]); continue
+            deep = max(np.polyval(k, l + u[1]) - u[2], np.polyval(k, r_ - u[3]) - u[4])
+            if deep > 3.2:                                    # the cut runs through a column or a solid ramp: no soffit here
+                rows.append([zl, zr, pl, pr] + [np.nan] * 6 + [solid, g]); continue
+            rows.append([zl, zr, pl, pr, zl - u[0], u[1], np.polyval(k, l + u[1]) - u[2], u[3], np.polyval(k, r_ - u[3]) - u[4], zr - u[5], solid, g])
+        R = np.array(rows, float)
+        if np.isfinite(R[:, 0]).sum() < 8:
+            continue
+        E = {"from": float(S[0]), "to": float(S[-1])}
+        for key, col in (("z_left", 0), ("z_right", 1)):
+            E[key], e = grade(S, R[:, col]); errors["height"] += e.tolist()
+        for key, col in (("left", d["l"]), ("right", d["r"])):
+            E[key] = thin(S, steady(col), 0.04)
+        E["parapet"] = [round(float(np.nanmedian(R[:, 2])), 2), round(float(np.nanmedian(R[:, 3])), 2)]
+        for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):
+            v = steady(R[:, col], 41)
+            ok = np.isfinite(v)
+            E[key] = thin(S[ok], v[ok], 0.12) if ok.any() else None
+        gap = []                                               # raised median between two carriageways on one deck
+        for s, l, r_, zl, zr in zip(d["s"], d["l"], d["r"], R[:, 0], R[:, 1]):
+            on = sorted((np.interp(s, q["s"], q["l"]), np.interp(s, q["s"], q["r"])) for q in strips if q["s"][0] <= s <= q["s"][-1] and l < np.interp(s, q["s"], q["l"]) + 1 and np.interp(s, q["s"], q["r"]) - 1 < r_)
+            for a, b in zip(on, on[1:]):
+                if b[0] - a[1] > 0.3:
+                    m = (a[1] + b[0]) / 2
+                    gap.append(np.interp(m, grid, raw[s][1]) - np.interp(m, [l, r_], [zl, zr]))
+        E["median"] = round(float(np.nanmedian(gap)), 2) if len(gap) > 10 else None
+        E["solid"] = [[float(S[a]), float(S[b - 1])] for a, b in runs(steady(R[:, 10], 9) > 0.5) if b - a > 6 / STEP]
+        E["solid"] = [[E["from"] if a - E["from"] < 10 else a, E["to"] if E["to"] - b < 10 else b] for a, b in E["solid"]]
+        for q in strips:                                       # official map against survey: carriageway edge to deck edge
+            for side, edge in (("l", "l"), ("r", "r")):
+                for s, v in zip(q["s"], q[side]):
+                    if S[0] <= s <= S[-1]:
+                        errors["edge"].append(min((abs(np.interp(s, S, d[e]) - v) for e in ("l", "r"))))
+        decks.append(E)
+    ends = sorted((d[k], i, k) for i, d in enumerate(decks) for k in ("from", "to"))
+    groups = [[ends[0]]]                                        # decks that take over from one another share one joint
+    for e in ends[1:]:
+        groups[-1].append(e) if e[0] - groups[-1][-1][0] < 4 else groups.append([e])
+    for g in groups:
+        if {k for _, _, k in g} == {"from", "to"}:
+            for _, i, k in g:
+                decks[i][k], decks[i]["joint_" + k] = round((g[0][0] + g[-1][0]) / 2, 1), True
+    for d in decks:                                             # the usual 1.0 m parapet (HyD Structures Design Manual table 11.5) where the survey is within its own tolerance
+        d["parapet"] = [1.0 if abs(h - 1.0) <= 0.15 else h for h in d["parapet"]]
+    for g in groups:
+        if {k for _, _, k in g} == {"from", "to"}:
+            meet([(decks[i], k) for _, i, k in g])
+    for i, d in enumerate(decks):
+        d["id"] = "D%d" % (i + 1)
+    inside = lambda s, t: next((d["id"] for d in decks if d["from"] - 1 <= s <= d["to"] + 1 and at(d["left"], s) - 0.5 < t < at(d["right"], s) + 0.5), None)
+    kept = []
+    for q in strips:
+        S = np.array(q["s"])
+        on = np.array([inside(s, (a + b) / 2) is not None for s, a, b in zip(q["s"], q["l"], q["r"])])
+        for a, b in runs(on):
+            if b - a > 4 / STEP:
+                kept.append({"from": float(S[a]), "to": float(S[b - 1]), "left": thin(S[a:b], np.array(q["l"][a:b]), 0.04), "right": thin(S[a:b], np.array(q["r"][a:b]), 0.04)})
+        if (~on).sum() > 8 / STEP:
+            print("map only, no survey deck under it: s %.0f to %.0f, t about %.0f" % (S[~on][0], S[~on][-1], np.median(np.array(q["l"])[~on])))
+    for q in kept:                                              # and so do their carriageways
+        for k, other in (("from", "to"), ("to", "from")):
+            near = [e[k] for e in decks if abs(e[k] - q[k]) < 4] or [e[other] for e in kept if e is not q and abs(e[other] - q[k]) < 4]
+            if near:
+                q["_" + k] = near[0] if any(e[k] == near[0] for e in decks) else round((near[0] + q[k]) / 2, 1)
+    for q in kept:
+        for k in ("from", "to"):
+            q[k] = q.pop("_" + k, q[k])
+    cols = columns(T, inside, axis, ground)
+    spec["fit"] = {"decks": decks, "carriageways": kept, "columns": cols}
+    h, e = np.array(errors["height"]), np.array(errors["edge"])
+    spec["fit"]["measured"] = {"cuts": len(axis.stations(STEP)), "height_mean_m": round(float(h.mean()), 3), "height_p95_m": round(float(np.percentile(h, 95)), 3)}
+    file.write_text(json.dumps(spec, indent=1) + "\n")
+    print("%d decks, %d carriageways, %d columns; height curve against survey: mean %.3f m, p95 %.3f m" % (len(decks), len(kept), len(cols), h.mean(), np.percentile(h, 95)))
+    for d in decks:
+        print(d["id"], "s %.0f-%.0f" % (d["from"], d["to"]), "parapet", d["parapet"], "solid", d["solid"], "knots", sum(len(d[k] or []) for k in d if isinstance(d[k], list)))
+    for d in decks:
+        for q in np.arange(np.ceil(d["from"] / 40) * 40, d["to"], 40):
+            print(d["id"], int(q), "edges %.2f %.2f z %.2f %.2f" % tuple(f(d[k], q) for k, f in (("left", at), ("right", at), ("z_left", curve), ("z_right", curve))),
+                  " ".join("%s %.2f" % (k, at(d[k], q)) for k in ("lip_left", "web_left", "depth_left", "web_right", "depth_right", "lip_right") if d[k]))
+    for c in cols:
+        print(*c.values())
+
+
+if __name__ == "__main__":
+    main()
