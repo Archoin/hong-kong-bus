@@ -3,7 +3,7 @@
  "from": "names in tools/map_source/sheung_wan.osm matched to the footprints (2026-12-28); PMQ and Man Mo Temple also docs/VALIDATION.md; Bank of China Tower: tools/source/city/shells/block_10_7.json",
  "not_found": [
   "Sheung Wan Municipal Services Building: the map has it, the building set has no model there",
-  "Lippo Centre, Convention Centre, Central Plaza, Hopewell Centre, Blue House: outside the map file; add them before their blocks are rebuilt"
+  "Hopewell Centre, Blue House: outside the blocks built so far; the main hall of the Convention Centre has no model in the building set. Central Plaza and Lippo Centre were found by position and height (2026-12-28)"
  ],
  "models": {
   "B344541627001063C0": "Two IFC",
@@ -42,6 +42,10 @@
   "B337011606201063C0": "PMQ",
   "B336721606601063C0": "PMQ",
   "B334991609102063C0": "Man Mo Temple and Lit Shing Kung",
-  "B346831557701063C0": "Bank of China Tower"
+  "B346831557701063C0": "Bank of China Tower",
+  "B359321570101063C0": "Central Plaza",
+  "B348641561601063C0": "Lippo Centre",
+  "B349111558201063C0": "Lippo Centre",
+  "B348961562202063C0": "Lippo Centre"
  }
 }
