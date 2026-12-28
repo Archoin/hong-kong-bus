@@ -43,7 +43,7 @@ for s in np.arange(3.3, axis.length - 3, 7.0):
                 err["deck edge"].append(gap[np.abs(gap - edge).argmin()] - edge)
             top = np.interp(edge + (0.15 if k == 0 else -0.15), grid, hi) - z
             if top < 3:                                          # higher than that is a sign gantry over the deck
-                err["parapet top"].append(top - D.d["parapet"][k])
+                err["parapet top"].append(top - D.parapet(s)[k])
         if not D.solid(s) and not any(abs(c["s"] - s) < 2.5 for c in spec["fit"]["columns"]):
             for t in np.linspace(l + 2.5, rr - 2.5, 5):
                 err["underside"].append(np.interp(t, grid, lo) - D.soffit(s, t))

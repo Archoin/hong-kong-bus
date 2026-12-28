@@ -70,11 +70,14 @@ static func add_extra_shells(blocks: Node3D, dir: String) -> bool:
 		print("EXTRA_SHELLS ", name)
 	return true
 
-# An elevated road straight from its GLB, in the ground tiles' materials. The old flyovers (build_city.gd, flyovers()) are hidden city-wide.
+# An elevated road straight from its GLB, in the ground tiles' materials. The old flyovers (build_city.gd, flyovers()) are hidden city-wide,
+# and so is the version of the same road that is already in the game.
 static func add_highway(world: Node3D, file: String) -> bool:
 	for old in ["Surface_8b9993", "Detail_9baba3", "Detail_99a69c"]:
 		var node := world.get_node_or_null(NodePath(old))
 		if node: node.visible = false
+	var installed := world.find_child("Highway_"+file.get_file().get_basename(), true, false) as Node3D
+	if installed: installed.visible = false
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(file, state) != OK:
@@ -83,7 +86,7 @@ static func add_highway(world: Node3D, file: String) -> bool:
 	var road := doc.generate_scene(state)
 	var ground = load("res://scripts/city_ground.gd").new()
 	for mi in road.find_children("*", "MeshInstance3D", true, false):
-		if String(mi.name) != "Near":
+		if not String(mi.name).begins_with("Near"):
 			mi.visible = false
 			continue
 		mi.set_meta("ground_surface", true)

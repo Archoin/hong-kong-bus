@@ -23,6 +23,11 @@ var grid_origin := Vector2.ZERO
 var region := PackedVector2Array()
 const CELL := 0.5 # spacing of tools/cache/ground_heights.bin (tools/city/road_heights.py)
 const GROUND := "res://assets/city/ground"
+const HIGHWAYS := "res://assets/city/highways"
+const HIGHWAY_BLEND := 120.0 # m over which an old plate climbs to the end of a rebuilt road
+const HIGHWAY_STUB := 12.0 # shorter leftovers of an old plate are dropped
+var highway_decks:Array[PackedVector2Array]=[]
+var highway_ends:Array[Vector3]=[]
 # Pedder Street Underpass (tools/city/underpass.py): built as its own structure.
 var up := {}
 var up_c:Array[Vector2]=[]
@@ -319,6 +324,7 @@ func _initialize():
 	roads()
 	filter_furniture=false
 	underpass()
+	highways()
 	flyovers()
 	filter_furniture=true
 	street_furniture()
@@ -367,17 +373,105 @@ func local_box(center:Vector3,offset:Vector3,size:Vector3,color:String,rot:float
 
 func flyovers():
 	# High Connaught viaduct. Ground roads are separate and remain fully drivable.
-	for way in data.flyovers:
-		for i in range(way.points.size()-1):
-			var a:=pos(way.points[i][0],way.points[i][1],10)
-			var b:=pos(way.points[i+1][0],way.points[i+1][1],10)
+	# Plain plates 10 m up, until a stretch is rebuilt from parameters (highways()).
+	for line in flyover_lines():
+		for i in range(line.size()-1):
+			var a:Vector3=line[i]
+			var b:Vector3=line[i+1]
 			var t:=(b-a).normalized()
 			var side:=Vector3.UP.cross(t).normalized()*5
 			quad("8b9993",a-side,b-side,b+side,a+side)
+			quad(UP_FLOOR,a+side,b+side,b-side,a-side) # the same plate seen from above
 			for s in [-1,1]:beam(a+side*s+Vector3(0,.65,0),b+side*s+Vector3(0,.65,0),.6,"9baba3")
 			if i%4==0:
 				var near:=D.nearest_road(a)
-				if Vector2(a.x-near.x,a.z-near.z).length()>16:box(a-Vector3(0,5,0),Vector3(1.7,10,1.7),"99a69c",true)
+				if Vector2(a.x-near.x,a.z-near.z).length()>16:
+					var tall:=a.y-D.road_height(a)
+					box(a-Vector3(0,tall*.5,0),Vector3(1.7,tall,1.7),"99a69c",true)
+
+# The rebuilt elevated roads (tools/city/highway/build_highway.py --game): collision from the near mesh, a wall no one
+# sees across each end that stops in the air, and what flyover_lines() needs. scripts/city_ground.gd shows the road.
+func highways():
+	DirAccess.make_dir_recursive_absolute(HIGHWAYS+"/collision")
+	for file in DirAccess.get_files_at(HIGHWAYS):
+		if not file.ends_with(".json"):continue
+		var site:=file.get_basename()
+		var plan:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(HIGHWAYS+"/"+file))
+		var faces:={"road":PackedVector3Array(),"walls":PackedVector3Array()}
+		var scene:Node=load("%s/%s.glb"%[HIGHWAYS,site]).instantiate()
+		for node in scene.find_children("Near_*","MeshInstance3D",true,false):
+			for s in node.mesh.get_surface_count():
+				var kind:String={"cw_asphalt":"road","retaining_concrete":"walls"}.get(node.mesh.surface_get_material(s).resource_name,"")
+				if kind=="":continue
+				var arrays:Array=node.mesh.surface_get_arrays(s)
+				if arrays[Mesh.ARRAY_INDEX]==null:faces[kind].append_array(arrays[Mesh.ARRAY_VERTEX])
+				else:
+					for k in arrays[Mesh.ARRAY_INDEX]:faces[kind].append(arrays[Mesh.ARRAY_VERTEX][k])
+		scene.free()
+		for end in plan.open_ends:
+			var a:=D.vector(end[0])
+			var b:=D.vector(end[1])
+			var up:=Vector3(0,6,0)
+			faces.walls.append_array(PackedVector3Array([a,b,b+up,a,b+up,a+up]))
+			highway_ends.append((a+b)*.5)
+		for deck in plan.decks:
+			var outline:=PackedVector2Array()
+			for q in deck:outline.append(Vector2(q[0],q[1]))
+			highway_decks.append_array(Geometry2D.offset_polygon(outline,4.0))
+		for kind in faces:
+			var shape:=ConcavePolygonShape3D.new()
+			shape.backface_collision=true
+			shape.set_faces(faces[kind])
+			ResourceSaver.save(shape,"%s/collision/%s_%s.res"%[HIGHWAYS,site,kind],ResourceSaver.FLAG_COMPRESS)
+		print("HIGHWAY ",site," ",faces.road.size()/3," road and ",faces.walls.size()/3," wall triangles")
+
+# The old plates' centre lines, without what the rebuilt roads cover. Near an open end of a rebuilt road
+# the plates climb or drop to meet it.
+func flyover_lines()->Array:
+	var out:=[]
+	for way in data.flyovers:
+		var line:=PackedVector3Array()
+		for q in way.points:line.append(pos(q[0],q[1],10))
+		var flat:=PackedVector2Array()
+		var touched:=false
+		for k in line.size():
+			var q:=line[k]
+			if k>0:
+				var steps:=int(ceil(line[k-1].distance_to(q)/10))
+				for j in range(1,steps):flat.append(Vector2(q.x,q.z).lerp(Vector2(line[k-1].x,line[k-1].z),1.0-float(j)/steps))
+			flat.append(Vector2(q.x,q.z))
+		for q in flat:touched=touched or highway_ends.any(func(e:Vector3):return Vector2(e.x,e.z).distance_to(q)<HIGHWAY_BLEND) or highway_decks.any(func(d:PackedVector2Array):return Geometry2D.is_point_in_polygon(q,d))
+		if not touched:
+			out.append(line)
+			continue
+		var parts:=[flat]
+		for deck in highway_decks:
+			var next:=[]
+			for part in parts:next.append_array(Geometry2D.clip_polyline_with_polygon(part,deck))
+			parts=next
+		for part:PackedVector2Array in parts:
+			var length:=0.0
+			for k in range(1,part.size()):length+=part[k].distance_to(part[k-1])
+			if length<HIGHWAY_STUB:
+				print("FLYOVER stub dropped: ",way.name," ",part[0]," ",snappedf(length,.1)," m")
+				continue
+			for e in highway_ends: # start exactly at the end of the rebuilt road
+				if part[0].distance_to(Vector2(e.x,e.z))<10:part.insert(0,Vector2(e.x,e.z))
+				elif part[-1].distance_to(Vector2(e.x,e.z))<10:part.append(Vector2(e.x,e.z))
+			var raised:=[]
+			for q in part:
+				var p:=pos(q.x,q.y,10)
+				var near:=INF
+				var y:=p.y
+				for e in highway_ends:
+					var d:=Vector2(e.x,e.z).distance_to(q)
+					if d<near:
+						near=d
+						y=e.y
+				raised.append(Vector3(p.x,lerpf(y,p.y,smoothstep(0,HIGHWAY_BLEND,near)),p.z))
+			print("FLYOVER kept: ",way.name," ",raised[0].round()," to ",raised[-1].round())
+			out.append(raised)
+	return out
 
 func stop_furniture(p:Vector3,q:Vector3,t:Vector3,number:String,short:String,street:String):
 	p.y=D.road_height(p) # stored stop heights predate the road grading

@@ -7,7 +7,8 @@
 
 Everything is stored along one axis: s = metres along it, t = metres to its right. A curve is a list of [s, value] knots.
 
-usage: .venv-city/bin/python tools/city/highway/fit_highway.py <site>      reads and rewrites tools/source/city/highways/<site>.json
+usage: .venv-city/bin/python tools/city/highway/fit_highway.py <site> [--approaches]      reads and rewrites tools/source/city/highways/<site>.json
+--approaches measures only the roads on banks that lead to a ramp: "approaches" in the site part, each with a rough line and its ramp.
 The file's "site" part (name, window, survey models) is written by hand; "edits" by hand too and is laid over the fit by the builder.
 """
 import json
@@ -131,12 +132,17 @@ def steady(v, n=9):
         return np.nanmedian(np.lib.stride_tricks.sliding_window_view(p, n), axis=1)
 
 
-def carriageways(axis, window):
-    """Edges of every elevated carriageway across the axis, as strips that begin and end where the map says so."""
-    sx, _, _, sz = PROJ["x_m_per_deg"], 0, 0, PROJ["z_m_per_deg"]
+def elevated():
+    """The map's carriageways above street level, in game metres."""
+    sx, sz = PROJ["x_m_per_deg"], PROJ["z_m_per_deg"]
     a = [sx, 0, 0, -sz, -PROJ["origin"][0] * sx, PROJ["origin"][1] * sz]
     rows = json.loads((ROOT / "tools/source/city/csdi/hyd_pavement_polygons_city.geojson").read_text())["features"]
-    P = [affine_transform(shape(f["geometry"]), a).buffer(0) for f in rows if (f["properties"]["LVL"] or 0) > 0 and f["properties"]["FEAT_TYPE"] == 1]
+    return [affine_transform(shape(f["geometry"]), a).buffer(0) for f in rows if (f["properties"]["LVL"] or 0) > 0 and f["properties"]["FEAT_TYPE"] == 1]
+
+
+def carriageways(axis, window):
+    """Edges of every elevated carriageway across the axis, as strips that begin and end where the map says so."""
+    P = elevated()
     U = unary_union([p for p in P if p.intersects(window)]).buffer(0.05, join_style=2).buffer(-0.05, join_style=2)
     tracks, live = [], []
     for s in axis.stations(STEP):
@@ -145,6 +151,24 @@ def carriageways(axis, window):
         now = sorted(sorted(((np.array(g.coords) - o) @ r).tolist()) for g in getattr(hit, "geoms", [hit]) if g.length > 1)
         live = follow(tracks, live, s, now)
     return tracks
+
+
+def approaches(site):
+    """Roads on a bank that lead to a ramp. The map files them with the elevated roads, so the ground tiles leave them out, and the survey has no bridge model of them."""
+    P, out = elevated(), []
+    for q in site.get("approaches", []):
+        line = Axis(q["axis"])
+        road = max(P, key=lambda p: p.intersection(LineString(q["axis"])).length)
+        rows = []
+        for s in np.arange(0, line.length + 0.01, 2.0):
+            cut_ = road.intersection(LineString([line.point(s, -12), line.point(s, 12)]))
+            for g in getattr(cut_, "geoms", [cut_]):
+                if not g.is_empty and g.distance(Point(line.point(s, 0))) < 0.5:
+                    t = line.locate(np.array(g.coords))[:, 1]
+                    rows.append([float(s), round(float(t.min()), 2), round(float(t.max()), 2)])
+        out.append({"deck": q["deck"], "axis": q["axis"], "left": thin(np.array([r[0] for r in rows]), np.array([r[1] for r in rows]), 0.04), "right": thin(np.array([r[0] for r in rows]), np.array([r[2] for r in rows]), 0.04)})
+        print("approach to", q["deck"], "%.0f m long, %.1f to %.1f m wide" % (rows[-1][0] - rows[0][0], min(r[2] - r[1] for r in rows), max(r[2] - r[1] for r in rows)))
+    return out
 
 
 def follow(tracks, live, s, now):
@@ -164,18 +188,19 @@ def follow(tracks, live, s, now):
 
 
 def meet(ends, blend=12.0):
-    """Decks fitted apart end centimetres apart. Where two share an edge at a joint, both take the mean there and return to their own fit within `blend`."""
+    """Decks fitted apart end centimetres apart. Where two share an edge at a joint, both take the mean there and return to their own fit within `blend`.
+    Edges and lips are read 3 m inside: a joint cut at a slant throws the last cuts off by a metre."""
     for a, ka in ends:
         for b, kb in ends:
             if ka != "to" or kb != "from":
                 continue
             for side in ("left", "right"):
                 s = a["to"]
-                if abs(at(a[side], s) - at(b[side], s)) > 1.0:
+                if abs(at(a[side], s - 3) - at(b[side], s + 3)) > 1.0:
                     continue
                 for key in (side, "z_" + side, "lip_" + side):
                     f = curve if key[0] == "z" else at
-                    v = round(float(f(a[key], s) + f(b[key], s)) / 2, 3)
+                    v = round(float(f(a[key], s - 3 * (key[0] != "z")) + f(b[key], s + 3 * (key[0] != "z"))) / 2, 3)
                     for d, away in ((a, -blend), (b, blend)):
                         if key[0] == "z":                      # a spline: moving its end knot is enough
                             d[key][-1 if away < 0 else 0] = [s, v]
@@ -259,6 +284,10 @@ def main():
     file = ROOT / "tools/source/city/highways" / (sys.argv[1] + ".json")
     spec = json.loads(file.read_text())
     site = spec["site"]
+    if "--approaches" in sys.argv:
+        spec["fit"]["approaches"] = approaches(site)
+        file.write_text(json.dumps(spec, indent=1) + "\n")
+        return
     axis = Axis(site["axis"])
     window = LineString([axis.frame(s)[0] for s in axis.stations(5)]).buffer(60)
     T = []
@@ -380,7 +409,7 @@ def main():
         for k in ("from", "to"):
             q[k] = q.pop("_" + k, q[k])
     cols = columns(T, inside, axis, ground)
-    spec["fit"] = {"decks": decks, "carriageways": kept, "columns": cols}
+    spec["fit"] = {"decks": decks, "carriageways": kept, "columns": cols, "approaches": approaches(site)}
     h, e = np.array(errors["height"]), np.array(errors["edge"])
     spec["fit"]["measured"] = {"cuts": len(axis.stations(STEP)), "height_mean_m": round(float(h.mean()), 3), "height_p95_m": round(float(np.percentile(h, 95)), 3)}
     file.write_text(json.dumps(spec, indent=1) + "\n")

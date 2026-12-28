@@ -6,6 +6,8 @@ extends Node3D
 # in its own version of the same names (rain, night) for the realistic look.
 const DIR := "res://assets/city/ground"
 const TILE := 100.0
+const HIGHWAYS := "res://assets/city/highways"
+const HIGHWAY_NEAR_END := 180.0 # m from the middle of a 100 m stretch, as in city_lod.gd
 const CELL := 0.5
 # name in the tile files -> colour, roughness (docs/GROUND_MATERIALS.md)
 const SURFACES := {
@@ -71,6 +73,32 @@ func _ready():
 			rails.name = tile
 			rails.shape = load("%s/collision/%s_rails.res"%[DIR,tile])
 			rail_body.add_child(rails)
+	for file in ResourceLoader.list_directory(HIGHWAYS):
+		if file.ends_with(".glb"): _add_highway(file.get_basename())
+
+# An elevated road built from parameters (tools/city/highway/build_highway.py): two levels of detail for every 100 m.
+func _add_highway(site: String):
+	var holder := Node3D.new()
+	holder.name = "Highway_"+site
+	add_child(holder)
+	_add_meshes(holder, "%s/%s.glb"%[HIGHWAYS,site], {})
+	for near: MeshInstance3D in holder.get_children():
+		near.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if not String(near.name).begins_with("Near_"): continue
+		var far: MeshInstance3D = holder.get_node(String(near.name).replace("Near_","Far_"))
+		var box := near.get_aabb().merge(far.get_aabb()) # the engine measures to the middle of the box, so both get the same one
+		near.custom_aabb = box
+		far.custom_aabb = box
+		near.visibility_range_end = HIGHWAY_NEAR_END
+		far.visibility_range_begin = HIGHWAY_NEAR_END
+	# The lanes are a surface to stand on; walls, columns and the closed ends are not.
+	for part in [["Surface_Highway_"+site,"road"],["HighwayWalls_"+site,"walls"]]:
+		var body := StaticBody3D.new()
+		body.name = part[0]
+		add_child(body)
+		var shape := CollisionShape3D.new()
+		shape.shape = load("%s/collision/%s_%s.res"%[HIGHWAYS,site,part[1]])
+		body.add_child(shape)
 
 # Plain MeshInstance3D nodes sharing the imported meshes, with our materials by surface name.
 func _add_meshes(holder: Node3D, path: String, row: Dictionary):
