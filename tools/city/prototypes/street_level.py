@@ -444,13 +444,14 @@ def fit_board(D, z, box, st, u_, y_, taken, w):
     return max(u_ + k[0] * st, 0.0), min(u_ + k[1] * st, w), y_ + k[2] * st, y_ + k[3] * st
 
 
-def todo_panels(block, T, rgb, gf, plain=()):
+def todo_panels(block, T, rgb, gf, plain=(), slots=None):
     """Surfaces of the "TODO: ..." panels in the form of fit_parametric.join. T: everything built.
     A shop or door panel stands on the pavement (its foot runs into a sloping one), a name board, sign or ad covers the whole face of the board
     it is on, a board beside a name board without a mark of its own gets a sign (not in the plain buildings, whose storey comes from templates and has no
     boards), a hanging sign keeps clear of the shops.
     Each goes where there is room for it (free_space.py): it moves out from the wall or gives up a strip at its edge until it cuts through nothing and
-    nothing hides it. One that fits nowhere is left out."""
+    nothing hides it. One that fits nowhere is left out.
+    slots: a list that gets every panel's place and size, {"building", "side", "kind", "corner" (lower left, as one reads it), "right", "normal", "w", "h"}."""
     P, N, UV, UV2, C, count = [], [], [], [], [], {}
     st, u_, y_ = 0.05, -1.0, -1.5
 
@@ -463,6 +464,8 @@ def todo_panels(block, T, rgb, gf, plain=()):
         UV2.append(np.tile([B.STEP_ID * k + w, h], (6, 1)))
         C.append(np.tile([*rgb(colour), 1.0], (6, 1)))
         count[kind] = count.get(kind, 0) + 1
+        if slots is not None:
+            slots.append({"building": f["building"], "side": f["id"], "kind": kind, "corner": o, "right": right, "normal": n, "w": w, "h": h, "pavement": float(f["o"][1])})
     centre = np.array(B.placements.manifest(block)["center"], float)
     import overlaps
     sp, bodies, left = FS.Space(np.concatenate([T, FS.surroundings(block, overlaps.walls, centre)[1] + centre])), [], []

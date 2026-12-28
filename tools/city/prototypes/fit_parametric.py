@@ -286,8 +286,16 @@ def rings(g):
 
 
 def sides(g):
-    """Every wall of an outline: start, end, outward normal, and whether each end is an outer corner."""
+    """Every wall of an outline: start, end, outward normal, and whether each end is an outer corner. Corners less than 2 cm apart become one, so that
+    the walls on both sides of them meet and leave no slit."""
     for q in rings(g):
+        kept = [q[0]]
+        for c in q[1:]:
+            if np.hypot(*(c - kept[-1])) >= 0.02:
+                kept.append(c)
+        while len(kept) > 3 and np.hypot(*(kept[-1] - kept[0])) < 0.02:
+            kept.pop()
+        q = kept if len(kept) > 2 else q
         n = len(q)
         for k in range(n):
             a, b = q[k], q[(k + 1) % n]
@@ -843,7 +851,7 @@ def template_outlines(a):
     return [(q[0], q[1], p) for q, p in zip(bs, held(plans)) if not p.is_empty]
 
 
-def template_storey(M, own, rows, level, gf, upper):
+def template_storey(M, own, rows, level, gf, upper, plans_out=None):
     """The street storey built from templates: straight walls on clean outlines, never the survey's own triangles, so its lumps cannot come along.
     There are four parts, each an upright extrusion with a flat top and underside:
       wall and pillars   what stands on the ground (the outline most cuts between 0.4 and 2.2 m agree on)
@@ -893,6 +901,8 @@ def template_storey(M, own, rows, level, gf, upper):
                     new.append((x if np.cross(x[1, :3] - x[0, :3], x[2, :3] - x[0, :3])[1] * up > 0 else x[::-1])[None])
                     new_o.append(k)
         drop |= mine
+        if plans_out is not None:
+            plans_out[bid] = [(y0, y1, p) for (y0, y1), p in zip(bs, plans)]
         tops[bid] = next(p for (y0, y1, *_), p in zip(bs, plans) if y0 < cut <= y1)
         made[bid] = [(round(y0 - bs[0][0] - 0.6, 1), round(p.area, 1), len(B.polys(p))) for (y0, *_), p in zip(bs, plans) if y0 < cut]
     if new:

@@ -1,0 +1,417 @@
+{
+ "about": "Cuts that several fronts may use, whatever their size (part_kit.cut). A plain number is metres and stays; \"~\" stretches to fill what is left; repeat sets copies side by side, as many as fit best.",
+ "cuts": {
+  "glass floors": {
+   "what": "High glass front with a dark band at every floor behind it",
+   "seen": "Soho 189, 189 Queen's Road West, east side (captures/parametric/refs_soho189, refs_-7_-2)",
+   "cut": {
+    "repeat": 3.6,
+    "between": [
+     0.6,
+     "band"
+    ],
+    "y": [
+     [
+      "~",
+      "glass"
+     ]
+    ]
+   }
+  },
+  "planted glass front": {
+   "what": "Glass floors with a planted opening above",
+   "seen": "the same",
+   "cut": {
+    "y": [
+     [
+      "~",
+      "@glass floors"
+     ],
+     [
+      0.4,
+      "wall"
+     ],
+     [
+      2.3,
+      "planting"
+     ]
+    ]
+   }
+  },
+  "glass over ribs": {
+   "what": "Dark glass strip with ribbed metal above it, as high as the wall goes",
+   "seen": "Soho 189, south side, west end",
+   "cut": {
+    "y": [
+     [
+      1.0,
+      "dark glass"
+     ],
+     [
+      "~",
+      "ribs"
+     ]
+    ]
+   }
+  }
+ },
+ "about_storeys": "How one storey of a tenement front is put together, read off photographs of real fronts. A building names one for a side with \"storeys\": {\"S\": \"strip over panel\"} (block_<x>_<y>.json); every storey of that side that has the usual window strips is then cut so, whatever its size. Pieces: wall, flat window (casements with a transom; owners' things follow), panel (painted field, 3 cm proud), ledge (12 cm deep), hood (slab over windows; depth and colour from the building's own \"hood\"). Heights and widths are read by eye off the photographs, about 10 cm either way. Shop signs, washing and air conditioners belong to the owners' rates, not here.",
+ "storeys": {
+  "strip over panel": {
+   "what": "One strip of windows from side to side, a painted panel under it, and the edge of the floor slab as a pale line",
+   "sources": [
+    {
+     "where": "131 Queen's Road West, Sheung Wan, March 2013, Commons (Chimgeeskwe, CC BY-SA 3.0)",
+     "file": "captures/parametric/refs_commons/07.jpg",
+     "shows": "pink panels, strips of narrow casements, a pale slab edge at each floor"
+    },
+    {
+     "where": "B330531652601063C0, N side, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B330531652601063C0.png",
+     "shows": "sea-green panels under each strip"
+    }
+   ],
+   "cut": {
+    "x": [
+     [
+      0.2,
+      "wall"
+     ],
+     [
+      "~",
+      {
+       "y": [
+        [
+         0.1,
+         "ledge"
+        ],
+        [
+         "~",
+         "panel"
+        ],
+        [
+         0.08,
+         "wall"
+        ],
+        [
+         1.35,
+         "flat window"
+        ],
+        [
+         0.25,
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      0.2,
+      "wall"
+     ]
+    ]
+   }
+  },
+  "hood and ledge": {
+   "what": "A strip of windows between two concrete lines: a hood over it and a ledge under it, both from side to side",
+   "sources": [
+    {
+     "where": "Queen's Road West at Eastern Street, August 2018, Commons (Rome Picasso 2018 MDUHSYE, CC BY-SA 4.0): the blue tiled house",
+     "file": "captures/parametric/refs_commons/08.jpg",
+     "shows": "red hood and red ledge at every storey, paired units in the windows"
+    },
+    {
+     "where": "B330571653001063C0, E side, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B330571653001063C0.png",
+     "shows": "red-brown hoods at every floor, a thin line under the windows"
+    }
+   ],
+   "cut": {
+    "y": [
+     [
+      "~",
+      "wall"
+     ],
+     [
+      0.08,
+      "ledge"
+     ],
+     [
+      1.3,
+      {
+       "x": [
+        [
+         0.25,
+         "wall"
+        ],
+        [
+         "~",
+         {
+          "repeat": 3.6,
+          "between": [
+           0.4,
+           "wall"
+          ],
+          "x": [
+           [
+            "~",
+            "flat window"
+           ]
+          ]
+         }
+        ],
+        [
+         0.25,
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      0.03,
+      "wall"
+     ],
+     [
+      0.1,
+      "hood"
+     ],
+     [
+      0.3,
+      "wall"
+     ]
+    ]
+   }
+  },
+  "windows under one hood": {
+   "what": "Separate windows with wall between them, under one slab hood along the whole front",
+   "sources": [
+    {
+     "where": "B329671645501063C0, N side, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B329671645501063C0.png",
+     "shows": "four windows a storey, about 1.8 m wide and 2.3 m apart, thin slab hoods along the front"
+    }
+   ],
+   "cut": {
+    "y": [
+     [
+      "~",
+      "wall"
+     ],
+     [
+      1.15,
+      {
+       "repeat": 2.3,
+       "x": [
+        [
+         "~1",
+         "wall"
+        ],
+        [
+         "~8",
+         "flat window"
+        ],
+        [
+         "~1",
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      0.03,
+      "wall"
+     ],
+     [
+      0.1,
+      "hood"
+     ],
+     [
+      0.4,
+      "wall"
+     ]
+    ]
+   }
+  },
+  "hood over each pair": {
+   "what": "Two windows to a flat, close together, with a painted hood of their own",
+   "sources": [
+    {
+     "where": "B330341642101063C0, S side, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B330341642101063C0.png",
+     "shows": "two groups a storey, each of two windows under a terracotta hood"
+    }
+   ],
+   "cut": {
+    "repeat": 4.0,
+    "x": [
+     [
+      "~1",
+      "wall"
+     ],
+     [
+      "~12",
+      {
+       "y": [
+        [
+         "~",
+         "wall"
+        ],
+        [
+         1.15,
+         {
+          "x": [
+           [
+            0.1,
+            "wall"
+           ],
+           [
+            "~",
+            "flat window"
+           ],
+           [
+            0.15,
+            "wall"
+           ],
+           [
+            "~",
+            "flat window"
+           ],
+           [
+            0.1,
+            "wall"
+           ]
+          ]
+         }
+        ],
+        [
+         0.03,
+         "wall"
+        ],
+        [
+         0.1,
+         "hood"
+        ],
+        [
+         0.45,
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      "~1",
+      "wall"
+     ]
+    ]
+   }
+  },
+  "strip under a lip": {
+   "what": "One strip of windows from side to side in a plain wall, with a thin line over it",
+   "sources": [
+    {
+     "where": "Queen's Road West at Eastern Street, August 2018, Commons (as above): the grey house on the right",
+     "file": "captures/parametric/refs_commons/08.jpg",
+     "shows": "plain grey wall, strips of windows, thin lines between the storeys"
+    },
+    {
+     "where": "B329961645401063C0 and B330201643301063C0, S sides, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B329961645401063C0.png",
+     "shows": "ochre wall, a strip each storey, a thin lip over it"
+    }
+   ],
+   "cut": {
+    "y": [
+     [
+      "~",
+      "wall"
+     ],
+     [
+      1.25,
+      {
+       "x": [
+        [
+         0.3,
+         "wall"
+        ],
+        [
+         "~",
+         "flat window"
+        ],
+        [
+         0.3,
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      0.12,
+      "wall"
+     ],
+     [
+      0.08,
+      "ledge"
+     ],
+     [
+      0.25,
+      "wall"
+     ]
+    ]
+   }
+  },
+  "two flats, four windows": {
+   "what": "Plain wall with the windows of each flat in twos, a wider pier between two flats",
+   "sources": [
+    {
+     "where": "B330281642701063C0, S side, Lands Department photo model",
+     "file": "captures/parametric/refs_-7_-2/B330281642701063C0.png",
+     "shows": "two flats a storey, two windows each, racks under most of them"
+    },
+    {
+     "where": "Queen's Road West, August 2018, Commons (Rome Picasso 2018 MDUHSYE, CC BY-SA 4.0): the pale brown house",
+     "file": "captures/parametric/refs_commons/01.jpg",
+     "shows": "pairs of three-pane windows in a plain wall"
+    }
+   ],
+   "cut": {
+    "y": [
+     [
+      "~",
+      "wall"
+     ],
+     [
+      1.15,
+      {
+       "repeat": 4.4,
+       "x": [
+        [
+         "~2",
+         "wall"
+        ],
+        [
+         "~9",
+         "flat window"
+        ],
+        [
+         "~2",
+         "wall"
+        ],
+        [
+         "~9",
+         "flat window"
+        ],
+        [
+         "~2",
+         "wall"
+        ]
+       ]
+      }
+     ],
+     [
+      0.55,
+      "wall"
+     ]
+    ]
+   }
+  }
+ }
+}
