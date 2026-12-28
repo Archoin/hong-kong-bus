@@ -71,7 +71,7 @@ class Approach:
     """A road on a bank that leads to a ramp: asphalt laid on the game's ground between the map's edges, ending on the ramp's road."""
 
     def __init__(self, d, ground, ramp):
-        self.d, self.axis = d, Axis(d["axis"])
+        self.d, self.axis, self.ground = d, Axis(d["axis"]), ground
         S = np.r_[np.arange(0, self.axis.length, 2.0), self.axis.length]
         z = []
         for s in S:
@@ -93,18 +93,30 @@ class Approach:
         y = float(y[0] + (t - l) / (r - l) * (y[1] - y[0]))
         (a, b), = self.ramp.axis.locate(self.axis.point(s, t))
         k = np.clip((a - self.ramp.d["from"] + 24) / 24, 0, 1)   # over the last 24 m onto the ramp's road, just under it
-        return y if k == 0 else (1 - k) * y + k * (float(self.ramp.road(max(a, self.ramp.d["from"]), b)) - 0.03)
+        u = max(a, self.ramp.d["from"])                        # beside the ramp's narrow mouth: its edge height, not its tilt carried on
+        y = y if k == 0 else (1 - k) * y + k * (float(self.ramp.road(u, np.clip(b, at(self.ramp.d["left"], u), at(self.ramp.d["right"], u)))) - 0.03)
+        if a < self.ramp.d["from"] + 1:                          # the bank bulges between the samples: never let it through
+            p = np.array([self.axis.point(s, t)]).T
+            y = max(y, float(self.ground.height(*p)[0]) + 0.02)
+        return y
 
     def build(self, M, step):
         S = spans(0, self.axis.length, [k for q in ("left", "right") for k, _ in self.d[q]], step)
         up = np.array([0, 1.0, 0])
+        M.part(0.0)                                           # the street ends at a slant: run back onto it, so no bare ground shows between
+        (o, f, r), T = self.axis.frame(0), np.linspace(at(self.d["left"], 0), at(self.d["right"], 0), 5)
+        back = [o + r * t - f * 2 * FLARE for t in T]
+        A = [np.array([p[0], float(self.ground.height(*np.array([p]).T)[0]) + 0.01, p[1]]) for p in back]
+        B = [np.array([p[0], self.height(0, t), p[1]]) for t in T for p in (self.axis.point(0, t),)]
+        for i in range(4):
+            M.quad("cw_asphalt", A[i], B[i], B[i + 1], A[i + 1], up)
         for s0, s1 in zip(S, S[1:]):
             M.part(max(0.0, float(self.ramp.axis.locate(self.axis.point((s0 + s1) / 2, 0))[0, 0])))
-            row = lambda s: [(lambda p, t=t: np.array([p[0], self.height(s, t), p[1]]))(self.axis.point(s, t)) for t in np.linspace(at(self.d["left"], s), at(self.d["right"], s), 5)]
+            row = lambda s: [(lambda p, t=t: np.array([p[0], self.height(s, t), p[1]]))(self.axis.point(s, t)) for t in np.linspace(at(self.d["left"], s), at(self.d["right"], s), 13)]
             A, B = row(s0), row(s1)
-            for i in range(4):
+            for i in range(12):
                 M.quad("cw_asphalt", A[i], B[i], B[i + 1], A[i + 1], up)
-            for i, sign in ((0, -1), (4, 1)):
+            for i, sign in ((0, -1), (12, 1)):
                 r = self.axis.frame(s0)[2] * sign
                 M.quad("riser_shadow", A[i], B[i], B[i] - up * 0.5, A[i] - up * 0.5, np.array([r[0], 0, r[1]]))
 
@@ -126,7 +138,7 @@ class Deck:
         S = np.arange(self.d["from"], self.d["from"] + 48, 1.0)
         need = []
         for s in S:
-            t = np.linspace(at(self.d["left"], s) + WALL + 0.5, at(self.d["right"], s) - WALL - 0.5, 9)
+            t = np.linspace(at(self.d["left"], s) + 0.1, at(self.d["right"], s) - 0.1, 25)     # right up to the walls
             g = self.g.height(*np.array([self.axis.point(s, v) for v in t]).T)
             need.append(cover(t, g - self.road(s, t), (float(at(self.d["left"], s)), float(at(self.d["right"], s)))))
         need = np.array(need)
