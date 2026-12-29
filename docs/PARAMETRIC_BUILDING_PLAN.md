@@ -294,3 +294,66 @@ Addressed the 5 street-level and 騎樓 gaps identified against baseline and the
 - **Removed attached wall-stub extraction** from `hk_primitives.extract_and_emit_survey_columns()`, keeping only true detached surveyed columns. Eliminated the extra `1.20 × 2.32 m` wall stub blocking the pedestrian arcade on `B330411641501063C0` and 3 spurious divider fins on `B33044`, `B33047`, `B33053` — leaving the walkway wide open and unlocking **+3 shopfronts** (`86–95`), **+3 awnings** (`21–24`), and **+0.7–0.8 Fidelity** (`79.9–80.0`).
 - **Thickened thin ground-level 騎樓 rectangular columns inward** (`target_d = min(0.58, w_long * 0.85)`, outer street-facing edge fixed clear of carriageway) turning `B33041`'s `0.95 × 0.29 m` and `0.90 × 0.26 m` survey skins into sturdy `~0.95 × 0.58 m` and `~0.90 × 0.58 m` RC pillars.
 - **Verified metrics:** `fuzz_primitives.py` **102/102** (`broken=0`, `cross=0`, `max_dbl=0.000 m²`); `block_-7_-2` **0/34 broken** (`A1: 99.3`, `A2: 99.3`, `A3: 99.1`, `cross=0`, `dbl=0.052`, `self_shop=0`, `pavement_low=0`, `lum_bad=0`). `docs/BLOCK_-7_-2_INTERACTIVE_COMPARE.html` refreshed (**8.51 MB** with land); `sv_audit_review.html` refreshed (**1.40 MB**, 40 images).
+
+---
+
+## 12. 2D-Map-to-3D Constructive Building Studio (`build_from_2d_map.py` + `hk_building_studio.py`)
+
+Committed Iteration 2–3c at `0a652d01`, then built a reusable **2D-map-only** constructive tool (zero 3D LandsD building survey meshes required) with tunable style, materials, and unit presets:
+
+- **Python CLI engine (`tools/city/prototypes/build_from_2d_map.py`):**
+  - Accepts any 2D building footprint polygon + mapped 2D carriageway/footway/lane polygons (`ground_floors._street`) + `GroundFacts` terrain height/class + `BuildingStyleConfig` JSON.
+  - 6 curated HK daylight presets: `tong_lau_classic`, `qilou_arcade`, `stepped_composite`, `modern_podium_tower`, `curtain_commercial`, `stylish_pastel_walkup`.
+  - Tunable parameters (auto-clamped to valid geometric & daylight bounds): massing (`floors`, `floor_height`, `podium_floors`, `tower_setback_m`, `qilou_arcade`, `qilou_depth_m`, `qilou_col_thick_m`), materials & palette (`wall_material`, wall/trim/accent/fascia/awning/glass colors), unit style (`casement_strip`, `punched`, `balcony`, `bay_window`, `curtain_wall`, `bay_width_m`, `hoods`, `spandrels`, `drain_pipes`), and street/owner layer (`street_commercial`, `shop_canopy_mode`, `narrow_stair_door`, `hanging_signs`, `ac_mode`, `ac_density`, `rain_shelter_rate`, `flower_rack_rate`, `washing_rate`, `solar_panels`, `terrace_garden`).
+- **Interactive HTML Studio (`tools/city/prototypes/hk_building_studio.py` → `docs/HK_2D_BUILDING_STUDIO.html`):**
+  - Self-contained **1.11 MB** HTML (zero Street View refs, zero backend, `node --check` passed): embeds all 34 real `block_-7_-2` 2D plots, HyD CSDI 2D polygons (`cw:6`, `fw:15`, `lane:9`), `85×91` (`2.0 m`) terrain height/class raster (12 KB), and `77,395`-tri surveyed 3D land mesh (969 KB).
+  - Features interactive 2D plot picker + custom polygon drawing + 4 templates, live `<30 ms` WebGL2 2D→3D constructive rebuild, `Land` & `Context` toggles, 4 display modes, GPU click-to-inspect part/land cards, Always-Correct Invariants HUD, Randomize Stylish, `style.json` download, and Copy Python CLI export.
+
+### Verified Python 2D-to-3D Showcase (`block_-7_-2`, unmodified `check_parts.py`)
+
+| Building | Archetype | Preset | Flrs | Parts | Slots | Cross | Dbl m² | Hang | Lum | AC Out/Win | Status |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|
+| `B329821646801063C0` | Narrow 60 m² Tong Lau | `tong_lau_classic` | 7 | 156 | 12 | **0** | **0.000** | No | 0.699 | 16 / 0 | **PASS** |
+| `B330411641501063C0` | Corner 騎樓 Arcade | `qilou_arcade` | 7 | 145 | 6 | **0** | **0.000** | No | 0.723 | 17 / 0 | **PASS** |
+| `B330341642101063C0` | Sloped Hillside Walk-up | `stylish_pastel_walkup` | 9 | 97 | 14 | **0** | **0.000** | No | 0.647 | 10 / 0 | **PASS** |
+| `B330551650302063C0` | Wide Composite Corner | `stepped_composite` | 6 | 72 | 13 | **0** | **0.000** | No | 0.717 | 0 / 0 | **PASS** |
+| `B329891649402063C0` | Soho 189 Modern Podium | `modern_podium_tower` | 10 | 540 | 20 | **0** | **0.000** | No | 0.701 | 52 / 0 | **PASS** |
+| `B329921648201063C0` | Tall Curtain Tower | `curtain_commercial` | 32 | 1,035 | 4 | **0** | **0.000** | No | 0.678 | 0 / 0 | **PASS** |
+
+### 12b. Automatic 2D `Building ∩ Footway` Overhang & Smart 騎樓 Rule
+
+On real HyD CSDI 2D map data, **30 of 35** raw footprints in `block_-7_-2` (and **14 of 26** in `block_-6_-2`) overlap mapped pedestrian footways (`cls == 2`). Both `build_from_2d_map.py` and `hk_building_studio.py` now compute exact boolean zones directly from the 2D map:
+- `ground_poly = fp - (carriageway ∪ footway ∪ lane)` — ground storey stays recessed 100% clear of public walkways and roads.
+- `upper_poly = ground_poly ∪ (fp - (carriageway ∪ lane))` — upper floors automatically overhang `fp ∩ footway` with zero slit.
+- `overhang_poly = upper_poly - ground_poly` — classified into 3 geometric regimes (`qilou_mode: "auto" | "cantilever_only" | "force_columns" | "off"`, tunable `qilou_col_threshold_m` default `2.80 m`):
+  1. **Flush / survey jitter (`ov_area < 2.0 m²` or `max_reach < 0.70 m`)** — **13** buildings on `block_-7_-2` (e.g. `B33055`, `B32992164820`). No overhang.
+  2. **Cantilevered overhang (`0.70 m <= max_reach < 2.80 m`)** — **17** buildings on `block_-7_-2` (e.g. `B33034164210` `23.8 m² / 2.62 m`, `B32989164940` Soho 189 `22.3 m² / 1.30 m`, `B32982` `9.8 m² / 2.14 m`). Automatic overhanging upper tiers + underside `qilou_fascia`, **zero columns** blocking narrow pavements.
+  3. **Deep structural pillared 騎樓 (`max_reach >= 2.80 m`)** — **5** buildings on `block_-7_-2` (led by `B33041164150` at `19.4 m² / 3.82 m`). Automatic overhanging upper tiers + `qilou_fascia` + sturdy structural kerb columns (`0.58 m` thick, inset `0.18 m` from kerb/carriageway, keeping `>= 2.9 m` open walkway on `B33041`) + street-facing `"signs"` placeholders.
+- Protruding ground-floor canopies/awnings are suppressed on Tier 0 walls sheltered underneath an overhanging Tier 1.
+- Updated `build_from_2d_map.py --showcase` passes **6/6** unmodified `check_parts.py` checks (`cross=0`, `dbl=0.000 m²`, `hang=False`, `lum ∈ [0.647, 0.723]`), with `B33041` auto-building **2** kerb columns + **2** `"signs"` slots purely from the 2D map.
+- Updated `docs/HK_2D_BUILDING_STUDIO.html` highlights `fp ∩ footway` overhang zones in amber on the 2D map, marks placed 騎樓 columns in green, replaces the binary checkbox with `Overhang / 騎樓` mode selector + live `Col threshold` slider (`1.6..4.2 m`), and mirrors the 3-tier + kerb-column logic in real-time WebGL2.
+- **Big-picture full-block 3D, articulated rooftops & zero-gap 騎樓 joint:**
+  - `HK_2D_BUILDING_STUDIO.html` now reconstructs and renders **all 34 buildings** in full semantic 3D by default (`Context: Full 3D` → `Context: Massing` → `Context: OFF`), with GPU click-to-inspect + `"Edit this building"` / double-click switching, seeded daylight HK color variation across the block, and **boots into `Block Overview`** (with `Street Walk` + `Active Focus` cameras).
+  - Replaced bare rooftop rectangular boxes in both Python (`_emit_2d_roof_crown`) and JS (`buildFrom2D`) with articulated HK primitives: **staircase penthouse** (`roof house` w/ overhanging RC eave slab + ridge curb, framed steel `roof door` w/ vision window, smoke-vent `louvre` slats), **elevated sectional water tank** (4 raised plinth legs + vessel + 3 horizontal stiffening ribs + overhanging lid + inspection hatch + riser pipe + maintenance ladder), **framed tilted solar array** (PV glass + Al frame + cell dividers + 4 steel legs on ballast pads), and **masonry planter curb beds** with layered organic shrubs.
+  - Closed the gap between 騎樓 columns and the overhanging arcade with a continuous **structural transfer beam** (`soffit_y - 0.24 .. soffit_y`) and 3-part **column plinth / shaft / capital collar** meeting the beam underside flush. Re-verified `build_from_2d_map.py --showcase`: **6/6 PASS** (`cross=0`, `dbl=0.000 m²`, `hang=False`).
+
+### 12c. Same-Floor Zero-Intersection, Minimum Feasible Thickness & Kerb-Line-Only Columns (`block_-7_-2`)
+
+Added `resolve_block_2d_layout()` and `--verify-block` in `build_from_2d_map.py`, mirrored into `hk_building_studio.py` (`docs/HK_2D_BUILDING_STUDIO.html`):
+
+1. **Same-floor intersection prevention:**
+   - **Rule A (vertical podium + tower stacking):** Detects 2D containment (`>= 55%`) + height difference purely from the 2D map, automatically stacking all **5** real podium+tower complexes on `block_-7_-2` (`B32989164290` on `B32988164290`, Soho 189 `B32992164820` on `B32989164940`, `B33027165330` on `B33027165290`, `B33034164930` on `B33035164940`, `B33058165050` on `B33055165030`) with `+0.005 m` vertical clearance and zero child-footprint conflicts on podium roofs/planters.
+   - **Rule B (same-floor clipping):** Clips **12** adjacent same-floor overlaps (incl. `B33035` × `B33049` `28.9 m²` + tenement party-wall overlaps) down to **`0.000 m²`**.
+2. **Minimum feasible structural thickness (`MIN_TOWER_WIDTH_M = 5.5 m`, `MAX_TOWER_ASPECT = 4.5`):**
+   - Clamps or disables setback towers on narrow plots (eliminating the `1.12–1.25 m` wafer-thin blades that previously occurred on `B33038` and `B33034165280`), enforced in both Python (`_safe_setback_tower_fp`) and JS (`safeInsetRing`).
+3. **Kerb-line-only smart 騎樓 columns (`qilou_col_threshold_m = 3.0 m`):**
+   - In `auto` mode, places columns **only** when the overhanging rim sits at the kerb between pedestrian and carriageway (`d_to_cw <= 0.65 m` and `out_cls_1m == 1`) with `reach >= 3.0 m` and `>= 1.65 m` open walkway behind.
+   - On `block_-7_-2`, only **`B330341652801063C0`** and **`B330411641501063C0`** auto-receive columns (**4** kerb columns total, **0** mid-pedestrian columns); the other **20** overhangs stay clean column-free cantilevers.
+4. **Full-block 34-building verification (`build_from_2d_map.py --verify-block block_-7_-2`):**
+   - All **34** buildings built together in one shared `Ledger` (`206,773` tris, `8,368` parts, `392` slots):
+   - **Max same-floor 2D overlap:** **`0.000 m²`** | **`check_parts.py` crossings:** **`0`** (down from `142` before syncing `cfg.floors` & podium-planter guards) | **Doubled faces:** **`0.000 m²`** | **Thin setback towers (`< 5.5 m`):** **`0`** | **Mid-pedestrian columns:** **`0`** | **Single-column overhangs:** **`0`**.
+5. **Visual Chrome self-review fixes (`hk_building_studio.py` + `build_from_2d_map.py`):**
+   - **Zero floating elevated towers:** Fixed `+8.38 m` gap on `B32989164290` (and `+0.13..+0.74 m` gaps on the other 4 elevated towers) by using exact `GroundFacts` plot `gmin`/`gmax`, deepening skirts to `0.85 m` on steep slopes (`> 2.5 m`), building non-elevated podiums first, welding child tower `foot` live to parent `topY + 0.004 m`, and re-welding children when podium sliders change (`max elevated gap = 0.004 m` verified in Chrome).
+   - **Zero vertical lines crossing windows:** Restricted `ribbed cladding` fins to solid blank walls only, guarded `drain pipe` with `alloc.free()`, and moved `hanging sign` onto solid corner piers (`alloc.free()`).
+   - **Zero 1-column overhangs:** Added exact carriageway polygon check (`STUDIO.map.cw`) and pre-collected valid column positions requiring `>= 2` columns per pillared edge in both Python and JS (dropping `B33034165280` to a clean `0`-col cantilever while keeping `B33041`'s `2` kerb columns + zero-gap transfer beam).
+   - **Clean `As built` view:** Split `slot` quads into separate WebGL buffers (`bMainSlots` / `bCtxSlots`) drawn only in `Artwork slots` mode. Verified visually across 7 headless Chrome screenshots (`JS errors: []`).
