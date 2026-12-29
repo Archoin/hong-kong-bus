@@ -1,0 +1,48 @@
+{
+ "block": "block_-10_-1",
+ "schema_version": 1,
+ "source": "visually inferred from local gitignored Street View car panoramas (Nk0vJ9A7duZ45TtwRcXF1w, Pozh0n_WNnsLzIprPU3FLQ)",
+ "buildings": {
+  "B326931638401063C0": {
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B327081633801063C0": {
+   "W": {
+    "mode": "retaining",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   },
+   "N": {
+    "mode": "windows",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B326521638701063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 0.85,
+    "start_frac": 0.0,
+    "end_frac": 0.95,
+    "source": "streetview"
+   },
+   "E": {
+    "mode": "shopfront",
+    "density": 0.7,
+    "start_frac": 0.0,
+    "end_frac": 0.85,
+    "source": "streetview"
+   }
+  }
+ }
+}

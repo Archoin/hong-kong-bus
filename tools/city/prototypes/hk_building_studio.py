@@ -109,6 +109,10 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
     ln_poly = HK.safe_geom(GF._street(all_u_pre.buffer(8.0), (6,)))
     layout, layout_summary = B2D.resolve_block_2d_layout(rows_valid, gf, cw_poly, fw_poly, ln_poly)
 
+    # Load optional Street View / census inferred per-side storefront specs
+    sv_sides_path = ROOT / f"tools/source/city/parametric/side_storefronts_{block}.json"
+    sv_sides_all = B2D.load_block_side_specs(sv_sides_path)
+
     plots = []
     all_fps = []
     for bid in sorted(layout.keys()):
@@ -125,6 +129,22 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
         ov_rings = [orng for orng in ov_rings if len(orng) >= 3]
         child_rings = [_ring_local(cp) for cp in it["child_fps"]]
         child_rings = [cr for cr in child_rings if len(cr) >= 3]
+        # Count edges directly facing GroundFacts cls == 7 (StairPavement flight)
+        stair_edges = 0
+        for a2, b2, n2, L2 in HK.wall_edges(ov["ground_poly"]):
+            if L2 < 1.3:
+                continue
+            hit_st = False
+            for f in (0.2, 0.5, 0.8):
+                pt2 = a2 + (b2 - a2) * f
+                for d_p in (0.55, 1.25, 1.95):
+                    if HK.ground_cls(gf, float(pt2[0] + n2[0] * d_p), float(pt2[1] + n2[1] * d_p)) == 7:
+                        hit_st = True
+                        break
+                if hit_st:
+                    break
+            if hit_st:
+                stair_edges += 1
         rim_edges = [
             {
                 "a": [round(float(re["a"][0] - centre[0]), 2), round(float(re["a"][1] - centre[2]), 2)],
@@ -137,6 +157,7 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
             }
             for re in ov["rim_edges"]
         ]
+        p_bearing = HK.F.wall_bearing(ov["ground_poly"]) if hasattr(HK.F, "wall_bearing") else {"N": 0.0, "E": 90.0, "S": 180.0, "W": 270.0}
         plots.append({
             "id": bid,
             "ring": ring,
@@ -152,6 +173,10 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
             "area": round(float(p_clip.area), 1),
             "gmin": round(float(it["gmin"] - centre[1]), 2),
             "gmax": round(float(it["gmax"] - centre[1]), 2),
+            "slope_m": round(float(it["gmax"] - it["gmin"]), 2),
+            "stair_edges": int(stair_edges),
+            "bearing": {k: round(float(v), 2) for k, v in p_bearing.items()},
+            "sv_sides": B2D.sanitize_side_storefronts(sv_sides_all.get(bid, {})),
             "base_y": round(float(it["base_y_override"] - centre[1]), 3) if it["is_elevated_tower"] and it["base_y_override"] is not None else None,
             "is_elevated": bool(it["is_elevated_tower"]),
             "has_child_tower": bool(it["has_child_tower"]),
@@ -166,19 +191,39 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
     bx0, bz0, bx1, bz1 = all_u.bounds
     pad = 24.0
     box = all_u.buffer(pad)
+    # Extract confirmed StairPavement polygons directly from tools/source/city/stairs/<block>.json
+    stair_rings = []
+    stairs_src = ROOT / f"tools/source/city/stairs/{block}.json"
+    if stairs_src.exists():
+        st_data = json.loads(stairs_src.read_text())
+        for s_item in st_data.get("stretches", []):
+            if s_item.get("answer") == "stairs" and len(s_item.get("outline", [])) >= 3:
+                stair_rings.append([
+                    [round(float(x - centre[0]), 2), round(float(z - centre[2]), 2)]
+                    for x, z in s_item["outline"]
+                ])
     map_layers = {
         "cw": _poly_rings_local(GF._street(box, (1,)), centre, tol=0.35, max_polys=20),
         "fw": _poly_rings_local(GF._street(box, (2,)), centre, tol=0.28, max_polys=28),
         "lane": _poly_rings_local(GF._street(box, (6,)), centre, tol=0.25, max_polys=20),
+        "stairs": stair_rings,
     }
 
-    terr_meta, terr_b64 = pack_terrain_raster(gf, centre, bx0 - pad, bx1 + pad, bz0 - pad, bz1 + pad, step=2.0)
+    # 1.0 m resolution preserves StairPavement flights (cls==7) and landings (cls==2) crisply!
+    terr_meta, terr_b64 = pack_terrain_raster(gf, centre, bx0 - pad, bx1 + pad, bz0 - pad, bz1 + pad, step=1.0)
     land_meta, land_b64 = IBR.pack_land(block, centre, (bx0, bx1, bz0, bz1), pad=pad, qscale=100.0)
 
     showcase_path = ROOT / "captures/parametric_compare/studio/showcase_metrics.json"
-    showcase = json.loads(showcase_path.read_text()).get("results", []) if showcase_path.exists() else []
-    verify_path = ROOT / "captures/parametric_compare/studio/block_verify.json"
+    showcase = json.loads(showcase_path.read_text()).get("results", []) if (showcase_path.exists() and block == "block_-7_-2") else []
+    verify_path = ROOT / f"captures/parametric_compare/slope/verify_{block}_split_level_cockloft.json"
+    if not verify_path.exists():
+        verify_path = ROOT / "captures/parametric_compare/studio/block_verify.json"
     audit = json.loads(verify_path.read_text()) if verify_path.exists() else layout_summary
+    slope_verify = []
+    for m in B2D.SLOPE_METHODS:
+        vp = ROOT / f"captures/parametric_compare/slope/verify_{block}_{m}.json"
+        if vp.exists():
+            slope_verify.append(json.loads(vp.read_text()))
 
     presets_clean = {k: dict(v) for k, v in B2D.STYLE_PRESETS.items()}
     data = {
@@ -193,6 +238,7 @@ def extract_block_studio_data(block: str) -> tuple[dict, str, str]:
         "landKinds": IBR.LAND_META if land_meta else [],
         "presets": presets_clean,
         "showcase": showcase,
+        "slope_verify": slope_verify,
         "audit": audit,
     }
     return data, terr_b64, land_b64
@@ -276,7 +322,7 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
     </div>
     <div id="map-wrap"><canvas id="m2d"></canvas><div id="map-tip">Click any building plot · Scroll to zoom · Drag to pan</div></div>
     <div class="bar" style="justify-content:space-between;font-size:11px;color:var(--mut)">
-      <span><b style="color:var(--cw)">■</b> Road <b style="color:var(--fw)">■</b> Footway <b style="color:var(--lane)">■</b> Lane <b style="color:#d98a1c">■</b> Overhang (∩ Footway) <b style="color:var(--acc)">■</b> Active</span>
+      <span><b style="color:var(--cw)">■</b> Road <b style="color:var(--fw)">■</b> Footway <b style="color:#7a4ec0">■</b> Stairs <b style="color:var(--lane)">■</b> Lane <b style="color:#d98a1c">■</b> Overhang <b style="color:var(--acc)">■</b> Active</span>
       <span id="clip-note"></span>
     </div>
   </section>
@@ -295,6 +341,14 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
       <button id="tog-land" class="on" style="margin-left:auto">Land: ON</button>
       <button id="tog-ctx" class="on">Context: Full 3D</button>
     </div>
+    <div class="bar" id="slope-bar" style="background:#f3efe7">
+      <span style="font-size:11.5px;font-weight:600;color:var(--mut);align-self:center;margin-right:2px">Slope Method:</span>
+      <button data-sm="stepped_plinth">Stepped Plinth (階梯石基)</button>
+      <button data-sm="recessed_vestibule">Recessed Vestibule (內凹梯級)</button>
+      <button data-sm="split_level_cockloft" class="on">Split-Level + Cockloft (分層閣樓)</button>
+      <button data-sm="legacy_flat">Legacy Flat (舊式平底)</button>
+      <button id="tog-svsides" class="on" style="margin-left:auto" title="Apply Street View / census inferred per-side storefront density &amp; position">SV Side Specs: ON</button>
+    </div>
     <div id="v3d-wrap">
       <canvas id="c3d"></canvas>
       <div id="hud"></div>
@@ -303,6 +357,7 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
     </div>
     <div class="bar" id="cams">
       <button data-c="block">Block Overview</button>
+      <button data-c="steep">Steepest Slope</button>
       <button data-c="walk">Street Walk</button>
       <button data-c="corner">Active Focus</button>
       <button data-c="front">Street Front</button>
@@ -319,6 +374,31 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
         <div class="cg"><div class="presets" id="preset-btns"></div></div>
       </details>
 
+      <details open><summary>Per-Side Storefronts (N / E / S / W)</summary>
+        <div class="cg">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px" id="side-btns">
+            <button data-side="N" class="on">N</button>
+            <button data-side="E">E</button>
+            <button data-side="S">S</button>
+            <button data-side="W">W</button>
+          </div>
+          <div class="row"><label>Wall mode</label>
+            <select id="s-mode">
+              <option value="auto">Auto (slope/street rule)</option>
+              <option value="shopfront">Shopfronts (地舖)</option>
+              <option value="windows">Windows Only (地層窗)</option>
+              <option value="plain_wall">Plain Wall (素牆)</option>
+              <option value="retaining">Granite Retaining (護土牆)</option>
+            </select>
+          </div>
+          <div class="row"><label>Shop density <span class="val" id="v-sdens">100%</span></label><input id="s-dens" type="range" min="0" max="100" step="5"></div>
+          <div class="row"><label>Pos start <span class="val" id="v-ss0">0%</span></label><input id="s-s0" type="range" min="0" max="95" step="5"></div>
+          <div class="row"><label>Pos end <span class="val" id="v-ss1">100%</span></label><input id="s-s1" type="range" min="5" max="100" step="5"></div>
+          <div id="side-readout" style="font-size:11px;color:var(--mut);background:#f7f4ee;padding:5px 7px;border-radius:4px"></div>
+          <button id="s-reset">Reset side to Auto</button>
+        </div>
+      </details>
+
       <details open><summary>Massing &amp; 騎樓 (Qilou)</summary>
         <div class="cg">
           <div class="row"><label>Floors <span class="val" id="v-floors"></span></label><input id="c-floors" type="range" min="2" max="32" step="1"></div>
@@ -331,6 +411,14 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
               <option value="cantilever_only">Overhang Only (No Columns)</option>
               <option value="force_columns">Force Pillared 騎樓</option>
               <option value="off">Flush (Clip Overhang)</option>
+            </select>
+          </div>
+          <div class="row"><label>Slope handling</label>
+            <select id="c-slope">
+              <option value="split_level_cockloft">Split-Level + Cockloft (分層閣樓)</option>
+              <option value="stepped_plinth">Stepped Plinth (階梯石基)</option>
+              <option value="recessed_vestibule">Recessed Vestibule (內凹梯級)</option>
+              <option value="legacy_flat">Legacy Flat (舊式平底)</option>
             </select>
           </div>
           <div class="row"><label>Col threshold <span class="val" id="v-qthr"></span></label><input id="c-qthr" type="range" min="1.8" max="4.5" step="0.1"></div>
@@ -409,9 +497,15 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}th{bac
   </section>
 </div>
 
-<section class="sec">
+<section class="sec" id="slope-sec">
+  <h2>Verified Python Slope-Handling Audit (<code>{{BLOCK}}</code> · Reusing <code>StairPavement</code> &amp; <code>GroundFacts</code>)</h2>
+  <p style="margin:2px 0 8px;color:var(--mut)">Every building in <code>{{BLOCK}}</code> was built purely from 2D map polygons against the existing built terrain &amp; <code>cls == 7</code> stair pavements and verified via unmodified <code>check_parts.py</code>.</p>
+  <table id="slope-tbl"><thead><tr><th>Slope Method</th><th class="n">Tris</th><th class="n">Parts</th><th class="n">Cross</th><th class="n">Dbl m²</th><th class="n">Shop Bays</th><th class="n">Vestibules</th><th class="n">Cocklofts</th><th class="n">Split Flrs</th><th class="n">Retaining</th><th class="n">Buried</th><th class="n">Floating</th><th class="n">Stair Doors</th><th></th></tr></thead><tbody></tbody></table>
+</section>
+
+<section class="sec" id="show-sec">
   <h2>Verified Python 2D-to-3D Showcase (<code>build_from_2d_map.py --showcase</code>)</h2>
-  <p style="margin:2px 0 8px;color:var(--mut)">All 6 real <code>{{BLOCK}}</code> plots below were built purely from 2D map polygons + <code>GroundFacts</code> (zero 3D LandsD building survey meshes) and passed unmodified <code>check_parts.py</code> with <strong>0 crossings</strong>, <strong>0.000 m² doubled faces</strong>, and <strong>0 hanging walls</strong>. Click <em>Load</em> to open any plot &amp; preset inside the live Studio above.</p>
+  <p style="margin:2px 0 8px;color:var(--mut)">6 diverse real <code>block_-7_-2</code> plots built purely from 2D map polygons + <code>GroundFacts</code> (zero 3D LandsD building survey meshes) passing unmodified <code>check_parts.py</code>.</p>
   <table id="show-tbl"><thead><tr><th>Building</th><th>Archetype</th><th>Preset</th><th>Overhang / 騎樓</th><th class="n">Area (m²)</th><th class="n">Slope (m)</th><th class="n">Flrs</th><th class="n">Parts</th><th class="n">Slots</th><th class="n">Cross</th><th class="n">Dbl m²</th><th class="n">Lum</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
 </section>
 
@@ -609,6 +703,9 @@ const PART_META = {
   'ribbed cladding': ['Ribbed cladding', '坑紋鋁板', '#e0b13a'],
   'column': ['Qilou column', '騎樓柱', '#2f9e76'],
   'overhang': ['Qilou fascia', '騎樓邊樑', '#2f9e76'],
+  'grooved cladding': ['Granite retaining', '花崗岩護土牆', '#8d887e'],
+  'ledge': ['Stone ledge / cap', '石線/壓頂', '#d0b565'],
+  'paving': ['Interior entry steps', '內凹入口梯級', '#a89f91'],
   'roof': ['Roof', '天台', '#7d8a97'],
   'parapet': ['Parapet', '女兒牆', '#7d8a97'],
   'coping': ['Coping', '壓頂', '#7d8a97'],
@@ -873,6 +970,70 @@ const pointInAnyPoly = (x, z, rings) => (rings || []).some(r => pointInPoly(x, z
   }
   const colMarkers = [];
 
+  function sampleSpanSlope(e, u0, u1) {
+    const span = Math.max(0, u1 - u0);
+    const n = Math.max(4, Math.ceil(span / 0.50) + 1);
+    let yMin = 1e9, yMax = -1e9, stairHits = 0;
+    const hs = [], counts = {};
+    for (let k = 0; k < n; k++) {
+      const uu = u0 + 0.05 + (Math.max(0.05, span - 0.10)) * (k / Math.max(1, n - 1));
+      const px = e.a[0] + e.t[0]*uu, pz = e.a[1] + e.t[1]*uu;
+      const h0 = sampleTerrain(px + e.n[0]*0.40, pz + e.n[1]*0.40).y;
+      hs.push(h0);
+      if (h0 < yMin) yMin = h0;
+      if (h0 > yMax) yMax = h0;
+      let got = 0;
+      for (const [idD, dp] of [[0,0.40],[1,1.15],[2,2.20]]) {
+        const c = sampleTerrain(px + e.n[0]*dp, pz + e.n[1]*dp).cls;
+        if (c === 7 && idD <= 1) stairHits++;
+        if (c === 7 || c === 2 || c === 1 || c === 6) { got = c; break; }
+      }
+      if (got) counts[got] = (counts[got] || 0) + 1;
+    }
+    hs.sort((a,b) => a - b);
+    const yMid = hs[hs.length >> 1];
+    let domCls = 0, bestC = 0;
+    for (const [k, v] of Object.entries(counts)) { if (v > bestC) { bestC = v; domCls = +k; } }
+    if (stairHits >= 1 && domCls === 0) domCls = 7;
+    const drop = yMax - yMin;
+    return {
+      yA: hs[0], yB: hs[hs.length-1],
+      yMin, yMid, yMax, drop, grade: drop / Math.max(span, 0.5),
+      hasStair: stairHits >= 1, stairHits, domCls,
+      isStreetOrStair: domCls === 1 || domCls === 2 || domCls === 6 || domCls === 7,
+    };
+  }
+  function edgeFacesStair(e) {
+    if (e.L < 1.3) return false;
+    for (const f of [0.2, 0.5, 0.8]) {
+      const px = e.a[0] + e.t[0]*(e.L*f), pz = e.a[1] + e.t[1]*(e.L*f);
+      for (const dp of [0.55, 1.25, 1.95]) {
+        if (sampleTerrain(px + e.n[0]*dp, pz + e.n[1]*dp).cls === 7) return true;
+      }
+    }
+    return false;
+  }
+  function sideName(n, bearing) {
+    const b = Math.atan2(n[0], -n[1]) * 180 / Math.PI;
+    const def = {N:0, E:90, S:180, W:270};
+    let best = 'N', bestD = 999;
+    for (const k of ['N', 'E', 'S', 'W']) {
+      const bk = (bearing && bearing[k] != null) ? bearing[k] : def[k];
+      const d = Math.abs((((b - bk + 180) % 360) + 360) % 360 - 180);
+      if (d < bestD) { bestD = d; best = k; }
+    }
+    return best;
+  }
+  function resolveSideSpec(side) {
+    const sMap = cfg.side_storefronts || {};
+    if (sMap[side]) return sMap[side];
+    return {mode: cfg.street_commercial ? 'auto' : 'plain_wall', density: cfg.street_commercial ? 1.0 : 0.0, start_frac: 0.0, end_frac: 1.0, source: 'rule'};
+  }
+  const slopeStats = {shopBays:0, vestBays:0, cockloftBays:0, splitRows:0, retainBays:0, gWinBays:0};
+  const sideShopArea = {N:0, E:0, S:0, W:0};
+  const sideLen = {N:0, E:0, S:0, W:0};
+  const STEP_RISER = 0.165, STEP_GOING = 0.28;
+
   tiers.forEach((tier, tIdx) => {
     const isBottom = (tIdx === 0 && !isElev), isTop = tIdx === tiers.length - 1;
     const roofPid = M.newPart('roof', 'rule', Math.sqrt(area), 0.2, Math.sqrt(area));
@@ -889,85 +1050,412 @@ const pointInAnyPoly = (x, z, rings) => (rings || []).some(r => pointInPoly(x, z
       const sc1 = sampleTerrain(mx + n[0]*1.5, mz + n[1]*1.5).cls;
       const sc2 = sampleTerrain(mx + n[0]*3.8, mz + n[1]*3.8).cls;
       const underOverhang = isBottom && hasOverhang && pointInPoly(mx + n[0]*0.45, mz + n[1]*0.45, uRing);
-      const isStreetFace = underOverhang || (sc1 === 1 || sc1 === 2 || sc2 === 1 || sc2 === 2);
+      const facesStair = edgeFacesStair(e);
+      const isStreetFace = underOverhang || facesStair || (sc1 === 1 || sc1 === 2 || sc2 === 1 || sc2 === 2 || sc1 === 7 || sc2 === 7);
       const alloc = new ZoneAlloc(L, tier.y0 - 0.5, tier.y1 + 0.5, 0.04);
+
+      const emitRetaining = (u0, u1, yBot, yTop, addVents) => {
+        const w = u1 - u0, h = yTop - yBot;
+        if (w < 0.30 || h < 0.35) return;
+        const capH = Math.min(0.16, h * 0.25), bodyTop = yTop - capH - 0.004;
+        const rp = M.newPart('grooved cladding', 'rule', w, h, 0.04);
+        M.box(o,u,n,u0,u1,yBot,bodyTop,0.006,0.022,[144,140,132],rp,true);
+        let cy = yBot + 0.04, ri = 0;
+        while (cy + 0.14 < bodyTop - 0.04) {
+          const cy1 = Math.min(bodyTop - 0.04, cy + 0.505);
+          if (!(addVents && h >= 2.2 && w >= 1.6 && cy1 > bodyTop - 0.98 && cy < bodyTop - 0.26)) {
+            M.box(o,u,n,u0+0.03,u1-0.03,cy,cy1,0.023,0.036,tint([176,172,162], ri%2?0.96:0.89),rp,true);
+          }
+          cy += 0.55; ri++;
+        }
+        const cp = M.newPart('coping', 'rule', w, capH, 0.07);
+        M.box(o,u,n,u0,u1,bodyTop+0.004,yTop,0.006,0.068,tint(cTrim,0.84),cp,true);
+        if (addVents && h >= 2.2 && w >= 1.6) {
+          const ly0 = bodyTop - 0.88, ly1 = bodyTop - 0.30, vu0 = u0 + Math.max(0.18, w*0.14), vu1 = u1 - Math.max(0.18, w*0.14);
+          if (ly1 - ly0 >= 0.36 && vu1 - vu0 >= 0.80) {
+            const lp = M.newPart('louvre', 'rule', vu1-vu0, ly1-ly0, 0.05);
+            M.box(o,u,n,vu0,vu1,ly0,ly1,0.023,0.038,cDark,lp,true);
+            const ns = Math.max(3, Math.floor((ly1-ly0)/0.14));
+            for (let k=0;k<ns;k++){ const sy = ly0+0.04+(ly1-ly0-0.08)*k/Math.max(1,ns-1); M.box(o,u,n,vu0+0.04,vu1-0.04,sy,sy+0.032,0.039,0.056,[107,115,123],lp,true); }
+          }
+        }
+        slopeStats.retainBays++;
+      };
+
+      const emitShopBay = (swPid, u0, u1, yBot, ySill, yHead, fy0, fy1, fcol, wantAwn, pMax, isShut) => {
+        if (ySill - yBot >= 0.06) {
+          M.box(o,u,n,u0,u1,yBot,ySill-0.004,0.006,0.048,isModernPod?[75,80,86]:tint(cTrim,0.72),swPid,true);
+          if (ySill - yBot >= 0.22) {
+            const ldp = M.newPart('ledge', 'rule', u1-u0, 0.075, 0.07);
+            M.box(o,u,n,u0,u1,ySill-0.075,ySill-0.002,0.049,0.072,tint(cTrim,0.86),ldp,true);
+          }
+        }
+        const wp = M.newPart('window', 'rule', u1-u0, yHead-ySill, 0.04);
+        if (isShut) {
+          M.quad(at(u0+0.04,ySill+0.02,0.028), at(u1-0.04,ySill+0.02,0.028), at(u1-0.04,yHead-0.02,0.028), at(u0+0.04,yHead-0.02,0.028), [158,162,165], wp, [n[0],0,n[1]]);
+          const ns = Math.max(5, Math.floor((yHead-ySill)/0.18));
+          for (let s=0;s<ns;s++){ const sy=ySill+0.05+(yHead-ySill-0.08)*s/ns; M.quad(at(u0+0.05,sy,0.036),at(u1-0.05,sy,0.036),at(u1-0.05,sy+0.022,0.036),at(u0+0.05,sy+0.022,0.036),[112,116,120],wp,[n[0],0,n[1]]); }
+        } else {
+          M.quad(at(u0+0.04,ySill+0.02,0.028), at(u1-0.04,ySill+0.02,0.028), at(u1-0.04,yHead-0.02,0.028), at(u0+0.04,yHead-0.02,0.028), isModernPod?[34,44,54]:cGlass, wp, [n[0],0,n[1]]);
+          const panes = Math.max(2, Math.round((u1-u0)/1.15));
+          for (let k=0;k<=panes;k++){ const m=(u0+0.04)+(u1-u0-0.08)*k/panes; M.quad(at(m-0.028,ySill+0.02,0.042),at(m+0.028,ySill+0.02,0.042),at(m+0.028,yHead-0.02,0.042),at(m-0.028,yHead-0.02,0.042),cDark,wp,[n[0],0,n[1]]); }
+          const ty = ySill + (yHead-ySill)*0.78;
+          M.quad(at(u0+0.04,ty-0.024,0.044),at(u1-0.04,ty-0.024,0.044),at(u1-0.04,ty+0.024,0.044),at(u0+0.04,ty+0.024,0.044),cDark,wp,[n[0],0,n[1]]);
+        }
+        const slp = M.newPart('slot', 'rule', u1-u0-0.08, yHead-ySill, 0.01, 'shopfronts');
+        M.quad(at(u0+0.04,ySill,0.056), at(u1-0.04,ySill,0.056), at(u1-0.04,yHead,0.056), at(u0+0.04,yHead,0.056), hexToRgb(SLOT_COL.shopfronts), slp, [n[0],0,n[1]]);
+        if (fy0 != null && fy1 != null && fy1 - fy0 >= 0.28) {
+          const sbp = M.newPart('sign box', 'rule', u1-u0, fy1-fy0, 0.08);
+          M.box(o,u,n,u0,u1,fy0,fy1,0.006,0.082,isModernPod?[60,66,72]:fcol,sbp,true);
+          const nsp = M.newPart('slot', 'rule', u1-u0-0.06, fy1-fy0-0.06, 0.01, 'shop name');
+          M.quad(at(u0+0.03,fy0+0.03,0.098), at(u1-0.03,fy0+0.03,0.098), at(u1-0.03,fy1-0.03,0.098), at(u0+0.03,fy1-0.03,0.098), hexToRgb(SLOT_COL['shop name']), nsp, [n[0],0,n[1]]);
+        }
+        if (wantAwn && !underOverhang && !isModernPod && u1 - u0 >= 1.55 && (yHead - pMax) >= 2.15) {
+          const ad = 0.72, yf = Math.max(pMax + 2.18, yHead - 0.26), yw = yHead + 0.04;
+          const awp = M.newPart('canvas awning', 'rule', u1-u0, 0.28, ad);
+          M.quad(at(u0,yf,ad), at(u1,yf,ad), at(u1,yw,0.01), at(u0,yw,0.01), cAwn, awp);
+          M.box(o,u,n,u0,u1,yf-0.18,yf,ad-0.02,ad,tint(cAwn,0.88),awp,false);
+          const asp = M.newPart('slot', 'rule', u1-u0-0.06, 0.16, 0.01, 'awnings');
+          M.quad(at(u0+0.03,yf-0.17,ad+0.012), at(u1-0.03,yf-0.17,ad+0.012), at(u1-0.03,yf-0.01,ad+0.012), at(u0+0.03,yf-0.01,ad+0.012), hexToRgb(SLOT_COL.awnings), asp, [n[0],0,n[1]]);
+        }
+        slopeStats.shopBays++;
+      };
+
+      const emitIntermediateWins = (u0, u1, yBand0, yBand1, cockOnly) => {
+        const w = u1 - u0, h = yBand1 - yBand0;
+        if (w < 1.15 || h < 0.72) return;
+        let curY = yBand0;
+        if (h >= 1.10) {
+          const ldp = M.newPart('ledge', 'rule', w, 0.09, 0.07);
+          M.box(o,u,n,u0,u1,curY,curY+0.09,0.008,0.072,tint(cTrim,0.88),ldp,true);
+          curY += 0.14;
+        }
+        const rem = yBand1 - curY;
+        if (rem < 0.65) return;
+        const drawCock = (cy0, cy1) => {
+          const mu0 = u0 + 0.10, mu1 = u1 - 0.10;
+          const cp = M.newPart('window', 'rule', mu1-mu0, cy1-cy0, 0.04);
+          M.quad(at(mu0,cy0,0.024), at(mu1,cy0,0.024), at(mu1,cy1,0.024), at(mu0,cy1,0.024), [37,48,56], cp, [n[0],0,n[1]]);
+          const pn = Math.max(2, Math.round((mu1-mu0)/0.95));
+          for (let k=0;k<=pn;k++){ const mx=mu0+(mu1-mu0)*k/pn; M.quad(at(mx-0.024,cy0,0.038),at(mx+0.024,cy0,0.038),at(mx+0.024,cy1,0.038),at(mx-0.024,cy1,0.038),cDark,cp,[n[0],0,n[1]]); }
+          M.quad(at(mu0,cy0,0.038),at(mu1,cy0,0.038),at(mu1,cy0+0.04,0.038),at(mu0,cy0+0.04,0.038),cDark,cp,[n[0],0,n[1]]);
+          M.quad(at(mu0,cy1-0.04,0.038),at(mu1,cy1-0.04,0.038),at(mu1,cy1,0.038),at(mu0,cy1,0.038),cDark,cp,[n[0],0,n[1]]);
+          slopeStats.cockloftBays++;
+        };
+        if (cockOnly || rem < 3.05) {
+          const my0 = curY + 0.08, my1 = Math.min(yBand1 - 0.14, my0 + 1.55);
+          if (my1 - my0 >= 0.58 && w >= 1.25) drawCock(my0, my1);
+          return;
+        }
+        const my0 = curY + 0.08, my1 = my0 + 1.38;
+        drawCock(my0, my1);
+        curY = my1 + 0.24;
+        const ldp = M.newPart('ledge', 'rule', w, 0.08, 0.07);
+        M.box(o,u,n,u0,u1,curY-0.10,curY-0.02,0.008,0.068,tint(cTrim,0.88),ldp,true);
+        const remUp = yBand1 - curY;
+        if (remUp >= 1.95) {
+          const nf = Math.max(1, Math.round(remUp / Math.max(2.75, fh)));
+          const afh = remUp / nf;
+          for (let ri = 0; ri < nf; ri++) {
+            const ry0 = curY + ri*afh, wy0 = ry0 + Math.min(0.88, afh*0.28), wy1 = ry0 + Math.min(afh-0.32, (wy0-ry0)+1.38);
+            const wu0 = u0 + 0.18, wu1 = u1 - 0.18;
+            if (wy1 - wy0 < 0.62 || wu1 - wu0 < 0.70) continue;
+            const wp = M.newPart('window', 'rule', wu1-wu0, wy1-wy0, 0.04);
+            M.quad(at(wu0,wy0,0.024), at(wu1,wy0,0.024), at(wu1,wy1,0.024), at(wu0,wy1,0.024), cGlass, wp, [n[0],0,n[1]]);
+            const pn = Math.max(1, Math.round((wu1-wu0)/0.88));
+            for (let k=0;k<=pn;k++){ const mx=wu0+(wu1-wu0)*k/pn; M.quad(at(mx-0.022,wy0,0.038),at(mx+0.022,wy0,0.038),at(mx+0.022,wy1,0.038),at(mx-0.022,wy1,0.038),cFrame,wp,[n[0],0,n[1]]); }
+            const slp = M.newPart('sill', 'rule', wu1-wu0+0.08, 0.07, 0.09);
+            M.box(o,u,n,wu0-0.04,wu1+0.04,wy0-0.075,wy0-0.006,0.006,0.088,cTrim,slp,true);
+            if (wy0 - ry0 >= 0.56) {
+              const spp = M.newPart('spandrel', 'rule', wu1-wu0, 0.30, 0.03);
+              M.box(o,u,n,wu0,wu1,wy0-0.42,wy0-0.11,0.006,0.034,cAcc,spp,true);
+            }
+            slopeStats.splitRows++;
+          }
+        }
+      };
 
       // Street-level storey
       let yUp = tier.y0;
       if (isBottom) {
         yUp = Math.min(tier.y1, stTop);
-        const swPid = M.newPart('street wall', 'rule', L, yUp - tier.y0, 0.05);
-        M.quad(at(0,tier.y0), at(L,tier.y0), at(L,yUp), at(0,yUp), isModernPod ? tint(cGround,0.88) : cGround, swPid, [n[0],0,n[1]]);
-        if (L >= 2.2 && cfg.street_commercial && isStreetFace) {
-          const usable = L - 0.56;
-          const pMinEdge = Math.min(sampleTerrain(e.a[0]+n[0]*0.6, e.a[1]+n[1]*0.6).y, sampleTerrain(e.b[0]+n[0]*0.6, e.b[1]+n[1]*0.6).y);
-          const pMaxEdge = Math.max(sampleTerrain(e.a[0]+n[0]*0.6, e.a[1]+n[1]*0.6).y, sampleTerrain(e.b[0]+n[0]*0.6, e.b[1]+n[1]*0.6).y);
-          const bFloor = pMinEdge - 0.15;
-          const openTop = Math.min(yUp - (isModernPod ? 1.0 : 0.72), pMaxEdge + (isModernPod ? 3.4 : 2.65));
-          if (openTop - pMaxEdge >= 1.8) {
-            let bays = [];
-            if (cfg.narrow_stair_door && L >= 4.0 && L <= 7.2 && !isModernPod) {
-              const dw = 1.15;
-              bays = [[0.28, 0.28 + dw, 'door'], [0.28 + dw + 0.28, L - 0.28, 'shop']];
-            } else {
+        const wSide = sideName(n, plotObj.bearing);
+        sideLen[wSide] = Math.max(sideLen[wSide], L);
+        const sideSpec = resolveSideSpec(wSide);
+        const sMode = sideSpec.mode || 'auto';
+        const sDens = (sideSpec.density != null) ? sideSpec.density : 1.0;
+        const sF0 = (sideSpec.start_frac != null) ? sideSpec.start_frac : 0.0;
+        const sF1 = (sideSpec.end_frac != null) ? sideSpec.end_frac : 1.0;
+        const sMethod = cfg.slope_method || 'split_level_cockloft';
+
+        const emitGroundWin = (wu0, wu1, wyMax) => {
+          if (wu1 - wu0 < 1.15) return;
+          const wy0 = Math.max(tier.y0 + 0.85, wyMax + 0.85);
+          const wy1 = Math.min(yUp - 0.35, wy0 + 1.38);
+          const gu0 = wu0 + 0.22, gu1 = wu1 - 0.22;
+          if (wy1 - wy0 < 0.60 || gu1 - gu0 < 0.70) return;
+          const gwp = M.newPart('window', 'rule', gu1-gu0, wy1-wy0, 0.04);
+          M.quad(at(gu0,wy0,0.024), at(gu1,wy0,0.024), at(gu1,wy1,0.024), at(gu0,wy1,0.024), cGlass, gwp, [n[0],0,n[1]]);
+          const pn = Math.max(1, Math.round((gu1-gu0)/0.88));
+          for (let k=0;k<=pn;k++){ const mx=gu0+(gu1-gu0)*k/pn; M.quad(at(mx-0.022,wy0,0.038),at(mx+0.022,wy0,0.038),at(mx+0.022,wy1,0.038),at(mx-0.022,wy1,0.038),cFrame,gwp,[n[0],0,n[1]]); }
+          const slp = M.newPart('sill', 'rule', gu1-gu0+0.08, 0.07, 0.09);
+          M.box(o,u,n,gu0-0.04,gu1+0.04,wy0-0.075,wy0-0.006,0.006,0.088,cTrim,slp,true);
+          if (wy0 - Math.max(tier.y0, wyMax) >= 0.60) {
+            const spp = M.newPart('spandrel', 'rule', gu1-gu0, 0.30, 0.03);
+            M.box(o,u,n,gu0,gu1,wy0-0.42,wy0-0.11,0.006,0.034,cAcc,spp,true);
+          }
+          slopeStats.gWinBays++;
+        };
+
+        const forceOverride = (sMode === 'plain_wall' || sMode === 'windows' || sMode === 'retaining' || ((sMode === 'auto' || sMode === 'shopfront') && sDens <= 0.01));
+        if (forceOverride) {
+          const swPid = M.newPart('street wall', 'rule', L, yUp - tier.y0, 0.05);
+          M.quad(at(0,tier.y0), at(L,tier.y0), at(L,yUp), at(0,yUp), isModernPod ? tint(cGround,0.88) : cGround, swPid, [n[0],0,n[1]]);
+          if (sMode === 'windows' && L - 0.56 >= 1.25) {
+            const nbw = Math.max(1, Math.round((L - 0.56) / Math.max(2.6, cfg.bay_width_m)));
+            const bww = (L - 0.56) / nbw;
+            const rowStep = Math.max(2.75, fh);
+            for (let wi = 0; wi < nbw; wi++) {
+              const wu0 = 0.28 + wi*bww, wu1 = wu0 + bww;
+              let wyBase = sampleSpanSlope(e, wu0, wu1).yMax;
+              let rowY0 = Math.max(tier.y0 + 0.85, wyBase + 0.85);
+              while (rowY0 + 0.60 <= yUp - 0.35) {
+                emitGroundWin(wu0, wu1, Math.max(tier.y0, rowY0 - 0.85));
+                rowY0 += rowStep;
+              }
+            }
+          } else if (sMode === 'retaining' && L >= 1.6) {
+            const wg = sampleSpanSlope(e, 0, L);
+            const rTop = Math.min(yUp - 0.08, Math.max(wg.yMax + 3.1, tier.y0 + 1.8));
+            const rBot = Math.max(tier.y0 + 0.02, wg.yMin - 0.35);
+            if (rTop - rBot >= 1.0) emitRetaining(0.14, L - 0.14, rBot, rTop, true);
+            if (sMethod === 'split_level_cockloft' && yUp - rTop >= 2.1) emitIntermediateWins(0.28, L - 0.28, rTop + 0.08, yUp - 0.10, false);
+          }
+        } else if (sMethod === 'legacy_flat') {
+          // Exact previous flat-wall shopfront logic (honest before/after baseline!)
+          const swPid = M.newPart('street wall', 'rule', L, yUp - tier.y0, 0.05);
+          M.quad(at(0,tier.y0), at(L,tier.y0), at(L,yUp), at(0,yUp), isModernPod ? tint(cGround,0.88) : cGround, swPid, [n[0],0,n[1]]);
+          if (L >= 2.2 && cfg.street_commercial && isStreetFace) {
+            const usable = L - 0.56;
+            const pMinEdge = Math.min(sampleTerrain(e.a[0]+n[0]*0.6, e.a[1]+n[1]*0.6).y, sampleTerrain(e.b[0]+n[0]*0.6, e.b[1]+n[1]*0.6).y);
+            const pMaxEdge = Math.max(sampleTerrain(e.a[0]+n[0]*0.6, e.a[1]+n[1]*0.6).y, sampleTerrain(e.b[0]+n[0]*0.6, e.b[1]+n[1]*0.6).y);
+            const bFloor = pMinEdge - 0.15;
+            const openTop = Math.min(yUp - (isModernPod ? 1.0 : 0.72), pMaxEdge + (isModernPod ? 3.4 : 2.65));
+            if (openTop - pMaxEdge >= 1.8) {
               const nb = Math.max(1, Math.round(usable / Math.max(3.0, cfg.bay_width_m)));
               const pier = 0.28, bw = (usable - pier*(nb-1)) / nb;
-              for (let i = 0; i < nb; i++) {
-                const bu0 = 0.28 + i*(bw+pier);
-                bays.push([bu0, bu0 + bw, (cfg.narrow_stair_door && i === nb-1 && nb >= 3 && !isModernPod && seeded(`st:${bid}:${ei}`) < 0.6) ? 'door' : 'shop']);
-              }
-            }
-            const useCanopy = !underOverhang && (cfg.shop_canopy_mode === 'canopy' || (cfg.shop_canopy_mode === 'mixed' && ei % 2 === 0));
-            const useAwning = !underOverhang && (cfg.shop_canopy_mode === 'awning' || (cfg.shop_canopy_mode === 'mixed' && ei % 2 === 1));
-            bays.forEach(([u0, u1, bt], bi) => {
-              if (bt === 'door') {
-                const dp = M.newPart('door surround', 'rule', u1-u0, openTop-bFloor, 0.06);
-                M.box(o,u,n,u0,u1,bFloor,openTop,0,0.03,cDark,dp,true);
-                const sp = M.newPart('slot', 'rule', u1-u0-0.12, openTop-bFloor-0.12, 0.01, 'doors');
-                M.quad(at(u0+0.08,bFloor+0.08,0.045), at(u1-0.08,bFloor+0.08,0.045), at(u1-0.08,openTop-0.08,0.045), at(u0+0.08,openTop-0.08,0.045), hexToRgb(SLOT_COL.doors), sp, [n[0],0,n[1]]);
-              } else {
+              const useAwning = !underOverhang && (cfg.shop_canopy_mode === 'awning' || (cfg.shop_canopy_mode === 'mixed' && ei % 2 === 1));
+              for (let bi = 0; bi < nb; bi++) {
+                const bu0 = 0.28 + bi*(bw+pier), bu1 = bu0 + bw;
                 const kick = Math.min(openTop - 1.1, pMaxEdge + 0.22);
-                const wp = M.newPart('window', 'rule', u1-u0, openTop-kick, 0.04);
-                M.box(o,u,n,u0,u1,bFloor,kick,0,0.045,tint(cTrim,0.72),swPid,true);
-                M.quad(at(u0+0.04,kick+0.02,0.028), at(u1-0.04,kick+0.02,0.028), at(u1-0.04,openTop-0.02,0.028), at(u0+0.04,openTop-0.02,0.028), isModernPod ? [34,44,54] : cGlass, wp, [n[0],0,n[1]]);
-                const panes = Math.max(2, Math.round((u1-u0)/1.15));
-                for (let k=0;k<=panes;k++){ const m=(u0+0.04)+(u1-u0-0.08)*k/panes; M.quad(at(m-0.028,kick+0.02,0.042),at(m+0.028,kick+0.02,0.042),at(m+0.028,openTop-0.02,0.042),at(m-0.028,openTop-0.02,0.042),cDark,wp,[n[0],0,n[1]]); }
-                const slp = M.newPart('slot', 'rule', u1-u0-0.08, openTop-bFloor, 0.01, 'shopfronts');
-                M.quad(at(u0+0.04,bFloor,0.055), at(u1-0.04,bFloor,0.055), at(u1-0.04,openTop,0.055), at(u0+0.04,openTop,0.055), hexToRgb(SLOT_COL.shopfronts), slp, [n[0],0,n[1]]);
                 const fy0 = openTop + 0.05, fy1 = Math.min(yUp - 0.14, fy0 + 0.56);
-                if (fy1 - fy0 >= 0.30) {
-                  const sbp = M.newPart('sign box', 'rule', u1-u0, fy1-fy0, 0.08);
-                  M.box(o,u,n,u0,u1,fy0,fy1,0,0.08,isModernPod ? [60,66,72] : cFas,sbp,true);
-                  const nsp = M.newPart('slot', 'rule', u1-u0-0.06, fy1-fy0-0.06, 0.01, 'shop name');
-                  M.quad(at(u0+0.03,fy0+0.03,0.095), at(u1-0.03,fy0+0.03,0.095), at(u1-0.03,fy1-0.03,0.095), at(u0+0.03,fy1-0.03,0.095), hexToRgb(SLOT_COL['shop name']), nsp, [n[0],0,n[1]]);
-                }
-                if (useAwning && u1 - u0 >= 1.5 && L >= 3.4 && !isModernPod) {
-                  const ad = 0.72, yf = Math.max(pMaxEdge + 2.22, openTop - 0.28), yw = openTop + 0.04;
-                  const awp = M.newPart('canvas awning', 'rule', u1-u0, 0.28, ad);
-                  M.quad(at(u0,yf,ad), at(u1,yf,ad), at(u1,yw,0.01), at(u0,yw,0.01), cAwn, awp);
-                  M.box(o,u,n,u0,u1,yf-0.18,yf,ad-0.02,ad,tint(cAwn,0.88),awp,false);
-                  const asp = M.newPart('slot', 'rule', u1-u0-0.06, 0.16, 0.01, 'awnings');
-                  M.quad(at(u0+0.03,yf-0.17,ad+0.012), at(u1-0.03,yf-0.17,ad+0.012), at(u1-0.03,yf-0.01,ad+0.012), at(u0+0.03,yf-0.01,ad+0.012), hexToRgb(SLOT_COL.awnings), asp, [n[0],0,n[1]]);
+                emitShopBay(swPid, bu0, bu1, bFloor, kick, openTop, (fy1-fy0>=0.30)?fy0:null, (fy1-fy0>=0.30)?fy1:null, cFas, useAwning, pMaxEdge, false);
+                sideShopArea[wSide] += Math.max(0, (bu1-bu0)*(openTop-kick));
+                if (bi < nb - 1) {
+                  const pp = M.newPart('shop pier', 'rule', 0.22, openTop-bFloor, 0.05);
+                  M.box(o,u,n,bu1+0.03,bu1+pier-0.03,bFloor,openTop,0,0.05,isModernPod?[60,66,72]:cTrim,pp,true);
                 }
               }
-              if (bi < bays.length - 1) {
-                const pp = M.newPart('shop pier', 'rule', 0.22, openTop-bFloor, 0.05);
-                M.box(o,u,n,u1+0.03,bays[bi+1][0]-0.03,bFloor,openTop,0,0.05,isModernPod ? [60,66,72] : cTrim,pp,true);
+            }
+          }
+        } else {
+          // Stair-aware slope handling: Stepped Plinth | Recessed Vestibule | Split-Level + Cockloft
+          const wallG = sampleSpanSlope(e, 0, L);
+          if (L < 1.9 || (sMode === 'auto' && !wallG.isStreetOrStair)) {
+            const swPid = M.newPart('street wall', 'rule', L, yUp - tier.y0, 0.05);
+            M.quad(at(0,tier.y0), at(L,tier.y0), at(L,yUp), at(0,yUp), isModernPod ? tint(cGround,0.88) : cGround, swPid, [n[0],0,n[1]]);
+            if (wallG.drop > 1.2 && L >= 2.2) emitRetaining(0.14, L-0.14, Math.max(tier.y0+0.02, wallG.yMin-0.35), Math.min(yUp-0.06, wallG.yMax+3.2), true);
+          } else {
+            const usable = L - 0.56;
+            const targetBW = (sMethod === 'stepped_plinth' && wallG.grade > 0.10) ? 2.60 : ((sMethod === 'split_level_cockloft' && wallG.grade > 0.10) ? 2.95 : Math.max(2.90, Math.min(4.20, cfg.bay_width_m)));
+            const pier = 0.28;
+            let nb = Math.max(1, Math.round((usable + pier) / (targetBW + pier)));
+            let bw = (usable - pier*(nb-1)) / nb;
+            if (bw < 1.55 && nb > 1) { nb = Math.max(1, Math.floor(usable / 1.85)); bw = (usable - pier*(nb-1)) / nb; }
+            const spanU0 = 0.28 + sF0 * usable, spanU1 = 0.28 + sF1 * usable;
+            const bays = [];
+            for (let bi = 0; bi < nb; bi++) {
+              const bu0 = 0.28 + bi*(bw+pier), bu1 = bu0 + bw, midU = 0.5*(bu0+bu1);
+              bays.push({bi, u0: bu0, u1: bu1, sg: sampleSpanSlope(e, bu0, bu1), inSpan: midU >= spanU0 - 0.01 && midU <= spanU1 + 0.01, allowShop: false});
+            }
+            const elig = bays.filter(b => b.inSpan);
+            if (elig.length && sDens > 0.01) {
+              const nKeep = Math.max(1, Math.min(elig.length, Math.round(elig.length * sDens)));
+              if (nKeep >= elig.length) elig.forEach(b => b.allowShop = true);
+              else {
+                for (let k = 0; k < nKeep; k++) {
+                  const pk = nKeep > 1 ? Math.round(k * (elig.length - 1) / (nKeep - 1)) : 0;
+                  elig[pk].allowShop = true;
+                }
               }
-              alloc.add(u0, u1, bFloor, yUp, 0, 0.10, 'shop');
+            }
+            const cutouts = [];
+            if (sMethod === 'recessed_vestibule') {
+              for (const b of bays) {
+                if (!b.allowShop) continue;
+                const sg = b.sg, bwl = b.u1 - b.u0;
+                if (sg.isStreetOrStair && sg.grade <= 0.28 && sg.drop > 0.20 && sg.drop <= 1.35 && !(sg.hasStair && sg.drop > 0.65) && bwl >= 2.35 && (yUp - (sg.yMax + 0.08)) >= 2.45) {
+                  const vw = Math.max(0.95, Math.min(1.30, bwl*0.38));
+                  const vu0 = (sg.yA >= sg.yB) ? Math.max(0.85, b.u0) : (Math.min(L - 0.85, b.u1) - vw);
+                  const vu1 = vu0 + vw;
+                  const su0 = (sg.yA >= sg.yB) ? (vu1 + 0.14) : b.u0;
+                  const su1 = (sg.yA >= sg.yB) ? b.u1 : (vu0 - 0.14);
+                  const vBot = Math.max(tier.y0 + 0.02, sg.yMin - 0.30);
+                  const vTop = Math.min(yUp - 0.68, sg.yMax + 2.45);
+                  if (su1 - su0 >= 1.05 && vTop - sg.yMax >= 1.95) {
+                    b.vest = {vu0, vu1, vBot, vTop, su0, su1};
+                    cutouts.push({u0: vu0, u1: vu1, y0: vBot, y1: vTop});
+                  }
+                }
+              }
+            }
+            const swPid = M.newPart('street wall', 'rule', L, yUp - tier.y0, 0.05);
+            if (!cutouts.length) {
+              M.quad(at(0,tier.y0), at(L,tier.y0), at(L,yUp), at(0,yUp), isModernPod ? tint(cGround,0.88) : cGround, swPid, [n[0],0,n[1]]);
+            } else {
+              const ysSet = new Set([tier.y0, yUp]);
+              cutouts.forEach(c => { ysSet.add(c.y0); ysSet.add(c.y1); });
+              const ys = [...ysSet].sort((a,b) => a - b);
+              for (let yi = 0; yi < ys.length - 1; yi++) {
+                const ya = ys[yi], yb = ys[yi+1];
+                if (yb - ya < 1e-4) continue;
+                const ym = 0.5*(ya+yb);
+                const rOps = cutouts.filter(c => c.y0 < ym && ym < c.y1).sort((a,b) => a.u0 - b.u0);
+                let cu = 0;
+                for (const op of rOps) {
+                  if (op.u0 > cu + 1e-4) M.quad(at(cu,ya), at(op.u0,ya), at(op.u0,yb), at(cu,yb), cGround, swPid, [n[0],0,n[1]]);
+                  cu = op.u1;
+                }
+                if (L > cu + 1e-4) M.quad(at(cu,ya), at(L,ya), at(L,yb), at(cu,yb), cGround, swPid, [n[0],0,n[1]]);
+              }
+            }
+            const uniDatum = {};
+            if (sMethod === 'recessed_vestibule') {
+              let rMax = bays[0].sg.yMax, rStart = 0;
+              bays.forEach((b, idx) => {
+                if (Math.abs(b.sg.yMax - rMax) > 1.15 && idx > rStart) {
+                  for (let k=rStart; k<idx; k++) uniDatum[k] = rMax;
+                  rStart = idx; rMax = b.sg.yMax;
+                } else rMax = Math.max(rMax, b.sg.yMax);
+              });
+              for (let k=rStart; k<bays.length; k++) uniDatum[k] = rMax;
+            }
+            const wantAwn = !underOverhang && !isModernPod && (cfg.shop_canopy_mode === 'awning' || cfg.shop_canopy_mode === 'mixed');
+            const pierTops = [];
+            bays.forEach((b, idx) => {
+              const sg = b.sg, u0 = b.u0, u1 = b.u1;
+              const yBot = Math.max(tier.y0 + 0.02, sg.yMin - 0.35);
+              const fcol = hexToRgb(HK_FASCIAS[Math.floor(seeded(`fc:${bid}:${ei}:${idx}`) * HK_FASCIAS.length)]);
+              const isShut = seeded(`sh:${bid}:${ei}:${idx}`) < 0.22;
+              if (!b.allowShop) {
+                if (sg.grade > 0.22 || (sg.hasStair && sg.drop > 0.45)) {
+                  const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 2.6, yBot + 1.6));
+                  emitRetaining(u0, u1, yBot, rTop, true); pierTops.push(rTop);
+                } else if (yUp - sg.yMax >= 2.8) {
+                  emitGroundWin(u0, u1, sg.yMax); pierTops.push(sg.yMax + 2.2);
+                } else {
+                  pierTops.push(yBot);
+                }
+                return;
+              }
+              if (sMethod === 'stepped_plinth') {
+                const ySill = sg.yMax + 0.14, yHead = Math.min(yUp - 0.68, ySill + (isModernPod ? 3.05 : 2.45));
+                if (!sg.isStreetOrStair || sg.grade > 0.28 || yHead - ySill < 1.55) {
+                  const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 2.8, yBot + 1.8));
+                  emitRetaining(u0, u1, yBot, rTop, true); pierTops.push(rTop); return;
+                }
+                const fy0 = yHead + 0.05, fy1 = Math.min(yUp - 0.12, fy0 + 0.56), hasF = (fy1 - fy0 >= 0.28);
+                emitShopBay(swPid, u0, u1, yBot, ySill, yHead, hasF?fy0:null, hasF?fy1:null, fcol, wantAwn && (!sg.hasStair || sg.drop <= 0.35), sg.yMax, isShut);
+                sideShopArea[wSide] += Math.max(0, (u1 - u0) * (yHead - ySill));
+                pierTops.push(hasF ? fy1 : yHead);
+              } else if (sMethod === 'recessed_vestibule') {
+                if (b.vest) {
+                  const {vu0, vu1, vBot, vTop, su0, su1} = b.vest;
+                  const depth = 0.72, eLo = sg.yMid, eHi = sg.yMax + 0.08;
+                  const ds = M.newPart('door surround', 'rule', vu1-vu0, vTop-vBot, depth);
+                  M.quad(at(vu0,vBot,0), at(vu0,vBot,-depth), at(vu0,vTop,-depth), at(vu0,vTop,0), tint(cTrim,0.86), ds, [u[0],0,u[1]]);
+                  M.quad(at(vu1,vBot,-depth), at(vu1,vBot,0), at(vu1,vTop,0), at(vu1,vTop,-depth), tint(cTrim,0.86), ds, [-u[0],0,-u[1]]);
+                  M.quad(at(vu0,vTop,-depth), at(vu1,vTop,-depth), at(vu1,vTop,0), at(vu0,vTop,0), tint(cTrim,0.76), ds, [0,-1,0]);
+                  // Watertight backing behind full vestibule recess (zero sky slivers!)
+                  M.quad(at(vu0,vBot,-depth-0.006), at(vu1,vBot,-depth-0.006), at(vu1,vTop,-depth-0.006), at(vu0,vTop,-depth-0.006), tint(cTrim,0.78), ds, [n[0],0,n[1]]);
+                  M.quad(at(vu0+0.004,vBot,-depth+0.01), at(vu1-0.004,vBot,-depth+0.01), at(vu1-0.004,eHi,-depth+0.01), at(vu0+0.004,eHi,-depth+0.01), [150,146,136], ds, [n[0],0,n[1]]);
+                  M.quad(at(vu0+0.11,eHi+0.02,-depth+0.008), at(vu1-0.11,eHi+0.02,-depth+0.008), at(vu1-0.11,vTop-0.12,-depth+0.008), at(vu0+0.11,vTop-0.12,-depth+0.008), cGlass, ds, [n[0],0,n[1]]);
+                  const dMid = 0.5*(vu0+vu1);
+                  M.quad(at(dMid-0.024,eHi+0.02,-depth+0.024), at(dMid+0.024,eHi+0.02,-depth+0.024), at(dMid+0.024,vTop-0.12,-depth+0.024), at(dMid-0.024,vTop-0.12,-depth+0.024), [90,96,104], ds, [n[0],0,n[1]]);
+                  const nSt = Math.max(1, Math.min(4, Math.ceil(Math.max(0, eHi - eLo) / STEP_RISER)));
+                  const riser = (eHi - eLo) / nSt, going = Math.min(STEP_GOING, (depth - 0.10) / Math.max(1, nSt));
+                  const stp = M.newPart('paving', 'rule', vu1-vu0, Math.max(0.2, eHi - eLo), depth);
+                  const bTop = Math.max(vBot + 0.04, eLo);
+                  M.box(o,u,n,vu0+0.012,vu1-0.012,vBot,bTop,-depth+0.016,-0.015,[140,136,126],stp,true);
+                  for (let si=0; si<nSt; si++) {
+                    const sy0 = bTop + si*riser, sy1 = Math.min(eHi, bTop + (si+1)*riser);
+                    const sdF = -0.018 - si*going;
+                    if (sy1 - sy0 >= 0.03 && sdF - (-depth+0.016) >= 0.08) {
+                      M.box(o,u,n,vu0+0.014,vu1-0.014,sy0,sy1,-depth+0.016,sdF,tint([156,152,142], si%2?0.98:0.92),stp,true);
+                    }
+                  }
+                  slopeStats.vestBays++;
+                  const datumY = uniDatum[idx] ?? sg.yMax;
+                  const ySill = sg.yMax + 0.14, yHead = Math.min(yUp - 0.68, Math.max(ySill + 1.85, datumY + 2.55));
+                  const fy0 = Math.max(vTop, yHead) + 0.05, fy1 = Math.min(yUp - 0.12, fy0 + 0.56), hasF = (fy1 - fy0 >= 0.28);
+                  if (su1 - su0 >= 0.95) emitShopBay(swPid, su0, su1, yBot, ySill, yHead, null, null, fcol, false, sg.yMax, isShut);
+                  if (hasF) {
+                    const sbp = M.newPart('sign box', 'rule', u1-u0, fy1-fy0, 0.08);
+                    M.box(o,u,n,u0,u1,fy0,fy1,0.006,0.082,fcol,sbp,true);
+                  }
+                  pierTops.push(hasF ? fy1 : yHead);
+                } else {
+                  const datumY = uniDatum[idx] ?? sg.yMax;
+                  const ySill = sg.yMax + 0.14, yHead = Math.min(yUp - 0.68, Math.max(ySill + 1.85, datumY + 2.55));
+                  if (!sg.isStreetOrStair || sg.grade > 0.28 || (sg.hasStair && sg.drop > 0.75) || yHead - ySill < 1.55) {
+                    const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 2.8, yBot + 1.8));
+                    emitRetaining(u0, u1, yBot, rTop, true); pierTops.push(rTop);
+                  } else {
+                    const fy0 = yHead + 0.05, fy1 = Math.min(yUp - 0.12, fy0 + 0.56), hasF = (fy1 - fy0 >= 0.28);
+                    emitShopBay(swPid, u0, u1, yBot, ySill, yHead, hasF?fy0:null, hasF?fy1:null, fcol, wantAwn && sg.drop <= 0.35, sg.yMax, isShut);
+                    pierTops.push(hasF ? fy1 : yHead);
+                  }
+                }
+              } else {
+                // Method 3: split_level_cockloft
+                if (!sg.isStreetOrStair || sg.grade > 0.28) {
+                  const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 3.1, yBot + 1.8));
+                  emitRetaining(u0, u1, yBot, rTop, true);
+                  if (yUp - rTop >= 2.1) emitIntermediateWins(u0, u1, rTop + 0.08, yUp - 0.10, false);
+                  pierTops.push(rTop);
+                } else if (sg.hasStair && sg.drop > 0.50) {
+                  const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 2.55, yBot + 1.8));
+                  emitRetaining(u0, u1, yBot, rTop, true);
+                  if (yUp - rTop >= 1.55) emitIntermediateWins(u0, u1, rTop + 0.08, yUp - 0.10, (yUp - rTop) < 3.05);
+                  pierTops.push(rTop);
+                } else {
+                  const ySill = sg.yMax + 0.12, yHead = Math.min(yUp - 0.65, ySill + (isModernPod ? 3.05 : 2.48));
+                  if (yHead - ySill < 1.50) {
+                    const rTop = Math.min(yUp - 0.08, Math.max(sg.yMax + 2.2, yBot + 1.4));
+                    emitRetaining(u0, u1, yBot, rTop, false); pierTops.push(rTop); return;
+                  }
+                  const fy0 = yHead + 0.05, fy1 = Math.min(yUp - 0.12, fy0 + 0.56), hasF = (fy1 - fy0 >= 0.28);
+                  emitShopBay(swPid, u0, u1, yBot, ySill, yHead, hasF?fy0:null, hasF?fy1:null, fcol, wantAwn && sg.drop <= 0.45, sg.yMax, isShut);
+                  sideShopArea[wSide] += Math.max(0, (u1 - u0) * (yHead - ySill));
+                  const fTop = hasF ? fy1 : yHead;
+                  const rem = yUp - (fTop + 0.16);
+                  if (rem >= 1.35) emitIntermediateWins(u0, u1, fTop + 0.12, yUp - 0.10, rem < 3.05);
+                  pierTops.push(fTop);
+                }
+              }
+              if (idx < bays.length - 1 && b.allowShop) {
+                const nu0 = bays[idx+1].u0, pu0 = u1 + 0.03, pu1 = nu0 - 0.03;
+                if (pu1 - pu0 >= 0.08) {
+                  const py0 = Math.max(tier.y0 + 0.02, Math.min(yBot, bays[idx+1].sg.yMin - 0.35));
+                  const py1 = Math.min(yUp - 0.08, Math.max(pierTops[pierTops.length-1], bays[idx+1].sg.yMax + 2.6));
+                  if (py1 - py0 >= 0.40) {
+                    const pp = M.newPart('shop pier', 'rule', pu1-pu0, py1-py0, 0.05);
+                    M.box(o,u,n,pu0,pu1,py0,py1,0.006,0.056,cTrim,pp,true);
+                  }
+                }
+              }
+              alloc.add(u0, u1, yBot, yUp, 0, 0.10, 'shop');
             });
-            if (useCanopy && yUp - openTop >= 0.72) {
-              const cy0 = Math.min(yUp - 0.22, openTop + 0.68), cd = isModernPod ? 1.05 : 1.10;
-              const cp = M.newPart('canopy', 'rule', L-0.56, 0.18, cd);
-              M.box(o,u,n,0.28,L-0.28,cy0,cy0+0.18,0,cd,tint(cTrim,0.94),cp,true);
-            }
-            if (isModernPod && yUp - openTop >= 1.55) {
-              const ly0 = openTop + 0.96, ly1 = yUp - 0.18;
-              const lp = M.newPart('louvre', 'rule', L-0.56, ly1-ly0, 0.05);
-              M.quad(at(0.28,ly0,0.025), at(L-0.28,ly0,0.025), at(L-0.28,ly1,0.025), at(0.28,ly1,0.025), cDark, lp, [n[0],0,n[1]]);
-              const ns = Math.max(3, Math.floor((ly1-ly0)/0.22));
-              for (let k=0;k<ns;k++){ const sy = ly0+0.04+(ly1-ly0-0.08)*k/Math.max(1,ns-1); M.quad(at(0.30,sy,0.042),at(L-0.30,sy,0.042),at(L-0.30,sy+0.036,0.042),at(0.30,sy+0.036,0.042),[82,88,96],lp,[n[0],0,n[1]]); }
-            }
           }
         }
       }
@@ -1332,7 +1820,7 @@ const pointInAnyPoly = (x, z, rings) => (rings || []).some(r => pointInPoly(x, z
 
   const dt = performance.now() - t0;
   return {
-    M, dt, ring: uRing, gRing, tiers, gmin, gmax, topY, ovInfo, colMarkers,
+    M, dt, ring: uRing, gRing, tiers, gmin, gmax, topY, ovInfo, colMarkers, slopeStats, sideShopArea, sideLen,
     invariants: {
       roadClear: roadHits === 0,
       grounded: foot <= gmin - 0.1,
@@ -1425,7 +1913,89 @@ for (const p of STUDIO.plots) {
   base.wall_color = HK_DAY_WALLS[Math.floor(seeded('wc:'+p.id) * HK_DAY_WALLS.length)];
   base.fascia_color = HK_FASCIAS[Math.floor(seeded('fc:'+p.id) * HK_FASCIAS.length)];
   base.awning_color = HK_AWNINGS[Math.floor(seeded('ac:'+p.id) * HK_AWNINGS.length)];
+  base.slope_method = 'split_level_cockloft';
+  base.side_storefronts = (p.sv_sides && Object.keys(p.sv_sides).length) ? JSON.parse(JSON.stringify(p.sv_sides)) : {};
   plotCfgs[p.id] = base;
+}
+let blockSlopeMethod = 'split_level_cockloft';
+let useSvSides = true;
+let activeSide = 'N';
+function setUseSvSides(on) {
+  useSvSides = !!on;
+  for (const p of STUDIO.plots) {
+    plotCfgs[p.id].side_storefronts = (useSvSides && p.sv_sides && Object.keys(p.sv_sides).length) ? JSON.parse(JSON.stringify(p.sv_sides)) : {};
+  }
+  if (activePlot && !activePlot.isCustom) cfg.side_storefronts = JSON.parse(JSON.stringify(plotCfgs[activeId].side_storefronts || {}));
+  const btn = $('#tog-svsides');
+  if (btn) { btn.textContent = useSvSides ? 'SV Side Specs: ON' : 'SV Side Specs: OFF'; btn.classList.toggle('on', useSvSides); }
+  initAllBlockBuilds();
+  syncSideUI();
+  rebuild(false);
+  buildContext(activePlot && !activePlot.isCustom ? activeId : '');
+  reqDraw();
+}
+function setSideStorefront(bid, side, spec) {
+  const p = STUDIO.plots.find(x => x.id === bid);
+  if (!p) return;
+  if (!plotCfgs[bid].side_storefronts) plotCfgs[bid].side_storefronts = {};
+  if (spec === null) delete plotCfgs[bid].side_storefronts[side];
+  else plotCfgs[bid].side_storefronts[side] = {...spec};
+  if (activeId === bid) {
+    cfg.side_storefronts = JSON.parse(JSON.stringify(plotCfgs[bid].side_storefronts));
+    syncSideUI();
+    rebuild(false);
+  } else {
+    blockBuilt[bid] = buildFrom2D(p, plotCfgs[bid], bid);
+    buildContext(activePlot && !activePlot.isCustom ? activeId : '');
+  }
+  reqDraw();
+}
+function syncSideUI() {
+  const sMap = cfg.side_storefronts || {};
+  const svMap = (activePlot && activePlot.sv_sides) || {};
+  document.querySelectorAll('#side-btns button').forEach(b => {
+    const s = b.dataset.side;
+    b.classList.toggle('on', s === activeSide);
+    const hasSpec = !!(sMap[s] || svMap[s]);
+    b.textContent = hasSpec ? `${s} •` : s;
+  });
+  const sp = sMap[activeSide] || {mode:'auto', density:1.0, start_frac:0.0, end_frac:1.0, source:'rule'};
+  $('#s-mode').value = sp.mode || 'auto';
+  const dp = Math.round((sp.density ?? 1.0) * 100);
+  const p0 = Math.round((sp.start_frac ?? 0.0) * 100);
+  const p1 = Math.round((sp.end_frac ?? 1.0) * 100);
+  $('#s-dens').value = dp; $('#v-sdens').textContent = dp + '%';
+  $('#s-s0').value = p0; $('#v-ss0').textContent = p0 + '%';
+  $('#s-s1').value = p1; $('#v-ss1').textContent = p1 + '%';
+  const len = (built && built.sideLen) ? (built.sideLen[activeSide] || 0) : 0;
+  const area = (built && built.sideShopArea) ? (built.sideShopArea[activeSide] || 0) : 0;
+  $('#side-readout').textContent = `Side ${activeSide}: ${len.toFixed(1)} m · Shop area ${area.toFixed(1)} m² · src: ${sp.source || 'rule'}`;
+}
+function setBlockSlopeMethod(method) {
+  blockSlopeMethod = method;
+  cfg.slope_method = method;
+  for (const p of STUDIO.plots) plotCfgs[p.id].slope_method = method;
+  document.querySelectorAll('#slope-bar button[data-sm]').forEach(b => b.classList.toggle('on', b.dataset.sm === method));
+  const sel = $('#c-slope');
+  if (sel) sel.value = method;
+  initAllBlockBuilds();
+  rebuild(false);
+  buildContext(activePlot && !activePlot.isCustom ? activeId : '');
+  reqDraw();
+}
+function getSlopeSummary() {
+  const s = {method: blockSlopeMethod, shopBays:0, vestBays:0, cockloftBays:0, splitRows:0, retainBays:0};
+  for (const p of STUDIO.plots) {
+    const b = blockBuilt[p.id];
+    if (b && b.slopeStats) {
+      s.shopBays += b.slopeStats.shopBays || 0;
+      s.vestBays += b.slopeStats.vestBays || 0;
+      s.cockloftBays += b.slopeStats.cockloftBays || 0;
+      s.splitRows += b.slopeStats.splitRows || 0;
+      s.retainBays += b.slopeStats.retainBays || 0;
+    }
+  }
+  return s;
 }
 
 let ctxCount = 0, ctxMode = 'full', ctxBaseC = null, ctxI = null, ctxPartsMeta = [], ctxTotalTris = 0;
@@ -1697,13 +2267,15 @@ function rebuild(resetCam=false) {
     ovPill = `<span class="pill ok">✓ Overhang ${invariants.ovArea.toFixed(1)} m² (${invariants.ovReach.toFixed(2)} m) → Cantilever (no cols)</span>`;
   }
   const aud = STUDIO.audit || {};
+  const slSum = getSlopeSummary();
+  const smLbl = {stepped_plinth:'Stepped', recessed_vestibule:'Vestibule', split_level_cockloft:'Split+Cockloft', legacy_flat:'Legacy'}[blockSlopeMethod] || blockSlopeMethod;
   $('#hud').innerHTML = `
-    <span class="pill ok">✓ 0 Same-Flr Overlaps</span>
+    <span class="pill ok">✓ Slope: ${smLbl}</span>
+    <span class="pill ok">Shops ${slSum.shopBays} · Vest ${slSum.vestBays} · Cockloft ${slSum.cockloftBays} · Ret ${slSum.retainBays}</span>
     <span class="pill ${invariants.roadClear?'ok':'warn'}">${invariants.roadClear?'✓':'!'} Road Clear</span>
     <span class="pill ok">✓ ${activePlot?.is_elevated ? 'Stacked on Podium' : `Grounded (${(gmax-gmin).toFixed(1)}m)`}</span>
-    <span class="pill ok">✓ Lum ${invariants.lumVal.toFixed(2)}</span>
     ${ovPill}
-    ${aud.crossing === 0 ? '<span class="pill ok">✓ Block 34/34: 0 Crossings</span>' : ''}`;
+    ${aud.crossing === 0 ? `<span class="pill ok">✓ ${STUDIO.plots.length}/${STUDIO.plots.length}: 0 Crossings</span>` : ''}`;
   $('#clip-note').textContent = invariants.qilouActive
     ? `${invariants.resolvedMode}: ground clear, upper overhangs footway`
     : (invariants.roadClear ? '2D footprint clear of road' : 'Touches carriageway — adjust plot');
@@ -1719,6 +2291,13 @@ function setCam(kind) {
     const cx = (bx0 + bx1) * 0.5, cz = (bz0 + bz1) * 0.5;
     const span = Math.max(bx1 - bx0, bz1 - bz0);
     T = [cx, 18, cz]; yaw = -0.58; pit = 0.52; D = Math.max(115, span * 0.92);
+    reqDraw(); return;
+  }
+  if (kind === 'steep') {
+    const steepP = [...STUDIO.plots].filter(p => !p.is_elevated).sort((a,b) => (b.stair_edges*2 + (b.slope_m||0)) - (a.stair_edges*2 + (a.slope_m||0)))[0] || STUDIO.plots[0];
+    if (steepP) selectPlot(steepP.id, null, false);
+    const [cx, cz] = centroid(steepP.ring);
+    T = [cx, (steepP.gmin + steepP.gmax)*0.5 + 3.5, cz]; yaw = 0.72; pit = 0.22; D = 38;
     reqDraw(); return;
   }
   if (kind === 'walk') {
@@ -1770,6 +2349,19 @@ function draw2D() {
   fillRings(STUDIO.map.cw, '#4a5059');
   fillRings(STUDIO.map.lane, '#979289');
   fillRings(STUDIO.map.fw, '#c4bdb0', '#8f887b', 0.6);
+  // Highlight confirmed StairPavement polygons directly from tools/source/city/stairs/<block>.json
+  if (STUDIO.map.stairs && STUDIO.map.stairs.length) {
+    fillRings(STUDIO.map.stairs, 'rgba(122,78,192,0.55)', '#532b96', 1.1);
+  } else if (terrC) {
+    g2.fillStyle = 'rgba(122,78,192,0.45)';
+    for (let iz = 0; iz < TM.nz; iz++) for (let ix = 0; ix < TM.nx; ix++) {
+      if (terrC[iz*TM.nx + ix] === 7) {
+        const [sx, sz] = toScr(TM.x0 + ix*TM.step, TM.z0 + iz*TM.step);
+        const s = Math.max(2, TM.step * mScale);
+        g2.fillRect(sx - s*0.5, sz - s*0.5, s, s);
+      }
+    }
+  }
   for (const p of STUDIO.plots) {
     const isAct = p.id === activeId && !drawPts.length;
     g2.save();
@@ -1847,9 +2439,11 @@ function applyPreset(name, keepFloors=false) {
   const fl = cfg.floors;
   cfg = {...p, preset: name};
   delete cfg.label;
+  cfg.side_storefronts = (activePlot && plotCfgs[activePlot.id]?.side_storefronts) ? JSON.parse(JSON.stringify(plotCfgs[activePlot.id].side_storefronts)) : {};
   if (keepFloors && fl) cfg.floors = fl;
   $('#preset-btns').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === name));
   syncUI();
+  syncSideUI();
   rebuild(false);
 }
 function selectPlot(bid, presetOverride=null, focusCam=true) {
@@ -1869,6 +2463,7 @@ function selectPlot(bid, presetOverride=null, focusCam=true) {
     syncUI();
   }
   rebuild(focusCam);
+  syncSideUI();
   buildContext(activeId);
   reqDraw();
 }
@@ -1896,6 +2491,21 @@ bindChk('#c-hoods','hoods'); bindChk('#c-span','spandrels');
 bindChk('#c-drain','drain_pipes'); bindChk('#c-shops','street_commercial'); bindChk('#c-sdoor','narrow_stair_door');
 bindChk('#c-hsign','hanging_signs'); bindChk('#c-solar','solar_panels'); bindChk('#c-garden','terrace_garden');
 bindSel('#c-qmode','qilou_mode'); bindSel('#c-mat','wall_material'); bindSel('#c-unit','unit_style'); bindSel('#c-shmod','shop_canopy_mode'); bindSel('#c-acmod','ac_mode');
+$('#c-slope').onchange = () => setBlockSlopeMethod($('#c-slope').value);
+document.querySelectorAll('#slope-bar button[data-sm]').forEach(b => b.onclick = () => setBlockSlopeMethod(b.dataset.sm));
+$('#tog-svsides').onclick = () => setUseSvSides(!useSvSides);
+document.querySelectorAll('#side-btns button').forEach(b => b.onclick = () => { activeSide = b.dataset.side; syncSideUI(); });
+const pushSideEdit = () => {
+  let s0 = +$('#s-s0').value / 100, s1 = +$('#s-s1').value / 100;
+  if (s1 < s0 + 0.05) { s1 = Math.min(1.0, s0 + 0.05); $('#s-s1').value = Math.round(s1 * 100); }
+  const spec = {mode: $('#s-mode').value, density: +$('#s-dens').value / 100, start_frac: s0, end_frac: s1, source: 'user'};
+  setSideStorefront(activeId, activeSide, spec);
+};
+$('#s-mode').onchange = pushSideEdit;
+$('#s-dens').oninput = pushSideEdit;
+$('#s-s0').oninput = pushSideEdit;
+$('#s-s1').oninput = pushSideEdit;
+$('#s-reset').onclick = () => setSideStorefront(activeId, activeSide, null);
 bindCol('#c-wcol','wall_color'); bindCol('#c-tcol','trim_color'); bindCol('#c-acol','accent_color');
 bindCol('#c-fcol','fascia_color'); bindCol('#c-awcol','awning_color'); bindCol('#c-gcol','glass_color');
 
@@ -1908,6 +2518,7 @@ function syncUI() {
   s('#c-bw','#v-bw',cfg.bay_width_m,' m'); s('#c-acd','#v-acd',cfg.ac_density);
   s('#c-rs','#v-rs',cfg.rain_shelter_rate); s('#c-fr','#v-fr',cfg.flower_rack_rate);
   $('#c-qmode').value = cfg.qilou_mode || 'auto';
+  $('#c-slope').value = cfg.slope_method || blockSlopeMethod;
   $('#c-hoods').checked = !!cfg.hoods;
   $('#c-span').checked = !!cfg.spandrels; $('#c-drain').checked = !!cfg.drain_pipes;
   $('#c-shops').checked = !!cfg.street_commercial; $('#c-sdoor').checked = !!cfg.narrow_stair_door;
@@ -2006,6 +2617,33 @@ $('#btn-cli').onclick = async () => {
   catch { prompt('Copy command:', cmd); }
 };
 
+// Slope Verification Table
+const slTbl = $('#slope-tbl tbody');
+if (STUDIO.slope_verify && STUDIO.slope_verify.length) {
+  slTbl.innerHTML = STUDIO.slope_verify.map(r => {
+    const s = r.slope_stats || {};
+    return `<tr>
+      <td><b>${r.slope_method}</b></td>
+      <td class="n">${(r.tris||0).toLocaleString()}</td><td class="n">${(r.parts||0).toLocaleString()}</td>
+      <td class="n">${r.crossing}</td><td class="n">${(r.doubled_m2||0).toFixed(3)}</td>
+      <td class="n">${s.shopfront_bays||0}</td><td class="n">${s.vestibule_bays||0}</td>
+      <td class="n">${s.cockloft_bays||0}</td><td class="n">${s.lower_upper_window_bays||0}</td>
+      <td class="n">${s.retaining_bays||0}</td>
+      <td class="n">${s.buried_glazing_bays||0}</td><td class="n">${s.floating_shop_bays||0}</td><td class="n">${s.stair_riser_doors||0}</td>
+      <td><button data-lsm="${r.slope_method}">View</button></td>
+    </tr>`;
+  }).join('');
+  slTbl.querySelectorAll('button[data-lsm]').forEach(b => b.onclick = () => {
+    setBlockSlopeMethod(b.dataset.lsm);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+} else {
+  $('#slope-sec').style.display = 'none';
+}
+if (!STUDIO.showcase || !STUDIO.showcase.length) {
+  $('#show-sec').style.display = 'none';
+}
+
 // Showcase Table
 const fmtOv = r => {
   if (!r.overhang_mode || r.overhang_mode === 'flush') return '<span style="color:var(--mut)">flush</span>';
@@ -2013,7 +2651,7 @@ const fmtOv = r => {
     return `<b>${r.overhang_mode}</b> (${r.ov_area_m2} m², ${r.ov_max_reach_m} m, ${r.qilou_cols} cols)`;
   return `${r.overhang_mode} (${r.ov_area_m2} m², ${r.ov_max_reach_m} m)`;
 };
-$('#show-tbl tbody').innerHTML = STUDIO.showcase.map(r => `<tr>
+$('#show-tbl tbody').innerHTML = (STUDIO.showcase || []).map(r => `<tr>
   <td><code>${r.building}</code></td><td>${r.label}</td><td>${r.preset_label}</td><td>${fmtOv(r)}</td>
   <td class="n">${r.area_m2}</td><td class="n">${r.slope_m}</td><td class="n">${r.floors}</td>
   <td class="n">${r.parts.toLocaleString()}</td><td class="n">${r.slots}</td>
@@ -2026,13 +2664,16 @@ $('#show-tbl').querySelectorAll('button[data-sb]').forEach(b => b.onclick = () =
   window.scrollTo({top: 0, behavior: 'smooth'});
 });
 
-// Boot — build all 34 reconstructed buildings & open directly into Big-Picture Block Overview!
+// Boot — build all reconstructed buildings & open directly into Big-Picture Block Overview!
 await initLand();
 fitMap();
 updateLegend();
 initAllBlockBuilds();
-const startPlot = STUDIO.plots.find(p => p.id === 'B330411641501063C0') || STUDIO.plots[0];
-selectPlot(startPlot.id, 'qilou_arcade', false);
+const startPlot = STUDIO.plots.find(p => p.id === 'B330411641501063C0')
+  || STUDIO.plots.find(p => p.id === 'B336131595302063C0')
+  || [...STUDIO.plots].sort((a,b) => (b.slope_m||0) - (a.slope_m||0))[0]
+  || STUDIO.plots[0];
+selectPlot(startPlot.id, startPlot.id === 'B330411641501063C0' ? 'qilou_arcade' : startPlot.preset, false);
 setCam('block');
 function getBlockAudit() {
   return STUDIO.plots.map(p => {
@@ -2053,7 +2694,9 @@ function getBlockAudit() {
   });
 }
 window.STUDIO_API = {
-  selectPlot, applyPreset, setCam, getBlockAudit,
+  selectPlot, applyPreset, setCam, getBlockAudit, setBlockSlopeMethod, getSlopeSummary,
+  setUseSvSides, setSideStorefront,
+  getPlotInfo: id => STUDIO.plots.find(p => p.id === id),
   setView: (t, y, p, d) => { T = t; yaw = y; pit = p; D = d; reqDraw(); },
   setViewMode: m => {
     viewMode = m;

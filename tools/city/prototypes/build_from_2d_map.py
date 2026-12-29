@@ -60,6 +60,7 @@ class BuildingStyleConfig:
     qilou_arcade: bool = False            # legacy alias (maps to force_columns if qilou_mode unset)
     qilou_depth_m: float = 1.55           # fallback synthetic recess depth when force_columns on flush plot
     qilou_col_thick_m: float = 0.58
+    slope_method: str = "split_level_cockloft"  # stepped_plinth | recessed_vestibule | split_level_cockloft | legacy_flat
     # Materials & daylight palette (wall colors auto-clamped to sRGB luminance [0.42, 0.80])
     wall_material: str = "plain"          # plain | small_tile | stone_panel | ribbed_cladding
     wall_color: str = "#c7c1b4"
@@ -86,6 +87,8 @@ class BuildingStyleConfig:
     washing_rate: float = 0.10
     solar_panels: bool = True
     terrace_garden: bool = False
+    # Per-side storefront specs keyed by "N"|"E"|"S"|"W": {mode, density, start_frac, end_frac, source}
+    side_storefronts: dict[str, dict] = field(default_factory=dict)
 
     def sanitized(self) -> "BuildingStyleConfig":
         """Clamp every tunable parameter to always-correct geometric & daylight bounds."""
@@ -96,6 +99,8 @@ class BuildingStyleConfig:
         d["tower_setback_m"] = float(np.clip(d["tower_setback_m"], 0.0, 5.0))
         if d["qilou_mode"] not in ("auto", "cantilever_only", "force_columns", "off"):
             d["qilou_mode"] = "auto"
+        if d["slope_method"] not in SLOPE_METHODS:
+            d["slope_method"] = "split_level_cockloft"
         d["qilou_col_threshold_m"] = float(np.clip(d["qilou_col_threshold_m"], 1.60, 4.50))
         d["qilou_depth_m"] = float(np.clip(d["qilou_depth_m"], 0.90, 2.50))
         d["qilou_col_thick_m"] = float(np.clip(d["qilou_col_thick_m"], 0.35, 0.85))
@@ -114,11 +119,79 @@ class BuildingStyleConfig:
             d["ac_mode"] = "condenser"
         d["wall_color"] = HK.clamp_wall_hex(d["wall_color"], "#c7c1b4")
         d["trim_color"] = HK.clamp_wall_hex(d["trim_color"], "#b5afa3")
+        d["side_storefronts"] = sanitize_side_storefronts(d.get("side_storefronts"))
         return BuildingStyleConfig(**d)
 
 
 MIN_TOWER_WIDTH_M = 5.50
 MAX_TOWER_ASPECT = 4.50
+SLOPE_METHODS = ("stepped_plinth", "recessed_vestibule", "split_level_cockloft", "legacy_flat")
+SIDE_MODES = ("auto", "shopfront", "windows", "plain_wall", "retaining")
+# Match tools/city/build_csdi_roads.py::StairPavement step geometry exactly
+STEP_RISER = 0.165
+STEP_GOING = 0.28
+
+
+def sanitize_side_storefronts(raw: dict | None) -> dict[str, dict]:
+    """Validate & clamp per-side storefront specs keyed by 'N'|'E'|'S'|'W'."""
+    out: dict[str, dict] = {}
+    if not isinstance(raw, dict):
+        return out
+    for side, spec in raw.items():
+        if side not in ("N", "E", "S", "W") or not isinstance(spec, dict):
+            continue
+        mode = str(spec.get("mode", "auto"))
+        if mode not in SIDE_MODES:
+            mode = "auto"
+        density = float(np.clip(float(spec.get("density", 1.0)), 0.0, 1.0))
+        s0 = float(np.clip(float(spec.get("start_frac", 0.0)), 0.0, 0.95))
+        s1 = float(np.clip(float(spec.get("end_frac", 1.0)), min(1.0, s0 + 0.05), 1.0))
+        out[side] = {
+            "mode": mode,
+            "density": round(density, 3),
+            "start_frac": round(s0, 3),
+            "end_frac": round(s1, 3),
+            "source": str(spec.get("source", "user")),
+        }
+    return out
+
+
+def resolve_side_storefront(cfg: BuildingStyleConfig, side: str) -> dict:
+    """Resolve effective storefront spec for wall side ('N'|'E'|'S'|'W')."""
+    if cfg.side_storefronts and side in cfg.side_storefronts:
+        return cfg.side_storefronts[side]
+    return {
+        "mode": "auto" if cfg.street_commercial else "plain_wall",
+        "density": 1.0 if cfg.street_commercial else 0.0,
+        "start_frac": 0.0,
+        "end_frac": 1.0,
+        "source": "rule",
+    }
+
+
+def load_block_side_specs(path: Path | None) -> dict[str, dict]:
+    if not path or not path.is_file():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict) and "buildings" in raw:
+        return raw["buildings"]
+    return raw if isinstance(raw, dict) else {}
+
+
+def new_slope_stats() -> dict[str, int]:
+    return {
+        "shopfront_bays": 0,
+        "door_bays": 0,
+        "vestibule_bays": 0,
+        "cockloft_bays": 0,
+        "lower_upper_window_bays": 0,
+        "ground_window_bays": 0,
+        "retaining_bays": 0,
+        "buried_glazing_bays": 0,
+        "floating_shop_bays": 0,
+        "stair_riser_doors": 0,
+        "sidewalk_step_intrusions": 0,
+    }
 
 
 def poly_inscribed_diam(poly) -> tuple[float, float, float]:
@@ -506,6 +579,8 @@ def resolve_block_2d_layout(
     carriageway_poly,
     footway_poly,
     lane_poly,
+    slope_method: str = "split_level_cockloft",
+    side_specs_by_bid: dict[str, dict] | None = None,
 ) -> tuple[dict[str, dict], dict]:
     """Resolve stacked podium+tower pairs & clip same-floor 2D overlaps across an entire block.
 
@@ -529,6 +604,9 @@ def resolve_block_2d_layout(
         h = float(r["height"])
         preset = default_preset_for_plot(bid, float(p_main.area), h, wmin)
         cfg = load_style_config(preset)
+        cfg.slope_method = slope_method if slope_method in SLOPE_METHODS else "split_level_cockloft"
+        if side_specs_by_bid and bid in side_specs_by_bid:
+            cfg.side_storefronts = sanitize_side_storefronts(side_specs_by_bid[bid])
         floors = max(2, min(40, int(round(h / cfg.floor_height))))
         cfg.floors = floors
         foot = gmin - 0.40
@@ -706,6 +784,7 @@ def resolve_block_2d_layout(
 
     summary = {
         "total_buildings": len(items),
+        "slope_method": slope_method,
         "stacked_pairs": stacked_pairs,
         "clipped_overlaps": len(clipped_pairs),
         "auto_pillared": [b for b, it in items.items() if it["ov_info"]["resolved_mode"] == "pillared"],
@@ -713,6 +792,857 @@ def resolve_block_2d_layout(
         "auto_flush": [b for b, it in items.items() if it["ov_info"]["resolved_mode"] == "flush"],
     }
     return items, summary
+
+
+def _sample_span_slope_ground(wf: HK.WallFrame, u0: float, u1: float) -> dict:
+    """Sample GroundFacts along wall span [u0, u1], recognizing cls==7 StairPavement flights."""
+    span = max(0.0, float(u1 - u0))
+    n = max(4, int(math.ceil(span / 0.50)) + 1)
+    us = np.linspace(u0 + 0.05, max(u0 + 0.05, u1 - 0.05), n)
+    hs: list[float] = []
+    cls_counts: Counter = Counter()
+    stair_hits = 0
+    for u in us:
+        p0 = wf.at(float(u), 0.0, 0.40)
+        hs.append(HK.ground_h(wf.site.gf, float(p0[0]), float(p0[2]), wf.site.gmin))
+        got = 0
+        for idx_d, d_probe in enumerate((0.40, 1.15, 2.20)):
+            pp = wf.at(float(u), 0.0, d_probe)
+            c = HK.ground_cls(wf.site.gf, float(pp[0]), float(pp[2]))
+            if c == 7 and idx_d <= 1:
+                stair_hits += 1
+            if c in (7, 2, 1, 6):
+                got = c
+                break
+        if got:
+            cls_counts[got] += 1
+    y_min = float(min(hs))
+    y_max = float(max(hs))
+    y_mid = float(np.median(hs))
+    drop = float(y_max - y_min)
+    grade = drop / max(span, 0.5)
+    dom_cls = int(cls_counts.most_common(1)[0][0]) if cls_counts else 0
+    if stair_hits >= 1 and dom_cls == 0:
+        dom_cls = 7
+    return {
+        "y_a": float(hs[0]),
+        "y_b": float(hs[-1]),
+        "y_min": y_min,
+        "y_mid": y_mid,
+        "y_max": y_max,
+        "drop": drop,
+        "grade": grade,
+        "stair_hits": stair_hits,
+        "has_stair": stair_hits >= 1,
+        "dom_cls": dom_cls,
+        "is_street_or_stair": dom_cls in (1, 2, 6, 7),
+    }
+
+
+def _edge_faces_stair(wf_site: HK.LegalSite, a: np.ndarray, b: np.ndarray, n: np.ndarray, L: float) -> bool:
+    """True if GroundFacts cls==7 (StairPavement flight) lies within 0.4..2.0 m directly in front."""
+    if L < 1.3:
+        return False
+    for f in (0.2, 0.5, 0.8):
+        pt2 = a + (b - a) * f
+        for d in (0.55, 1.25, 1.95):
+            pp = pt2 + n * d
+            if HK.ground_cls(wf_site.gf, float(pp[0]), float(pp[1])) == 7:
+                return True
+    return False
+
+
+def _emit_granite_retaining_bay(
+    wf: HK.WallFrame,
+    u0: float,
+    u1: float,
+    y_bot: float,
+    y_top: float,
+    trim_col,
+    add_vents: bool = True,
+) -> None:
+    """Dressed HK granite ashlar retaining wall relief + coping cap + optional high clerestory vent louvres.
+
+    Strictly non-overlapping coordinates (>= 0.005 m) so check_parts.py reports 0 crossings & 0.000 m2 doubled.
+    """
+    mb = wf.mb
+    w = u1 - u0
+    h = y_top - y_bot
+    if w < 0.30 or h < 0.35:
+        return
+    base_col = HK.P.tint(rgb("#9c988e"), 0.90)
+    course_col = HK.P.tint(rgb("#b2aea4"), 0.94)
+    cope_col = HK.P.tint(trim_col, 0.84)
+    cap_h = min(0.16, h * 0.25)
+    body_top = y_top - cap_h - 0.004
+
+    with mb.part("grooved cladding", "rule", wf.site.bid, side=wf.side, what="granite_retaining_wall", w=round(w, 2), h=round(h, 2)):
+        # Backing mortar bed flush slightly ahead of street wall d=0
+        wf.box("V4Ground", u0, u1, y_bot, body_top, 0.006, 0.022, base_col, skip_back=True)
+        # Horizontal dressed granite ashlar courses separated by mortar joints
+        course_h = 0.55
+        joint = 0.045
+        cy = y_bot + 0.04
+        row_idx = 0
+        while cy + 0.14 < body_top - 0.04:
+            cy1 = min(body_top - 0.04, cy + course_h - joint)
+            # Leave clean zone for high clerestory louvre vents if planned
+            if not (add_vents and h >= 2.2 and w >= 1.6 and cy1 > body_top - 0.98 and cy < body_top - 0.26):
+                shade = 0.92 + 0.08 * ((row_idx % 2) - 0.5)
+                wf.box("V4Trim", u0 + 0.03, u1 - 0.03, cy, cy1, 0.023, 0.036, HK.P.tint(course_col, shade), skip_back=True)
+            cy += course_h
+            row_idx += 1
+
+    # Stone coping cap along top of retaining band
+    with mb.part("coping", "rule", wf.site.bid, side=wf.side, what="retaining_coping", w=round(w, 2)):
+        wf.box("V4Trim", u0, u1, body_top + 0.004, y_top, 0.006, 0.068, cope_col, skip_back=True)
+
+    # High clerestory drainage/ventilation louvres strictly above pavement/stair crest
+    if add_vents and h >= 2.2 and w >= 1.6:
+        ly0 = body_top - 0.88
+        ly1 = body_top - 0.30
+        if ly1 - ly0 >= 0.36 and (ly0 - y_bot) >= 0.95:
+            vu0 = u0 + max(0.18, w * 0.14)
+            vu1 = u1 - max(0.18, w * 0.14)
+            if vu1 - vu0 >= 0.80:
+                with mb.part("louvre", "rule", wf.site.bid, side=wf.side, what="retaining_vent_louvre", w=round(vu1 - vu0, 2)):
+                    wf.box("V4Frame", vu0, vu1, ly0, ly1, 0.023, 0.038, K.DARK, skip_back=True)
+                    n_slats = max(3, int((ly1 - ly0) / 0.14))
+                    for k in range(n_slats):
+                        sy = ly0 + 0.04 + (ly1 - ly0 - 0.08) * k / max(1, n_slats - 1)
+                        wf.box("V4Trim", vu0 + 0.04, vu1 - 0.04, sy, sy + 0.032, 0.039, 0.056, rgb("#6b737b"), skip_back=True)
+
+
+def _emit_flat_shop_bay_visual(
+    wf: HK.WallFrame,
+    sw_id: int,
+    u0: float,
+    u1: float,
+    y_bot: float,
+    y_sill: float,
+    y_head: float,
+    fy0: float | None,
+    fy1: float | None,
+    glass_col,
+    fascia_col,
+    trim_col,
+    shutter_col=None,
+    is_modern_pod: bool = False,
+    under_overhang: bool = False,
+    want_awning: bool = False,
+    p_max: float = 0.0,
+) -> None:
+    """Emit horizontal shopfront glazing + solid granite stallriser plinth + stepped fascia + slot."""
+    mb = wf.mb
+    plinth_col = HK.P.tint(trim_col, 0.72) if not is_modern_pod else rgb("#4b5056")
+    # 1. Solid granite/masonry stallriser plinth spanning y_bot .. y_sill (never buried, never floating)
+    if y_sill - y_bot >= 0.06:
+        with mb.within(sw_id), mb.part("street wall", "rule", wf.site.bid, side=wf.side, what="shopfront_plinth"):
+            wf.box("V4Ground", u0, u1, y_bot, y_sill - 0.004, 0.006, 0.048, plinth_col, skip_back=True)
+        # Subtle stone cap ledge directly beneath glazing
+        if y_sill - y_bot >= 0.22:
+            with mb.part("ledge", "rule", wf.site.bid, side=wf.side, what="plinth_cap"):
+                wf.box("V4Trim", u0, u1, y_sill - 0.075, y_sill - 0.002, 0.049, 0.072, HK.P.tint(trim_col, 0.86), skip_back=True)
+    # 2. Horizontal display glazing / shutter strictly above y_sill
+    with mb.part("window", "rule", wf.site.bid, side=wf.side, w=round(u1 - u0, 2), h=round(y_head - y_sill, 2), what="shopfront_glass", at=(wf.left_ruler - u1, wf.left_ruler - u0)) as win_id:
+        if shutter_col is not None:
+            wf.rect("V4Grille", u0 + 0.04, u1 - 0.04, y_sill + 0.02, y_head - 0.02, 0.028, shutter_col)
+            n_slats = max(5, int((y_head - y_sill) / 0.18))
+            for s in range(n_slats):
+                sy = y_sill + 0.05 + (y_head - y_sill - 0.08) * s / n_slats
+                wf.rect("V4Frame", u0 + 0.05, u1 - 0.05, sy, sy + 0.022, 0.036, HK.P.tint(shutter_col, 0.72))
+        else:
+            wf.rect("V4Glass", u0 + 0.04, u1 - 0.04, y_sill + 0.02, y_head - 0.02, 0.028, glass_col)
+            panes = max(2, round((u1 - u0) / 1.15))
+            for i in range(panes + 1):
+                m = (u0 + 0.04) + (u1 - u0 - 0.08) * i / panes
+                wf.rect("V4Frame", m - 0.030, m + 0.030, y_sill + 0.02, y_head - 0.02, 0.042, K.DARK)
+            wf.rect("V4Frame", u0 + 0.04, u1 - 0.04, y_head - 0.072, y_head - 0.02, 0.042, K.DARK)
+            wf.rect("V4Frame", u0 + 0.04, u1 - 0.04, y_sill + 0.02, y_sill + 0.072, 0.042, K.DARK)
+            ty = y_sill + (y_head - y_sill) * 0.78
+            wf.rect("V4Frame", u0 + 0.04, u1 - 0.04, ty - 0.024, ty + 0.024, 0.044, K.DARK)
+
+    wf.slots.append({
+        "building": wf.site.bid,
+        "side": f"{wf.site.bid}:{wf.side}",
+        "kind": "shopfronts",
+        "mount": "flat on the front",
+        "corner": wf.at(u0 + 0.04, y_sill, 0.056),
+        "right": wf.u_vec,
+        "normal": wf.n_vec,
+        "w": float(u1 - u0 - 0.08),
+        "h": float(y_head - y_sill),
+        "pavement": float(p_max),
+        "body": win_id,
+        "source": "rule",
+    })
+
+    # 3. Horizontal fascia signbox
+    if fy0 is not None and fy1 is not None and (fy1 - fy0) >= 0.28:
+        with mb.part("sign box", "rule", wf.site.bid, side=wf.side, artwork="shop name", w=round(u1 - u0, 2), h=round(fy1 - fy0, 2), at=(wf.left_ruler - u1, wf.left_ruler - u0)) as sb_id:
+            wf.box("V4Fascia", u0, u1, fy0, fy1, 0.006, 0.082, fascia_col, skip_back=True)
+            wf.rect("V4Frame", u0 + 0.02, u1 - 0.02, fy0 + 0.02, fy0 + 0.052, 0.090, HK.P.tint(fascia_col, 1.25))
+            wf.rect("V4Frame", u0 + 0.02, u1 - 0.02, fy1 - 0.052, fy1 - 0.02, 0.090, HK.P.tint(fascia_col, 1.25))
+        wf.slots.append({
+            "building": wf.site.bid,
+            "side": f"{wf.site.bid}:{wf.side}",
+            "kind": "shop name",
+            "mount": "flat on the front",
+            "corner": wf.at(u0 + 0.02, fy0 + 0.02, 0.098),
+            "right": wf.u_vec,
+            "normal": wf.n_vec,
+            "w": float(u1 - u0 - 0.04),
+            "h": float(fy1 - fy0 - 0.04),
+            "pavement": float(p_max),
+            "body": sb_id,
+            "source": "rule",
+        })
+
+    # 4. Clamped horizontal awning when permitted & clear of pavement crest
+    if want_awning and (not under_overhang) and (not is_modern_pod) and (y_head - p_max) >= 2.15 and (u1 - u0) >= 1.55:
+        HK.emit_shop_canvas_awning(wf, u0, u1, p_max, y_head)
+
+
+def _emit_intermediate_window_rows(
+    wf: HK.WallFrame,
+    u0: float,
+    u1: float,
+    y_band0: float,
+    y_band1: float,
+    fh_target: float,
+    trim_col,
+    glass_col,
+    accent_col,
+    is_cockloft_only: bool = False,
+) -> tuple[int, int]:
+    """Emit cockloft mezzanine glazing (閣樓) and/or horizontal intermediate upper windows in [u0, u1] x [y_band0, y_band1].
+
+    Returns (n_cockloft_bays, n_upper_window_rows).
+    """
+    mb = wf.mb
+    w = u1 - u0
+    h = y_band1 - y_band0
+    if w < 1.15 or h < 0.72:
+        return 0, 0
+    n_cock = 0
+    n_rows = 0
+    cur_y = y_band0
+
+    # Horizontal ledge transom separating shop fascia from cockloft / upper windows
+    if h >= 1.10:
+        with mb.part("ledge", "rule", wf.site.bid, side=wf.side, what="cockloft_transom"):
+            wf.box("V4Trim", u0, u1, cur_y, cur_y + 0.09, 0.008, 0.072, HK.P.tint(trim_col, 0.88), skip_back=True)
+        cur_y += 0.14
+
+    rem = y_band1 - cur_y
+    if rem < 0.65:
+        return n_cock, n_rows
+
+    if is_cockloft_only or rem < 3.05:
+        my0 = cur_y + 0.08
+        my1 = min(y_band1 - 0.14, my0 + 1.55)
+        if my1 - my0 >= 0.58 and u1 - u0 >= 1.25:
+            mu0, mu1 = u0 + 0.10, u1 - 0.10
+            with mb.part("window", "rule", wf.site.bid, side=wf.side, what="cockloft_mezzanine", w=round(mu1 - mu0, 2), h=round(my1 - my0, 2)):
+                wf.rect("V4Glass", mu0, mu1, my0, my1, 0.024, rgb("#253038"))
+                panes = max(2, round((mu1 - mu0) / 0.95))
+                for k in range(panes + 1):
+                    mx = mu0 + (mu1 - mu0) * k / panes
+                    wf.rect("V4Frame", mx - 0.024, mx + 0.024, my0, my1, 0.038, K.DARK)
+                wf.rect("V4Frame", mu0, mu1, my0, my0 + 0.04, 0.038, K.DARK)
+                wf.rect("V4Frame", mu0, mu1, my1 - 0.04, my1, 0.038, K.DARK)
+            n_cock += 1
+        return n_cock, n_rows
+
+    # Tall residual downhill face (>= 3.05 m): emit 1 cockloft band (~1.45 m) + regular horizontal floor bands
+    my0 = cur_y + 0.08
+    my1 = my0 + 1.38
+    mu0, mu1 = u0 + 0.10, u1 - 0.10
+    with mb.part("window", "rule", wf.site.bid, side=wf.side, what="cockloft_mezzanine", w=round(mu1 - mu0, 2), h=round(my1 - my0, 2)):
+        wf.rect("V4Glass", mu0, mu1, my0, my1, 0.024, rgb("#253038"))
+        panes = max(2, round((mu1 - mu0) / 0.95))
+        for k in range(panes + 1):
+            mx = mu0 + (mu1 - mu0) * k / panes
+            wf.rect("V4Frame", mx - 0.024, mx + 0.024, my0, my1, 0.038, K.DARK)
+        wf.rect("V4Frame", mu0, mu1, my0, my0 + 0.04, 0.038, K.DARK)
+        wf.rect("V4Frame", mu0, mu1, my1 - 0.04, my1, 0.038, K.DARK)
+    n_cock += 1
+    cur_y = my1 + 0.24
+    # Slab band ledge
+    with mb.part("ledge", "rule", wf.site.bid, side=wf.side, what="split_level_slab_line"):
+        wf.box("V4Trim", u0, u1, cur_y - 0.10, cur_y - 0.02, 0.008, 0.068, HK.P.tint(trim_col, 0.88), skip_back=True)
+
+    rem_up = y_band1 - cur_y
+    if rem_up >= 1.95:
+        nf = max(1, int(round(rem_up / max(2.75, fh_target))))
+        afh = rem_up / nf
+        for r_idx in range(nf):
+            ry0 = cur_y + r_idx * afh
+            wy0 = ry0 + min(0.88, afh * 0.28)
+            wy1 = ry0 + min(afh - 0.32, wy0 - ry0 + 1.38)
+            if wy1 - wy0 < 0.62:
+                continue
+            wu0, wu1 = u0 + 0.18, u1 - 0.18
+            if wu1 - wu0 < 0.70:
+                continue
+            with mb.part("window", "rule", wf.site.bid, side=wf.side, what="split_level_window", w=round(wu1 - wu0, 2), h=round(wy1 - wy0, 2)):
+                wf.rect("V4Glass", wu0, wu1, wy0, wy1, 0.024, glass_col)
+                panes = max(1, round((wu1 - wu0) / 0.88))
+                for k in range(panes + 1):
+                    mx = wu0 + (wu1 - wu0) * k / panes
+                    wf.rect("V4Frame", mx - 0.022, mx + 0.022, wy0, wy1, 0.038, wf.site.palette.lin()["frame"])
+                wf.rect("V4Frame", wu0, wu1, wy0, wy0 + 0.036, 0.038, wf.site.palette.lin()["frame"])
+                wf.rect("V4Frame", wu0, wu1, wy1 - 0.036, wy1, 0.038, wf.site.palette.lin()["frame"])
+                mt = wy0 + (wy1 - wy0) * 0.68
+                wf.rect("V4Frame", wu0, wu1, mt - 0.020, mt + 0.020, 0.040, wf.site.palette.lin()["frame"])
+            with mb.part("sill", "rule", wf.site.bid, side=wf.side):
+                wf.box("V4Trim", wu0 - 0.04, wu1 + 0.04, wy0 - 0.075, wy0 - 0.006, 0.006, 0.088, trim_col, skip_back=True)
+            if wy0 - ry0 >= 0.56:
+                with mb.part("spandrel", "rule", wf.site.bid, side=wf.side):
+                    wf.box("V4Trim", wu0, wu1, wy0 - 0.42, wy0 - 0.11, 0.006, 0.034, accent_col, skip_back=True)
+            n_rows += 1
+    return n_cock, n_rows
+
+
+def _emit_recessed_vestibule_cutout(
+    wf: HK.WallFrame,
+    vu0: float,
+    vu1: float,
+    v_bot: float,
+    v_top: float,
+    entry_lo: float,
+    entry_hi: float,
+    trim_col,
+    glass_col,
+) -> int:
+    """Build inward recessed entry vestibule (d = -0.72 .. 0.0) with 1-4 interior granite steps.
+
+    ZERO sidewalk protrusion (every step satisfies d <= -0.015). Caller MUST cut [vu0, vu1] x [v_bot, v_top]
+    out of the street wall backing quad at d = 0.0 so check_parts.py reports 0 crossings!
+    """
+    mb = wf.mb
+    depth = 0.72
+    step_col = HK.P.tint(rgb("#9c988e"), 0.96)
+    cheek_col = HK.P.tint(trim_col, 0.86)
+    soffit_col = HK.P.tint(trim_col, 0.76)
+
+    # Calculate 1..4 interior granite steps matching build_csdi_roads.py::StairPavement
+    rise_total = max(0.0, entry_hi - entry_lo)
+    n_steps = max(1, min(4, int(math.ceil(rise_total / STEP_RISER))))
+    riser = rise_total / n_steps if rise_total > 0.04 else 0.0
+    going = min(STEP_GOING, (depth - 0.10) / max(1, n_steps))
+
+    with mb.part("door surround", "rule", wf.site.bid, side=wf.side, what="recessed_vestibule", w=round(vu1 - vu0, 2), h=round(v_top - v_bot, 2)) as ds_id:
+        # Left & right stone vestibule cheeks inside cutout (d = -depth .. -0.004)
+        mb.add_quad("V4Ground", wf.at(vu0, v_bot, 0.0), wf.at(vu0, v_bot, -depth), wf.at(vu0, v_top, -depth), wf.at(vu0, v_top, 0.0), cheek_col, wf.u_vec)
+        mb.add_quad("V4Ground", wf.at(vu1, v_bot, -depth), wf.at(vu1, v_bot, 0.0), wf.at(vu1, v_top, 0.0), wf.at(vu1, v_top, -depth), cheek_col, -wf.u_vec)
+        # Ceiling soffit of vestibule
+        mb.add_quad("V4Ground", wf.at(vu0, v_top, -depth), wf.at(vu1, v_top, -depth), wf.at(vu1, v_top, 0.0), wf.at(vu0, v_top, 0.0), soffit_col, -UP)
+        # Watertight solid backing behind entire vestibule recess (prevents sky sliver between frame & cheeks!)
+        wf.rect("V4Ground", vu0, vu1, v_bot, v_top, -depth - 0.006, HK.P.tint(trim_col, 0.78))
+        # Recessed back frame surround + door threshold (at d = -depth)
+        wf.rect("V4Trim", vu0 + 0.004, vu0 + 0.11, entry_hi, v_top - 0.004, -depth + 0.015, trim_col)
+        wf.rect("V4Trim", vu1 - 0.11, vu1 - 0.004, entry_hi, v_top - 0.004, -depth + 0.015, trim_col)
+        wf.rect("V4Trim", vu0 + 0.11, vu1 - 0.11, v_top - 0.12, v_top - 0.004, -depth + 0.015, trim_col)
+        # Solid apron behind steps up to door threshold
+        if entry_hi > v_bot + 0.01:
+            wf.rect("V4Ground", vu0 + 0.004, vu1 - 0.004, v_bot, entry_hi, -depth + 0.010, step_col)
+        # Inner shop/lobby glazed door
+        du0, du1 = vu0 + 0.12, vu1 - 0.12
+        dy0, dy1 = entry_hi + 0.02, v_top - 0.13
+        if du1 - du0 >= 0.40 and dy1 - dy0 >= 1.15:
+            wf.rect("V4Glass", du0, du1, dy0, dy1, -depth + 0.008, glass_col)
+            mid = 0.5 * (du0 + du1)
+            wf.rect("V4Frame", mid - 0.026, mid + 0.026, dy0, dy1, -depth + 0.024, K.STEEL)
+            wf.rect("V4Frame", du0, du1, dy0 + 0.04, dy0 + 0.09, -depth + 0.024, K.STEEL)
+
+    # Interior granite entry steps strictly recessed inside d = -depth .. -0.015 (zero sidewalk encroachment!)
+    with mb.within(ds_id), mb.part("paving", "rule", wf.site.bid, side=wf.side, what="vestibule_interior_steps", w=round(vu1 - vu0, 2)):
+        # Base landing pad across vestibule floor
+        base_top = max(v_bot + 0.04, entry_lo)
+        wf.box("V4Ground", vu0 + 0.012, vu1 - 0.012, v_bot, base_top, -depth + 0.016, -0.015, HK.P.tint(step_col, 0.88), skip_back=True)
+        for s_i in range(n_steps):
+            sy0 = base_top + s_i * riser
+            sy1 = min(entry_hi, base_top + (s_i + 1) * riser)
+            sd_front = -0.018 - s_i * going
+            sd_back = -depth + 0.016
+            if sy1 - sy0 >= 0.03 and sd_front - sd_back >= 0.08:
+                col_s = HK.P.tint(step_col, 0.94 + 0.04 * (s_i % 2))
+                wf.box("V4Trim", vu0 + 0.014, vu1 - 0.014, sy0, sy1, sd_back, sd_front, col_s, skip_back=True)
+
+    return ds_id
+
+
+def _emit_ground_window_band(
+    wf: HK.WallFrame,
+    u0: float,
+    u1: float,
+    foot_y: float,
+    top_y: float,
+    y_max: float,
+    trim_col,
+    glass_col,
+    accent_col,
+) -> int:
+    """Emit clean horizontal ground-level windows strictly above y_max + 0.85 (zero retail shops)."""
+    mb = wf.mb
+    w = u1 - u0
+    if w < 1.15:
+        return 0
+    wy0 = max(foot_y + 0.85, y_max + 0.85)
+    wy1 = min(top_y - 0.35, wy0 + 1.38)
+    if wy1 - wy0 < 0.60:
+        return 0
+    wu0, wu1 = u0 + 0.22, u1 - 0.22
+    if wu1 - wu0 < 0.70:
+        return 0
+    with mb.part("window", "rule", wf.site.bid, side=wf.side, what="ground_floor_window", w=round(wu1 - wu0, 2), h=round(wy1 - wy0, 2)):
+        wf.rect("V4Glass", wu0, wu1, wy0, wy1, 0.024, glass_col)
+        panes = max(1, round((wu1 - wu0) / 0.88))
+        for k in range(panes + 1):
+            mx = wu0 + (wu1 - wu0) * k / panes
+            wf.rect("V4Frame", mx - 0.022, mx + 0.022, wy0, wy1, 0.038, wf.site.palette.lin()["frame"])
+        wf.rect("V4Frame", wu0, wu1, wy0, wy0 + 0.036, 0.038, wf.site.palette.lin()["frame"])
+        wf.rect("V4Frame", wu0, wu1, wy1 - 0.036, wy1, 0.038, wf.site.palette.lin()["frame"])
+        mt = wy0 + (wy1 - wy0) * 0.68
+        wf.rect("V4Frame", wu0, wu1, mt - 0.020, mt + 0.020, 0.040, wf.site.palette.lin()["frame"])
+    with mb.part("sill", "rule", wf.site.bid, side=wf.side):
+        wf.box("V4Trim", wu0 - 0.04, wu1 + 0.04, wy0 - 0.075, wy0 - 0.006, 0.006, 0.088, trim_col, skip_back=True)
+    if wy0 - max(foot_y, y_max) >= 0.60:
+        with mb.part("spandrel", "rule", wf.site.bid, side=wf.side):
+            wf.box("V4Trim", wu0, wu1, wy0 - 0.42, wy0 - 0.11, 0.006, 0.034, accent_col, skip_back=True)
+    return 1
+
+
+def _emit_sloped_street_storey(
+    wf: HK.WallFrame,
+    cfg: BuildingStyleConfig,
+    foot_y: float,
+    top_y: float,
+    under_overhang: bool = False,
+    is_modern_podium: bool = False,
+    slope_stats: dict[str, int] | None = None,
+) -> dict:
+    """Emit street-level storefronts using one of 3 reusable-stair-aware HK slope-handling methods.
+
+    Methods:
+      - 'stepped_plinth': Narrower bays, horizontal glass/fascia strictly above uphill end, stepped granite plinth.
+      - 'recessed_vestibule': Unified fascia datum, inward 0.72 m recessed doorway vestibule + 1-4 interior granite steps.
+      - 'split_level_cockloft': Lower-ground shops at local pavement + cockloft mezzanine + intermediate storeys on tall drops.
+    """
+    method = cfg.slope_method
+    mb = wf.mb
+    c = wf.site.palette.lin()
+    ground_col = HK.P.tint(c["ground"], 0.90) if is_modern_podium else c["ground"]
+    trim_col = c["trim"]
+    accent_col = c["accent"]
+    glass_col = rgb("#26323b") if is_modern_podium else rgb("#313d46")
+    shutter_col = rgb(HK.HK_SHUTTER_GREY)
+    stats = slope_stats if slope_stats is not None else new_slope_stats()
+    info = {"street_top": float(top_y), "canopy_top": None, "has_canopy": False, "n_shops": 0, "has_awning": False}
+
+    # Check whole-wall slope & stair presence via GroundFacts (cls == 7 included!)
+    wall_g = _sample_span_slope_ground(wf, 0.0, wf.L)
+
+    def _emit_plain_backing():
+        with mb.part("street wall", "rule", wf.site.bid, side=wf.side, w=round(wf.L, 2), h=round(top_y - foot_y, 2)) as sw_i:
+            wf.rect("V4Ground", 0.0, wf.L, foot_y, top_y, 0.0, ground_col)
+        return sw_i
+
+    if wf.role == "party_wall" or wf.L < 1.9:
+        _emit_plain_backing()
+        return info
+
+    # Resolve per-side storefront parameters (mode, density, start_frac, end_frac)
+    side_spec = resolve_side_storefront(cfg, wf.side)
+    smode = side_spec["mode"]
+    sdensity = float(side_spec["density"])
+    s_frac0 = float(side_spec["start_frac"])
+    s_frac1 = float(side_spec["end_frac"])
+    info["side_shop_area_m2"] = 0.0
+
+    # Explicit plain_wall (or 0% density): clean flat wall only — zero retail, zero forced retaining!
+    if smode == "plain_wall" or (smode in ("auto", "shopfront") and sdensity <= 0.01):
+        _emit_plain_backing()
+        return info
+
+    # Explicit ground-level windows mode: solid wall below + horizontal windows repeating up to top_y
+    if smode == "windows":
+        _emit_plain_backing()
+        usable_w = wf.L - 0.56
+        if usable_w >= 1.25:
+            nb_w = max(1, int(round(usable_w / max(2.6, cfg.bay_width_m))))
+            bw_w = usable_w / nb_w
+            row_step = max(2.75, cfg.floor_height)
+            for wi in range(nb_w):
+                wu0 = 0.28 + wi * bw_w
+                wu1 = wu0 + bw_w
+                wsg = _sample_span_slope_ground(wf, wu0, wu1)
+                row_y0 = max(foot_y + 0.85, wsg["y_max"] + 0.85)
+                while row_y0 + 0.60 <= top_y - 0.35:
+                    stats["ground_window_bays"] += _emit_ground_window_band(
+                        wf, wu0, wu1, foot_y, top_y, max(foot_y, row_y0 - 0.85), trim_col, glass_col, accent_col
+                    )
+                    row_y0 += row_step
+        return info
+
+    # Explicit retaining mode: dressed granite ashlar + clerestory vents (plus upper windows if tall drop!)
+    if smode == "retaining":
+        _emit_plain_backing()
+        if wf.L >= 1.6:
+            rb_top = min(top_y - 0.08, max(wall_g["y_max"] + 3.1, foot_y + 1.8))
+            rb_bot = max(foot_y + 0.02, wall_g["y_min"] - 0.35)
+            if rb_top - rb_bot >= 1.0:
+                _emit_granite_retaining_bay(wf, 0.14, wf.L - 0.14, rb_bot, rb_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+            if method == "split_level_cockloft" and top_y - rb_top >= 2.1:
+                nc, nr = _emit_intermediate_window_rows(wf, 0.28, wf.L - 0.28, rb_top + 0.08, top_y - 0.10, cfg.floor_height, trim_col, glass_col, accent_col, is_cockloft_only=False)
+                stats["cockloft_bays"] += nc
+                stats["lower_upper_window_bays"] += nr
+        return info
+
+    if smode == "auto" and not wall_g["is_street_or_stair"]:
+        sw_id = _emit_plain_backing()
+        if wall_g["drop"] > 1.2 and wf.L >= 2.2:
+            rb_top = min(top_y - 0.06, wall_g["y_max"] + 3.2)
+            rb_bot = max(foot_y + 0.02, wall_g["y_min"] - 0.35)
+            if rb_top - rb_bot >= 1.1:
+                _emit_granite_retaining_bay(wf, 0.14, wf.L - 0.14, rb_bot, rb_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+        return info
+
+    # Adaptive bay width on steep slopes (>10% grade -> narrower 2.5..2.8 m bays minimize step height!)
+    usable = wf.L - 0.56
+    if usable < 1.25:
+        _emit_plain_backing()
+        return info
+    if method == "stepped_plinth" and wall_g["grade"] > 0.10:
+        target_bw = 2.60
+    elif method == "split_level_cockloft" and wall_g["grade"] > 0.10:
+        target_bw = 2.95
+    else:
+        target_bw = max(2.90, min(4.20, cfg.bay_width_m))
+
+    pier = 0.28
+    nb = max(1, int(round((usable + pier) / (target_bw + pier))))
+    bw = (usable - pier * (nb - 1)) / nb
+    if bw < 1.55 and nb > 1:
+        nb = max(1, int(usable // 1.85))
+        bw = (usable - pier * (nb - 1)) / nb
+
+    # Sample each bay individually & filter storefront eligibility by [start_frac, end_frac] + density!
+    span_u0 = 0.28 + s_frac0 * usable
+    span_u1 = 0.28 + s_frac1 * usable
+    bays = []
+    for i in range(nb):
+        u0 = 0.28 + i * (bw + pier)
+        u1 = u0 + bw
+        mid_u = 0.5 * (u0 + u1)
+        sg = _sample_span_slope_ground(wf, u0, u1)
+        in_span = (span_u0 - 0.01 <= mid_u <= span_u1 + 0.01)
+        bays.append({"i": i, "u0": u0, "u1": u1, "sg": sg, "in_span": in_span, "allow_shop": False})
+    elig = [b for b in bays if b["in_span"]]
+    if elig and sdensity > 0.01:
+        n_keep = max(1, min(len(elig), int(round(len(elig) * sdensity))))
+        if n_keep >= len(elig):
+            for b in elig:
+                b["allow_shop"] = True
+        else:
+            # Spread selected storefront bays evenly across the active span
+            for k in range(n_keep):
+                pick = int(round(k * (len(elig) - 1) / max(1, n_keep - 1))) if n_keep > 1 else 0
+                elig[pick]["allow_shop"] = True
+
+    # Pre-plan recessed vestibule cutouts for Method 2 so we cut them out of the street wall backing cleanly!
+    cutouts: list[dict] = []
+    if method == "recessed_vestibule":
+        for b in bays:
+            if not b["allow_shop"]:
+                continue
+            sg = b["sg"]
+            u0, u1 = b["u0"], b["u1"]
+            bw_loc = u1 - u0
+            # Recessed vestibule fits sloped commercial street/landing bays (0.20 < drop <= 1.35)
+            can_vest = (
+                sg["is_street_or_stair"]
+                and sg["grade"] <= 0.28
+                and 0.20 < sg["drop"] <= 1.35
+                and (not (sg["has_stair"] and sg["drop"] > 0.65))
+                and bw_loc >= 2.35
+                and (top_y - (sg["y_max"] + 0.08)) >= 2.45
+            )
+            if can_vest:
+                vw = max(0.95, min(1.30, bw_loc * 0.38))
+                # Put vestibule on the uphill side (stay clear of acute building corners so two recesses never meet inside!)
+                if sg["y_a"] >= sg["y_b"]:
+                    vu0, vu1 = max(0.85, u0), max(0.85, u0) + vw
+                    shop_u0, shop_u1 = vu1 + 0.14, u1
+                else:
+                    vu1 = min(wf.L - 0.85, u1)
+                    vu0 = vu1 - vw
+                    shop_u0, shop_u1 = u0, vu0 - 0.14
+                v_bot = max(foot_y + 0.02, sg["y_min"] - 0.30)
+                v_top = min(top_y - 0.68, sg["y_max"] + 2.45)
+                v_plan = wf.span_plan(vu0 - 0.05, vu1 + 0.05, -0.78, 0.0)
+                v_clear = wf.world_clear.can_place(v_plan, v_bot, v_top, allow_tags=("street wall",))
+                if shop_u1 - shop_u0 >= 1.05 and v_top - sg["y_max"] >= 1.95 and v_clear:
+                    b["vest"] = (vu0, vu1, v_bot, v_top, shop_u0, shop_u1)
+                    cutouts.append({"u0": vu0, "u1": vu1, "y0": v_bot, "y1": v_top})
+                    wf.world_clear.add("door surround", v_plan, v_bot, v_top)
+
+    # Emit street wall backing quad (subdivided cleanly around any recessed vestibule cutouts -> 0 crossings!)
+    if not cutouts:
+        sw_id = _emit_plain_backing()
+    else:
+        ys = sorted({foot_y, top_y, *(y for c_op in cutouts for y in (c_op["y0"], c_op["y1"]))})
+        with mb.part("street wall", "rule", wf.site.bid, side=wf.side, w=round(wf.L, 2), h=round(top_y - foot_y, 2)) as sw_id:
+            for ya, yb in zip(ys, ys[1:]):
+                if yb - ya < 1e-4:
+                    continue
+                ym = 0.5 * (ya + yb)
+                row_ops = sorted((op for op in cutouts if op["y0"] < ym < op["y1"]), key=lambda q: q["u0"])
+                u = 0.0
+                for op in row_ops:
+                    if op["u0"] > u + 1e-4:
+                        wf.rect("V4Ground", u, op["u0"], ya, yb, 0.0, ground_col)
+                    u = op["u1"]
+                if wf.L > u + 1e-4:
+                    wf.rect("V4Ground", u, wf.L, ya, yb, 0.0, ground_col)
+
+    # Compute unified fascia datum spans for Method 2 (recessed_vestibule)
+    # Step unified datum by ~1.2 m only when cumulative drop exceeds 1.15 m
+    unified_datum: dict[int, float] = {}
+    if method == "recessed_vestibule":
+        run_max = bays[0]["sg"]["y_max"]
+        run_start = 0
+        for idx, b in enumerate(bays):
+            cur_max = b["sg"]["y_max"]
+            if abs(cur_max - run_max) > 1.15 and idx > run_start:
+                for k in range(run_start, idx):
+                    unified_datum[k] = run_max
+                run_start = idx
+                run_max = cur_max
+            else:
+                run_max = max(run_max, cur_max)
+        for k in range(run_start, len(bays)):
+            unified_datum[k] = run_max
+
+    want_awn = (cfg.shop_canopy_mode in ("awning", "mixed")) and (not under_overhang) and (not is_modern_podium)
+    bay_pier_bounds: list[tuple[float, float]] = []
+
+    for b in bays:
+        i, u0, u1, sg = b["i"], b["u0"], b["u1"], b["sg"]
+        y_min, y_mid, y_max, drop, grade, has_stair = sg["y_min"], sg["y_mid"], sg["y_max"], sg["drop"], sg["grade"], sg["has_stair"]
+        y_bot = max(foot_y + 0.02, y_min - 0.35)
+        fcol = rgb(HK.HK_FASCIA_TONES[int(HK.seeded(f"fcol:{wf.site.bid}:{wf.side}:{i}") * (len(HK.HK_FASCIA_TONES) - 0.01))])
+        is_shut = HK.seeded(f"shut:{wf.site.bid}:{wf.side}:{i}") < 0.22
+        sh_col = shutter_col if is_shut else None
+
+        # Bays outside [start_frac, end_frac] or filtered by density < 1.0 -> clean ground windows or solid wall
+        if not b["allow_shop"]:
+            if sg["grade"] > 0.22 or (has_stair and sg["drop"] > 0.45):
+                r_top = min(top_y - 0.08, max(y_max + 2.6, y_bot + 1.6))
+                _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+                bay_pier_bounds.append((y_bot, r_top))
+            elif top_y - y_max >= 2.8:
+                stats["ground_window_bays"] += _emit_ground_window_band(wf, u0, u1, foot_y, top_y, y_max, trim_col, glass_col, accent_col)
+                bay_pier_bounds.append((y_bot, y_max + 2.2))
+            else:
+                bay_pier_bounds.append((y_bot, y_bot))
+            continue
+
+        # ---------------- METHOD 1: Stepped Plinth & Horizontal Bays ----------------
+        if method == "stepped_plinth":
+            y_sill = y_max + 0.14
+            y_head = min(top_y - 0.68, y_sill + (3.05 if is_modern_podium else 2.45))
+            if (not sg["is_street_or_stair"]) or grade > 0.28 or (y_head - y_sill) < 1.55:
+                r_top = min(top_y - 0.08, max(y_max + 2.8, y_bot + 1.8))
+                _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+                bay_pier_bounds.append((y_bot, r_top))
+                continue
+            fy0 = y_head + 0.05
+            fy1 = min(top_y - 0.12, fy0 + 0.56)
+            has_fascia = (fy1 - fy0) >= 0.28
+            # Doors strictly forbidden on active cls==7 stair flights with drop > 0.40 m!
+            allow_door = (not has_stair) or (drop <= 0.35)
+            is_door = allow_door and cfg.narrow_stair_door and i == nb - 1 and nb >= 2 and (u1 - u0) <= 2.9 and HK.seeded(f"sdoor:{wf.site.bid}:{wf.side}") < 0.45
+            if is_door:
+                du0, du1 = u0 + 0.14, min(u1 - 0.14, u0 + 1.45)
+                door_bot = max(foot_y + 0.02, y_min - 0.30)
+                if y_sill - door_bot >= 0.06:
+                    with mb.within(sw_id), mb.part("street wall", "rule", wf.site.bid, side=wf.side, what="door_plinth"):
+                        wf.box("V4Ground", u0, u1, door_bot, y_sill - 0.004, 0.006, 0.048, HK.P.tint(trim_col, 0.72), skip_back=True)
+                HK._emit_stair_door(wf, sw_id, du0, du1, y_sill, y_max, y_head, trim_col, glass_col)
+                stats["door_bays"] += 1
+                if has_stair and drop > 0.40:
+                    stats["stair_riser_doors"] += 1
+                bay_pier_bounds.append((door_bot, y_head))
+            else:
+                _emit_flat_shop_bay_visual(
+                    wf, sw_id, u0, u1, y_bot, y_sill, y_head,
+                    fy0 if has_fascia else None, fy1 if has_fascia else None,
+                    glass_col, fcol, trim_col, sh_col,
+                    is_modern_pod=is_modern_podium, under_overhang=under_overhang,
+                    want_awning=(want_awn and (not has_stair or drop <= 0.35)), p_max=y_max,
+                )
+                stats["shopfront_bays"] += 1
+                info["n_shops"] += 1
+                info["side_shop_area_m2"] += max(0.0, (u1 - u0) * (y_head - y_sill))
+                if y_sill < y_max - 0.02:
+                    stats["buried_glazing_bays"] += 1
+                if y_bot > y_min + 0.02:
+                    stats["floating_shop_bays"] += 1
+                bay_pier_bounds.append((y_bot, fy1 if has_fascia else y_head))
+
+        # ---------------- METHOD 2: Recessed Entry Vestibule + Interior Steps ----------------
+        elif method == "recessed_vestibule":
+            if "vest" in b:
+                vu0, vu1, v_bot, v_top, shop_u0, shop_u1 = b["vest"]
+                _emit_recessed_vestibule_cutout(
+                    wf, vu0, vu1, v_bot, v_top,
+                    entry_lo=y_mid, entry_hi=y_max + 0.08,
+                    trim_col=trim_col, glass_col=glass_col,
+                )
+                stats["vestibule_bays"] += 1
+                stats["door_bays"] += 1
+                # Unified fascia over the whole bay (shop + vestibule)
+                datum_y = unified_datum.get(i, y_max)
+                y_sill = y_max + 0.14
+                y_head = min(top_y - 0.68, max(y_sill + 1.85, datum_y + 2.55))
+                fy0 = max(v_top, y_head) + 0.05
+                fy1 = min(top_y - 0.12, fy0 + 0.56)
+                has_fascia = (fy1 - fy0) >= 0.28
+                if shop_u1 - shop_u0 >= 0.95:
+                    _emit_flat_shop_bay_visual(
+                        wf, sw_id, shop_u0, shop_u1, y_bot, y_sill, y_head,
+                        None, None,
+                        glass_col, fcol, trim_col, sh_col,
+                        is_modern_pod=is_modern_podium, under_overhang=under_overhang,
+                        want_awning=False, p_max=y_max,
+                    )
+                    stats["shopfront_bays"] += 1
+                    info["n_shops"] += 1
+                    info["side_shop_area_m2"] += max(0.0, (shop_u1 - shop_u0) * (y_head - y_sill))
+                    if y_sill < y_max - 0.02:
+                        stats["buried_glazing_bays"] += 1
+                    if y_bot > y_min + 0.02:
+                        stats["floating_shop_bays"] += 1
+                if has_fascia:
+                    with mb.part("sign box", "rule", wf.site.bid, side=wf.side, artwork="shop name", w=round(u1 - u0, 2), h=round(fy1 - fy0, 2)) as sb_id:
+                        wf.box("V4Fascia", u0, u1, fy0, fy1, 0.006, 0.082, fcol, skip_back=True)
+                    wf.slots.append({
+                        "building": wf.site.bid, "side": f"{wf.site.bid}:{wf.side}", "kind": "shop name",
+                        "mount": "flat on the front", "corner": wf.at(u0 + 0.02, fy0 + 0.02, 0.098),
+                        "right": wf.u_vec, "normal": wf.n_vec,
+                        "w": float(u1 - u0 - 0.04), "h": float(fy1 - fy0 - 0.04),
+                        "pavement": float(y_max), "body": sb_id, "source": "rule",
+                    })
+                bay_pier_bounds.append((y_bot, fy1 if has_fascia else y_head))
+            else:
+                # Flat bay or steep stair flight: display-only shopfront or granite ashlar retaining wall
+                datum_y = unified_datum.get(i, y_max)
+                y_sill = y_max + 0.14
+                y_head = min(top_y - 0.68, max(y_sill + 1.85, datum_y + 2.55))
+                if (not sg["is_street_or_stair"]) or grade > 0.28 or (has_stair and drop > 0.75) or (y_head - y_sill) < 1.55:
+                    r_top = min(top_y - 0.08, max(y_max + 2.8, y_bot + 1.8))
+                    _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=True)
+                    stats["retaining_bays"] += 1
+                    bay_pier_bounds.append((y_bot, r_top))
+                else:
+                    fy0 = y_head + 0.05
+                    fy1 = min(top_y - 0.12, fy0 + 0.56)
+                    has_fascia = (fy1 - fy0) >= 0.28
+                    _emit_flat_shop_bay_visual(
+                        wf, sw_id, u0, u1, y_bot, y_sill, y_head,
+                        fy0 if has_fascia else None, fy1 if has_fascia else None,
+                        glass_col, fcol, trim_col, sh_col,
+                        is_modern_pod=is_modern_podium, under_overhang=under_overhang,
+                        want_awning=(want_awn and drop <= 0.35), p_max=y_max,
+                    )
+                    stats["shopfront_bays"] += 1
+                    info["n_shops"] += 1
+                    info["side_shop_area_m2"] += max(0.0, (u1 - u0) * (y_head - y_sill))
+                    if y_sill < y_max - 0.02:
+                        stats["buried_glazing_bays"] += 1
+                    if y_bot > y_min + 0.02:
+                        stats["floating_shop_bays"] += 1
+                    bay_pier_bounds.append((y_bot, fy1 if has_fascia else y_head))
+
+        # ---------------- METHOD 3: Split-Level Lower-Ground + Cockloft Mezzanine ----------------
+        else:
+            if (not sg["is_street_or_stair"]) or grade > 0.28:
+                r_top = min(top_y - 0.08, max(y_max + 3.1, y_bot + 1.8))
+                _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+                if top_y - r_top >= 2.1:
+                    nc, nr = _emit_intermediate_window_rows(wf, u0, u1, r_top + 0.08, top_y - 0.10, cfg.floor_height, trim_col, glass_col, accent_col, is_cockloft_only=False)
+                    stats["cockloft_bays"] += nc
+                    stats["lower_upper_window_bays"] += nr
+                bay_pier_bounds.append((y_bot, r_top))
+            elif has_stair and drop > 0.50:
+                # Active StairPavement flight: dressed granite retaining wall + clerestory vents behind risers,
+                # and fill tall residual hillside height above with horizontal residential/commercial windows!
+                r_top = min(top_y - 0.08, max(y_max + 2.55, y_bot + 1.8))
+                _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=True)
+                stats["retaining_bays"] += 1
+                if top_y - r_top >= 1.55:
+                    nc, nr = _emit_intermediate_window_rows(wf, u0, u1, r_top + 0.08, top_y - 0.10, cfg.floor_height, trim_col, glass_col, accent_col, is_cockloft_only=(top_y - r_top < 3.05))
+                    stats["cockloft_bays"] += nc
+                    stats["lower_upper_window_bays"] += nr
+                bay_pier_bounds.append((y_bot, r_top))
+            else:
+                y_sill = y_max + 0.12
+                y_head = min(top_y - 0.65, y_sill + (3.05 if is_modern_podium else 2.48))
+                if (y_head - y_sill) < 1.50:
+                    r_top = min(top_y - 0.08, max(y_max + 2.2, y_bot + 1.4))
+                    _emit_granite_retaining_bay(wf, u0, u1, y_bot, r_top, trim_col, add_vents=False)
+                    stats["retaining_bays"] += 1
+                    bay_pier_bounds.append((y_bot, r_top))
+                    continue
+                fy0 = y_head + 0.05
+                fy1 = min(top_y - 0.12, fy0 + 0.56)
+                has_fascia = (fy1 - fy0) >= 0.28
+                _emit_flat_shop_bay_visual(
+                    wf, sw_id, u0, u1, y_bot, y_sill, y_head,
+                    fy0 if has_fascia else None, fy1 if has_fascia else None,
+                    glass_col, fcol, trim_col, sh_col,
+                    is_modern_pod=is_modern_podium, under_overhang=under_overhang,
+                    want_awning=(want_awn and drop <= 0.45), p_max=y_max,
+                )
+                stats["shopfront_bays"] += 1
+                info["n_shops"] += 1
+                info["side_shop_area_m2"] += max(0.0, (u1 - u0) * (y_head - y_sill))
+                if y_sill < y_max - 0.02:
+                    stats["buried_glazing_bays"] += 1
+                if y_bot > y_min + 0.02:
+                    stats["floating_shop_bays"] += 1
+                f_top = fy1 if has_fascia else y_head
+                # Fill residual vertical headroom above shop fascia with cockloft mezzanine + extra split-level storeys!
+                rem = top_y - (f_top + 0.16)
+                if rem >= 1.35:
+                    nc, nr = _emit_intermediate_window_rows(
+                        wf, u0, u1, f_top + 0.12, top_y - 0.10,
+                        cfg.floor_height, trim_col, glass_col, accent_col,
+                        is_cockloft_only=(rem < 3.05),
+                    )
+                    stats["cockloft_bays"] += nc
+                    stats["lower_upper_window_bays"] += nr
+                bay_pier_bounds.append((y_bot, f_top))
+
+        # Vertical stepped shop pier between neighbouring bays
+        if i < len(bays) - 1 and len(bay_pier_bounds) >= 1 and b["allow_shop"]:
+            nu0 = bays[i + 1]["u0"]
+            pu0, pu1 = u1 + 0.03, nu0 - 0.03
+            if pu1 - pu0 >= 0.08:
+                py0 = max(foot_y + 0.02, min(y_bot, bays[i + 1]["sg"]["y_min"] - 0.35))
+                py1 = min(top_y - 0.08, max(bay_pier_bounds[-1][1], bays[i + 1]["sg"]["y_max"] + 2.6))
+                if py1 - py0 >= 0.40:
+                    with mb.part("shop pier", "rule", wf.site.bid, side=wf.side):
+                        wf.box("V4Trim", pu0, pu1, py0, py1, 0.006, 0.056, trim_col, skip_back=True)
+
+    return info
 
 
 def _emit_sheltered_street_storey(
@@ -1128,6 +2058,7 @@ def _emit_styled_wall(
     has_refuge: bool,
     want_title: bool,
     under_overhang: bool = False,
+    slope_stats: dict[str, int] | None = None,
 ) -> bool:
     site = wf.site
     y0, y1 = wf.y0, wf.y1
@@ -1136,7 +2067,17 @@ def _emit_styled_wall(
 
     if is_street:
         street_top = min(y1, max(y0 + 4.0, site.gmax + (5.8 if is_modern_pod else 4.2)))
-        if under_overhang:
+        sp_legacy = resolve_side_storefront(cfg, wf.side)
+        if cfg.slope_method != "legacy_flat" or sp_legacy["mode"] in ("plain_wall", "windows", "retaining") or sp_legacy["density"] <= 0.01:
+            street_info = _emit_sloped_street_storey(
+                wf, cfg,
+                foot_y=y0,
+                top_y=street_top,
+                under_overhang=under_overhang,
+                is_modern_podium=is_modern_pod,
+                slope_stats=slope_stats,
+            )
+        elif under_overhang:
             # Ground wall sheltered underneath an overhanging 騎樓 Tier 1: suppress protruding canopies & awnings
             street_info = _emit_sheltered_street_storey(
                 wf,
@@ -1408,6 +2349,7 @@ def build_building_from_2d(
         mb.floors[bid] = [(-1e9, min(tiers[0][1], site.gmax + 4.2), "street"), (tiers[-1][1] - 0.1, 1e9, "roof")]
     title_done = False
     upper_poly = ov_info["upper_poly"]
+    slope_stats = new_slope_stats()
 
     for idx, (ty0, ty1, tpoly) in enumerate(tiers):
         lower = tiers[idx - 1][2] if idx > 0 else None
@@ -1417,6 +2359,17 @@ def build_building_from_2d(
         is_podium = (len(tiers) >= 2 and idx == (1 if has_qilou else 0) and ty1 - ty0 >= 6.0 and idx < len(tiers) - 1)
         is_top_tier = (idx == len(tiers) - 1)
         roles = [HK.detect_wall_role(site, a, b, n, L, ty0, ty1) for a, b, n, L in edges]
+        # Promote unblocked walls facing GroundFacts cls==7 StairPavement flights to street_front!
+        if idx == 0 and not is_elevated_tower:
+            for ei, (a, b, n, L) in enumerate(edges):
+                if roles[ei] in ("party_wall", "lane_side") and _edge_faces_stair(site, a, b, n, L):
+                    mid_pt = Point((a + b) * 0.5 + n * 0.65)
+                    blocked = any(
+                        ob - 0.4 <= 0.5 * (ty0 + ty1) <= ot + 0.4 and op.buffer(0.45).contains(mid_pt)
+                        for _, ob, ot, op in site.neighbours
+                    )
+                    if not blocked:
+                        roles[ei] = "street_front"
         primary_ei = max((i for i, r in enumerate(roles) if r == "street_front" and edges[i][3] >= 4.0), key=lambda i: edges[i][3], default=-1)
         for ei, (a, b, n, L) in enumerate(edges):
             side = HK.side_name(n, site.bearing)
@@ -1437,6 +2390,7 @@ def build_building_from_2d(
                 has_refuge=(is_top_tier and (tiers[-1][1] - site.gmax) > 60.0),
                 want_title=want_t,
                 under_overhang=under_ov,
+                slope_stats=slope_stats,
             ):
                 title_done = True
             slots_out.extend(wf.slots)
@@ -1477,6 +2431,8 @@ def build_building_from_2d(
         "has_child_tower": has_child_tower,
         "tier_widths_m": [round(poly_inscribed_diam(tp)[2], 2) for _, _, tp in tiers],
         "top_y": round(float(top_y), 2),
+        "slope_method": cfg.slope_method,
+        "slope_stats": slope_stats,
     }
 
 
@@ -1606,21 +2562,29 @@ def run_showcase(block: str = "block_-7_-2", out_json: Path | None = None) -> li
     return results
 
 
-def run_block_verification(block: str = "block_-7_-2", out_json: Path | None = None) -> dict:
-    """Build ALL buildings in a block together in one shared Ledger & verify zero same-floor intersections, feasible thickness, and kerb-only columns."""
+def run_block_verification(
+    block: str = "block_-7_-2",
+    out_json: Path | None = None,
+    slope_method: str = "split_level_cockloft",
+    side_specs_by_bid: dict[str, dict] | None = None,
+) -> dict:
+    """Build ALL buildings in a block together in one shared Ledger & verify zero same-floor intersections, feasible thickness, kerb-only columns, and slope soundness."""
     man = B.placements.manifest(block)
     gf = GroundFacts()
     not_bldgs = set(json.loads((ROOT / "tools/source/city/not_buildings.json").read_text())["models"])
     rows = [r for r in man["buildings"] if r["id"] not in not_bldgs]
     all_fps = [HK.safe_geom(shape(r["footprint_geometry"]).buffer(0)) for r in rows]
     all_u = HK.safe_union(all_fps)
-    street_poly = HK.safe_geom(GF._street(all_u.buffer(8.0), (1, 2, 6)))
+    street_poly = HK.safe_geom(GF._street(all_u.buffer(8.0), (1, 2, 6, 7)))
     carriageway_poly = HK.safe_geom(GF._street(all_u.buffer(8.0), (1,)))
     footway_poly = HK.safe_geom(GF._street(all_u.buffer(8.0), (2,)))
     lane_poly = HK.safe_geom(GF._street(all_u.buffer(8.0), (6,)))
 
-    layout, summary = resolve_block_2d_layout(rows, gf, carriageway_poly, footway_poly, lane_poly)
-    print(f"=== Block Layout ({block}) ===")
+    layout, summary = resolve_block_2d_layout(
+        rows, gf, carriageway_poly, footway_poly, lane_poly,
+        slope_method=slope_method, side_specs_by_bid=side_specs_by_bid,
+    )
+    print(f"=== Block Layout ({block} | slope_method={slope_method} | sv_sides={len(side_specs_by_bid or {})}) ===")
     print(f"  Buildings: {summary['total_buildings']} | Stacked podium+tower pairs: {len(summary['stacked_pairs'])} | Clipped overlaps: {summary['clipped_overlaps']}")
     for pid, tid, frac in summary["stacked_pairs"]:
         print(f"    STACKED: {tid} on top of {pid} (containment={frac:.2f})")
@@ -1696,10 +2660,14 @@ def run_block_verification(block: str = "block_-7_-2", out_json: Path | None = N
             for i, j, _ in crossing[:12]
         ]
 
-    # Audit every placed column (confirm kerb-line placement & >= 2 columns per building!)
+    # Audit every placed column (confirm kerb-line placement & >= 2 columns per building!) & aggregate slope stats
     mid_ped_cols = 0
     single_col_buildings = [bid for bid, m in built_metas if m["qilou_cols"] == 1]
     total_cols = sum(m["qilou_cols"] for _, m in built_metas)
+    slope_totals = new_slope_stats()
+    for _, m in built_metas:
+        for k, v in m.get("slope_stats", {}).items():
+            slope_totals[k] = slope_totals.get(k, 0) + int(v)
     for bid in summary["auto_pillared"]:
         it = layout[bid]
         for re in it["ov_info"]["rim_edges"]:
@@ -1716,6 +2684,7 @@ def run_block_verification(block: str = "block_-7_-2", out_json: Path | None = N
         print(f"    CROSSING SAMPLE: {cross_details}")
     print(f"  Thin setback towers (<{MIN_TOWER_WIDTH_M}m): {len(thin_setback_towers)} {thin_setback_towers}")
     print(f"  Auto 騎樓 columns placed: {total_cols} (mid-pedestrian violations: {mid_ped_cols}, single-col violations: {len(single_col_buildings)} {single_col_buildings})")
+    print(f"  Slope stats ({slope_method}): {slope_totals}")
     report = {
         "block": block,
         **summary,
@@ -1730,6 +2699,7 @@ def run_block_verification(block: str = "block_-7_-2", out_json: Path | None = N
         "mid_ped_cols": mid_ped_cols,
         "single_col_buildings": single_col_buildings,
         "crossing_sample": cross_details,
+        "slope_stats": slope_totals,
     }
     if out_json:
         out_json.parent.mkdir(parents=True, exist_ok=True)
@@ -1743,6 +2713,9 @@ def main() -> int:
     ap.add_argument("--building", default=None)
     ap.add_argument("--footprint-json", type=Path, default=None, help="Optional GeoJSON polygon in world XZ coords")
     ap.add_argument("--preset", default="tong_lau_classic", choices=list(STYLE_PRESETS))
+    ap.add_argument("--slope-method", default="split_level_cockloft", choices=list(SLOPE_METHODS))
+    ap.add_argument("--side-specs", type=Path, default=None, help="Optional per-side storefront JSON keyed by building ID")
+    ap.add_argument("--use-sv-sides", action="store_true", help="Auto-load tools/source/city/parametric/side_storefronts_<block>.json")
     ap.add_argument("--config", type=Path, default=None)
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--showcase", action="store_true")
@@ -1752,13 +2725,30 @@ def main() -> int:
     a = ap.parse_args()
 
     if a.verify_block:
-        rep = run_block_verification(a.verify_block, a.verify_out)
+        sp_path = a.side_specs
+        if sp_path is None and a.use_sv_sides:
+            cand = ROOT / f"tools/source/city/parametric/side_storefronts_{a.verify_block}.json"
+            if cand.exists():
+                sp_path = cand
+        side_specs = load_block_side_specs(sp_path)
+        rep = run_block_verification(a.verify_block, a.verify_out, slope_method=a.slope_method, side_specs_by_bid=side_specs)
+        ss = rep.get("slope_stats", {})
+        slope_ok = (
+            a.slope_method == "legacy_flat"
+            or (
+                ss.get("buried_glazing_bays", 0) == 0
+                and ss.get("floating_shop_bays", 0) == 0
+                and ss.get("stair_riser_doors", 0) == 0
+                and ss.get("sidewalk_step_intrusions", 0) == 0
+            )
+        )
         ok = (
             rep["max_2d_overlap_m2"] <= 0.05
             and rep["crossing"] == 0
             and len(rep["thin_setback_towers"]) == 0
             and rep["mid_ped_cols"] == 0
             and len(rep["single_col_buildings"]) == 0
+            and slope_ok
         )
         return 0 if ok else 1
 
@@ -1789,6 +2779,7 @@ def main() -> int:
         raise SystemExit("Provide --showcase, --building BID, or --footprint-json PATH")
 
     cfg = load_style_config(a.preset, a.config)
+    cfg.slope_method = a.slope_method
     mb, site, slots, meta = build_building_from_2d(
         bid, fp, gf, street_poly, footway_poly, nbrs, cfg,
         carriageway_poly=carriageway_poly, lane_poly=lane_poly,

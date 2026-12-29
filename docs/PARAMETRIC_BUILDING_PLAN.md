@@ -357,3 +357,69 @@ Added `resolve_block_2d_layout()` and `--verify-block` in `build_from_2d_map.py`
    - **Zero vertical lines crossing windows:** Restricted `ribbed cladding` fins to solid blank walls only, guarded `drain pipe` with `alloc.free()`, and moved `hanging sign` onto solid corner piers (`alloc.free()`).
    - **Zero 1-column overhangs:** Added exact carriageway polygon check (`STUDIO.map.cw`) and pre-collected valid column positions requiring `>= 2` columns per pillared edge in both Python and JS (dropping `B33034165280` to a clean `0`-col cantilever while keeping `B33041`'s `2` kerb columns + zero-gap transfer beam).
    - **Clean `As built` view:** Split `slot` quads into separate WebGL buffers (`bMainSlots` / `bCtxSlots`) drawn only in `Artwork slots` mode. Verified visually across 7 headless Chrome screenshots (`JS errors: []`).
+
+### 12d. Stair-Pavement Reuse & 3 Slope-Handling Storefront Methods (2026-12-30)
+
+Directly reuses the repository's existing stair-pavement & ground system with **zero duplicated stair-pavement geometry**:
+- `assets/city/ground/<block>.glb` (built by `tools/city/build_csdi_roads.py::StairPavement` — `0.165 m` riser × `0.30 m` going, landings, retaining walls, railings), packed via `interactive_block_report.pack_land()`.
+- `GroundFacts` (`tools/city/ground_facts.py`) elevation + surface class rasters (**upgraded to `1.0 m` resolution in JS** so `cls == 7` stair flights vs `cls == 2` flat landings stay crisp).
+- Confirmed stair-pavement outlines from `tools/source/city/stairs/<block>.json` rendered in purple on the Studio 2D map.
+- Walls facing unblocked `cls == 7` stair flights are automatically promoted to `street_front`.
+
+Implemented 3 always-correct methods (plus `legacy_flat` baseline) in both `tools/city/prototypes/build_from_2d_map.py` and live-switchable block-wide in `tools/city/prototypes/hk_building_studio.py`:
+1. **`stepped_plinth` (階梯石基水平地舖):** Adaptive narrower bays (`2.6 m` on `> 10%` grade), horizontal glazing strictly above uphill edge (`y_max + 0.14`), solid granite stallriser plinth + cap ledge + stepped piers; display-window-only behind active `cls == 7` stair flights (`drop > 0.40 m`).
+2. **`recessed_vestibule` (內凹梯級門廊):** Unified horizontal fascia datum across spans; on `0.20–1.35 m` sloped commercial bays carves a watertight `0.72 m` inward recessed doorway vestibule (street wall cleanly subdivided, solid backing quad behind recess at `d = -0.726`) containing 1–4 interior granite steps (`0.165 m` riser × `0.28 m` tread matching `StairPavement`, zero sidewalk encroachment).
+3. **`split_level_cockloft` (分層低地舖加閣樓 — Default Recommended):** Eliminates giant blank downhill dam walls on steep Mid-Levels/Central plots by snapping lower-ground shopfronts to local pavement height, adding **cockloft mezzanine glazing (`閣樓`)** above fascias, and emitting horizontal intermediate split-level window rows whenever residual headroom `>= 3.05 m`; active `cls == 7` stair flights and embankments get dressed granite ashlar retaining walls + high clerestory vent louvres.
+
+#### Verified Full-Block Metrics (`check_parts.py` + Slope Soundness Gates)
+
+| Block | Slope Method | Tris | Parts | Cross | Dbl m² | Shops | Vestibules | Cocklofts | Split Flrs | Retaining | Buried | Floating | Stair Doors | Sidewalk Intrus. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `block_-1_3` (32 bldgs, 12 stairs) | `legacy_flat` | 210,463 | 8,693 | 0 | 0.000 | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| `block_-1_3` | `stepped_plinth` | 220,697 | 9,106 | 0 | 0.000 | 138 | 0 | 0 | 0 | 56 | 0 | 0 | 0 | 0 |
+| `block_-1_3` | `recessed_vestibule` | 222,741 | 9,094 | 0 | 0.000 | 114 | 40 | 0 | 0 | 64 | 0 | 0 | 0 | 0 |
+| `block_-1_3` | `split_level_cockloft` | 229,043 | 9,667 | 0 | 0.000 | 109 | 0 | 129 | 95 | 79 | 0 | 0 | 0 | 0 |
+| `block_-7_-2` (34 bldgs) | `legacy_flat` | 206,773 | 8,368 | 0 | 0.000 | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| `block_-7_-2` | `stepped_plinth` | 210,385 | 8,582 | 0 | 0.000 | 156 | 0 | 0 | 0 | 22 | 0 | 0 | 0 | 0 |
+| `block_-7_-2` | `recessed_vestibule` | 212,357 | 8,654 | 0 | 0.000 | 160 | 32 | 0 | 0 | 22 | 0 | 0 | 0 | 0 |
+| `block_-7_-2` | `split_level_cockloft` | 216,191 | 9,052 | 0 | 0.000 | 160 | 0 | 108 | 65 | 22 | 0 | 0 | 0 | 0 |
+
+Interactive deliverables (all zero-SV, Chrome-verified `JS errors: []`, `max_gap = 0.004 m`, `single_cols = []`):
+- `docs/HK_SLOPE_METHODS_COMPARE.html` (`1.38 MB` — 5 camera-matched 4-method visual comparisons)
+- `docs/HK_SLOPE_STUDIO_BLOCK_-1_3.html` (`1.38 MB` — steep hillside live Studio with purple StairPavement overlay)
+- `docs/HK_2D_BUILDING_STUDIO.html` (`1.23 MB` — refreshed `block_-7_-2` live Studio with slope-method switcher)
+
+### 12e. Per-Side Storefront Parameters (`N/E/S/W`) & Street View Inference (2026-12-30)
+
+In response to the real Street View takeaway (avoid forcing retail shopfronts on non-commercial sloping walls), added explicit per-side storefront controls to `BuildingStyleConfig`, `build_from_2d_map.py`, and the live WebGL2 Studio (`hk_building_studio.py`), plus a reusable Street View inference CLI (`tools/city/prototypes/infer_side_storefronts.py`):
+
+- **Per-side schema (`side_storefronts[N|E|S|W]`):**
+  - `mode`: `"auto" | "shopfront" | "windows" | "plain_wall" | "retaining"`
+  - `density`: `0.0 .. 1.0` (fraction of eligible bays filled as active shopfronts)
+  - `start_frac` / `end_frac`: `0.0 .. 0.95` / `0.05 .. 1.0` (span along wall edge where shopfronts may appear)
+  - `source`: provenance tag (`"rule" | "streetview" | "frontage" | "user"`)
+  - Readout: live computed `side_shop_area_m2` and `ground_window_bays`
+- **Multi-row `windows` mode fix:** On steep hillside plots where `stTop` spans more than one floor, `windows` mode now repeats horizontal window rows stepped at `max(2.75 m, floor_height)` from `max(foot_y + 0.85, y_max + 0.85)` up to `top_y - 0.35` in both Python and JS (preventing blank plaster upper bands while keeping zero buried glazing).
+- **Tracked numeric-only specs (zero Street View bytes):**
+  - `tools/source/city/parametric/side_storefronts_block_1_3.json` (5 buildings — SoHo Peel St / Graham St)
+  - `tools/source/city/parametric/side_storefronts_block_-10_-1.json` (3 buildings — SYP Centre St / Second St)
+  - `tools/source/city/parametric/side_storefronts_block_-1_3.json` (5 buildings — Mid-Levels steep hillside & stair lanes)
+  - `tools/source/city/parametric/side_storefronts_block_-7_-2.json` (29 buildings — auto-inferred from `tools/source/city/frontage/block_-7_-2.json`)
+- **CLI flags:** `--side-specs PATH` and `--use-sv-sides` on `build_from_2d_map.py`.
+- **Interactive Studio controls (`hk_building_studio.py`):** Block-wide **`SV Side Specs: ON / OFF`** toggle (`setUseSvSides`) + right-sidebar **`Per-Side Storefronts (N / E / S / W)`** panel (`setSideStorefront`) with side tabs, mode selector, density / pos start / pos end sliders, live `Shop area m²` readout, and `Reset side to Auto`.
+
+#### Verified Full-Block `--use-sv-sides` Metrics (`split_level_cockloft`, `check_parts.py` + Slope Gates)
+
+| Block | Tris | Parts | Cross | Dbl m² | Shops | Cocklofts | Split Flrs | Ground Wins | Retaining | Buried | Floating | Stair Doors | Sidewalk Intrus. |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `block_1_3` (5 sv specs) | 206,357 | 8,884 | **0** | **0.000** | 136 | 149 | 88 | 3 | 59 | **0** | **0** | **0** | **0** |
+| `block_-10_-1` (3 sv specs, 4 kerb cols) | 252,027 | 10,901 | **0** | **0.000** | 146 | 163 | 159 | 32 | 89 | **0** | **0** | **0** | **0** |
+| `block_-1_3` (5 sv specs) | 226,225 | 9,450 | **0** | **0.000** | 80 | 88 | 48 | 77 | 68 | **0** | **0** | **0** | **0** |
+| `block_-7_-2` (29 frontage specs, 4 kerb cols) | 206,401 | 8,289 | **0** | **0.000** | 54 | 33 | 39 | 0 | 22 | **0** | **0** | **0** | **0** |
+
+Updated interactive deliverables (zero SV bytes embedded; Chrome-verified `37 imgs | broken=0 | page_errs=[] | JS errors: []`):
+- `docs/HK_SLOPE_METHODS_COMPARE.html` (`1.72 MB` — 5 real commercial sloping shopfront rows + Before/After SV Per-Side Inference section + Studio panel preview)
+- `docs/HK_SLOPE_STUDIO_BLOCK_1_3.html` (`1.74 MB`)
+- `docs/HK_SLOPE_STUDIO_BLOCK_-10_-1.html` (`1.41 MB`)
+- `docs/HK_SLOPE_STUDIO_BLOCK_-1_3.html` (`1.39 MB`)
+- `docs/HK_2D_BUILDING_STUDIO.html` (`1.25 MB`)

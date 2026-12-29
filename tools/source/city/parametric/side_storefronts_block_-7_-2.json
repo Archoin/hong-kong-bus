@@ -1,0 +1,506 @@
+{
+ "block": "block_-7_-2",
+ "schema_version": 1,
+ "source": "inferred from tools/source/city/frontage/block_-7_-2.json",
+ "buildings": {
+  "B329551645701063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.18,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329671645501063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329731644901063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329771644501063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 0.75,
+    "source": "frontage_census"
+   }
+  },
+  "B329821646801063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329881642902063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329891646001063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329891649402063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 0.88,
+    "start_frac": 0.01,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329921645701063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B329961645401063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330001645101063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330031644801063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 0.89,
+    "start_frac": 0.02,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330101644201063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330141643901063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330201643301063C0": {
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330241643001063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330271652902063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 0.91,
+    "start_frac": 0.01,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.02,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "shopfront",
+    "density": 0.89,
+    "start_frac": 0.17,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330281642701063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 0.89,
+    "start_frac": 0.02,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330341642101063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 0.88,
+    "start_frac": 0.02,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330341652801063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330351649402063C0": {
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330381653201063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330411641501063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "W": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330441652701063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330471653101063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.03,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330491648202063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330531652601063C0": {
+   "N": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.04,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330551650302063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "S": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  },
+  "B330571653001063C0": {
+   "E": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   },
+   "N": {
+    "mode": "shopfront",
+    "density": 0.89,
+    "start_frac": 0.02,
+    "end_frac": 1.0,
+    "source": "frontage_census"
+   }
+  }
+ }
+}

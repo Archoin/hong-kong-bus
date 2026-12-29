@@ -1,0 +1,66 @@
+{
+ "block": "block_1_3",
+ "schema_version": 1,
+ "source": "visually inferred from local gitignored Street View car panoramas (BSnh4OlGYLjAJ6mBjzNJFg, sEY9O0bGaMIO_mFDhDSCWA, MZiAuV_nkZ2DaZ0CeBjs9A)",
+ "buildings": {
+  "B337751596401063C0": {
+   "W": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B337621597401063C0": {
+   "E": {
+    "mode": "shopfront",
+    "density": 1.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B337541597001063C0": {
+   "E": {
+    "mode": "shopfront",
+    "density": 0.9,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B337841594201063C0": {
+   "W": {
+    "mode": "shopfront",
+    "density": 0.85,
+    "start_frac": 0.0,
+    "end_frac": 0.92,
+    "source": "streetview"
+   },
+   "N": {
+    "mode": "plain_wall",
+    "density": 0.0,
+    "start_frac": 0.0,
+    "end_frac": 1.0,
+    "source": "streetview"
+   }
+  },
+  "B338081599802063C0": {
+   "W": {
+    "mode": "shopfront",
+    "density": 0.8,
+    "start_frac": 0.0,
+    "end_frac": 0.9,
+    "source": "streetview"
+   }
+  }
+ }
+}
