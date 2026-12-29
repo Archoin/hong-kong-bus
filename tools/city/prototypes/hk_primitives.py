@@ -306,6 +306,7 @@ class LegalSite:
     ac_pref: str  # "condenser" (primary ~75%) or "window_ac" (older tong lau ~25%)
     owner_rates: dict[str, float]
     is_landmark: bool = False
+    neighbour_bands: list[tuple[str, list]] = field(default_factory=list)
 
 
 def has_verified_podium_support(
@@ -475,6 +476,7 @@ def build_legal_site(
         ac_pref=ac_pref,
         owner_rates=owner_rates,
         is_landmark=is_landmark,
+        neighbour_bands=list(neighbour_bands) if neighbour_bands else [],
     )
 
 
@@ -643,19 +645,37 @@ class WallFrame:
                 d = min(d, 0.25)
         return max(0.0, d)
 
-    def opening_is_clear(self, u0: float, u1: float, y0: float, y1: float) -> bool:
-        """True if NO neighbour or other tier of this building blocks this window opening."""
-        if u0 < 0.22 or u1 > self.L - 0.22 or (u1 - u0) < 0.45 or (y1 - y0) < 0.50:
+    def _neighbour_polys_at(self, y0: float, y1: float, pad_top: float = 0.15) -> list[object]:
+        """Return neighbour footprint polygons that actually exist in vertical span [y0, y1]."""
+        if self.site.neighbour_bands:
+            out = []
+            for oid, bands in self.site.neighbour_bands:
+                if oid == self.site.bid:
+                    continue
+                for by0, by1, bpoly in bands:
+                    if bpoly is not None and not bpoly.is_empty and y0 < by1 + pad_top and y1 > by0 - 0.15:
+                        out.append(bpoly)
+            return out
+        return [opoly for _, obase, otop, opoly in self.site.neighbours if y0 < otop + pad_top and y1 > obase - 0.15]
+
+    def opening_is_clear(self, u0: float, u1: float, y0: float, y1: float, use_band_only: bool = False) -> bool:
+        """True if NO neighbour (including its roof parapet+coping) or other tier blocks this opening."""
+        edge_pad = 0.28 if self.L < 2.6 else 0.22
+        if u0 < edge_pad or u1 > self.L - edge_pad or (u1 - u0) < 0.45 or (y1 - y0) < 0.50:
             return False
         # Sample 5 points across opening at d = 0.15, 0.35, 0.65 m with small polygon buffer
         us = np.linspace(u0 + 0.05, u1 - 0.05, 5)
         pts = [Point(self.at(float(u), 0.0, d)[[0, 2]]) for u in us for d in (0.15, 0.35, 0.65)]
-        for oid, obase, otop, opoly in self.site.neighbours:
-            if y0 < otop + 0.15 and y1 > obase - 0.15:
-                obuf = opoly.buffer(0.12)
-                for pt in pts:
-                    if obuf.contains(pt):
-                        return False
+        nbr_polys = (
+            self._neighbour_polys_at(y0, y1, pad_top=0.15)
+            if use_band_only
+            else [opoly for _, obase, otop, opoly in self.site.neighbours if y0 < otop + 1.25 and y1 > obase - 0.15]
+        )
+        for opoly in nbr_polys:
+            obuf = opoly.buffer(0.12)
+            for pt in pts:
+                if obuf.contains(pt):
+                    return False
         for ty0, ty1, tpoly in self.tier_polys:
             if y0 < ty1 - 0.05 and y1 > ty0 + 0.05:
                 tbuf = tpoly.buffer(0.08)
@@ -671,33 +691,46 @@ class WallFrame:
         return True
 
     def clear_front_distance(self, u0: float, u1: float, y0: float, y1: float, max_check: float = 3.5) -> float:
-        """Minimum horizontal clear distance in front of [u0, u1] x [y0, y1] (for BayWindow / Balcony checks)."""
+        """Minimum horizontal clear distance DIRECTLY in front of [u0, u1] x [y0, y1].
+
+        Ignores sideways adjacent row houses touching left/right corners — only tests geometry
+        that intersects the forward extrusion box span_plan(u0 + 0.12, u1 - 0.12, 0.15, max_check).
+        """
         best = max_check
-        line = LineString([self.at(u0, 0.0, 0.05)[[0, 2]], self.at(u1, 0.0, 0.05)[[0, 2]]])
-        for oid, obase, otop, opoly in self.site.neighbours:
-            if y0 < otop + 0.2 and y1 > obase - 0.2:
+        in_u0 = u0 + 0.12 if (u1 - u0) > 0.36 else u0
+        in_u1 = u1 - 0.12 if (u1 - u0) > 0.36 else u1
+        probe = self.span_plan(in_u0, in_u1, 0.15, max_check)
+        line = LineString([self.at(in_u0, 0.0, 0.05)[[0, 2]], self.at(in_u1, 0.0, 0.05)[[0, 2]]])
+        for opoly in self._neighbour_polys_at(y0, y1):
+            if probe.intersects(opoly):
                 best = min(best, float(line.distance(opoly)))
         for ty0, ty1, tpoly in self.tier_polys:
             if y0 < ty1 - 0.05 and y1 > ty0 + 0.05:
-                probe = self.span_plan(u0, u1, 0.10, max_check)
                 if probe.intersects(tpoly):
                     best = min(best, float(line.distance(tpoly)))
         return best
 
     def classify_span_pavement(self, u0: float, u1: float) -> tuple[float, float, int]:
-        """(pave_min, pave_max, dominant_cls) sampled just outside the wall along [u0, u1]."""
+        """(pave_min, pave_max, dominant_cls) sampled in front of the wall (probing past aprons/arcades)."""
         us = np.linspace(u0 + 0.1, max(u0 + 0.1, u1 - 0.1), max(3, int((u1 - u0) / 0.8) + 1))
         hs, cls_counts = [], Counter()
         for u in us:
-            p = self.at(float(u), 0.0, 0.45)
-            hs.append(ground_h(self.site.gf, float(p[0]), float(p[2]), self.site.gmin))
-            cls_counts[ground_cls(self.site.gf, float(p[0]), float(p[2]))] += 1
+            p0 = self.at(float(u), 0.0, 0.45)
+            hs.append(ground_h(self.site.gf, float(p0[0]), float(p0[2]), self.site.gmin))
+            got = 0
+            for d_probe in (0.45, 1.35, 2.45):
+                pp = self.at(float(u), 0.0, d_probe)
+                c = ground_cls(self.site.gf, float(pp[0]), float(pp[2]))
+                if c in (1, 2, 6):
+                    got = c
+                    break
+            cls_counts[got] += 1
         return float(min(hs)), float(max(hs)), int(cls_counts.most_common(1)[0][0])
 
 
 def detect_wall_role(site: LegalSite, a: np.ndarray, b: np.ndarray, n: np.ndarray, L: float, y0: float, y1: float) -> str:
     """Classify wall geometrically as street_front, corner_return, lane_side, or party_wall."""
-    if L < 1.6:
+    if L < 1.30:
         return "party_wall"
     mid = (a + b) * 0.5
     # Sample 5 horizontal x 3 vertical points so a low neighbour beside a tall tower NEVER blanks the whole tower wall
@@ -725,10 +758,11 @@ def detect_wall_role(site: LegalSite, a: np.ndarray, b: np.ndarray, n: np.ndarra
     c_near = ground_cls(site.gf, float(p_near[0]), float(p_near[1]))
     c_far = ground_cls(site.gf, float(p_far[0]), float(p_far[1]))
     if c_near == 1 or c_far == 1:
-        return "street_front" if L >= 4.0 else "corner_return"
+        return "street_front" if L >= 3.2 else "corner_return"
     if c_near in (2, 6) or c_far in (2, 6):
         return "lane_side" if (c_near == 6 or c_far == 6 or L < 5.0) else "corner_return"
-    return "lane_side" if L >= 3.2 else "party_wall"
+    # Unblocked open-air walls (e.g. elevated tower facets above podiums) are NEVER party_wall!
+    return "lane_side" if L >= 4.5 else "corner_return"
 
 
 def is_concave_corner(edges: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]], idx: int) -> tuple[bool, bool]:
@@ -1234,12 +1268,16 @@ def emit_street_storey(
     has_canopy: bool = True,
     add_arcade: bool = False,
     arcade_depth: float = 1.8,
+    is_modern_podium: bool = False,
+    skip_backing_below: float | None = None,
+    has_lower_plinth_on_wall: bool = False,
 ) -> dict:
     """Construct complete street-level storey with real Shopfront / StairDoor / VehicleOpening / ConcreteCanopy / CanvasAwning / Arcade.
 
     Generated purely in the wall's own [0, L] frame:
       - Solid straight wall down to foot_y (never floats on steep hillsides).
-      - Shopfront glazing, mullions, shutters, kickplate, and architectural fascia.
+      - Shopfront glazing, mullions, shutters, kickplate, cockloft mezzanine glazing, and architectural fascia.
+      - Modern commercial podium mode (is_modern_podium=True) for wide podiums >= 350 m2 (e.g. Soho 189).
       - Exports exact artwork coordinates in wf.slots (rendered as TodoMark slot geometry).
     """
     mb = wf.mb
@@ -1247,80 +1285,119 @@ def emit_street_storey(
     ground_col = c["ground"]
     trim_col = c["trim"]
     fascia_col = c["fascia"]
-    glass_col = rgb("#313d46")
+    glass_col = rgb("#26323b") if is_modern_podium else rgb("#313d46")
     shutter_col = rgb(HK_SHUTTER_GREY)
     info = {"street_top": float(top_y), "canopy_top": None, "has_canopy": False, "n_shops": 0, "has_awning": False}
 
-    # Always build solid ground wall envelope down to foot_y first (watertight backing)
-    with mb.part("street wall", "rule", wf.site.bid, side=wf.side, w=round(wf.L, 2), h=round(top_y - foot_y, 2)) as sw_id:
-        wf.rect("V4Ground", 0.0, wf.L, foot_y, top_y, 0.0, ground_col)
+    # Always build solid ground wall envelope (clipped cleanly above skip_backing_below when upper tier extends down!)
+    back_y0 = float(skip_backing_below) if (skip_backing_below is not None and skip_backing_below > foot_y) else float(foot_y)
+    if top_y - back_y0 > 0.05:
+        with mb.part("street wall", "rule", wf.site.bid, side=wf.side, w=round(wf.L, 2), h=round(top_y - back_y0, 2)) as sw_id:
+            wf.rect("V4Ground", 0.0, wf.L, back_y0, top_y, 0.0, P.tint(ground_col, 0.90) if is_modern_podium else ground_col)
+    else:
+        sw_id = mb.new("street wall", wf.site.bid, "rule", side=wf.side)
 
-    if wf.role == "party_wall" or wf.L < 2.2:
+    if wf.role == "party_wall" or wf.L < 1.9:
         return info
 
     # Only place shops/doors on stretches fronting street/footway/lane with manageable slope
     pmin, pmax, dcls = wf.classify_span_pavement(0.0, wf.L)
     if dcls not in (1, 2, 6):
         return info
+
+    # If this tier-0 wall is merely a low uphill basement plinth (< 2.25 m above pavement), leave it solid masonry
+    if has_lower_plinth_on_wall and (top_y - pmax) < 2.25:
+        return info
+
+    # Modern wide commercial podium street grammar (continuous dark glazing, acoustic louvres, ribbed/grooved cladding, thin canopy)
+    if is_modern_podium:
+        return _emit_modern_podium_street(wf, sw_id, foot_y, top_y, pmin, pmax, dcls, trim_col, glass_col, ground_col)
+
     if wf.role == "lane_side" and ((not is_commercial) or (wf.L >= 4.2 and seeded(f"laneg:{wf.site.bid}:{wf.side}") < 0.32)):
         # Lane side: occasional vehicle/loading shutter (common in HK blocks)
         u0 = max(0.4, wf.L * 0.5 - 1.4)
         u1 = min(wf.L - 0.4, u0 + 2.8)
         lpmin, lpmax, _ = wf.classify_span_pavement(u0, u1)
-        if lpmax - lpmin < 1.2 and top_y > lpmax + 2.6 and (u1 - u0) >= 2.0 and wf.opening_is_clear(u0, u1, lpmax + 0.40, lpmax + 2.35) and wf.clear_front_distance(u0, u1, lpmax + 0.40, lpmax + 2.35, 4.0) >= 3.6:
+        if lpmax - lpmin < 1.2 and top_y > lpmax + 2.6 and (u1 - u0) >= 2.0 and wf.opening_is_clear(u0, u1, lpmax + 0.40, lpmax + 2.35, use_band_only=True) and wf.clear_front_distance(u0, u1, lpmax + 0.40, lpmax + 2.35, 4.2) >= 3.8:
             _emit_vehicle_opening(wf, sw_id, u0, u1, lpmin - 0.20, lpmax, lpmax + 2.45, shutter_col)
             wf.alloc.reserve(u0, u1, lpmin - 0.20, lpmax + 2.45, 0.0, 0.06, "garage")
         return info
 
-    # Partition [0.30, L - 0.30] into bays with 0.32 m piers between them
+    # Partition [0.30, L - 0.30] into bays:
+    # For narrow commercial HK tong lau (4.0..7.0 m), split ~65% into 1 shopfront bay + 1 narrow stair-lobby door (1.05..1.25 m)
     usable = wf.L - 0.60
-    if usable < 1.5:
+    if usable < 1.3:
         return info
-    n_bays = max(1, int(round(usable / max(2.8, bay_width))))
     pier = 0.32
-    bw = (usable - pier * (n_bays - 1)) / n_bays
-    if bw < 1.4:
-        n_bays = 1
-        bw = usable
+    bay_specs: list[tuple[float, float, str]] = []  # (u0, u1, "shop" | "stair" | "veh" | "door")
+    if is_commercial and wf.role == "street_front" and 4.0 <= wf.L <= 7.0 and seeded(f"tdoor:{wf.site.bid}:{wf.side}") < 0.65:
+        door_w = 1.05 + 0.20 * seeded(f"tdoorw:{wf.site.bid}:{wf.side}")
+        shop_w = usable - pier - door_w
+        if shop_w >= 2.0:
+            if seeded(f"tdoorl:{wf.site.bid}:{wf.side}") < 0.5:
+                bay_specs = [(0.30, 0.30 + door_w, "stair"), (0.30 + door_w + pier, wf.L - 0.30, "shop")]
+            else:
+                bay_specs = [(0.30, 0.30 + shop_w, "shop"), (0.30 + shop_w + pier, wf.L - 0.30, "stair")]
+    if not bay_specs:
+        n_bays = max(1, int(round(usable / max(2.8, bay_width))))
+        bw = (usable - pier * (n_bays - 1)) / n_bays
+        if bw < 1.4:
+            n_bays = 1
+            bw = usable
+        for i in range(n_bays):
+            u0 = 0.30 + i * (bw + pier)
+            u1 = u0 + bw
+            if is_commercial and i == n_bays - 1 and n_bays >= 2 and seeded(f"stair:{wf.site.bid}:{wf.side}") < 0.55 and bw >= 1.6:
+                bay_specs.append((u0, u1, "stair"))
+            elif not is_commercial and seeded(f"veh:{wf.site.bid}:{wf.side}:{i}") < 0.38:
+                bay_specs.append((u0, u1, "veh"))
+            elif is_commercial:
+                bay_specs.append((u0, u1, "shop"))
+            else:
+                bay_specs.append((u0, u1, "door"))
 
     # Decide concrete canopy vs cloth shop awnings for street fronts (authentic HK mix)
-    use_concrete_canopy = bool(has_canopy and wf.role == "street_front" and seeded(f"canopy:{wf.site.bid}:{wf.side}") < 0.52)
+    use_concrete_canopy = bool(has_canopy and wf.role == "street_front" and seeded(f"canopy:{wf.site.bid}:{wf.side}") < 0.45)
 
-    # Level shopfront head datum across the whole wall (prevents window_jump on sloped HK streets!)
-    wall_pmax = max(wf.classify_span_pavement(0.30 + i * (bw + pier), 0.30 + i * (bw + pier) + bw)[1] for i in range(n_bays))
-    wall_open_top = min(top_y - 0.92, wall_pmax + 2.65)
+    # Level shopfront head datum across the whole wall (gracefully fits tight hillside tier-0 ceilings 2.25..3.6 m!)
+    wall_pmax = max(wf.classify_span_pavement(u0, u1)[1] for u0, u1, _ in bay_specs)
+    head_pad = 0.48 if (top_y - wall_pmax) < 3.6 else 0.92
+    wall_open_top = min(top_y - head_pad, wall_pmax + 2.65)
     canopy_spans: list[tuple[float, float, float]] = []
     awning_candidates: list[tuple[float, float, float, float]] = []
-    for i in range(n_bays):
-        u0 = 0.30 + i * (bw + pier)
-        u1 = u0 + bw
+    mezz_spans: list[tuple[float, float, float, float]] = []
+    for i, (u0, u1, btype) in enumerate(bay_specs):
         lpmin, lpmax, bcls = wf.classify_span_pavement(u0, u1)
         if bcls not in (1, 2, 6) or (lpmax - lpmin) > 1.35:
             continue
         bay_floor = lpmin - 0.20  # grounded cleanly below lowest pavement
-        open_top = wall_open_top if (wall_open_top - lpmax >= 1.85 and wall_open_top - lpmax <= 4.1) else min(top_y - 0.92, lpmax + 2.65)
+        local_head_pad = 0.48 if (top_y - lpmax) < 3.6 else 0.92
+        open_top = wall_open_top if (wall_open_top - lpmax >= 1.85 and wall_open_top - lpmax <= 4.1) else min(top_y - local_head_pad, lpmax + 2.65)
         if open_top - lpmax < 1.85:
             # Steep hillside or very low headroom -> solid plinth wall (never broken/buried!)
             continue
-        # Ensure bay front is not occluded by a protruding neighbour or L-wing (prevents self_shop rough/across)
-        if not wf.opening_is_clear(u0, u1, lpmax + 0.40, open_top - 0.10) or wf.clear_front_distance(u0, u1, lpmax + 0.40, open_top - 0.10, 4.0) < 3.6:
+        # Ensure bay front is not occluded directly in front (ignores sideways row houses!)
+        if not wf.opening_is_clear(u0, u1, lpmax + 0.40, open_top - 0.10, use_band_only=True) or wf.clear_front_distance(u0, u1, lpmax + 0.40, open_top - 0.10, 3.2) < 2.2:
             continue
-        fascia_y0 = open_top + 0.06
-        fascia_y1 = min(top_y - 0.38, fascia_y0 + 0.62)
-        has_fascia = (fascia_y1 - fascia_y0) >= 0.36
+        fascia_y0 = open_top + 0.05
+        fascia_y1 = min(top_y - 0.10, fascia_y0 + 0.60) if (top_y - lpmax) < 3.6 else min(top_y - 0.36, fascia_y0 + 0.62)
+        has_fascia = (fascia_y1 - fascia_y0) >= 0.32
 
-        # Decide bay semantic type: one tenement StairDoor, occasional VehicleOpening, rest Shopfronts
-        if is_commercial and i == n_bays - 1 and n_bays >= 2 and seeded(f"stair:{wf.site.bid}:{wf.side}") < 0.55 and bw >= 1.6:
+        if btype == "stair":
             # Narrow residential stair lobby door
-            du0, du1 = u0 + 0.15, min(u1 - 0.15, u0 + 1.85)
+            du0, du1 = (u0, u1) if (u1 - u0) <= 1.45 else (u0 + 0.15, min(u1 - 0.15, u0 + 1.85))
             _emit_stair_door(wf, sw_id, du0, du1, bay_floor, lpmax, open_top, trim_col, glass_col)
             wf.alloc.reserve(du0, du1, bay_floor, open_top, 0.0, 0.08, "door")
-        elif not is_commercial and seeded(f"veh:{wf.site.bid}:{wf.side}:{i}") < 0.38:
+        elif btype == "veh":
             _emit_vehicle_opening(wf, sw_id, u0, u1, bay_floor, lpmax, open_top, shutter_col)
             wf.alloc.reserve(u0, u1, bay_floor, open_top, 0.0, 0.06, "garage")
-        elif is_commercial:
+        elif btype == "shop":
             is_shutter = seeded(f"shut:{wf.site.bid}:{wf.side}:{i}") < 0.22
             fcol = rgb(HK_FASCIA_TONES[int(seeded(f"fcol:{wf.site.bid}:{wf.side}:{i}") * (len(HK_FASCIA_TONES) - 0.01))])
+            # Never emit a shopfront bay that physically intersects a preserved surveyed column
+            col_check_y1 = fascia_y1 if has_fascia else open_top
+            if not wf.world_clear.can_place(wf.span_plan(u0, u1, 0.0, 0.10), lpmax + 0.05, col_check_y1, allow_tags=("hang_ignore",)):
+                continue
             _emit_shopfront_bay(
                 wf, sw_id, u0, u1, bay_floor, lpmax, open_top,
                 fascia_y0 if has_fascia else None, fascia_y1 if has_fascia else None,
@@ -1330,19 +1407,38 @@ def emit_street_storey(
             info["n_shops"] += 1
             if has_fascia:
                 canopy_spans.append((u0, u1, fascia_y1))
-            if (not use_concrete_canopy) and (open_top - lpmax) >= 2.25 and seeded(f"shawn:{wf.site.bid}:{wf.side}:{i}") < 0.72:
+                # Cockloft / mezzanine glazed transom (閣樓) when tall ground storey leaves >= 1.55 m above fascia
+                # Only emit when NO concrete canopy slices across [fascia_y1+0.08, fascia_y1+0.28]
+                if (not use_concrete_canopy) and (top_y - fascia_y1) >= 1.55:
+                    mezz_spans.append((u0, u1, fascia_y1 + 0.14, top_y - 0.25))
+            if (not use_concrete_canopy) and (open_top - lpmax) >= 2.15 and seeded(f"shawn:{wf.site.bid}:{wf.side}:{i}") < 0.80:
                 awning_candidates.append((u0, u1, lpmax, open_top))
         else:
             _emit_stair_door(wf, sw_id, u0 + 0.2, min(u1 - 0.2, u0 + 2.2), bay_floor, lpmax, open_top, trim_col, glass_col)
             wf.alloc.reserve(u0 + 0.2, min(u1 - 0.2, u0 + 2.2), bay_floor, open_top, 0.0, 0.08, "door")
 
         # Shop pier flush between bays (protrudes +0.05 m, strictly clear of glazing & fascia!)
-        if i < n_bays - 1:
-            pu0, pu1 = u1 + 0.03, u1 + pier - 0.03
+        if i < len(bay_specs) - 1:
+            nu0 = bay_specs[i + 1][0]
+            pu0, pu1 = u1 + 0.03, nu0 - 0.03
             if pu1 - pu0 >= 0.10:
                 with mb.part("shop pier", "rule", wf.site.bid, side=wf.side):
                     wf.box("V4Trim", pu0, pu1, bay_floor, (fascia_y1 if has_fascia else open_top), 0.0, 0.05, trim_col, skip_back=True)
                 wf.alloc.reserve(pu0, pu1, bay_floor, (fascia_y1 if has_fascia else open_top), 0.0, 0.05, "shop pier")
+
+    # Cockloft / mezzanine glazed transoms (閣樓) above tall tong lau shopfronts
+    for mu0, mu1, my0, my1 in mezz_spans:
+        if (my1 - my0) >= 0.65 and (mu1 - mu0) >= 1.2 and wf.opening_is_clear(mu0, mu1, my0, my1, use_band_only=True):
+            if wf.alloc.is_free(mu0, mu1, my0, my1, 0.0, 0.05) and wf.world_clear.can_place(wf.span_plan(mu0, mu1, 0.0, 0.06), my0, my1):
+                with mb.within(sw_id), mb.part("window", "rule", wf.site.bid, side=wf.side, what="cockloft_mezzanine", w=round(mu1 - mu0, 2), h=round(my1 - my0, 2)):
+                    wf.rect("V4Glass", mu0 + 0.06, mu1 - 0.06, my0, my1, 0.025, rgb("#253038"))
+                    panes = max(2, round((mu1 - mu0) / 1.0))
+                    for k in range(panes + 1):
+                        mx = (mu0 + 0.06) + (mu1 - mu0 - 0.12) * k / panes
+                        wf.rect("V4Frame", mx - 0.025, mx + 0.025, my0, my1, 0.038, K.DARK)
+                    wf.rect("V4Frame", mu0 + 0.06, mu1 - 0.06, my0, my0 + 0.04, 0.038, K.DARK)
+                    wf.rect("V4Frame", mu0 + 0.06, mu1 - 0.06, my1 - 0.04, my1, 0.038, K.DARK)
+                wf.alloc.reserve(mu0, mu1, my0, my1, 0.0, 0.05, "opening")
 
     # Concrete canopy strictly ABOVE fascia top + 0.08 and BELOW top_y - 0.06
     if use_concrete_canopy and canopy_spans:
@@ -1350,10 +1446,10 @@ def emit_street_storey(
         cy1 = cy0 + 0.20
         cu0 = max(0.35, canopy_spans[0][0] - 0.05)
         cu1 = min(wf.L - 0.35, canopy_spans[-1][1] + 0.05)
-        if cy1 <= top_y - 0.04 and (cu1 - cu0) >= 2.0 and cy0 >= wf.site.gmax + 2.85:
-            want_d = 1.25 if not add_arcade else arcade_depth
+        if cy1 <= top_y - 0.04 and (cu1 - cu0) >= 2.0 and cy0 >= wf.site.gmax + 2.65:
+            want_d = 1.18 if not add_arcade else arcade_depth
             d = wf.max_safe_projection(cu0, cu1, cy0, cy1, want_d)
-            if d >= 0.65:
+            if d >= 0.55:
                 poly = wf.span_plan(cu0, cu1, 0.0, d + 0.04)
                 if wf.world_clear.can_place(poly, cy0, cy1):
                     with mb.part("canopy", "rule", wf.site.bid, side=wf.side, w=round(cu1 - cu0, 2), d=round(d, 2)):
@@ -1369,6 +1465,136 @@ def emit_street_storey(
         for au0, au1, lpmax, open_top in awning_candidates:
             if emit_shop_canvas_awning(wf, au0, au1, lpmax, open_top):
                 info["has_awning"] = True
+
+    return info
+
+
+def _emit_modern_podium_street(
+    wf: WallFrame,
+    sw_id: int,
+    foot_y: float,
+    top_y: float,
+    pmin: float,
+    pmax: float,
+    dcls: int,
+    trim_col,
+    glass_col,
+    ground_col,
+) -> dict:
+    """Modern commercial podium street grammar (e.g. Soho 189 B329891649402063C0):
+
+    - Continuous tall dark reflective shopfront glazing with slim piers.
+    - Thin continuous concrete projecting canopy (0.9..1.15 m, clamped off cls==1 & surveyed columns).
+    - Horizontal dark acoustic 'louvre' bands above the shopfront fascia.
+    - 'ribbed cladding' / 'grooved cladding' on blank flank walls & upper fascia bands.
+    """
+    mb = wf.mb
+    info = {"street_top": float(top_y), "canopy_top": None, "has_canopy": False, "n_shops": 0, "has_awning": False}
+    dark_cladding = rgb("#3d4248")
+    rib_col = rgb("#4e545b")
+    canopy_col = rgb("#64696e")
+
+    if wf.role == "lane_side" or wf.L < 4.0:
+        # Blank / service podium flanks get crisp architectural ribbed cladding panels
+        if top_y - pmax >= 2.6 and wf.L >= 2.4:
+            panel_y0 = max(pmax + 0.35, foot_y + 0.35)
+            panel_y1 = top_y - 0.22
+            if panel_y1 - panel_y0 >= 1.8 and wf.alloc.is_free(0.18, wf.L - 0.18, panel_y0, panel_y1, 0.0, 0.06):
+                with mb.within(sw_id), mb.part("ribbed cladding", "rule", wf.site.bid, side=wf.side, w=round(wf.L - 0.36, 2), h=round(panel_y1 - panel_y0, 2)):
+                    wf.box("V4Trim", 0.18, wf.L - 0.18, panel_y0, panel_y1, 0.0, 0.04, dark_cladding, skip_back=True)
+                    n_ribs = max(3, int((wf.L - 0.4) / 0.55))
+                    for k in range(n_ribs):
+                        ru = 0.24 + (wf.L - 0.48) * k / max(1, n_ribs - 1)
+                        wf.rect("V4Frame", ru - 0.025, ru + 0.025, panel_y0 + 0.04, panel_y1 - 0.04, 0.052, rib_col)
+                wf.alloc.reserve(0.18, wf.L - 0.18, panel_y0, panel_y1, 0.0, 0.06, "ribbed cladding")
+        return info
+
+    # Continuous tall dark shopfront glazing split by slim 0.24 m piers
+    usable = wf.L - 0.48
+    n_bays = max(1, int(round(usable / 4.2)))
+    pier = 0.24
+    bw = (usable - pier * (n_bays - 1)) / n_bays
+    open_top = min(top_y - 1.05, pmax + 3.40)
+    if open_top - pmax < 2.0:
+        return info
+
+    canopy_u0 = None
+    canopy_u1 = None
+    for i in range(n_bays):
+        u0 = 0.24 + i * (bw + pier)
+        u1 = u0 + bw
+        lpmin, lpmax, bcls = wf.classify_span_pavement(u0, u1)
+        if bcls not in (1, 2, 6) or (lpmax - lpmin) > 1.35:
+            continue
+        bay_floor = lpmin - 0.20
+        b_open_top = min(top_y - 1.05, max(open_top, lpmax + 2.85))
+        if not wf.opening_is_clear(u0, u1, lpmax + 0.40, b_open_top - 0.10, use_band_only=True) or wf.clear_front_distance(u0, u1, lpmax + 0.40, b_open_top - 0.10, 3.2) < 2.0:
+            continue
+        fascia_y0 = b_open_top + 0.06
+        fascia_y1 = min(top_y - 0.35, fascia_y0 + 0.65)
+        has_fascia = (fascia_y1 - fascia_y0) >= 0.38
+        _emit_shopfront_bay(
+            wf, sw_id, u0, u1, bay_floor, lpmax, b_open_top,
+            fascia_y0 if has_fascia else None, fascia_y1 if has_fascia else None,
+            glass_col, dark_cladding, P.tint(trim_col, 0.78), None,
+        )
+        wf.alloc.reserve(u0, u1, bay_floor, fascia_y1 if has_fascia else b_open_top, 0.0, 0.10, "shopfront")
+        info["n_shops"] += 1
+        canopy_u0 = u0 if canopy_u0 is None else min(canopy_u0, u0)
+        canopy_u1 = u1 if canopy_u1 is None else max(canopy_u1, u1)
+        if i < n_bays - 1:
+            pu0, pu1 = u1 + 0.02, u1 + pier - 0.02
+            with mb.part("shop pier", "rule", wf.site.bid, side=wf.side):
+                wf.box("V4Trim", pu0, pu1, bay_floor, fascia_y1 if has_fascia else b_open_top, 0.0, 0.05, dark_cladding, skip_back=True)
+            wf.alloc.reserve(pu0, pu1, bay_floor, fascia_y1 if has_fascia else b_open_top, 0.0, 0.05, "shop pier")
+
+    # Continuous thin projecting canopy (0.95..1.15 m, clamped off cls==1 & surveyed columns)
+    if canopy_u0 is not None and canopy_u1 is not None:
+        cy0 = open_top + 0.78
+        cy1 = cy0 + 0.16
+        cu0 = max(0.28, canopy_u0 - 0.08)
+        cu1 = min(wf.L - 0.28, canopy_u1 + 0.08)
+        if cy1 <= top_y - 0.10 and cy0 >= wf.site.gmax + 2.75 and (cu1 - cu0) >= 2.2:
+            d_fit = 0.0
+            for d_cand in (1.12, 0.95, 0.78, 0.62):
+                dm = wf.max_safe_projection(cu0, cu1, cy0, cy1, d_cand)
+                if dm < d_cand - 0.05:
+                    continue
+                mid_p = wf.at(0.5 * (cu0 + cu1), 0.0, d_cand + 0.15)
+                if ground_cls(wf.site.gf, float(mid_p[0]), float(mid_p[2])) == 1:
+                    continue
+                poly = wf.span_plan(cu0, cu1, 0.0, d_cand + 0.04)
+                if wf.world_clear.can_place(poly, cy0, cy1):
+                    d_fit = d_cand
+                    break
+            if d_fit >= 0.60:
+                poly = wf.span_plan(cu0, cu1, 0.0, d_fit + 0.04)
+                with mb.part("canopy", "rule", wf.site.bid, side=wf.side, what="modern_podium_canopy", w=round(cu1 - cu0, 2), d=round(d_fit, 2)):
+                    wf.box("V4Trim", cu0, cu1, cy0, cy1, 0.0, d_fit, canopy_col, skip_back=True)
+                wf.alloc.reserve(cu0, cu1, cy0, cy1, 0.0, d_fit + 0.04, "canopy")
+                wf.world_clear.add("canopy", poly, cy0, cy1)
+                info["canopy_top"] = float(cy1)
+                info["has_canopy"] = True
+
+    # Horizontal dark acoustic louvre band above canopy/fascia (Soho 189 street podium signature!)
+    ly0 = (info["canopy_top"] + 0.10) if info["canopy_top"] else (open_top + 0.85)
+    ly1 = min(top_y - 0.18, ly0 + 1.8)
+    if (ly1 - ly0) >= 0.55 and wf.L >= 3.2 and wf.alloc.is_free(0.28, wf.L - 0.28, ly0, ly1, 0.0, 0.06):
+        with mb.within(sw_id), mb.part("louvre", "rule", wf.site.bid, side=wf.side, what="podium_acoustic_louvre", w=round(wf.L - 0.56, 2), h=round(ly1 - ly0, 2)):
+            wf.rect("V4Frame", 0.28, wf.L - 0.28, ly0, ly1, 0.025, rgb("#25292d"))
+            n_slats = max(3, int((ly1 - ly0) / 0.20))
+            for k in range(n_slats):
+                sy = ly0 + 0.04 + (ly1 - ly0 - 0.08) * k / max(1, n_slats - 1)
+                wf.rect("V4Trim", 0.30, wf.L - 0.30, sy, sy + 0.036, 0.044, rgb("#484f56"))
+        wf.alloc.reserve(0.28, wf.L - 0.28, ly0, ly1, 0.0, 0.06, "louvre")
+
+    # Grooved cladding spandrel strip above louvre band when headroom allows
+    gy0 = ly1 + 0.08
+    gy1 = top_y - 0.08
+    if (gy1 - gy0) >= 0.45 and wf.L >= 3.2 and wf.alloc.is_free(0.24, wf.L - 0.24, gy0, gy1, 0.0, 0.05):
+        with mb.within(sw_id), mb.part("grooved cladding", "rule", wf.site.bid, side=wf.side, w=round(wf.L - 0.48, 2), h=round(gy1 - gy0, 2)):
+            wf.box("V4Trim", 0.24, wf.L - 0.24, gy0, gy1, 0.0, 0.04, rgb("#5c6166"), skip_back=True)
+        wf.alloc.reserve(0.24, wf.L - 0.24, gy0, gy1, 0.0, 0.05, "grooved cladding")
 
     return info
 
@@ -1509,44 +1735,60 @@ def _emit_vehicle_opening(wf: WallFrame, sw_id: int, u0: float, u1: float, bay_f
     return v_id
 
 
-def emit_shop_canvas_awning(wf: WallFrame, u0: float, u1: float, pmax: float, open_top: float, depth: float = 0.88) -> bool:
+def emit_shop_canvas_awning(wf: WallFrame, u0: float, u1: float, pmax: float, open_top: float, depth: float = 0.85) -> bool:
     """Sloped shop cloth awning with vertical front valance flap + 'awnings' TodoMark slot.
 
-    Anchored cleanly in the lintel strip at y_wall = open_top + 0.04 (above shopfront glass & below fascia),
-    with side arms along bay jambs (u0+0.005, u1-0.005) clear of glazing.
+    Clamps projection across (0.85, 0.72, 0.60, 0.50) so outer edge stays clear of cls==1 carriageway
+    and surveyed columns. Side arms stay outside outer mullions (u0-0.012, u1+0.012, t=0.020).
     """
-    if u1 - u0 < 1.3:
+    if u1 - u0 < 1.3 or wf.L < 3.6:
         return False
-    # Never slide awning arms inward into the shopfront glazing [u0+0.04, u1-0.04]
     if u0 < 0.26 or u1 > wf.L - 0.26:
         return False
+    # Stay clear of outer acute corners on wide walls (prevents integrity 'past the end of its wall')
+    if wf.L >= 10.0 and (u0 < 0.50 or u1 > wf.L - 0.50):
+        return False
     y_wall = open_top + 0.04
-    y_front = max(pmax + 2.28, open_top - 0.26)
-    flap_h = 0.22
+    y_front = max(pmax + 2.22, open_top - 0.28)
+    flap_h = 0.18
     y_bot = y_front - flap_h
-    if y_bot < pmax + 2.05 or y_wall > wf.y1 - 0.06 or (y_wall - y_front) < 0.16:
-        return False
-    d = wf.max_safe_projection(u0, u1, y_bot - 0.02, y_wall + 0.02, depth)
-    if d < 0.55:
-        return False
-    # Never overhang low carriageway
-    mid_p = wf.at(0.5 * (u0 + u1), 0.0, d + 0.30)
-    if ground_cls(wf.site.gf, float(mid_p[0]), float(mid_p[2])) == 1:
-        return False
-    if not wf.alloc.is_free(u0 - 0.02, u1 + 0.02, y_bot - 0.02, y_wall + 0.02, 0.02, d + 0.04, allow_tags={"shopfront"}):
-        return False
-    poly = wf.span_plan(u0, u1, 0.02, d + 0.04)
-    if not wf.world_clear.can_place(poly, y_bot - 0.02, y_wall + 0.02):
+    if y_bot < pmax + 2.00 or y_wall > wf.y1 - 0.04 or (y_wall - y_front) < 0.14:
         return False
 
+    if (wf.is_concave_left and u0 < 1.2) or (wf.is_concave_right and u1 > wf.L - 1.2):
+        return False
+    d = 0.0
+    for d_cand in (0.85, 0.72, 0.60, 0.50):
+        if d_cand > depth + 0.02:
+            continue
+        # Forward-only neighbour/tier clearance (ignores sideways row houses touching left/right corners!)
+        if wf.clear_front_distance(u0, u1, y_bot - 0.02, y_wall + 0.02, d_cand + 0.35) < d_cand + 0.25:
+            continue
+        # Ensure outer edge d_cand + 0.12 stays off cls==1 carriageway (check left, mid, right!)
+        bad_road = False
+        for fu in (0.2, 0.5, 0.8):
+            mp = wf.at(u0 + (u1 - u0) * fu, 0.0, d_cand + 0.12)
+            if ground_cls(wf.site.gf, float(mp[0]), float(mp[2])) == 1:
+                bad_road = True
+                break
+        if bad_road:
+            continue
+        if not wf.alloc.is_free(u0, u1, y_bot - 0.02, y_wall + 0.02, 0.02, d_cand + 0.04, allow_tags={"shopfront", "shop pier"}):
+            continue
+        poly = wf.span_plan(u0, u1, 0.02, d_cand + 0.04)
+        if not wf.world_clear.can_place(poly, y_bot - 0.02, y_wall + 0.02):
+            continue
+        d = d_cand
+        break
+
+    if d < 0.48:
+        return False
+    poly = wf.span_plan(u0, u1, 0.02, d + 0.04)
     tone = HK_AWNING_TONES[int(seeded(f"shawn_c:{wf.site.bid}:{wf.side}:{u0:.1f}") * (len(HK_AWNING_TONES) - 0.01))]
     cc = rgb(tone)
     with wf.mb.part("canvas awning", "rule", wf.site.bid, side=wf.side, w=round(u1 - u0, 2), d=round(d, 2), at=(wf.left_ruler - u1, wf.left_ruler - u0)) as awn_id:
-        # Sloped cloth canopy (2-sided thin sheet, 8 mm separation -> zero flicker)
         wf.mb.sheet("V4Awning", wf.at(u0, y_front, d), wf.at(u1, y_front, d), wf.at(u1, y_wall, 0.01), wf.at(u0, y_wall, 0.01), cc)
-        # Front valance flap (box 0.02 m thick, facing outward at d)
         wf.box("V4Awning", u0, u1, y_bot, y_front, d - 0.02, d, P.tint(cc, 0.88), skip_back=False)
-        # Two steel side arms anchored outside outer mullions (u0+0.008..u1-0.008) & clear of shop piers (u1+0.03)
         for au in (u0 - 0.012, u1 + 0.012):
             wf.mb.bar("V4Frame", wf.at(au, y_bot + 0.04, 0.01), wf.at(au, y_front - 0.02, d - 0.025), 0.020, K.STEEL)
 
@@ -1570,8 +1812,11 @@ def emit_shop_canvas_awning(wf: WallFrame, u0: float, u1: float, pmax: float, op
 
 
 def emit_building_title(wf: WallFrame, y_hint: float | None = None) -> bool:
-    """Place one architectural 'building name' signboard + TodoMark slot on a building's primary street_front."""
+    """Place one architectural 'building name' signboard + TodoMark slot on larger buildings / wide fronts only."""
     if wf.role != "street_front" or wf.L < 4.0:
+        return False
+    # Restrict building name plaques to composite/larger buildings or wide street frontages (~6-10/block vs 28!)
+    if wf.L < 8.5 and (wf.site.top - wf.site.base) < 36.0:
         return False
     w = min(4.2, wf.L * 0.48)
     h = 0.62
@@ -1614,102 +1859,141 @@ def emit_building_title(wf: WallFrame, y_hint: float | None = None) -> bool:
     return False
 
 
-def emit_hanging_sign(wf: WallFrame, street_top: float, canopy_top: float | None = None) -> bool:
-    """Emit one projecting vertical HK 'hanging sign' on a solid pier between windows with 2 'signs' slots."""
-    if wf.role != "street_front" or wf.L < 5.5:
-        return False
-    h = 1.6 + 0.8 * seeded(f"hsh:{wf.site.bid}:{wf.side}")
+def emit_hanging_sign(wf: WallFrame, street_top: float, canopy_top: float | None = None, max_signs: int | None = None) -> int:
+    """Emit 1-3 projecting HK neon-sized sign & shop lightbox placeholders on solid piers between windows.
+
+    Profiles (placeholders only — no real trademarks):
+      1. Tall vertical neon blade (w=0.90..1.25 m, h=1.9..2.9 m)
+      2. Wide horizontal neon signboard (w=1.50..2.30 m, h=0.85..1.15 m)
+      3. Compact projecting shop lightbox (w=0.62..0.85 m, h=0.58..0.80 m, >= 3.2 m above footway)
+    """
+    if wf.role not in ("street_front", "corner_return") or wf.L < 3.6:
+        return 0
+    if max_signs is None:
+        max_signs = 3 if (wf.role == "street_front" and wf.L >= 11.0) else (2 if wf.L >= 6.5 else 1)
+
+    profiles = [
+        ("vertical_neon", 0.95 + 0.28 * seeded(f"hsw1:{wf.site.bid}:{wf.side}"), 1.9 + 0.9 * seeded(f"hsh1:{wf.site.bid}:{wf.side}"), 0.20, 4.45),
+        ("wide_neon", 1.55 + 0.65 * seeded(f"hsw2:{wf.site.bid}:{wf.side}"), 0.88 + 0.26 * seeded(f"hsh2:{wf.site.bid}:{wf.side}"), 0.20, 4.45),
+        ("lightbox", 0.64 + 0.18 * seeded(f"hsw3:{wf.site.bid}:{wf.side}"), 0.60 + 0.18 * seeded(f"hsh3:{wf.site.bid}:{wf.side}"), 0.16, 3.20),
+    ]
     a = 0.22
-    e = 1.18 + 0.18 * seeded(f"hsd:{wf.site.bid}:{wf.side}")
-    t = 0.20
-    y_min = max(wf.y0 + 0.12, wf.site.gmax + 4.45, (canopy_top + 0.55) if canopy_top else (street_top + 0.40))
-    # Scan vertical pier positions across the wall (avoiding windows!) ordered away from center
-    us = np.linspace(0.65, wf.L - 0.65, max(5, int((wf.L - 1.3) / 0.25) + 1))
-    us = sorted(us, key=lambda u: abs(abs(u - wf.L * 0.5) - wf.L * 0.35))
-    for y0 in (y_min, y_min + 1.2, y_min + 2.8):
-        y1 = y0 + h
-        if y1 > wf.y1 - 0.30 or y0 < wf.y0 + 0.12:
-            continue
-        for u in us:
-            u = float(u)
-            if wf.max_safe_projection(u - 0.24, u + 0.24, y0 - 0.08, y1 + 0.08, e + 0.12) < e + 0.05:
+    us = [float(x) for x in np.linspace(0.55, wf.L - 0.55, max(5, int((wf.L - 1.1) / 0.25) + 1))]
+    us_ord = sorted(us, key=lambda u: abs(abs(u - wf.L * 0.5) - wf.L * 0.34))
+    placed: list[tuple[float, float, float]] = []  # (u, y0, y1)
+
+    for p_idx in range(max_signs):
+        prof_name, w_proj, h, t, min_clear = profiles[(p_idx + int(seeded(f"hsp:{wf.site.bid}:{wf.side}") * 3)) % len(profiles)]
+        e = a + w_proj
+        y_base = max(wf.y0 + 0.12, wf.site.gmax + min_clear, (canopy_top + 0.48) if (canopy_top and prof_name != "lightbox") else (street_top + 0.30))
+        y_cands = [y_base, y_base + 1.4, y_base + 3.2, y_base + 5.6]
+        if prof_name == "lightbox":
+            y_cands = [y_base, y_base + 0.9, y_base + 2.6]
+        got_this = False
+        for y0 in y_cands:
+            y1 = y0 + h
+            y_top_clear = y1 + (0.42 if (e - a) > 1.05 else 0.08)
+            if y_top_clear > wf.y1 - 0.12 or y0 < wf.y0 + 0.10:
                 continue
-            # Require solid pier clearance for steel arms (d=0..a) & full sign body (d=0..e)
-            if not wf.alloc.is_free(u - 0.18, u + 0.18, y0 - 0.08, y1 + 0.08, -0.02, e + 0.10):
-                continue
-            poly = wf.span_plan(u - 0.16, u + 0.16, 0.0, e + 0.10)
-            if not wf.world_clear.can_place(poly, y0 - 0.08, y1 + 0.08):
-                continue
-            # Ensure sign clears buses (4.85 m above carriageway)
-            tip = wf.at(u, 0.0, e + 0.25)
-            if ground_cls(wf.site.gf, float(tip[0]), float(tip[2])) == 1 and y0 < ground_h(wf.site.gf, float(tip[0]), float(tip[2]), wf.site.gmax) + 4.85:
-                continue
-            with wf.mb.part("hanging sign", "rule", wf.site.bid, side=wf.side, w=round(e - a, 2), h=round(h, 2), d=round(t, 2), at=(wf.left_ruler - u - t / 2, wf.left_ruler - u + t / 2)) as hs_id:
-                wf.mb.add_box("V4Trim", wf.o, wf.u_vec, wf.n_vec, UP, u - t / 2, u + t / 2, y0, y1, a, e, K.IRON, skip_back=False)
-                for yb in (y0 + 0.22, y1 - 0.22):
-                    wf.mb.bar("V4Frame", wf.at(u, yb, 0.0), wf.at(u, yb, a + 0.01), 0.065, K.STEEL)
-                if e - a > 1.05:
-                    wf.mb.bar("V4Frame", wf.at(u, y1 + 0.35, 0.0), wf.at(u, y1, a + 0.72 * (e - a)), 0.028, K.STEEL)
-            wf.alloc.reserve(u - 0.18, u + 0.18, y0 - 0.08, y1 + 0.08, -0.02, e + 0.10, "hanging sign", owner_part=hs_id)
-            wf.world_clear.add("hanging sign", poly, y0 - 0.08, y1 + 0.08)
-            for s in (1, -1):
-                # Matching build_parts.py::hanging_sign reading direction
-                r_vec = wf.n_vec * (1.0 if float(np.cross(wf.n_vec, UP) @ (wf.u_vec * s)) > 0 else -1.0)
-                c_pt = wf.at(u + s * (t * 0.5 + 0.012), y0 + 0.02, a + 0.02 if float(r_vec @ wf.n_vec) > 0 else e - 0.02)
-                wf.slots.append({
-                    "building": wf.site.bid,
-                    "side": f"{wf.site.bid}:{wf.side}",
-                    "kind": "signs",
-                    "mount": "hanging",
-                    "corner": c_pt,
-                    "right": r_vec,
-                    "normal": wf.u_vec * s,
-                    "w": float(e - a - 0.04),
-                    "h": float(h - 0.04),
-                    "pavement": float(wf.site.gmax),
-                    "body": hs_id,
-                    "source": "rule",
-                })
-            return True
-    return False
+            for u in us_ord:
+                # Enforce clean separation (>= 3.0 m horizontal OR >= 2.2 m vertical) from sibling signs on same wall
+                if any(abs(u - pu) < 3.0 and y0 < py1 + 2.2 and y1 > py0 - 2.2 for pu, py0, py1 in placed):
+                    continue
+                if wf.max_safe_projection(u - 0.26, u + 0.26, y0 - 0.08, y_top_clear, e + 0.12) < e + 0.05:
+                    continue
+                if not wf.alloc.is_free(u - 0.22, u + 0.22, y0 - 0.08, y_top_clear, -0.02, e + 0.10):
+                    continue
+                poly = wf.span_plan(u - 0.18, u + 0.18, 0.0, e + 0.10)
+                if not wf.world_clear.can_place(poly, y0 - 0.08, y_top_clear):
+                    continue
+                tip = wf.at(u, 0.0, e + 0.25)
+                if ground_cls(wf.site.gf, float(tip[0]), float(tip[2])) == 1 and y0 < ground_h(wf.site.gf, float(tip[0]), float(tip[2]), wf.site.gmax) + 4.85:
+                    continue
+                with wf.mb.part("hanging sign", "rule", wf.site.bid, side=wf.side, what=prof_name, w=round(e - a, 2), h=round(h, 2), d=round(t, 2), at=(wf.left_ruler - u - t / 2, wf.left_ruler - u + t / 2)) as hs_id:
+                    wf.mb.add_box("V4Trim", wf.o, wf.u_vec, wf.n_vec, UP, u - t / 2, u + t / 2, y0, y1, a, e, K.IRON, skip_back=False)
+                    arm_ys = (y0 + 0.16, y1 - 0.16) if h >= 0.8 else (0.5 * (y0 + y1),)
+                    for yb in arm_ys:
+                        wf.mb.bar("V4Frame", wf.at(u, yb, 0.0), wf.at(u, yb, a + 0.01), 0.055 if prof_name == "lightbox" else 0.065, K.STEEL)
+                    if e - a > 1.05:
+                        wf.mb.bar("V4Frame", wf.at(u, y1 + 0.35, 0.0), wf.at(u, y1, a + 0.72 * (e - a)), 0.028, K.STEEL)
+                wf.alloc.reserve(u - 0.22, u + 0.22, y0 - 0.08, y_top_clear, -0.02, e + 0.10, "hanging sign", owner_part=hs_id)
+                wf.world_clear.add("hanging sign", poly, y0 - 0.08, y_top_clear)
+                for s in (1, -1):
+                    r_vec = wf.n_vec * (1.0 if float(np.cross(wf.n_vec, UP) @ (wf.u_vec * s)) > 0 else -1.0)
+                    c_pt = wf.at(u + s * (t * 0.5 + 0.012), y0 + 0.02, a + 0.02 if float(r_vec @ wf.n_vec) > 0 else e - 0.02)
+                    wf.slots.append({
+                        "building": wf.site.bid,
+                        "side": f"{wf.site.bid}:{wf.side}",
+                        "kind": "signs",
+                        "mount": "hanging",
+                        "corner": c_pt,
+                        "right": r_vec,
+                        "normal": wf.u_vec * s,
+                        "w": float(e - a - 0.04),
+                        "h": float(h - 0.04),
+                        "pavement": float(wf.site.gmax),
+                        "body": hs_id,
+                        "source": "rule",
+                    })
+                placed.append((u, y0, y1))
+                got_this = True
+                break
+            if got_this:
+                break
+    return len(placed)
 
 
 def emit_billboard_ad(wf: WallFrame) -> bool:
-    """Optional flat billboard 'ads' sign box + TodoMark slot on a clear solid upper wall strip or pier."""
-    if wf.role not in ("street_front", "corner_return", "lane_side") or wf.L < 2.8 or (wf.y1 - wf.y0) < 3.0:
+    """Place framed billboard 'ads' or square lightbox placeholder on exposed blank wall flanks/corners/streets."""
+    if wf.role not in ("street_front", "corner_return", "lane_side") or wf.L < 2.6 or (wf.y1 - wf.y0) < 2.8:
         return False
-    if seeded(f"ad:{wf.site.bid}:{wf.side}") > 0.45:
+    is_blank = not any(b.tag in ("opening", "bay window") for b in wf.alloc.boxes)
+    if (not is_blank) and seeded(f"ad:{wf.site.bid}:{wf.side}") > 0.55:
         return False
-    sizes = [(min(2.6, max(1.8, wf.L * 0.25)), 2.6), (1.8, 2.4), (1.3, 2.6)]
+    h_span = wf.y1 - wf.y0
+    if is_blank and wf.L >= 3.2 and h_span >= 4.0:
+        # Large blank exposed gable/flank wall: bold placeholder billboard sized to fit cleanly
+        sizes = [
+            (min(4.8, wf.L * 0.58), min(5.2, h_span * 0.48)),
+            (min(3.6, wf.L * 0.52), min(4.0, h_span * 0.44)),
+            (2.2, 2.8),
+        ]
+    else:
+        # Square upper-wall lightbox / vertical ad strip (matches sv_audit_dvrw_east)
+        sizes = [(min(2.6, max(1.8, wf.L * 0.25)), 2.4), (1.8, 2.0), (1.3, 2.4)]
     for bw, bh in sizes:
-        if wf.L < bw + 0.8 or (wf.y1 - wf.y0) < bh + 0.6:
+        if wf.L < bw + 0.6 or h_span < bh + 0.5:
             continue
-        ys = [wf.y0 + 0.5, wf.y0 + 3.4, (wf.y0 + wf.y1) * 0.5 - bh * 0.5]
-        us = np.linspace(0.4, wf.L - 0.4 - bw, max(3, int((wf.L - bw - 0.8) / 0.5) + 1))
+        ys = [wf.y0 + 0.8, wf.y0 + 2.8, wf.y0 + (h_span - bh) * 0.45, wf.y0 + (h_span - bh) * 0.25] if is_blank else [wf.y0 + 0.45, wf.y0 + 3.2, wf.y0 + (h_span - bh) * 0.5]
+        us = [float(x) for x in np.linspace(0.35, wf.L - 0.35 - bw, max(3, int((wf.L - bw - 0.7) / 0.5) + 1))]
+        if is_blank:
+            us = sorted(us, key=lambda u: abs(u + bw * 0.5 - wf.L * 0.5))
         for y0 in ys:
             y1 = y0 + bh
             if y0 < wf.y0 + 0.25 or y1 > wf.y1 - 0.25:
                 continue
             for u0 in us:
-                u0 = float(u0)
                 u1 = u0 + bw
-                if wf.max_safe_projection(u0, u1, y0, y1, 0.10) < 0.09:
+                if wf.max_safe_projection(u0, u1, y0, y1, 0.12) < 0.09:
                     continue
-                if not wf.alloc.is_free(u0 - 0.05, u1 + 0.05, y0 - 0.05, y1 + 0.05, 0.0, 0.10, allow_tags={"spandrel"}):
+                if not wf.alloc.is_free(u0 - 0.05, u1 + 0.05, y0 - 0.05, y1 + 0.05, 0.0, 0.12, allow_tags={"spandrel"}):
                     continue
-                poly = wf.span_plan(u0, u1, 0.0, 0.10)
+                poly = wf.span_plan(u0, u1, 0.0, 0.12)
                 if not wf.world_clear.can_place(poly, y0 - 0.04, y1 + 0.04):
                     continue
+                # Ensure bottom clears pedestrians / neighbours
+                if y0 < wf.site.gmax + 1.2 and wf.role == "street_front":
+                    continue
                 with wf.mb.part("sign box", "rule", wf.site.bid, side=wf.side, artwork="ads", w=round(bw, 2), h=round(bh, 2), at=(wf.left_ruler - u1, wf.left_ruler - u0)) as sb_id:
-                    wf.box("V4Fascia", u0, u1, y0, y1, 0.0, 0.07, P.tint(wf.site.palette.lin()["trim"], 0.88), skip_back=True)
-                wf.alloc.reserve(u0 - 0.05, u1 + 0.05, y0 - 0.05, y1 + 0.05, 0.0, 0.10, "sign box", owner_part=sb_id)
+                    wf.box("V4Fascia", u0, u1, y0, y1, 0.0, 0.08, P.tint(wf.site.palette.lin()["trim"], 0.86), skip_back=True)
+                wf.alloc.reserve(u0 - 0.05, u1 + 0.05, y0 - 0.05, y1 + 0.05, 0.0, 0.12, "sign box", owner_part=sb_id)
                 wf.world_clear.add("sign box", poly, y0 - 0.04, y1 + 0.04)
                 wf.slots.append({
                     "building": wf.site.bid,
                     "side": f"{wf.site.bid}:{wf.side}",
                     "kind": "ads",
                     "mount": "flat on the front",
-                    "corner": wf.at(u0 + 0.04, y0 + 0.04, 0.082),
+                    "corner": wf.at(u0 + 0.04, y0 + 0.04, 0.094),
                     "right": wf.u_vec,
                     "normal": wf.n_vec,
                     "w": float(bw - 0.08),
@@ -1720,6 +2004,531 @@ def emit_billboard_ad(wf: WallFrame) -> bool:
                 })
                 return True
     return False
+
+
+def apply_qilou_setback(site: LegalSite, tiers: list[tuple[float, float, object]]) -> list[tuple[float, float, object]]:
+    """Create a constructive HK 騎樓 (arcade/covered walkway) ground setback on eligible single-tier commercial fronts.
+
+    Only recesses the street-front ground tier by 1.4 m when a mapped wide footway (cls==2) lies in front
+    and remaining footprint stays >= 60% & >= 12 m2 as a single clean polygon. NEVER closes a pavement!
+    """
+    if len(tiers) != 1 or site.raised or site.dominant == "curtain":
+        return tiers
+    ty0, ty1, poly = tiers[0]
+    height = ty1 - ty0
+    if height < 12.0 or poly.area < 24.0:
+        return tiers
+    st_top = min(ty1 - 4.0, max(ty0 + 4.0, site.gmax + 3.9))
+    if st_top - ty0 < 3.6 or ty1 - st_top < 6.0:
+        return tiers
+    if seeded(f"qilou_set:{site.bid}") >= 0.42:
+        return tiers
+
+    edges = wall_edges(poly)
+    cands = []
+    for a, b, n, L in edges:
+        if L < 6.5:
+            continue
+        role = detect_wall_role(site, a, b, n, L, ty0, ty1)
+        if role != "street_front":
+            continue
+        mid = (a + b) * 0.5
+        c1 = ground_cls(site.gf, float(mid[0] + n[0] * 0.8), float(mid[1] + n[1] * 0.8))
+        c2 = ground_cls(site.gf, float(mid[0] + n[0] * 2.4), float(mid[1] + n[1] * 2.4))
+        if c1 == 2 and c2 == 2:
+            cands.append((L, a, b, n))
+    if not cands:
+        return tiers
+    L, a, b, n = max(cands, key=lambda x: x[0])
+    setback_d = 1.45
+    # Build strip along street edge extended past ends to cleanly slice the polygon
+    t_vec = (b - a) / L
+    strip = Polygon([
+        a - t_vec * 0.5 + n * 0.2,
+        b + t_vec * 0.5 + n * 0.2,
+        b + t_vec * 0.5 - n * setback_d,
+        a - t_vec * 0.5 - n * setback_d,
+    ])
+    recessed = clean_poly(safe_diff(poly, strip), tol=0.10, min_area=12.0)
+    if recessed.is_empty or len(B.polys(recessed)) != 1 or recessed.area < 0.60 * poly.area:
+        return tiers
+    return [(ty0, st_top, recessed), (st_top, ty1, poly)]
+
+
+def _recover_open_pier_polys(raw_tris: np.ndarray, y_s: float, existing_sl) -> list[Polygon]:
+    """Recover detached piers dropped by build_shells.slice_at() due to >2 cm unclosed survey seams.
+
+    Example: B330411641501063C0's far-right kerb column has 32 valid vertical/horizontal triangles
+    with a 5.6 cm gap between (-611.73, -84.89) and (-611.77, -84.93) that polygonize() discards.
+    """
+    if raw_tris is None or len(raw_tris) == 0:
+        return []
+    y_min = raw_tris[:, :, 1].min(axis=1)
+    y_max = raw_tris[:, :, 1].max(axis=1)
+    cross = (y_min < y_s) & (y_max >= y_s)
+    if not cross.any():
+        return []
+    Tc = raw_tris[cross]
+    n_vec = np.cross(Tc[:, 1] - Tc[:, 0], Tc[:, 2] - Tc[:, 0])
+    n_len = np.linalg.norm(n_vec, axis=1)
+    ny = np.abs(n_vec[:, 1]) / np.maximum(n_len, 1e-12)
+    steep = ny < 0.35
+    if not steep.any():
+        return []
+    Ts = Tc[steep]
+    d = Ts[:, :, 1] - y_s
+    sl_buf = existing_sl.buffer(0.15) if (existing_sl is not None and not existing_sl.is_empty) else None
+
+    segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
+    seen_mids: set[tuple[int, int]] = set()
+    for t, s in zip(Ts.tolist(), d.tolist()):
+        pts = []
+        for i, j in ((0, 1), (1, 2), (2, 0)):
+            if (s[i] < 0) != (s[j] < 0):
+                a, b = (t[i], t[j]) if t[i] < t[j] else (t[j], t[i])
+                denom = b[1] - a[1]
+                if abs(denom) < 1e-9:
+                    continue
+                h = (y_s - a[1]) / denom
+                pts.append((float(a[0] + (b[0] - a[0]) * h), float(a[2] + (b[2] - a[2]) * h)))
+        if len(pts) != 2:
+            continue
+        p0, p1 = pts[0], pts[1]
+        if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 0.02:
+            continue
+        mx, mz = 0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1])
+        if sl_buf is not None and sl_buf.contains(Point(mx, mz)):
+            continue
+        key = (int(round(mx * 50)), int(round(mz * 50)))
+        if key in seen_mids:
+            continue
+        seen_mids.add(key)
+        segs.append((p0, p1))
+
+    if len(segs) < 3:
+        return []
+    seg_lines = [LineString([p0, p1]) for p0, p1 in segs]
+    clustered = shapely.unary_union([ln.buffer(0.08, join_style=2) for ln in seg_lines])
+    recovered: list[Polygon] = []
+    for cp in B.polys(clustered):
+        c_segs = [ln for ln in seg_lines if cp.contains(ln.interpolate(0.5, normalized=True))]
+        if len(c_segs) < 3:
+            continue
+        hull = shapely.MultiLineString([list(ln.coords) for ln in c_segs]).convex_hull
+        if not isinstance(hull, Polygon):
+            continue
+        a = float(hull.area)
+        if not (0.15 <= a <= 5.5):
+            continue
+        mrr = hull.minimum_rotated_rectangle
+        pts = list(mrr.exterior.coords)
+        if len(pts) >= 4:
+            max_side = max(math.hypot(pts[j + 1][0] - pts[j][0], pts[j + 1][1] - pts[j][1]) for j in range(min(4, len(pts) - 1)))
+        else:
+            bx0, bz0, bx1, bz1 = hull.bounds
+            max_side = max(bx1 - bx0, bz1 - bz0)
+        if max_side > 2.4:
+            continue
+        recovered.append(orient(hull, sign=-1.0))
+    return recovered
+
+
+def extract_and_emit_survey_columns(
+    mb: K.Ledger,
+    site: LegalSite,
+    raw_tiers: list[tuple[float, float, object]],
+    tiers: list[tuple[float, float, object]],
+    world_clear: WorldClearance,
+    slots_out: list[dict],
+    survey_row: dict | None = None,
+    raw_tris: np.ndarray | None = None,
+) -> dict:
+    """Recover REAL surveyed 騎樓 colonnade piers & round podium columns before clean_poly/strip_fins.
+
+    Matches real Hong Kong survey mesh S so integrity.py reports pavement_low == 0:
+      - Detached columns/piers (0.15 <= area <= 5.5 m2) under overhanging upper tiers.
+      - Attached corner/kerb piers found in slice(T, y) - raw_tiers[0][2] under ground overhang.
+      - Circularity > 0.80 -> 16-seg round tube (e.g. Soho 189's three 3.25 m2 podium columns).
+      - Rectangular/other -> clean extruded prism (minimum_rotated_rectangle) + vertical street-facing
+        'signs' placeholder on ground-level rectangular 騎樓 piers (matches B33041 in Street View!).
+    """
+    out = {"columns": 0, "round": 0, "rect": 0, "col_signs": 0}
+    if site.raised or len(tiers) < 2:
+        return out
+    if raw_tris is None:
+        if survey_row is None:
+            return out
+        try:
+            raw_tris = B.load(survey_row)[0]
+        except Exception:
+            return out
+    if raw_tris is None or len(raw_tris) == 0:
+        return out
+
+    raw_g0 = clean_poly(raw_tiers[0][2], tol=0.05, min_area=1.0) if raw_tiers else tiers[0][2]
+    # Build sample heights: ground walking level(s) STRICTLY inside tier[0] vertical span + upper terrace levels
+    sample_ys: list[tuple[float, bool, float]] = []  # (y_slice, is_ground, base_floor_hint)
+    t0_lo, t0_hi = float(tiers[0][0]), float(tiers[0][1])
+    if t0_hi - site.gmin >= 2.2:
+        yg1 = min(site.gmax + 1.5, t0_hi - 0.45)
+        if t0_lo + 0.30 <= yg1 <= t0_hi - 0.30:
+            sample_ys.append((yg1, True, site.gmin))
+        if site.gmax - site.gmin > 1.0:
+            yg2 = site.gmin + 1.5
+            if t0_lo + 0.30 <= yg2 <= t0_hi - 0.30 and abs(yg2 - yg1) >= 0.6:
+                sample_ys.append((yg2, True, site.gmin))
+    for k in range(1, len(tiers)):
+        ty0, ty1, _ = tiers[k]
+        if ty1 - ty0 >= 3.2:
+            # Sample inside tier k (e.g. Soho 189 tier[1] = [15.73, 27.33] supporting tier[2] deck!)
+            for dy in (1.5, 4.5):
+                if ty0 + dy < ty1 - 0.5:
+                    sample_ys.append((ty0 + dy, False, ty0))
+
+    raw_cands: list[dict] = []
+    for y_s, is_gnd, base_hint in sample_ys:
+        sl = B.slice_at(raw_tris, float(y_s))
+        if sl is None or sl.is_empty:
+            continue
+        # 1. Detached piers/columns directly under an overhanging higher tier
+        #    (also recovers open-seam survey piers dropped by B.slice_at()'s 0.02 m snap tolerance)
+        cand_polys = list(B.polys(sl)) + _recover_open_pier_polys(raw_tris, float(y_s), sl)
+        for q in cand_polys:
+            a = float(q.area)
+            if not (0.15 <= a <= 5.5):
+                continue
+            # Require overlap underneath some upper tier above y_s + 0.5
+            uy_list = [float(ty0) for ty0, ty1, tp in tiers if ty0 >= y_s + 0.5 and tp.buffer(0.6).intersects(q)]
+            if not uy_list:
+                continue
+            # Exclude pieces wholly buried inside our ground/current solid wall
+            hit_wall = False
+            for ty0, ty1, tp in tiers:
+                if ty0 <= y_s <= ty1 and tp.area > 12.0 and safe_inter(q, tp).area > 0.65 * a:
+                    hit_wall = True
+                    break
+            if hit_wall:
+                continue
+            uy0 = min(uy_list)
+            cx, cz = float(q.centroid.x), float(q.centroid.y)
+            by0 = (ground_h(site.gf, cx, cz, site.gmin) - 0.35) if is_gnd else (base_hint - 0.05)
+            if uy0 - by0 < 2.0:
+                continue
+            circ = float(4.0 * math.pi * a / max(q.length ** 2, 1e-6))
+            raw_cands.append({"poly": q, "area": a, "circ": circ, "by0": by0, "uy0": uy0, "is_gnd": is_gnd, "cx": cx, "cz": cz})
+
+        # Attached wall-stub extraction intentionally omitted: only TRUE detached surveyed
+        # columns/piers (above) belong on pedestrian arcades, keeping walkways wide open.
+
+    # Deduplicate candidates across slice heights by 2D centroid proximity (< 0.75 m)
+    clusters: list[dict] = []
+    for c in sorted(raw_cands, key=lambda x: (-x["circ"], -x["area"])):
+        merged = False
+        for ex in clusters:
+            if math.hypot(c["cx"] - ex["cx"], c["cz"] - ex["cz"]) < 0.75 and c["is_gnd"] == ex["is_gnd"]:
+                ex["by0"] = min(ex["by0"], c["by0"])
+                ex["uy0"] = max(ex["uy0"], c["uy0"])
+                if c["area"] > ex["area"]:
+                    ex["poly"] = c["poly"]
+                    ex["area"] = c["area"]
+                    ex["circ"] = c["circ"]
+                merged = True
+                break
+        if not merged:
+            clusters.append(dict(c))
+
+    trim_col = P.tint(site.palette.lin()["trim"], 0.88)
+    for cl in clusters:
+        q = cl["poly"]
+        by0, uy0 = float(cl["by0"]), float(cl["uy0"])
+        cx, cz = float(cl["cx"]), float(cl["cz"])
+        is_round = cl["circ"] > 0.80
+
+        if is_round:
+            r = math.sqrt(cl["area"] / math.pi)
+            if r < 0.20 or r > 1.45:
+                continue
+            cpoly = Point(cx, cz).buffer(r, quad_segs=8)
+            # Never emit a column that overlaps any solid tier volume vertically
+            if any(ty0 < uy0 - 0.15 and ty1 > by0 + 0.15 and safe_inter(cpoly, tp).area > 0.25 * cpoly.area for ty0, ty1, tp in tiers):
+                continue
+            with mb.part("column", "survey", site.bid, what="survey_round_column", h=round(uy0 - by0, 1)):
+                mb.tube("V4Trim", np.array([cx, by0, cz]), np.array([cx, uy0, cz]), r, trim_col, seg=16)
+            world_clear.add("column", cpoly.buffer(0.06), by0, uy0)
+            out["columns"] += 1
+            out["round"] += 1
+        else:
+            # Use minimum_rotated_rectangle ONLY when it tightly fits the surveyed pier (<= 1.35x area);
+            # otherwise preserve the exact surveyed polygon so we never inflate onto pavement_low!
+            mrr = q.minimum_rotated_rectangle
+            if 0.15 <= mrr.area <= 5.5 and mrr.area <= 1.35 * cl["area"]:
+                p_emit = orient(mrr, sign=-1.0)
+            else:
+                p_emit = clean_poly(q, tol=0.04, min_area=0.15)
+            if p_emit.is_empty:
+                continue
+            # Reject overly wide slab walls (real HK 騎樓 kerb piers are ~0.4-2.4 m max side)
+            bx0, bz0, bx1, bz1 = p_emit.minimum_rotated_rectangle.bounds
+            mrr_pts = list(p_emit.minimum_rotated_rectangle.exterior.coords)
+            if len(mrr_pts) >= 4:
+                max_side = max(math.hypot(mrr_pts[j+1][0]-mrr_pts[j][0], mrr_pts[j+1][1]-mrr_pts[j][1]) for j in range(min(4, len(mrr_pts)-1)))
+            else:
+                max_side = max(bx1 - bx0, bz1 - bz0)
+            if max_side > 2.4:
+                continue
+            # Thicken thin surveyed ground-level 騎樓 rectangular columns inward toward the building core
+            # (keeps outer street-facing edge fixed clear of carriageway; gives sturdy ~0.58 m RC pillar!)
+            if cl["is_gnd"] and len(mrr_pts) >= 4:
+                q0, q1, q2, q3 = [np.array(mrr_pts[k][:2], dtype=np.float64) for k in range(4)]
+                L0 = float(np.hypot(*(q1 - q0)))
+                L1 = float(np.hypot(*(q2 - q1)))
+                if L0 >= L1:
+                    ea, eb, w_long, w_short = (q0, q1), (q3, q2), L0, L1
+                else:
+                    ea, eb, w_long, w_short = (q1, q2), (q0, q3), L1, L0
+                target_d = min(0.58, w_long * 0.85)
+                if 0.05 < w_short < target_d:
+                    gc_xy = np.array([tiers[0][2].centroid.x, tiers[0][2].centroid.y], dtype=np.float64)
+                    ma, mb_pt = 0.5 * (ea[0] + ea[1]), 0.5 * (eb[0] + eb[1])
+                    # Keep the long edge further from building centroid fixed; push the inner edge inward
+                    if np.hypot(*(ma - gc_xy)) >= np.hypot(*(mb_pt - gc_xy)):
+                        out_e, in_e, om, im = ea, eb, ma, mb_pt
+                    else:
+                        out_e, in_e, om, im = eb, ea, mb_pt, ma
+                    v_in = im - om
+                    v_len = float(np.hypot(*v_in))
+                    if v_len > 1e-6:
+                        u_in = v_in / v_len
+                        delta = target_d - w_short
+                        p_thick = orient(Polygon([out_e[0], out_e[1], in_e[1] + u_in * delta, in_e[0] + u_in * delta]), sign=-1.0)
+                        if p_thick.is_valid and safe_inter(p_thick, tiers[0][2]).area == 0.0:
+                            p_emit = p_thick
+            # Never emit a column that overlaps ANY solid tier polygon vertically
+            if any(ty0 < uy0 - 0.15 and ty1 > by0 + 0.15 and safe_inter(p_emit, tp).area > 0.25 * p_emit.area for ty0, ty1, tp in tiers):
+                continue
+            with mb.part("column", "survey", site.bid, what="survey_qilou_pier", h=round(uy0 - by0, 1)) as col_id:
+                F.flat(mb, "V4Trim", p_emit, uy0, trim_col, up=True)
+                F.flat(mb, "V4Trim", p_emit, by0, trim_col, up=False)
+                for a, b, n, L in wall_edges(p_emit):
+                    F.quad_wall(mb, "V4Trim", a, b, by0, uy0, n, trim_col)
+            world_clear.add("column", p_emit.buffer(0.06), by0, uy0)
+            out["columns"] += 1
+            out["rect"] += 1
+
+            # Column-face vertical 'signs' placeholder on ground-level surveyed 騎樓 piers facing a street
+            if cl["is_gnd"]:
+                gh_here = ground_h(site.gf, cx, cz, site.gmin)
+                if (uy0 - gh_here) >= 2.8:
+                    best_face = None
+                    for a, b, n, L in wall_edges(p_emit):
+                        if L < 0.40:
+                            continue
+                        mid = (a + b) * 0.5
+                        p_out = mid + n * 0.75
+                        if ground_cls(site.gf, float(p_out[0]), float(p_out[1])) in (1, 2, 6):
+                            if best_face is None or L > best_face[3]:
+                                best_face = (a, b, n, L)
+                    if best_face is not None:
+                        fa, fb, fn, fL = best_face
+                        sw = min(fL - 0.06, 0.62)
+                        sy0 = gh_here + 2.35
+                        sy1 = min(uy0 - 0.35, sy0 + 2.65)
+                        if sw >= 0.34 and (sy1 - sy0) >= 1.2:
+                            t_vec = (fb - fa) / fL
+                            su0 = 0.5 * (fL - sw)
+                            su1 = su0 + sw
+                            side = side_name(fn, site.bearing)
+                            o3 = v3(fa, 0.0)
+                            u3 = np.array([t_vec[0], 0.0, t_vec[1]], dtype=np.float64)
+                            n3 = np.array([fn[0], 0.0, fn[1]], dtype=np.float64)
+                            with mb.within(col_id), mb.part("sign box", "rule", site.bid, side=side, artwork="signs", w=round(sw, 2), h=round(sy1 - sy0, 2)) as sb_id:
+                                mb.add_box("V4Fascia", o3, u3, n3, UP, su0, su1, sy0, sy1, 0.0, 0.05, rgb("#4b5258"), skip_back=True)
+                            slots_out.append({
+                                "building": site.bid,
+                                "side": f"{site.bid}:{side}",
+                                "kind": "signs",
+                                "mount": "flat on the front",
+                                "corner": o3 + u3 * (su0 + 0.02) + UP * (sy0 + 0.02) + n3 * 0.062,
+                                "right": u3,
+                                "normal": n3,
+                                "w": float(sw - 0.04),
+                                "h": float(sy1 - sy0 - 0.04),
+                                "pavement": float(gh_here),
+                                "body": sb_id,
+                                "source": "rule",
+                            })
+                            out["col_signs"] += 1
+    return out
+
+
+def compute_wall_street_datum(
+    site: LegalSite,
+    tiers: list[tuple[float, float, object]],
+    tier_idx: int,
+    a: np.ndarray,
+    b: np.ndarray,
+    n: np.ndarray,
+    L: float,
+    ty0: float,
+    ty1: float,
+    role: str,
+) -> dict:
+    """Compute per-wall hillside street-storey datum so uphill shopfronts never float or abort!
+
+    Handles:
+      - Normal tier-0 wall: street storey [ty0 .. min(ty1, max(ty0+3.8, lpmax+3.95))]
+      - Low uphill tier-0 basement plinth (e.g. B33034 Queen's Rd W at +1.56 m): solid plinth only
+      - Upper tier wall (idx >= 1) starting <= lpmax + 2.25 above uphill pavement: promoted to street wall
+        [lpmin-0.20 .. min(ty1, lpmax+4.35)] with backing clipped cleanly above ty0 if coplanar!
+    """
+    res = {
+        "is_street": False,
+        "foot_y": ty0,
+        "street_top": ty0,
+        "skip_backing_below": None,
+        "has_lower_plinth_on_wall": False,
+    }
+    if site.raised or role == "party_wall" or L < 1.9:
+        return res
+
+    # Sample local pavement along this edge (probing past aprons)
+    t_vec = (b - a) / max(L, 1e-9)
+    us = np.linspace(0.15, max(0.15, L - 0.15), max(3, int(L / 1.2) + 1))
+    hs, cls_hits = [], 0
+    for u in us:
+        px, pz = float(a[0] + t_vec[0] * u + n[0] * 0.65), float(a[1] + t_vec[1] * u + n[1] * 0.65)
+        hs.append(ground_h(site.gf, px, pz, site.gmin))
+        for dp in (0.65, 1.55, 2.55):
+            qx, qz = float(a[0] + t_vec[0] * u + n[0] * dp), float(a[1] + t_vec[1] * u + n[1] * dp)
+            if ground_cls(site.gf, qx, qz) in (1, 2, 6):
+                cls_hits += 1
+                break
+    lpmin, lpmax = float(min(hs)), float(max(hs))
+
+    if tier_idx == 0:
+        res["is_street"] = True
+        res["foot_y"] = ty0
+        # On uphill edges where tier-0 ends < 2.25 m above local pavement, leave tier-0 as solid plinth
+        if cls_hits > 0 and (ty1 - lpmax) < 2.25:
+            res["has_lower_plinth_on_wall"] = True
+            res["street_top"] = ty1
+        elif len(tiers) >= 2 and (ty1 - ty0) >= 6.0 and float(site.omega_ground.area) >= 350.0:
+            # Wide modern commercial podium (e.g. Soho 189): taller street zone fits canopy + acoustic louvre band
+            res["street_top"] = min(ty1, max(ty0 + 5.8, lpmax + 6.0))
+        else:
+            res["street_top"] = min(ty1, max(ty0 + 3.8, lpmax + 4.10))
+        return res
+
+    # Upper tier wall promoted to street-storey on steep hillside (e.g. B33034 san[1] Queen's Rd W!)
+    if role == "street_front" and cls_hits > 0 and ty0 <= lpmax + 2.25 and ty1 >= lpmax + 3.40:
+        # Check if tier-0 sits directly behind/coplanar with this edge
+        mid = (a + b) * 0.5
+        lower_poly = tiers[tier_idx - 1][2]
+        is_coplanar = (lower_poly.distance(Point(mid)) < 0.16)
+        res["is_street"] = True
+        res["foot_y"] = lpmin - 0.20
+        res["street_top"] = min(ty1, lpmax + 4.35)
+        res["skip_backing_below"] = ty0 if is_coplanar else None
+        return res
+
+    return res
+
+
+def emit_qilou_arcade(
+    mb: K.Ledger,
+    site: LegalSite,
+    tiers: list[tuple[float, float, object]],
+    world_clear: WorldClearance,
+) -> int:
+    """Dress surveyed or constructive HK 騎樓 overhangs with crisp underside fascia trim beams.
+
+    Strictly enforces hk-open-pavements (and Street View findings on block_-7_-2):
+      - NEVER drops synthetic columns onto mapped public footway (cls==2) or carriageway (cls==1).
+      - Keeps walkways 100% open underneath cantilevered 騎樓 overhangs.
+      - Places colonnade columns ONLY on private plot apron (cls==0) under deep overhangs (>= 2.2 m).
+    """
+    if len(tiers) < 2 or site.raised:
+        return 0
+    ty0, ty1, gpoly = tiers[0]
+    uy0, uy1, upoly = tiers[1]
+    ov = safe_diff(upoly, gpoly)
+    if ov.is_empty or ov.area < 2.5:
+        return 0
+    soffit_y = float(uy0)
+    if soffit_y - site.gmax < 2.6:
+        return 0
+
+    features_placed = 0
+    trim_col = P.tint(site.palette.lin()["trim"], 0.88)
+    half = 0.16
+    for p in B.polys(ov):
+        if p.area < 2.0:
+            continue
+        for a, b, n, L in wall_edges(p):
+            if L < 2.8:
+                continue
+            mid = (a + b) * 0.5
+            # Only outer rim edges facing AWAY from the ground tier wall
+            if gpoly.buffer(0.18).contains(Point(mid)):
+                continue
+            # Skip edges touching adjacent buildings directly
+            if any(opoly.buffer(0.35).contains(Point(mid + n * 0.35)) for _, ob, ot, opoly in site.neighbours if ob <= soffit_y and ot >= ty0):
+                continue
+            p_out = mid + n * 0.8
+            if ground_cls(site.gf, float(p_out[0]), float(p_out[1])) not in (1, 2, 6):
+                continue
+            t_vec = (b - a) / L
+            side = side_name(n, site.bearing)
+            # Crisp cantilevered 騎樓 soffit fascia lip welded flush along underside outer rim
+            cpoly_beam = Polygon([
+                a - n * 0.14,
+                b - n * 0.14,
+                b - n * 0.02,
+                a - n * 0.02,
+            ])
+            if world_clear.can_place(cpoly_beam, soffit_y - 0.18, soffit_y - 0.005):
+                with mb.part("overhang", "rule", site.bid, side=side, what="qilou_fascia", w=round(L, 2)):
+                    mb.add_box(
+                        "V4Trim",
+                        v3(a, 0.0),
+                        np.array([t_vec[0], 0.0, t_vec[1]], dtype=np.float64),
+                        np.array([n[0], 0.0, n[1]], dtype=np.float64),
+                        UP,
+                        0.06, L - 0.06, soffit_y - 0.18, soffit_y - 0.005, -0.14, -0.02,
+                        trim_col,
+                        skip_back=True,
+                    )
+                world_clear.add("overhang", cpoly_beam, soffit_y - 0.18, soffit_y - 0.005)
+                features_placed += 1
+            # Colonnade columns ONLY inside private plot apron (cls == 0), NEVER on public cls==2 footway!
+            n_cols = max(2, int(round(L / 4.0)) + 1)
+            for i in range(n_cols):
+                u = 0.45 + (L - 0.90) * i / max(1, n_cols - 1)
+                c_xy = a + t_vec * u - n * 0.24
+                if ground_cls(site.gf, float(c_xy[0]), float(c_xy[1])) != 0:
+                    continue
+                if gpoly.distance(Point(c_xy)) < 1.8:
+                    continue
+                gh = ground_h(site.gf, float(c_xy[0]), float(c_xy[1]), site.gmin)
+                if soffit_y - gh < 2.6:
+                    continue
+                cpoly = shapely.box(float(c_xy[0]) - half, float(c_xy[1]) - half, float(c_xy[0]) + half, float(c_xy[1]) + half)
+                if not world_clear.can_place(cpoly, gh - 0.3, soffit_y - 0.19):
+                    continue
+                with mb.part("column", "rule", site.bid, side=side, what="qilou_colonnade", h=round(soffit_y - gh, 1)):
+                    mb.add_box(
+                        "V4Trim",
+                        v3(c_xy, 0.0),
+                        np.array([t_vec[0], 0.0, t_vec[1]], dtype=np.float64),
+                        np.array([n[0], 0.0, n[1]], dtype=np.float64),
+                        UP,
+                        -half, half, gh - 0.30, soffit_y - 0.19, -half, half,
+                        trim_col,
+                        skip_back=False,
+                    )
+                world_clear.add("column", cpoly, gh - 0.3, soffit_y - 0.19)
+                features_placed += 1
+    return features_placed
 
 
 def _emit_arcade_columns(wf: WallFrame, u0: float, u1: float, d_col: float, soffit_y: float, trim_col) -> None:
@@ -1873,7 +2682,11 @@ def emit_roof_crown(
                         F.quad_wall(mb, "V4Trim", a, b, roof_y, roof_y + th, n, rgb("#c4c6c1"))
                 break
 
-    # 3. Optional terrace garden shrubs along roof rim
+    # 3. Rooftop photovoltaic solar panels (1-3 tilted rows packed strictly clear of parapet/stair house/tank)
+    if main_poly.area >= 22.0 and seeded(f"solar:{site.bid}:{roof_y:.1f}") < (0.45 if add_terrace_garden else 0.72):
+        emit_rooftop_solar_panels(mb, site, main_poly, roof_y, try_pack)
+
+    # 4. Optional terrace garden shrubs along roof rim
     if add_terrace_garden and main_poly.area >= 30.0:
         ring_coords = list(main_poly.exterior.coords)
         if len(ring_coords) >= 2:
@@ -1889,6 +2702,60 @@ def emit_roof_crown(
                 rnd = np.random.default_rng(int(seeded(f"tg:{site.bid}:{roof_y:.1f}") * 1e6))
                 with mb.part("planting", "rule", site.bid):
                     K.hedge(mb, pts, np.array([n2[0], 0.0, n2[1]]), 0.72, 0.34, rnd, wall=False)
+
+
+def emit_rooftop_solar_panels(mb: K.Ledger, site: LegalSite, main_poly, roof_y: float, try_pack) -> int:
+    """Emit 1-3 rows of tilted (~16 deg) photovoltaic solar panels welded to y=roof_y via steel legs."""
+    cx, cz = main_poly.centroid.x, main_poly.centroid.y
+    x0, z0, x1, z1 = main_poly.bounds
+    pw = 2.6 if (x1 - x0) >= 6.5 else 1.8
+    pd = 1.15
+    rise = pd * math.tan(math.radians(16.0))
+    y_lo = roof_y + 0.28
+    y_hi = y_lo + rise
+    pv_col = rgb("#1c2d42")
+    pv_edge = K.ALU
+    placed = 0
+    row_offsets = [-2.4, -0.6, 1.2, 2.9, -4.1]
+    col_offsets = [-2.8, 0.0, 2.8, -5.6, 5.6]
+    for dz in row_offsets:
+        if placed >= 6:
+            break
+        for dx in col_offsets:
+            if placed >= 6:
+                break
+            rp = shapely.box(cx + dx - pw * 0.5, cz + dz - pd * 0.5, cx + dx + pw * 0.5, cz + dz + pd * 0.5)
+            if not try_pack(rp):
+                continue
+            bx0, bz0, bx1, bz1 = cx + dx - pw * 0.5, cz + dz - pd * 0.5, cx + dx + pw * 0.5, cz + dz + pd * 0.5
+            # Tilted south-facing PV surface (high edge at north bz0, low edge at south bz1)
+            p_nw = np.array([bx0, y_hi, bz0])
+            p_ne = np.array([bx1, y_hi, bz0])
+            p_se = np.array([bx1, y_lo, bz1])
+            p_sw = np.array([bx0, y_lo, bz1])
+            n_up = np.cross(p_sw - p_nw, p_ne - p_nw)
+            n_up = n_up / max(np.linalg.norm(n_up), 1e-9)
+            if n_up[1] < 0:
+                n_up = -n_up
+            with mb.part("solar panel", "rule", site.bid, w=round(pw, 2), d=round(pd, 2)):
+                # Solid underside backing plate shifted 0.025 m down so zero flicker
+                off_d = -n_up * 0.028
+                mb.add_quad("V4Frame", p_nw + off_d, p_ne + off_d, p_se + off_d, p_sw + off_d, K.STEEL, -n_up)
+                # Deep blue photovoltaic glass top face
+                mb.add_quad("V4Glass", p_nw, p_sw, p_se, p_ne, pv_col, n_up)
+                # Raised aluminium perimeter frame & vertical cell mullions (+0.008 m clear of glass)
+                off_f = n_up * 0.008
+                mb.bar("V4Frame", p_nw + off_f, p_ne + off_f, 0.035, pv_edge)
+                mb.bar("V4Frame", p_sw + off_f, p_se + off_f, 0.035, pv_edge)
+                for frac in (0.0, 0.33, 0.67, 1.0):
+                    px = bx0 + pw * frac
+                    mb.bar("V4Frame", np.array([px, y_hi, bz0]) + off_f, np.array([px, y_lo, bz1]) + off_f, 0.026, pv_edge)
+                # Four flush steel mounting legs welded down to roof_y
+                for lx in (bx0 + 0.25, bx1 - 0.25):
+                    mb.bar("V4Frame", np.array([lx, roof_y, bz0 + 0.12]), np.array([lx, y_hi - 0.02, bz0 + 0.12]), 0.042, K.STEEL)
+                    mb.bar("V4Frame", np.array([lx, roof_y, bz1 - 0.12]), np.array([lx, y_lo - 0.02, bz1 - 0.12]), 0.042, K.STEEL)
+            placed += 1
+    return placed
 
 
 def emit_pergola_garden(mb: K.Ledger, bid: str, fp, gf, palette: Palette) -> None:

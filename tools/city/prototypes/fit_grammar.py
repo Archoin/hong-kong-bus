@@ -61,16 +61,27 @@ def pick_grammar(site: HK.LegalSite, role: str, is_podium: bool) -> str:
     return "composite_ribbon" if site.dominant == "strip" else "tower_punched_grid"
 
 
-def _compose_grammar_wall(wf: HK.WallFrame, is_street_tier: bool, is_podium: bool, want_title: bool = False) -> str:
+def _compose_grammar_wall(
+    wf: HK.WallFrame,
+    is_street_tier: bool,
+    is_podium: bool,
+    want_title: bool = False,
+    street_datum: dict | None = None,
+    is_modern_podium: bool = False,
+) -> tuple[str, bool]:
     site = wf.site
     y0, y1 = wf.y0, wf.y1
     street_info = {"street_top": y0, "canopy_top": None}
     is_comm = site.dominant in ("strip", "punched", "curtain", "balcony", "bay")
-    if is_street_tier:
-        street_top = min(y1, max(y0 + 3.8, site.gmax + 3.8))
+    sd = street_datum or {"is_street": is_street_tier, "foot_y": y0, "street_top": min(y1, max(y0 + 3.8, site.gmax + 3.8)), "skip_backing_below": None, "has_lower_plinth_on_wall": False}
+    if sd["is_street"]:
+        street_top = float(sd["street_top"])
         street_info = HK.emit_street_storey(
-            wf, foot_y=y0, top_y=street_top, is_commercial=is_comm,
+            wf, foot_y=float(sd["foot_y"]), top_y=street_top, is_commercial=is_comm,
             bay_width=3.8, has_canopy=is_comm, add_arcade=False,
+            is_modern_podium=is_modern_podium,
+            skip_backing_below=sd.get("skip_backing_below"),
+            has_lower_plinth_on_wall=bool(sd.get("has_lower_plinth_on_wall")),
         )
         y_upper0 = street_top
     else:
@@ -82,7 +93,7 @@ def _compose_grammar_wall(wf: HK.WallFrame, is_street_tier: bool, is_podium: boo
                 wf.rect("V4Wall", 0.0, wf.L, y_upper0, y1, 0.0, site.palette.lin()["wall"])
         return "plain", False
 
-    if wf.role == "party_wall" or wf.L < 1.80:
+    if wf.role == "party_wall" or wf.L < 2.20:
         with wf.mb.part("wall", "rule", site.bid, side=wf.side):
             wf.rect("V4Wall", 0.0, wf.L, y_upper0, y1, 0.0, site.palette.lin()["wall"])
         return "party_wall", False
@@ -137,13 +148,11 @@ def _compose_grammar_wall(wf: HK.WallFrame, is_street_tier: bool, is_podium: boo
     for op, oid in created:
         uwf.alloc.reserve(op["u0"] - 0.04, op["u1"] + 0.04, op["y0"] - 0.04, op["y1"] + 0.04, -0.78 if op.get("balcony") else -0.20, 0.06, "opening", owner_part=oid)
 
-    # Building title & hanging sign (strictly verified via uwf.alloc & world_clear)
+    # Building title placed before owner items so windows/AC stay clear
     title_ok = False
     if want_title:
         ct = street_info.get("canopy_top")
         title_ok = HK.emit_building_title(uwf, y_hint=max(uwf.y0 + 0.14, (ct + 0.16) if ct else uwf.y0 + 0.14))
-    if is_comm and wf.role == "street_front":
-        HK.emit_hanging_sign(uwf, street_top=street_info["street_top"], canopy_top=street_info.get("canopy_top"))
 
     # Emit semantic parts on each opening
     is_front = wf.role in ("street_front", "corner_return")
@@ -175,8 +184,9 @@ def _compose_grammar_wall(wf: HK.WallFrame, is_street_tier: bool, is_podium: boo
         for cand in (0.45, uwf.L - 0.45):
             if HK.emit_drain_pipe(uwf, cand, y_upper0 + 0.15, y1 - 0.15, floor_ys):
                 break
-    if is_comm:
-        HK.emit_billboard_ad(uwf)
+    if is_comm and wf.role in ("street_front", "corner_return"):
+        HK.emit_hanging_sign(uwf, street_top=street_info["street_top"], canopy_top=street_info.get("canopy_top"))
+    HK.emit_billboard_ad(uwf)
     wf.slots.extend(uwf.slots)
     return gname, title_ok
 
@@ -187,8 +197,10 @@ def compose_building(
     raw_tiers: list[tuple[float, float, object]],
     world_clear: HK.WorldClearance,
     slots_out: list[dict],
+    survey_row: dict | None = None,
+    raw_tris=None,
 ) -> dict:
-    tiers = HK.sanitize_survey_tiers(raw_tiers, site, max_tiers=3)
+    tiers = HK.apply_qilou_setback(site, HK.sanitize_survey_tiers(raw_tiers, site, max_tiers=3))
     floor_bands = []
     floor_num = 1
     if not site.raised:
@@ -210,18 +222,26 @@ def compose_building(
     grammars_used = set()
     title_done = False
 
+    col_stats = HK.extract_and_emit_survey_columns(
+        mb, site, raw_tiers, tiers, world_clear, slots_out,
+        survey_row=survey_row, raw_tris=raw_tris,
+    )
+
     for idx, (ty0, ty1, tpoly) in enumerate(tiers):
         lower = tiers[idx - 1][2] if idx > 0 else None
         upper = tiers[idx + 1][2] if idx + 1 < len(tiers) else None
         HK.emit_tier_envelope_flats(mb, site, tpoly, ty0, ty1, idx == 0, idx == len(tiers) - 1, lower, upper)
         edges = HK.wall_edges(tpoly)
         is_podium = (len(tiers) >= 2 and idx == 0 and ty1 - ty0 >= 6.0)
-        roles = [HK.detect_wall_role(site, a, b, n, L, ty0, ty1) for a, b, n, L in edges]
+        is_modern_podium = bool(is_podium and float(site.omega_ground.area) >= 350.0)
+        is_roof_cap = (idx > 0 and tpoly.area < 22.0)
+        roles = ["party_wall" if is_roof_cap else HK.detect_wall_role(site, a, b, n, L, ty0, ty1) for a, b, n, L in edges]
         primary_ei = max((i for i, r in enumerate(roles) if r == "street_front" and edges[i][3] >= 4.0), key=lambda i: edges[i][3], default=-1)
         for ei, (a, b, n, L) in enumerate(edges):
             side = HK.side_name(n, site.bearing)
             role = roles[ei]
             cl, cr = HK.is_concave_corner(edges, ei)
+            sd = HK.compute_wall_street_datum(site, tiers, idx, a, b, n, L, ty0, ty1, role)
             wf = HK.WallFrame(
                 mb=mb, site=site, a=a, b=b, n=n, L=L, y0=ty0, y1=ty1,
                 side=side, role=role, tier_polys=tiers, world_clear=world_clear,
@@ -229,13 +249,17 @@ def compose_building(
             )
             mb.side = side
             want_t = (not title_done and idx <= 1 and not site.raised and ei == primary_ei)
-            gname, t_ok = _compose_grammar_wall(wf, is_street_tier=(idx == 0 and not site.raised), is_podium=is_podium, want_title=want_t)
+            gname, t_ok = _compose_grammar_wall(
+                wf, is_street_tier=sd["is_street"], is_podium=is_podium,
+                want_title=want_t, street_datum=sd, is_modern_podium=(is_modern_podium and idx == 0),
+            )
             if t_ok:
                 title_done = True
             grammars_used.add(gname)
             slots_out.extend(wf.slots)
         mb.side = None
 
+    HK.emit_qilou_arcade(mb, site, tiers, world_clear)
     top_y, top_poly = tiers[-1][1], tiers[-1][2]
     HK.emit_roof_crown(
         mb, site, top_poly, top_y, world_clear,
@@ -249,7 +273,7 @@ def compose_building(
                 add_stair_house=False, add_water_tank=False, add_terrace_garden=True,
                 higher_poly=tiers[1][2],
             )
-    return {"grammars": sorted(grammars_used), "tiers": len(tiers)}
+    return {"grammars": sorted(grammars_used), "tiers": len(tiers), "survey_cols": col_stats}
 
 
 def build_block(block: str, out_dir: Path) -> dict:
@@ -284,7 +308,7 @@ def build_block(block: str, out_dir: Path) -> dict:
         )
         mb.rulers[bid] = (site.right, site.zero)
         finishes[bid] = site.palette.finish
-        meta_b[bid] = compose_building(mb, site, bs, world_clear, slots_all)
+        meta_b[bid] = compose_building(mb, site, bs, world_clear, slots_all, survey_row=row)
 
     stats = HK.write_outputs(block, out_dir, ctx["man"], mb, slots_all, ctx["centre"], finishes, {"approach": "fit_grammar", "buildings": meta_b})
     stats["seconds"] = round(time.time() - t0, 2)

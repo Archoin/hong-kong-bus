@@ -83,7 +83,21 @@ class SyntheticGround:
         return out
 
 
-def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list, str, float]], SyntheticGround, list]:
+def _box_tris(x0: float, z0: float, x1: float, z1: float, y0: float, y1: float) -> np.ndarray:
+    """Build 12 outward triangles (N, 3, 3) for a synthetic survey prism (x, y, z)."""
+    p = np.array([
+        [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1],
+        [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1],
+    ], dtype=np.float64)
+    idx = [
+        (0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5),
+        (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7),
+        (4, 5, 6), (4, 6, 7), (3, 2, 1), (3, 1, 0),
+    ]
+    return p[np.array(idx)]
+
+
+def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple], SyntheticGround, list]:
     """Generate one synthetic stress-test scene."""
     archetypes = [
         "flat_tong_lau",
@@ -93,6 +107,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         "narrow_5m_tong_lau",
         "tower_140m_refuge",
         "wide_podium_tower",
+        "sloped_qilou_colonnade",
     ]
     kind = archetypes[idx % len(archetypes)]
     doms = ["strip", "punched", "balcony", "bay", "curtain"]
@@ -103,7 +118,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         fp = shapely.box(0, 0, w, d)
         gf = SyntheticGround(0.0, fp)
         dom = rng.choice(["strip", "punched"])
-        return kind, [(f"SYN_{idx}_0", [(0.0, h, fp)], dom, 3.0)], gf, []
+        return kind, [(f"SYN_{idx}_0", [(0.0, h, fp)], dom, 3.0, None)], gf, []
 
     if kind == "steep_hillside_35deg":
         w, d = rng.uniform(12.0, 18.0), rng.uniform(10.0, 14.0)
@@ -113,7 +128,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         gf = SyntheticGround(slope, fp, azimuth_rad=rng.choice([0.0, math.pi / 2, math.pi * 0.25]))
         gmin, _, gmax = HK.sample_ground_grid(gf, fp, 0.0)
         dom = rng.choice(doms)
-        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 3.1)], gf, []
+        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 3.1, None)], gf, []
 
     if kind == "narrow_alley_1_5m":
         w, d = rng.uniform(10.0, 16.0), rng.uniform(9.0, 12.0)
@@ -127,8 +142,8 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         gmin0, _, _ = HK.sample_ground_grid(gf, fp0, 0.0)
         gmin1, _, _ = HK.sample_ground_grid(gf, fp1, 0.0)
         return kind, [
-            (f"SYN_{idx}_0", [(gmin0, gmin0 + h0, fp0)], rng.choice(["strip", "punched", "bay"]), 3.0),
-            (f"SYN_{idx}_1", [(gmin1, gmin1 + h1, fp1)], rng.choice(["strip", "punched", "balcony"]), 3.0),
+            (f"SYN_{idx}_0", [(gmin0, gmin0 + h0, fp0)], rng.choice(["strip", "punched", "bay"]), 3.0, None),
+            (f"SYN_{idx}_1", [(gmin1, gmin1 + h1, fp1)], rng.choice(["strip", "punched", "balcony"]), 3.0, None),
         ], gf, []
 
     if kind == "L_concave_corner":
@@ -139,7 +154,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         gf = SyntheticGround(rng.uniform(0, 12), fp)
         gmin, _, gmax = HK.sample_ground_grid(gf, fp, 0.0)
         dom = rng.choice(["strip", "punched", "balcony", "bay"])
-        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 3.05)], gf, []
+        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 3.05, None)], gf, []
 
     if kind == "narrow_5m_tong_lau":
         w, d = rng.uniform(4.8, 5.8), rng.uniform(10.0, 14.0)
@@ -148,7 +163,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         gf = SyntheticGround(rng.uniform(0, 6), fp)
         gmin, _, gmax = HK.sample_ground_grid(gf, fp, 0.0)
         dom = rng.choice(["strip", "punched"])
-        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 2.95)], gf, []
+        return kind, [(f"SYN_{idx}_0", [(gmin, gmax + h, fp)], dom, 2.95, None)], gf, []
 
     if kind == "tower_140m_refuge":
         w, d = rng.uniform(18.0, 26.0), rng.uniform(16.0, 22.0)
@@ -156,7 +171,27 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
         h = rng.uniform(110.0, 140.0)
         gf = SyntheticGround(rng.uniform(0, 5), fp)
         dom = rng.choice(["curtain", "balcony", "punched"])
-        return kind, [(f"SYN_{idx}_0", [(0.0, h, fp)], dom, 3.25)], gf, []
+        return kind, [(f"SYN_{idx}_0", [(0.0, h, fp)], dom, 3.25, None)], gf, []
+
+    if kind == "sloped_qilou_colonnade":
+        # Hillside building with recessed ground tier, overhanging upper tier & 2 detached surveyed piers
+        w, d = rng.uniform(10.0, 14.0), rng.uniform(10.0, 13.0)
+        recess = 1.65
+        g_fp = shapely.box(0, 0, w, d - recess)
+        u_fp = shapely.box(0, 0, w, d)
+        gf = SyntheticGround(rng.uniform(6.0, 12.0), u_fp, azimuth_rad=math.pi / 2)
+        gmin, _, gmax = HK.sample_ground_grid(gf, u_fp, 0.0)
+        # Ensure ground plinth height sits cleanly between low & high sides to stress hillside dual-datum!
+        st_top = gmax + rng.uniform(3.9, 4.6)
+        u_top = st_top + rng.uniform(12.0, 18.0)
+        # Synthetic survey mesh containing main tiers + 2 detached 0.6x0.6 m colonnade piers under overhang
+        tris = np.concatenate([
+            _box_tris(0, 0, w, d - recess, gmin - 0.5, st_top),
+            _box_tris(0, 0, w, d, st_top, u_top),
+            _box_tris(0.6, d - 0.75, 1.25, d - 0.10, gmin - 0.5, st_top),
+            _box_tris(w - 1.25, d - 0.75, w - 0.6, d - 0.10, gmin - 0.5, st_top),
+        ])
+        return kind, [(f"SYN_{idx}_0", [(gmin, st_top, g_fp), (st_top, u_top, u_fp)], rng.choice(["strip", "punched"]), 3.05, tris)], gf, []
 
     # wide_podium_tower
     pw, pd = rng.uniform(26.0, 36.0), rng.uniform(22.0, 30.0)
@@ -168,7 +203,7 @@ def make_scene(idx: int, rng: random.Random) -> tuple[str, list[tuple[str, list,
     gf = SyntheticGround(rng.uniform(0, 10), pod_fp)
     gmin, _, gmax = HK.sample_ground_grid(gf, pod_fp, 0.0)
     dom = rng.choice(["balcony", "curtain", "punched", "bay"])
-    return kind, [(f"SYN_{idx}_0", [(gmin, gmax + pod_h, pod_fp), (gmax + pod_h, gmax + pod_h + tow_h, tow_fp)], dom, 3.15)], gf, []
+    return kind, [(f"SYN_{idx}_0", [(gmin, gmax + pod_h, pod_fp), (gmax + pod_h, gmax + pod_h + tow_h, tow_fp)], dom, 3.15, None)], gf, []
 
 
 def check_synthetic_soundness(mb: K.Ledger, gf: SyntheticGround, buildings: list, tmp_dir: Path, name: str) -> dict:
@@ -207,7 +242,7 @@ def check_synthetic_soundness(mb: K.Ledger, gf: SyntheticGround, buildings: list
         reasons.append(f"doubled_m2={dbl_m2:.3f} ({dict(doubled.most_common(3))})")
 
     # Hanging check: every building's lowest wall vertex must sit at or below gmin + 0.05
-    for bid, tiers, _, _ in buildings:
+    for bid, tiers, _, _, _ in buildings:
         fp = tiers[0][2]
         gmin, _, _ = HK.sample_ground_grid(gf, fp, 0.0)
         b_tri_mask = np.array([parts[o]["building"] == bid for o in O], dtype=bool)
@@ -302,8 +337,8 @@ def run_fuzz(count: int = 102, out_json: Path | None = None, seed: int = 2026122
             world_clear = HK.WorldClearance(gap=0.06)
             slots: list[dict] = []
             street_poly = shapely.difference(gf.footway.buffer(10.0), gf.fp)
-            nbr_all = [(bid, tiers[0][0], tiers[-1][1], tiers[0][2]) for bid, tiers, _, _ in bldgs]
-            for bid, tiers, dom, fh in bldgs:
+            nbr_all = [(bid, tiers[0][0], tiers[-1][1], tiers[0][2]) for bid, tiers, _, _, _ in bldgs]
+            for bid, tiers, dom, fh, raw_tris in bldgs:
                 nbrs = [n for n in nbr_all if n[0] != bid]
                 site = HK.build_legal_site(
                     bid=bid, raw_fp=tiers[0][2], base=tiers[0][0], top=tiers[-1][1],
@@ -311,7 +346,7 @@ def run_fuzz(count: int = 102, out_json: Path | None = None, seed: int = 2026122
                     dominant=dom, fh=fh,
                 )
                 mb.rulers[bid] = (site.right, site.zero)
-                cfn(mb, site, tiers, world_clear, slots)
+                cfn(mb, site, tiers, world_clear, slots, raw_tris=raw_tris)
 
             chk = check_synthetic_soundness(mb, gf, bldgs, tmp, f"s{i}")
             chk["scene_idx"] = i

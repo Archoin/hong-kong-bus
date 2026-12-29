@@ -221,3 +221,76 @@ All three approaches consume **zero lines of per-block hand-authored `parts/*.js
 | `approach1_typology` | 95.5 | 89.3 | 6/94 | **0** | 0.05 | 25.0 | 1.1 | 2.5 | 0.1 | 0.8 | **0.0** | **0** | 2 | **0** | 2,244 / 296 | 82.8 | 70.5 |
 | `approach2_grammar` | **96.4** | **91.5** | **5/94** | **0** | 0.05 | 25.1 | 1.2 | 2.5 | **0.0** | 0.8 | **0.0** | **0** | 1 | **0** | **5,324 / 470** | 82.6 | 71.2 |
 | `approach3_bay_assembly` | 96.0 | 89.5 | **5/94** | **0** | 0.05 | 24.6 | 1.3 | 2.5 | **0.0** | 0.8 | **0.0** | **0** | 1 | **0** | 3,921 / 309 | 82.6 | 71.3 |
+
+---
+
+## 10. Iteration 2 — Street View Audit & 5 Constructive Upgrades (`block_-7_-2`)
+
+Committed Iteration 1 (including the self-contained 4-way WebGL2 viewer `docs/BLOCK_-7_-2_INTERACTIVE_COMPARE.html`) at `dc8d0fe9`.
+
+### Local Street View Audit Findings (8 exact-pose shots, gitignored reference only)
+- **Storefront continuity:** Queen's Rd W, Des Voeux Rd W, Wilmer St, and Soho 189 podium are 100% active ground-floor shopfronts, roller shutters, glazed fronts, or stair doors.
+- **騎樓 (`Qilou`) overhangs:** Overhanging tenements along Queen's Rd W, Des Voeux Rd W, and Wilmer St are cantilevered overhangs with recessed shopfronts beneath (no synthetic free-standing columns blocking public `cls==2` footway; the single corner colonnade at `B33041` sits within its own surveyed frontage).
+- **Blank/empty walls:** Soho 189 podium carries horizontal glazed bands (not blank); exposed windowless gable/flank walls beside open corners carry large flat ad boards/murals; service flanks carry dense split-unit condensers (`ACOutdoorUnit`).
+- **Projecting signs & lightboxes:** Mix of tall vertical neon blades, wide horizontal neon signboards on stays, compact projecting shop lightboxes, and flat upper-wall square lightboxes.
+
+### 5 New Constructive Rules Added
+1. **Aggressive storefront coverage (`hk_primitives.py`):** Band-level `clear_front_distance()` testing only the forward extrusion box (ignoring sideways adjacent row houses), `classify_span_pavement()` probing `d in (0.45, 1.35, 2.45)`, `opening_is_clear(..., use_band_only=True)` on ground-floor shops/garages (keeping full neighbour footprints + `pad_top=1.25` parapet check on upper floors), relaxed `L >= 1.9` and `clear_front_distance >= 2.2`.
+2. **Hong Kong 騎樓 (`Qilou`) rule (`hk_primitives.py`):** `apply_qilou_setback()` recesses eligible single-tier commercial ground walls under wide footways; `emit_qilou_arcade()` welds crisp cantilevered `qilou_fascia` overhang lips flush at the underside outer rim and restricts synthetic colonnade columns strictly to private (`cls==0`) aprons (never blocking public `cls==2` footway).
+3. **Blank-wall & billboard fixes (`hk_primitives.py` + 3 composers):** `detect_wall_role()` no longer falsely classifies unblocked open-air walls as `party_wall`; rooftop stair bulkheads (`idx > 0 and area < 22 m²`) stay plain concrete walls; narrow-wall opening cutoff set to `2.20 m`; `emit_billboard_ad()` scales large placeholder billboards (`ads`) onto genuinely clear exposed flanks and upper-wall square lightboxes.
+4. **Multi-profile neon/lightbox placeholders (`hk_primitives.py`):** Expanded `emit_hanging_sign()` to 3 profiles (`vertical_neon`, `wide_neon`, `lightbox`, up to 3 per wide commercial front with `>= 3.0 m` horizontal / `>= 2.2 m` vertical separation and diagonal-stay clearance reserved after window fittings).
+5. **Rooftop solar panels (`part_kit.py` + `hk_primitives.py`):** Added `"solar panel"` (`太陽能板`) to `part_kit.KINDS` and `emit_rooftop_solar_panels()` packing 1–3 rows of tilted `~16°` PV panels welded to flat roofs via steel legs.
+
+### Verified Iteration 2 Results (`block_-7_-2`, 34 scored buildings)
+
+| Check / Approach | Soundness (min / area) | Broken | Cross | Dbl m² | SelfShop | PaveLow | LumBad | Shopfronts | Signs | Ads | Solar | Qilou Fascia | Total Slots | Fidelity | Legacy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `fuzz_primitives.py` (102 scenes) | 102/102 passed | **0** | **0** | **0.000** | — | — | **0** | — | — | — | — | — | — | — | — |
+| `approach1_typology` | **99.0** (`91.1` / `99.6`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | 104 | 92 | 1 | 23 | 17 | **353** (8/8 kinds) | 82.3 | 70.6 |
+| `approach2_grammar` | **99.2** (`91.4` / `99.7`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | **110** | 138 | **8** | 23 | 17 | **409** (8/8 kinds) | **83.0** | **70.7** |
+| `approach3_bay_assembly` | **98.7** (`89.3` / `99.2`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | **110** | **152** | 6 | 23 | 17 | **421** (8/8 kinds) | 82.9 | 70.3 |
+
+---
+
+## 11. Iteration 3 — Street-Level & 騎樓 (`Qilou`) Upgrade (`block_-7_-2`)
+
+Addressed the 5 street-level and 騎樓 gaps identified against baseline and the 8 local exact-pose Street View audit shots (`sv_audit_review.html`, gitignored reference only):
+
+### 4 Constructive Rules Added
+1. **Survey-grounded 騎樓 colonnade & column extractor (`hk_primitives.py::extract_and_emit_survey_columns`):** Slices raw survey mesh `B.load(row)[0]` strictly inside `tier[0]` (plus upper terrace colonnade slices) *before* `clean_poly`/`strip_fins`.
+   - Recovers detached round podium columns (`circ > 0.80` -> 16-segment `mb.tube`, restoring **Soho 189 `B32989`'s 3 round columns**) and ground-level 騎樓 kerb/corner piers (`raw_g0.distance(centroid) >= 0.45`, exact-polygon fallback when `mrr.area > 1.35 * area`, max side `<= 2.4 m`, zero vertical overlap with solid tiers — restoring **`B33041`'s 2 surveyed piers** with **0 `pavement_low`**).
+   - Attaches vertical column-face `"signs"` placeholders (`sign box` + `TodoMark` `"signs"`) on street-facing ground-level rectangular 騎樓 piers.
+   - Registers all surveyed columns in `world_clear` so shopfronts, awnings, canopies, and hanging signs never cross them; keeps zero synthetic columns on public `cls == 2` footways.
+2. **Per-wall hillside street-storey datum (`hk_primitives.py::compute_wall_street_datum`):** Evaluates street-storey eligibility per edge against local `(lpmin, lpmax)`.
+   - Low uphill `tier[0]` edges (`ty1 - lpmax < 2.25 m`, e.g. `B33034` Queen's Rd W at `+1.56 m`) stay solid masonry plinths instead of aborting storefronts.
+   - Overhanging/upper `tier[>=1]` street edges starting at `ty0 <= lpmax + 2.25` (with `ty1 >= lpmax + 3.40`) are promoted to full-height grounded street walls (`[lpmin - 0.20 .. min(ty1, lpmax + 4.35)]`, backing clipped above `ty0` if coplanar) so `B33034` gets 3 grounded shopfronts, 2 awnings, 1 stair door, `building name` above the street storey, and Floor 1 residential windows cleanly above `11.7 m`.
+3. **HK shopfront rhythm, stair doors, clamped awnings & sparse titles (`hk_primitives.py`):**
+   - Splits ~65% of narrow commercial `street_front` tenements (`4.0–7.0 m`) into 1 shopfront + 1 narrow residential stair-lobby door (`1.05–1.25 m`).
+   - Clamps shop awnings across `(0.85, 0.72, 0.60, 0.50 m)` using forward-only `clear_front_distance()`, concave-corner and wide-wall acute-corner (`wf.L >= 10.0` end-margin) guards, `wf.L >= 3.6`, and `allow_tags={"shopfront", "shop pier"}` — lifting `awnings` from **`3–4` to `18–21`** with `0` crossings.
+   - Adds cockloft/mezzanine glazed transom (`閣樓`) support when `top_y - fascia_y1 >= 1.55 m` (skipped when a concrete canopy is active).
+   - Restricts `building name` plaques to wider fronts (`L >= 8.5 m`) or taller buildings (`H >= 36 m`), cutting block count from **`28` to `14`**.
+4. **Modern commercial podium street grammar (`hk_primitives.py::_emit_modern_podium_street`):** Wide multi-storey podiums (`area >= 350 m²`, e.g. Soho 189 `B32989`) get taller street zones (`lpmax + 6.0 m`), continuous tall dark-framed shopfront glazing with slim `0.24 m` piers, horizontal dark acoustic **`louvre`** bands (`3` on Soho 189), **`ribbed cladding`** flanks (`4` on Soho 189), `grooved cladding` (`8` in A3), ribbon glazing, and terrace planting.
+
+### Verified Iteration 3 Results (`fuzz_primitives.py` + `block_-7_-2`, 34 scored buildings)
+
+| Check / Approach | Soundness (`min` / `area`) | Broken | Cross | Dbl m² | SelfShop | PaveLow | LumBad | Shopfronts | Shop Name | Doors | Awnings | Signs | Bldg Name | Garage | Ads | Cols | Solar | Total Slots | AC Out / Win | Fidelity | Legacy |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `fuzz_primitives.py` (102 scenes, incl. `sloped_qilou_colonnade`) | 102/102 passed | **0** | **0** | **0.000** | — | — | **0** | — | — | — | — | — | — | — | — | — | — | — | 6,869 / 1,123 (`6.12×`) | — | — |
+| `approach1_typology` | **99.3** (`91.0` / `99.7`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | 83 | 81 | **24** | **18** | 88 | **14** | 6 | 1 | **8** | 23 | **315** (8/8) | 437 / 201 | 79.2 | 64.1 |
+| `approach2_grammar` | **99.3** (`91.4` / `99.7`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | **92** | **90** | 19 | **21** | 134 | **14** | 1 | **8** | **8** | 23 | **379** (8/8) | **1,146 / 356** | **79.3** | **64.4** |
+| `approach3_bay_assembly` | **99.0** (`91.1` / `99.6`) | **0/34** | **0** | 0.052 | **0** | **0** | **0** | **92** | **90** | 19 | **21** | **148** | **14** | 1 | 6 | **8** | 23 | **391** (8/8) | 755 / 218 | 79.2 | 64.3 |
+
+### Refreshed Visual & Interactive Outputs
+- `captures/parametric_compare/block_-7_-2/sv_audit_review.html` (1.37 MB, 40 embedded images, gitignored local SV audit)
+- `captures/parametric_compare/interactive/block_-7_-2_{approach1_typology,approach2_grammar,approach3_bay_assembly,interactive_compare}.html` (2.70–8.49 MB, with embedded surveyed land)
+- `docs/BLOCK_-7_-2_INTERACTIVE_COMPARE.html` (8.49 MB, verified zero Street View references, includes embedded surveyed land)
+
+### Iteration 3b — Unclosed-Seam 騎樓 Column Recovery & Land Layer in Interactive Viewer
+- **Missing far-right 騎樓 column on `B330411641501063C0` (`sv_audit_qrw_east`):** Raw survey mesh had 32 valid triangles at `x=[-612.57, -611.73], z=[-85.51, -84.71], y=[7.38, 11.52]` with a **5.6 cm unclosed seam** exceeding `build_shells.slice_at()`'s `0.02 m` snap tolerance. Added `hk_primitives._recover_open_pier_polys()` (without touching `build_shells.py`) to cluster dangling steep-triangle slice segments (`>= 3` distinct segments) into convex-hull pier polygons under overhanging tiers, restoring all **3** surveyed piers + vertical column-face `"signs"` placeholders (`+24` tris, `+3` parts, `+1` `signs` slot across A1/A2/A3).
+- **Surveyed land in interactive HTML viewers (`interactive_block_report.py`):** Added stdlib+numpy glTF binary reader and `pack_land()` cropping surrounding 3×3 `assets/city/ground/` + `paint/` GLBs once per HTML (`#d_land`, **77,746 tris**, **1.00 MB** gzip+base64 across 9 classes: `cw_asphalt`, `fw_stone_slab`, `fw_clay_brick`, `lane_concrete`, `kerb_granite`, `retaining_concrete`, `survey_ground`, `YellowPaint`, `WhitePaint`), with `Land: ON/OFF` toggle, `polygonOffset`, click-to-inspect info card, and land legend.
+- **Verified metrics:** `fuzz_primitives.py` **102/102** (`broken=0`, `cross=0`, `max_dbl=0.000 m²`); `block_-7_-2` **0/34 broken** across A1 (**99.3**), A2 (**99.3**), A3 (**99.1**) with `cross=0`, `dbl=0.052`, `self_shop=0`, `pavement_low=0`, `lum_bad=0`. Visually confirmed in `sv_audit_qrw_east_game.png` across A1/A2/A3 vs baseline.
+
+### Iteration 3c — Open 騎樓 Walkway & Thickened Kerb Columns
+- **Removed attached wall-stub extraction** from `hk_primitives.extract_and_emit_survey_columns()`, keeping only true detached surveyed columns. Eliminated the extra `1.20 × 2.32 m` wall stub blocking the pedestrian arcade on `B330411641501063C0` and 3 spurious divider fins on `B33044`, `B33047`, `B33053` — leaving the walkway wide open and unlocking **+3 shopfronts** (`86–95`), **+3 awnings** (`21–24`), and **+0.7–0.8 Fidelity** (`79.9–80.0`).
+- **Thickened thin ground-level 騎樓 rectangular columns inward** (`target_d = min(0.58, w_long * 0.85)`, outer street-facing edge fixed clear of carriageway) turning `B33041`'s `0.95 × 0.29 m` and `0.90 × 0.26 m` survey skins into sturdy `~0.95 × 0.58 m` and `~0.90 × 0.58 m` RC pillars.
+- **Verified metrics:** `fuzz_primitives.py` **102/102** (`broken=0`, `cross=0`, `max_dbl=0.000 m²`); `block_-7_-2` **0/34 broken** (`A1: 99.3`, `A2: 99.3`, `A3: 99.1`, `cross=0`, `dbl=0.052`, `self_shop=0`, `pavement_low=0`, `lum_bad=0`). `docs/BLOCK_-7_-2_INTERACTIVE_COMPARE.html` refreshed (**8.51 MB** with land); `sv_audit_review.html` refreshed (**1.40 MB**, 40 images).

@@ -69,6 +69,7 @@ KINDS = {
     "roof house": ("Stair house or roof hut", "梯屋／天台屋", "roof", "What stands on the roof: the head of the stairs, lift machine rooms, huts."),
     "sheet roof": ("Sheet roof", "鐵皮屋頂", "roof", "A sloping metal sheet over part of a roof."),
     "water tank": ("Water tank", "水箱", "roof", "A tank for flushing or drinking water."),
+    "solar panel": ("Solar panel", "太陽能板", "roof", "Photovoltaic panels on a tilted steel frame on a flat roof."),
     "satellite dish": ("Satellite dish", "碟形天線", "roof", "A dish aerial on its stand."),
     "planting": ("Planting on a terrace edge", "平台綠化", "other", "Shrubs in a trough along the edge of a terrace or a planted opening."),
     "pergola": ("Pergola and planting", "花棚", "other", "A garden shelter with climbing plants."),

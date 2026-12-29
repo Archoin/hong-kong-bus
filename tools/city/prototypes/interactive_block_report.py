@@ -28,6 +28,8 @@ import gzip
 import html
 import json
 import os
+import re
+import struct
 import sys
 from pathlib import Path
 
@@ -75,6 +77,21 @@ SC = {
 }
 assert set(SC) == set(B.MARKS), f"SC mismatch vs B.MARKS: {set(SC) ^ set(B.MARKS)}"
 
+LAND_ID_BASE = 0xF00000
+LAND_KINDS = [
+    ("cw_asphalt", "Carriageway", "車行道", "Mapped HyD CSDI vehicle carriageway asphalt surface.", "#464a52"),
+    ("fw_stone_slab", "Pedestrian footway (stone)", "行人路石磚", "Mapped HyD CSDI stone-slab pedestrian pavement.", "#bab4a8"),
+    ("fw_clay_brick", "Pedestrian footway (brick)", "行人路紅磚", "Mapped HyD CSDI clay-brick pedestrian pavement.", "#a66152"),
+    ("lane_concrete", "Side & back lane", "後巷及橫巷", "Mapped HyD CSDI side or back service lane.", "#8a867e"),
+    ("kerb_granite", "Granite kerb", "花崗岩路緣石", "Survey-aligned kerb edging separating footway and carriageway.", "#736f68"),
+    ("retaining_concrete", "Retaining wall", "護土牆", "Hillside retaining wall supporting sloped ground tiers.", "#918d84"),
+    ("survey_ground", "Hillside terrain", "山坡地形", "Lands Department TERRAIN(TB) surveyed ground mesh.", "#838c79"),
+    ("YellowPaint", "Road markings (yellow)", "黃色道路標線", "Yellow kerb/no-stopping/box road markings.", "#e8be2c"),
+    ("WhitePaint", "Road markings (white)", "白色道路標線", "White lane/crossing/stop road markings.", "#e2e2de"),
+]
+LAND_MAP = {k[0]: i for i, k in enumerate(LAND_KINDS)}
+LAND_META = [[k[1], k[2], k[3], k[4]] for k in LAND_KINDS]
+
 SRCS = ["survey", "photo model", "rule"]
 KINDS = list(K.KINDS)
 KI = {k: i for i, k in enumerate(KINDS)}
@@ -121,7 +138,121 @@ def compute_cams(block: str, centre: np.ndarray, v_pts: np.ndarray) -> list:
     ]
 
 
-def pack_approach(block: str, app_id: str, bench_runs: dict, cams_override=None) -> tuple[dict, str, dict]:
+def _gltf_acc(gltf: dict, bin_bytes: bytes, idx: int) -> np.ndarray:
+    acc = gltf["accessors"][idx]
+    bv = gltf["bufferViews"][acc["bufferView"]]
+    offset = int(bv.get("byteOffset", 0)) + int(acc.get("byteOffset", 0))
+    count = int(acc["count"])
+    ctype_map = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+    comp_map = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+    dt = np.dtype(ctype_map[acc["componentType"]])
+    nc = comp_map[acc["type"]]
+    stride = int(bv.get("byteStride", 0))
+    if stride and stride != dt.itemsize * nc:
+        raw = np.frombuffer(bin_bytes, dtype=np.uint8, count=count * stride, offset=offset).reshape(count, stride)
+        return np.ascontiguousarray(raw[:, : dt.itemsize * nc]).view(dt).reshape(count, nc)
+    arr = np.frombuffer(bin_bytes, dtype=dt, count=count * nc, offset=offset)
+    return arr.reshape(count, nc) if nc > 1 else arr
+
+
+def _read_glb_prims(path: Path) -> list[tuple[str, np.ndarray]]:
+    """Minimal stdlib+numpy glTF 2.0 binary reader returning [(material_name, tris_Nx3x3)]."""
+    raw = path.read_bytes()
+    if raw[:4] != b"glTF":
+        return []
+    pos = 12
+    gltf, bin_bytes = None, b""
+    while pos < len(raw):
+        clen, ctype = struct.unpack("<II", raw[pos : pos + 8])
+        chunk = raw[pos + 8 : pos + 8 + clen]
+        if ctype == 0x4E4F534A:
+            gltf = json.loads(chunk)
+        elif ctype == 0x004E4942:
+            bin_bytes = chunk
+        pos += 8 + clen
+    if not gltf or not bin_bytes:
+        return []
+    mats = gltf.get("materials", [])
+    out: list[tuple[str, np.ndarray]] = []
+    for mesh in gltf.get("meshes", []):
+        for prim in mesh.get("primitives", []):
+            if "POSITION" not in prim.get("attributes", {}):
+                continue
+            mat_i = prim.get("material")
+            mname = mats[mat_i].get("name", "") if (mat_i is not None and mat_i < len(mats)) else ""
+            verts = _gltf_acc(gltf, bin_bytes, prim["attributes"]["POSITION"]).astype(np.float64)
+            if "indices" in prim:
+                idx = _gltf_acc(gltf, bin_bytes, prim["indices"]).astype(np.int64).reshape(-1, 3)
+            else:
+                idx = np.arange(len(verts) // 3 * 3, dtype=np.int64).reshape(-1, 3)
+            if len(idx):
+                out.append((mname, verts[idx]))
+    return out
+
+
+def pack_land(
+    block: str,
+    centre: np.ndarray,
+    world_xz_bounds: tuple[float, float, float, float],
+    pad: float = 24.0,
+    qscale: float = 100.0,
+) -> tuple[dict | None, str]:
+    """Crop & compress surrounding 3x3 surveyed ground + paint GLBs into one shared binary buffer."""
+    m = re.match(r"^block_(-?\d+)_(-?\d+)$", block)
+    if not m:
+        return None, ""
+    bx0, bz0 = int(m.group(1)), int(m.group(2))
+    xmin, xmax, zmin, zmax = world_xz_bounds
+    cx0, cx1, cz0, cz1 = xmin - pad, xmax + pad, zmin - pad, zmax + pad
+
+    tris_list: list[np.ndarray] = []
+    cls_list: list[np.ndarray] = []
+    counts = collections.Counter()
+    ground_root = ROOT / "assets/city/ground"
+    paint_root = ground_root / "paint"
+
+    for bx in (bx0 - 1, bx0, bx0 + 1):
+        for bz in (bz0 - 1, bz0, bz0 + 1):
+            for fp, is_paint in (
+                (ground_root / f"block_{bx}_{bz}.glb", False),
+                (paint_root / f"block_{bx}_{bz}_paint.glb", True),
+            ):
+                if not fp.is_file():
+                    continue
+                for mname, tris in _read_glb_prims(fp):
+                    ci = LAND_MAP.get(mname)
+                    if ci is None:
+                        continue
+                    xs = tris[:, :, 0]
+                    zs = tris[:, :, 2]
+                    keep = (xs.max(axis=1) >= cx0) & (xs.min(axis=1) <= cx1) & (zs.max(axis=1) >= cz0) & (zs.min(axis=1) <= cz1)
+                    if not keep.any():
+                        continue
+                    tk = tris[keep].copy()
+                    if is_paint:
+                        tk[:, :, 1] += 0.015  # lift road markings slightly above asphalt to avoid Z-fighting
+                    tris_list.append(tk)
+                    cls_list.append(np.full(len(tk), ci, dtype=np.uint8))
+                    counts[mname] += len(tk)
+
+    if not tris_list:
+        return None, ""
+    T = np.concatenate(tris_list, axis=0) - centre
+    C_idx = np.concatenate(cls_list, axis=0)
+    max_abs = float(np.abs(T).max())
+    lscale = qscale if max_abs * qscale < 32700.0 else (32000.0 / max(max_abs, 1e-6))
+    q = np.round(T * lscale).astype("<i2").reshape(-1, 9)
+    dq = np.concatenate([q.T.ravel().view("u1"), C_idx.ravel()]).tobytes()
+    data_b64 = base64.b64encode(gzip.compress(dq, 9)).decode()
+    meta = {
+        "n": int(len(q)),
+        "qscale": float(lscale),
+        "counts": {k[0]: int(counts[k[0]]) for k in LAND_KINDS if counts[k[0]]},
+    }
+    return meta, data_b64
+
+
+def pack_approach(block: str, app_id: str, bench_runs: dict, cams_override=None) -> tuple[dict, str, dict, tuple[float, float, float, float], np.ndarray]:
     """Read <block>_parts.json, _slots.json, _view.npz and return (meta_dict, gzip_b64_data, summary_dict)."""
     folder = CMP_DIR / block / app_id
     parts_p = folder / f"{block}_parts.json"
@@ -265,7 +396,9 @@ def pack_approach(block: str, app_id: str, bench_runs: dict, cams_override=None)
         "slots": slot_rows,
         "cams": cams,
     }
-    return meta, data_b64, stats
+    world_v = V.reshape(-1, 3) + centre
+    wb = (float(world_v[:, 0].min()), float(world_v[:, 0].max()), float(world_v[:, 2].min()), float(world_v[:, 2].max()))
+    return meta, data_b64, stats, wb, centre
 
 
 HTML_TEMPLATE = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title>
@@ -310,6 +443,7 @@ button{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var
   <button data-m="1">By type of part</button>
   <button data-m="2">By evidence</button>
   <button data-m="3">Places for artwork</button>
+  <button id="land-tog" class="on" style="margin-left:auto">Land: ON</button>
 </div>
 <div id="v"><canvas aria-label="Interactive 3D view of block"></canvas><div id="info"><h4>Loading block…</h4></div><div id="leg"></div><div id="loadov">Decompressing geometry…</div></div>
 <div class="bt" id="cams"></div>
@@ -378,8 +512,71 @@ gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
 
 // State
 const cache = new Map();
-let cur = null, mode = 0, sel = -1, hk = -1, hs = null, slotFilter = '';
+let cur = null, land = null, showLand = true, mode = 0, sel = -1, selLand = -1, hk = -1, hs = null, slotFilter = '';
 let T = [0,30,0], yaw = 0, pit = .4, D = 200;
+const LAND_ID_BASE = 0xF00000;
+const landCols = (GLOBAL.landKinds || []).map(k => hex(k[3]));
+const bLP = makeBuf('p', 3, gl.FLOAT, false);
+const bLN = makeBuf('m', 4, gl.BYTE, true);
+const bLI = makeBuf('i', 1, gl.FLOAT, false);
+const bLC = makeBuf('c', 4, gl.UNSIGNED_BYTE, true);
+function rebindMain() {
+  for (const b of [bP, bN, bI, bC]) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+    gl.vertexAttribPointer(b.l, b.s == 4 ? 3 : b.s, b.ty, b.nz, b.s == 4 ? 4 : 0, 0);
+  }
+}
+function rebindLand() {
+  for (const b of [bLP, bLN, bLI, bLC]) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b.b);
+    gl.vertexAttribPointer(b.l, b.s == 4 ? 3 : b.s, b.ty, b.nz, b.s == 4 ? 4 : 0, 0);
+  }
+}
+
+async function decodeLand() {
+  const el = document.getElementById('d_land');
+  if (!el || !GLOBAL.land) return null;
+  const LM = GLOBAL.land, n = LM.n, qs = LM.qscale;
+  const raw = Uint8Array.from(atob(el.textContent), c => c.charCodeAt(0));
+  const buf = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const q = new Int16Array(buf, 0, n * 9), ci = new Uint8Array(buf, n * 18, n);
+  const V = new Float32Array(n * 9), Nn = new Int8Array(n * 12), C = new Uint8Array(n * 12), I = new Float32Array(n * 3);
+  for (let t = 0; t < n; t++) {
+    for (let k = 0; k < 9; k++) V[t*9+k] = q[k*n+t] / qs;
+    const a = t * 9;
+    const ux = V[a+3]-V[a], uy = V[a+4]-V[a+1], uz = V[a+5]-V[a+2];
+    const vx = V[a+6]-V[a], vy = V[a+7]-V[a+1], vz = V[a+8]-V[a+2];
+    let x = uy*vz - uz*vy, y = uz*vx - ux*vz, z = ux*vy - uy*vx;
+    const l = Math.hypot(x, y, z) || 1;
+    if (y < 0 && Math.abs(y) > 0.5 * l) { x = -x; y = -y; z = -z; }
+    const pid = LAND_ID_BASE + ci[t];
+    for (let k = 0; k < 3; k++) { Nn.set([x/l*127, y/l*127, z/l*127, 0], (t*3+k)*4); I[t*3+k] = pid; }
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bLP.b); gl.bufferData(gl.ARRAY_BUFFER, V, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bLN.b); gl.bufferData(gl.ARRAY_BUFFER, Nn, gl.STATIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER, bLI.b); gl.bufferData(gl.ARRAY_BUFFER, I, gl.STATIC_DRAW);
+  return {LM, n, ci, C};
+}
+function paintLand() {
+  if (!land) return;
+  const {n, ci, C} = land;
+  for (let t = 0; t < n; t++) {
+    const k = ci[t];
+    let c = mode == 3 ? [216, 214, 210] : landCols[k];
+    if (selLand == k) c = [255, 60, 40];
+    else if (hk >= 0 || hs) c = c.map(x => x * .55 + 95);
+    for (let j = 0; j < 3; j++) C.set([c[0], c[1], c[2], 255], (t*3+j)*4);
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER, bLC.b); gl.bufferData(gl.ARRAY_BUFFER, C, gl.DYNAMIC_DRAW);
+}
+function updateLegend() {
+  const row = c => `<div><i style="background:${c[1]}"></i>${c[0]}</div>`;
+  if (mode == 1) $('#leg').innerHTML = GLOBAL.groups.map(row).join('');
+  else if (mode == 2) $('#leg').innerHTML = [['Survey shape','#4d6f8f'],['Photo model','#c98a2b'],['General rule','#b9b3a8']].map(row).join('');
+  else if (mode == 3) $('#leg').innerHTML = Object.entries(GLOBAL.SC).map(row).join('');
+  else if (land && showLand) $('#leg').innerHTML = '<div style="font-weight:600;margin-bottom:2px">Land surfaces</div>' + GLOBAL.landKinds.map(k => row([k[0], k[3]])).join('');
+  else $('#leg').innerHTML = '';
+}
 
 async function decodeApp(appIdx) {
   if (cache.has(appIdx)) return cache.get(appIdx);
@@ -422,6 +619,16 @@ function render(p) {
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix4fv(U, false, mat());
   gl.uniform1f(PK, p ? 1 : 0);
+  if (land && showLand) {
+    gl.disable(gl.CULL_FACE);
+    gl.enable(gl.POLYGON_OFFSET_FILL);
+    gl.polygonOffset(1, 1);
+    rebindLand();
+    gl.drawArrays(gl.TRIANGLES, 0, land.n * 3);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.enable(gl.CULL_FACE);
+  }
+  rebindMain();
   gl.drawArrays(gl.TRIANGLES, 0, cur.n * 3);
 }
 function draw() {
@@ -459,6 +666,7 @@ function paint() {
   }
   gl.bindBuffer(gl.ARRAY_BUFFER, bC.b);
   gl.bufferData(gl.ARRAY_BUFFER, C, gl.DYNAMIC_DRAW);
+  paintLand();
   draw();
 }
 
@@ -496,11 +704,22 @@ function mark(q) {
   return hs.reduce((a, x) => a + x, 0);
 }
 function show(i) {
-  sel = i; hk = -1; hs = null;
+  sel = -1; selLand = -1; hk = -1; hs = null;
   if (!cur) return;
   const M = cur.M;
+  if (i >= LAND_ID_BASE && land) {
+    const li = i - LAND_ID_BASE;
+    const lk = GLOBAL.landKinds[li];
+    if (lk) {
+      selLand = li;
+      info.innerHTML = `<h4>${lk[0]} <span lang="zh-Hant">${lk[1]}</span></h4>${lk[2]}<dl><dt>Source</dt><dd>HyD CSDI pavement polygons + LandsD TERRAIN(TB)</dd></dl>`;
+      paint();
+      return;
+    }
+  }
+  sel = i;
   if (i < 0 || i >= M.P.length) {
-    info.innerHTML = '<h4>' + M.label + '</h4>Click any part to see its name, Chinese term, evidence, size, and address.';
+    info.innerHTML = '<h4>' + M.label + '</h4>Click any building part or ground surface (carriageway, footway, kerb, lane, terrain) to inspect it.';
   } else {
     const p = M.P[i], k = GLOBAL.kinds[p[0]], s = M.SK[i];
     const sz = p[5] != null || p[6] != null ? [p[5], p[6], p[7]].map((x,j) => x != null ? ['wide ','high ','deep '][j] + x + ' m' : '').filter(Boolean).join(', ') : 'about ' + p[3].map(x => x.toFixed(1)).join(' × ') + ' m';
@@ -648,17 +867,29 @@ cv.oncontextmenu = e => e.preventDefault();
 cv.addEventListener('wheel', e => { e.preventDefault(); D = Math.max(2, Math.min(500, D * Math.exp(e.deltaY * .001))); draw(); }, {passive:false});
 addEventListener('resize', draw);
 
-const row = c => `<div><i style="background:${c[1]}"></i>${c[0]}</div>`;
-document.querySelectorAll('#modes button').forEach(b => b.onclick = () => {
-  mode = +b.dataset.m; hk = -1;
-  document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x == b));
-  $('#leg').innerHTML = mode == 1 ? GLOBAL.groups.map(row).join('') : mode == 2 ? [['Survey shape','#4d6f8f'],['Photo model','#c98a2b'],['General rule','#b9b3a8']].map(row).join('') : mode == 3 ? Object.entries(GLOBAL.SC).map(row).join('') : '';
+document.querySelectorAll('#modes button[data-m]').forEach(b => b.onclick = () => {
+  mode = +b.dataset.m; hk = -1; selLand = -1;
+  document.querySelectorAll('#modes button[data-m]').forEach(x => x.classList.toggle('on', x == b));
+  updateLegend();
   paint();
 });
+const ltBtn = $('#land-tog');
+if (ltBtn) {
+  if (!GLOBAL.land) ltBtn.style.display = 'none';
+  ltBtn.onclick = () => {
+    showLand = !showLand;
+    ltBtn.textContent = showLand ? 'Land: ON' : 'Land: OFF';
+    ltBtn.classList.toggle('on', showLand);
+    updateLegend();
+    draw();
+  };
+}
 
 document.querySelectorAll('#sw button').forEach(b => b.onclick = () => activate(+b.dataset.idx, false));
+land = await decodeLand();
+updateLegend();
 await activate(0, true);
-window.V_ = {pick, show, allKind, look, activate, fill, chain, APPS, getState: () => ({cur: cur?.M.id, T, yaw, pit, D, mode, sel})};
+window.V_ = {pick, show, allKind, look, activate, fill, chain, APPS, getState: () => ({cur: cur?.M.id, T, yaw, pit, D, mode, sel, selLand, showLand, landTris: land?.n || 0})};
 })();
 </script></body></html>
 """
@@ -673,6 +904,8 @@ def write_html(
     apps_meta: list[dict],
     apps_data: list[str],
     is_switcher: bool,
+    land_meta: dict | None = None,
+    land_data: str = "",
 ) -> float:
     switcher_html = ""
     if is_switcher:
@@ -682,10 +915,21 @@ def write_html(
         )
         switcher_html = f'<div class="switcher" id="sw">{btns}</div>'
     data_scripts = "\n".join(
-        f'<script id="d_{i}" type="text/plain">{d}</script>'
-        for i, d in enumerate(apps_data)
+        [f'<script id="d_{i}" type="text/plain">{d}</script>' for i, d in enumerate(apps_data)]
+        + ([f'<script id="d_land" type="text/plain">{land_data}</script>'] if (land_meta and land_data) else [])
     )
-    global_meta = json.dumps({"kinds": KINDS_META, "groups": GROUPS_META, "srcs": SRCS, "SC": SC}, ensure_ascii=False, separators=(",", ":"))
+    global_meta = json.dumps(
+        {
+            "kinds": KINDS_META,
+            "groups": GROUPS_META,
+            "srcs": SRCS,
+            "SC": SC,
+            "land": land_meta,
+            "landKinds": LAND_META if land_meta else [],
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
     apps_json = json.dumps(apps_meta, ensure_ascii=False, separators=(",", ":"))
     doc = (
         HTML_TEMPLATE
@@ -722,12 +966,21 @@ def main() -> int:
 
     packed: list[tuple[str, dict, str, dict]] = []
     shared_cams = None
+    wbounds = None
+    centre_ref = None
     for app_id in app_ids:
-        meta, data_b64, stats = pack_approach(a.block, app_id, bench_runs, cams_override=shared_cams)
+        meta, data_b64, stats, wb, ctr = pack_approach(a.block, app_id, bench_runs, cams_override=shared_cams)
         if shared_cams is None:
             shared_cams = meta["cams"]
+        if centre_ref is None:
+            centre_ref = ctr
+        wbounds = wb if wbounds is None else (min(wbounds[0], wb[0]), max(wbounds[1], wb[1]), min(wbounds[2], wb[2]), max(wbounds[3], wb[3]))
         packed.append((app_id, meta, data_b64, stats))
         print(f"  packed {a.block}/{app_id}: {stats['parts']:,} parts, {stats['slots']} slots {stats['slot_counts']}, {stats['tris']:,} tris, b64={len(data_b64)/1e6:.2f} MB")
+
+    land_meta, land_b64 = (pack_land(a.block, centre_ref, wbounds) if (centre_ref is not None and wbounds is not None) else (None, ""))
+    if land_meta:
+        print(f"  packed {a.block}/land: {land_meta['n']:,} tris {land_meta['counts']}, b64={len(land_b64)/1e6:.2f} MB")
 
     # Build nav links shared across all files
     switcher_name = f"{a.block}_interactive_compare.html"
@@ -755,6 +1008,8 @@ def main() -> int:
             apps_meta=[meta],
             apps_data=[data_b64],
             is_switcher=False,
+            land_meta=land_meta,
+            land_data=land_b64,
         )
         written.append((fn, mb))
         print(f"  wrote {a.out_dir / fn} ({mb:.2f} MB)")
@@ -775,6 +1030,8 @@ def main() -> int:
         apps_meta=[m for _, m, _, _ in sw_items],
         apps_data=[d for _, _, d, _ in sw_items],
         is_switcher=True,
+        land_meta=land_meta,
+        land_data=land_b64,
     )
     written.append((switcher_name, sw_mb))
     print(f"  wrote {a.out_dir / switcher_name} ({sw_mb:.2f} MB)")
@@ -789,6 +1046,8 @@ def main() -> int:
             apps_meta=[m for _, m, _, _ in sw_items],
             apps_data=[d for _, _, d, _ in sw_items],
             is_switcher=True,
+            land_meta=land_meta,
+            land_data=land_b64,
         )
         print(f"  wrote commit copy {a.commit_copy} ({cc_mb:.2f} MB)")
     return 0
