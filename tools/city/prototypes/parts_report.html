@@ -1,0 +1,231 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buildings made of named parts: trial block</title>
+<style>
+:root{--bg:#f6f4ef;--ink:#23211d;--mut:#6b655b;--line:#d9d3c7;--card:#fff;--acc:#a5391f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"Segoe UI","PingFang HK",sans-serif}
+main{max-width:1180px;margin:auto;padding:36px 22px 80px}h1{font-size:34px;line-height:1.15;margin:0 0 10px}h2{font-size:24px;margin:56px 0 10px}h3{font-size:17px;margin:26px 0 6px}
+p,li{max-width:76ch}a{color:var(--acc)}.mut,small{color:var(--mut)}small{display:block;font-size:12.5px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0}.stats div{background:var(--card);padding:12px 14px}.stats b{display:block;font-size:25px;font-variant-numeric:tabular-nums}.stats span{font-size:13.5px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}td,th{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}thead th{position:sticky;top:0;background:#ece7dc}.g th{background:#f3efe6;padding-top:12px}.dn{color:var(--acc)}
+.scroll{overflow:auto;max-height:460px;border:1px solid var(--line)}.x{overflow-x:auto}
+i{display:inline-block;width:11px;height:11px;margin-right:7px;vertical-align:-1px}
+.bar{display:flex;width:110px;height:10px;margin-top:6px;background:#eee}.bar b{display:block;height:100%}.s0{background:#4d6f8f}.s1{background:#c98a2b}.s2{background:#b9b3a8}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);padding:5px 10px;cursor:pointer;color:var(--ink)}button:focus-visible{outline:2px solid var(--acc)}button.on{background:var(--ink);color:#fff}.lk{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.bt{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#v{position:relative;height:620px;background:#cfdbe4;border:1px solid var(--line)}#v canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#info{position:absolute;left:12px;top:12px;width:290px;background:#fffffff2;padding:12px 14px;border:1px solid var(--line);font-size:14px}#info h4{margin:0 0 4px;font-size:17px}#info dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0}#info dt{color:var(--mut)}#info dd{margin:0;overflow-wrap:anywhere}
+#leg{position:absolute;right:12px;top:12px;background:#fffffff2;border:1px solid var(--line);padding:8px 12px;font-size:13px}#leg:empty{display:none}
+figure{margin:0}img{max-width:100%;display:block}figcaption{font-size:14px;margin:6px 0}
+.ba{margin:26px 0}.ba>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ba span{position:relative}.ba em{position:absolute;left:8px;bottom:8px;background:#000b;color:#fff;font-style:normal;font-size:13px;padding:2px 8px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:16px 0}.refs img{width:100%;height:230px;object-fit:cover}.wide{margin:18px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}pre{background:var(--card);border:1px solid var(--line);padding:12px;overflow:auto;font-size:13px}
+@media(max-width:760px){.two,.ba>div{grid-template-columns:1fr}#v{height:520px}#info{width:auto;right:12px;top:auto;bottom:12px;max-height:45%;overflow:auto}#leg{display:none}}
+#ad{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}#ad label{font-size:13px;display:grid;gap:3px}#ad select{font:inherit;font-size:14px;padding:5px 6px;max-width:210px}#adn{font-size:14px}
+#info .ch button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px}#info .ch button:focus-visible{outline:2px solid currentColor}.fit{display:flex;flex-wrap:wrap;gap:26px;align-items:end}.fit figure{margin:0;max-width:100%}.fit svg{max-width:100%;display:block}
+.nt{margin:22px 0}.nt>div{display:flex;gap:8px;align-items:stretch}.nt img{height:360px;width:auto;object-fit:cover;min-width:0}.nt img:first-child{flex:0 1 640px}.nt img:last-child{flex:none}@media(max-width:760px){.nt img{height:200px}}
+</style></head><body><main>
+<h1>Buildings made of named parts</h1>
+<p>Trial on block_-7_-2 in Sai Ying Pun, between Queen's Road West, Wilmer Street, Sutherland Street and Des Voeux Road West. 29 December 2026. The trial is not in the game yet.</p>
+<p><strong>Result: every triangle in the block now belongs to a part with a name and a reason.</strong> The kit gives a much richer front than before and works on other blocks. The damage score is level with the old build, and nothing is broken. It is not ready for the whole city: {{NU}} shapes in the survey still have no name, and the fronts are still too clean.</p>
+<div class="stats"><div><b>{{NP}}</b><span>named parts, of {{NK}} kinds</span></div><div><b>{{NS}}</b><span>marked places for shops, names, signs and doors</span></div><div><b>{{IN}}</b><span>damage score out of 100 (old build {{IO}})</span></div><div><b>0 of {{NB}}</b><span>buildings broken</span></div><div><b>0</b><span>pairs of parts that run through each other (was 166)</span></div><div><b>{{NT}}</b><span>triangles, limit 250,000 (old build 163,550)</span></div><div><b>{{NU}}</b><span>survey shapes left out: too unclear to build</span></div></div>
+
+<h2>Fixed in this round</h2>
+<p><strong>The bar in your picture is a window hood:</strong> a thin concrete slab over a row of windows that keeps off rain and sun. It belongs on this building. The fault was that the metal rain shelter was built straight through it.</p>
+{{FIX1}}
+<ul><li><strong>Shelter and hood.</strong> A shelter now hangs from the front of the hood, or on the wall above the window if there is no hood.</li>
+<li><strong>Jagged dark triangles on the shelter.</strong> Its top and underside lay in the same place, and the computer kept switching between them. The sheet now has real waves, a real thickness and closed edges.</li></ul>
+{{FIX2}}
+<p><strong>The cage is a drying and flower rack (花架).</strong> Racks now hold round clay pots with leafy plants, {{POTN}} pots in all. The rack comes from photos of these buildings, and the pot follows one seen at a Queen's Road West shop in 2018. I found no good Hong Kong photo of a planted rack, so the flowers and how many there are follow your request, not evidence.</p>
+{{FIX3}}
+<p><strong>Air conditioner brackets are now triangles:</strong> a flat arm under the unit and a slanted strut back to the wall.</p>
+<h3>A new check for parts that run through each other</h3>
+<p>The damage score did not look for this, which is how the shelter got past me. The new check compares every part with its neighbours. It found 166 crossing pairs in the block I showed you last time, and now finds none. Faces lying on top of each other went from 13.7 m² to 0.01 m². I then looked at close-ups, some of them at random places.</p>
+<p>The same check led to these repairs: two balconies on one floor, pipes through hoods and signs, railings through walls, plants through columns, signs across windows, and big concrete posts that were really the steel frame of a sign.</p>
+
+<h2>New: shared notes for old tenement fronts</h2>
+<p>Six notes describe how one storey of a common old front is put together. A building names a note, and the note stretches to its width and storey height. Seven fronts in this block use one. Pictures show the model on the left and the evidence on the right.</p>
+{{NOTES}}
+<p class="mut">Heights and widths were read by eye, so they can be about 10 cm out. Two of the six rest on a single building. The other four also match a street photo. More photos would make them safer for other blocks. No building in another block uses a note yet.</p>
+
+<h2>Click any part</h2>
+<p>Drag to turn, scroll to zoom, hold Shift and drag to move. Click a part to see what it is, where the evidence came from, its size and what it belongs to. The five lists under the picture find parts by address: choose floor 3 and Window to see every third-floor window.</p>
+<div class="bt" id="modes"><button data-m="0" class="on">As built</button><button data-m="1">By type of part</button><button data-m="2">By evidence</button><button data-m="3">Places for artwork</button></div>
+<div id="v"><canvas aria-label="3D view of the rebuilt block"></canvas><div id="info"><h4>Loading the block…</h4></div><div id="leg"></div></div>
+<div class="bt" id="cams"></div>
+<div id="ad"><label>Building<select id="ab"></select></label><label>Front<select id="af"></select></label><label>Floor<select id="al"></select></label><label>Bay<select id="ay"></select></label><label>Part<select id="ak"></select></label><span id="adn" aria-live="polite"></span></div>
+<p class="mut">This viewer uses plain colours and simple light. The pictures below come from the game.</p>
+
+<h2>Family tree and stretchy sizes</h2>
+<p><strong>Every part now has an address.</strong> For example: building, south front, floor 3, bay 2, window, air conditioner. The block has {{NF}} floors-of-a-front and {{NY}} bays in its tree, and {{NO}} parts belong to another part, such as a sill to its window. A sign place belongs to its board, and a shop name usually shares a number with the shop under it. So “all third-floor windows” is now one line: it finds {{N3}}.</p>
+<ul><li>Floors count from the first one above the street. On a slope they count from the lowest street, so the number may differ from the one in the lift.</li>
+<li>Bays count from the left, as you stand in front.</li>
+<li>A part that runs over several floors or bays, such as a drain pipe, belongs to the front or floor and has no bay.</li></ul>
+<p><strong>Notes for a front now stretch.</strong> A plain number stays as it is, in metres. A “~” takes the space that is left. A repeat sets copies side by side, as many as fit. The two real fronts below use the same note at different sizes; the third shows it still works on a size it was never written for.</p>
+<div class="fit">{{FIT}}</div>
+<pre>planted glass front, bottom to top:   ~ glass floors  |  0.4 m wall  |  2.3 m planting
+glass floors:                         repeat about every 3.6 m: ~ glass, with a 0.6 m band between</pre>
+<p>The shop-side front of the podium, at its real size and at a test size. The louvres and glass strips keep their heights; the wall above takes the difference.</p>
+<div class="fit">{{FIT2}}</div>
+<p>I built the block with the old and the new notes and compared them. Every other building is the same. The podium looks the same from the street. It lost 19 m² of ribs on small walls and columns behind the terrace edge, where they did not belong. Shared notes are for buildings whose photos show the same front. They do not fill in fronts we have no evidence for.</p>
+
+<h2>Fixed in earlier rounds</h2>
+<ul><li><strong>The glass podium has its own template.</strong> Ribbed metal, louvres, dark shop glass, a planted edge, round columns and a grooved slab, each a named part. Its street front now has shop places; the old build had a blank wall there.</li>
+<li><strong>Balcony doors are full height.</strong> One tower had 73 of 134 doors squeezed under 1.7 m, because its balconies were read as bay windows. None are left.</li>
+<li><strong>Awnings end before the corner.</strong> Nothing pokes past a wall now. It was 3.9 m² in six pieces.</li>
+<li><strong>A slit at some wall corners is closed.</strong> It was 1 to 2 cm wide and broke one building in block_-8_-2.</li></ul>
+<p><strong>Two corrections.</strong> The podium is Soho 189, at 189 Queen's Road West on the corner of Wilmer Street. The first version gave a wrong address, and one of its street photos showed a different building. It also said windows went missing. I compared the glass on every wall: apart from the podium, which has new fronts, no front lost more than a tenth of its glass. The tower above the podium did lose about five panes, 18 of its 4,755 m² of glass. I have not fixed those.</p>
+
+<h2>Before and now</h2><p>Same cameras, same light, both in the game. Bright panels are the marked places. They wait for the fictional shops and signs.</p>{{BA}}
+
+<h2>What other people do</h2>
+<div class="x"><table><thead><tr><th>Work</th><th>What they do</th><th>What it means for us</th></tr></thead><tbody>
+<tr><td><a href="https://course.khoury.northeastern.edu/cs5150f14/readings/muller_buildings.pdf">CGA shape</a>, Müller and others <small>Read through summaries only; the paper would not download.</small></td><td>Rules split a building into floors, bays and windows. Every resulting shape keeps its name.</td><td>Names must exist from the first step. We had none. <a href="#naming">What this means</a>.</td></tr>
+<tr><td><a href="https://www.cg.tuwien.ac.at/research/vr/instantarchitecture/instant_architecture.pdf">Instant Architecture</a>, Wonka and others</td><td>One set of split rules, steered by attributes, gives many building styles.</td><td>Keep style choices as data for each building.</td></tr>
+<tr><td><a href="https://arxiv.org/html/2406.01829v2">FaçAID</a>, 2024, and <a href="https://arxiv.org/pdf/1308.0419">layout inference</a></td><td>Turn a labelled facade back into editable rules.</td><td>Could replace part of our hand-written notes later. Both need a labelled facade first.</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2201.08977">Window detection for city models</a></td><td>Finds windows in photos of a facade automatically.</td><td>Could count windows and air conditioners for us, in place of notes by hand.</td></tr>
+<tr><td><a href="https://ifpwww.ifp.uni-stuttgart.de/publications/phowo11/060Becker.pdf">Becker</a>, detailed city models</td><td>Learn a facade from the sides that were scanned well, then fill in the sides that were not.</td><td>We record which parts were seen and which come from a rule.</td></tr>
+<tr><td><a href="https://www.sidefx.com/community/making-the-procedural-buildings-of-the-finals-using-houdini/">THE FINALS</a>, Embark</td><td>Artists draw a simple block; a tool adds modular features and keeps it watertight.</td><td>A kit of features on a clean body, which is what this trial does.</td></tr>
+<tr><td><a href="https://80.lv/articles/recreating-chinese-residential-architecture-with-houdini-unreal-engine-5/">Chinese high-rises</a>, Riccardi</td><td>Separate modules for balconies, air conditioners, pipes, props and dirt.</td><td>What owners add makes the street look real. We had air conditioners and little else.</td></tr>
+</tbody></table></div>
+<p>Hong Kong sources set the names. The Buildings Department explains <a href="https://www.bd.gov.hk/en/resources/faq/index_balcony_and_verandah.html">balconies and verandahs</a>, <a href="https://www.bd.gov.hk/en/safety-inspection/ubw/UBW-in-private-premises/index_ubw_private_metalcage.html">metal cages and flower racks</a>, and <a href="https://www.bd.gov.hk/doc/en/safety-and-inspection/licensing-advisory-services/Common_Unauthorised_Buildings_Works_Affecting_Public_Safety_e.pdf">common additions such as canopies and rooftop structures</a>.</p>
+
+<h2 id="naming">“Name each piece from the first step”: what it means</h2>
+<p>There are two ways to make a building. In the first, a program draws boxes, and someone works out later which box is a balcony. That is how you get “a weird block of rectangle”. In the second, the program never draws a box. It starts with the whole building and cuts it, and every cut gives pieces that already have names:</p>
+<pre>Building  →  front, sides, roof
+Front     →  shop floor, then floors up to the top
+Floor     →  end wall, window bays, end wall
+Bay       →  wall and window</pre>
+<p>A nameless block cannot appear, because a piece only exists through the step that named it. This is how <a href="https://doc.arcgis.com/en/cityengine/latest/tutorials/tutorial-6-basic-shape-grammar.htm">CityEngine's own tutorial</a> builds a facade.</p>
+<div class="x"><table><thead><tr><th>Idea worth taking</th><th>Where we stand</th></tr></thead><tbody>
+<tr><td>Every piece gets its name when it is made</td><td>In use for the whole block.</td></tr>
+<tr><td>A front is written as a list of cuts, not drawn by hand</td><td>In use for the podium. Its notes say, from the ground up: shop, dark louvre, dark glass, canopy, louvre, blue glass, ribs, planting.</td></tr>
+<tr><td><a href="https://doc.arcgis.com/en/cityengine/latest/cga/cga-inside-function.htm">Ask what is in the way</a> before making a window</td><td>In use for most windows. Bay windows and awnings use their own, simpler checks.</td></tr>
+<tr><td>A family tree: this window belongs to that bay, floor and front</td><td>In use for the whole block, and tried on the two blocks beside it.</td></tr>
+<tr><td><a href="https://doc.arcgis.com/en/cityengine/latest/cga/cga-split.htm">Stretchy sizes</a>: fixed parts stay fixed, the rest shares the space left</td><td>In use for the podium, for window bays and for seven tenement fronts.</td></tr>
+</tbody></table></div>
+<p><strong>Yes, we can use it, in our own program.</strong> CityEngine is a paid product and we do not need it. One thing we should not copy: such rules often start from an empty lot and invent the building. Ours must follow the survey and the photos.</p>
+
+<h2>What we were missing</h2>
+<div class="x"><table><thead><tr><th>Gap in the old method</th><th>In this trial</th></tr></thead><tbody>
+<tr><td>Nothing in the model had a name</td><td>Done. The build stops if a triangle has no part.</td></tr>
+<tr><td>Shop and sign places were only painted panels</td><td>Done. A file lists position, direction, size and height for all {{NS}}.</td></tr>
+<tr><td>Notes on awnings, racks, pipes and sheet roofs were written but never built</td><td>Done for awnings, racks, washing, hoods, pipes, condensers, railings, sheet roofs and roof doors.</td></tr>
+<tr><td>Rain shelters and ledges were plain blocks</td><td>Done. Concrete canopies, sheet awnings and shop awnings are three separate parts.</td></tr>
+<tr><td>Every flat had the same window</td><td>Partly. Frames, sashes and additions vary. Grilles and curtains are missing.</td></tr>
+<tr><td>Walls were one flat colour</td><td>Partly. Walls use the game's tile, stone and plaster. Stains, patches and cables are missing.</td></tr>
+<tr><td>Modern podiums have no template</td><td>Done for the one in this block. The next podium can use the same pieces, but needs its own notes.</td></tr>
+</tbody></table></div>
+
+<h2>Every kind of part</h2>
+<p>Click a name to light up all of its parts in the viewer. The bar shows where the parts came from: <i class="s0"></i>survey shape {{PS}} %, <i class="s1"></i>photo model {{PP}} %, <i class="s2"></i>general rule {{PR}} %. “Rule” means a normal detail we did not see on that building, such as a window sill.</p>
+<p>Parts read from the photo model follow a pattern or rate for that wall. A given air conditioner may sit at a different window than in real life.</p>
+<div class="scroll" style="max-height:640px"><table><thead><tr><th>Part</th><th>Chinese</th><th>What it is</th><th class="n">Count</th><th class="n">Triangles</th><th>Evidence</th></tr></thead><tbody>{{CAT}}</tbody></table></div>
+<p>A building uses between {{KMIN}} and {{KMAX}} kinds of part, typically {{KMED}}.</p>
+
+<h2>Marked places for shops, signs and neon</h2>
+<p>{{NS}} places: {{SCOUNT}}. Each one has its lower left corner, reading direction, facing direction, width, height and height above the pavement, in metres. A later step can swap in the fictional shops without touching the building. Files: <a href="parts_-7_-2/new/block_-7_-2_slots.json">places</a>, <a href="parts_-7_-2/new/block_-7_-2_parts.json">all parts</a>.</p>
+<div class="bt" id="sf"><button data-f="" class="on">All {{NS}}</button>{{SBTN}}</div>
+<div class="scroll"><table id="st"><thead><tr><th>Name (click to find it)</th><th>Kind</th><th>Fixed to</th><th class="n">Width × height, m</th><th class="n">Above pavement, m</th><th class="n">Corner x, y, z</th><th>Evidence</th></tr></thead><tbody>{{SLOTS}}</tbody></table></div>
+<details><summary>One entry as it appears in the file</summary><pre>{{SAMPLE}}</pre></details>
+<p>Two marked panels had no room and were left out: a sign on B329771644501 and a shop name on B330271652902. The six flat places on the podium were read from photos by eye. Each face of a hanging sign counts as its own place. The file has a neon field, but no neon has been designed or checked against night photos.</p>
+
+<h2>Reference photos</h2>
+<p>The Lands Department photo models are the main evidence, because they show these exact buildings. Their photo date is not recorded. Real shop names appear here as reference only and are not in the model.</p>{{SHEETS}}
+<p class="mut">Data © Lands Department, HKSAR Government, via DATA.GOV.HK / CSDI. Saved copies were reused; nothing was downloaded again.</p>
+<p>Street photos show how the parts look close up.</p><div class="refs">{{REFS}}</div>
+
+<h2>What is good, what is missing</h2>
+<div class="two"><div><h3>Good</h3><ul>
+<li>You can point at anything and get a name, a reason and a source.</li>
+<li>No two parts run through each other in the trial block, checked by program and by eye.</li>
+<li>Rain awnings, canopies, racks, hoods, pipes and roof sheds read as themselves from the street.</li>
+<li>Neighbours differ because their evidence differs, not because of random shapes.</li>
+<li>No floating pieces, nothing past a corner and no broken buildings in the trial block.</li>
+<li>Shapes that cannot be explained are listed and left out, not built as blocks.</li></ul></div>
+<div><h3>Missing or weak</h3><ul>
+<li><strong>The podium scores {{POD}}, below the old {{PODO}}</strong>, though it looks far closer to the photos. The check counts plain wall as a storey without windows. Here that includes the edge of the slab, which really has none.</li>
+<li><strong>Part of the podium is a guess.</strong> The lower north side is unreadable in the photos and stays plain. How high the glass goes behind the terrace, and how the Wilmer Street glass is shared between shops, are guesses.</li>
+<li><strong>B329891646001 lost five points</strong> for a plain wall at roof level. I compared its windows in an earlier round and they matched the old build.</li>
+<li><strong>Too clean.</strong> No stains, patches, cables, window grilles or curtains. Real fronts also carry more air conditioners.</li>
+<li><strong>Lane walls are bare</strong> at street level. The photos do not show them.</li>
+<li><strong>Guesses:</strong> some awning colours and most window frame colours. Dark photo sheets were hard to read.</li>
+<li><strong>Not built yet:</strong> night windows, simpler versions for distance, and the real shops, signs and neon.</li></ul></div></div>
+
+<h3>Damage score by building</h3>
+<p>The check looks for holes, floating pieces, cut windows, blocked pavement and similar faults. The average is {{IN}} against {{IO}} before. Weighted by the wall area you can see, it is {{AN}} against {{AO}}. The table shows buildings below 97 or changed by more than one point.</p>
+<div class="scroll"><table><thead><tr><th>Building</th><th class="n">Before</th><th class="n">Now</th><th class="n">Change</th><th>Main reasons for lost points now</th></tr></thead><tbody>{{BUILD}}</tbody></table></div>
+<h3>Survey shapes without a name</h3>
+<p>Most are on the podium and its tower. Shapes that stand on a terrace, such as plants or parasols, are now listed here and no longer taken for hanging signs.</p>
+<div class="scroll" style="max-height:300px"><table><thead><tr><th>Building</th><th>Looks like</th><th class="n">Width × height, m</th><th class="n">Stands out, m</th><th class="n">Above street, m</th></tr></thead><tbody>{{UNNAMED}}</tbody></table></div>
+
+<h2>Does it work on other blocks?</h2>
+<p>I ran it on two neighbouring blocks with no hand-written notes on awnings, racks and similar details. Faults found there were fixed in the shared rules, not by hand for one building.</p>
+<div class="x"><table><thead><tr><th>Block</th><th class="n">Buildings</th><th class="n">Parts</th><th class="n">Places</th><th class="n">Triangles</th><th class="n">Score</th><th class="n">Broken</th><th class="n">Crossing pairs</th><th class="n">Unnamed shapes</th></tr></thead><tbody>{{GEN}}</tbody></table></div>
+<p><strong>These two blocks are not clean yet.</strong> Of the {{X6}} crossing pairs in block_-6_-2, {{X6B}} are balconies that meet windows or sills round a corner. The rest, and those in block_-8_-2, are mostly canopies, bay windows and signs at shop level. Block_-8_-2 also has {{D8}} m² of faces lying on top of each other.</p>
+<p>One building is still broken: B331421649002, where something stands in front of a shop front near the pavement. I have not reviewed pictures of either block.</p>
+
+<h2>To convert every ordinary building</h2>
+<ol><li><strong>Clean the two neighbouring blocks</strong> with the new crossing check, then use it on every block.</li>
+<li><strong>Add shared notes for more kinds of front</strong>, such as corner tenements and 1970s towers, each from photos of real examples. Six are written.</li>
+<li><strong>Add the missing templates:</strong> full-height tower bays and roof frames. Fix the last broken building.</li>
+<li><strong>Add the lived-in layer:</strong> grilles, curtains, cables, stains and patches, each from photos.</li>
+<li><strong>Write the short photo notes for each building.</strong> The trial block needed them for its variety; blocks without notes come out plainer.</li>
+<li><strong>Make distance versions, then roll out block by block.</strong> 38 blocks have no photo models saved. Their download stays stopped until you say otherwise.</li></ol>
+</main>
+<script id="d" type="text/plain">{{DATA}}</script><script>
+const M={{META}};
+(async()=>{
+const $=s=>document.querySelector(s),info=$('#info'),cv=$('#v canvas'),gl=cv.getContext('webgl2',{antialias:true});
+if(!gl||!window.DecompressionStream){info.innerHTML='<h4>This browser cannot show the 3D view.</h4>Please try a current version of Chrome, Safari or Firefox.';return}
+const raw=Uint8Array.from(atob($('#d').textContent),c=>c.charCodeAt(0)),buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+const n=M.n,q=new Int16Array(buf,0,n*9),co=new Uint8Array(buf,n*18,n*3),o=new Int32Array(buf.slice(n*21));
+const V=new Float32Array(n*9),Nn=new Int8Array(n*12),C=new Uint8Array(n*12),I=new Float32Array(n*3);
+for(let t=0;t<n;t++){for(let k=0;k<9;k++)V[t*9+k]=q[k*n+t]/100;const a=t*9,ux=V[a+3]-V[a],uy=V[a+4]-V[a+1],uz=V[a+5]-V[a+2],vx=V[a+6]-V[a],vy=V[a+7]-V[a+1],vz=V[a+8]-V[a+2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z)||1;for(let k=0;k<3;k++){Nn.set([x/l*127,y/l*127,z/l*127,0],(t*3+k)*4);I[t*3+k]=o[t]}}
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),gc=M.groups.map(g=>hex(g[1])),sc=['#4d6f8f','#c98a2b','#b9b3a8'].map(hex),slot=M.kinds.findIndex(k=>k[0]=='Slot for artwork');
+let mode=0,sel=-1,hk=-1,hs=null;
+function paint(){for(let t=0;t<n;t++){const p=M.P[o[t]],s=M.SK[o[t]];let c;if(mode==1)c=gc[M.kinds[p[0]][3]];else if(mode==2)c=sc[p[1]];else if(s)c=hex(M.SC[s]);else if(mode==3)c=[205,203,198];else c=[co[t],co[n+t],co[2*n+t]];if(sel==o[t]||hk==p[0]||hs&&hs[o[t]])c=[255,40,30];else if(hk>=0||hs)c=c.map(x=>x*.35+140);for(let k=0;k<3;k++)C.set([c[0],c[1],c[2],255],(t*3+k)*4)}gl.bindBuffer(gl.ARRAY_BUFFER,bc);gl.bufferData(gl.ARRAY_BUFFER,C,gl.DYNAMIC_DRAW);draw()}
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec3 p;in vec3 m;in vec3 c;in float i;uniform mat4 u;out vec3 C;flat out float F;out vec3 Nr;void main(){gl_Position=u*vec4(p,1.);C=c;F=i;Nr=m;}`));
+gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;in vec3 C;in vec3 Nr;flat in float F;uniform float pk;out vec4 O;void main(){if(pk>.5){float i=F+1.;O=vec4(mod(i,256.),mod(floor(i/256.),256.),floor(i/65536.),255.)/255.;}else{vec3 N=normalize(Nr);float l=.62+.38*max(dot(N,normalize(vec3(-.45,.75,.6))),0.)+.1*N.y;O=vec4(C*l,1.);}}`));
+gl.linkProgram(pr);gl.useProgram(pr);
+const at=(nm,d,s,ty,nz)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(pr,nm);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s==4?3:s,ty,nz,s==4?4:0,0);return b};
+at('p',V,3,gl.FLOAT,false);at('m',Nn,4,gl.BYTE,true);at('i',I,1,gl.FLOAT,false);const bc=at('c',C,4,gl.UNSIGNED_BYTE,true),U=gl.getUniformLocation(pr,'u'),PK=gl.getUniformLocation(pr,'pk');
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+let T=[0,30,0],yaw=0,pit=.4,D=200;
+const eye=()=>[T[0]+D*Math.cos(pit)*Math.sin(yaw),T[1]+D*Math.sin(pit),T[2]+D*Math.cos(pit)*Math.cos(yaw)];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+const axes=()=>{const z=nrm(eye().map((x,i)=>x-T[i])),x=nrm(cross([0,1,0],z));return[x,cross(z,x),z]};
+function mat(){const[x,y,z]=axes(),e=eye(),f=1/Math.tan(.5),as=cv.width/cv.height,N=.3,F=900,A=(F+N)/(N-F),B=2*F*N/(N-F);return new Float32Array([f/as*x[0],f*y[0],A*z[0],-z[0],f/as*x[1],f*y[1],A*z[1],-z[1],f/as*x[2],f*y[2],A*z[2],-z[2],-f/as*dot(x,e),-f*dot(y,e),-A*dot(z,e)+B,dot(z,e)])}
+let q_=0;function render(p){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(...(p?[0,0,0,0]:[.81,.86,.9,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U,false,mat());gl.uniform1f(PK,p?1:0);gl.drawArrays(gl.TRIANGLES,0,n*3)}
+function draw(){if(q_)return;q_=1;requestAnimationFrame(()=>{q_=0;const r=Math.min(devicePixelRatio,2),w=cv.clientWidth*r|0,h=cv.clientHeight*r|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}render(0)})}
+function look(e,t){T=[...t];const d=e.map((x,i)=>x-t[i]);D=Math.hypot(...d);pit=Math.asin(d[1]/D);yaw=Math.atan2(d[0],d[2]);draw()}
+const fb=gl.createFramebuffer(),tx=gl.createTexture(),rb=gl.createRenderbuffer();
+function pick(x,y){const w=cv.width,h=cv.height;gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindRenderbuffer(gl.RENDERBUFFER,rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tx,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);render(1);const a=new Uint8Array(4),r=cv.getBoundingClientRect();gl.readPixels((x-r.left)/r.width*w|0,h-1-((y-r.top)/r.height*h|0),1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return a[0]+a[1]*256+a[2]*65536-1}
+const EV=['Survey: its shape is in the Lands Department model','Photo model: seen in the photos of this wall','Rule: a normal detail, not seen on this building'];
+const SD={N:'North front',E:'East front',S:'South front',W:'West front'},FL=f=>f=='street'?'Street floor':f=='roof'?'Roofs and terraces':'Floor '+f;
+function chain(i){const p=M.P[i],c=[[M.bids[p[2]],{b:p[2]}]],q={b:p[2]};if(p[8]){q.f=p[8];c.push([SD[p[8]],{...q}])}if(p[9]){q.l=p[9];c.push([FL(p[9]),{...q}])}if(p[10]){q.y=p[10];c.push([(p[9]=='street'?'Shop place ':'Bay ')+p[10],{...q}])}const up=[];for(let j=p[11];j>=0;j=M.P[j][11])up.unshift([M.kinds[M.P[j][0]][0],{i:j}]);return c.concat(up)}
+const ok=(p,q)=>(q.b==null||p[2]==q.b)&&(!q.f||p[8]==q.f)&&(!q.l||p[9]==q.l)&&(!q.y||p[10]==q.y)&&(q.k==null||p[0]==q.k);
+function mark(q){sel=-1;hk=-1;hs=Uint8Array.from(M.P,p=>ok(p,q)?1:0);paint();return hs.reduce((a,x)=>a+x,0)}
+function show(i){sel=i;hk=-1;hs=null;if(i<0){info.innerHTML='<h4>Click a part</h4>Its name, reason and size will show here.'}else{const p=M.P[i],k=M.kinds[p[0]],s=M.SK[i],sz=p[5]!=null||p[6]!=null?[p[5],p[6],p[7]].map((x,j)=>x!=null?['wide ','high ','deep '][j]+x+' m':'').filter(Boolean).join(', '):'about '+p[3].map(x=>x.toFixed(1)).join(' × ')+' m overall';info.innerHTML=`<h4>${s?'Place for artwork: '+s:k[0]} <span lang="zh-Hant">${k[1]}</span></h4>${k[2]}<dl><dt>Evidence</dt><dd>${EV[p[1]]}</dd><dt>Size</dt><dd>${sz}</dd><dt>Belongs to</dt><dd class="ch">${chain(i).map((c,j)=>`<button data-j="${j}">${c[0]}</button>`).join(' › ')}</dd></dl>`;info.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const c=chain(i)[+b.dataset.j];c[1].i!=null?show(c[1].i):fill(c[1])})}paint()}
+function all(k){sel=-1;hk=k;hs=null;const c=M.kinds[k],m=M.P.filter(p=>p[0]==k).length;info.innerHTML=`<h4>${c[0]} <span lang="zh-Hant">${c[1]}</span></h4>${c[2]}<dl><dt>In this block</dt><dd>${m.toLocaleString()}, shown in red</dd></dl>`;paint()}
+const go=()=>$('#v').scrollIntoView({block:'center'});
+const pt=new Map();let mv=0,pd=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);mv=0;pd=0};
+cv.onpointermove=e=>{const a=pt.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];mv+=Math.abs(dx)+Math.abs(dy);pt.set(e.pointerId,[e.clientX,e.clientY]);
+if(pt.size==2){const[b,c]=[...pt.values()],l=Math.hypot(b[0]-c[0],b[1]-c[1]);if(pd)D=Math.max(2,Math.min(500,D*pd/l));pd=l}else if(e.shiftKey||e.buttons==2){const[x,y]=axes(),s=D/cv.clientHeight;T=T.map((t,i)=>t-x[i]*dx*s+y[i]*dy*s)}else{yaw-=dx*.005;pit=Math.max(-.6,Math.min(1.5,pit+dy*.005))}draw()};
+cv.onpointerup=e=>{pt.delete(e.pointerId);if(mv<5)show(pick(e.clientX,e.clientY))};cv.onpointercancel=e=>pt.delete(e.pointerId);cv.oncontextmenu=e=>e.preventDefault();
+cv.addEventListener('wheel',e=>{e.preventDefault();D=Math.max(2,Math.min(500,D*Math.exp(e.deltaY*.001)));draw()},{passive:false});addEventListener('resize',draw);
+const row=c=>`<div><i style="background:${c[1]}"></i>${c[0]}</div>`;
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;hk=-1;document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x==b));$('#leg').innerHTML=mode==1?M.groups.map(row).join(''):mode==2?[['Survey shape','#4d6f8f'],['Photo model','#c98a2b'],['General rule','#b9b3a8']].map(row).join(''):mode==3?Object.entries(M.SC).map(row).join(''):'';paint()});
+M.cams.forEach(c=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>look(c[1],c[2]);$('#cams').append(b)});
+document.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{go();if(b.dataset.k)return all(+b.dataset.k);const i=+b.dataset.p,p=M.P[i];T=[...p[4]];const d=p[3],s=slotdir(i);yaw=s;pit=.05;D=Math.max(7,Math.max(...d)*2.2);show(i)});
+function slotdir(i){for(let t=0;t<n;t++)if(o[t]==i)return Math.atan2(Nn[t*12],Nn[t*12+2]);return 0}
+document.querySelectorAll('#sf button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#sf button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('#st tbody tr').forEach(r=>r.hidden=b.dataset.f&&r.dataset.kind!=b.dataset.f)});
+const AD={b:$('#ab'),f:$('#af'),l:$('#al'),y:$('#ay'),k:$('#ak')},key={b:2,f:8,l:9,y:10,k:0};
+function lists(q){for(const a in AD){const r={...q};delete r[a];const v=[...new Set(M.P.filter(p=>ok(p,r)).map(p=>p[key[a]]))].filter(x=>x!==''&&!(a=='y'&&!x));const num=x=>x=='street'?-1:x=='roof'?999:+x;v.sort((x,y)=>a=='k'?M.kinds[x][0].localeCompare(M.kinds[y][0]):a=='f'?'NESW'.indexOf(x)-'NESW'.indexOf(y):num(x)-num(y));AD[a].innerHTML='<option value="">Any</option>'+v.map(x=>`<option value="${x}">${a=='b'?M.bids[x]:a=='f'?SD[x]:a=='l'?FL(x):a=='k'?M.kinds[x][0]:x}</option>`).join('');AD[a].value=q[a]??''}}
+function fill(q){lists(q);const any=Object.keys(q).length;if(!any){$('#adn').textContent='';return show(-1)}const m=mark(q);$('#adn').textContent=m.toLocaleString()+(m==1?' part':' parts')+' in red';info.innerHTML='<h4>Found by address</h4>'+m.toLocaleString()+' parts are shown in red.'}
+for(const a in AD)AD[a].onchange=()=>{const q={};for(const b in AD)if(AD[b].value!=='')q[b]=b=='b'||b=='y'||b=='k'?+AD[b].value:AD[b].value;fill(q)};
+lists({});look(M.cams[0][1],M.cams[0][2]);show(-1);window.V_={pick,show,all,look,M,fill,chain};
+})();
+</script></body></html>
