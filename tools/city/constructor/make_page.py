@@ -1,37 +1,48 @@
 """Write the building constructor page: outlines, ground, streets and photo sheets put into page.html.
 
-  .venv-city/bin/python tools/city/constructor/make_page.py [--data-only]
+  .venv-city/bin/python tools/city/constructor/make_page.py [--data-only]      the page, for BLOCKS
+  .venv-city/bin/python tools/city/constructor/make_page.py --test             data for test.mjs: the TEST blocks, flat and steep
+  .venv-city/bin/python tools/city/constructor/make_page.py --block block_-1_3  a page for one other block
 
 Reads saved Lands Department data only; fetches nothing. The page holds real shop names in its photos, so it goes to captures/ (git-ignored).
 """
+import argparse
 import base64
 import io
 import json
+import re
 import sys
 import zlib
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / "tools/city"), str(ROOT / "tools/city/prototypes")]
+sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prototypes")]
 import build_shells as B  # noqa: E402
 import integrity as I  # noqa: E402
+import layout as L  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
-from shapely.geometry import shape  # noqa: E402
 
 BLOCKS = ["block_-8_-2", "block_-7_-2", "block_-6_-2"]
 ROUND = [f"block_{i}_{j}" for i in range(-9, -4) for j in (-3, -1)] + ["block_-9_-2", "block_-5_-2"]
+TEST = ["block_-7_-2", "block_-1_3", "block_1_3", "block_-10_-1", "block_-8_-2", "block_-6_-2"]
 OUT = ROOT / "captures/constructor"
 CX, CZ = -650, -150                                                             # middle of the map; all points are relative to it
 X0, X1, Z0, Z1 = -840, -460, -285, -15                                         # ground shown
 FAR = -850, -450, -250, -50                                                    # neighbours shown
 
 
-def largest(geometry):
-    p = shape(geometry).buffer(0)
-    return max(p.geoms, key=lambda q: q.area) if hasattr(p, "geoms") else p
+def one_block(block):
+    """Set the map to one block and the eight round it."""
+    global BLOCKS, ROUND, CX, CZ, X0, X1, Z0, Z1, FAR
+    i, j = map(int, re.findall(r"-?\d+", block))
+    BLOCKS, ROUND = [block], [f"block_{i + a}_{j + c}" for a in (-1, 0, 1) for c in (-1, 0, 1) if a or c]
+    CX, CZ = 100 * i + 50, 100 * j + 50
+    X0, X1, Z0, Z1 = CX - 130, CX + 130, CZ - 130, CZ + 130
+    FAR = CX - 110, CX + 110, CZ - 110, CZ + 110
 
 
 def ring(p):
@@ -39,38 +50,63 @@ def ring(p):
 
 
 def buildings():
-    skip, out, far = set(I.not_buildings()), [], []
+    skip, rows = set(I.not_buildings()), []
     for block in BLOCKS + ROUND:
         try:
-            rows = B.placements.manifest(block)["buildings"]
+            found = B.placements.manifest(block)["buildings"]
         except (FileNotFoundError, KeyError):
             continue
-        spec_file = ROOT / f"tools/source/city/parametric/{block}.json"
-        spec = json.loads(spec_file.read_text())["buildings"] if spec_file.exists() else {}
-        for r in rows:
-            if r["id"] in skip:
-                continue
-            p, s = largest(r["footprint_geometry"]), spec.get(r["id"])
-            row = {"id": r["id"], "ring": ring(p), "height": round(r["height"], 2), "ground": round(s["base_hkpd"] if s else r["ground"], 2)}
-            if block in BLOCKS:
-                if s:
-                    row["face"] = round(-s["axis_deg"] % 360, 1)
-                    t = max(s["tiers"], key=lambda t: t["y"][1] - t["y"][0])
-                    row["survey"] = {"wall": t["wall"], "trim": t.get("trim"), "accent": t.get("accent"), "glass": t.get("glass"), "ground": s["ground"]["h"], "base": s["ground"]["wall"], "fh": round(t["fh"], 2)}
-                out.append({**row, "block": block})
-            elif FAR[0] < p.centroid.x < FAR[1] and FAR[2] < p.centroid.y < FAR[3]:
-                far.append(row)
+        for r in found:
+            p = L.outline(r)
+            if r["id"] not in skip and (block in BLOCKS or FAR[0] - 40 < p.centroid.x < FAR[1] + 40 and FAR[2] - 40 < p.centroid.y < FAR[3] + 40):
+                lo, hi = L.base(r)
+                rows.append({"id": r["id"], "poly": p, "base": lo, "top": hi, "row": r, "block": block})
+    shares, out, far, g = L.trim(rows), [], [], GroundFacts()
+    specs = {}
+    for q in rows:
+        block, p = q["block"], shares[q["id"]]
+        row = {"id": q["id"], "ring": ring(p), "height": round(q["top"] - q["base"], 2), "ground": round(q["base"], 2)}
+        if block in BLOCKS:
+            if block not in specs:
+                f = ROOT / f"tools/source/city/parametric/{block}.json"
+                specs[block] = json.loads(f.read_text())["buildings"] if f.exists() else {}
+            s = specs[block].get(q["id"])
+            if s:
+                row["face"] = round(-s["axis_deg"] % 360, 1)
+                t = max(s["tiers"], key=lambda t: t["y"][1] - t["y"][0])
+                row["survey"] = {"wall": t["wall"], "trim": t.get("trim"), "accent": t.get("accent"), "glass": t.get("glass"), "ground": s["ground"]["h"], "base": s["ground"]["wall"], "fh": round(t["fh"], 2)}
+            x, z = np.array(p.exterior.coords[:-1]).T
+            pavement = float(np.nanmax(g.height(x, z)))
+            if q["base"] < pavement + 3:
+                row["posts"] = [{**c, "ring": [[round(a - CX, 2), round(b - CZ, 2)] for a, b in c["ring"]]} for c in L.posts(q["row"], p, pavement)]
+            row["keep"] = L.kept(q["id"])
+            out.append({**row, "block": block})
+        elif FAR[0] < p.centroid.x < FAR[1] and FAR[2] < p.centroid.y < FAR[3]:
+            far.append(row)
     return out, far
 
 
 def ground():
+    """Heights and surface classes at every metre, for the page; and the classes at every half metre, for the rules."""
     g = GroundFacts()
-    x, z = np.meshgrid(np.arange(X0, X1 + 1.0), np.arange(Z0, Z1 + 1.0))
-    h = np.asarray(g.height(x.ravel(), z.ravel()), float).reshape(x.shape)
-    c = np.asarray(g.cls(x.ravel(), z.ravel())).reshape(x.shape).astype(np.uint8)
-    h = np.where(np.isfinite(h), h, np.nanmedian(h))
+    grid = lambda s: np.meshgrid(np.arange(X0, X1 + s, s), np.arange(Z0, Z1 + s, s))
+    cls = lambda x, z: np.asarray(g.cls(x.ravel(), z.ravel())).reshape(x.shape).astype(np.uint8)
     pack = lambda a: base64.b64encode(zlib.compress(a.tobytes(), 9)).decode()
-    return {"x0": X0 - CX, "z0": Z0 - CZ, "nx": x.shape[1], "nz": x.shape[0], "h": pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": pack(c)}
+    x, z = grid(1.0)
+    h = np.asarray(g.height(x.ravel(), z.ravel()), float).reshape(x.shape)
+    h = np.where(np.isfinite(h), h, np.nanmedian(h))
+    u, v = grid(0.5)
+    return {"x0": X0 - CX, "z0": Z0 - CZ, "nx": x.shape[1], "nz": x.shape[0], "h": pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": pack(cls(x, z)),
+            "fine": {"step": 0.5, "nx": u.shape[1], "nz": u.shape[0], "c": pack(cls(u, v))}}
+
+
+def test_data(block):
+    one_block(block)
+    near, far = buildings()
+    f = OUT / "test" / f"{block}.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"buildings": near, "far": far, "ground": ground()}, separators=(",", ":")))
+    return f"{block}: {len(near)} buildings, {len(far)} neighbours, {sum(len(b['posts']) for b in near if 'posts' in b)} columns in the survey"
 
 
 def sheets(ids):
@@ -137,22 +173,34 @@ def kept(name, make, sources):
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data-only", action="store_true")
+    ap.add_argument("--test", action="store_true")
+    ap.add_argument("--block")
+    a = ap.parse_args()
+    if a.test:
+        with ProcessPoolExecutor(len(TEST)) as pool:
+            print(*pool.map(test_data, TEST), sep="\n")
+        return
+    if a.block:
+        one_block(a.block)
+    name = f"_{a.block}" if a.block else ""
     near, far = buildings()
     data = {"buildings": near, "far": far, "ground": ground()}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "data.json").write_text(json.dumps(data, separators=(",", ":")))
-    print(len(near), "buildings,", len(far), "neighbours round them,", round((OUT / "data.json").stat().st_size / 1024), "kB")
-    if "--data-only" in sys.argv:
+    (OUT / f"data{name}.json").write_text(json.dumps(data, separators=(",", ":")))
+    print(len(near), "buildings,", len(far), "neighbours round them,", round((OUT / f"data{name}.json").stat().st_size / 1024), "kB")
+    if a.data_only:
         return
     tuned = HERE / "tuned.json"
     data["tuned"] = json.loads(tuned.read_text()) if tuned.exists() else {}
     page = (HERE / "page.html").read_text()
     for mark, text in (("/*BUILDER*/", (HERE / "builder.js").read_text()), ("/*SITE*/", (HERE / "site.js").read_text()), ('"DATA"', json.dumps(data, separators=(",", ":"))),
-                       ('"SHEETS"', json.dumps(kept("sheets.json", lambda: sheets([b["id"] for b in near]), sorted((ROOT / "captures/parametric/refs_-7_-2").glob("*.png"))))), ('"REFS"', json.dumps(kept("references.json", references, [Path(__file__)]), ensure_ascii=False))):
+                       ('"SHEETS"', json.dumps(kept(f"sheets{name}.json", lambda: sheets([b["id"] for b in near]), sorted((ROOT / "captures/parametric/refs_-7_-2").glob("*.png"))))), ('"REFS"', json.dumps(kept("references.json", references, [Path(__file__)]), ensure_ascii=False))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)
-    (OUT / "index.html").write_text(page)
-    print("page", round((OUT / "index.html").stat().st_size / 1e6, 1), "MB")
+    (OUT / f"index{name}.html").write_text(page)
+    print("page", round((OUT / f"index{name}.html").stat().st_size / 1e6, 1), "MB")
 
 
 if __name__ == "__main__":

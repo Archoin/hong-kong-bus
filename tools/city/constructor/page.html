@@ -67,8 +67,8 @@ const settingsOf = b => b.p || (b.p = saved[b.id]?.p ? { ...B.settle(saved[b.id]
 const cv = $("#gl"), gl = cv.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
 const VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec4 n; layout(location=2) in vec4 c; layout(location=3) in vec2 t; layout(location=4) in float i;
-uniform mat4 M; uniform vec2 J; out vec3 P, N; flat out vec3 C; flat out int m; out vec2 T; flat out float I;
-void main(){ P=p; N=n.xyz; C=c.rgb; m=int(c.a*255.+.5); T=t; I=i; gl_Position=M*vec4(p,1.); gl_Position.xy+=J*gl_Position.w; }`;
+uniform mat4 M; uniform vec2 J; uniform float front, zb; out vec3 P, N; flat out vec3 C; flat out int m; out vec2 T; flat out float I;
+void main(){ P=p; N=n.xyz; C=c.rgb; m=int(c.a*255.+.5); T=t; I=i; gl_Position=M*vec4(p,1.); gl_Position.z+=zb*(front+(m==13||m==9?6e-4:0.)); gl_Position.xy+=J*gl_Position.w; }`;
 const FS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2DShadow;
 in vec3 P, N; flat in vec3 C; flat in int m; in vec2 T; flat in float I; out vec4 O;
@@ -146,9 +146,18 @@ let groundT = null, time = "Morning", cam = { t: [0, 12, 0], a: .6, e: .25, d: 6
 const FOV = .62;
 const eyeOf = c => [c.t[0] + Math.cos(c.a) * Math.cos(c.e) * c.d, c.t[1] + Math.sin(c.e) * c.d, c.t[2] + Math.sin(c.a) * Math.cos(c.e) * c.d];
 const halton = (i, b) => { let f = 1, r = 0; while (i) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+const boxOf = b => b.box || (b.box = [Math.min(...b.ring.map(p => p[0])), Math.min(...b.ring.map(p => p[1])), Math.max(...b.ring.map(p => p[0])), Math.max(...b.ring.map(p => p[1]))]), topOf = b => b.mesh ? b.mesh.base + b.mesh.height + 8 : b.ground + b.height + 8;
+/** Is a whole building outside the picture? */
+function offView(b, M) {
+  const q = boxOf(b), y0 = b.ground - 25, y1 = topOf(b), out = [0, 0, 0, 0]; for (const x of [q[0] - 3, q[2] + 3]) for (const y of [y0, y1]) for (const z of [q[1] - 3, q[3] + 3]) { const X = M[0] * x + M[4] * y + M[8] * z + M[12], Y = M[1] * x + M[5] * y + M[9] * z + M[13], w = M[3] * x + M[7] * y + M[11] * z + M[15]; if (X < -w) out[0]++; if (X > w) out[1]++; if (Y < -w) out[2]++; if (Y > w) out[3]++; }
+  return out.some(n => n === 8);
+}
+const SPLIT = 30, away = (b, e) => { const q = boxOf(b); return Math.hypot(Math.max(q[0] - 2.5 - e[0], 0, e[0] - q[2] - 2.5), Math.max(b.ground - 25 - e[1], 0, e[1] - topOf(b)), Math.max(q[1] - 2.5 - e[2], 0, e[2] - q[3] - 2.5)); };
+/** Where the picture may begin without cutting anything. */
+const nearest = e => Math.max(.12, Math.min(60, (e[1] - S.ground(e[0], e[2])) * .35, ...[...DATA.buildings, ...DATA.far].map(b => away(b, e) * .5)));
 /** One frame into the target; scene: [{g, bid, hide}]. k: how many frames are in it already. */
 function render(tg, scene, c, k, o) {
-  const T = TIMES[o.time], z0 = norm(T.d), q0 = Math.hypot(z0[0], z0[2]), sunD0 = o.sunA == null ? z0 : [Math.cos(o.sunA) * q0, z0[1], Math.sin(o.sunA) * q0], j = q => (halton(k + 1, q) - .5), sunD = k ? norm([sunD0[0] + j(5) * .035, sunD0[1] + j(7) * .035, sunD0[2] + j(11) * .035]) : sunD0, eye = eyeOf(c), VP = mul(persp(FOV, tg.w / tg.h, Math.max(.15, c.d * .01), 1500), look(eye, c.t));
+  const T = TIMES[o.time], z0 = norm(T.d), q0 = Math.hypot(z0[0], z0[2]), sunD0 = o.sunA == null ? z0 : [Math.cos(o.sunA) * q0, z0[1], Math.sin(o.sunA) * q0], j = q => (halton(k + 1, q) - .5), sunD = k ? norm([sunD0[0] + j(5) * .035, sunD0[1] + j(7) * .035, sunD0[2] + j(11) * .035]) : sunD0, eye = eyeOf(c), near = o.near || nearest(eye), view = (n, f) => { const p = persp(FOV, tg.w / tg.h, n, f); return [mul(p, look(eye, c.t)), p[14]]; }, VP = view(.5, 1500)[0];
   const u1 = halton(k + 1, 2), u2 = halton(k + 1, 3) * 6.2832, y = .04 + .96 * u1, q = Math.sqrt(1 - y * y), skyD = [Math.cos(u2) * q, y, Math.sin(u2) * q], R = o.r, mid = o.mid;
   const maps = [[sunMap, sunD], [skyMap, skyD]].map(([m, d]) => { const M = mul(ortho(R, 1, 700), look(mid.map((v, i) => v + d[i] * 350), mid)); gl.bindFramebuffer(gl.FRAMEBUFFER, m.f); gl.viewport(0, 0, m.n, m.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(deep.p); gl.uniformMatrix4fv(deep.u.M, false, M); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.2, 2); if (m === sunMap || k || o.soft) for (const s of scene) drawG(s.g); gl.disable(gl.POLYGON_OFFSET_FILL); return M; });
   gl.bindFramebuffer(gl.FRAMEBUFFER, tg.f); gl.viewport(0, 0, tg.w, tg.h); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.DEPTH_TEST);
@@ -157,19 +166,53 @@ function render(tg, scene, c, k, o) {
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sunMap.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, skyMap.t); gl.uniform1i(u.sm, 0); gl.uniform1i(u.km, 1); if (groundT) { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, groundT); } gl.uniform1i(u.gt, 2);
   for (const [n, v] of [["eye", eye], ["sunD", sunD], ["sunC", T.s], ["skyC", T.k], ["horC", T.h], ["skyD", skyD]]) gl.uniform3fv(u[n], v); gl.uniform1f(u.acc, k || o.soft ? 1 : 0); gl.uniform1f(u.night, T.n || 0); gl.uniform1f(u.places, o.places ? 1 : 0); gl.uniform1i(u.mode, o.mode || 0);
   if (o.mode) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
-  for (const s of scene) if (!s.hide) { gl.uniform1f(u.bid, s.bid || 0); gl.uniform1f(u.pick, s.pick ?? -1); drawG(s.g); }
+  // far things first, then what is within 30 m, each with its own depth: a sign 1 cm before its panel stays in front of it from 300 m away too
+  const seen = scene.filter(s => !s.hide && !(s.b && offView(s.b, VP)));
+  for (const [n, f] of near >= SPLIT ? [[SPLIT, 1500]] : [[SPLIT, 1500], [near, SPLIT + .02]]) {
+    const [m, zb] = view(n, f), close = f < 1500; if (close) gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniformMatrix4fv(u.M, false, m); gl.uniform1f(u.zb, zb);
+    for (const s of seen) if (!close || !s.b || away(s.b, eye) < SPLIT) {
+      gl.uniform1f(u.front, s.b ? (s.b.step || 0) * 1.5e-4 : 0);                 // where two buildings still share a face, the same one always wins
+      gl.uniform1f(u.bid, s.bid || 0); gl.uniform1f(u.pick, s.pick ?? -1); drawG(s.g);
+    }
+  }
 }
-function toScreen(tex, n, w, h, fb = null) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.disable(gl.DEPTH_TEST); gl.useProgram(ton.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(ton.u.A, 0); gl.uniform1f(ton.u.k, 1 / n); gl.uniform1f(ton.u.x, fb || nearBy === "alone" ? .76 : 1.02); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); }
-/** Neighbours that stand between the camera and the building are left out of the picture, not of the shadows. */
+function toScreen(tex, n, w, h, fb = null) { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.disable(gl.DEPTH_TEST); gl.useProgram(ton.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(ton.u.A, 0); gl.uniform1f(ton.u.k, 1 / n); gl.uniform1f(ton.u.x, fb || nearBy === "alone" ? .76 : .9); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); }
+/** With neighbours shown, nothing is ever left out of the picture. The camera stays out of buildings instead, and a new view starts where the building can be seen. */
+function inWall(eye, m = 1) { return nearBy !== "alone" && [...DATA.buildings, ...DATA.far].some(b => { const q = boxOf(b); return eye[1] < topOf(b) - 6 && eye[0] > q[0] - m && eye[0] < q[2] + m && eye[2] > q[1] - m && eye[2] < q[3] + m && [[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]].some(d => B.inside([eye[0] + d[0], eye[2] + d[1]], b.ring)); }); }
+function moveCam(fn) {
+  const old = { ...cam, t: [...cam.t] }; fn(); dirty = true; if (!inWall(eyeOf(cam)) || inWall(eyeOf(old))) return;
+  const now = cam; for (const c of [{ ...now, e: old.e }, { ...now, a: old.a }, { ...now, d: old.d }, old]) if (!inWall(eyeOf(c))) { cam = c; return; }
+}
+/** How many of ten lines of sight to the chosen building are blocked. */
+function hidden(eye) {
+  const q = cur.box, m = cur.mesh; let n = 0; const near = [...DATA.buildings, ...DATA.far].filter(b => b !== cur && !cur.under.includes(b));
+  for (const [fx, fz] of [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]]) for (const fy of [.12, .6]) { const g = [q[0] + (q[2] - q[0]) * fx, m.base + m.height * fy, q[1] + (q[3] - q[1]) * fz]; let hit = false; for (let i = 1; i < 60 && !hit; i++) { const t = i / 60, x = eye[0] + (g[0] - eye[0]) * t, z = eye[2] + (g[2] - eye[2]) * t, y = eye[1] + (g[1] - eye[1]) * t; if (B.inside([x, z], cur.ring)) break; hit = near.some(b => { const r = boxOf(b); return x > r[0] && x < r[2] && z > r[1] && z < r[3] && y < topOf(b) - 6 && B.inside([x, z], b.ring); }); } if (hit) n++; }
+  return n;
+}
+const pick = L => { let best = null; for (const [c, cost] of L) { const eye = eyeOf(c); if (inWall(eye)) continue; if (best && cost >= best[0]) continue; const v = hidden(eye) + cost; if (!best || v < best[0]) best = [v, c]; } if (best) cam = best[1]; dirty = true; };
+function clearView() {
+  if (nearBy === "alone" || !cur?.mesh) return; const L = [];
+  for (const de of [0, .15, .3, .45, .6, .8]) for (const da of [0, .3, -.3, .6, -.6, .9, -.9]) L.push([{ ...cam, t: [...cam.t], a: cam.a + da, e: Math.min(1.2, cam.e + de) }, de * 3 + Math.abs(da) * 1.2]); pick(L);
+}
+/** The whole street from the air, from the side that shows the chosen building best. */
+function wideView() {
+  const L = [], t = [(cur.box[0] + cur.box[2]) / 2, cur.mesh.base + 8, (cur.box[1] + cur.box[3]) / 2]; for (const e of [.55, .7, .85]) for (let k = 0; k < 16; k++) { const da = k * Math.PI / 8; L.push([{ t: [...t], a: cur.front + .4 + da, e, d: 210 }, (e - .55) * 6 + (1 - Math.cos(da)) * 1.2]); } pick(L);
+}
+/** Eye height, standing on the street in front of the chosen building. */
+function streetView() {
+  const m = cur.mesh, w = Math.hypot(cur.box[2] - cur.box[0], cur.box[3] - cur.box[1]), t = [(cur.box[0] + cur.box[2]) / 2, m.base + Math.min(6, m.height * .4), (cur.box[1] + cur.box[3]) / 2], L = [];
+  for (let k = -8; k <= 8; k++) for (let far = 6; far <= 44; far += 4) { const a = cur.front + k * .15, d = w / 2 + far, x = t[0] + Math.cos(a) * d, z = t[2] + Math.sin(a) * d, up = S.ground(x, z) + 1.7 - t[1], D = Math.hypot(d, up); L.push([{ t: [...t], a, e: Math.asin(up / D), d: D }, Math.abs(Math.abs(k * .15) - .6) + Math.abs(far - 24) * .3]); } pick(L);
+}
+/** Shown alone, low blocks round the building that would cover it are left out. */
 function blocked(b, eye) {
-  if (!cur || b === cur) return false; const r = b.box || (b.box = [Math.min(...b.ring.map(p => p[0])), Math.min(...b.ring.map(p => p[1])), Math.max(...b.ring.map(p => p[0])), Math.max(...b.ring.map(p => p[1]))]), top = b.ground + (nearBy === "alone" ? .3 : b.height + 3);
+  if (nearBy !== "alone" || !cur || b === cur) return false; const r = b.box || (b.box = [Math.min(...b.ring.map(p => p[0])), Math.min(...b.ring.map(p => p[1])), Math.max(...b.ring.map(p => p[0])), Math.max(...b.ring.map(p => p[1]))]), top = b.ground + (nearBy === "alone" ? .3 : b.height + 3);
   if (B.inside([eye[0], eye[2]], b.ring) && eye[1] < top) return true; const q = cur.box, m = cur.mesh; if (!m) return false;
   for (const [fx, fz] of [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]]) for (const fy of [.08, .5]) { const g = [q[0] + (q[2] - q[0]) * fx, m.base + m.height * fy, q[1] + (q[3] - q[1]) * fz]; for (let i = 1; i < 40; i++) { const t = i / 40, x = eye[0] + (g[0] - eye[0]) * t, z = eye[2] + (g[2] - eye[2]) * t; if (x < r[0] || x > r[2] || z < r[1] || z > r[3]) continue; if (eye[1] + (g[1] - eye[1]) * t < top && B.inside([x, z], b.ring) && !B.inside([x, z], cur.ring)) return true; } }
   return false;
 }
 function sceneNow() {
   const eye = eyeOf(cam), out = [{ g: groundG }];
-  for (const b of [...DATA.buildings, ...DATA.far]) { const mine = b === cur, full = mine || (nearBy === "built" && b.mesh); if (full && !b.g) b.g = upload(b.mesh); const under = cur.under.includes(b), g = full ? b.g : nearBy === "alone" && !under ? b.slab : b.ghost; if (g) out.push({ g, bid: mine ? 1 : (b.no % 250) + 3, pick: mine ? picked : -1, hide: !mine && !under && blocked(b, eye), b }); }
+  for (const b of [...DATA.buildings, ...DATA.far]) { const mine = b === cur, full = mine || (nearBy === "built" && ready && b.mesh); if (full && !b.g) b.g = upload(b.mesh); const under = cur.under.includes(b), g = full ? b.g : nearBy === "alone" && !under ? b.slab : b.ghost; if (g) out.push({ g, bid: mine ? 1 : b.bid, pick: mine ? picked : -1, hide: !mine && !under && blocked(b, eye), b }); }
   return out;
 }
 let scene = null, W = 0, H = 0, sum = null, one = null;
@@ -179,14 +222,14 @@ function frame() {
   if (w !== W || h !== H) { W = cv.width = w; H = cv.height = h; drop(sum); drop(one); sum = target(w, h, gl.RGBA32F); one = target(w, h, gl.RGBA16F); dirty = true; }
   if (dirty) { accN = 0; dirty = false; scene = sceneNow(); moving = performance.now(); }
   const LIM = 128; if (accN >= LIM || accN === 1 && performance.now() - moving < 140) return;
-  const t0 = performance.now(), many = accN > 8 ? 2 : 1;
+  const t0 = performance.now(), many = accN ? 2 : 1;
   for (let i = 0; i < many; i++) {
     const m = cur.mesh; render(one, scene, cam, accN, { time, sunA: cur.front + { Morning: .72, Noon: .4, Evening: -.72, Night: .6 }[time], places: placesOn, r: Math.min(125, Math.max(70, m.height * .8 + 25)), mid: [(cur.box[0] + cur.box[2]) / 2, m.base + m.height * .4, (cur.box[1] + cur.box[3]) / 2] });
     if (accN === 0) { toScreen(one.t, 1, W, H); accN = 1; return; }
     gl.bindFramebuffer(gl.FRAMEBUFFER, sum.f); gl.viewport(0, 0, W, H); if (accN === 1) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(add.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, one.t); gl.uniform1i(add.u.A, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); accN++;
   }
-  if (accN > 6) toScreen(sum.t, accN - 1, W, H);
+  if (accN > 30) toScreen(sum.t, accN - 1, W, H);
 }
 gl.getExtension("EXT_float_blend");
 const add = prog(QVS, `#version 300 es
@@ -227,7 +270,7 @@ function facts() {
 function frontAngle() { const w = cur.mesh.walls.slice().sort((a, b) => (b.street - a.street) || (b.front - a.front) || b.L - a.L)[0]; return Math.atan2(w.n[1], w.n[0]); }
 function aim(how) {
   const m = cur.mesh, c = [(cur.box[0] + cur.box[2]) / 2, (cur.box[1] + cur.box[3]) / 2], w = Math.hypot(cur.box[2] - cur.box[0], cur.box[3] - cur.box[1]), asp = Math.min(1, cv.clientWidth / Math.max(cv.clientHeight, 1)), f = frontAngle(), D = Math.max(m.height * .62, w * (how === "flat" ? .42 : .62) / asp) / Math.tan(FOV / 2) + w * .4;
-  if (how === "eye") { const dir = f + .45, d = Math.max(24, w * 1.35); cam = { t: [c[0], m.base + Math.min(8, m.height * .4), c[1]], a: dir, e: -.12, d }; const y = m.base + 1.7; cam.e = Math.asin(Math.max(-.9, Math.min(.9, (y - cam.t[1]) / d))); } else if (how === "top") cam = { t: [c[0], m.base + m.height * .6, c[1]], a: f + .6, e: .95, d: D }; else cam = { t: [c[0], m.base + m.height * .48, c[1]], a: f + (how === "flat" ? 0 : .42), e: .16, d: D }; dirty = true;
+  if (how === "eye") { const dir = f + .45, d = Math.max(24, w * 1.35); cam = { t: [c[0], m.base + Math.min(8, m.height * .4), c[1]], a: dir, e: -.12, d }; const y = m.base + 1.7; cam.e = Math.asin(Math.max(-.9, Math.min(.9, (y - cam.t[1]) / d))); } else if (how === "top") cam = { t: [c[0], m.base + m.height * .6, c[1]], a: f + .6, e: .95, d: D }; else cam = { t: [c[0], m.base + m.height * .48, c[1]], a: f + (how === "flat" ? 0 : .42), e: .16, d: D }; dirty = true; if (nearBy !== "alone") how === "eye" ? streetView() : how !== "flat" && clearView();
 }
 /** Scrolls the photo sheet to the side that faces the same way as the front. The sheet shows four sides next to each other, then a view from above. */
 function showSide() {
@@ -257,7 +300,7 @@ async function thumbs() {
   for (const b of h.children) {
     await new Promise(r => setTimeout(r)); const p = B.styled(b.dataset.s, { seed: 5 }); p.floors = Math.min(p.floors, 7); p.podium = Math.min(p.podium, 1); p.topFloors = 0; p.signs = 0; const m = B.build(site, p), g = upload(m), px = new Uint8Array(N * N * 4), K = 14;
     const c = { t: [0, m.height * .47, 0], a: .95, e: .2, d: 52 }; gl.bindFramebuffer(gl.FRAMEBUFFER, tg.f); const acc = target(N, N, gl.RGBA32F);
-    for (let i = 1; i <= K; i++) { render(tg, [{ g: floor }, { g }], c, i, { time: "Morning", places: true, r: 34, mid: [0, 12, 0] }); gl.bindFramebuffer(gl.FRAMEBUFFER, acc.f); gl.viewport(0, 0, N, N); if (i === 1) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(add.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tg.t); gl.uniform1i(add.u.A, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); }
+    for (let i = 1; i <= K; i++) { render(tg, [{ g: floor }, { g }], c, i, { time: "Morning", places: true, near: .4, r: 34, mid: [0, 12, 0] }); gl.bindFramebuffer(gl.FRAMEBUFFER, acc.f); gl.viewport(0, 0, N, N); if (i === 1) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(add.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tg.t); gl.uniform1i(add.u.A, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); }
     toScreen(acc.t, K, N, N, out.f); gl.readPixels(0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px); const im = new ImageData(N, N); for (let y = 0; y < N; y++) im.data.set(px.subarray((N - 1 - y) * N * 4, (N - y) * N * 4), y * N * 4); b.firstChild.getContext("2d").putImageData(im, 0, 0); drop(acc); g.b.forEach(x => gl.deleteBuffer(x)); gl.deleteVertexArray(g.vao); dirty = true;
   }
   drop(tg); drop(out);
@@ -308,11 +351,11 @@ function viewEvents() {
   cv.addEventListener("pointermove", e => {
     if (!P.has(e.pointerId)) return; const o = P.get(e.pointerId), dx = e.clientX - o[0], dy = e.clientY - o[1]; P.set(e.pointerId, [e.clientX, e.clientY]); far += Math.abs(dx) + Math.abs(dy); const a = [...P.values()];
     const pan = (x, y) => { const k = cam.d * FOV / cv.clientHeight, s = [-Math.sin(cam.a), Math.cos(cam.a)]; cam.t[0] += s[0] * x * k; cam.t[2] += s[1] * x * k; cam.t[1] += y * k; };
-    if (a.length > 1) { const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); if (last) cam.d = Math.min(600, Math.max(3, cam.d * last / d)); last = d; pan(dx / 2, dy / 2); } else if (e.buttons & 2 || e.shiftKey) pan(dx, dy); else { cam.a += dx * .006; cam.e = Math.min(1.5, Math.max(-.35, cam.e + dy * .005)); }
+    if (a.length > 1) { const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]); moveCam(() => { if (last) cam.d = Math.min(600, Math.max(3, cam.d * last / d)); pan(dx / 2, dy / 2); }); last = d; } else moveCam(() => { if (e.buttons & 2 || e.shiftKey) pan(dx, dy); else { cam.a += dx * .006; cam.e = Math.min(1.5, Math.max(-.35, cam.e + dy * .005)); } });
     dirty = true;
   });
   const up = e => { if (P.delete(e.pointerId) && far < 5 && e.type === "pointerup") pickAt(e); last = null; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-  cv.addEventListener("wheel", e => { e.preventDefault(); cam.d = Math.min(600, Math.max(3, cam.d * Math.exp(e.deltaY * .0012))); dirty = true; }, { passive: false });
+  cv.addEventListener("wheel", e => { e.preventDefault(); moveCam(() => { cam.d = Math.min(600, Math.max(3, cam.d * Math.exp(e.deltaY * .0012))); }); }, { passive: false });
 }
 function pickAt(e) {
   const r = cv.getBoundingClientRect(), tg = target(W, H, gl.RGBA8), px = new Uint8Array(4); render(tg, sceneNow().filter(s => s.g !== groundG), cam, 0, { time, r: 90, mid: cam.t, mode: 1 }); gl.readPixels(Math.floor((e.clientX - r.left) / r.width * W), Math.floor((1 - (e.clientY - r.top) / r.height) * H), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); drop(tg);
@@ -325,7 +368,16 @@ function choose(i) {
 }
 // ------------------------------------------------------------------ buttons
 const save = (name, data, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
-function near(n) { nearBy = n; for (const b of $("#near").children) b.classList.toggle("on", b.dataset.n === n); dirty = true; if (n !== "built") return; const list = DATA.buildings.filter(b => !b.mesh); say("Building " + DATA.buildings.length + " houses"); (function go() { const t = performance.now(); while (list.length && performance.now() - t < 30) { const b = list.pop(); try { b.mesh = B.build(siteOf(b), settingsOf(b)); } catch (e) { console.error(b.id, e); } } dirty = true; if (list.length && nearBy === "built") setTimeout(go); })(); }
+// buildings round the block are built by the same rules, without the small things on their walls
+const LITE = { ac: 0, racks: 0, washing: 0, open: 0, shelter: 0, pipes: 0 }; let ready = false, making = 0;
+function near(n) {
+  nearBy = n; for (const b of $("#near").children) b.classList.toggle("on", b.dataset.n === n); if (cur?.mesh) n === "built" ? wideView() : clearView(); dirty = true; if (n !== "built") return;
+  const all = [...DATA.buildings, ...DATA.far], list = all.filter(b => !b.mesh), me = ++making; ready = !list.length;
+  (function go() {                                                                // plain blocks stay until every building is ready, then all change at once
+    if (nearBy !== "built" || me !== making) return; const t = performance.now(); while (list.length && performance.now() - t < 40) { const b = list.pop(); try { b.mesh = B.build(siteOf(b), b.poly ? settingsOf(b) : { ...first(b), ...LITE }); } catch (e) { console.error(b.id, e); } }
+    if (list.length) { say(`Building ${all.length - list.length} of ${all.length} houses`); setTimeout(go); } else if (!ready) { ready = true; dirty = true; say("The whole street is ready"); }
+  })();
+}
 function buttons() {
   $("#time").innerHTML = Object.keys(TIMES).map(t => `<button data-t="${t}" class="${t === time ? "on" : ""}">${t}</button>`).join(""); $("#time").onclick = e => { const t = e.target.dataset.t; if (!t) return; time = t; for (const b of $("#time").children) b.classList.toggle("on", b.dataset.t === t); dirty = true; };
   $("#near").onclick = e => { if (e.target.dataset.n) near(e.target.dataset.n); }; $("#places").onclick = () => { placesOn = !placesOn; $("#places").classList.toggle("on", placesOn); facts(); dirty = true; }; $("#vFront").onclick = () => aim(); $("#vEye").onclick = () => aim("eye"); $("#vTop").onclick = () => aim("top");
@@ -343,8 +395,8 @@ function buttons() {
   $("#tSet").onclick = () => tab(false); $("#tMap").onclick = () => tab(true); const tab = m => { $("#app").classList.toggle("map", m); $("#tMap").classList.toggle("on", m); $("#tSet").classList.toggle("on", !m); if (m) { setVB(); map(); } };
 }
 (async function start() {
-  heights = new Uint16Array(await un(DATA.ground.h)); classes = new Uint8Array(await un(DATA.ground.c)); S = window.Sites.sites(DATA, heights, classes); try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
-  DATA.buildings.forEach((b, i) => { b.no = i + 1; b.ring0 = b.ring; byId[b.id] = b; if (saved[b.id]?.ring) b.ring = saved[b.id].ring; }); DATA.far.forEach((b, i) => b.no = i + 200);
+  heights = new Uint16Array(await un(DATA.ground.h)); classes = new Uint8Array(await un(DATA.ground.c)); S = window.Sites.sites(DATA, heights, classes, new Uint8Array(await un(DATA.ground.fine.c))); try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { }
+  DATA.buildings.forEach((b, i) => { b.no = i + 1; b.ring0 = b.ring; byId[b.id] = b; if (saved[b.id]?.ring) b.ring = saved[b.id].ring; }); DATA.far.forEach((b, i) => b.no = i + 200); [...DATA.buildings, ...DATA.far].forEach((b, i) => b.bid = 2 + i % 253);
   makeMap(); for (const id in saved) if (saved[id].own && !byId[id]) addOwn(saved[id].ring || [[0, 0], [9, 0], [9, 9], [0, 9]], id, saved[id].own);
   for (const b of [...DATA.buildings, ...DATA.far]) if (!b.own) { b.ghost = ghostOf(b); const c = b.ring[0]; b.slab = b.ground > S.ground(...c) + 4 ? null : ghostOf(b, true); } groundG = groundMesh(); makePanel(); buttons(); mapEvents(); viewEvents(); addEventListener("resize", () => { setVB(); dirty = true; });
   const f = byId[location.hash.slice(1)] || byId[Object.keys(DATA.tuned)[0]] || DATA.buildings.find(b => SHEETS[b.id] && b.height < 30) || DATA.buildings[0]; vb.x = f.ring[0][0]; vb.z = f.ring[0][1]; select(f); requestAnimationFrame(frame); await thumbs(); window.app = { shot: 0, get cur() { return cur; }, get cam() { return cam; }, set cam(v) { cam = v; dirty = true; }, get n() { return accN; }, byId, select: id => select(byId[id]), aim, near, choose, get mode() { return nearBy; }, set time(t) { $(`[data-t="${t}"]`).click(); } };

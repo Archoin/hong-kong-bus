@@ -4,21 +4,32 @@
      flicker   two faces of different colour in one plane, one over the other
      inside    a part that reaches into a neighbour
      bad       a face without size, a number that is none, a face that looks the wrong way
-     wall      a marked place without width or height, or below the pavement
-   node test.mjs [part of n, n] [settings per outline] [first building id]        node test.mjs 0 1 2 */
+     wall      a marked place without width or height
+     buried    a window, balcony or anything fixed to a wall with its middle below the ground in front of it
+     step      a shop or door whose sill is below the pavement, too high above it, or over a drop of more than a metre
+     pavement  a wall of the shop floor that stands on a public pavement or road, by the metre
+     blank     a stretch of wall in open air, 2.6 m wide and 6 m high or more, without any opening     (only with the settings the map gives)
+     heavy     a shop floor with less than 79 % of the floor area above it, unless surveyed columns carry the rest     (the same)
+     shared    two buildings with more than 0.5 m2 of faces in one place, looking the same way: they flicker in a whole street     (the same)
+  make_page.py --test writes the outlines first: six blocks, flat and steep.
+   node test.mjs [settings per outline, 4] [first building id]       the work is shared between processes; the first settings are what the map alone gives */
 import { createRequire } from "module";
 import { readFileSync } from "fs";
 import { inflateSync } from "zlib";
 import { fileURLToPath } from "url";
-const require = createRequire(import.meta.url), B = require("./builder.js"), { sites } = require("./site.js");
-const ROOT = fileURLToPath(new URL("../../../", import.meta.url)), D = JSON.parse(readFileSync(ROOT + "captures/constructor/data.json")), un = s => inflateSync(Buffer.from(s, "base64"));
-const h = un(D.ground.h), S = sites(D, new Uint16Array(h.buffer.slice(h.byteOffset, h.byteOffset + h.length)), new Uint8Array(un(D.ground.c)));
-const [part = 0, of = 1, times = 4, only] = process.argv.slice(2).map((v, i) => i < 3 ? +v : v);
+import { spawn } from "child_process";
+import { cpus } from "os";
+const require = createRequire(import.meta.url), B = require("./builder.js"), { sites } = require("./site.js"), un = s => inflateSync(Buffer.from(s, "base64"));
+const DIR = fileURLToPath(new URL("../../../captures/constructor/test/", import.meta.url)), BLOCKS = ["block_-7_-2", "block_-1_3", "block_1_3", "block_-10_-1", "block_-8_-2", "block_-6_-2"], PARTS = 3;
+export function load(block) {
+  const D = JSON.parse(readFileSync(DIR + block + ".json")), h = un(D.ground.h);
+  return { D, S: sites(D, new Uint16Array(h.buffer.slice(h.byteOffset, h.byteOffset + h.length)), new Uint8Array(un(D.ground.c)), new Uint8Array(un(D.ground.fine.c))) };
+}
 const J = (a, ...b) => b.map(x => [a, x].sort().join("+"));
 // what is built into each other on purpose
 const JOINED = new Set([...J("rib", "hood", "ledge", "coping", "roof", "canopy", "rain shelter"), ...J("pipe", "hood", "ledge"), ...J("balcony", "ledge"), ...J("roof house", "roof house"), ...J("hut", "hut"), ...J("sign", "sign"), ...J("inner wall", "roof"), ...J("rail", "balcony"), ...J("plant", "plant", "rack")]);
 const tuned = require("./tuned.json");
-let seed = 7 + part * 1000; const rnd = () => { seed = Math.imul(seed ^ seed >>> 15, 2246822519) + 0x9e3779b9 | 0; let t = Math.imul(seed ^ seed >>> 13, 3266489917); return ((t ^ t >>> 16) >>> 0) / 4294967296; };
+let seed = 7; const rnd = () => { seed = Math.imul(seed ^ seed >>> 15, 2246822519) + 0x9e3779b9 | 0; let t = Math.imul(seed ^ seed >>> 13, 3266489917); return ((t ^ t >>> 16) >>> 0) / 4294967296; };
 
 function randomSettings(b) {
   const p = {}; for (const q of B.ITEMS) p[q.k] = q.o ? q.o[Math.floor(rnd() * q.o.length)][0] : q.col ? "#" + Array.from({ length: 3 }, () => (40 + Math.floor(rnd() * 200)).toString(16)).join("") : q.c ? rnd() < 0.5 : rnd() < 0.12 ? q.a : rnd() < 0.12 ? q.b : q.a + rnd() * (q.b - q.a);
@@ -68,22 +79,118 @@ export function faults(m, site) {
     let ar = 0; A.forEach((c, i) => { const d = A[(i + 1) % A.length]; ar += c[0] * d[1] - c[1] * d[0]; }); if (Math.abs(ar) / 2 > 0.004) add("flicker", [kind(s.k), kind(t.k)].sort().join(" on "), s.a);
   }
   // --- into a neighbour
-  for (const t of T) { if (["wall", "shop wall", "roof", "inner wall", "coping", "pier", "soffit"].includes(kind(t.k))) continue; const p = t.a.map((v, j) => v + (t.u[j] + t.v[j]) / 3); for (const o of site.others) if (p[1] < o.top - 0.1 && B.inside([p[0], p[2]], o.ring)) { let d = 1e9; o.ring.forEach((a, i) => { const b = o.ring[(i + 1) % o.ring.length], x = b[0] - a[0], z = b[1] - a[1], k = Math.min(1, Math.max(0, ((p[0] - a[0]) * x + (p[2] - a[1]) * z) / (x * x + z * z || 1))); d = Math.min(d, Math.hypot(p[0] - a[0] - k * x, p[2] - a[1] - k * z)); }); if (d > 0.12) { add("inside", kind(t.k), p); break; } } }
-  for (const s of m.slots) if (!(s.w > 0.25 && s.h > 0.15) || s.corner[1] < m.base - 6) add("wall", "place " + s.kind + " " + s.w + "x" + s.h, s.corner);
+  for (const t of T) { if (["wall", "shop wall", "roof", "inner wall", "coping", "pier", "soffit"].includes(kind(t.k))) continue; const p = t.a.map((v, j) => v + (t.u[j] + t.v[j]) / 3); for (const o of site.others) if (p[1] < o.top - 0.1 && p[1] > o.foot && B.inside([p[0], p[2]], o.ring)) { let d = 1e9; o.ring.forEach((a, i) => { const b = o.ring[(i + 1) % o.ring.length], x = b[0] - a[0], z = b[1] - a[1], k = Math.min(1, Math.max(0, ((p[0] - a[0]) * x + (p[2] - a[1]) * z) / (x * x + z * z || 1))); d = Math.min(d, Math.hypot(p[0] - a[0] - k * x, p[2] - a[1] - k * z)); }); if (d > 0.12) { add("inside", kind(t.k), p); break; } } }
+  for (const s of m.slots) if (!(s.w > 0.25 && s.h > 0.15)) add("wall", "place " + s.kind + " " + s.w + "x" + s.h, s.corner);
+  if (site.stand == null) onGround(m, site, kind, of_, T, add);
   return out;
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const total = {}, t0 = Date.now(); let builds = 0, tris = 0, most = 0, broken = 0;
+/** Faults between the building and the ground it stands on. */
+function onGround(m, site, kind, of_, T, add) {
+  const ON_WALL = new Set(["window", "glass wall", "bay window", "balcony", "sash", "air conditioner", "rack", "washing", "rain shelter", "awning", "canopy", "hood", "shop", "door", "name"]);
+  m.parts.forEach((q, i) => {
+    if (!ON_WALL.has(kind(i)) || !of_[i].length) return;
+    const c = [0, 0, 0], n = [0, 0]; let A = 0;
+    for (const k of of_[i]) { const t = T[k]; A += t.A; for (let j = 0; j < 3; j++) c[j] += (t.a[j] + (t.u[j] + t.v[j]) / 3) * t.A; n[0] += t.g[0] * t.A; n[1] += t.g[2] * t.A; }
+    const l = Math.hypot(...n), p = c.map(v => v / A); if (l < 1e-6) return;
+    if (Math.max(...[0.4, 0.8].map(d => site.ground(p[0] + n[0] / l * d, p[2] + n[1] / l * d))) > p[1]) add("buried", kind(i), p);
+  });
+  for (const s of m.slots) if (s.kind === "shopfronts" || s.kind === "doors") {
+    const g = [0.03, 0.25, 0.5, 0.75, 0.97].map(k => site.ground(s.corner[0] + s.right[0] * s.w * k + s.normal[0] * 0.5, s.corner[2] + s.right[2] * s.w * k + s.normal[2] * 0.5)), up = s.corner[1] - Math.max(...g), low = s.corner[1] - Math.min(...g);
+    if (up < -0.35) add("step", s.kind + " sunk", s.corner); else if (up > 0.45) add("step", s.kind + " too high", s.corner); else if (low > 1.05) add("step", s.kind + " over a drop", s.corner);
+  }
+  if (site.keep.length || m.settings.cover === "stay") return;                                                  // a person looked: this wall does stand there
+  let foot = 1e9; for (const t of T) if (kind(t.k) === "shop wall") foot = Math.min(foot, t.a[1], t.a[1] + t.u[1], t.a[1] + t.v[1]);
+  for (const t of T) if (kind(t.k) === "shop wall") {
+    const low = [t.a, t.a.map((v, j) => v + t.u[j]), t.a.map((v, j) => v + t.v[j])].filter(p => p[1] < foot + 0.01); if (low.length < 2) continue;
+    const [a, b] = low, L = Math.hypot(b[0] - a[0], b[2] - a[2]), n = Math.max(1, Math.round(L / 0.5)); let on = 0, at;
+    for (let k = 0; k < n; k++) { const q = (k + 0.5) / n, x = a[0] + (b[0] - a[0]) * q - t.g[0] * 0.6, z = a[2] + (b[2] - a[2]) * q - t.g[2] * 0.6; if (site.cover(x, z)) { on++; at = [x, foot, z]; } }
+    for (let k = 1; k <= Math.floor(on * L / n); k++) add("pavement", "wall on it, metres", at);
+  }
+}
+const OPEN = new Set(["window", "bay window", "glass wall", "balcony", "louvre", "shop", "name", "door", "sash", "awning", "panel"]), Q = 0.25;
+/** What makes a building look broken from the street even when every part is sound: blank columns of wall, and a small base under large floors. */
+export function looks(m, site) {
+  const out = [], P = m.P, N = m.N, n = m.n / 3, kind = i => B.KN[m.parts[m.I[i * 3]].k], planes = new Map(), solid = []; let low = 1e9;
+  for (let i = 0; i < n; i++) {
+    const g = [N[i * 12] / 127, N[i * 12 + 1] / 127, N[i * 12 + 2] / 127], w = kind(i); if (w !== "wall" && w !== "shop wall" || Math.abs(g[1]) > 0.1) continue;
+    const k = Math.round(Math.atan2(g[2], g[0]) / 0.035) + ":" + Math.round((P[i * 9] * g[0] + P[i * 9 + 2] * g[2]) / 0.1); (planes.get(k) || planes.set(k, []).get(k)).push(i);
+    if (w === "shop wall") { solid.push(i); for (let j = 0; j < 3; j++) low = Math.min(low, P[i * 9 + j * 3 + 1]); }
+  }
+  let A = 0; for (const i of solid) { const c = [0, 1, 2].filter(j => P[i * 9 + j * 3 + 1] < low + 0.001).map(j => [P[i * 9 + j * 3], P[i * 9 + j * 3 + 2]]); if (c.length === 2) { const d = [c[1][0] - c[0][0], c[1][1] - c[0][1]]; A += (d[0] * N[i * 12 + 2] - d[1] * N[i * 12] >= 0 ? 1 : -1) * (c[0][0] * c[1][1] - c[1][0] * c[0][1]) / 2; } }
+  if (site.stand == null && m.settings.floors > 0 && Math.abs(A) < 0.79 * m.area && !m.parts.some(q => B.KN[q.k] === "column")) out.push(["heavy", "small base under the floors", [Math.round(Math.abs(A)), Math.round(m.area)]]);
+  for (const L of planes.values()) {
+    const g = [N[L[0] * 12] / 127, N[L[0] * 12 + 2] / 127], l = Math.hypot(...g), e = [g[0] / l, g[1] / l], r = [e[1], -e[0]], uy = i => [0, 1, 2].map(k => [P[i * 9 + k * 3] * r[0] + P[i * 9 + k * 3 + 2] * r[1], P[i * 9 + k * 3 + 1]]), off = P[L[0] * 9] * e[0] + P[L[0] * 9 + 2] * e[1], pts = L.flatMap(uy);
+    const u0 = Math.min(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), nx = Math.ceil((Math.max(...pts.map(p => p[0])) - u0) / Q), ny = Math.ceil((Math.max(...pts.map(p => p[1])) - y0) / Q); if (nx * Q < 2.6 || ny * Q < 6) continue;
+    const C = new Uint8Array(nx * ny), paint = (i, v) => {
+      const t = uy(i), D = (t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]); if (Math.abs(D) < 1e-9) return;
+      const lo = j => Math.min(t[0][j], t[1][j], t[2][j]), hi = j => Math.max(t[0][j], t[1][j], t[2][j]);
+      for (let x = Math.max(0, Math.floor((lo(0) - u0) / Q)); x <= Math.min(nx - 1, Math.floor((hi(0) - u0) / Q)); x++) for (let y = Math.max(0, Math.floor((lo(1) - y0) / Q)); y <= Math.min(ny - 1, Math.floor((hi(1) - y0) / Q)); y++) {
+        const p = u0 + (x + 0.5) * Q, q = y0 + (y + 0.5) * Q, a = ((t[1][0] - p) * (t[2][1] - q) - (t[1][1] - q) * (t[2][0] - p)) / D, b = ((t[2][0] - p) * (t[0][1] - q) - (t[2][1] - q) * (t[0][0] - p)) / D; if (a >= -0.01 && b >= -0.01 && a + b <= 1.01) C[y * nx + x] = v;
+      }
+    };
+    for (const i of L) paint(i, 1);
+    const at = (x, d) => { const u = u0 + (x + 0.5) * Q; return [r[0] * u + e[0] * (off + d), r[1] * u + e[1] * (off + d)]; };
+    for (let x = 0; x < nx; x++) {                                               // not in open air: below the ground, or less than 3 m before a neighbour or the building itself
+      const under = Math.max(...[0.4, 1].map(d => site.ground(...at(x, d)))) + 0.3; let hid = -1e9; for (const d of [0.3, 1, 2, 3]) { const p = at(x, d); for (const o of site.others) if (o.top > hid && B.inside(p, o.ring)) hid = o.top; if (d < 2.5 && B.inside(p, m.ring)) hid = 1e9; }
+      for (let y = 0; y < ny; y++) { const h = y0 + (y + 0.5) * Q; if (h < under || h < hid) C[y * nx + x] = 0; }
+    }
+    for (let i = 0; i < n; i++) if (OPEN.has(kind(i)) && (N[i * 12] * e[0] + N[i * 12 + 2] * e[1]) / 127 > 0.5) { const d = [0, 1, 2].reduce((a, k) => a + P[i * 9 + k * 3] * e[0] + P[i * 9 + k * 3 + 2] * e[1], 0) / 3 - off; if (d > -0.6 && d < 2) paint(i, 0); }
+    const H = new Int32Array(nx); let best = 0, spot; for (let y = 0; y < ny; y++) { for (let x = 0; x < nx; x++) H[x] = C[y * nx + x] ? H[x] + 1 : 0; for (let x = 0; x < nx; x++) for (let z = x, h = 1e9; z < nx && (h = Math.min(h, H[z])) * Q >= 6; z++) if ((z - x + 1) * Q >= 2.6 && (z - x + 1) * h > best) { best = (z - x + 1) * h; const c = at((x + z) / 2, 0); spot = [c[0], y0 + (y - h / 2) * Q, c[1], (z - x + 1) * Q, h * Q]; } }
+    if (best) out.push(["blank", "wall without an opening", spot.map(v => +v.toFixed(1))]);
+  }
+  return out;
+}
+/** Faces of two different buildings within 1 cm of each other, looking the same way: area by pair. */
+function shared(M) {
+  const planes = new Map(), pairs = new Map(), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  M.forEach((m, i) => { for (let t = 0; t < m.n / 3; t++) {
+    const p = [0, 1, 2].map(k => [m.P[t * 9 + k * 3], m.P[t * 9 + k * 3 + 1], m.P[t * 9 + k * 3 + 2]]), u = p[1].map((v, k) => v - p[0][k]), v = p[2].map((v, k) => v - p[0][k]), g = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...g); if (l < 0.1) continue;
+    const n = g.map(x => x / l), d = dot(n, p[0]), f = { i, p, n, d }, a = n.map(x => Math.round(x * 20)).join(), q = d / 0.1; for (const k of new Set([Math.round(q), Math.round(q + 0.1), Math.round(q - 0.1)])) { const key = a + ":" + k; planes.get(key)?.push(f) || planes.set(key, [f]); }
+  } });
+  const seen = new Set(); let no = 0;
+  for (const L of planes.values()) for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) {
+    const A = L[a], C = L[b]; if (A.i === C.i) continue; const id = (A.no ??= no++) * 1e7 + (C.no ??= no++); if (seen.has(id)) continue; seen.add(id);
+    const n = A.n, e = Math.abs(n[1]) < 0.9 ? [n[2], 0, -n[0]] : [0, -n[2], n[1]], el = Math.hypot(...e), x = e.map(v => v / el), y = [n[1] * x[2] - n[2] * x[1], n[2] * x[0] - n[0] * x[2], n[0] * x[1] - n[1] * x[0]], flat = f => f.p.map(p => [dot(p, x), dot(p, y)]);
+    let Q = flat(A); const T = flat(C), s = (T[1][0] - T[0][0]) * (T[2][1] - T[0][1]) - (T[1][1] - T[0][1]) * (T[2][0] - T[0][0]) > 0 ? 1 : -1;
+    for (let k = 0; k < 3 && Q.length; k++) { const p = T[k], q = T[(k + 1) % 3], F = c => s * ((q[0] - p[0]) * (c[1] - p[1]) - (q[1] - p[1]) * (c[0] - p[0])), R = []; Q.forEach((c, j) => { const d = Q[(j + 1) % Q.length], f = F(c), g = F(d); if (f >= 0) R.push(c); if (f * g < 0) R.push([c[0] + (d[0] - c[0]) * f / (f - g), c[1] + (d[1] - c[1]) * f / (f - g)]); }); Q = R; }
+    if (!Q.length) continue; const area = Math.abs(Q.reduce((t, c, j) => { const d = Q[(j + 1) % Q.length]; return t + c[0] * d[1] - c[1] * d[0]; }, 0)) / 2; if (area < 0.01) continue;
+    const c = [0, 1].map(k => Q.reduce((t, q) => t + q[k], 0) / Q.length), P = x.map((v, k) => v * c[0] + y[k] * c[1] + n[k] * A.d); if (Math.abs(dot(P, C.n) - C.d) > 0.01) continue;
+    const k = Math.min(A.i, C.i) + "+" + Math.max(A.i, C.i), o = pairs.get(k) || pairs.set(k, { area: 0, at: P }).get(k); o.area += area;
+  }
+  return pairs;
+}
+const [, me, job, ...rest] = process.argv;
+if (me === fileURLToPath(import.meta.url) && job === "part") {                    // one share of the work
+  const [block, part, times, only] = rest, { D, S } = load(block), found = {}, sum = { builds: 0, tris: 0, most: 0, broken: 0, plain: 0 }; seed += 1000 * ((+part || 0) + PARTS * BLOCKS.indexOf(block));
   D.buildings.forEach((b, i) => {
-    if (only ? !b.id.startsWith(only) : i % of !== part) return;
+    if (only ? !b.id.startsWith(only) : i % PARTS !== +part) return;
     const site = S.site(b);
-    for (let k = 0; k < times; k++) {
-      const p = k ? randomSettings(b) : tuned[b.id]?.settings || B.guess(site); let m; builds++;
-      try { m = B.build(site, p); } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (total[w] ||= [0, b.id, p])[0]++; continue; }
-      tris += m.n / 3; most = Math.max(most, m.n / 3); const f = faults(m, site); if (f.length) { broken++; console.log("SAVE " + JSON.stringify([b.id, f[0].slice(0, 2).join(" "), m.settings])); }
-      for (const [t, w, at] of f) (total[t + "  " + w] ||= [0, b.id.slice(0, 13) + " #" + k, at])[0]++;
+    for (let k = 0; k < +times + (tuned[b.id] ? 1 : 0); k++) {                  // a building tuned by hand is built that way too
+      const p = k === +times ? tuned[b.id].settings : k ? randomSettings(b) : B.guess(site); let m; sum.builds++;
+      try { m = B.build(site, p); } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (found[w] ||= [0, b.id, p, 0])[0]++; sum.broken++; continue; }
+      sum.tris += m.n / 3; sum.most = Math.max(sum.most, m.n / 3); const f = faults(m, site); if (!k) f.push(...looks(m, site)); if (f.length) { sum.broken++; if (!k) sum.plain++; }
+      for (const [t, w, at] of f) { const q = found[t + "  " + w] ||= [0, b.id + " #" + k, at, 0]; q[0]++; if (!k) q[3]++; }
     }
   });
-  console.log(`${builds} buildings, ${broken} with a fault, ${Math.round(tris / builds)} triangles each, most ${most}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
-  for (const [k, [n, id, at]] of Object.entries(total).sort((a, b) => b[1][0] - a[1][0]).slice(0, 40)) console.log(String(n).padStart(6), k, " e.g.", id, JSON.stringify(at).slice(0, only || k.startsWith("bad") || k.startsWith("stop") ? 200 : 60));
+  if (part === "all") {                                                          // the whole block at once
+    const M = D.buildings.map(b => { const s = S.site(b); return B.build(s, B.guess(s)); });
+    for (const [k, o] of shared(M)) if (o.area > 0.5) { const q = found["shared  faces of two buildings in one place"] ||= [0, k.split("+").map(i => D.buildings[i].id).join(" "), [+o.area.toFixed(1), ...o.at.map(v => +v.toFixed(1))], 0]; q[0]++; q[3]++; sum.broken++; }
+  }
+  console.log(JSON.stringify({ block, sum, found }));
+} else if (me === fileURLToPath(import.meta.url)) {
+  const times = job || 4, only = rest[0], t0 = Date.now(), jobs = BLOCKS.flatMap(b => (only ? [0] : [...Array(PARTS).keys(), "all"]).map(p => [b, p])), all = {}, by = {}; let failed = 0;
+  await Promise.all(Array.from({ length: Math.max(2, Math.min(jobs.length, cpus().length - 4)) }, async () => {
+    for (let q; (q = jobs.shift());) await new Promise(done => {
+      const c = spawn(process.execPath, [me, "part", q[0], q[1], times, ...(only ? [only] : [])], { stdio: ["ignore", "pipe", "inherit"] }); let text = ""; c.stdout.on("data", d => text += d);
+      c.on("close", code => {
+        if (code) { failed++; return done(); }
+        const { block, sum, found } = JSON.parse(text), t = by[block] ||= { builds: 0, tris: 0, most: 0, broken: 0, plain: 0 }; for (const k in sum) t[k] = k === "most" ? Math.max(t[k], sum[k]) : t[k] + sum[k];
+        for (const [k, v] of Object.entries(found)) { const a = all[k] ||= [0, v[1], v[2], 0]; a[0] += v[0]; a[3] += v[3]; } done();
+      });
+    });
+  }));
+  let broken = failed; for (const b of BLOCKS) if (by[b]?.builds) { const t = by[b]; broken += t.broken; console.log(`${b}: ${t.builds} buildings, ${t.broken} with a fault (${t.plain} of them with the settings the map gives), ${Math.round(t.tris / t.builds)} triangles each, most ${t.most}`); }
+  console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s${failed ? `, ${failed} parts of the test stopped` : ""}      all   from the map alone`);
+  for (const [k, [n, id, at, plain]] of Object.entries(all).sort((a, b) => b[1][0] - a[1][0]).slice(0, 40)) console.log(String(n).padStart(6), String(plain).padStart(6), k, " e.g.", id, JSON.stringify(at).slice(0, k.startsWith("stop") ? 200 : 60));
+  process.exitCode = broken ? 1 : 0;
 }

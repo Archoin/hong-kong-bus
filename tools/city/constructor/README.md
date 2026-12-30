@@ -10,7 +10,10 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `make_page.py` | Fills in the page with outlines, ground and photo sheets; writes `captures/constructor/index.html` (git-ignored: it holds real shop names in photos) |
 | `tuned.json` | Settings tuned by hand against the photos |
 | `site.js` | Finds neighbours, ground and streets round an outline |
-| `test.mjs` | Builds every outline with many settings and looks for faults |
+| `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
+| `test.mjs` | Builds six blocks, flat and steep, with many settings and looks for faults. Run `make_page.py --test` first |
+
+`make_page.py --block block_-1_3` makes a page for one other block. A page holds a copy of the rules, so make it again after a change to `builder.js`.
 
 ## Rules that keep a building whole
 
@@ -21,9 +24,26 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 5. An inset that would fold the outline is made smaller until it fits.
 6. Shops, names, signs and awnings are marked places, never designs (design phase).
 7. A tower that stands on another building's podium starts on that roof and has no shops. Heights count from the pavement in front.
-8. Surfaces are clean: no stains or grime ([art style guide](../../../docs/ART_STYLE_GUIDE.md), section 3).
+8. Two outlines never claim the same space, also across a block border: the larger building keeps it. A tower on its own podium is left alone.
+9. No wall stands on a public pavement or road. Where the outline covers 0.7 m of pavement or more, the shop floor moves to 0.8 m behind the pavement and the
+   flats hang over it. Below 0.7 m, or over a road, the whole front moves back. A front marked `keep` in `setbacks.json` stays.
+   The setting "Where the outline covers a pavement" changes this for one building.
+10. A column is built only where the survey model has one, never because a floor hangs over.
+11. On a steep street the shops get narrower (down to 2.6 m), each with a level floor at most 1 m above the pavement at its low end. Where even that does not
+    fit there is no shop.
+    A shop also needs a pavement with a road at its door (at a small plot, a path is enough). Without one, or where a front longer than 13 m of a plot over 180 m2 drops more than
+    2.5 m on a steep street with few small plots nearby, the street floor is a plain wall: level courses, a ledge, openings high up, one door.
+    The setting "Street floor" changes this for one building.
+12. Floors that a slope lays bare get windows, level with the floors above. No opening is made where the ground in front is higher.
+13. Not looking broken comes before matching the survey (owner, 2026-12-30). No wall in open air stays blank: a blocked flat keeps the free part of its width, small
+    windows go in the side walls, and spikes too thin for a room leave the outline. The upper floors hang over by 1.2 m at most and the shop floor keeps 80 % of their
+    area; what is left of the way, the whole front moves back. Only columns in the survey may carry more. The test finds both faults (`blank`, `heavy`).
+14. Surfaces are clean: no stains or grime ([art style guide](../../../docs/ART_STYLE_GUIDE.md), section 3).
+15. Two buildings never have a wall or roof in the same place. Buildings that touch stand back 3 cm more each (`step` in `site.js`), so whole streets do not flicker. Where two small faces
+    still meet, `test.mjs` reports them as `shared`, and the page lets the same building win every time.
+16. "Whole street" on the page shows every building, those round the block too, and hides none. The camera stays out of buildings instead.
 
-Accuracy that is given up on purpose: small steps of the outline, slopes, survey lumps, and the exact place of each air conditioner or rack.
+Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 
 ## References
 
@@ -45,8 +65,18 @@ LD = Lands Department 3D Visualisation Map, photo sheets saved in `captures/para
 | Dark tower | s7.jpg, 6 Wilmer Street | 2020-03 | Black metal ribs, dark glass strips, staggered hoods |
 | Glass podium | s6.jpg, 189 Queen's Road West | 2020-05 | Shop glass, louvre band, blue glass, ribs, planting |
 | Windows, racks, washing, sheet shelters | Commons 09.jpg, 00.jpg, 06.jpg | 2013-2021 | Window units, open sashes, washing on poles, corrugated shelters, bracketed condensers |
+| Flats over the pavement, windows over the shop names | Commons 08.jpg, Queen's Road West at Eastern Street | 2018-08-14 | Right building: upper floors stand out, glazed band under them, shop names below |
+| Shops on a slope | [62 Peel Street](https://commons.wikimedia.org/wiki/File:HK_Central_%E4%B8%AD%E7%92%B0_%E5%8D%91%E5%88%A9%E8%A1%97_62_Peel_Street_%E7%99%BC%E5%88%A9%E6%A8%93_clothing_shop_Nov-2010.jpg) | 2010-11 | Level shop floor over a sloping pavement, low wall at the low end, street door with steps |
+| | [2 Peel Street](https://commons.wikimedia.org/wiki/File:HK_%E4%B8%AD%E7%92%B0_Central_%E5%8D%91%E5%88%A9%E8%A1%97_Peel_Street_shop_June_2020_SS2_04.jpg) | 2020-06-27 | The address plate says LG: a lower ground floor opens on the sloping street |
+| Plain walls on a lane | Commons 06.jpg, Second Street at Ui On Lane | 2021-01-21 | Painted wall, door, small windows |
+| Plain walls on a steep street | Saved Street View photos b13_b33613 and b13_b33623, block_-1_3 (not in this repository; for checking only) | 2024-02 | Stone and concrete walls, louvres and small windows high up, a doorway, a level ledge. No shops |
+| Plain walls along stairs | Saved Street View photos b13_b33639 and b13_b33643, block_-1_3 | 2025-12 | Tiled walls and louvres beside steps and planting. No shops |
+| Shops on a steep street | Saved Street View photos, Peel Street and Graham Street, block_1_3 | 2024-02 | A shop at nearly every small plot, each with its own level, steps at the doors |
+| Whole blocks | LD photo models of every building of block_-7_-2, block_-1_3 and block_1_3 | - | Which walls have windows, sizes of bases and towers |
+| Stair street | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | Buildings face the stairs with walls, gates and railings. No shop seen there |
 
 Not certain: sizes are read by eye, about 10 cm either way; material sizes follow [WALL_MATERIALS.md](../../../docs/WALL_MATERIALS.md).
-Departures: stronger, cleaner colours than the photos; flowers in the racks (asked for by the owner on 2026-12-28); which style a building gets when only the
+Not certain either: the limits in rule 11 (13 m, 180 m2, 2.5 m) are chosen from two streets, one with walls and one with shops. The steps at the shop doors are not built.
+Departures: about one plot in eight loses more than 30 % of its area to rules 9 and 13; some walls that are blank in reality get small windows; stronger, cleaner colours than the photos; flowers in the racks (asked for by the owner on 2026-12-28); which style a building gets when only the
 map is known (picked by height and size).
 Lit windows at night are a preview only. Street lamps, signs and neon are not designed here.
