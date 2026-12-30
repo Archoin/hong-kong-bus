@@ -10,11 +10,11 @@ SITES = Path(__file__).resolve().parents[3] / "tools/source/city/highways"
 
 
 class Axis:
-    def __init__(self, points, tie=None, heading=None):
-        """tie: the point (by number) where the line must run exactly in the direction `heading`."""
+    def __init__(self, points, ties=()):
+        """ties: (number of a point, the direction in which the line must run there)."""
         p = np.asarray(points, float)
         k = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
-        self._c = CubicSpline(k, p) if tie is None else Tied(k, p, tie, heading)
+        self._c = Tied(k, p, ties) if ties else CubicSpline(k, p)
         u = np.linspace(0, k[-1], 4001)
         q = self._c(u)
         self._s = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]
@@ -52,33 +52,43 @@ class Axis:
 
 
 class Tied:
-    """Two smooth lines that meet at point i in one given direction."""
+    """Smooth lines that meet at some of the points, each in one given direction."""
 
-    def __init__(self, k, p, i, heading):
-        free, self.k = (2, np.zeros(2)), k[i]
-        a = CubicSpline(k[:i + 1], p[:i + 1], bc_type=(free, (1, heading))) if i > 0 else None
-        b = CubicSpline(k[i:], p[i:], bc_type=((1, heading), free)) if i < len(k) - 1 else None
-        self.a, self.b = a or b, b or a
+    def __init__(self, k, p, ties):
+        free, ties = (2, np.zeros(2)), dict(ties)
+        cuts = sorted({0, len(k) - 1} | set(ties))
+        end = lambda i: (1, ties[i]) if i in ties else free
+        self.parts = [CubicSpline(k[a:b + 1], p[a:b + 1], bc_type=(end(a), end(b))) for a, b in zip(cuts, cuts[1:])]
+        self.k = [k[i] for i in cuts[1:-1]]
 
     def __call__(self, u, n=0):
         u = np.asarray(u, float)
-        return np.where((u < self.k)[..., None], self.a(u, n), self.b(u, n))
+        out = self.parts[-1](u, n)
+        for k, part in reversed(list(zip(self.k, self.parts))):
+            out = np.where((u < k)[..., None], part(u, n), out)
+        return out
 
 
 def load(site):
     return json.loads((SITES / (site + ".json")).read_text())
 
 
+def tied(q):
+    """The ties of a site: none, one, or a list of them."""
+    e = q.get("tie", [])
+    return [e] if isinstance(e, dict) else e
+
+
 def site_axis(site, spec=None):
     """The axis of a site. A road that leaves another one, or runs into it, has one cross-section in common with it, the tie: there both axes stand at right angles to the same line, so decks cut apart meet without a wedge.
-    "tie": {"site", "s", "t": the place on the other axis, "i": which point of this axis lies there}."""
+    "tie": {"site", "s", "t": the place on the other axis, "i": which point of this axis lies there}, or a list of them for a road from one to another."""
     q = (spec or load(site))["site"]
-    if "tie" not in q:
-        return Axis(q["axis"])
-    e, p = q["tie"], [list(v) for v in q["axis"]]
-    other = site_axis(e["site"])
-    p[e["i"]] = other.point(e["s"], e["t"]).tolist()
-    return Axis(p, e["i"], other.frame(e["s"])[1])
+    p, turns = [list(v) for v in q["axis"]], []
+    for e in tied(q):
+        other = site_axis(e["site"])
+        p[e["i"]] = other.point(e["s"], e["t"]).tolist()
+        turns.append((e["i"] % len(p), other.frame(e["s"])[1]))
+    return Axis(p, turns)
 
 
 def ties():
@@ -86,8 +96,8 @@ def ties():
     out = []
     for f in sorted(SITES.glob("*.json")):
         q = load(f.stem)
-        if "tie" in q["site"]:
-            e, a = q["site"]["tie"], site_axis(f.stem, q)
+        a = site_axis(f.stem, q) if tied(q["site"]) else None
+        for e in tied(q["site"]):
             out.append((f.stem, float(a.locate(site_axis(e["site"]).point(e["s"], e["t"]))[0, 0]), e["site"], float(e["s"]), float(e["t"])))
     return out
 

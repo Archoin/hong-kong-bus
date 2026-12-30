@@ -26,6 +26,7 @@ const SURFACES := {
 	"wall_stained": [Color("8f8c85"), 0.92],
 	"wall_coping": [Color("a5a29a"), 0.85],
 	"rail_galvanised": [Color("8d9496"), 0.45],
+	"rail_green": [Color("4f8a72"), 0.5],
 	"survey_ground": [Color("8b8a80"), 0.95],
 	"YellowPaint": [Color("d9a92c"), 0.75],
 	"WhitePaint": [Color("dcdcd8"), 0.75],

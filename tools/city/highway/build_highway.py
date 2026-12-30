@@ -34,9 +34,10 @@ CHEVRON = 1.0                   # m along the road that a painted chevron fills;
 LIFT = 0.02                     # lane paint above the road
 FOOT = 0.4                      # columns and ramp walls go this far into the ground
 RAIL = {"height": 0.35, "post": PIECE}   # steel rail on the parapet, checked on one photo; to be replaced by the HyD top rail drawings SSD143/144
+UPSTAND, RAILS = 0.3, (0.3, 0.55, 0.8)   # m, a steel railing in place of a cast wall: a low concrete upstand and three rails above it (Street View at Arsenal Street and Magazine Gap Road, seen 2026-12-30; heights estimated)
 HEADROOM = 5.1                  # m over a carriageway, TPDM volume 2 table 3.5.1.1
 LOOK = {"deck_asphalt": ((0.069, 0.074, 0.08), 0.92, 0), "highway_concrete": ((0.417, 0.434, 0.440), 0.9, 0), "WhitePaint": ((0.72, 0.72, 0.69), 0.75, 0),
-        "rail_galvanised": ((0.266, 0.296, 0.305), 0.45, 0.6), "riser_shadow": ((0.25, 0.24, 0.22), 0.9, 0)}
+        "rail_galvanised": ((0.266, 0.296, 0.305), 0.45, 0.6), "rail_green": ((0.10, 0.32, 0.24), 0.5, 0.3), "riser_shadow": ((0.25, 0.24, 0.22), 0.9, 0)}
 
 
 class Mesh:
@@ -119,7 +120,7 @@ def run_out(M, ground, rim, ahead_, own=1.5, most=12.0, only_street=False):
         reach.append(float(w[on.argmax()]) + 0.5 if on.any() else np.nan)
     seen = np.flatnonzero(np.isfinite(reach))
     if only_street and not len(seen):
-        return
+        return []
     full = np.interp(np.arange(len(rim)), seen, np.array(reach)[seen]) if len(seen) else np.full(len(rim), own)
     rows = []
     for i, p in enumerate(rim):
@@ -133,6 +134,20 @@ def run_out(M, ground, rim, ahead_, own=1.5, most=12.0, only_street=False):
     for A, B in zip(rows, rows[1:]):
         for i in range(n - 1):
             M.quad("deck_asphalt", A[i], A[i + 1], B[i + 1], B[i], np.array([0, 1.0, 0]))
+    return rows
+
+
+def wing(M, V, k, edge, level, part):
+    """The wall beside a drop runs on from the end of a ramp along the edge of its run-out, to the street."""
+    P = np.array(edge[::-1])                                  # from the street up to the ramp
+    way = np.r_[0, np.cumsum(np.hypot(*np.diff(P[:, [0, 2]], axis=0).T))]
+    if way[-1] < 1:
+        return
+    a, b = P[0, [0, 2]], P[-1, [0, 2]]
+    line = Axis([a, (a + b) / 2, b])
+    road = type("Road", (), {"road": staticmethod(lambda s, t: float(np.interp(s, way, P[:, 1])))})
+    foot = V.d.get("foot", (0, 0))[k]
+    wall(M, road, pieces(0, line.length, level), lambda s: 0.0, 1 - 2 * k, lambda s: (V.d["parapet"][k] * float(np.interp(s, *RISE)), foot), lambda s: THICK, level, line, lambda p: part)
 
 
 class Approach:
@@ -303,13 +318,18 @@ EASE = 30.0                     # m over which a deck eases from the heights of 
 RISE = ((0.0, 5.0), (0.2, 1.0))     # an open wall end starts at kerb height and is full height after 5 m (Street View, February 2024, at the foot of the ramp at 22.28880, 114.13922, looking 60 degrees)
 ISLAND = 6.0                    # m, two roads on a bank that are closer than this have a paved island between them, not a scrap of ground
 LIP, DEEP = 0.15, 0.8           # m, the least thickness of a deck at its edge and over its web
+DROP = 1.5                      # m the ground may fall away beside the end of a ramp; past that its wall is full height from the end and runs on to the street (Street View at the Robinson Road Flyover's north-west arm, February 2024)
+LEVEL = 10.0                    # m, the longest stretch at a ramp's foot that counts as street still, with no wall of its own
+LANE = 4.3                      # m clear beside the nose between two roads: a 2.5 m bus that turns
+TOUCH = 25.0                    # m that two walls may run on past a merge to close in on each other
 FLARE = 1.5                     # m over which an open ramp mouth runs out to the height of the street
 
 
 class Deck:
     """One deck: every value as a function of s."""
 
-    def __init__(self, d, ground, axis):
+    def __init__(self, d, ground, axis, alone=False):
+        self.alone = alone                                    # a single road of its own, uphill: slopes stand close beside it
         for k in ("left", "right", "z_left", "z_right", "lip_left", "lip_right", "web_left", "web_right", "depth_left", "depth_right"):
             d[k] = np.array(d[k], float)
         self.d, self.g, self.axis = d, ground, axis
@@ -318,10 +338,58 @@ class Deck:
         self.parts = []                                       # decks it parts into
         self.walled = set()                                   # ends where the road on the bank carries the walls on
         self.before = []                                      # decks this one takes over from, left to right
+        self.into = {}                                        # ends that run into the side of another road: {"from" or "to": Into}
+        self.gaps = [[], []]                                  # stretches without a side wall, where other roads run in: [from s, to s, that deck, which end]
+        self._lie = {}
+        self.stop = {}                                        # a side wall that ends before its deck does, where it meets the wall of the road beside it: {(end, side): s}
+        self.drops = set()                                    # ends where the ground falls away beside the wall: (end, side)
+        self.beside = None                                    # past the crossing of two walls: (the other road, side it lies on, s of the crossing)
+        self.bump = None                                      # how far a stretch on the ground is lifted over the ground's own bumps
         if not d.get("joint_from") and any(a - d["from"] < 1 for a, _ in d["solid"]):
             self.foot = self.meet_ground()
         if not d.get("joint_to") and any(d["to"] - b < 1 for _, b in d["solid"]):
             self.foot_to = Turned(self).meet_ground()
+
+    def clear_ground(self, stretches):
+        """A road that lies on the ground between two decks: where the ground bulges up through it, both edges are lifted until it lies on top, by at most 3 cm a metre."""
+        d = self.d
+        S = np.arange(d["from"], d["to"] + 0.5, 1.0)
+        lift = np.zeros(len(S))
+        for i, s in enumerate(S):
+            if any(a - 3 <= s <= b + 9 for a, b in stretches):
+                t = np.linspace(at(d["left"], s) + 0.1, at(d["right"], s) - 0.1, 25)
+                up_ = self.g.height(*np.array([self.axis.point(s, v) for v in t]).T) - self.road(s, t)
+                up_ = up_[(up_ > -0.5) & (up_ < 0.5)]         # not a bank that stands beside it
+                lift[i] = max(0.0, float(up_.max()) + 0.04) if len(up_) > 5 else 0.0
+        if lift.max() > 0.09:                                 # less is within what the ground itself is known to
+            for i in range(1, len(S)):
+                lift[i] = max(lift[i], lift[i - 1] - 0.03)
+            for i in range(len(S) - 2, -1, -1):
+                lift[i] = max(lift[i], lift[i + 1] - 0.03)
+            pad = np.pad(lift, 4, mode="edge")
+            top = np.array([pad[i:i + 9].max() for i in range(len(S))])
+            pad = np.pad(top, 4, mode="edge")
+            self.bump = S, np.array([pad[i:i + 9].mean() for i in range(len(S))])
+
+    def street_ends(self, stretches):
+        """Where the walls of a ramp begin at the street. A short stretch at its foot that only the map shows is street still: no wall where the ground beside it is level. Beside a drop the wall stands at full height from the end."""
+        for V in self.feet():
+            end = "to" if isinstance(V, Turned) else "from"
+            a = V.d["from"]
+            for k, side in enumerate(("left", "right")):
+                def fall(s):
+                    p = [V.axis.point(s, float(at(V.d[side], s)) + (2 * k - 1) * w) for w in (0.6, 1.5, 2.5)]
+                    return float(V.road(s, float(at(V.d[side], s)))) - float(np.nanmax(self.g.height(*np.array(p).T)))
+                if fall(a) > DROP:
+                    self.drops.add((end, k if end == "from" else 1 - k))
+                    self.walled.add((end, k if end == "from" else 1 - k))
+                    continue
+                for p, q in stretches:
+                    p, q = (p, q) if end == "from" else (self.axis.length - q, self.axis.length - p)
+                    if p - 1 < a + 1 and 2 < q - a <= LEVEL and end == "from" and all(-0.1 < fall(s) < 0.6 for s in np.arange(a, q, 1.0)):
+                        w = list(self.d.get("wall_from") or (None, None))
+                        w[k] = w[k] if w[k] is not None else float(q)
+                        self.d["wall_from"] = w
 
     def feet(self):
         """This deck seen from the street, once for every end that stands on it."""
@@ -334,7 +402,13 @@ class Deck:
         for s in S:
             t = np.linspace(at(self.d["left"], s) + 0.1, at(self.d["right"], s) - 0.1, 25)     # right up to the walls
             g = self.g.height(*np.array([self.axis.point(s, v) for v in t]).T)
-            need.append(cover(t, g - self.road(s, t), (float(at(self.d["left"], s)), float(at(self.d["right"], s)))))
+            up_ = g - self.road(s, t)
+            if not self.alone:
+                need.append(cover(t, up_, (float(at(self.d["left"], s)), float(at(self.d["right"], s)))))
+                continue
+            up_ = np.where((up_ > -0.8) & (up_ < 0.8), up_, np.nan)      # only the street it leaves: not a bank that falls away under it, nor a slope that rises beside it
+            ends_ = float(at(self.d["left"], s)), float(at(self.d["right"], s))
+            need.append(np.minimum(cover(t, up_, ends_), np.nanmax(up_) + 0.3) if np.isfinite(up_).sum() > 8 else np.full(2, np.nanmax(up_) if np.isfinite(up_).any() else -1.0))
         need = np.array(need)
         up = need.max(1) > -0.02
         last = int(np.flatnonzero(up).max()) if up.any() else 0
@@ -359,6 +433,7 @@ class Deck:
             if b - a > 1:
                 u += [(a - l) / (r - l), (b - l) / (r - l)]
                 dz += [float(p.road(s, t) - self.road(s, t)) for t in (a, b)]
+        u, dz = [list(v) for v in zip(*sorted(zip(u, dz)))] if u else (u, dz)      # two that overlap
         if u and max(map(abs, dz)) > 0.002:
             self.eased = np.array(u), np.array(dz)
 
@@ -378,6 +453,10 @@ class Deck:
 
     def folds(self, s0, s1):
         """Places across the deck where its surface has a fold between s0 and s1."""
+        if any(q.near(s0, s1) for q in self.into.values()):
+            return [k / 16 for k in range(1, 16)]             # led to another road's edge: not flat across
+        if self.beside and s1 > self.beside[2] - 0.5:
+            return [k / 16 for k in range(1, 16)]
         near = [q for q, on in ((self.eased, s0 < self.d["from"] + self.ease), (self.eased_to, s1 > self.d["to"] - self.ease)) if q and on]
         return sorted(u for q in near for u in q[0] if 0.001 < u < 0.999)
 
@@ -389,12 +468,56 @@ class Deck:
             zl, zr = zl + at(self.foot[0], s), zr + at(self.foot[1], s)
         if self.foot_to:
             zl, zr = zl + at(self.foot_to[1], self.axis.length - s), zr + at(self.foot_to[0], self.axis.length - s)
+        if self.bump:
+            lift = float(np.interp(s, *self.bump))
+            zl, zr = zl + lift, zr + lift
         u = (np.asarray(t, float) - l) / (r - l)
         z = zl + u * (zr - zl)
         if self.eased and s < d["from"] + self.ease:
             z = z + np.interp(u, *self.eased) * (1 - (s - d["from"]) / self.ease)
         if self.eased_to and s > d["to"] - self.ease:
             z = z + np.interp(u, *self.eased_to) * (1 - (d["to"] - s) / self.ease)
+        if self.beside:
+            z = self.lie_on(s, t, z)
+        for q in self.into.values():
+            z = q.height(s, t, u, z)
+        return z
+
+    def lie_on(self, s, t, z):
+        """Where this road's edge runs over the road beside it, before their joint, both are one surface: that one's. Led to it over the 12 m before their walls cross; the rest of the way across it leans over to its own far edge."""
+        E, k, cross = self.beside
+        w = float(np.clip((s - cross + 12) / 12, 0, 1))
+        if w == 0:
+            return z
+        l, r = float(at(self.d["left"], s)), float(at(self.d["right"], s))
+        near, far = (l, r) if k == 0 else (r, l)
+
+        def other(v):                                          # its height there, carried on level outside its edge, and how far inside that edge it is
+            q = E.axis.locate(np.array([self.axis.point(s, x) for x in v]))
+            a, side = np.clip(q[:, 0], E.d["from"], E.d["to"]), "right" if k == 0 else "left"
+            edge = at(E.d[side], a)
+            return np.array([float(E.road(x, y)) for x, y in zip(a, np.minimum(q[:, 1], edge) if k == 0 else np.maximum(q[:, 1], edge))]), (edge - q[:, 1]) * (1 if k == 0 else -1)
+        if round(s, 3) not in self._lie:
+            v = np.linspace(near, far, 17)
+            _, deep = other(v)
+            m = float(np.interp(0, -deep, v)) if deep[0] > 0 else near
+            own = float(self.flat(s, m))
+            self._lie[round(s, 3)] = m, float(other([m])[0][0]) - own
+        m, dz = self._lie[round(s, 3)]
+        v = np.atleast_1d(np.asarray(t, float))
+        out = np.atleast_1d(np.array(z, float)).copy()
+        inside = (v < m) if k == 0 else (v > m)
+        lean = dz * np.clip(1 - (v - m) / (far - m), 0, 1)
+        out = out + w * lean
+        if inside.any():
+            out[inside] = (1 - w) * np.atleast_1d(np.asarray(z, float))[inside] + w * (other(v[inside])[0] - 0.01)
+        return out if np.ndim(t) else float(out[0])
+
+    def flat(self, s, t):
+        """The surface without the road beside it."""
+        keep, self.beside = self.beside, None
+        z = self.road(s, t)
+        self.beside = keep
         return z
 
     def under(self, s):
@@ -403,8 +526,11 @@ class Deck:
         l, r = float(at(d["left"], s)), float(at(d["right"], s))
         a, b = l + at(d["web_left"], s), r - at(d["web_right"], s)
         thick = lambda key, least: max(least, float(at(d[key], s)))      # no cut through a joint may leave the deck thinner than it can be
-        return [(l, self.road(s, l) - thick("lip_left", LIP)), (a, self.road(s, a) - thick("depth_left", DEEP)),
-                (b, self.road(s, b) - thick("depth_right", DEEP)), (r, self.road(s, r) - thick("lip_right", LIP))]
+        c = [(l, self.road(s, l) - thick("lip_left", LIP)), (a, self.road(s, a) - thick("depth_left", DEEP)),
+             (b, self.road(s, b) - thick("depth_right", DEEP)), (r, self.road(s, r) - thick("lip_right", LIP))]
+        for q in self.into.values():                          # inside another road it stays inside that one's deck
+            c = [(t, q.lowest(s, t, (t - l) / (r - l), y)) for t, y in c]
+        return c
 
     def soffit(self, s, t):
         c = np.array(self.under(s), float)
@@ -418,6 +544,10 @@ class Deck:
     def wall(self, k, s):
         """Height of a side wall and how far its foot slopes out (0 to 1). It takes over from the wall before it within one cast piece, and an open end rises within one piece."""
         d = self.d
+        if any(a + 0.01 < s < b - 0.01 for a, b, *_ in self.gaps[k]):
+            return 0.0, 0.0                                    # another road runs in here
+        if s > self.stop.get(("to", k), np.inf) + 0.01 or s < self.stop.get(("from", k), -np.inf) - 0.01:
+            return 0.0, 0.0                                    # it has met the other road's wall
         a, h, f = (d.get("wall_from") or (None, None))[k], d["parapet"][k], d.get("foot", (0, 0))[k]
         a = d["from"] if a is None and self.foot and ("from", k) not in self.walled else a
         if a is not None:
@@ -431,6 +561,10 @@ class Deck:
             return tuple(float(x + (y - x) * u) for x, y in zip(p.wall(k, p.d["to"]), (h, f)))
         return h, f
 
+    def railing(self, k):
+        """Whether this side has a steel railing on a low upstand in place of a cast wall."""
+        return ("left", "right")[k] in self.d.get("railing", [])
+
     def parapet(self, s):
         """Heights of the two side walls. A ramp can open diagonally, with one wall starting later."""
         return [self.wall(k, s)[0] for k in (0, 1)]
@@ -443,19 +577,110 @@ class Turned(Deck):
     """A deck seen from its other end, for what happens at its foot."""
 
     def __init__(self, D):
+        self.alone = D.alone
         self.D, self.d, self.g, self.axis = D, turned(D.d, D.axis.length), D.g, TurnedAxis(D.axis)
         self.foot, self.foot_to, self.eased, self.eased_to, self.before, self.walled = D.foot_to, D.foot, None, None, [], {("from" if e == "to" else "to", 1 - k) for e, k in D.walled}
+        L = D.axis.length
+        self.bump = self.beside = None
+        self.stop = {("from" if e == "to" else "to", 1 - k): L - s for (e, k), s in D.stop.items()}
+        self.drops = {("from" if e == "to" else "to", 1 - k) for e, k in D.drops}
+        self.into, self.gaps = {}, [[(L - b, L - a, *q) for a, b, *q in D.gaps[1 - k]] for k in (0, 1)]
 
     def road(self, s, t):
         return self.D.road(self.D.axis.length - s, -np.asarray(t, float))
 
 
+class Into:
+    """The end of a deck that runs into the side of another road. The deck runs on a little way inside that road, just under its surface; over the last metres before the edge its own surface is led to the height of the other one, so there is no step. Its walls stop at that edge, and the other road has no wall in between."""
+    LEAD = 14.0                                               # m over which the heights are led together
+    UNDER = 0.03                                              # m its surface lies below the other road's inside it
+
+    def __init__(self, D, end, others):
+        self.D, self.sign = D, 1 if end == "to" else -1
+        d = D.d
+        self.u = np.linspace(0, 1, 9)
+        inner = np.arange(0, min(d["to"] - d["from"] - 4, 60), 0.2)
+        S = [d[end] - self.sign * v for v in inner]
+        P = [[D.axis.point(s, at(d["left"], s) + u * (at(d["right"], s) - at(d["left"], s))) for u in self.u] for s in S]
+        found = []
+        for E in others:                                      # the deck of the other road that most of this end lies in
+            q = E.axis.locate(np.array(P).reshape(-1, 2))
+            ok = (q[:, 0] > E.d["from"]) & (q[:, 0] < E.d["to"]) & (q[:, 1] > at(E.d["left"], q[:, 0])) & (q[:, 1] < at(E.d["right"], q[:, 0]))
+            found.append((int(ok.reshape(len(S), 9).any(0).sum()), E))
+        n, self.E = max(found, key=lambda v: v[0])
+        if n < 5:
+            raise SystemExit("%s %s does not reach into the other road" % (d["id"], end))
+        E = self.E
+        self.s, self.dz, self.at = np.zeros(9), np.zeros(9), []
+        q = E.axis.locate(np.array(P).reshape(-1, 2)).reshape(len(S), 9, 2)
+        inside = (q[..., 1] > at(E.d["left"], q[..., 0])) & (q[..., 1] < at(E.d["right"], q[..., 0])) & (q[..., 0] > E.d["from"]) & (q[..., 0] < E.d["to"])
+        for i in range(9):
+            run = np.flatnonzero(inside[:, i])                 # the first place inside, coming from outside; a road can run on across the other one and out again
+            k = min(int(run.max()) + 1, len(S) - 1) if len(run) else 0
+            self.s[i] = S[k]
+            a, b = q[k, i]
+            self.at.append((float(a), float(b)))
+        out_ = [("left", "right")[i // 8] for i in (0, 8) if not inside[:, i].any()]
+        if out_:                                              # its wall would stop short of the other road's and leave a hole
+            raise SystemExit("%s: the %s edge never reaches into %s: carry its axis further along that road" % (d["id"], " and ".join(out_), E.d["id"]))
+        self.side = int(np.median([b for _, b in self.at]) > (at(E.d["left"], self.at[4][0]) + at(E.d["right"], self.at[4][0])) / 2)
+        last = max(self.sign * self.s) + 1.0                   # no further into the other road than it takes to be inside all across
+        new = self.sign * min(last, self.sign * d[end])
+        d["solid"] = [[max(a, new) if self.sign < 0 else a, min(b, new) if self.sign > 0 else b] for a, b in d["solid"] if (a < new if self.sign > 0 else b > new)]
+        d[end] = new
+
+    def settle(self):
+        """Once the other road's heights are final."""
+        l, r = (at(self.D.d[k], self.s) for k in ("left", "right"))
+        self.dz = np.zeros(9)
+        self.dz = np.array([self.over(s, a + u * (b - a)) - float(self.D.road(s, a + u * (b - a))) for s, a, b, u in zip(self.s, l, r, self.u)])
+        self.ready = True
+
+    ready = False
+
+    def over(self, s, t):
+        """The other road's surface at a place of this deck, its edge carried on outwards."""
+        (a, b), = self.E.axis.locate(self.D.axis.point(s, t))
+        a = float(np.clip(a, self.E.d["from"], self.E.d["to"]))
+        return float(self.E.road(a, np.clip(b, at(self.E.d["left"], a), at(self.E.d["right"], a))))
+
+    def height(self, s, t, u, z):
+        if not self.ready:
+            return z
+        u, t = np.broadcast_arrays(np.asarray(u, float), np.asarray(t, float))
+        past = (s - np.interp(u, self.u, self.s)) * self.sign  # m beyond the other road's edge
+        if past.max() < -self.LEAD:
+            return z
+        x = np.clip(1 + past / self.LEAD, 0, 1)
+        z = np.array(z + np.interp(u, self.u, self.dz) * x * x * (3 - 2 * x), float)
+        for i in np.ndindex(z.shape):
+            if past[i] > 0:
+                z[i] = self.over(s, float(t[i])) - self.UNDER * min(1.0, float(past[i]) / 0.6)
+        return z if z.shape else float(z)
+
+    def near(self, s0, s1):
+        """Whether a stretch lies where the surface is led to the other road."""
+        return max((v - w) * self.sign for v in (s0, s1) for w in self.s) > -self.LEAD
+
+    def lowest(self, s, t, u, y):
+        """The underside, kept within the other road's deck where this one runs inside it."""
+        if not self.ready or (s - np.interp(u, self.u, self.s)) * self.sign < 0:
+            return y
+        (a, b), = self.E.axis.locate(self.D.axis.point(s, t))
+        a = float(np.clip(a, self.E.d["from"], self.E.d["to"])); b = float(np.clip(b, at(self.E.d["left"], a), at(self.E.d["right"], a)))
+        return min(max(y, self.E.soffit(a, b) + 0.05), self.over(s, t) - 0.12)
+
+    def wall_end(self, k):
+        """Where this deck's own wall stops: just inside the back of the other road's wall."""
+        return float(self.s[0 if k == 0 else -1]) + self.sign * 0.15
+
+
 class Beyond:
     """The deck on the other side of a cross-section shared by two sites, in this site's coordinates. Only read at that cross-section."""
 
-    def __init__(self, D, s, own, shift):
+    def __init__(self, D, s, own, shift, fit):
         k = lambda v: [[own, float(at(v, s)) + shift]]
-        self.D, self.s, self.shift = D, s, shift
+        self.D, self.s, self.shift, self.fit = D, s, shift, fit
         self.d = {"id": D.d["id"], "from": own, "to": own, "left": k(D.d["left"]), "right": k(D.d["right"]), "rail": D.d.get("rail", []), "parapet": D.d["parapet"]}
 
     def road(self, s, t):
@@ -480,7 +705,7 @@ class Site:
                         d.update(e["set"]); hit.add(n)
             if len(hit) < len(spots):
                 raise SystemExit("%s: an edit meets no deck: %s" % (name, e["at"]))
-        self.decks = {d["id"]: Deck(d, ground, self.axis) for d in fit["decks"]}
+        self.decks = {d["id"]: Deck(d, ground, self.axis, bool(self.spec["site"].get("alone"))) for d in fit["decks"]}
         self.slips = []
         for q in fit.get("approaches", []):
             D, end = self.decks[q["deck"]], q.get("end", "from")
@@ -491,6 +716,15 @@ class Site:
             for k in (0, 1) if q.get("walls") else ():
                 if a.sides[k]:
                     D.walled.add((end, k if end == "from" else 1 - k))
+        ground_ = self.spec["site"].get("ground", [])
+        for D in self.decks.values():
+            if "from" in self.spec["site"].get("open", []) and D.d["from"] == min(E.d["from"] for E in self.decks.values()):
+                D.foot = None                                 # the road goes on there, but the game has solid ground in its way: it stops at an open end
+            on_ = ground_ + ([[D.d["from"], D.d["from"] + 20]] if D.foot and D.alone else []) + ([[D.d["to"] - 20, D.d["to"]]] if D.foot_to and D.alone else [])
+            if on_:
+                D.clear_ground(on_)
+            if self.spec["site"].get("alone"):                # the others have the starts of their walls from the survey
+                D.street_ends(ground_)
 
 
 def network(ground, edits=True):
@@ -512,7 +746,7 @@ def network(ground, edits=True):
             if D.d.get("joint_from") and abs(D.d["from"] - s) < 0.1:
                 for p in sites[other].decks.values():
                     if p.d.get("joint_to") and abs(p.d["to"] - u) < 0.1:
-                        B = Beyond(p, u, D.d["from"], -dt)
+                        B = Beyond(p, u, D.d["from"], -dt, sites[other].spec["fit"])
                         l, r = (float(at(D.d[k], s)) for k in ("left", "right"))
                         if min(r, at(B.d["right"], s)) - max(l, at(B.d["left"], s)) < 1:
                             continue
@@ -535,11 +769,28 @@ def network(ground, edits=True):
                                     q.d[k] = np.array(bring(np.asarray(q.d[k]).tolist(), e, sign, t_, slope, room / 2))
                             else:                             # a wall that starts here: straight from the first place where the cut is whole
                                 D.d[k] = np.array(bring(np.asarray(D.d[k]).tolist(), D.d["from"], 1, *lead(D.d[k], D.d["from"], 1), (D.d["to"] - s) / 2))
-                        B = Beyond(p, u, D.d["from"], -dt)
-                        D.first = D.first + [B]; p.after.append(Beyond(D, D.d["from"], u, dt))
+                        B = Beyond(p, u, D.d["from"], -dt, sites[other].spec["fit"])
+                        D.first = D.first + [B]; p.after.append(Beyond(D, D.d["from"], u, dt, sites[name].spec["fit"]))
     for S in sites.values():
         for D in S.decks.values():
             D.hand_over([q for q in S.decks.values() if any(p is D for p in getattr(q, "first", []))] + D.after)
+
+    for S in sites.values():                                  # roads that run into the side of another one
+        for end, other in S.spec["site"].get("onto", {}).items():
+            D = max(S.decks.values(), key=lambda D: D.d["to"] if end == "to" else -D.d["from"])
+            q = D.into[end] = Into(D, end, list(sites[other].decks.values()))
+            D.d["joint_" + end] = "side"
+            if end == "from":
+                D.foot = None
+            else:
+                D.foot_to = None
+            D.drops = {q_ for q_ in D.drops if q_[0] != end}
+            u = sorted(q.at[i][0] for i in (0, -1))
+            q.E.gaps[q.side].append([u[0] + THICK / 2, u[1] - THICK / 2, D, end])
+
+    for S in sites.values():
+        for E in S.decks.values():
+            close_noses(E)
 
     def take(D):                                              # in the order the road runs, across sites
         if id(D) in done:
@@ -552,7 +803,66 @@ def network(ground, edits=True):
     for n in order:
         for D in sites[n].decks.values():
             take(D)
+    waiting = [q for S in sites.values() for D in S.decks.values() for q in D.into.values()]
+    while waiting:                                            # first the ones onto a road that waits for nothing itself
+        ready = [q for q in waiting if all(p.ready for p in q.E.into.values())]
+        for q in ready or waiting:
+            q.settle()
+        waiting = [q for q in waiting if not q.ready]
     return sites
+
+
+def close_noses(E):
+    """Where two roads run into one, the walls between them meet. If they cross before the joint, both stop at the crossing: the rest would stand in the other road's lanes. If they do not touch by then, both run straight on until they do."""
+    s0 = E.d["from"]
+    before = sorted(getattr(E, "first", []), key=lambda p: at(p.d["left"], p.d["to"]))
+    for a, b in zip(before, before[1:]):
+        A, B = (getattr(p, "D", p) for p in (a, b))
+        if E.d.get("inner") or not (min(at(E.d["right"], s0), at(b.d["right"], s0)) - max(at(E.d["left"], s0), at(a.d["left"], s0)) > 1):
+            continue
+        ends = [(X, X.d["to"], side) for X, side in ((A, "right"), (B, "left"))]
+        gap = float(at(b.d["left"], s0) - at(a.d["right"], s0))
+        if gap < 0.05:
+            S = [np.arange(max(X.d["from"], s - 60), s + 0.01, 0.25) for X, s, _ in ends]
+            P = [np.array([X.axis.point(v, float(at(X.d[side], v))) for v in q]) for (X, _, side), q in zip(ends, S)]
+            hit = LineString(P[0]).intersection(LineString(P[1]))
+            if hit.is_empty:
+                continue
+            hit = min(getattr(hit, "geoms", [hit]), key=lambda g: g.distance(LineString(P[0][:2])))      # the first place, coming along the road
+            hit = np.array(hit.coords[0])
+            for (X, s, side), q, p in zip(ends, S, P):
+                v = float(q[np.hypot(*(p - hit).T).argmin()])
+                if s - v > 0.5:
+                    X.stop["to", int(side == "right")] = v
+            wide = [float(at(X.d["right"], s) - at(X.d["left"], s)) for X, s, _ in ends]
+            k = int(wide[1] < wide[0])                         # the narrower road lies on the other one
+            X, Y = ends[k][0], ends[1 - k][0]
+            if ("to", 1 - k) in X.stop:
+                X.beside = Y, 1 - k, X.stop["to", 1 - k]
+            continue
+        lines = []                                            # both walls straight on, in this deck's coordinates
+        for X, s, side in ends:
+            p, q = (np.asarray(X.axis.point(v, float(at(X.d[side], v)))) for v in (s - 6, s - 0.01))
+            w = (q - p) / np.hypot(*(q - p))
+            r_ = E.axis.locate(np.array([q + w * m for m in np.arange(0, TOUCH + 1, 0.5)]))
+            lines.append(r_[np.argsort(r_[:, 0])])
+        S = np.arange(s0, min(s0 + TOUCH, E.d["to"] - 4), 0.5)
+        l, r = (np.interp(S, v[:, 0], v[:, 1]) for v in lines)
+        met = np.flatnonzero(r - l < 0.02)
+        if not len(met):
+            print("%s: the walls between two roads do not close within %.0f m" % (E.d["id"], TOUCH))
+            continue
+        n = int(met[0]) + 1
+        if n < 4:
+            continue
+        room = np.minimum(l - at(E.d["left"], S), at(E.d["right"], S) - r)[:n] - 2 * WALL      # clear width of the lanes beside the nose
+        tight = np.flatnonzero(room < LANE)
+        blunt = len(tight) > 0 and tight[0] > 3
+        if blunt:
+            n = int(tight[0])                                  # a blunt nose rather than a lane too narrow for a bus
+        else:
+            l[n - 1] = r[n - 1] = (l[n - 1] + r[n - 1]) / 2
+        E.d["inner"], E.d["median"] = [{"from": s0, "to": float(S[n - 1]), "height": 1.0, "solid": blunt, "left": [[float(u), float(v) - WALL] for u, v in zip(S[:n], l)], "right": [[float(u), float(v) + WALL] for u, v in zip(S[:n], r)]}], None
 
 
 def spans(lo, hi, breaks, step):
@@ -575,6 +885,13 @@ def build(site, level, ground):
         breaks += [k for k in np.arange(d["to"] - 50, d["to"], 1.0) if k > d["from"]] if D.foot_to and level == "Near" else []
         breaks += [k for k in np.arange(0, d["to"], PART)] + [k for k in d.get("wall_from") or () if k]
         breaks += [k for ab in d["solid"] for k in ab] + [k for q in fit["carriageways"] for k in (q["from"], q["to"])]
+        breaks += [k for side in D.gaps for q in side for k in q[:2]]      # a side wall opens for another road
+        breaks += list(D.stop.values())
+        if D.beside and level == "Near":
+            breaks += np.arange(D.beside[2] - 12, d["to"], 1.0).tolist()
+        for q in D.into.values():                             # close cuts where the surface is led to another road's edge
+            a, b = sorted((min(q.s * q.sign) * q.sign, d["to" if q.sign > 0 else "from"]))
+            breaks += np.arange(a, b, 0.5 if level == "Near" else 1.0).tolist() + np.arange(a - q.LEAD, b + q.LEAD, 1.0 if level == "Near" else 3.0).tolist()
         S = spans(d["from"], d["to"], breaks, STEP[level])
         for n, (s0, s1) in enumerate(zip(S, S[1:])):
             mid = (s0 + s1) / 2
@@ -603,15 +920,17 @@ def build(site, level, ground):
                 if abs(A[k][0] - A[k + 1][0]) + abs(A[k][1] - A[k + 1][1]) > 1e-3 or abs(B[k][0] - B[k + 1][0]) + abs(B[k][1] - B[k + 1][1]) > 1e-3:
                     M.quad(low, at3(s0, *A[k]), at3(s1, *B[k]), at3(s1, *B[k + 1]), at3(s0, *A[k + 1]), o)
             for s, R, sign, edge in ((s0, A, -1, n == 0 or solid != D.solid(s0 - 0.5)), (s1, B, 1, n == len(S) - 2 or solid != D.solid(s1 + 0.5))):
-                if edge:                                      # close the end of the box
+                if edge and not (s in (S[0], S[-1]) and ("from" if s == S[0] else "to") in D.into):      # close the end of the box
                     out = sign * np.array([f[1][0], 0, f[1][1]])
                     hidden = 0.0 if s in (S[0], S[-1]) and not d.get("joint_from" if s == S[0] else "joint_to") else 0.15      # an edge level with the asphalt would catch the bus
                     M.fan("riser_shadow" if (D.foot and s == S[0]) or (D.foot_to and s == S[-1]) else "highway_concrete", [at3(s, R[k][0], R[k][1] - (hidden if k in (0, 9) else 0)) for k in (3, 4, 5, 6, 9, 0)], out)
             if D.foot and (d["id"], "from") not in led:      # an open mouth runs out onto the street
                 ground_ = lambda s, t: at3(s, t, float(D.g.height(*np.array([axis.point(s, t)]).T)[0]) + 0.01)
                 for k, side, sign in ((0, "left", -1), (1, "right", 1)):
-                    if not hp[k]:
-                        e0, e1 = at(d[side], s0), at(d[side], s1)
+                    e0, e1 = at(d[side], s0), at(d[side], s1)
+                    joined = any(a - 0.01 < mid < b + 0.01 for a, b, *_ in D.gaps[k]) or any(q[1] == k and (mid - v) * (1 if q[0] == "to" else -1) > 0 for q, v in D.stop.items())
+                    paved = D.alone and D.g.cls(*np.array([axis.point(s_, e_ + sign * v) for s_, e_ in ((s0, e0), (s1, e1)) for v in (0.5, FLARE)]).T).tolist() != [1] * 4      # a pavement beside it: the asphalt stops at the kerb
+                    if not hp[k] and not joined and not paved and max(D.road(s_, e_) - ground_(s_, e_)[1] for s_, e_ in ((s0, e0), (s1, e1))) < DROP:      # not where another road joins, nor up in the air
                         M.quad("deck_asphalt", at3(s0, e0, D.road(s0, e0)), at3(s1, e1, D.road(s1, e1)), ground_(s1, e1 + sign * FLARE), ground_(s0, e0 + sign * FLARE), up)
             # the road: asphalt from wall to wall (photos of March 2022), a raised median between two mapped carriageways
             lo, hi = (lambda s: at(d["left"], s) + WALL), (lambda s: at(d["right"], s) - WALL)
@@ -643,7 +962,7 @@ def build(site, level, ground):
                         M.quad(name, p, q, at3(s, b(s), D.road(s, b(s))), at3(s, a(s), D.road(s, a(s))), sign * np.array([f[1][0], 0, f[1][1]])) if s in (S[0], S[-1]) or any(abs(s - q_[e_]) < 0.1 for q_ in fit["carriageways"] for e_ in ("from", "to")) else None
         if level == "Near":
             for end in ("from", "to"):                        # movement joint where decks take over from one another
-                if d.get("joint_" + end):
+                if d.get("joint_" + end) and end not in D.into:
                     s = d[end]; M.part(s + (0.1 if end == "from" else -0.1)); s2 = s + (0.1 if end == "from" else -0.1)
                     l, r = at(d["left"], s) + WALL, at(d["right"], s) - WALL
                     M.quad("riser_shadow", *(at3(q, t, D.road(q, t) + 0.012) for q, t in ((s, l), (s2, l), (s2, r), (s, r))), np.array([0, 1.0, 0]))
@@ -651,10 +970,12 @@ def build(site, level, ground):
             if (d["id"], end) not in led:                     # the end of the road runs out onto the street
                 e, s0, x = V.d, V.d["from"], V.axis
                 M.part(d[end] + (0.1 if end == "from" else -0.1))
-                hp = V.parapet(s0 + 0.01)
+                hp = [h if ("from", k) not in V.drops else 0.0 for k, h in enumerate(V.parapet(s0 + 0.01))]
                 T_ = np.linspace(at(e["left"], s0) + (WALL if hp[0] else 0), at(e["right"], s0) - (WALL if hp[1] else 0), 13)
                 rim = [(lambda p, t=t: (p[0], float(V.road(s0, t)), p[1]))(x.point(s0, t)) for t in T_]
-                run_out(M, V.g, rim, -np.asarray(x.frame(s0)[1]))
+                rows = run_out(M, V.g, rim, -np.asarray(x.frame(s0)[1]))
+                for _, k in sorted(q for q in V.drops if q[0] == "from"):
+                    wing(M, V, k, rows[-k], level, d[end] + (0.1 if end == "from" else -0.1))
         walls(M, D, decks, level, axis)
     for q in slips:
         D, s = q.ramp, q.ramp.d["from"]                       # the ramp's first edge runs out onto the bank road, so the bus meets no step
@@ -702,13 +1023,24 @@ def walls(M, D, decks, level, axis):
     ahead = lambda s, sign: sign * np.array([axis.frame(s)[1][0], 0, axis.frame(s)[1][1]])
     for k, side in enumerate(("left", "right")):
         lo = (d.get("wall_from") or (None, None))[k]
-        S = pieces(d["from"] if lo is None else lo, d["to"], level)
-        back = line(S, lambda s: at(d[side], s))
-        wall(M, D, S, back, 1 - 2 * k, lambda s: D.wall(k, s), lambda s: THICK, level, axis)
-        if level == "Near" and side in d.get("rail", []):
-            on = lambda q, s: side in q.d.get("rail", []) and abs(float(at(q.d[side], s)) - back(s)) < 0.4
-            rail(M, D, S, lambda s: back(s) + (1 - 2 * k) * THICK / 2, lambda s: D.road(s, back(s)) + D.wall(k, s)[0], axis,
-                 any(on(q, S[0]) for q in D.before), any(on(q, S[-1]) for q in after), d.get("rail_look", "rail_galvanised"))
+        lo, hi = D.into["from"].wall_end(k) if "from" in D.into else d["from"] if lo is None else lo, D.into["to"].wall_end(k) if "to" in D.into else d["to"]
+        lo, hi = max(lo, D.stop.get(("from", k), lo)), min(hi, D.stop.get(("to", k), hi))
+        runs = []
+        for a, b, *_ in sorted(D.gaps[k], key=lambda q: q[0]):
+            runs.append((lo, min(a, hi))); lo = max(b, lo)
+        for lo, hi in [q for q in runs + [(lo, hi)] if q[1] - q[0] > 0.6]:
+            S = pieces(lo, hi, level) if hi - lo > 1 else [lo, hi]
+            back = line(S, lambda s: at(d[side], s))
+            if D.railing(k):
+                wall(M, D, S, back, 1 - 2 * k, lambda s: (UPSTAND * min(1.0, D.wall(k, s)[0]), 0.0), lambda s: THICK, level, axis)
+                for h in RAILS:
+                    rail(M, D, S, lambda s: back(s) + (1 - 2 * k) * THICK / 2, lambda s: D.road(s, back(s)) + UPSTAND * min(1.0, D.wall(k, s)[0]), axis, False, False, d.get("rail_look", "rail_galvanised"), h, level == "Near" and h == max(RAILS))
+                continue
+            wall(M, D, S, back, 1 - 2 * k, lambda s: D.wall(k, s), lambda s: THICK, level, axis)
+            if level == "Near" and side in d.get("rail", []):
+                on = lambda q, s: side in q.d.get("rail", []) and abs(float(at(q.d[side], s)) - back(s)) < 0.4
+                rail(M, D, S, lambda s: back(s) + (1 - 2 * k) * THICK / 2, lambda s: D.road(s, back(s)) + D.wall(k, s)[0], axis,
+                     any(on(q, S[0]) for q in D.before), any(on(q, S[-1]) for q in after), d.get("rail_look", "rail_galvanised"))
     for a, b in zip(D.parts, D.parts[1:]):                    # between two roads that part, a wall across the end of the deck, from one road's wall to the other's
         s1 = d["to"]
         t0, t1 = float(at(a.d["right"], s1)) - THICK, float(at(b.d["left"], s1)) + THICK
@@ -738,7 +1070,7 @@ def walls(M, D, decks, level, axis):
             wall(M, D, S, back[k], -1 if k == 0 else 1, lambda s: tuple(x + (y - x) * min(1, (s - S[0]) / PIECE) for x, y in zip(first, own)), thick, level, axis)
         H = lambda s: q["height"] + (min(p.wall(j, p.d["to"])[0] for p, j in ((a, 1), (b, 0))) - q["height"]) * max(0, 1 - (s - S[0]) / PIECE)
         on = lambda s, k, h: at3(s, back[k](s), float(D.road(s, back[k](s))) + h)
-        shut = [gap(s0) < CAP and gap(s1) < CAP for s0, s1 in zip(S, S[1:])]
+        shut = [bool(q.get("solid")) or gap(s0) < CAP and gap(s1) < CAP for s0, s1 in zip(S, S[1:])]
         shut = [v and all(shut[i:]) for i, v in enumerate(shut)]      # closed on top from the first piece where they stand close for good
         for i, (s0, s1) in enumerate(zip(S, S[1:])):
             M.part((s0 + s1) / 2)
@@ -794,9 +1126,11 @@ def wall(M, D, S, back, sign, shape, thick, level, axis, place=None):
                     M.quad("highway_concrete", backs[j], side[j], side[j + 1], backs[j + 1], out)
 
 
-def rail(M, D, S, t, base, axis, on_before, on_after, name="rail_galvanised"):
+def rail(M, D, S, t, base, axis, on_before, on_after, name="rail_galvanised", h=RAIL["height"], posts=True):
     """One steel rail on short posts beside the joints of a wall. It runs on where the next deck carries it on, and otherwise turns down onto the wall: it never ends in the air."""
-    h, up = RAIL["height"], np.array([0, 1.0, 0])
+    up = np.array([0, 1.0, 0])
+    if S[-1] - S[0] < 1.6:
+        return
     lo, hi = S[0] + (0 if on_before else 0.3), S[-1] - (0 if on_after else 0.3)
     Q = [(lo, 1.0)] if on_before else [(lo, 0.0), (lo + 0.5, 1.0)]
     Q += [(s, 1.0) for s in S if lo + 0.8 < s < hi - 0.8]
@@ -810,7 +1144,7 @@ def rail(M, D, S, t, base, axis, on_before, on_after, name="rail_galvanised"):
         A, B = ring(s0, k0), ring(s1, k1)
         for i, o in enumerate((-r, up, r, -up)):
             M.quad(name, A[i], B[i], B[(i + 1) % 4], A[(i + 1) % 4], o)
-    for s in S:
+    for s in S if posts else ():
         s += 0.25
         if lo + 0.5 <= s <= hi - 0.4:
             M.part(s)
@@ -903,7 +1237,7 @@ def lanes(M, site, slips):
             M.part(s)
             M.fan("WhitePaint", [(x, slip.height(a, b) + LIFT, z) for (x, z), (a, b) in zip(q, slip.axis.locate(q))], np.array([0, 1.0, 0]))
             continue
-        if D is None or not 0.5 < s < axis.length - 0.5:
+        if D is None or not 0.5 < s < axis.length - 0.5 or any((s - q_.s.min()) * q_.sign > 0 and (s - q_.s.max()) * q_.sign > -1 for q_ in D.into.values()):      # inside another road: that one has the paint
             continue
         M.part(s)
         n += 1
@@ -959,6 +1293,14 @@ def checks(site, ground, slips):
                 for D in decks.values():
                     if u > 0.1 and not D.solid(u) and D.d["id"] != a.d["deck"] and D.d["from"] <= u <= D.d["to"] and at(D.d["left"], u) < v < at(D.d["right"], u):
                         low = min(low, (round(D.soffit(u, v) - a.height(s, t), 2), [round(float(k), 1) for k in a.axis.point(s, t)] + [D.d["id"]]))
+    through = (0.0, None)                                      # ground or street that comes up through a road, a hand's breadth inside its walls
+    for D in decks.values():
+        for s in np.arange(D.d["from"] + 0.5, D.d["to"], 1.0):
+            t = np.linspace(at(D.d["left"], s) + WALL + 0.1, at(D.d["right"], s) - WALL - 0.1, 9)
+            h = ground.height(*np.array([axis.point(s, v) for v in t]).T) - D.road(s, t)
+            if np.isfinite(h).any() and np.nanmax(h) > through[0]:
+                through = (round(float(np.nanmax(h)), 2), [round(float(s), 1), round(float(t[np.nanargmax(h)]), 1), D.d["id"]])
+    out["ground_through_road_m"] = through
     out["least_headroom"] = {"m": low[0], "at": low[1], "needed": HEADROOM}
     L = list(decks.values())
     for i, a in enumerate(L):
@@ -999,14 +1341,20 @@ def plan(site, slips):
     """What the game needs to know besides the mesh: the outline of each deck and each road on a bank seen from above, the open ends where the rebuilt road stops in the air, and lines to drive (tests/test_highway.gd)."""
     decks, axis = site.decks, site.axis
     P = lambda s, t, D: [round(float(v), 2) for v in (lambda p: (p[0], D.road(s, t), p[1]))(axis.point(s, t))]
-    out = {"decks": [], "open_ends": [], "climbs": []}
+    out = {"decks": [], "open_ends": [], "climbs": [], "guards": []}
     for D in decks.values():
         S = np.unique(np.r_[np.arange(D.d["from"], D.d["to"], 8), D.d["to"]])
         out["decks"].append([[p[0], p[2]] for side in ((S, "left"), (S[::-1], "right")) for p in (P(s, at(D.d[side[1]], s), D) for s in side[0])])
+        for k, side in enumerate(("left", "right")):
+            if D.railing(k):                                   # steel rails are thin: the game gets a plain surface to stop the bus
+                out["guards"].append([P(s, at(D.d[side], s), D) for s in S if D.wall(k, s)[0] > 0.9])
         for end, foot in (("from", D.foot), ("to", D.foot_to)):
             if not D.d.get("joint_" + end) and not foot:
                 out["open_ends"].append([P(D.d[end], at(D.d[k], D.d[end]), D) for k in ("left", "right")])
     out["decks"] += [[[round(x, 2), round(z, 2)] for x, z in a.polygon.exterior.coords[:-1]] for a in slips]
+    if site.spec["site"].get("closed"):
+        out["closed"] = site.spec["site"]["closed"]           # not for the bus yet, and why
+        return out
     driven = set()                                            # every ramp up from the street, on until a road already driven that way
     for D in decks.values():
         for V in D.feet():
@@ -1015,12 +1363,15 @@ def plan(site, slips):
             if slip:
                 line = [[float(p[0]), slip.height(s, 0), float(p[1])] for s in np.arange(4, slip.axis.length - 12, 6) for p in (slip.axis.point(s, 0),)]
             else:
-                line = [[float(p[0]), float(D.g.height([p[0]], [p[1]])[0]), float(p[1])] for s in np.arange(max(4, V.d["from"] - 40), V.d["from"], 6) for p in (V.axis.point(s, (at(V.d["left"], V.d["from"]) + at(V.d["right"], V.d["from"])) / 2),)]
+                line = along_street(V, [E for S in [site] + site.others for E in S.decks.values() if E is not D])
             outer = "right" if V.d.get("wall_from", [None])[0] is None and at(V.d["left"], V.d["from"]) > 0 else "left"
             u = V.d["from"] + 14
             t = float(at(V.d[outer], u)) + (4.7 if outer == "left" else -4.7)
             if slip:
                 t = float(np.clip(t, *sorted(V.axis.locate(slip.axis.point(slip.axis.length, at(slip.d[k], slip.axis.length)))[0, 1] + m for k, m in (("left", 3.0), ("right", -3.0)))))
+            if not slip:                                       # in through the middle of the mouth, then over to its own side
+                m = [float(at(V.d["left"], s) + at(V.d["right"], s)) / 2 for s in np.arange(V.d["from"] + 0.5, u - 2, 3)]
+                line += [[float(p[0]), float(V.road(s, q)), float(p[1])] for s, v in zip(np.arange(V.d["from"] + 0.5, u - 2, 3), m) for q in (v + (t - v) * ((s - V.d["from"]) / 14) ** 2,) for p in (V.axis.point(s, q),)]
             path, end, last = follow(site, sign, u if sign > 0 else axis.length - u, sign * t, driven)
             bank = [a for S in [site] + site.others for a in S.slips if S.decks.get(a.d["deck"]) is last] if end == "street" else []
             if bank:                                          # and over the road on the bank
@@ -1030,11 +1381,49 @@ def plan(site, slips):
     return out
 
 
+def over(D, p, y, near=2.5):
+    """Whether a deck lies at a place in the street, not high above it."""
+    (s, t), = D.axis.locate(np.array([p]))
+    s_ = float(np.clip(s, D.d["from"], D.d["to"]))
+    l, r = float(at(D.d["left"], s_)), float(at(D.d["right"], s_))
+    return abs(s - s_) < near and l - near < t < r + near and float(D.road(s_, np.clip(t, l, r))) < y + 4
+
+
+def along_street(V, others=()):
+    """Up to 40 m of the street that leads to the foot of a ramp, in the middle of its own asphalt: the ramp's axis carried on backwards can run over a pavement or a drop."""
+    o, f, r_ = V.axis.frame(V.d["from"])
+    p = o + r_ * float(at(V.d["left"], V.d["from"]) + at(V.d["right"], V.d["from"])) / 2
+    W, out, missed = np.arange(-9, 9.01, 0.25), [], 0
+    for _ in range(13):
+        q, n = p - f * 3, np.array([-f[1], f[0]])
+        on = V.g.cls(*(q + n * W[:, None]).T) == 1
+        runs_ = [g for g in np.split(np.arange(len(W)), np.flatnonzero(np.diff(on.astype(int))) + 1) if on[g[0]] and len(g) > 12]
+        if not runs_:
+            missed += 1
+            if missed > 2:
+                break
+            w = 0.0
+        else:
+            missed = 0
+            a, b = min(((W[g[0]], W[g[-1]]) for g in runs_), key=lambda e: max(e[0], -e[1], 0))
+            w = float(np.clip(0, a + 2, b - 2)) if b - a > 4 else (a + b) / 2
+        q = q + n * float(np.clip(w, -1.4, 1.4))
+        h = float(V.g.height([q[0]], [q[1]])[0])
+        if not abs(h - (out[-1][1] if out else float(V.road(V.d["from"], 0)))) < 1 or any(over(o_, q, h) for o_ in others):      # another street far below, or the next ramp
+            break
+        g = (p - q) / np.hypot(*(p - q))
+        f = f + (g - f) * 0.5
+        f, p = f / np.hypot(*f), q
+        out.append([float(p[0]), h, float(p[1])])
+    return out[:len(out) - missed if len(out) > missed else 1][::-1]
+
+
 def lane(D, fit, s, t):
     """The room to drive in around t on a deck: between its walls, and between whatever stands on it."""
     d = D.d
-    if isinstance(D, Beyond):
-        return D.d["left"][0][1] + WALL, D.d["right"][0][1] - WALL
+    if isinstance(D, Beyond):                                 # the next site's road, as far beyond the shared cross-section
+        u = float(np.clip(D.s + abs(s - D.d["from"]) * (1 if D.D.d["from"] >= D.s - 0.1 else -1), D.D.d["from"], D.D.d["to"]))
+        return tuple(v + D.shift for v in lane(D.D, D.fit, u, t - D.shift))
     parts = [(float(at(d["left"], s)) + WALL, float(at(d["right"], s)) - WALL)]
     stands = [(float(at(q["left"], s)), float(at(q["right"], s))) for q in d.get("inner", []) if q["from"] - 1 <= s <= q["to"] + 1]
     if d.get("median"):
@@ -1042,7 +1431,7 @@ def lane(D, fit, s, t):
         stands += [(x[1], y[0]) for x, y in zip(on, on[1:]) if y[0] - x[1] > 0.3]
     for l, r in stands:
         parts = [q for a, b in parts for q in ([(a, b)] if r <= a or l >= b else [(a, l), (r, b)])]
-    return min((q for q in parts if q[1] - q[0] > 4), key=lambda q: max(q[0] - t, t - q[1]), default=max(parts, key=lambda q: q[1] - q[0]))
+    return min((q for q in parts if q[1] - q[0] > 3.3), key=lambda q: max(q[0] - t, t - q[1]), default=max(parts, key=lambda q: q[1] - q[0]))
 
 
 def follow(site, sign, s, t, driven):
@@ -1062,7 +1451,13 @@ def follow(site, sign, s, t, driven):
             a, b = lane(D, site.spec["fit"], x, t)
             m = min(2.3, (b - a) / 2)
             lo.append(a + m - 0.12 * d); hi.append(b - m + 0.12 * d)
-        t = float(np.clip(t, max(lo), min(hi))) if max(lo) < min(hi) else (max(lo) + min(hi)) / 2
+        l, h = lo[0], hi[0]                                    # what is near comes first: what lies further ahead only narrows it
+        for a, b in zip(lo[1:], hi[1:]):
+            if a > h or b < l:
+                l = h = h if a > h else l
+                break
+            l, h = max(l, a), min(h, b)
+        t = float(np.clip(t, l, h))
         p = site.axis.point(s, t)
         line.append([float(p[0]), float(E.road(s, t)), float(p[1])])
         key = (site.name, E.d["id"], sign)
@@ -1073,6 +1468,14 @@ def follow(site, sign, s, t, driven):
             s += 6 * sign
             continue
         driven.add(key)
+        q = E.into.get("to" if sign > 0 else "from")
+        if q:                                                  # into the side of another road, and on along it the way this one bends
+            d0, (a, b) = E.axis.frame(s)[1] * sign, q.E.axis.locate(site.axis.point(s, t))[0]
+            site = next(S for S in [site] + site.others if q.E in S.decks.values())
+            E, s, sign = q.E, float(a), 1 if d0 @ q.E.axis.frame(a)[1] > 0 else -1
+            l, r = lane(E, site.spec["fit"], s, b)
+            t = float(np.clip(b, l + 2.3, r - 2.3)) if r - l > 4.6 else (l + r) / 2
+            continue
         if nxt is None:
             return line, "street" if (E.foot_to if sign > 0 else E.foot) else "open", E
         if isinstance(nxt, Beyond):

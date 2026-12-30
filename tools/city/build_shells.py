@@ -888,6 +888,36 @@ def collision(gf, bid, T, fp, base, gmin, gmax, on_podium, open_round=False):
     return low + ([(p, y_full, top) for p in convex_pieces(fp)] if top > y_full + 0.1 else [])   # a building under 5.1 m has no upper part
 
 
+@functools.cache
+def elevated_roads():
+    """[(outline, points of its lanes)] of the rebuilt elevated roads and their ramps (tools/city/highway)."""
+    out = []
+    for f in sorted((ROOT / "assets/city/highways").glob("*.json")):
+        plan = json.loads(f.read_text())
+        lanes = np.array([p for c in plan["climbs"] for p in c["line"]], float).reshape(-1, 3)
+        out += [(Polygon(d).buffer(0), lanes) for d in plan["decks"] if len(lanes)]
+    return out
+
+
+def clear_roads(T, pieces):
+    """The collision pieces without what stands in an elevated road where the survey has nothing: an outline is a guess, and there it would stop the bus in the open."""
+    for deck, lanes in elevated_roads():
+        out = []
+        for ring, y0, y1 in pieces:
+            p = ring if isinstance(ring, Polygon) else Polygon(ring)
+            x = p.intersection(deck)
+            y = float(lanes[np.hypot(lanes[:, 0] - x.centroid.x, lanes[:, 2] - x.centroid.y).argmin(), 1]) if x.area > 0.02 else 0.0
+            if x.area > 0.02 and y0 < y + 5.1 and y1 > y + 0.3:
+                x = x.difference(unary_union([slice_at(T, y + v) for v in np.arange(0.5, 5.1, 0.5)]).buffer(0.1))
+                if x.area > 0.02:
+                    out += [(c, y0, y1) for c in convex_pieces(p.difference(x))]
+                    out += [(c, a, b) for c in convex_pieces(x) for a, b in ((y0, y - 0.5), (y + 5.1, y1)) if b - a > 0.1]
+                    continue
+            out.append((ring, y0, y1))
+        pieces = out
+    return pieces
+
+
 def wall_lines(T, gf, h):
     """Where the walls T stand h above the ground, as lines in plan."""
     n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
@@ -1577,7 +1607,7 @@ def build(block: str, out_dir: Path):
                 if part is not None:
                     P = np.concatenate([part[[0, i, i + 1]] for i in range(1, len(part) - 1)])
                     M[mat].add(P - centre, n / np.linalg.norm(n), np.c_[P[:, 0] + P[:, 2], P[:, 1]], [STEP_ID * num, 0], col)
-        for ring, y0, y1 in collision(gf, bid, T, fp[bid], base, gmin, gmax, on_podium, bool(ov.get("open_as_surveyed"))):
+        for ring, y0, y1 in clear_roads(T, collision(gf, bid, T, fp[bid], base, gmin, gmax, on_podium, bool(ov.get("open_as_surveyed")))):
             solids.append({"building": bid, "y0": math.ceil(y0 * 100) / 100, "y1": math.floor(y1 * 100) / 100,   # rounded inwards: never nearer the road
                            "ring": [[round(x, 2), round(z, 2)] for x, z in ring.exterior.coords[:-1]]})
         rn = np.cross(rest[:, 1] - rest[:, 0], rest[:, 2] - rest[:, 0])

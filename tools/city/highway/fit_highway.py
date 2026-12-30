@@ -12,6 +12,7 @@ usage: .venv-city/bin/python tools/city/highway/fit_highway.py <site> [--approac
 The file's "site" part (name, window, survey models) is written by hand; "edits" by hand too and is laid over the fit by the builder.
 """
 import json
+import math
 import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
@@ -232,6 +233,100 @@ def carry_on(strips, d):
                 print("carriageway carried on over the bridge model: s %.0f to %.0f" % (gone[0], gone[-1]))
 
 
+def own_strips(strips, tracks):
+    """A road on a deck of its own: one carriageway, as wide as the map draws it. Over streets the map leaves gaps in it, and where another road joins it draws both as one: there it keeps its distance from the deck's edges."""
+    out = []
+    for d in tracks:
+        S, l, r = np.array(d["s"]), np.array(d["l"]), np.array(d["r"])
+        a, b = np.full(len(S), np.nan), np.full(len(S), np.nan)
+        for q in strips:
+            u, v = (np.interp(S, q["s"], q[k], left=np.nan, right=np.nan) for k in ("l", "r"))
+            on = (np.minimum(v, r) - np.maximum(u, l) > 2)
+            a, b = np.where(on, np.fmin(a, u), a), np.where(on, np.fmax(b, v), b)
+        out_ = []
+        for off in (a - l, r - b):
+            off = np.where((off > -0.3) & (off < 1.6), off, np.nan)
+            ok = np.isfinite(off)
+            off = np.interp(S, S[ok], steady(off[ok], 41)) if ok.sum() > 8 else np.full(len(S), 0.5)
+            out_.append(np.maximum(off, 0.35))
+        out.append({"s": S.tolist(), "l": (l + out_[0]).tolist(), "r": (r - out_[1]).tolist()})
+    return out
+
+
+def on_ground(site, s):
+    return any(a <= s <= b for a, b in site.get("ground", []))
+
+
+def intervals(site, axis, raw, strips, grid):
+    """Where there is a deck across each station. The survey says so, with three corrections from the site's file:
+    "ground": [[from s, to s], ...]: the map has the road and the survey does not, because it lies on the ground there: as wide as on the map.
+    "mouths": [[from s, to s, side], ...]: another road runs into this one. The survey has both as one deck; this one's own edge runs straight across. To null: up to the end of the axis, always as far from it. The edges at its two ends can be given.
+    "alone": only the deck under the axis counts.  "span": [from s, to s]: only this stretch of the axis is built."""
+    now = {}
+    lo, hi = site.get("span", [0, axis.length])
+    for s in axis.stations(STEP):
+        now[s] = [[grid[a], grid[b - 1]] for a, b in runs(np.isfinite(raw[s][1])) if b - a > 3 / GRID] if lo <= s <= hi else []
+        if on_ground(site, s) and lo <= s <= hi:
+            edge = [q for q in ((float(np.interp(s, q["s"], q["l"])), float(np.interp(s, q["s"], q["r"]))) for q in strips if q["s"][0] <= s <= q["s"][-1]) if q[0] < 20 and q[1] > -20]
+            near = [q for q in edge if q[0] < 1.5 and q[1] > -1.5] if site.get("alone") else edge
+            now[s] = [[min(q[0] for q in near) - 0.35, max(q[1] for q in near) + 0.35]] if near and site.get("alone") else [[a - 0.35, b + 0.35] for a, b in near]
+            raw[s] = np.full(len(grid), np.nan), np.full(len(grid), np.nan)
+    S = np.array(sorted(now))
+    for a, b, side, *given in site.get("mouths", []):
+        t = 0.0
+        key = lambda v: float(S[np.abs(S - v).argmin()])
+        own = lambda v: next((q for q in now[key(v)] if q[0] < t < q[1]), None)
+        A = own(a) if a is not None else None
+        B = own(b) if b is not None else A
+        A = A or B
+        if given:                                              # the edges at both ends, where neither side of the mouth shows this road alone
+            A, B = given[0] or A, given[-1] or B
+        if A is None or B is None:
+            raise SystemExit("no deck beside the mouth %s" % [a, b, side])
+        a_, b_ = S[0] if a is None else a, S[-1] if b is None else b
+        for s in S[(S > a_) & (S < b_)]:
+            if not lo <= s <= hi:
+                continue
+            w = (s - a_) / (b_ - a_)
+            e = [A[k] + (B[k] - A[k]) * w for k in (0, 1)]
+            hit = [q for q in now[s] if min(q[1], e[1]) - max(q[0], e[0]) > 1]
+            new = [min([q[0] for q in hit] or [e[0]]), max([q[1] for q in hit] or [e[1]])]
+            if side in ("left", "both") or not hit:
+                new[0] = e[0]
+            if side in ("right", "both") or not hit:
+                new[1] = e[1]
+            now[s] = [q for q in now[s] if q not in hit] + [new]
+            now[s].sort()
+    if site.get("alone"):
+        now = {s: [q for q in v if q[0] < 0 < q[1]] for s, v in now.items()}
+    return now
+
+
+def settle(site, axis, S, z, l, r, ground):
+    """Heights of both edges where none could be measured: on the ground where the road lies on it, else straight from one side of the gap to the other. At an open end they stay open.
+    The ground is read well inside the edges, for beside the road it can fall away or rise at once."""
+    z, S, l, r = np.array(z, float), np.asarray(S), np.asarray(l), np.asarray(r)
+    g = np.full(z.shape, np.nan)
+    for i, s in enumerate(S):
+        if on_ground(site, s):
+            t = np.linspace(l[i] + 1.5, r[i] - 1.5, 9)
+            h = ground.height(*np.array([axis.point(s, v) for v in t]).T)
+            pair = np.array([(h[b] - h[a]) / (t[b] - t[a]) for a in range(9) for b in range(a + 1, 9)])
+            k = float(np.clip(np.nanmedian(pair), -0.07, 0.07)) if np.isfinite(pair).any() else 0.0
+            mid = np.nanmedian(h - k * t) if np.isfinite(h).any() else np.nan
+            mid = max(mid, min(mid + 0.4, np.nanmax(h - k * t)))      # over the ground's own bumps, too
+            g[i] = mid + 0.06 + k * np.array([l[i], r[i]])
+    for c in (0, 1):
+        if np.isfinite(g[:, c]).any():
+            top = np.array([np.nanmax(g[max(0, i - 6):i + 7, c]) if np.isfinite(g[i, c]) else np.nan for i in range(len(g))])
+            g[:, c] = np.where(np.isfinite(g[:, c]), np.maximum(steady(g[:, c], 21), steady(top, 7) - 0.15), np.nan)
+        z[:, c] = np.where(np.isfinite(z[:, c]), z[:, c], g[:, c])
+        ok = np.flatnonzero(np.isfinite(z[:, c]))
+        if len(ok):
+            z[ok[0]:ok[-1], c] = np.interp(S[ok[0]:ok[-1]], S[ok], z[ok, c])
+    return z
+
+
 def follow(tracks, live, s, now):
     """Carry each track on while exactly one interval overlaps it and only it; else end it and start new ones."""
     over = lambda a, b: min(a[1], b[1]) - max(a[0], b[0]) > 1
@@ -351,7 +446,9 @@ def columns(T, decks_at, axis, ground, top, edges):
         d = e[k] / n[k] * np.sign(e[k] @ r)
         return n[k], n[1 - k], np.degrees(np.arctan2(d[1], d[0]))
     barrel = lambda p: 0.72 < p.area / p.minimum_rotated_rectangle.area <= 0.85 and len(p.exterior.coords) > 8 and p.area > 0.98 * p.convex_hull.area      # a round or oval column
-    levels = {y: flat(y) for y in np.arange(3.77, top, 0.25)}
+    g = ground.height(*np.array([axis.point(s, 0) for s in np.arange(0, axis.length, 10)]).T)
+    low = 3.77 + 0.25 * max(0, math.floor((np.nanmin(g) - 5) / 0.25))      # uphill the lowest column stands far above the sea
+    levels = {y: flat(y) for y in np.arange(low, top, 0.25)}
     found = {}
     for y in sorted(levels):
         for p in levels[y]:
@@ -397,6 +494,11 @@ def clear_of_roads(cols, axis, ground, edges):
         half = np.arange(-c["stem"][0] / 2, c["stem"][0] / 2 + 0.01, 0.25)
         l, r = edges(c["deck"], c["s"])
         in_road = lambda t: (ground.cls(*np.array([axis.point(c["s"] + a, t + h) for h in half for a in (-1, 0, 1)]).T) == 1).any()
+        if not c["head"] and not l < c["t"] + half[0] < c["t"] + half[-1] < r:      # the survey's deck is wider there than this road alone
+            if r - l < half[-1] - half[0] + 1 or not l - 1.5 < c["t"] < r + 1.5:
+                print("column of another road left out: s %.0f" % c["s"])
+                continue
+            c["t"] = round(float(np.clip(c["t"], l - half[0] + 0.3, r - half[-1] - 0.3)), 2)
         if c["head"] and not l - 0.1 < c["t"] - c["head"] / 2 < c["t"] + c["head"] / 2 < r + 0.1:
             t = float(np.clip(c["t"], l + c["head"] / 2, r - c["head"] / 2))
             if c["head"] > r - l or in_road(t):                # a lopsided head: a plain stem just under the edge
@@ -441,9 +543,13 @@ def side_walls(E, S, d, R, raw, grid):
             continue
         for _ in range(3):                                     # past the rounded corner, where the edge runs in line with the wall beyond
             far = (S >= w + 2) & (S <= w + 27)
+            if far.sum() < 12:                                 # the deck ends before its wall gets anywhere: the edge itself
+                break
             line = np.polyval(np.polyfit(S[far], edge[far], 1), S)
             off = np.flatnonzero((np.abs(edge - line) > 0.15) & (S < w + 10))
             w = float(S[off.max() + 1]) if len(off) else w
+        if far.sum() < 12:
+            continue
         mouth = (S < w) & (sign * (edge - line) > 0.3)
         if mouth.sum() < 6:                                    # no slanted mouth: the wall starts with the deck
             continue
@@ -452,7 +558,10 @@ def side_walls(E, S, d, R, raw, grid):
         ahead = np.r_[np.zeros((~good).sum()), smooth(S[good], edge[good])]
         i = int(np.argmax(good))
         ahead[:i] = ahead[i] + (S[:i] - S[i]) * (ahead[i + 10] - ahead[i]) / (S[i + 10] - S[i])
-        w = float(S[np.flatnonzero(sign * (cut - ahead) > 0).max() + 1])      # where its line meets the mouth
+        over = np.flatnonzero(sign * (cut - ahead) > 0)       # where its line meets the mouth
+        if not len(over) or over.max() + 1 >= len(S) or good.sum() < 24:
+            continue
+        w = float(S[over.max() + 1])
         E["wall_from"][k] = w
         E[side] = thin(S, np.where(S < w, cut, ahead), 0.004)
         print("side wall starts late: %s side of the deck from s %.0f, at s %.1f" % (side, S[0], w))
@@ -512,8 +621,13 @@ def main():
     models = []                                                # [sheet, model] or [sheet, model, [from s, to s]]: a model that also carries another road counts only there
     for sheet, name, *span in site["survey"]:
         V, F = model(sheet, name)
-        models.append((V[F], span[0] if span else None))
-    T = np.concatenate([t for t, _ in models])
+        T = V[F]
+        if site.get("heights"):                                # [[s, lowest, highest], ...]: a model can hold another road above or below this one
+            h = np.array(site["heights"], float)
+            s = axis.locate(T.mean(1)[:, [0, 2]])[:, 0]
+            T = T[(T[..., 1].max(1) > np.interp(s, h[:, 0], h[:, 1])) & (T[..., 1].max(1) < np.interp(s, h[:, 0], h[:, 2]))]
+        models.append((T, span[0] if span else None))
+    T = np.concatenate([t for t, _ in models] or [np.zeros((0, 3, 3))])
     ground = GroundFacts()
     strips = carriageways(axis, window, levels)
 
@@ -523,8 +637,9 @@ def main():
     with ProcessPoolExecutor() as pool:
         for part in pool.map(cuts, [(axis, all_[i:i + 60], models, grid) for i in range(0, len(all_), 60)]):
             raw.update(part)
+    decks_at = intervals(site, axis, raw, strips, grid)
     for s in all_:
-        live = follow(tracks, live, s, [[grid[a], grid[b - 1]] for a, b in runs(np.isfinite(raw[s][1])) if b - a > 3 / GRID])
+        live = follow(tracks, live, s, decks_at[s])
     tracks = [d for d in tracks if len(d["s"]) >= 3 / STEP]
     for d in sorted(tracks, key=lambda d: d["s"][0]):          # the same deck again after a cut or two where it touched its neighbour
         for e in tracks:
@@ -534,8 +649,23 @@ def main():
                 d["s"] = []; break
     tracks = [d for d in tracks if d["s"]]
     decks, errors = [], {"height": [], "edge": []}
-    for d in tracks:
-        carry_on(strips, d)
+    if site.get("alone"):
+        for d in tracks:                                       # one road, one deck: a few cuts that catch something beside it do not end it
+            if d is not tracks[0]:
+                for k in "slr":
+                    tracks[0][k] += d[k]
+        tracks = tracks[:1]
+        i = np.argsort(tracks[0]["s"], kind="stable")
+        for k in "slr":
+            tracks[0][k] = np.array(tracks[0][k])[i].tolist()
+        full = np.arange(tracks[0]["s"][0], tracks[0]["s"][-1] + STEP / 2, STEP)
+        tracks[0] = {k: np.interp(full, tracks[0]["s"], tracks[0][k]).tolist() if k != "s" else full.tolist() for k in "slr"}
+        for s in tracks[0]["s"]:
+            raw.setdefault(s, (np.full(len(grid), np.nan), np.full(len(grid), np.nan)))
+        strips = own_strips(strips, tracks)
+    else:
+        for d in tracks:
+            carry_on(strips, d)
     for d in tracks:
         if len(d["s"]) < 8 / STEP:
             continue
@@ -548,8 +678,9 @@ def main():
             for q in strips:
                 if q["s"][0] <= s <= q["s"][-1]:
                     in_ |= (t > np.interp(s, q["s"], q["l"]) + 0.8) & (t < np.interp(s, q["s"], q["r"]) - 0.8)
-            if in_.sum() < 20:
+            if in_.sum() < 20 or not np.isfinite(b[in_]).sum() >= 20:
                 rows.append([np.nan] * 12); continue
+            in_ &= np.isfinite(b)
             k = np.polyfit(t[in_], b[in_], 1)
             for _ in range(2):
                 e = np.abs(np.polyval(k, t) - b)
@@ -568,14 +699,30 @@ def main():
                 rows.append([zl, zr, pl, pr] + [np.nan] * 6 + [solid, g]); continue
             rows.append([zl, zr, pl, pr, zl - u[0], u[1], np.polyval(k, l + u[1]) - u[2], u[3], np.polyval(k, r_ - u[3]) - u[4], zr - u[5], solid, g])
         R = np.array(rows, float)
+        R[:, :2] = settle(site, axis, S, R[:, :2], d["l"], d["r"], ground)
+        flat = np.array([on_ground(site, s) for s in S])
+        R[flat, 10] = 1.0
         if np.isfinite(R[:, 0]).sum() < 8:
             continue
         E = {"from": float(S[0]), "to": float(S[-1])}
+        for end, x in (("from", S - S[0]), ("to", S[-1] - S)) if site.get("alone") else ():      # the survey can stop just short of the street: the last metres of the ramp are led down to it
+            if end in site.get("onto", {}) or any(abs(E[end] - q) < 6 for q in joints):
+                continue
+            g = np.median(ground.height(*np.array([axis.point(E[end], t) for t in np.linspace(d["l"][0 if end == "from" else -1], d["r"][0 if end == "from" else -1], 9)]).T))
+            near = np.flatnonzero(x < 3)
+            over = float(np.nanmedian(R[near, :2]) - g) if np.isfinite(R[near, :2]).any() else 0.0
+            if 0.12 < over < 1.6:
+                R[:, :2] -= ((over - 0.06) * np.clip(1 - x / max(20, 30 * over), 0, 1))[:, None]
+                print("led down to the street: %s, %.2f m" % (end, over))
+                R[x < 8, 10] = 1.0
         for key, col in (("z_left", 0), ("z_right", 1)):
             E[key], e = grade(S, R[:, col]); errors["height"] += e.tolist()
         for key, col in (("left", d["l"]), ("right", d["r"])):
             E[key] = thin(S, smooth(S, col), 0.004)
-        side_walls(E, S, d, R, raw, grid)
+        if site.get("alone"):
+            E["wall_from"], E["foot"] = [None, None], [1, 1]
+        else:
+            side_walls(E, S, d, R, raw, grid)
         E["parapet"] = [round(float(np.nanmedian(R[:, 2])), 2), round(float(np.nanmedian(R[:, 3])), 2)]
         for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):
             thin_ = ~(np.fmin(R[:, 6], R[:, 8]) > 0.5)         # no deck is thinner than that: the cut met a bank or a joint, not the underside
@@ -598,6 +745,12 @@ def main():
                 far = np.flatnonzero(~(steady(np.where(np.isfinite(low), low, 0), 9) < CRAWL))
                 if len(far):
                     E["solid"].append([float(end), float(S[far[0]])] if end == S[0] else [float(S[far[-1]]), float(end)])
+        for end, k in (("from", 0), ("to", -1)):               # an end that lies level with the street stands on it, even where the bank falls away at once
+            if end not in site.get("onto", {}) and not any(abs(E[end] - q) < 6 for q in joints):
+                g = [float(ground.height(*np.array(axis.point(E[end], t)).reshape(2, 1))[0]) for t in np.linspace(d["l"][k], d["r"][k], 5)]
+                z = [float(curve(E[key], E[end])) for key in ("z_left", "z_right")]
+                if abs(np.nanmedian(np.array(g) - np.linspace(*z, 5))) < 1.0:
+                    E["solid"].append([E["from"], E["from"] + 6] if k == 0 else [E["to"] - 6, E["to"]])
         E["solid"] = [list(q.bounds[::2]) for q in getattr(unary_union([box(a, 0, max(b, a + 0.1), 1) for a, b in E["solid"]]), "geoms", [unary_union([box(a, 0, max(b, a + 0.1), 1) for a, b in E["solid"]])]) if not q.is_empty]
         E["solid"] = [[E["from"] if a - E["from"] < 10 else a, E["to"] if E["to"] - b < 10 else b] for a, b in E["solid"]]
         for q in strips:                                       # official map against survey: carriageway edge to deck edge
@@ -637,7 +790,7 @@ def main():
             for _, i, k in g:
                 decks[i][k], decks[i]["joint_" + k] = round(fixed[0], 2) if fixed else round((g[0][0] + g[-1][0]) / 2, 1), True
     for d in decks:                                             # the usual 1.0 m parapet (HyD Structures Design Manual table 11.5) where the survey is within its own tolerance
-        d["parapet"] = [1.0 if abs(h - 1.0) <= 0.15 else h for h in d["parapet"]]
+        d["parapet"] = [1.0 if abs(h - 1.0) <= 0.15 or not h > 0.5 else h for h in d["parapet"]]      # or shows none at all: no road stands this high without
     for g in groups:
         if {k for _, _, k in g} == {"from", "to"}:
             meet([(decks[i], k) for _, i, k in g])

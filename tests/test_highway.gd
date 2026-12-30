@@ -32,18 +32,27 @@ func run():
 	for file in DirAccess.get_files_at(DIR):
 		if not file.ends_with(".json"): continue
 		var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR+"/"+file))
+		if plan.has("closed"): print("  %s: NOT DRIVEN, closed: %s"%[file.get_basename(),plan.closed])
 		for climb in plan.climbs:
 			climbs += 1
 			var path: Array[Vector3] = []
 			for p in climb.line: path.append(Vector3(p[0],p[1],p[2]))
+			for i in range(mini(16,path.size()-2),0,-1):      # the street before a ramp can lie outside the drivable area: start inside it
+				var fence := root.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(path[i-1]+Vector3(0,2,0),path[i]+Vector3(0,2,0)))
+				if fence and fence.collider.name == "DistrictCollision":
+					path = path.slice(mini(i+1,path.size()-2))
+					break
 			var name := "%s %s"%[file.get_basename(),climb.ramp]
 			var heading := (path[1]-path[0]).normalized()
 			bus.reset_at(path[0]+Vector3(0,.6,0),atan2(-heading.x,-heading.z))
+			for i in 40: await physics_frame                  # it is put down from a little above: let it land
 			var k := 1
 			var since := 0
 			var trouble := ""
 			var slowest := INF
-			var off := 0.0
+			var slow_at := Vector3.ZERO
+			var off := 0.0                                    # the middle of a 12 m bus: where a slope of 19% begins or ends it is up to 0.6 m from the road below it
+			var where := Vector3.ZERO
 			while k < path.size() and trouble == "":
 				var to := path[k]-bus.global_position
 				to.y = 0
@@ -52,7 +61,10 @@ func run():
 					var way := path[k]-path[k-1]
 					way.y = 0
 					var along := clampf((bus.global_position-path[k-1]).dot(way)/way.length_squared(),0,1)
-					off = maxf(off,absf(bus.global_position.y-lerpf(path[k-1].y,path[k].y,along)))
+					var now := absf(bus.global_position.y-lerpf(path[k-1].y,path[k].y,along))
+					if now > off:
+						off = now
+						where = bus.global_position.snapped(Vector3(.1,.1,.1))
 					k += 1
 					since = 0
 					continue
@@ -61,12 +73,14 @@ func run():
 				await physics_frame
 				since += 1
 				km += bus.global_position.distance_to(before)/1000.0
-				if k > 6: slowest = minf(slowest,absf(bus.speed))
+				if k > 6 and absf(bus.speed) < slowest:
+					slowest = absf(bus.speed)
+					slow_at = bus.global_position.snapped(Vector3(.1,.1,.1))
 				if bus.global_position.y < path[k].y-3.0: trouble = "fell off"
 				elif since > 400: trouble = "got stuck"
 			check(trouble == "","%s: the bus %s at %s"%[name,trouble,bus.global_position.snapped(Vector3(.1,.1,.1))])
-			check(slowest > 6.0,"%s: nothing on the way slows the bus (down to %.1f m/s)"%[name,slowest])
-			check(off < .3,"%s: the bus rides on the road (%.2f m off)"%[name,off])
+			check(slowest > 6.0,"%s: nothing on the way slows the bus (down to %.1f m/s at %s)"%[name,slowest,slow_at])
+			check(off < .6,"%s: the bus rides on the road (%.2f m off at %s)"%[name,off,where])
 			var last := path[-1]
 			if climb.ends == "open":
 				var ahead := (path[-1]-path[-2]).normalized()

@@ -414,6 +414,12 @@ func highways():
 			var up:=Vector3(0,6,0)
 			faces.walls.append_array(PackedVector3Array([a,b,b+up,a,b+up,a+up]))
 			highway_ends.append((a+b)*.5)
+		for guard in plan.get("guards",[]):
+			for i in guard.size()-1:
+				var a:=D.vector(guard[i])
+				var b:=D.vector(guard[i+1])
+				var up:=Vector3(0,1.1,0)
+				faces.walls.append_array(PackedVector3Array([a,b,b+up,a,b+up,a+up]))
 		for deck in plan.decks:
 			var outline:=PackedVector2Array()
 			for q in deck:outline.append(Vector2(q[0],q[1]))
