@@ -10,13 +10,17 @@ import argparse
 import base64
 import io
 import json
+import os
 import re
 import sys
-import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+import shapely
+from scipy.ndimage import distance_transform_edt
+from scipy.sparse import coo_matrix, diags
+from scipy.sparse.linalg import spsolve
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -24,6 +28,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prot
 import build_shells as B  # noqa: E402
 import integrity as I  # noqa: E402
 import layout as L  # noqa: E402
+import streets  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
 
 BLOCKS = ["block_-8_-2", "block_-7_-2", "block_-6_-2"]
@@ -31,8 +36,10 @@ ROUND = [f"block_{i}_{j}" for i in range(-9, -4) for j in (-3, -1)] + ["block_-9
 TEST = ["block_-7_-2", "block_-1_3", "block_1_3", "block_-10_-1", "block_-8_-2", "block_-6_-2"]
 OUT = ROOT / "captures/constructor"
 CX, CZ = -650, -150                                                             # middle of the map; all points are relative to it
-X0, X1, Z0, Z1 = -840, -460, -285, -15                                         # ground shown
+X0, X1, Z0, Z1 = -900, -400, -300, 0                                           # streets shown, whole tiles
 FAR = -850, -450, -250, -50                                                    # neighbours shown
+
+BESIDE = 0.4                                                                    # m, how far outside a wall the land still counts as under the building
 
 
 def one_block(block):
@@ -41,7 +48,7 @@ def one_block(block):
     i, j = map(int, re.findall(r"-?\d+", block))
     BLOCKS, ROUND = [block], [f"block_{i + a}_{j + c}" for a in (-1, 0, 1) for c in (-1, 0, 1) if a or c]
     CX, CZ = 100 * i + 50, 100 * j + 50
-    X0, X1, Z0, Z1 = CX - 130, CX + 130, CZ - 130, CZ + 130
+    X0, X1, Z0, Z1 = CX - 150, CX + 150, CZ - 150, CZ + 150
     FAR = CX - 110, CX + 110, CZ - 110, CZ + 110
 
 
@@ -86,18 +93,50 @@ def buildings():
     return out, far
 
 
-def ground():
-    """Heights and surface classes at every metre, for the page; and the classes at every half metre, for the rules."""
+def smooth(h, open_):
+    """Fill the open points so that each is the mean of its four neighbours."""
+    n, k = int(open_.sum()), np.full(h.shape, -1)
+    k[open_] = np.arange(n)
+    j, i = np.nonzero(open_)
+    count, b, rows, cols = np.zeros(n), np.zeros(n), [], []
+    for dj, di in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+        a, c = j + dj, i + di
+        ok = (a >= 0) & (c >= 0) & (a < h.shape[0]) & (c < h.shape[1])
+        me, a, c = np.arange(n)[ok], a[ok], c[ok]
+        count[me] += 1
+        free = open_[a, c]
+        rows.append(me[free])
+        cols.append(k[a, c][free])
+        np.add.at(b, me[~free], h[a, c][~free])
+    r, c = np.concatenate(rows), np.concatenate(cols)
+    out = h.copy()
+    out[open_] = spsolve((diags(count) - coo_matrix((np.ones(len(r)), (r, c)), (n, n))).tocsc(), b)
+    return out
+
+
+def ground(shown):
+    """Heights and surface classes every half metre, as the streets were built, for the rules and the map; and the land under the buildings shown.
+
+    The survey guesses the land under a building, and where the building is cut into a slope that guess comes out through its walls. So under a
+    building the land runs smoothly between the places beside it: never higher than the highest of them. Pavements and roads stay as they are."""
     g = GroundFacts()
-    grid = lambda s: np.meshgrid(np.arange(X0, X1 + s, s), np.arange(Z0, Z1 + s, s))
-    cls = lambda x, z: np.asarray(g.cls(x.ravel(), z.ravel())).reshape(x.shape).astype(np.uint8)
-    pack = lambda a: base64.b64encode(zlib.compress(a.tobytes(), 9)).decode()
-    x, z = grid(1.0)
+    x, z = np.meshgrid(np.arange(X0, X1 + .5, .5), np.arange(Z0, Z1 + .5, .5))
     h = np.asarray(g.height(x.ravel(), z.ravel()), float).reshape(x.shape)
     h = np.where(np.isfinite(h), h, np.nanmedian(h))
-    u, v = grid(0.5)
-    return {"x0": X0 - CX, "z0": Z0 - CZ, "nx": x.shape[1], "nz": x.shape[0], "h": pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": pack(cls(x, z)),
-            "fine": {"step": 0.5, "nx": u.shape[1], "nz": u.shape[0], "c": pack(cls(u, v))}}
+    c = np.asarray(g.cls(x.ravel(), z.ravel())).reshape(x.shape).astype(np.uint8)
+    built = shapely.union_all([shapely.Polygon(b["ring"]).buffer(BESIDE, join_style="mitre") for b in shown])
+    shapely.prepare(built)
+    under = shapely.contains_xy(built, x - CX, z - CZ)
+    h = smooth(h, under & ~np.isin(c, (1, 2, 6, 7, 8)))
+    away, at = distance_transform_edt(~np.isin(c, (1, 2, 6, 7, 8)), sampling=.5, return_indices=True)
+    side, edge = h[at[0], at[1]], away                                          # the nearest pavement or road: its height and how far it is
+    return {"x0": X0 - CX, "z0": Z0 - CZ, "step": .5, "nx": x.shape[1], "nz": x.shape[0], "h": streets.pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": streets.pack(c)}, {"h": h, "c": c, "under": under, "built": built, "side": side, "edge": edge}
+
+
+def surface(land):
+    """The streets as the game draws them, whole tiles."""
+    tiles = [(i, j) for i in range(X0 // 100, X1 // 100) for j in range(Z0 // 100, Z1 // 100)]
+    return {**streets.streets(tiles, CX, CZ, X0 - CX, Z0 - CZ, land), "paving": streets.paving(X0, Z0, X1, Z1, CX, CZ, land)}
 
 
 def test_data(block):
@@ -105,7 +144,7 @@ def test_data(block):
     near, far = buildings()
     f = OUT / "test" / f"{block}.json"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"buildings": near, "far": far, "ground": ground()}, separators=(",", ":")))
+    f.write_text(json.dumps({"buildings": near, "far": far, "ground": ground(near + far)[0]}, separators=(",", ":")))
     return f"{block}: {len(near)} buildings, {len(far)} neighbours, {sum(len(b['posts']) for b in near if 'posts' in b)} columns in the survey"
 
 
@@ -168,7 +207,9 @@ def kept(name, make, sources):
         if old["stamp"] == stamp:
             return old["made"]
     made = make()
-    f.write_text(json.dumps({"stamp": stamp, "made": made}, ensure_ascii=False))
+    new = f.with_name(f"{f.name}.{os.getpid()}")                                # pages are made side by side: never leave a half-written file for another one to read
+    new.write_text(json.dumps({"stamp": stamp, "made": made}, ensure_ascii=False))
+    new.replace(f)
     return made
 
 
@@ -186,13 +227,15 @@ def main():
         one_block(a.block)
     name = f"_{a.block}" if a.block else ""
     near, far = buildings()
-    data = {"buildings": near, "far": far, "ground": ground()}
+    grid, land = ground(near + far)
+    data = {"buildings": near, "far": far, "ground": grid}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"data{name}.json").write_text(json.dumps(data, separators=(",", ":")))
     print(len(near), "buildings,", len(far), "neighbours round them,", round((OUT / f"data{name}.json").stat().st_size / 1024), "kB")
     if a.data_only:
         return
     tuned = HERE / "tuned.json"
+    data["streets"] = surface(land)
     data["tuned"] = json.loads(tuned.read_text()) if tuned.exists() else {}
     page = (HERE / "page.html").read_text()
     for mark, text in (("/*BUILDER*/", (HERE / "builder.js").read_text()), ("/*SITE*/", (HERE / "site.js").read_text()), ('"DATA"', json.dumps(data, separators=(",", ":"))),

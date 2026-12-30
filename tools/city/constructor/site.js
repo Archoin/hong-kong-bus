@@ -2,11 +2,11 @@
 (function (root) {
 "use strict";
 const B = typeof module !== "undefined" && module.exports ? require("./builder.js") : root.Builder;
-function sites(data, heights, classes, fine) {
-  const STEP = 0.03, G = data.ground, F = G.fine, all = [...data.buildings, ...data.far];
-  const kind = (x, z) => { const i = Math.round((x - G.x0) / F.step), j = Math.round((z - G.z0) / F.step); return i < 0 || j < 0 || i >= F.nx || j >= F.nz ? 0 : fine[j * F.nx + i]; };
+function sites(data, heights, classes) {
+  const STEP = 0.03, G = data.ground, all = [...data.buildings, ...data.far];
+  const kind = (x, z) => { const i = Math.round((x - G.x0) / G.step), j = Math.round((z - G.z0) / G.step); return i < 0 || j < 0 || i >= G.nx || j >= G.nz ? 0 : classes[j * G.nx + i]; };
   const ground = (x, z) => {
-    const fx = Math.min(Math.max(x - G.x0, 0), G.nx - 1.001), fz = Math.min(Math.max(z - G.z0, 0), G.nz - 1.001), i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, h = (a, b) => heights[(j + b) * G.nx + i + a] / 100;
+    const fx = Math.min(Math.max((x - G.x0) / G.step, 0), G.nx - 1.001), fz = Math.min(Math.max((z - G.z0) / G.step, 0), G.nz - 1.001), i = Math.floor(fx), j = Math.floor(fz), u = fx - i, v = fz - j, h = (a, b) => heights[(j + b) * G.nx + i + a] / 100;
     return (h(0, 0) * (1 - u) + h(1, 0) * u) * (1 - v) + (h(0, 1) * (1 - u) + h(1, 1) * u) * v;
   };
   const street = (x, z) => { const c = kind(x, z); return c === 1 || c === 2 || c === 7; };      // carriageway, pavement, stair street

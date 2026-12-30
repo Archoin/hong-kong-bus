@@ -10,6 +10,7 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `make_page.py` | Fills in the page with outlines, ground and photo sheets; writes `captures/constructor/index.html` (git-ignored: it holds real shop names in photos) |
 | `tuned.json` | Settings tuned by hand against the photos |
 | `site.js` | Finds neighbours, ground and streets round an outline |
+| `streets.py` | Brings in the game's own streets and road markings (`assets/city/ground/`). Nothing is modelled here |
 | `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
 | `test.mjs` | Builds six blocks, flat and steep, with many settings and looks for faults. Run `make_page.py --test` first |
 
@@ -42,6 +43,10 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 15. Two buildings never have a wall or roof in the same place. Buildings that touch stand back 3 cm more each (`step` in `site.js`), so whole streets do not flicker. Where two small faces
     still meet, `test.mjs` reports them as `shared`, and the page lets the same building win every time.
 16. "Whole street" on the page shows every building, those round the block too, and hides none. The camera stays out of buildings instead.
+17. The streets are the game's: carriageways, pavements, kerbs, stairs, street walls, railings and markings, tile by tile, with the game's paving. The lake branch has the same files. The rules read
+    heights and surfaces every half metre from the records made with those streets, so doors and walls meet the pavement that is drawn. Run `make_page.py` again after `build_ground.py`.
+18. Under a building the survey only guesses the land, and that guess can come out through a wall. There the land runs smoothly between the places beside the building (`ground` in `make_page.py`).
+    Pavements, roads and stairs are never moved. No strip of planting narrower than 3 m is drawn beside a wall.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 
@@ -74,6 +79,7 @@ LD = Lands Department 3D Visualisation Map, photo sheets saved in `captures/para
 | Shops on a steep street | Saved Street View photos, Peel Street and Graham Street, block_1_3 | 2024-02 | A shop at nearly every small plot, each with its own level, steps at the doors |
 | Whole blocks | LD photo models of every building of block_-7_-2, block_-1_3 and block_1_3 | - | Which walls have windows, sizes of bases and towers |
 | Stair street | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | Buildings face the stairs with walls, gates and railings. No shop seen there |
+| Streets, pavements, stairs, markings | The sources of the game's ground: Highways Department pavement polygons and Lands Department survey ([stage 1](../../../docs/CITY_GROUND_STAGE1.md)), paving ([materials](../../../docs/GROUND_MATERIALS.md)), Transport Department markings ([markings](../../../docs/ROAD_MARKINGS.md)) | see there | Everything on the ground |
 
 Not certain: sizes are read by eye, about 10 cm either way; material sizes follow [WALL_MATERIALS.md](../../../docs/WALL_MATERIALS.md).
 Not certain either: the limits in rule 11 (13 m, 180 m2, 2.5 m) are chosen from two streets, one with walls and one with shops. The steps at the shop doors are not built.

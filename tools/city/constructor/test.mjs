@@ -23,7 +23,7 @@ const require = createRequire(import.meta.url), B = require("./builder.js"), { s
 const DIR = fileURLToPath(new URL("../../../captures/constructor/test/", import.meta.url)), BLOCKS = ["block_-7_-2", "block_-1_3", "block_1_3", "block_-10_-1", "block_-8_-2", "block_-6_-2"], PARTS = 3;
 export function load(block) {
   const D = JSON.parse(readFileSync(DIR + block + ".json")), h = un(D.ground.h);
-  return { D, S: sites(D, new Uint16Array(h.buffer.slice(h.byteOffset, h.byteOffset + h.length)), new Uint8Array(un(D.ground.c)), new Uint8Array(un(D.ground.fine.c))) };
+  return { D, S: sites(D, new Uint16Array(h.buffer.slice(h.byteOffset, h.byteOffset + h.length)), new Uint8Array(un(D.ground.c))) };
 }
 const J = (a, ...b) => b.map(x => [a, x].sort().join("+"));
 // what is built into each other on purpose
