@@ -25,3 +25,8 @@ func _ready():
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	levels[0].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(shade)
+	var block := String(get_parent().name)
+	if ShopRooms.exists(block):
+		var rooms := ShopRooms.new()
+		rooms.setup(block, levels.slice(0, 2))
+		add_child(rooms)

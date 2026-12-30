@@ -22,6 +22,7 @@ COUNT = {'dimsum': 10, 'bar': 10}   # more for the types with many shops, so tha
 PART_OF = {'dimsum':'restaurant','italian':'restaurant','sushi':'restaurant','burger':'restaurant'}   # kinds of restaurant. In the list of shop types they are all one type
 def count(k): return COUNT.get(k, VERSIONS)
 FIRST = ('dried_seafood','herbs','roast','bakery','laundry','clocks','optician','salon','restaurant','cafe','noodle','bar')   # the first twelve keep the names that the owner has seen
+DEEP = 1.8      # how deep the rooms are: every depth below is multiplied by this. The owner chose 'Deeper' on 30 December 2026
 WIN = {}
 def window(kind, zh, en, joke, side, depth, sway=(0, 0, 0), refs=()):
     """depth: metres behind the glass for front, middle, back. sway: how far each one moves, in cm."""
@@ -602,4 +603,4 @@ if __name__ == '__main__':
     if '--versions' in a: i = a.index('--versions'); n = lambda k, t=int(a[i+1]): t; del a[i:i+2]
     jobs = [x for k in (a or WIN) for v in range(n(k)) for x in layers(k, v, make(k, v)[0])]; draw_all(jobs); N = names(n)
     draw_all([board(k, x) for k, x in N.items() if k.rsplit('_',1)[0] in (a or WIN)], (1600,288), 18)
-    (OUT/'windows.json').write_text(json.dumps(dict(windows=info(), versions={k: n(k) for k in WIN}, names=N), ensure_ascii=False, indent=1)); print(len(jobs), 'layers')
+    (OUT/'windows.json').write_text(json.dumps(dict(deep=DEEP, windows=info(), versions={k: n(k) for k in WIN}, names=N), ensure_ascii=False, indent=1)); print(len(jobs), 'layers')

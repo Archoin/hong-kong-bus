@@ -479,6 +479,7 @@ func _outside_market_wires(source: MultiMesh) -> MultiMesh:
 
 func _convert(node: GeometryInstance3D):
 	if _converted.has(node.get_instance_id()) or node == _water_plane: return
+	if node.get_parent() is ShopRooms: return      # brings its own lighting for every hour
 	var name := String(node.name)
 	if node is MultiMeshInstance3D and name.begins_with("Detail_"):
 		var colour := name.trim_prefix("Detail_")
@@ -990,6 +991,7 @@ func _update_time():
 		shm.set_shader_parameter("hour", hour)
 		shm.set_shader_parameter("night", _night)
 		shm.set_shader_parameter("wet", wet)
+	ShopRooms.set_night(_night)
 	for m in _surfaces.values(): m.set_shader_parameter("wet",wet)
 	_water.set_shader_parameter("night",_night)
 	_lamp_material.emission_energy_multiplier = 4.0*_night

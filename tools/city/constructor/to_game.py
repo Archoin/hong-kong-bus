@@ -11,9 +11,11 @@ Blocks that touch are built together. The step each building stands back by (rul
   Mid    plain walls with the glass on them, and whatever stands out by more than a hand
   Far    plain walls, glass, coloured panels, roofs
 All three come from the same rules, so a building keeps its shape at every distance. No survey triangle is used.
+The shops are part of Near and Mid (rule 22, shops.py); doors and hanging signs stay marked places.
 """
 import argparse
 import json
+import pickle
 import re
 import struct
 import subprocess
@@ -31,6 +33,7 @@ sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prot
 import build_near as N  # noqa: E402
 import build_shells as B  # noqa: E402
 import make_page as M  # noqa: E402
+import shops  # noqa: E402
 
 STEPS = HERE / "steps.json"
 HIGH = 9.0                                                                      # m above the pavement
@@ -39,6 +42,7 @@ WALL = {"paint": 7, "mosaic": 1, "tile": 2, "stone": 3, "brick": 4, "concrete": 
 MARK = {0: 1, 1: 2, 2: 3, 3: 4, 4: 6, 5: 8}                                            # the constructor's marked places -> the words of shell_todo.gdshader
 MID_NOT = {"wall", "shop wall", "sash", "pipe", "rack", "plant", "washing", "air conditioner", "sill", "rail", "rain shelter"}
 FAR = {"roof", "soffit", "inner wall", "coping", "roof house", "tank", "hut", "column", "canopy"}
+LOOK = {**N.LOOK, "RoomWall": (0.5, 0.0)}                                        # fronts and frames of the shops
 OUT_BY = {"Mid": 0.05, "Far": 0.08}                                              # m the glass stands in front of a plain wall
 
 
@@ -237,7 +241,7 @@ def write(path, levels):
     for level, S in levels.items():
         prims = []
         for name, (P, normal, C, uv, uv2) in sorted(S.items()):
-            shaded = name not in N.LOOK                                         # these have a shader that reads the texture coordinates
+            shaded = name not in LOOK                                         # these have a shader that reads the texture coordinates
             p, n, c = P.astype("<f4"), np.zeros((len(P), 4), "i1"), np.rint(C * 65535).astype("<u2")
             n[:, :3] = np.rint(normal * 127)
             row = np.concatenate([np.rint(P * 1000), n, c] + ([np.rint(uv * 1e4), np.rint(uv2 * 1e4)] if shaded else []), axis=1).astype(np.int64)
@@ -247,7 +251,7 @@ def write(path, levels):
             if shaded:
                 at |= {"TEXCOORD_0": put(uv[first].astype("<f4"), "VEC2", 5126), "TEXCOORD_1": put(uv2[first].astype("<f4"), "VEC2", 5126)}
             if name not in mats:
-                rough, metal = N.LOOK.get(name, (0.9, 0.0))
+                rough, metal = LOOK.get(name, (0.9, 0.0))
                 mats[name] = len(js["materials"])
                 js["materials"].append({"name": name, "pbrMetallicRoughness": {"roughnessFactor": rough, "metallicFactor": metal}})
             i = back.ravel()
@@ -280,12 +284,22 @@ def pieces(shape, shift):
     return out
 
 
+def furnish(block, work, middle):
+    """Fills the marked places of a block with shops, in the block's own frame."""
+    slots = [{"id": b["id"], "block": block, "i": i, **q, "corner": [round(q["corner"][0] + middle[0], 3), q["corner"][1], round(q["corner"][2] + middle[1], 3)]}
+             for b in json.loads((work / f"{block}.json").read_text())["buildings"] for i, q in enumerate(b["slots"])]
+    return shops.furnish(block, slots, np.array(B.placements.manifest(block)["center"], float))
+
+
 def one(block, work, out, middle):
     centre = np.array(B.placements.manifest(block)["center"], float)
     shift = np.array([middle[0], 0, middle[1]]) - centre
     s = Shape(work / block, shift)
     s.centre, s.shift_y, s.shift_xz = centre, shift[1], shift[[0, 2]]
     plain = {"ShellWall": s.walls()}
+    room = pickle.loads((work / f"{block}.shops").read_bytes())
+    row = np.floor(s.T.reshape(-1, 3, 2)[..., 1].min(1)).astype(int)
+    kept = ~((s.mat == s.js["materials"]["mark"]) & np.isin(row, list(shops.FILLED) if room else []))      # places that have a shop now need no mark
     glass, big = s.mat == s.js["materials"]["glass"], ~np.isin(s.mat, (s.js["materials"]["bar"], s.js["materials"]["rail"]))
     T = s.P.reshape(-1, 3, 3)
     foot = np.array([q["base"] - centre[1] for q in s.js["buildings"]])[s.b]
@@ -295,7 +309,7 @@ def one(block, work, out, middle):
     face /= np.maximum(np.linalg.norm(face, axis=1, keepdims=True), 1e-9)
     front, up = np.einsum("ij,ij->i", s.N[::3], face[s.part]) > 0.7, T[..., 1].mean(1) > foot + HIGH
     area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
-    near = ~(up & (np.isin(s.kind, ("window", "bay window", "glass wall")) & (s.mat == s.js["materials"]["bar"]) & ~front | (area < TINY) & ~np.isin(s.kind, ("rail", "sash", "washing", "rack"))))
+    near = kept & ~(up & (np.isin(s.kind, ("window", "bay window", "glass wall")) & (s.mat == s.js["materials"]["bar"]) & ~front | (area < TINY) & ~np.isin(s.kind, ("rail", "sash", "washing", "rack"))))
     # Mid and Far: glass and panels lie on plain walls
     boxes = np.isin(s.kind, ("bay window", "balcony", "roof house", "hut"))
     flat = {}
@@ -303,14 +317,14 @@ def one(block, work, out, middle):
         move, ok = s.onto_walls(on, OUT_BY[level])
         move[s.kind == "panel"] *= 0.8                                          # behind the glass, in front of the wall
         flat[level] = s.surfaces(ok, move)
-    stands = ~np.isin(s.kind, list(MID_NOT | {"panel", "window", "glass wall"})) & big & ~(glass & ~boxes)
+    stands = ~np.isin(s.kind, list(MID_NOT | {"panel", "window", "glass wall"})) & big & kept & ~(glass & ~boxes)
     size = lambda X: sum(len(x[0]) for x in X.values()) // 3
     for least in (0.02, 0.04, 0.08, 0.15, 0.25):                                # m2; at 180 m a face of 0.1 m2 is one or two dots
-        mid = join(plain, flat["Mid"], s.surfaces(stands & (area > least)))
+        mid = join(plain, flat["Mid"], s.surfaces(stands & (area > least)), room.get("Mid", {}))
         if size(mid) <= N.BUDGET["Mid"]:
             break
     far = join(plain, flat["Far"], s.surfaces(np.isin(s.kind, list(FAR)) & big & ~glass))
-    levels = {"Near": s.surfaces(near), "Mid": mid, "Far": far}
+    levels = {"Near": join(s.surfaces(near), room.get("Near", {})), "Mid": mid, "Far": far}
     high = None
     if size(levels["Near"]) > N.BUDGET["Near"]:
         cut = lambda X, y, up: {k: tuple(v[m] for v in x) for k, x in X.items() for m in [np.repeat((x[0].reshape(-1, 3, 3)[..., 1].mean(1) > y) == up, 3)] if m.any()}
@@ -358,11 +372,15 @@ def main():
     ap.add_argument("blocks", nargs="+")
     ap.add_argument("--out", type=Path, default=ROOT / "assets/city/near")
     a = ap.parse_args()
+    if a.out != ROOT / "assets/city/near":                                       # a try-out changes nothing in the game
+        shops.ART, shops.RECORD, shops.MADE = a.out / "shops", a.out / "shops/record", a.out / "shops/made.json"
     with tempfile.TemporaryDirectory() as t, ProcessPoolExecutor(5) as pool:
         for i, tiles in enumerate(regions(a.blocks)):
             work = Path(t) / str(i)
             work.mkdir()
             blocks, middle, steps = build(tiles, work)
+            for block in blocks:
+                (work / f"{block}.shops").write_bytes(pickle.dumps(furnish(block, work, middle)))
             for line in pool.map(one, blocks, [work] * len(blocks), [a.out] * len(blocks), [middle] * len(blocks)):
                 print(line, flush=True)
             if a.out == ROOT / "assets/city/near":

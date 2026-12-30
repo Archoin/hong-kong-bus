@@ -2,11 +2,12 @@
 // One flat panel that looks like a box with three painted boards inside. No hole in the building is needed.
 shader_type spatial;
 render_mode cull_back, unshaded;
-uniform sampler2D back_tex : source_color, filter_linear_mipmap_anisotropic;
-uniform sampler2D mid_tex : source_color, filter_linear_mipmap_anisotropic;
-uniform sampler2D front_tex : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D back_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D mid_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D front_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D street_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec2 win = vec2(4.5, 2.52);
+uniform vec4 part = vec4(0.0, 0.0, 1.0, 1.0);   // the part of the picture this pane shows: left, top, width, height
 uniform vec3 depth = vec3(0.06, 0.36, 0.72);
 uniform vec3 sway = vec3(0.0);
 uniform vec3 side_col : source_color = vec3(0.7, 0.5, 0.3);
@@ -15,7 +16,8 @@ uniform float energy = 1.0;
 varying vec2 street_pos;
 // The window itself. Shared by the game shader and by the review page, so both show the same thing.
 // p: where the eye hits the glass, in metres from the top left corner. dir: the way it looks, x right, y down, z into the shop.
-// Needs: back_tex, mid_tex, front_tex, street_tex; win (width, height), depth (front, middle, back), sway (cm), side_col, glass, night, now.
+// The glass may show only a part of the room (a narrow opening, a side pane). p and win always belong to the whole room, so its walls stay where they are.
+// Needs: back_tex, mid_tex, front_tex, street_tex; win (width, height of the room), depth (front, middle, back), sway (cm), side_col, glass, night, now.
 const float BOARD = 0.022;      // thickness of each cut-out, in metres
 vec2 layer_uv(vec2 p, vec3 dir, float d, float move, float now) {
 	return (p + dir.xy / dir.z * d + vec2(move * 0.01 * sin(now * 1.7 + d * 20.0), 0.0)) / win;
@@ -25,7 +27,7 @@ vec4 cutout(int which, vec2 uv, float blur) {
 	return textureLod(mid_tex, uv, blur);
 }
 float level(vec2 uv) {          // picture detail for this distance. Worked out here because the layers move separately
-	vec2 px = uv * vec2(1600.0, 896.0);
+	vec2 px = uv * vec2(textureSize(back_tex, 0));
 	return max(0.0, 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))) - 0.35);
 }
 float alpha_at(int which, vec2 uv, float blur) {
@@ -83,6 +85,6 @@ void vertex() { street_pos = vec2((MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).z, 0
 void fragment() {
 	vec3 v = -VIEW;
 	vec3 dir = vec3(dot(v, TANGENT), -dot(v, BINORMAL), max(dot(v, -NORMAL), 0.06));
-	vec2 p = UV * win;
+	vec2 p = (part.xy + UV * part.zw) * win;
 	ALBEDO = glass_over(window_color(p, dir, TIME) * energy, p, dir, street_pos);
 }

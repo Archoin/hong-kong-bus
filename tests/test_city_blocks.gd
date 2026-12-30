@@ -12,6 +12,19 @@ var failures:=0
 func check(ok:bool,message:String):
 	checks+=1
 	if not ok:failures+=1;push_error(message)
+# A block with shops has the pictures of every room, and a block without them has no empty name boards.
+func check_shops(block:String,levels:Dictionary):
+	var signs:=0
+	for part in ["Near","Mid"]:
+		for i in levels[part].mesh.get_surface_count(): signs+=int(levels[part].mesh.surface_get_material(i).resource_name=="RoomSign")
+	check(signs==(2 if ShopRooms.exists(block) else 0),"Name boards and shop file do not belong together: "+block)
+	if not ShopRooms.exists(block): return
+	for part in ["signs","small"]: check(ResourceLoader.exists(ShopRooms.ART+"%s_%s.png"%[block,part]),"Sheet of shop signs missing: "+block)
+	var rooms:Array=JSON.parse_string(FileAccess.get_file_as_string(ShopRooms.ART+block+".json")).rooms
+	check(not rooms.is_empty(),"No shops: "+block)
+	for room in rooms:
+		for l in ShopRooms.LAYERS: check(ResourceLoader.exists(ShopRooms.ART+room.pic+"_"+l+".png"),"Shop picture missing: "+room.pic)
+		check(not room.panes.is_empty() and room.dim>0.0,"Shop room without an opening: "+room.pic)
 func _initialize():call_deferred("run")
 func run():
 	var index:Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/city/city_index.json"))
@@ -25,6 +38,7 @@ func run():
 		check(block.bytes==FileAccess.get_file_as_bytes(block.path).size(),"Stale GLB size metadata")
 		var levels:={}
 		for mesh in instance.find_children("*","MeshInstance3D",true,false):
+			if mesh.get_parent() is ShopRooms: continue      # deep shop windows near the camera (scripts/shop_rooms.gd)
 			if mesh.name in ["Near","Mid","Far"]: levels[String(mesh.name)]=mesh
 			elif mesh.name!="Shade": check(mesh.visibility_range_end==0,"Skyline distance culling")
 		check(levels.size()==(3 if ResourceLoader.exists("res://assets/city/near/%s.glb"%block.name) else 0),"Levels of detail missing: "+block.name)
@@ -40,6 +54,7 @@ func run():
 			check(levels.Far.visibility_range_end==0,"Skyline distance culling")
 			check(levels.Near.custom_aabb==levels.Mid.custom_aabb and levels.Mid.custom_aabb==levels.Far.custom_aabb,"Levels measured from different places")
 			check(not instance.get_node("Shells").visible,"Plain shell drawn over the levels of detail")
+			check_shops(block.name,levels)
 		var shells:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.manifest))
 		var pieces:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(block.collision))
 		check(int(block.buildings)==shells.buildings.size(),"Index building count differs from the shells file")
@@ -53,7 +68,7 @@ func run():
 		# One surface per material: wall, ground, roof and one per window style (7) for the shells; fronts, fittings, goods and signs for the shops.
 		var surfaces:={"shell":0,"shop":0,"site":0}
 		for mesh in instance.find_children("*","MeshInstance3D",true,false):
-			if mesh.name in ["Near","Mid","Far","Shade"]: continue      # counted above
+			if mesh.name in ["Near","Mid","Far","Shade"] or mesh.get_parent() is ShopRooms: continue      # counted above
 			var mat_name:=String(mesh.mesh.surface_get_material(0).resource_name)
 			surfaces["shop" if mat_name.begins_with("Shop") else "site" if mat_name.begins_with("Site") else "shell"]+=mesh.mesh.get_surface_count()
 		var extra:=0      # building sites (build_sites.py) and stone street walls (build_street_walls.py) share one material

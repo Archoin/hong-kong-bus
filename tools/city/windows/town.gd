@@ -12,6 +12,7 @@ var shader: Shader
 var art := {}
 var mats := []
 var night := false
+var deep := 1.8          # how deep the rooms are; read from windows.json
 var old := []
 
 func _initialize(): call_deferred("run")
@@ -88,7 +89,7 @@ func dress(street: Dictionary, info: Dictionary, holder: Node3D) -> Array:
 		for l in ["back", "mid", "front"]: m.set_shader_parameter(l + "_tex", pic("%s_%d_%s.png" % [u.win, u.v, l]))
 		var k := size.x / 4.5
 		m.set_shader_parameter("win", size)
-		m.set_shader_parameter("depth", Vector3(w.depth[0], w.depth[1], w.depth[2]) * k)
+		m.set_shader_parameter("depth", Vector3(w.depth[0], w.depth[1], w.depth[2]) * k * deep)
 		m.set_shader_parameter("sway", Vector3(w.sway[0], w.sway[1], w.sway[2]))
 		m.set_shader_parameter("side_col", Color(w.side))
 		mats.append(m)
@@ -161,6 +162,18 @@ func show(holder: Node3D, on: bool):
 	holder.visible = on
 	for o in old: o.visible = not on
 
+func light_of(m: Material) -> float:
+	# how light the drawing is, 0 to 1. At night a mostly white room or sign would glow over its own drawing and wash it out, so clock() turns it down
+	if not m.has_meta("light"):
+		var im: Image = (m.get_shader_parameter("back_tex") if m is ShaderMaterial else m.albedo_texture).get_image()
+		if im.is_compressed(): im.decompress()
+		im.convert(Image.FORMAT_RGBA8)
+		var sum := 0.0
+		for i in 32:
+			for j in 16: sum += im.get_pixel(int((i + .5) * im.get_width() / 32), int((j + .5) * im.get_height() / 16)).srgb_to_linear().get_luminance()
+		m.set_meta("light", maxf(sum / 512, .01))
+	return m.get_meta("light")
+
 func clock(h: float):
 	night = h > 19 or h < 6
 	render.hour = h
@@ -174,9 +187,9 @@ func clock(h: float):
 	for m in mats:
 		if m is ShaderMaterial:
 			m.set_shader_parameter("glass", Vector3(1, .02, 1.3) * (Vector3.ONE if night else Vector3(1, .9, .55)))
-			m.set_shader_parameter("energy", .8 if night else .84)
-			m.set_shader_parameter("street_tex", pic("mirror_night.jpg" if night else "mirror_day.jpg"))
-		else: m.emission_energy_multiplier = .9 if night else 0.0
+			m.set_shader_parameter("energy", .8 * minf(1.0, pow(.24 / light_of(m), .6)) if night else .84)
+			m.set_shader_parameter("street_tex", pic("mirror_night.png" if night else "mirror_day.png"))
+		else: m.emission_energy_multiplier = .9 * minf(1.0, pow(.3 / light_of(m), .6)) if night else 0.0
 
 func look(from: Vector3, to: Vector3, fov: float):
 	anchor.position = from
@@ -234,7 +247,9 @@ func run():
 	old = world.find_children("*", "Node3D", true, false).filter(func(q): return (str(q.scene_file_path).contains("_shops.glb") or str(q.scene_file_path).contains("_signs.glb")))
 	print("OLD_LAYERS ", old.size())
 	var info := {}
-	for w in JSON.parse_string(FileAccess.get_file_as_string(DIR + "windows.json")).windows: info[w.id] = w
+	var made: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "windows.json"))
+	deep = made.deep
+	for w in made.windows: info[w.id] = w
 	for i in 10: await physics_frame
 	for st in JSON.parse_string(FileAccess.get_file_as_string(DIR + "town.json")):
 		if only.size() and not only.has(st.key): continue

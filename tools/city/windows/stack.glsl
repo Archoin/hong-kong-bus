@@ -1,6 +1,7 @@
 // The window itself. Shared by the game shader and by the review page, so both show the same thing.
 // p: where the eye hits the glass, in metres from the top left corner. dir: the way it looks, x right, y down, z into the shop.
-// Needs: back_tex, mid_tex, front_tex, street_tex; win (width, height), depth (front, middle, back), sway (cm), side_col, glass, night, now.
+// The glass may show only a part of the room (a narrow opening, a side pane). p and win always belong to the whole room, so its walls stay where they are.
+// Needs: back_tex, mid_tex, front_tex, street_tex; win (width, height of the room), depth (front, middle, back), sway (cm), side_col, glass, night, now.
 const float BOARD = 0.022;      // thickness of each cut-out, in metres
 vec2 layer_uv(vec2 p, vec3 dir, float d, float move) {
 	return (p + dir.xy / dir.z * d + vec2(move * 0.01 * sin(now * 1.7 + d * 20.0), 0.0)) / win;
@@ -10,7 +11,7 @@ vec4 cutout(int which, vec2 uv, float blur) {
 	return textureLod(mid_tex, uv, blur);
 }
 float level(vec2 uv) {          // picture detail for this distance. Worked out here because the layers move separately
-	vec2 px = uv * vec2(1600.0, 896.0);
+	vec2 px = uv * vec2(textureSize(back_tex, 0));
 	return max(0.0, 0.5 * log2(max(dot(dFdx(px), dFdx(px)), dot(dFdy(px), dFdy(px)))) - 0.35);
 }
 float alpha_at(int which, vec2 uv, float blur) {

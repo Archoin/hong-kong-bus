@@ -13,6 +13,7 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `streets.py` | Brings in the game's own streets and road markings (`assets/city/ground/`). Nothing is modelled here |
 | `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
 | `to_game.py`, `export.mjs` | Puts whole blocks in the game: the levels Near, Mid and Far, and the collision (`assets/city/near/`) |
+| `shops.py` | Rule 22: fills the marked places for shops with shops. Called by `to_game.py`; writes `assets/city/shops/` and `tools/source/city/shops/` |
 | `steps.json` | How far each building in the game stands back from its neighbours, so that blocks made later fit. Written by `to_game.py` |
 | `landings.py` | Rule 21 for the game's own ground files |
 | `aprons.py` | Rule 20 for the game's own ground files |
@@ -36,6 +37,7 @@ godot --headless --path . --script tools/city/write_collision.gd -- block_1_3 bl
 
 Where a block has more than 250,000 triangles, the windows above some height are plain; `to_game.py` prints that height. In `check_game.py`, `covered` and `hanging` are faults;
 `open` also counts floors that hang over, so look at those places. A block that holds a landmark is refused for now, because its model cannot be carried over yet.
+Shops (rule 22) are in 1_3 and -5_-2; the other blocks keep their marks until `to_game.py` runs on them again.
 In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -5_-1, -1_3, 1_3. Blocks -7_-2 and -7_-3 wait: their finished shops were fitted to the old walls.
 
 ## Rules that keep a building whole
@@ -45,7 +47,8 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
 3. Every part that stands out asks for its space first. If a wall, a neighbour or another part is there, it is not made.
 4. An opening is only made where there is room in front of it. A balcony that has no room becomes a window; a window that has no room becomes wall.
 5. An inset that would fold the outline is made smaller until it fits.
-6. Shops, names, signs and awnings are marked places, never designs (design phase).
+6. The builder only marks the places of shops, names, awnings, street windows, doors and hanging signs. `shops.py` fills the first four in the game (rule 22); doors and hanging signs stay marks until
+   they are designed.
 7. A tower that stands on another building's podium starts on that roof and has no shops. Heights count from the pavement in front.
 8. Two outlines never claim the same space, also across a block border: the larger building keeps it. A tower on its own podium is left alone.
 9. No wall stands on a public pavement or road. Where the outline covers 0.7 m of pavement or more, the shop floor moves to 0.8 m behind the pavement and the
@@ -89,6 +92,11 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
     two stairs in one line is a landing too; a longer one stays a slope. This covers the pavements with confirmed steps (`tools/source/city/stairs`). Lanes keep their surveyed levels, because there a dip can be real.
     The half landing below the first flight and above the last keeps its slope, so that it meets the ordinary pavement. Railings follow. The collision keeps the old heights: up to 0.6 m lower than what is drawn.
     Known fault, older than this rule: several of these pavements lie below the road beside them (`block_1_3 S01a-b` by 0.6 m), where the photos show them above it.
+22. Shops are part of the building (owner, 2026-12-30). `to_game.py` hands every marked place to `shops.py`, which deals out the 24 designs of `tools/city/windows/`. Several fronts or street windows of one shop look
+    into one shared room. `store_picks.json` there holds a person's own choices. Building a block again draws only what changed.
+    The block itself carries the front, frame, name board, awning edge and a flat picture of each window. Within 45 m of the camera `scripts/shop_rooms.gd` loads the deep room and fades it in, and beyond 65 m it
+    drops it again. `check_game.py` counts places left without a shop as `empty`. To see every shop: `godot --path . --script tools/city/windows/block.gd -- <block> each`, and `fit` for shops with something in front.
+    Known: on the steep part of `block_1_3` a bank or railing hides part of 8 of 230 panes and boards.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 

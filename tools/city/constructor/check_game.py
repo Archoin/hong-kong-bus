@@ -3,9 +3,10 @@
 
   .venv-city/bin/python tools/city/constructor/check_game.py <block> [more] [--list]
 
-  covered   a marked shop or door with ground more than 0.15 m above its foot, by the metre of front
-  hanging   a marked shop or door more than 1.2 m above the ground in front of it
+  covered   a shop front or marked door with ground more than 0.15 m above its foot, by the metre of front
+  hanging   a shop front or marked door more than 1.2 m above the ground in front of it
   open      a wall whose foot does not reach the ground, by the metre: one can look under the building
+  empty     a marked place for a shop in a block that has its shops: rule 22 did not run on it
   solid     a wall without a solid wall behind it, or a solid wall over a road
 """
 import json
@@ -25,6 +26,7 @@ import streets as S  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
 
 SHOP, DOOR = 1, 4                                                               # kinds of marked place in shell_todo.gdshader
+FILLED = (1, 2, 6, 8)                                                           # kinds that shops.py replaces: shop front, shop name, awning, street window
 
 
 class Ground:
@@ -60,13 +62,18 @@ def check(block):
     raw = ROOT / f"assets/city/near/{block}.glb"
     near = read(raw)
     ground, found = Ground(i, j), defaultdict(list)
-    P, normal, uv2 = near["TodoMark"]
-    q = P.reshape(-1, 6, 3) + centre
-    kind = np.floor(uv2[::6, 0] / 32 + 1e-3).astype(int)
-    for w, n, k in zip(q, normal[::6], kind):
-        if k not in (SHOP, DOOR):
-            continue
-        a, b = w[0], w[1]
+    fronts, kind = [], np.zeros(0, int)                                         # the foot of every shop front and door, and which way it looks
+    if "TodoMark" in near:
+        P, normal, uv2 = near["TodoMark"]
+        kind = np.floor(uv2[::6, 0] / 32 + 1e-3).astype(int)
+        fronts += [(w[0], w[1], n) for w, n, k in zip(P.reshape(-1, 6, 3) + centre, normal[::6], kind) if k in (SHOP, DOOR)]
+    if "RoomSign" in near:
+        shops = json.loads((ROOT / f"tools/source/city/shops/{block}.json").read_text())["stores"]
+        for s in (s for t in shops for s in t["sections"] if s["kind"] == "shopfronts"):
+            a = np.array(s["corner"])
+            fronts.append((a, a + np.array(s["right"]) * s["w"], np.array(s["normal"])))
+        found["empty"] = kind[np.isin(kind, FILLED)].tolist()
+    for a, b, n in fronts:
         l = np.hypot(*(b - a)[[0, 2]])
         u = np.arange(.15, max(l - .1, .16), .25)
         at = a + (b - a) * (u / l)[:, None]
@@ -108,7 +115,7 @@ def check(block):
 
 def foot(near, centre, ground):
     """Metres of outer wall whose lowest edge is above the ground."""
-    P, normal = (np.concatenate([near[k][i] for k in ("ShellWall", "TodoMark", "V4Frame")]) for i in (0, 1))
+    P, normal = (np.concatenate([near[k][i] for k in ("ShellWall", "TodoMark", "V4Frame", "RoomWall") if k in near]) for i in (0, 1))
     T, n = P.reshape(-1, 3, 3) + centre, normal[::3]
     k = (np.abs(n[:, 1]) < .1) & (np.ptp(T[..., 1], 1) > .5)
     lowest = defaultdict(lambda: (np.inf, 0, 0))
@@ -150,7 +157,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(5) as pool:
         for b, (f, o) in zip(blocks, pool.map(check, blocks)):
             c = f["covered"]
-            print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}")
+            print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}" + (f" | empty {len(f['empty'])}" if "empty" in f else ""))
             if "--list" in sys.argv:
                 for k, v in {**f, "open": o}.items():
                     print("   ", k, sorted(v, key=lambda q: -q[0] if isinstance(q[0], float) else 0)[:8])

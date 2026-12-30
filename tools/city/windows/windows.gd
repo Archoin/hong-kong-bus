@@ -1,6 +1,6 @@
 extends "../neon/neon.gd"
 # The layered shop windows on the test street, lit as the game is now. For review only.
-# Godot --path captures/neon_kit --disable-vsync --script $PWD/tools/city/windows/windows.gd -- stills | ride | measure
+# Godot --path captures/neon_kit --disable-vsync --script $PWD/tools/city/windows/windows.gd -- street portland stills | ride | measure | mirror
 
 var mats := []
 var art := {}
@@ -22,19 +22,21 @@ func window_mat(w: Dictionary, v: int, size: Vector2) -> ShaderMaterial:
     var k := size.x / 4.5
     for l in ["back", "mid", "front"]: m.set_shader_parameter(l + "_tex", pic("%s_%d_%s.png" % [w.id, v, l]))
     m.set_shader_parameter("win", size)
-    m.set_shader_parameter("depth", Vector3(w.depth[0], w.depth[1], w.depth[2]) * k)
+    m.set_shader_parameter("depth", Vector3(w.depth[0], w.depth[1], w.depth[2]) * k * deep)
     m.set_shader_parameter("sway", Vector3(w.sway[0], w.sway[1], w.sway[2]))
     m.set_shader_parameter("side_col", Color(w.side))
     mats.append(m)
     return m
 
 var shader: Shader
+var deep := 1.8          # read from windows.json
 func houses(st: Node3D, rng: RandomNumberGenerator):
     super.houses(st, rng)
     lay.signs = lay.signs.filter(func(q): return q.mount != "wall")
     shader = Shader.new()
     shader.code = FileAccess.get_file_as_string(get_script().resource_path.get_base_dir().path_join("../windows/window_stack.gdshader"))
     var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(art_dir() + "windows.json"))
+    deep = d.deep
     panels = Node3D.new()
     st.add_child(panels)
     var n := {-1: 0, 1: int(d.windows.size() / 2)}
@@ -86,9 +88,11 @@ func mirror(night: bool):
     cam.look_at(Vector3(lay.half, 6.0, -24))
     var f := "mirror_" + ("night" if night else "day")
     await shot(f)
+    var im := root.get_texture().get_image()
+    im.convert(Image.FORMAT_RGB8)
+    im.save_png(art_dir() + f + ".png")      # the constructor takes it into the game from there
     cam.projection = Camera3D.PROJECTION_PERSPECTIVE
     root.size = was
-    var im := Image.load_from_file(ProjectSettings.globalize_path("res://frames/" + f + ".jpg"))
     im.generate_mipmaps()
     var t := ImageTexture.create_from_image(im)
     for m in mats: m.set_shader_parameter("street_tex", t)
@@ -115,6 +119,8 @@ func ms() -> float:
 
 func shots():
     var what: String = OS.get_cmdline_user_args()[2]
+    if what == "mirror":
+        for night in [true, false]: await mirror(night)
     if what == "stills":
         for night in [true, false]:
             await mirror(night)

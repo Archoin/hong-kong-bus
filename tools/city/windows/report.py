@@ -44,7 +44,7 @@ for k, x in WAYS.items():
         if l == 'mid' and x['turns']:
             for i in range(x['turns']): TEX[f'{k}_0_mid{i}'] = webp(OUT/f'{k}_{i}_mid.png', 1000, 72)
         else: TEX[f'{k}_0_{l}'] = webp(OUT/((same or f'{k}_0_{l}')+'.png'), 1000, 72)
-TEX.update({'street_night': uri(Image.open(FR/'mirror_night.jpg'), 1024, 85), 'street_day': uri(Image.open(FR/'mirror_day.jpg'), 1024, 85)})
+TEX.update({'street_night': uri(Image.open(OUT/'mirror_night.png'), 1024, 85), 'street_day': uri(Image.open(OUT/'mirror_day.png'), 1024, 85)})
 glsl = (D/'stack.glsl').read_text()
 a, b = glsl.index('vec4 cutout('), glsl.index('float level(')
 glsl = glsl[:a]+'vec4 cutout(int which, vec2 uv, float blur) {\n\tvec4 t = which == 0 ? textureLod(front_tex, uv, blur) : textureLod(mid_tex, uv, blur);\n\treturn vec4(t.rgb / max(t.a, 0.001), t.a);\n}\n'+glsl[b:]
@@ -68,7 +68,7 @@ q('#fbcopy').onclick=async()=>{const t='Feedback on the shop windows\\n\\n'+all(
 if(!ok){o.hidden=false;o.value=t;o.focus();o.select();try{ok=document.execCommand('copy')}catch(e){}if(ok)o.hidden=true}
 q('#fbmsg').textContent=ok?'Copied. Paste it into our chat.':'Could not copy by itself. The text is selected: press Cmd+C.'};show()})();
 const W=4.5,H=2.52,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const S={glass:'real',depth:1,night:1,auto:true};const GL={none:[0,0,1],real:[1,.02,1.3],strong:[1.8,.17,2.2]};
+const S={glass:'real',depth:1.8,night:1,auto:true};const GL={none:[0,0,1],real:[1,.02,1.3],strong:[1.8,.17,2.2]};
 const off=document.createElement('canvas');off.width=900;off.height=504;const g=off.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
 if(!g)$('#nogl').hidden=false;else{
 const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)){console.error(g.getShaderInfoLog(x));$('#nogl').hidden=false}return x};
@@ -171,7 +171,7 @@ H = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="v
 <p><b>How many versions:</b> six for most types and more for restaurants and bars, {VTOTAL} in all. At most about 25 shops in the whole city share the same version. Every shop could have its own, but each one takes about 5.7 MB of graphics memory.</p>
 <details><summary>How I counted</summary><p>We have a shop-by-shop record for only two blocks, so these are estimates. The city has about {Q["metres"]/1000:.0f} km of building fronts along its streets. The two recorded blocks have {Q["per_100m"]:.0f} shops per 100 m. Quieter streets have fewer, so I took {need.DENSITY:.0%} of that, which is a guess. It gives about {Q["total"]:,} shops. The mix of types comes from {Q["osm"]} ground-floor places on OpenStreetMap between Sai Ying Pun and Central, plus the two recorded blocks for the dried goods streets. The map lists restaurants and bars more carefully than small shops, so those two are probably a little too high. Antiques got a place in the list because Hollywood Road is in the video.</p></details>
 <p id="nogl" hidden><b>The live windows need WebGL 2, which this browser does not offer.</b> The video below shows the same windows.</p>
-<section><div class="bar2">{btn('depth','Depth',[('0','Flat'),('1','Normal'),('1.8','Deeper')],'1')}{btn('glass','Glass',[('none','None'),('real','Like real glass'),('strong','Strong')],'real')}{btn('v','All shops',[(str(v),LET[v]) for v in range(VERSIONS)],'0')}{btn('night','Light',[('1','Night'),('0','Day')],'1')}{btn('auto','Movement',[('1','On'),('0','Off')],'1')}</div>
+<section><div class="bar2">{btn('depth','Depth',[('0','Flat'),('1','Normal'),('1.8','Deeper')],'1.8')}{btn('glass','Glass',[('none','None'),('real','Like real glass'),('strong','Strong')],'real')}{btn('v','All shops',[(str(v),LET[v]) for v in range(VERSIONS)],'0')}{btn('night','Light',[('1','Night'),('0','Day')],'1')}{btn('auto','Movement',[('1','On'),('0','Off')],'1')}</div>
 <div class="wins">{''.join(cardhtml(k) for k in sorted(WIN, key=lambda k: k not in NEWK))}</div></section>
 <h2>What changes from version to version</h2><p>Each shop gets a number, and the number decides everything below. The same number always gives the same window. Neighbouring numbers never share a joke. People are picked like the passengers: the same hairstyles, hair colours and skin tones, in the same shares.</p>
 <details><summary>All settings, shop by shop</summary>{table(('Shop','Random settings','What they are'), [(WIN[k]['en'], len(set(SET[k+'_0']['used'])), ', '.join(SET[k+'_0']['used'])) for k in WIN])}</details>
