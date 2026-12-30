@@ -1350,6 +1350,8 @@ def plan(site, slips):
                 out["guards"].append([P(s, at(D.d[side], s), D) for s in S if D.wall(k, s)[0] > 0.9])
         for end, foot in (("from", D.foot), ("to", D.foot_to)):
             if not D.d.get("joint_" + end) and not foot:
+                if site.spec["site"].get("alone") and end not in site.spec["site"].get("open", []):
+                    raise SystemExit("%s %s ends in the air: carry its span on to the street, or mark the end as open" % (site.name, end))
                 out["open_ends"].append([P(D.d[end], at(D.d[k], D.d[end]), D) for k in ("left", "right")])
     out["decks"] += [[[round(x, 2), round(z, 2)] for x, z in a.polygon.exterior.coords[:-1]] for a in slips]
     if site.spec["site"].get("closed"):
