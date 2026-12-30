@@ -48,12 +48,13 @@ def meet(a, b): return max(0, min(a[2],b[2])-max(a[0],b[0]))*max(0, min(a[3],b[3
 def wide(lines): return max(sum(1 if ord(c) > 255 else .58 for c in t) for t in lines)
 
 class Stage:
+    open = False      # can one see behind the counter? Only round a corner: corner.py
     def __init__(s, q, B):
         s.q, s.B, s.W, s.H, s.used = q, B, B.W, B.H, q.used; s.back = ''; s.people, s.over, s.words, s.front, s.placed = [], [], [], [], []
         low, high = max(h.y for h in B.h), min(h.top for h in B.h); s.c = B.Y(low+max(.17, min(.6, .17+(high-low-1.05)*.45)))      # the top of the counter: seen through every opening
         s.holes = [Zone(B.X(h.x), B.X(h.x+h.w), B.Y(h.top), B.Y(h.y)) for h in B.h]; s.z = []
         for h in s.holes: n = 2 if h.w > WIDE*U else 1; s.z += [Zone(h.l+i*h.w/n, h.l+(i+1)*h.w/n, h.t, h.b) for i in range(n)]
-        s.a, s.e, s.mid = s.z[0], s.z[-1], s.z[1:-1]; k = q.seed%len(TALK[q.kind]); s.lit = ''; n = min(len(B.h),6); s.said = [None if t is None else tuple(v.replace('{n}','一兩三四五六'[n-1]) for v in t) if not isinstance(t,str) else t.replace('{n}','one two three four five six'.split()[n-1]).replace('{s}','s'*(n > 1)) for t in TALK[q.kind][k]]
+        s.a, s.e, s.mid = s.z[0], s.z[-1], s.z[1:-1]; k = q.seed%len(TALK[q.kind]); s.lit = ''; n = min(getattr(B,'n',len(B.h)),6); s.said = [None if t is None else tuple(v.replace('{n}','一兩三四五六'[n-1]) for v in t) if not isinstance(t,str) else t.replace('{n}','one two three four five six'.split()[n-1]).replace('{s}','s'*(n > 1)) for t in TALK[q.kind][k]]
     # ---- the still parts
     def rows(s, step, fn, y0=0, dy=1e9, x0=0):
         """fn(x, y, i, j) every step units along the wall, and again every dy down"""
@@ -247,6 +248,7 @@ def _(q, s):
         p, g = someone(q,f'Diner {i+1}',('older_man','woman','man','older_woman','child')); x = 90+i*230
         if any(meet((x-58,s.c-310,x+58,s.c-190),o) for z in s.z for o in z.busy): continue
         s.back += G(*stand(x,s.c-128,.84,p),pose(p, yaw=(-16,14)[i%2], pitch=6, eyes='wide', brow=.04, wear=dict(top=TOPS[(i*3+q.seed)%10]), on_head=glasses(Body(p['kind']).R,(-16,14)[i%2],6) if g else ''))
+    if s.open: s.back += s.rows(460,lambda x,y,i,j: P(f'M{x+15} {s.c-26:.0f} L{x+395} {s.c-26:.0f} L{x+376} {s.H:.0f} L{x+34} {s.H:.0f}Z','#e9e2d2')+''.join(R(x+70+n*62,s.c-6,12,s.H,'#0000000d') for n in range(5)))      # round a corner one sees the tables down to the floor
     s.back += s.rows(460,lambda x,y,i,j: E(x+205,s.c-26,190,26,'#fffdf6'))
     kinds = ['spotted grouper','banded grouper','red grouper','pomfret']
     for i, z in enumerate(s.mid): s.over.append(G(z.l+z.w*(.36+.3*(i%2)),z.t+(s.c-z.t)*.34,.62,r.randint(-6,6),cut(grouper(kinds[(i+q.seed)%4],r),r=3),flip=i%2 == 0))
