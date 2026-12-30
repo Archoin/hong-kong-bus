@@ -96,7 +96,9 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
     into one shared room. `store_picks.json` there holds a person's own choices. Building a block again draws only what changed.
     The block itself carries the front, frame, name board, awning edge and a flat picture of each window. Within 45 m of the camera `scripts/shop_rooms.gd` loads the deep room and fades it in, and beyond 65 m it
     drops it again. `check_game.py` counts places left without a shop as `empty`. To see every shop: `godot --path . --script tools/city/windows/block.gd -- <block> each`, and `fit` for shops with something in front.
-    Known: on the steep part of `block_1_3` a bank or railing hides part of 8 of 230 panes and boards.
+    `hidden` takes pictures of those shops from the street. On `block_1_3` it finds 8 of 230 panes and boards; from the street only shop 9 on the map in `docs/SHOP_ROOMS.html` (4801063.2) looks wrong: the pavement
+    stands above its foot. The land there always fell about 1.2 m towards the shop, but commit 2337c56a paved a level shelf 1.26 m above the foot, up to about 1.7 m from the wall (most likely `aprons.py`, rule 20). From 6.5 m away that
+    hides the lowest 0.24 m of the glass; before, nothing was hidden.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 

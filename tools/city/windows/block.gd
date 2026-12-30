@@ -1,10 +1,10 @@
 extends "town.gd"
 # The shops of one block of the city, as the game shows it. A block that the constructor has filled (tools/city/constructor/shops.py) shows the shops of the game itself;
 # another block, or a plan like block_1_3_rooms, gets the shops of stores.py put in for the review only. Nothing is saved into the game.
-# Godot --path . --disable-vsync --script tools/city/windows/block.gd -- block_1_3 each            one picture of every shop, by day
+# Godot --path . --disable-vsync --script tools/city/windows/block.gd -- block_1_3 each            one picture of every shop, by day and night
 # Godot … -- block_1_3_rooms rooms day | rooms night      every shop with one room behind several openings (rooms.py)
 # Godot … -- block_1_3 views after      the same without the pictures of the empty block
-# Godot … -- block_1_3 views | cost | fit      the views in captures/windows/stores/<block>_views.json, by day and night, with and without the shops | the frame time | is anything hidden
+# Godot … -- block_1_3 views | cost | fit | hidden      the views in captures/windows/stores/<block>_views.json, by day and night, with and without the shops | the frame time | is anything hidden | pictures of those shops from the street
 var verts := PackedVector3Array()
 var norms := PackedVector3Array()
 var cols := PackedColorArray()
@@ -80,9 +80,11 @@ func front(shop: Dictionary) -> Array:
 	var lo := Vector3.INF
 	var hi := -Vector3.INF
 	var n := Vector3.ZERO
+	var top := -INF          # of the name board: it is in the picture too
 	for s in shop.sections:
 		var t := place(s)
 		n += t.basis.z * s.w
+		if s.has("board"): top = maxf(top, s.board.corner[1] + s.board.h)
 		for q in [t * Vector3.ZERO, t * Vector3(s.w, s.h, 0)]:
 			lo = lo.min(q)
 			hi = hi.max(q)
@@ -93,7 +95,11 @@ func front(shop: Dictionary) -> Array:
 		var h := ray(mid + n * .8 + Vector3.UP * y, mid + n * 9.4 + Vector3.UP * y)
 		if h: far = minf(far, (h.position - mid).dot(n) - .3)
 	var wide := Vector2(hi.x - lo.x, hi.z - lo.z).length()
-	return [mid + n * maxf(far, 1.2) + Vector3.UP * .1, mid + Vector3.UP * .2, clampf(rad_to_deg(2 * atan(maxf((hi.y - lo.y + 1.3) / 2, wide * .62 * .56 + .2) / maxf(far, 1.2))), 24, 100)]
+	far = maxf(far, 1.2)
+	top = maxf(top, hi.y) + .35 - mid.y - .1                   # from the camera, which stays at the height of the glass
+	var low := lo.y - .35 - mid.y - .1
+	var aim := (atan(top / far) + atan(low / far)) / 2
+	return [mid + n * far + Vector3.UP * .1, mid + Vector3.UP * (.1 + tan(aim) * far), clampf(rad_to_deg(maxf(atan(top / far) - atan(low / far), 2 * atan((wide * .62 * .56 + .2) / far))), 24, 100)]
 
 func set_up(block_name: String) -> Dictionary:
 	# the city as the game shows it, with the shops of one block put in
@@ -143,14 +149,15 @@ func run():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(DIR + out))
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	var each := a.has("each")
-	root.size = Vector2i(640, 360) if each else Vector2i(1200, 675) if a.has("rooms") else Vector2i(1600, 900)
+	root.size = Vector2i(960, 540) if each else Vector2i(1200, 675) if a.has("rooms") else Vector2i(1600, 900)
 	var plan := await set_up(block_name)
 	if each:
-		await clock(14.0)
-		for i in plan.stores.size():
-			var v := front(plan.stores[i])
-			await look(v[0], v[1], v[2])
-			shoot(out + "%s_%d" % [block_name, i])
+		for t in [14.0, 20.5]:
+			await clock(t)
+			for i in plan.stores.size():
+				var v := front(plan.stores[i])
+				await look(v[0], v[1], v[2])
+				shoot(out + "%s_%d_%s" % [block_name, i, "night" if night else "day"])
 	elif a.has("rooms"):
 		var t := "day" if a.has("day") else "night"
 		await clock(14.0 if t == "day" else 20.5)
@@ -159,6 +166,28 @@ func run():
 			await look(v[0], v[1], v[2])
 			shoot(out + "%s_%s" % [shop.id, t])
 	elif a.has("fit"): fits(plan)
+	elif a.has("hidden"):
+		# the shops with something in front, as a person sees them from the street, and what is hidden in numbers
+		var hid := fits(plan)
+		var f := FileAccess.open(DIR + out + block_name + "_hidden.json", FileAccess.WRITE)
+		f.store_string(JSON.stringify(hid))
+		f.close()
+		await clock(14.0)
+		for i in plan.stores.size():
+			if not hid.has(plan.stores[i].id): continue
+			var v := front(plan.stores[i])
+			var n: Vector3 = place(plan.stores[i].sections[0]).basis.z
+			var side := n.cross(Vector3.UP)
+			var best := [-1.0, v[0]]
+			for d in [6.5, 5.0, 3.5]:
+				for t in [0.0, 2.5, -2.5]:
+					var foot := ray(v[1] + n * d + side * t + Vector3.UP * 3, v[1] + n * d + side * t + Vector3.DOWN * 6)
+					if not foot: continue
+					var eye: Vector3 = foot.position + Vector3.UP * 1.6
+					if not ray(eye, v[1] + Vector3.UP * .8 + n * .3) and d > best[0]: best = [d, eye]
+			await look(best[1], v[1], 62)
+			shoot(out + "%s_%d_street" % [block_name, i])
+			print("STREET ", i, " ", best)
 	elif a.has("cost"):
 		await clock(20.5)
 		for v in views_of(block_name).slice(0, 2):
@@ -182,9 +211,10 @@ func run():
 				holder.visible = true
 	quit()
 
-func fits(plan: Dictionary):
+func fits(plan: Dictionary) -> Dictionary:
 	# from 2.5 m out in the street, does anything stand in front of the glass or the name board?
 	var bad := 0
+	var shops := {}
 	var n := 0
 	for shop in plan.stores:
 		for s in shop.sections:
@@ -202,8 +232,10 @@ func fits(plan: Dictionary):
 				n += 1
 				if hid:
 					bad += 1
+					shops[shop.id] = shops.get(shop.id, []) + [[q[0], hid]]
 					print("HIDDEN ", shop.id, " ", shop.design, " ", s.id, " ", q[0], " ", hid, " of 9")
 	print("FIT ", n, " panes, boards and awnings, ", bad, " partly hidden")
+	return shops
 
 func views_of(b: String) -> Array:
 	var o := []
