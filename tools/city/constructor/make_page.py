@@ -124,16 +124,26 @@ def ground(shown):
     h = np.asarray(g.height(x.ravel(), z.ravel()), float).reshape(x.shape)
     h = np.where(np.isfinite(h), h, np.nanmedian(h))
     c = np.asarray(g.cls(x.ravel(), z.ravel())).reshape(x.shape).astype(np.uint8)
+    tiles = [(i, j) for i in range(X0 // 100, X1 // 100) for j in range(Z0 // 100, Z1 // 100)]
+    inside = shapely.contains_xy(shapely.union_all([shapely.Polygon(b["ring"]) for b in shown]), x - CX, z - CZ)
+    walk = np.isin(c, (2, 6, 7))
+    look = walk | (c == 0)
+    y, kind = np.zeros(h.shape), np.zeros(h.shape, np.uint8)
+    y[look], kind[look] = streets.paved(tiles, x[look], z[look])                # as drawn: landings.py made it level (rule 21), aprons.py ran it on to the walls (rule 20)
+    drawn = kind > 0
+    h = np.where(drawn, y, h)
+    c = np.where(drawn & ~walk & ~inside, kind, c)                              # what lies under a building is no public pavement
     built = shapely.union_all([shapely.Polygon(b["ring"]).buffer(BESIDE, join_style="mitre") for b in shown])
     shapely.prepare(built)
     under = shapely.contains_xy(built, x - CX, z - CZ)
     h = smooth(h, under & ~np.isin(c, (1, 2, 6, 7, 8)))
     away, at = distance_transform_edt(~np.isin(c, (1, 2, 6, 7, 8)), sampling=.5, return_indices=True)
     side, edge = h[at[0], at[1]], away                                          # the nearest pavement or road: its height and how far it is
-    inside = shapely.contains_xy(shapely.union_all([shapely.Polygon(b["ring"]) for b in shown]), x - CX, z - CZ)
     low = side + np.maximum(edge - np.where(inside, 8, 1.5), 0) * 1.5           # behind a front on the pavement the land stays level, then climbs. Nobody sees it
     h = np.where(under & (edge > 0), np.minimum(h, low), h)                     # inside, and its big triangles would otherwise lift a hill through the shops
-    return {"x0": X0 - CX, "z0": Z0 - CZ, "step": .5, "nx": x.shape[1], "nz": x.shape[0], "h": streets.pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": streets.pack(c)}, {"h": h, "c": c, "under": under, "built": built, "side": side, "edge": edge}
+    h = np.where(drawn, y, h)                                                   # but a front that stands back stands on the paving in front of it
+    return {"x0": X0 - CX, "z0": Z0 - CZ, "step": .5, "nx": x.shape[1], "nz": x.shape[0], "h": streets.pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": streets.pack(c),
+            "flights": streets.flights(tiles, CX, CZ) + streets.ledges(tiles, CX, CZ, {"h": h, "built": built}, X0 - CX, Z0 - CZ)}, {"h": h, "c": c, "under": under, "built": built, "side": side, "edge": edge}
 
 
 def surface(land):

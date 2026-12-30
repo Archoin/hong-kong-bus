@@ -7,6 +7,7 @@
      wall      a marked place without width or height
      buried    a window, balcony or anything fixed to a wall with its middle below the ground in front of it
      step      a shop or door whose sill is below the pavement, too high above it, or over a drop of more than a metre
+     steps     a shopfront, door, name board or awning nearer than 0.25 m to a step
      pavement  a wall of the shop floor that stands on a public pavement or road, by the metre
      blank     a stretch of wall in open air, 2.6 m wide and 6 m high or more, without any opening     (only with the settings the map gives)
      heavy     a shop floor with less than 79 % of the floor area above it, unless surveyed columns carry the rest     (the same)
@@ -86,7 +87,7 @@ export function faults(m, site) {
 }
 /** Faults between the building and the ground it stands on. */
 function onGround(m, site, kind, of_, T, add) {
-  const ON_WALL = new Set(["window", "glass wall", "bay window", "balcony", "sash", "air conditioner", "rack", "washing", "rain shelter", "awning", "canopy", "hood", "shop", "door", "name"]);
+  const ON_WALL = new Set(["window", "glass wall", "bay window", "balcony", "sash", "air conditioner", "rack", "washing", "rain shelter", "awning", "canopy", "hood", "shop", "door", "name", "street"]);
   m.parts.forEach((q, i) => {
     if (!ON_WALL.has(kind(i)) || !of_[i].length) return;
     const c = [0, 0, 0], n = [0, 0]; let A = 0;
@@ -98,6 +99,11 @@ function onGround(m, site, kind, of_, T, add) {
     const g = [0.03, 0.25, 0.5, 0.75, 0.97].map(k => site.ground(s.corner[0] + s.right[0] * s.w * k + s.normal[0] * 0.5, s.corner[2] + s.right[2] * s.w * k + s.normal[2] * 0.5)), up = s.corner[1] - Math.max(...g), low = s.corner[1] - Math.min(...g);
     if (up < -0.35) add("step", s.kind + " sunk", s.corner); else if (up > 0.45) add("step", s.kind + " too high", s.corner); else if (low > 1.05) add("step", s.kind + " over a drop", s.corner);
   }
+  // rule 19: nothing of a shop or door comes nearer than 0.25 m to a step, along the wall. Looks at the finished places, with its own measure.
+  for (const s of m.slots) if (["shopfronts", "doors", "shop name", "awnings"].includes(s.kind)) for (let k = -0.25; k <= s.w + 0.25; k += 0.05) {
+    const out = s.kind === "awnings" ? 1.064 : s.kind === "shop name" ? 0.19 : -0.14, at = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15].map(d => [s.corner[0] + s.right[0] * k + s.normal[0] * (d - out), s.corner[2] + s.right[2] * k + s.normal[2] * (d - out)]), i = at.findIndex(p => site.kind(...p) === 1), j = at.findIndex(p => site.flight(...p, [s.right[0], s.right[2]]));
+    if (j >= 0 && (i < 0 || j < i)) { add("steps", s.kind + " over a step", s.corner); break; }
+  }
   if (site.keep.length || m.settings.cover === "stay") return;                                                  // a person looked: this wall does stand there
   let foot = 1e9; for (const t of T) if (kind(t.k) === "shop wall") foot = Math.min(foot, t.a[1], t.a[1] + t.u[1], t.a[1] + t.v[1]);
   for (const t of T) if (kind(t.k) === "shop wall") {
@@ -107,7 +113,7 @@ function onGround(m, site, kind, of_, T, add) {
     for (let k = 1; k <= Math.floor(on * L / n); k++) add("pavement", "wall on it, metres", at);
   }
 }
-const OPEN = new Set(["window", "bay window", "glass wall", "balcony", "louvre", "shop", "name", "door", "sash", "awning", "panel"]), Q = 0.25;
+const OPEN = new Set(["window", "bay window", "glass wall", "balcony", "louvre", "shop", "name", "door", "street", "sash", "awning", "panel"]), Q = 0.25;
 /** What makes a building look broken from the street even when every part is sound: blank columns of wall, and a small base under large floors. */
 export function looks(m, site) {
   const out = [], P = m.P, N = m.N, n = m.n / 3, kind = i => B.KN[m.parts[m.I[i * 3]].k], planes = new Map(), solid = []; let low = 1e9;

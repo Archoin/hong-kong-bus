@@ -14,6 +14,8 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
 | `to_game.py`, `export.mjs` | Puts whole blocks in the game: the levels Near, Mid and Far, and the collision (`assets/city/near/`) |
 | `steps.json` | How far each building in the game stands back from its neighbours, so that blocks made later fit. Written by `to_game.py` |
+| `landings.py` | Rule 21 for the game's own ground files |
+| `aprons.py` | Rule 20 for the game's own ground files |
 | `settle_ground.py` | Rule 18 for the game's own ground files |
 | `check_game.py` | Looks for faults in the finished game files: shops covered by land, walls off the ground, missing collision |
 | `test.mjs` | Builds six blocks, flat and steep, with many settings and looks for faults. Run `make_page.py --test` first |
@@ -23,6 +25,8 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 ## Putting blocks in the game
 
 ```
+.venv-city/bin/python tools/city/constructor/landings.py block_1_3 block_-1_3         # first; again after build_ground.py --force
+.venv-city/bin/python tools/city/constructor/aprons.py block_1_3 block_-1_3           # second. Two runs at once must not share a ground tile
 .venv-city/bin/python tools/city/constructor/to_game.py block_1_3 block_-1_3          # any number of blocks; blocks that touch are made together
 .venv-city/bin/python tools/city/constructor/settle_ground.py block_1_3 block_-1_3    # again after build_ground.py --force or surface_map.py
 godot --headless --path . --import
@@ -66,6 +70,26 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
 18. Under a building the survey only guesses the land, and that guess can come out through a wall. There the land runs smoothly between the places beside the building (`ground` in `make_page.py`).
     Behind a front on the pavement it stays level, so that no hill comes through the shops. Pavements, roads and stairs are never moved. No strip of planting narrower than 3 m is drawn beside a wall.
 
+19. On a stepped pavement the pavement comes first (owner, 2026-12-30). The rules read the flights as the game draws them (`flights` in `streets.py`) and cut the front at the step edges. A shop or
+    door is placed only if it fits: from 0.3 m before it to 0.3 m after it (`CLEAR`), and as far out as its awning reaches, there is no step (`fits`). So the opening, frame, name board and awning all
+    lie inside the landing, and nothing is trimmed afterwards. Any step, however short, ends a landing, and so does a
+    ledge across the pavement: 0.1 m between two pavements, or 0.3 m down to anything else (`ledges` in `streets.py`, read from the drawn tiles). The floor comes from the landing itself, and a long landing gets more, narrower shops until no
+    floor drops more than 0.45 m along its front. The narrowest shop is 1.6 m; a shorter landing takes the stair door or a street window.
+    Beside a flight there are only windows: the usual ones above, and at street height a "street window" (`street`), a marked place for comic windows. Its sill is 0.5 m above the highest step beside
+    it, and a long flight gets several that climb with it. Plain walls (rule 11) stay plain. `test.mjs` reports anything of a shop or door within 0.25 m of a step as `steps`.
+20. Pavements reach the walls (owner, 2026-12-30). The official pavement shapes stop short of many walls, and bumpy survey land showed in between. `aprons.py` paves every gap up to 1.5 m wide between a
+    pavement and a wall in the game's own ground tiles: a landing goes on at its own level, a step in its own line and at its own height, and the land under it is cut away. The new paving ends
+    before a bank or a drop of more than 0.6 m, does not join two pavements further apart than that, and leaves out slots under 1 m between two walls.
+    Run it before `to_game.py` and `settle_ground.py`. Each tile lists the buildings that are done, so a second run changes nothing. The collision keeps the old heights in the gap.
+    The paving also goes on 1.3 m under the building, because a shop floor can stand 0.8 m behind the pavement (rule 9) and a wall 0.27 m behind the outline (rule 15). The rules read the floor from the paving as it is
+    drawn (`ground` in `make_page.py`), at 0.1, 0.35 and 0.6 m from the wall. `ledges` takes the land under a building from the same heights and not from the drawing, because `settle_ground.py` moves that land after the
+    buildings are made: so building again gives the same shops.
+21. Landings are level (owner, 2026-12-30). `landings.py` lays every landing between two flights level at the height of its upper end, and the flight below climbs the rest: the same steps a little higher, or more steps where one
+    would be higher than 0.18 m. New steps take their room from the landing and leave at least 0.9 m. So a landing is never lower than before, and its edge beside a sloping road grows downhill. A piece of ordinary pavement of up to 8 m between
+    two stairs in one line is a landing too; a longer one stays a slope. This covers the pavements with confirmed steps (`tools/source/city/stairs`). Lanes keep their surveyed levels, because there a dip can be real.
+    The half landing below the first flight and above the last keeps its slope, so that it meets the ordinary pavement. Railings follow. The collision keeps the old heights: up to 0.6 m lower than what is drawn.
+    Known fault, older than this rule: several of these pavements lie below the road beside them (`block_1_3 S01a-b` by 0.6 m), where the photos show them above it.
+
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 
 ## References
@@ -96,6 +120,13 @@ LD = Lands Department 3D Visualisation Map, photo sheets saved in `captures/para
 | Plain walls along stairs | Saved Street View photos b13_b33639 and b13_b33643, block_-1_3 | 2025-12 | Tiled walls and louvres beside steps and planting. No shops |
 | Shops on a steep street | Saved Street View photos, Peel Street and Graham Street, block_1_3 | 2024-02 | A shop at nearly every small plot, each with its own level, steps at the doors |
 | Whole blocks | LD photo models of every building of block_-7_-2, block_-1_3 and block_1_3 | - | Which walls have windows, sizes of bases and towers |
+| Shops and steps | [Wa In Fong East](https://commons.wikimedia.org/wiki/File:Wa_In_Fong_East_in_June_2023.jpg), in block_-1_3 | 2023-06-01 | Openings at street height only on the level part; beside the flight a plain wall with windows higher up |
+| | [Second Street at Sheung Fung Lane](https://commons.wikimedia.org/wiki/File:HK_Sai_Ying_Pun_Second_Street_shop_Moonbear_%E5%B8%B8%E8%B1%90%E9%87%8C_Sheung_Fung_Lane_temple_2010.jpg) | 2010-07-25 | The shop front stands on the level street, none beside the flight |
+| | [Pottinger Street](https://commons.wikimedia.org/wiki/File:Pottinger_Street_2017.jpg) | 2017-05-28 | Shops on a stepped slope, each on its own level with a step or two at the door |
+| Paving up to the wall | [Wa In Fong East](https://commons.wikimedia.org/wiki/File:Wa_In_Fong_East_in_June_2023.jpg) | 2023-06-01 | Steps and paving run right up to the left wall; a narrow drain at the right wall, left out here |
+| | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | The steps fill the space between the side walls |
+| Level landing in front of a shop on a slope, steps between landings, edge that grows downhill | [70 Peel Street](https://commons.wikimedia.org/wiki/File:HK_Central_中環_卑利街_70_Peel_Street_Brunch_Club_cafe_Nov-2010.jpg), [62 Peel Street](https://commons.wikimedia.org/wiki/File:HK_Central_中環_卑利街_62_Peel_Street_發利樓_clothing_shop_visitors_Nov-2010.jpg) | 2010-11 | The landing is level along the whole shop, the stone edge is low uphill and high downhill |
+| | Street View of `block_1_3` S01a and S08, saved sheets of `stair_pavements.py photos` | 2024-02 | The same at the long row itself, with a concrete edge |
 | Stair street | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | Buildings face the stairs with walls, gates and railings. No shop seen there |
 | Streets, pavements, stairs, markings | The sources of the game's ground: Highways Department pavement polygons and Lands Department survey ([stage 1](../../../docs/CITY_GROUND_STAGE1.md)), paving ([materials](../../../docs/GROUND_MATERIALS.md)), Transport Department markings ([markings](../../../docs/ROAD_MARKINGS.md)) | see there | Everything on the ground |
 
@@ -103,4 +134,5 @@ Not certain: sizes are read by eye, about 10 cm either way; material sizes follo
 Not certain either: the limits in rule 11 (13 m, 180 m2, 2.5 m) are chosen from two streets, one with walls and one with shops. The steps at the shop doors are not built.
 Departures: about one plot in eight loses more than 30 % of its area to rules 9 and 13; some walls that are blank in reality get small windows; stronger, cleaner colours than the photos; flowers in the racks (asked for by the owner on 2026-12-28); which style a building gets when only the
 map is known (picked by height and size).
+The street window beside the steps is our own idea (owner, 2026-12-30), not seen in the photos. Where each flight and landing lies is a rule of the street builder, not a measurement.
 Lit windows at night are a preview only. Street lamps, signs and neon are not designed here.

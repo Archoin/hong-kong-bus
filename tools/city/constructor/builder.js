@@ -245,10 +245,11 @@ const KINDS = {
   washing: ["Washing", "晾衫", "Clothes on a pole below a window."], pipe: ["Drain pipe", "渠管", "Takes rain and waste water down the wall."], louvre: ["Louvres", "百葉", "Slats in front of plant rooms and car parks."],
   shop: ["Place for a shop", "店面位置", "Marked place. A shop front from the game goes here."], name: ["Place for a shop name", "招牌位置", "Marked place on its board. A name from the game goes here."], door: ["Place for a stair door", "樓梯門位置", "Marked place for the door to the flats."],
   sign: ["Place for a hanging sign", "懸臂招牌位置", "Marked place on two arms over the street."], awning: ["Place for a shop awning", "帆布篷位置", "Marked place for the cloth over a shop."], column: ["Column", "柱", "Holds up the floors over the pavement. Only where the survey shows one."], pier: ["Shop pier", "舖間柱", "The strip of wall between two shops."],
-  "roof house": ["Stair or lift house", "梯屋", "Covers the stairs or the lift machines."], tank: ["Water tank", "水缸", "Holds water for the flats below."], hut: ["Roof hut", "天台屋", "A light hut with a sheet roof."], rail: ["Railing", "欄杆", "Bars or glass at an edge."] };
+  "roof house": ["Stair or lift house", "梯屋", "Covers the stairs or the lift machines."], tank: ["Water tank", "水缸", "Holds water for the flats below."], hut: ["Roof hut", "天台屋", "A light hut with a sheet roof."], rail: ["Railing", "欄杆", "Bars or glass at an edge."],
+  street: ["Place for a street window", "街窗位置", "Marked place beside a flight of steps, where no shop can stand. A comic window from the game goes here."] };
 const KN = Object.keys(KINDS), KI = Object.fromEntries(KN.map((k, i) => [k, i]));
 const M = { paint: 0, mosaic: 1, tile: 2, stone: 3, brick: 4, concrete: 5, metal: 6, glass: 7, bar: 8, louvre: 9, sheet: 10, leaf: 11, cloth: 12, mark: 13, roof: 14, rail: 15 };
-const MARK = { shop: ["#1c86e0", 0, "shopfronts"], name: ["#f08a1d", 1, "shop name"], sign: ["#e667ad", 2, "signs"], door: ["#56a832", 3, "doors"], awning: ["#1aa391", 4, "awnings"] };
+const MARK = { shop: ["#1c86e0", 0, "shopfronts"], name: ["#f08a1d", 1, "shop name"], sign: ["#e667ad", 2, "signs"], door: ["#56a832", 3, "doors"], awning: ["#1aa391", 4, "awnings"], street: ["#efc02e", 5, "street windows"] };
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const tint = (c, k) => c.map(v => clamp(round(v * k), 0, 255));
 
@@ -891,6 +892,19 @@ function build(site, settings) {
   const level = (g, u) => { const v = clamp(u, 0, g.L - 0.001), x = xz(g.st(v, v + 0.001)[0], 0.5); return ground(x[0], x[1]); }, drop = (g, a, b) => { const l = [0, 0.25, 0.5, 0.75, 1].map(q => level(g, a + (b - a) * q)); return max(...l) - min(...l); };
   const steepest = (g, w) => { let d = 0; for (let u = 0; u + w <= g.L + 1e-6; u += 0.5) d = max(d, drop(g, u, u + w)); return d; };
   const houses = g => { const m = xz(g.st(g.L / 2, g.L / 2 + 0.001)[0], 0); return others.filter(o => { const A = abs(area(o.ring)); return A > 25 && A < 160 && ringDist(m, o.ring) < 25 + g.L / 2; }).length; };      // small plots nearby: a street of shop houses
+  /** The flight of steps, or the ledge across the pavement, in front of a front at u, or null. It looks across the first pavement met and at least as far out as an awning reaches; u may lie past the ends of the front. */
+  const stepAt = (g, u) => {
+    if (!site.flight) return null; const v = clamp(u, 0, g.L - 0.001), s = g.st(v, v + 0.001)[0], e = u - v, q = d => { const x = xz(s, d); return [x[0] + s.n[1] * e, x[1] - s.n[0] * e]; }; let end = 2;
+    for (let d = 0.1, met = false; d <= end + 1e-6; d += 0.15) { const x = q(d), f = site.flight(...x, [s.n[1], -s.n[0]]); if (f) return f; const k = site.kind(...x); if (k === 1) return null; if (!met && (k === 2 || k === 6)) { met = true; end = max(d + 0.9, 1.2); } } return null;
+  };
+  const CLEAR = 0.3;                                                               // from the edge of the steps to anything of a shop: opening, frame, name board, awning
+  /** A shop or a door may stand from a to b only if the whole of it, and CLEAR on both sides, has no step in front. */
+  const fits = (g, a, b) => { const l = a - CLEAR + 0.03, n = ceil((b - a + 2 * CLEAR - 0.06) / 0.05); for (let i = 0; i <= n; i++) if (stepAt(g, l + (b - a + 2 * CLEAR - 0.06) * i / n)) return false; return true; };
+  /** What runs along the foot of a front: landings (or plain level pavement), and flights of steps with their rise. Any step, however short, ends a landing. */
+  const beside = g => {
+    const n = max(1, round(g.L / 0.05)), out = []; for (let i = 0; i < n; i++) { const steps = !!stepAt(g, (i + 0.5) * g.L / n), l = out[out.length - 1], b = (i + 1) * g.L / n; if (l && l.steps === steps) l.b = b; else out.push({ steps, a: i * g.L / n, b }); }
+    for (const r of out) if (r.steps) r.rise = drop(g, r.a, r.b); return out;
+  };
   const gr0 = shopV.gr.slice().sort((a, b) => b.L - a.L);
   for (const g of gr0) {
     const holes = [], fill = [], bare = []; let u = 0;
@@ -901,26 +915,53 @@ function build(site, settings) {
     }).length > 2;
     const plain = P.front === "plain" || P.front === "auto" && g.street && (!paved || lean > 2.5 && lean / g.L > 0.13 && g.L > 13 && A0 > 180 && houses(g) < 8);
     if (g.street && !up && !g.arc && g.L > 1.7 && !plain) {
-      const pier = 0.28, wantDoor = doors < ceil(A0 / 260) && g.L > 5.5 ? 1 : 0, dw = 1.05, free = g.L - pier - wantDoor * (dw + pier); let n = max(1, round(free / P.shopW));
-      for (const m = floor(free / NARROW); n < m && steepest(g, free / n - pier) > STEP; n++);                       // on a steep street the shops are narrower, so each has a level floor
-      const w = free / n - pier, order = Array(n).fill("shop"); if (wantDoor) { order.splice(clamp(round(n / 2 + (chance("door") - 0.5) * n), 0, n), 0, "door"); doors++; }
-      let p = pier;
-      for (const [i, kind] of order.entries()) {
-        const k = kind === "door" ? dw : w, a = p, b = p + k; p = b + pier; boundaries.push([g, b + pier / 2]);
-        let gy = -1e9; for (const q of [0, 0.25, 0.5, 0.75, 1]) { const s = g.st(a + (b - a) * q, min(a + (b - a) * q + 0.001, g.L))[0], x = xz(s, 0.35); gy = max(gy, ground(x[0], x[1])); }
-        const H = yG - gy; if (H < 2.75 || k < 0.7 || drop(g, a, b) > STEP || g.room(a, b, gy) < 1.2) { bare.push([a, b]); continue; }
+      const pier = 0.28, runs = beside(g), wantDoor = doors < ceil(A0 / 260) && (g.L > 5.5 || runs.length > 1) ? 1 : 0, dw = 1.05;
+      const place = (kind, a, b, i, edge = 0) => {                                  // edge: how far from its sides the floor is measured, so that a step beside a landing does not count
+        const k = b - a, over = [0, 0.25, 0.5, 0.75, 1].map(q => a + edge + (k - 2 * edge) * q);
+        let gy = -1e9; for (const u of over) { const s = g.st(u, min(u + 0.001, g.L))[0]; for (const d of [0.1, 0.35, 0.6]) gy = max(gy, ground(...xz(s, d))); }
+        if (!fits(g, a, b)) return false;
+        if (edge) { let low = gy; for (const u of over) { const s = g.st(u, min(u + 0.001, g.L))[0]; low = min(low, ground(...xz(s, 0.35))); } for (const u of [a, b]) for (const d of [0.12, 0.35]) { const s = g.st(u, min(u + 0.001, g.L))[0], x = xz(s, d); if (!site.kind(...x)) gy = max(gy, ground(...x)); } if (gy - low > STEP) return false; }      // a strip of bare land between the landing and the wall does count
+        const H = yG - gy; if (H < 2.75 || k < 0.7 || drop(g, a + edge, b - edge) > STEP || g.room(a, b, gy) < 1.2) return false;
         const nameH = kind === "door" ? 0 : clamp((H - 2.2) * 0.55, 0.5, 0.95), t = min(gy + 2.95, yG - 0.18 - nameH - 0.12, yG - 0.4);
         // over the name board: the floors that a slope lays bare, each level with the floors above; or, where no whole floor fits, a low band of windows
-        const m0 = t + 0.12 + nameH + 0.25, fh = P.floorH, rows = []; for (let y = yG - fh; y + P.sill >= m0; y -= fh) rows.unshift([y + P.sill, min(y + P.sill + P.winH, y + fh - 0.28)]);
-        const m1 = min((rows.length ? rows[0][0] - 0.5 : yG - 0.35), m0 + 1.5); if (m1 - m0 > (rows.length ? 1.1 : 0.8)) rows.unshift([m0, m1]);
-        holes.push([a, b, gy - 0.02, t, rows]); fill.push({ kind, a, b, gy, t, nameH, i, rows });
+        const rows = above(t + 0.12 + nameH + 0.25); holes.push([a, b, gy - 0.02, t, rows]); fill.push({ kind, a, b, gy, t, nameH, i, rows }); return true;
+      };
+      const above = m0 => { const fh = P.floorH, rows = []; for (let y = yG - fh; y + P.sill >= m0; y -= fh) rows.unshift([y + P.sill, min(y + P.sill + P.winH, y + fh - 0.28)]); const m1 = min((rows.length ? rows[0][0] - 0.5 : yG - 0.35), m0 + 1.5); if (m1 - m0 > (rows.length ? 1.1 : 0.8)) rows.unshift([m0, m1]); return rows; };
+      if (runs.length === 1 && !runs[0].steps) {                                   // no steps in front: shops side by side
+        const free = g.L - pier - wantDoor * (dw + pier); let n = max(1, round(free / P.shopW));
+        for (const m = floor(free / NARROW); n < m && steepest(g, free / n - pier) > STEP; n++);                       // on a steep street the shops are narrower, so each has a level floor
+        const w = free / n - pier, order = Array(n).fill("shop"); if (wantDoor) { order.splice(clamp(round(n / 2 + (chance("door") - 0.5) * n), 0, n), 0, "door"); doors++; }
+        let p = pier;
+        for (const [i, kind] of order.entries()) { const a = p, b = p + (kind === "door" ? dw : w); p = b + pier; boundaries.push([g, b + pier / 2]); if (!place(kind, a, b, i)) bare.push([a, b]); }
+      }
+      else {                                                                       // steps in the pavement come first: shops and doors only on the landings between them, street windows beside the flights
+        const SMALL = 1.6, inset = (r, e) => { const a = r.a < 0.01 ? pier : r.a + e, b = r.b > g.L - 0.01 ? g.L - pier : r.b - e; return { a, b, w: b - a }; };
+        const bays = runs.map(r => ({ ...r, ...inset(r, r.steps ? pier / 2 : CLEAR), wide: inset(r, pier / 2), end: r.b })), flat = bays.filter(r => !r.steps);      // wide: what a window may use
+        const forDoor = wantDoor && (flat.filter(r => r.w >= 0.95 && r.w < SMALL).sort((x, y) => y.w - x.w)[0] || flat.filter(r => r.w >= SMALL + dw + pier).sort((x, y) => y.w - x.w)[0] || flat.filter(r => r.w >= SMALL).length > 1 && flat.filter(r => r.w >= SMALL).sort((x, y) => x.w - y.w)[0]) || null;
+        let i = 0; const EDGE = 0.2;
+        const street = (a, b) => {                                                 // sill and head level, above the highest step beside it
+          if (b - a < 0.7) return false; const gy = max(...[0, 0.2, 0.4, 0.6, 0.8, 1].map(q => { const u = a + (b - a) * q, s = g.st(u, min(u + 0.001, g.L))[0]; return max(...[0.35, 0.8, 1.2].map(d => ground(...xz(s, d)))); })), y0 = gy + 0.5, t = min(gy + 2.6, yG - 0.4);
+          if (t - y0 < 1 || g.room(a, b, y0) < 0.9) return false; const rows = above(t + 0.4); holes.push([a, b, y0, t, rows]); fill.push({ kind: "street", a, b, gy: y0, t, nameH: 0, i: i++, rows }); return true;
+        };
+        const put_ = (kind, a, b) => { if (place(kind, a, b, i, min(EDGE, (b - a) / 4))) { i++; if (kind === "door") doors++; } else if (!street(a, b)) bare.push([a, b]); };
+        for (const r of bays) {
+          if (r.wide.w < 0.5) continue; if (r.end < g.L - 1) boundaries.push([g, r.end]);
+          if (r.steps) { const n = max(1, ceil((r.w + pier) / 3.4), ceil((r.rise - 0.1) / 0.95)), w = (r.w + pier) / n - pier; if (w < 0.7) { bare.push([r.a, r.b]); continue; } for (let k = 0; k < n; k++) { const a = r.a + k * (w + pier); if (!street(a, a + w)) bare.push([a, a + w]); } }
+          else if (r === forDoor && r.w < SMALL + dw + pier) { const m = (r.a + r.b) / 2, h = min(dw, r.w) / 2; put_("door", m - h, m + h); }
+          else if (r.w >= SMALL) {
+            let a = r.a; if (r === forDoor) { put_("door", a, a + dw); a += dw + pier; }
+            const free = r.b - a + pier; let n = max(1, min(round(free / P.shopW), floor(free / (SMALL + pier)))); for (const m = floor(free / (SMALL + pier)), a0 = a; n < m && Array.from({ length: n }, (_, k) => drop(g, a0 + k * free / n, a0 + (k + 1) * free / n - pier)).some(d => d > 0.45); n++);      // narrow enough that no floor hangs high over its landing
+            const w = free / n - pier; for (let k = 0; k < n; k++, a += w + pier) { if (k) boundaries.push([g, a - pier / 2]); put_("shop", a, a + w); }
+          }
+          else if (!street(r.wide.a, r.wide.b)) bare.push([r.wide.a, r.wide.b]);      // a landing too short for a shop
+        }
       }
     }
     else if (!up && g.L > 1.4) {                                                 // no shops: a plain wall, with one door if the building has none yet
       const w = g.street ? 3.6 : 3, e = g.street ? 0.35 : 0.5, n = max(1, round((g.L - 2 * e) / w)), c = (g.L - 2 * e) / n;
       for (let i = 0; i < n; i++) bare.push([e + i * c, e + (i + 1) * c]);
       if (g.street && plain && !doors) for (const i of bare.map((_, i) => i).sort((a, b) => abs(a - n / 2) - abs(b - n / 2))) {
-        const m = (bare[i][0] + bare[i][1]) / 2, a = m - 0.55, b = m + 0.55, gy = max(...[0, 0.5, 1].map(q => level(g, a + (b - a) * q))); if (c < 1.9 || yG - gy < 2.75 || drop(g, a, b) > 0.6 || g.room(a, b, gy) < 1.2) continue;
+        const m = (bare[i][0] + bare[i][1]) / 2, a = m - 0.55, b = m + 0.55, gy = max(...[0, 0.5, 1].map(q => level(g, a + (b - a) * q))); if (c < 1.9 || yG - gy < 2.75 || drop(g, a, b) > 0.6 || g.room(a, b, gy) < 1.2 || !fits(g, a, b)) continue;      // never beside a flight of steps
         doors++; const t = min(gy + 2.4, yG - 0.3); const rows = []; for (let y = yG - P.floorH; y + 1.15 > t + 0.5; y -= P.floorH) if (g.room(a, b, y) >= 0.9) rows.unshift([y + 1.15, y + 2.1]);      // the floors over the door have their windows too
         holes.push([a, b, gy - 0.02, t, rows]); fill.push({ kind: "door", a, b, gy, t, nameH: 0, i, rows }); bare.splice(i, 1); break;
       }
@@ -949,6 +990,7 @@ function build(site, settings) {
       mb.quad(at(A, -r, s.t), at(B, -r, s.t), at(B, 0, s.t), at(A, 0, s.t), [0, -1, 0], c, M.paint); mb.quad(at(A, 0, y0), at(B, 0, y0), at(B, -r, y0), at(A, -r, y0), [0, 1, 0], c, M.paint);
       jambs(A, B, r, y0, s.t, c);
       slot(s.kind, S, -r, y0, s.t, 0);
+      if (s.kind === "street" && ask(plan(S, 0.02, 0.1), y0 - 0.08, y0, "sill")) { mb.begin("sill", 0); bar(g.st(s.a - 0.05, s.b + 0.05), 0, 0.09, y0 - 0.09, y0 - 0.01, col.trim, M.paint); }
       for (const [j, [p, q]] of s.rows.entries()) pane(S, p, q, 0, 90 + s.i + 40 * j, { g, u0: s.a, wallMat: M.paint, wallCol: col.base });
       if (s.nameH) {
         const T = g.st(s.a + 0.02, s.b - 0.02), y = s.t + 0.12;

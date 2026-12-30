@@ -13,6 +13,9 @@ function sites(data, heights, classes) {
   const cover = (x, z) => { const c = kind(x, z); return c === 2 ? "pavement" : c === 1 || c === 6 || c === 7 ? "road" : null; };      // what may not be built on: upper floors may hang over a pavement, never over a road
   const box = r => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, z] of r) { a = Math.min(a, x); b = Math.min(b, z); c = Math.max(c, x); d = Math.max(d, z); } return [a, b, c, d]; };
   for (const b of all) b.box = box(b.ring);
+  const steps = (G.flights || []).map(f => ({ ...f, box: box(f.ring) }));
+  /** The flight of steps at a point, as the game draws it, or a ledge in the pavement, or null. A ledge that runs along the wall (dir) ends no landing. */
+  const flight = (x, z, dir) => steps.find(f => { if (f.along && dir && Math.abs(f.along[0] * dir[0] + f.along[1] * dir[1]) > 0.7) return false; if (x < f.box[0] || z < f.box[1] || x > f.box[2] || z > f.box[3]) return false; let c = false; for (let i = 0, j = f.ring.length - 1; i < f.ring.length; j = i++) { const a = f.ring[i], b = f.ring[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }) || null;
   /** A tower can stand on the podium of another building: the survey then gives a base well above the street. */
   const stands = b => { if (b.up != null) return b.up; let high = -1e9; b.ring.forEach((p, i) => { const n = b.ring[(i + 1) % b.ring.length]; for (const t of [0, 0.5]) high = Math.max(high, ground(p[0] + (n[0] - p[0]) * t, p[1] + (n[1] - p[1]) * t)); }); return b.ground > high + 3; };
   for (const b of all) b.up = stands(b);
@@ -33,7 +36,7 @@ function sites(data, heights, classes) {
     for (const o of others) if (o.top > top + 3) { o.from = top - 1;      // a taller one that overlaps this building rises out of its roof
       const n = o.ring.length, m = [0, 1].map(k => o.ring.reduce((a, p) => a + p[k], 0) / n); if (mine(m) && o.ring.filter(p => mine([p[0] * 0.9 + m[0] * 0.1, p[1] * 0.9 + m[1] * 0.1])).length > 0.7 * n) o.foot = Math.max(o.foot, top - 1); }
     const stand = !b.own && stands({ ground: b.ground, ring }) ? b.ground : null;
-    return { id: b.id, stand, joint: (b.step || 0) * STEP, ring, height: b.height, base: b.ground, others, ground, street, kind, cover, posts: b.posts || [], keep: b.keep || [] };
+    return { id: b.id, stand, joint: (b.step || 0) * STEP, ring, height: b.height, base: b.ground, others, ground, street, kind, flight, cover, posts: b.posts || [], keep: b.keep || [] };
   }
   for (const b of all) { const s = site(b); b.edges = edges(B.build({ ...s, probe: true }, B.guess(s))); }
   for (const b of all) {
