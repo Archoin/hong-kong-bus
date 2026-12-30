@@ -35,8 +35,10 @@ function sites(data, heights, classes) {
     const stand = !b.own && stands({ ground: b.ground, ring }) ? b.ground : null;
     return { id: b.id, stand, joint: (b.step || 0) * STEP, ring, height: b.height, base: b.ground, others, ground, street, kind, cover, posts: b.posts || [], keep: b.keep || [] };
   }
+  for (const b of all) { const s = site(b); b.edges = edges(B.build({ ...s, probe: true }, B.guess(s))); }
   for (const b of all) {
-    { const s = site(b); b.edges = edges(B.build({ ...s, probe: true }, B.guess(s))); } const by = all.filter(o => o !== b && o.step != null && o.box[0] < b.box[2] + 1.2 && o.box[2] > b.box[0] - 1.2 && o.box[1] < b.box[3] + 1.2 && o.box[3] > b.box[1] - 1.2 && (b.ring.some(p => reach(p, o.ring) < 1.2) || o.ring.some(p => reach(p, b.ring) < 1.2)));
+    if (b.step != null) continue;                                                // given when the block next to it went into the game (steps.json): it stays
+    const by = all.filter(o => o !== b && o.step != null && o.box[0] < b.box[2] + 1.2 && o.box[2] > b.box[0] - 1.2 && o.box[1] < b.box[3] + 1.2 && o.box[3] > b.box[1] - 1.2 && (b.ring.some(p => reach(p, o.ring) < 1.2) || o.ring.some(p => reach(p, b.ring) < 1.2)));
     let k = 0; while (k < 9 && by.some(o => o.step === k || meet(b, k, o))) k++; b.step = k;
   }
   return { site, ground, street };

@@ -12,9 +12,27 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `site.js` | Finds neighbours, ground and streets round an outline |
 | `streets.py` | Brings in the game's own streets and road markings (`assets/city/ground/`). Nothing is modelled here |
 | `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
+| `to_game.py`, `export.mjs` | Puts whole blocks in the game: the levels Near, Mid and Far, and the collision (`assets/city/near/`) |
+| `steps.json` | How far each building in the game stands back from its neighbours, so that blocks made later fit. Written by `to_game.py` |
+| `settle_ground.py` | Rule 18 for the game's own ground files |
+| `check_game.py` | Looks for faults in the finished game files: shops covered by land, walls off the ground, missing collision |
 | `test.mjs` | Builds six blocks, flat and steep, with many settings and looks for faults. Run `make_page.py --test` first |
 
 `make_page.py --block block_-1_3` makes a page for one other block. A page holds a copy of the rules, so make it again after a change to `builder.js`.
+
+## Putting blocks in the game
+
+```
+.venv-city/bin/python tools/city/constructor/to_game.py block_1_3 block_-1_3          # any number of blocks; blocks that touch are made together
+.venv-city/bin/python tools/city/constructor/settle_ground.py block_1_3 block_-1_3    # again after build_ground.py --force or surface_map.py
+godot --headless --path . --import
+godot --headless --path . --script tools/city/write_collision.gd -- block_1_3 block_-1_3
+.venv-city/bin/python tools/city/constructor/check_game.py block_1_3 block_-1_3 --list
+```
+
+Where a block has more than 250,000 triangles, the windows above some height are plain; `to_game.py` prints that height. In `check_game.py`, `covered` and `hanging` are faults;
+`open` also counts floors that hang over, so look at those places. A block that holds a landmark is refused for now, because its model cannot be carried over yet.
+In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -5_-1, -1_3, 1_3. Blocks -7_-2 and -7_-3 wait: their finished shops were fitted to the old walls.
 
 ## Rules that keep a building whole
 
@@ -46,7 +64,7 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 17. The streets are the game's: carriageways, pavements, kerbs, stairs, street walls, railings and markings, tile by tile, with the game's paving. The lake branch has the same files. The rules read
     heights and surfaces every half metre from the records made with those streets, so doors and walls meet the pavement that is drawn. Run `make_page.py` again after `build_ground.py`.
 18. Under a building the survey only guesses the land, and that guess can come out through a wall. There the land runs smoothly between the places beside the building (`ground` in `make_page.py`).
-    Pavements, roads and stairs are never moved. No strip of planting narrower than 3 m is drawn beside a wall.
+    Behind a front on the pavement it stays level, so that no hill comes through the shops. Pavements, roads and stairs are never moved. No strip of planting narrower than 3 m is drawn beside a wall.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 

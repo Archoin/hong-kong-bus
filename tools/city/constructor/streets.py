@@ -48,6 +48,22 @@ def surfaces(path):
             yield g["materials"][q["material"]]["name"], read(q["attributes"]["POSITION"]), read(q["attributes"]["NORMAL"]), read(q["indices"]).ravel()
 
 
+def settle(name, p, n, land, x0, z0):
+    """Under a building the land lies level with the land beside it (ground() in make_page.py). Changes p and n in place, says which corners moved."""
+    if name not in ("survey_ground", "retaining_concrete"):
+        return np.zeros(0, int)
+    u = np.flatnonzero(shapely.contains_xy(land["built"], p[:, 0], p[:, 2]))
+    dot = (p[u, 2] - z0) * 2, (p[u, 0] - x0) * 2
+    look = lambda k, o=1: map_coordinates(land[k], dot, order=o, mode="nearest")
+    old, side, by = p[u, 1].copy(), look("side", 0), look("edge") < .7          # by: beside a pavement, where a skirt runs from its edge down to the old land
+    if name == "survey_ground":
+        p[u, 1] = np.where(by, np.minimum(old, side), look("h"))
+        n[u] = 0, 1, 0
+    else:
+        p[u, 1] = np.where(by, np.minimum(old, side), old)
+    return u
+
+
 def streets(tiles, cx, cz, x0, z0, land):
     """tiles: [(i, j)]. One mesh: positions in whole millimetres, each as the step from the one before, which packs well."""
     colour, P, N, C, X, at, parts = colours(), [], [], [], [], 0, []
@@ -60,16 +76,7 @@ def streets(tiles, cx, cz, x0, z0, land):
             for name, p, n, x in surfaces(f):
                 n = n[:, :3] / np.maximum(np.linalg.norm(n[:, :3], axis=1, keepdims=True), 1e-9)
                 p = p - [cx, 0, cz]
-                if name in ("survey_ground", "retaining_concrete"):             # under a building: level with the land beside it (ground() in make_page.py)
-                    u = np.flatnonzero(shapely.contains_xy(land["built"], p[:, 0], p[:, 2]))
-                    dot = (p[u, 2] - z0) * 2, (p[u, 0] - x0) * 2
-                    look = lambda k, o=1: map_coordinates(land[k], dot, order=o, mode="nearest")
-                    old, side, by = p[u, 1], look("side", 0), look("edge") < .7  # by: beside a pavement, where a skirt runs from its edge down to the old land
-                    if name == "survey_ground":
-                        p[u, 1] = np.where(by, np.where(old > side + .3, side, old), look("h"))
-                        n[u] = 0, 1, 0
-                    else:
-                        p[u, 1] = np.where(by & (old > side + .3), side, old)
+                settle(name, p, n, land, x0, z0)
                 P.append(np.rint(p * 1000).astype("<i4"))
                 N.append(np.rint(n * 127).astype("i1"))
                 C.append(np.tile(np.array([*colour[name], PAGE.get(name, 23)], "u1"), (len(p), 1)))

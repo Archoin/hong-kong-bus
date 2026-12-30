@@ -333,6 +333,8 @@ Owner, 2026-12-27: raise the triangle budget and use LOD meshes. A block with de
 | Mid | 180–420 m | 90,000 | without window bars, pipes and parts too small to see; also casts the shadow of Near |
 | Far | from 420 m, no end | the old limit (1.3 × survey + 150 per building) | the surveyed shell in the wall colours of the detailed building |
 
+Blocks made by the [constructor](../tools/city/constructor/README.md) (ten since 2026-12-30) have the same three levels and limits, written by `to_game.py`; their Far level is the constructor's own simple shape.
+
 Finished shops and signs stay at every level. A "TODO: ..." panel shows only where the game has no shop or door yet.
 
 **Shop storey from templates** (owner decision, 2026-12-28). The survey has sign boxes, brackets and bits of canopy baked into its walls as lumps, so its triangles are never copied. `template_storey` in `fit_parametric.py` reads only the outlines and draws upright extrusions of four kinds: walls and pillars that stand on the ground, overhangs and recesses that the house above shares, and canopies or set-backs at least 2.6 m long. Anything else is not built.

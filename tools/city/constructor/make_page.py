@@ -130,6 +130,9 @@ def ground(shown):
     h = smooth(h, under & ~np.isin(c, (1, 2, 6, 7, 8)))
     away, at = distance_transform_edt(~np.isin(c, (1, 2, 6, 7, 8)), sampling=.5, return_indices=True)
     side, edge = h[at[0], at[1]], away                                          # the nearest pavement or road: its height and how far it is
+    inside = shapely.contains_xy(shapely.union_all([shapely.Polygon(b["ring"]) for b in shown]), x - CX, z - CZ)
+    low = side + np.maximum(edge - np.where(inside, 8, 1.5), 0) * 1.5           # behind a front on the pavement the land stays level, then climbs. Nobody sees it
+    h = np.where(under & (edge > 0), np.minimum(h, low), h)                     # inside, and its big triangles would otherwise lift a hill through the shops
     return {"x0": X0 - CX, "z0": Z0 - CZ, "step": .5, "nx": x.shape[1], "nz": x.shape[0], "h": streets.pack(np.round(np.clip(h, 0, 650) * 100).astype("<u2")), "c": streets.pack(c)}, {"h": h, "c": c, "under": under, "built": built, "side": side, "edge": edge}
 
 

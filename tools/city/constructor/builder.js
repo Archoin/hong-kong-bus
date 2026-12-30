@@ -86,8 +86,9 @@ function guess(site) {
   let s;
   if (H < 9) s = "strip";
   else if (H < 34) s = A > 380 ? pick(["office", "corner"]) : corner ? pick(["corner", "round", "strip"]) : pick(["strip", "strip", "ribs", "pair", "pair", "box"]);
-  else if (H < 62) s = A > 500 ? "estate" : pick(["composite", "composite", "ribs", "dark"]);
-  else s = pick(["bay", "bay", "balcony", "balcony", "dark"]);
+  else if (r("style") > 0.95) s = "dark";                                         // black towers are rare, and two side by side look like a mistake
+  else if (H < 62) s = A > 500 ? "estate" : r("style") > 0.5 && r("style") < 0.75 ? "ribs" : "composite";
+  else s = r("style") < 0.45 ? "bay" : "balcony";
   const p = { ...BASE, ...STYLES[s].p, seed: 1 + floor(r("seed") * 98) };
   if (["strip", "pair", "box", "ribs", "round"].includes(s)) { const c = PALETTES[floor(r("colour") * PALETTES.length)]; p.wall = c[0]; p.accent = c[1]; p.trim = c[2]; if (s === "ribs") { p.wall = "#a9a8a2"; p.trim = "#b5b4ae"; } }
   if (s === "composite") { const c = [["#a98a7c", "#93513f"], ["#d9b77c", "#b06a3c"], ["#9fb3a4", "#4d7a63"], ["#c9b9a4", "#8a5a48"]][floor(r("colour") * 4)]; p.wall = c[0]; p.trim = c[1]; }
@@ -1078,7 +1079,7 @@ function build(site, settings) {
     const S = st2(e, 0.3, 1.1); mb.begin("hut", 0); bar(S, 0, 0.04, yR + 0.02, yR + 1.95, [96, 110, 120], M.bar); if (e.L > 2.5) { mb.begin("hut", 0); bar(st2(e, 1.4, 2.3), 0, 0.03, yR + 1, yR + 1.8, col.glass, M.glass); }
   }
   const N = mb.n, cutTo = (a, w) => a.slice(0, N * w), H = yR + (house ? P.house + 0.14 : P.parapet + 0.08);
-  return { n: N, P: cutTo(mb.P, 3), N: cutTo(mb.N, 4), C: cutTo(mb.C, 4), T: cutTo(mb.T, 2), I: cutTo(mb.I, 1), stand: up, parts: mb.parts, slots: mb.slots, notes, base: gMax, height: H - gMax, roof: yR - gMax, area: A0, ring, walls: (V[1] || V[0]).W.map((e, i) => ({ L: e.L, n: e.n, street: !!flags[i].street, front: !!e.front, room: room(e, 0, e.L, V[0].y1) })), settings: P };
+  return { n: N, P: cutTo(mb.P, 3), N: cutTo(mb.N, 4), C: cutTo(mb.C, 4), T: cutTo(mb.T, 2), I: cutTo(mb.I, 1), stand: up, parts: mb.parts, slots: mb.slots, notes, volumes: V.map(v => ({ kind: v.kind, ring: v.ring, y0: v.y0, y1: v.y1 })), base: gMax, height: H - gMax, roof: yR - gMax, area: A0, ring, walls: (V[1] || V[0]).W.map((e, i) => ({ L: e.L, n: e.n, street: !!flags[i].street, front: !!e.front, room: room(e, 0, e.L, V[0].y1) })), settings: P };
 }
 
 /** The mesh as a binary glTF file, colours at the corners. */
