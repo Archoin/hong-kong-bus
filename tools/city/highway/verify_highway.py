@@ -8,24 +8,17 @@ import sys
 import numpy as np
 
 import fit_highway as F
-from alignment import Axis, at
-from build_highway import Deck
+from alignment import at
+from build_highway import network
 from ground_facts import GroundFacts
 
-spec = json.loads((F.ROOT / "tools/source/city/highways" / (sys.argv[1] + ".json")).read_text())
-for e in spec["edits"]:
-    for d in spec["fit"]["decks"]:
-        if d["id"] in e["decks"]:
-            d.update(e["set"])
-axis, grid = Axis(spec["site"]["axis"]), np.arange(-45, 45, F.GRID)
-T = np.concatenate([(lambda V, t: V[t])(*F.model(*m)) for m in spec["site"]["survey"]])
-mid = axis.frame(axis.length / 2)[0]
-T = T[np.abs(T[:, :, [0, 2]] - mid).max((1, 2)) < axis.length / 2 + 80]
-decks = [Deck(d, GroundFacts(), axis) for d in spec["fit"]["decks"]]
+site = network(GroundFacts())[sys.argv[1]]
+spec, axis, decks, grid = site.spec, site.axis, list(site.decks.values()), np.arange(-45, 45, F.GRID)
+models = [(lambda V, t: V[t])(*F.model(sheet, name)) for sheet, name, *_ in spec["site"]["survey"]]
+raw = F.cuts((axis, [float(s) for s in np.arange(3.3, axis.length - 3, 7.0)], [(t, q[2] if len(q) > 2 else None) for t, q in zip(models, spec["site"]["survey"])], grid))
 err, sections = {"road height": [], "deck edge": [], "underside": [], "parapet top": []}, {}
 for s in np.arange(3.3, axis.length - 3, 7.0):
-    o, f, r = axis.frame(s)
-    lo, hi = F.section(F.cut(T, np.array([o[0], 0, o[1]]), np.array([f[0], 0, f[1]])), o, r, grid)
+    lo, hi = raw[float(s)]
     for D in decks:
         if not D.d["from"] + 1 < s < D.d["to"] - 1:
             continue

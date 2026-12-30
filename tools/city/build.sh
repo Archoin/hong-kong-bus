@@ -22,7 +22,10 @@ blender_bin="${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}"
 "$city_python" tools/city/export_blocks.py
 "$city_python" tools/city/headroom_cuts.py
 "$blender_bin" --background --python-exit-code 1 --python tools/city/build_blocks.py
-"$city_python" tools/city/highway/build_highway.py connaught_road_west --game
+for site in tools/source/city/highways/*.json; do
+	"$city_python" tools/city/highway/build_highway.py "$(basename "$site" .json)" --game
+done
+"$city_python" tools/city/highway/clear_footbridges.py
 "$city_python" tools/city/configure_imports.py
 "$godot_bin" --headless --log-file /tmp/city-import.log --path . --editor --import
 "$godot_bin" --log-file /tmp/city-roads.log --path . --script tools/build_city.gd

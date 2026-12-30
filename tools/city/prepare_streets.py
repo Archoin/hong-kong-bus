@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from shapely import Point, STRtree, Polygon, LineString, box, affinity, prepare
 from shapely.geometry import shape
+from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'captures/street_build'
@@ -254,6 +255,8 @@ for ways,target,boards in [
             continue
         break
 print('Gantry sites:', gantries)
+built = unary_union([Polygon([q[:2] for q in deck]).buffer(0) for f in (ROOT/'assets/city/highways').glob('*.json')
+                     for deck in json.loads(f.read_text())['decks']])      # rebuilt ramps and flyovers: no column stands in one (tools/city/highway/clear_footbridges.py does it for the file in the game)
 for way, path in paths.items():
     bridge = way not in (1047369147,174870805)
     # Emergency access beneath the concourse is kept clear along its centre.
@@ -264,7 +267,7 @@ for way, path in paths.items():
         if not bridge and not vacant(LineString([a,b]).buffer(width/2+.15, cap_style='flat')):
             continue
         walks.append(dict(way=way,a=a,b=b,w=width,bridge=bridge,
-                          support=vacant(Point(a).buffer(.85))))
+                          support=vacant(Point(a).buffer(.85)) and not built.intersects(Point(a).buffer(.85))))
 # Railing lines follow the surveyed map coastline with breaks for boarding aprons.
 rails = []
 trees = []

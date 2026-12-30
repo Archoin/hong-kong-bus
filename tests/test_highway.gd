@@ -1,6 +1,7 @@
 extends SceneTree
 # The real bus, with its own physics, climbs every ramp of the rebuilt elevated roads (assets/city/highways/) and drives on
-# to where the rebuilt road stops. It must stay on the deck, meet no step or wall on the way, and be held at the open end.
+# to the street at the other end, or onto a stretch that another drive covers. It must stay on the deck and meet no step or
+# wall on the way. Where a rebuilt road stops in the air ("ends": "open") the bus must be held there.
 # Run with --fixed-fps 60 (tests/run_checks.sh).
 const Bus := preload("res://scripts/bus.gd")
 const DIR := "res://assets/city/highways"
@@ -67,11 +68,12 @@ func run():
 			check(slowest > 6.0,"%s: nothing on the way slows the bus (down to %.1f m/s)"%[name,slowest])
 			check(off < .3,"%s: the bus rides on the road (%.2f m off)"%[name,off])
 			var last := path[-1]
-			var ahead := (path[-1]-path[-2]).normalized()
-			for i in 240:
-				_steer(bus,ahead)
-				await physics_frame
-			check(bus.global_position.y > last.y-1.0 and bus.global_position.distance_to(last) < 12.0,"%s: the bus is held where the rebuilt road stops (at %s)"%[name,bus.global_position.snapped(Vector3(.1,.1,.1))])
+			if climb.ends == "open":
+				var ahead := (path[-1]-path[-2]).normalized()
+				for i in 240:
+					_steer(bus,ahead)
+					await physics_frame
+				check(bus.global_position.y > last.y-1.0 and bus.global_position.distance_to(last) < 12.0,"%s: the bus is held where the rebuilt road stops (at %s)"%[name,bus.global_position.snapped(Vector3(.1,.1,.1))])
 			print("  %s: %.1f m up, slowest %.1f m/s, at most %.2f m off the planned height"%[name,last.y-path[0].y,slowest,off])
 	check(climbs > 0,"there is a ramp to drive")
 	print("HIGHWAY_TESTS: %d checks, %d failures; %d ramps, %.1f km"%[checks,failures,climbs,km])
