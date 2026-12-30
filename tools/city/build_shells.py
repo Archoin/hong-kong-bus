@@ -71,7 +71,8 @@ MATERIALS = {m["name"]: m["id"] for m in json.loads((ROOT / "assets/city/wall_ma
 CURTAINS = {w["name"]: w for w in json.loads((ROOT / "assets/city/curtain_walls.json").read_text())["walls"]}
 # "TODO: ..." panels: number (the words are in assets/shaders/shell_todo.gdshader) and colour.
 MARKS = {"ads": (0, "#e8c23a"), "shopfronts": (1, "#4a90d9"), "shop name": (2, "#e8823a"), "signs": (3, "#e06aa8"),
-         "doors": (4, "#6db35f"), "garage": (5, "#a08be0"), "awnings": (6, "#3db5ab"), "building name": (7, "#e6e2d6")}
+         "doors": (4, "#6db35f"), "garage": (5, "#a08be0"), "awnings": (6, "#3db5ab"), "building name": (7, "#e6e2d6"),
+         "street window": (8, "#efc02e")}
 STEP_ID = 32.0       # UV2 carries the wall material (x) and the window look (y) as this times their number, on top of the cell's size; no cell is that large, m
 assert len({v["id"] for v in LOOKS.values()}) == len(LOOKS) and all(0 < v["id"] < 48 for v in LOOKS.values())       # LOOKS in shell_facade.gdshader
 assert len(set(MATERIALS.values())) == len(MATERIALS) and all(0 <= i < 32 for i in MATERIALS.values())                # MATERIALS there

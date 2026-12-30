@@ -130,8 +130,8 @@
     103.43299102783203,
     550
    ],
-   "bytes": 2586872,
-   "triangles": 29779,
+   "bytes": 2588188,
+   "triangles": 29798,
    "buildings": 34,
    "manifest": "res://assets/city/frontage/block_-1_5_shells.json",
    "sockets": "res://assets/city/frontage/block_-1_5_sockets.json",
@@ -376,6 +376,21 @@
    "manifest": "res://assets/city/frontage/block_-3_2_shells.json",
    "sockets": "res://assets/city/frontage/block_-3_2_sockets.json",
    "collision": "res://assets/city/blocks/block_-3_2_collision.json"
+  },
+  {
+   "name": "block_-3_4",
+   "path": "res://assets/city/blocks/block_-3_4.glb",
+   "center": [
+    -250,
+    115.91824340820312,
+    450
+   ],
+   "bytes": 1937872,
+   "triangles": 18059,
+   "buildings": 7,
+   "manifest": "res://assets/city/frontage/block_-3_4_shells.json",
+   "sockets": "res://assets/city/frontage/block_-3_4_sockets.json",
+   "collision": "res://assets/city/blocks/block_-3_4_collision.json"
   },
   {
    "name": "block_-3_5",
@@ -727,6 +742,21 @@
    "collision": "res://assets/city/blocks/block_0_-2_collision.json"
   },
   {
+   "name": "block_0_-3",
+   "path": "res://assets/city/blocks/block_0_-3.glb",
+   "center": [
+    50,
+    4.1752519607543945,
+    -250
+   ],
+   "bytes": 2520100,
+   "triangles": 24168,
+   "buildings": 2,
+   "manifest": "res://assets/city/frontage/block_0_-3_shells.json",
+   "sockets": "res://assets/city/frontage/block_0_-3_sockets.json",
+   "collision": "res://assets/city/blocks/block_0_-3_collision.json"
+  },
+  {
    "name": "block_0_-4",
    "path": "res://assets/city/blocks/block_0_-4.glb",
    "center": [
@@ -1042,6 +1072,21 @@
    "collision": "res://assets/city/blocks/block_14_5_collision.json"
   },
   {
+   "name": "block_14_7",
+   "path": "res://assets/city/blocks/block_14_7.glb",
+   "center": [
+    1450,
+    5.672994613647461,
+    750
+   ],
+   "bytes": 577672,
+   "triangles": 5400,
+   "buildings": 4,
+   "manifest": "res://assets/city/frontage/block_14_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_14_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_14_7_collision.json"
+  },
+  {
    "name": "block_14_8",
    "path": "res://assets/city/blocks/block_14_8.glb",
    "center": [
@@ -1055,6 +1100,21 @@
    "manifest": "res://assets/city/frontage/block_14_8_shells.json",
    "sockets": "res://assets/city/frontage/block_14_8_sockets.json",
    "collision": "res://assets/city/blocks/block_14_8_collision.json"
+  },
+  {
+   "name": "block_14_9",
+   "path": "res://assets/city/blocks/block_14_9.glb",
+   "center": [
+    1450,
+    21.040821075439453,
+    950
+   ],
+   "bytes": 625224,
+   "triangles": 6849,
+   "buildings": 1,
+   "manifest": "res://assets/city/frontage/block_14_9_shells.json",
+   "sockets": "res://assets/city/frontage/block_14_9_sockets.json",
+   "collision": "res://assets/city/blocks/block_14_9_collision.json"
   },
   {
    "name": "block_15_5",
@@ -1175,6 +1235,21 @@
    "manifest": "res://assets/city/frontage/block_17_9_shells.json",
    "sockets": "res://assets/city/frontage/block_17_9_sockets.json",
    "collision": "res://assets/city/blocks/block_17_9_collision.json"
+  },
+  {
+   "name": "block_18_10",
+   "path": "res://assets/city/blocks/block_18_10.glb",
+   "center": [
+    1850,
+    5.676587104797363,
+    1050
+   ],
+   "bytes": 579412,
+   "triangles": 6526,
+   "buildings": 20,
+   "manifest": "res://assets/city/frontage/block_18_10_shells.json",
+   "sockets": "res://assets/city/frontage/block_18_10_sockets.json",
+   "collision": "res://assets/city/blocks/block_18_10_collision.json"
   },
   {
    "name": "block_18_6",
@@ -1355,6 +1430,21 @@
    "manifest": "res://assets/city/frontage/block_1_4_shells.json",
    "sockets": "res://assets/city/frontage/block_1_4_sockets.json",
    "collision": "res://assets/city/blocks/block_1_4_collision.json"
+  },
+  {
+   "name": "block_1_7",
+   "path": "res://assets/city/blocks/block_1_7.glb",
+   "center": [
+    150,
+    107.52215576171875,
+    750
+   ],
+   "bytes": 2523732,
+   "triangles": 25498,
+   "buildings": 12,
+   "manifest": "res://assets/city/frontage/block_1_7_shells.json",
+   "sockets": "res://assets/city/frontage/block_1_7_sockets.json",
+   "collision": "res://assets/city/blocks/block_1_7_collision.json"
   },
   {
    "name": "block_20_6",

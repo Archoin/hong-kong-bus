@@ -31,8 +31,8 @@ const int FONT[161] = {
 	0,0,0,0,0,0,0            // space
 };
 const int HEAD[5] = {0,1,2,1,3};
-const int LENGTH[8] = {3, 10, 9, 5, 5, 6, 7, 13};
-const int WORDS[104] = {
+const int LENGTH[9] = {3, 10, 9, 5, 5, 6, 7, 13, 13};
+const int WORDS[117] = {
 	4,5,6,22,22,22,22,22,22,22,22,22,22,          // ads
 	6,7,8,9,10,11,8,12,13,6,22,22,22,             // shopfronts
 	6,7,8,9,22,12,4,14,15,22,22,22,22,            // shop name
@@ -40,7 +40,8 @@ const int WORDS[104] = {
 	5,8,8,11,6,22,22,22,22,22,22,22,22,           // doors
 	17,4,11,4,17,15,22,22,22,22,22,22,22,         // garage
 	4,18,12,16,12,17,6,22,22,22,22,22,22,         // awnings
-	19,20,16,21,5,16,12,17,22,12,4,14,15          // building name
+	19,20,16,21,5,16,12,17,22,12,4,14,15,         // building name
+	6,13,11,15,15,13,22,18,16,12,5,8,18           // street window
 };
 
 // The size of a dot if the words stand in one line, or in two.
@@ -82,7 +83,7 @@ float words(vec2 m, vec2 size, int kind) {
 
 void fragment() {
 	if (!show) discard;
-	int kind = clamp(int(floor((UV2.x + 0.001) / 32.0)), 0, 7);
+	int kind = clamp(int(floor((UV2.x + 0.001) / 32.0)), 0, 8);
 	vec2 size = vec2(UV2.x - 32.0 * float(kind), UV2.y);
 	vec2 edge = min(UV, size - UV);
 	float frame = step(min(edge.x, edge.y), clamp(0.05 * min(size.x, size.y), 0.03, 0.12));

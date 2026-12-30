@@ -19,6 +19,7 @@ The player sits in a bus: eye 2.5 m up, walls 5 to 60 m away, about 1100 pixels 
  6 crumpled   m2 of leaning, uneven or shard-like wall and roof
  7 pavement   m2 of mapped street blocked below head height where the survey leaves it open
  8 shape      section against the survey, metre by metre, and the height
+10 support    a building that begins in the air with nothing below it in the game, neighbours included (--support: the whole game in a minute)
  9 shops      shop fronts with a wall standing out beside or before them (blocks with a frontage record only; loose arcade columns are fine),
               off the ground, with something hanging in front, on an uneven wall, with a name board half covered, or missing (shop_faults)
 """
@@ -740,6 +741,8 @@ def judge(b):
     s_n /= np.linalg.norm(s_n, axis=1)[:, None]
     flat_b, flat_s = pn[:, 1] > 0.5, s_n[s_t][:, 1] > 0.5
     top, s_top = _top(p[flat_b, 1], pa[flat_b]), _top(s_p[flat_s, 1], s_a[flat_s])       # the highest square metre one could stand on, so no aerial counts
+    if not np.isfinite(s_top):                                                 # a survey model without a square metre of flat roof
+        s_top = float(sv[..., 1].max())
     raw["top_difference_m"] = float(top - s_top) if np.isfinite(top + s_top) else 0.0
     if sv[..., 1].min() < ghigh + 2.5:
         raw["sunk_m"] = float(max(0.0, min(-raw["top_difference_m"], glow - q[:, 1].min() - 1.5)))      # foundations go 0.5 to 1 m down
@@ -1170,10 +1173,11 @@ def frames(block):
     shops: the frontage record's shops in the same frame, [(left, right, foot, id)]; gates: its stair and lobby doors.
     marks: what tools/source/city/marks/<block>.json says is on the front, [(kind, left, right, bottom, top)] in metres from o."""
     d, src = B.ROOT / "assets/city/frontage", B.ROOT / f"tools/source/city/marks/{block}.json"
-    if not (d / f"{block}_frontage.json").exists() or not (d / f"{block}_sockets.json").exists():
+    if not (d / f"{block}_sockets.json").exists() or not (src.exists() or (d / f"{block}_frontage.json").exists()):
         return []
     marks = json.loads(src.read_text())["sides"] if src.exists() else {}
-    bays, out = json.loads((d / f"{block}_frontage.json").read_text())["bays"], []
+    record = d / f"{block}_frontage.json"                                     # a block without finished shops has only the marks, with its hanging signs
+    bays, out = json.loads(record.read_text())["bays"] if record.exists() else [], []
     for s in json.loads((d / f"{block}_sockets.json").read_text())["sockets"]:
         mine = [b for b in bays if b["side"] == s["socket_id"]]
         o, a, n = (np.array(s[k], float) for k in ("origin", "axis", "normal"))
@@ -1182,6 +1186,7 @@ def frames(block):
         turned = a @ right < 0                                                # the side is measured from its other end
         side = marks.get(s["socket_id"], {"marks": [], "pavement": 0})
         blades = [(*((w - q["u"][1], w - q["u"][0]) if turned else q["u"]), *q["v"], *q["w"]) for b in mine for q in b.get("survey", []) if q["kind"] == "blade" and not q.get("owner")]      # a shop's own signs are build_frontage.py's
+        blades += [tuple(q) for q in side.get("hanging", [])]
         shops, gates = ([(*((w - b["to"], w - b["from"]) if turned else (b["from"], b["to"])), b["ground"] - o[1], b["id"]) for b in mine if b["kind"] in kinds] for kinds in (("shop",), ("stair", "lobby")))
         out.append({"id": s["socket_id"], "shops": shops, "gates": gates, "building": s["building"], "o": o + a * w if turned else o, "right": right, "n": n, "w": w, "blades": sorted(blades),
                     "marks": [(m["kind"], max(m["box"][0], 0.0), min(m["box"][1], w), m["box"][2] - side["pavement"], m["box"][3] - side["pavement"]) for m in side["marks"]]})
@@ -1428,6 +1433,153 @@ def _blank(p, pn, pa, pb, mat, F, b, ground):
                 faces.append(np.repeat(n[None], len(X), 0))
     return bad, wall, np.concatenate(pts) if pts else np.zeros((0, 3)), np.concatenate(faces) if faces else np.zeros((0, 3))
 
+# ------------------------------------------------------------------ 10 support: what stands under it in the game
+
+DROP = 4.0           # m of air under a building before it counts: a covered pavement is 3 to 4 m high
+CARRIED = 0.6        # share of a building's section that may have air below; more and it does not stand, however well it matches the survey
+LEAST = 60.0         # m2 of underside with air below it; smaller is a balcony or a canopy
+
+
+LEFT_OUT = set()                                            # blocks the self-test takes away
+
+
+def in_game(block):
+    """The building files the game shows for a block: the detailed one if there is one, else the shell."""
+    if block in LEFT_OUT:
+        return None
+    near = B.ROOT / f"assets/city/near/{block}.glb"
+    shell = B.OUT / f"{block}.glb"
+    return near if near.exists() else shell if shell.exists() else None
+
+
+def _section(T, y):
+    """m2 inside the walls at height y (their outward sides are known, so no outline has to be put together)."""
+    e, n = cut(T, y)
+    if not len(e):
+        return 0.0
+    mid = e.mean(1) - e.mean((0, 1))
+    return abs(float(0.5 * (mid * n).sum(1) @ np.linalg.norm(e[:, 1] - e[:, 0], axis=1)))
+
+
+def _inside(walls, y, P):
+    """Which points lie inside any building at height y: walls crossed on the way east, outward ones less inward ones."""
+    e, n = cut(walls, y)
+    turn = np.zeros(len(P))
+    order = np.argsort(P[:, 1])
+    z = P[order, 1]
+    a, b = np.searchsorted(z, e[..., 1].min(1), "right"), np.searchsorted(z, e[..., 1].max(1), "right")
+    for s, (i, j) in enumerate(zip(a, b)):
+        if i < j:
+            (x0, z0), (x1, z1) = e[s]
+            q = order[i:j]
+            x = x0 + (P[q, 1] - z0) * (x1 - x0) / (z1 - z0)
+            turn[q] += (x > P[q, 0]) * np.sign(n[s, 0])
+    return turn > 0.5
+
+
+def on_nothing(block, M=None, own=None, gf=None):
+    """[(building, m2 of its section, share of it that nothing carries, m of air, height above the ground, whether the whole building begins there)].
+    The last one is a building that floats. Without it something is only raised: a tower on columns or a core, a deck, a roof frame.
+
+    Compared with everything the game holds in this block and the eight round it, not with the survey: a tower whose podium is a separate
+    model matches the survey perfectly and still hangs in the air when that podium is not in the game (Shun Tak Centre, 2026-12-28)."""
+    man = B.placements.manifest(block)
+    rows = [{"id": r["id"], "fp": shape(r["footprint_geometry"]).buffer(0)} for r in man["buildings"]]
+    if M is None:
+        M = read(in_game(block), man["center"])
+    if own is None:
+        own = owners(M, rows, [B.load(r)[0] for r in man["buildings"]])
+    gf = gf or GroundFacts()
+    under = np.where(M.n[:, 1] < -0.7)[0]
+    P, of, share = points_on(M.T[under], 1.0) if len(under) else (np.zeros((0, 3)), np.zeros(0, int), np.zeros(0))
+    own_p = own[under][of]
+    begins = np.zeros(len(P), bool)
+    # A survey model can be open at the bottom, with no underside to look at: take the plan where the building begins.
+    for w in np.unique(own):
+        T = M.T[own == w]
+        lo, hi = T.min((0, 1)), T.max((0, 1))
+        y0 = next((y for y in np.arange(lo[1], hi[1], 1.0) if _section(T, y + 0.5) > LEAST), None)
+        g = gf.height([(lo[0] + hi[0]) / 2], [(lo[2] + hi[2]) / 2])[0]
+        if y0 is None or (np.isfinite(g) and y0 < g + DROP):
+            continue
+        x, z = np.meshgrid(np.arange(lo[0] + 0.5, hi[0]), np.arange(lo[2] + 0.5, hi[2]))
+        q = np.c_[x.ravel(), np.full(x.size, y0), z.ravel()]
+        q = q[_inside(T, y0 + 0.5, q[:, [0, 2]])]
+        P, share, own_p, begins = np.r_[P, q], np.r_[share, np.ones(len(q))], np.r_[own_p, np.full(len(q), w)], np.r_[begins, np.ones(len(q), bool)]
+    if not len(P):
+        return []
+    land = np.asarray(gf.height(P[:, 0], P[:, 2]), float)
+    air = P[:, 1] - np.where(np.isfinite(land), land, P[:, 1])
+    high = air > DROP
+    P, share, own_p, air, begins = P[high], share[high], own_p[high], air[high], begins[high]
+    if not len(P):
+        return []
+    # Tops of everything in the game round here, in cells of 1 m.
+    _, i, j = block.split("_")
+    tops, walls = [], []
+    lo, hi = P[:, [0, 2]].min(0) - 2, P[:, [0, 2]].max(0) + 2
+    for a in (-1, 0, 1):
+        for b in (-1, 0, 1):
+            name = f"block_{int(i) + a}_{int(j) + b}"
+            f = in_game(name)
+            if f is None:
+                continue
+            Q = M if name == block else read(f, B.placements.manifest(name)["center"])
+            box = Q.T[:, :, [0, 2]]
+            k = (np.abs(Q.n[:, 1]) > 0.3) & (box.max(1) > lo).all(1) & (box.min(1) < hi).all(1)
+            if k.any():
+                tops.append(points_on(Q.T[k], 0.7)[0])
+            k = (np.abs(Q.n[:, 1]) < 0.7) & (box[..., 1].max(1) > lo[1]) & (box[..., 1].min(1) < hi[1]) & (box[..., 0].max(1) > lo[0])
+            walls.append(Q.T[k])
+    tops, walls = np.concatenate(tops), np.concatenate(walls)
+    tops = tops[((tops[:, [0, 2]] > lo) & (tops[:, [0, 2]] < hi)).all(1)]
+    wide = int(hi[1] - lo[1]) + 2
+    cell = lambda X: (np.floor(X[:, 0] - lo[0]).astype(int) * wide + np.floor(X[:, 2] - lo[1]).astype(int))
+    c = cell(tops)
+    order = np.lexsort((tops[:, 1], c))
+    key = c[order] * 1e4 + tops[order, 1]
+    at = np.searchsorted(key, cell(P) * 1e4 + P[:, 1] - 0.3) - 1                      # the highest thing under this point
+    hit = (at >= 0) & (c[order][at.clip(0)] == cell(P))
+    gap = np.where(hit, np.minimum(P[:, 1] - tops[order, 1][at.clip(0)], air), air)
+    out = []
+    for w in np.unique(own_p):
+        k = own_p == w
+        level = np.round(P[k, 1])
+        for y in np.unique(level):
+            q = np.abs(P[k, 1] - y) <= 0.75
+            loose_ = float(share[k][q & (gap[k] > DROP)].sum())
+            if loose_ < LEAST:
+                continue
+            area = _section(M.T[own == w], y + 1.3)
+            if area <= LEAST or loose_ <= CARRIED * area:
+                continue
+            g = np.where(q & (gap[k] > DROP))[0]
+            free = np.zeros(len(g), bool)
+            for d in (0.6, 2.0, DROP - 0.5):                                          # open somewhere in the 4 m below: nobody's walls go on there
+                free |= ~_inside(walls, y - d, P[k][g][:, [0, 2]])
+            part = min(1.0, float(share[k][g][free].sum()) / area)
+            if part > CARRIED:
+                g = g[free]
+                out.append((rows[w]["id"], round(area), round(part, 2), round(float(np.median(gap[k][g])), 1), round(float(np.median(air[k][g])), 1), bool(part > 0.9 and begins[k][g].any())))
+    best = {}
+    for r in out:
+        if r[0] not in best or r[1] > best[r[0]][1]:
+            best[r[0]] = r
+    return list(best.values())
+
+
+def _support(block):
+    return block, on_nothing(block)
+
+
+def whole_city(jobs):
+    """Every block of the game: buildings that stand on nothing. Under a minute."""
+    names = sorted(set(re.findall(r"assets/city/blocks/(block_-?\d+_-?\d+)\.glb", (B.ROOT / "scenes/city/district_blocks.tscn").read_text())))
+    with multiprocessing.Pool(jobs) as pool:
+        return names, {b: r for b, r in pool.imap_unordered(_support, names) if r}
+
+
+
 
 # ------------------------------------------------------------------ the score
 
@@ -1445,6 +1597,8 @@ def verdict(r):
         why.append(f"{m['hole_m2']:.1f} m2 of the inside is in sight")
     if m["floating_m2"] > max(6.0, 0.02 * m["visible_m2"]):                 # a whole awning or balcony; on a large tower 2 % of what is seen
         why.append(f"{m['floating_m2']:.1f} m2 hang in the air")
+    if m.get("on_nothing_m2"):                                              # owner, 2026-12-28
+        why.append(f"the whole building hangs {m['on_nothing_gap_m']:.0f} m in the air: what carries it is not in the game")
     if m["hanging_m"] > 8:
         why.append(f"{m['hanging_m']:.0f} m of wall end above the ground")
     if m["sunk_m"] > 2:
@@ -1488,7 +1642,8 @@ def evaluate(M, rows, S, beside, gf, street, holes, jobs=6):
     for r in rows:
         ring = np.array(shapely.segmentize(r["fp"].buffer(0.5).convex_hull.exterior, 3).coords)
         g = np.asarray(gf.height(ring[:, 0], ring[:, 1]), float)
-        r["ground"] = (float(np.nanmin(g)), float(np.nanmax(g))) if np.isfinite(g).any() else (float(S[rows.index(r)][..., 1].min()),) * 2
+        g = g[np.isfinite(g)]
+        r["ground"] = (float(g.min()), float(g.max())) if len(g) else (float(S[rows.index(r)][..., 1].min()),) * 2
     shift = block_shift(M, S)
     own = owners(M, rows, S, shift)
     X = np.concatenate([s for _, s in beside]) if beside else np.zeros((0, 3, 3))
@@ -1563,6 +1718,8 @@ def score(block, glb_path=None, jobs=6):
     street = shapely.set_precision(street.buffer(-B.ground_floors.TOLERANCE), 0.001)
     shapely.prepare(street)
     out, shift = evaluate(M, rows, S, beside, gf, street, watertight.holes(block, M.T, gf), jobs)
+    air = {i: (m2, gap) for i, m2, _, gap, _, floats in on_nothing(block, M, gf=gf) if floats}
+    out = [r if r["missing"] or r["id"] not in air else verdict({**r, "raw": {**r["raw"], "on_nothing_m2": air[r["id"]][0], "on_nothing_gap_m": air[r["id"]][1]}}) for r in out]
     other = not_buildings()
     left_out, out = [r["id"] for r in out if r["id"] in other], [r for r in out if r["id"] not in other]
     w = np.array([r["raw"].get("visible_m2", r["footprint_m2"]) for r in out])
@@ -1611,9 +1768,20 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--storeys", metavar="ID", help="also print this building's section against the survey, metre by metre")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--support", action="store_true", help="the whole game: buildings that stand on nothing")
     a = ap.parse_args()
     if a.selftest:
         return selftest(min(a.jobs, 6))
+    if a.support:
+        names, bad = whole_city(a.jobs)
+        rows = [(b, *r) for b in sorted(bad) for r in bad[b]]
+        for floats, word in ((True, "FLOATS"), (False, "raised")):
+            for b, i, m2, part, gap, high, f in rows:
+                if f == floats:
+                    print(f"{word} {b} {i}: {part:.0%} of {m2} m2 has nothing below it: {gap} m of air, {high} m above the ground")
+        n = sum(r[-1] for r in rows)
+        print(f"SUPPORT: {len(names)} blocks, {n} buildings float, {len(rows) - n} are raised on columns or a podium")
+        return 1 if n else 0
     if not a.block:
         ap.error("name a block")
     res = score(a.block, Path(a.dir) / f"{a.block}.glb" if a.dir else None, min(a.jobs, 6))
@@ -1886,6 +2054,12 @@ def selftest(jobs=6):
                               ("piers and niches behind a shop front", level(niche, wall=False), {"rough"}), ("a name board half covered", level(board), {"bare"}),
                               ("a covered name board", level(board, boards=[("shop name", 1.9, 7.1, 2.8, 4)]), set()), ("a missing shop", level(shops=()), {"missing"})):
         say(got == wanted, f"{text}: {', '.join(got) or 'no fault'}")
+    tower = "B336071657401063C0"                            # Shun Tak Centre stands on a podium that belongs to the next block
+    floats = lambda: tower in {i for i, *_, f in on_nothing("block_-1_-3") if f}
+    with_podium = floats()
+    LEFT_OUT.add("block_0_-3")
+    say(not with_podium and floats(), "a tower whose podium is taken out of the game floats, with the podium it does not")
+    LEFT_OUT.clear()
     say(combine(100, 100, True) == 50 and combine(90, 60, False) == 78, "a broken building cannot pass")
     print("self-test " + ("passed" if not wrong else f"FAILED: {wrong}"))
     return int(wrong > 0)

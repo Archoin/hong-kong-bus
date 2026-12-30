@@ -20,6 +20,7 @@ import build_frontage as F  # noqa: E402
 import build_near as N  # noqa: E402
 import free_space as S  # noqa: E402
 import integrity  # noqa: E402
+from ground_facts import GroundFacts  # noqa: E402
 
 ROOT = S.ROOT
 HIDDEN = 0.1                                       # of its face
@@ -59,12 +60,13 @@ def walls(path):
 
 def things(block, frontage, near):
     """Every separate piece: [{kind, owner, T, right, n, faces: [(corner, right, n, w, h)]}], in the block's frame."""
-    man = json.loads((frontage / f"{block}_frontage.json").read_text())
+    record = frontage / f"{block}_frontage.json"            # a block without finished shops has only its panels
+    man = json.loads(record.read_text()) if record.exists() else {"center": N.B.placements.manifest(block)["center"], "bays": []}
     centre = np.array(man["center"], float)
     socks = {s["socket_id"]: s for s in json.loads((F.FRONT / f"{block}_sockets.json").read_text())["sockets"]}
     out = []
     bay = {n: (b, k) for b in man["bays"] for k, n in b["nodes"].items()}
-    for path in ("shops", "signs"):
+    for path in ("shops", "signs") if record.exists() else ():
         for p in F.read_glb(frontage / f"{block}_{path}.glb"):
             b, k = bay[p["node"]]
             s = socks[b["side"]]
@@ -122,6 +124,16 @@ def faces(t):
     return out
 
 
+def standing(t, centre, gf):
+    """The height a front stands at: its foot, or the pavement at the upper end where the street climbs along it (the foot runs into the paving there)."""
+    m = t["T"].reshape(-1, 3)
+    u = m @ t["right"]
+    e = np.array([m[u.argmin()] + t["right"] * np.ptp(u) * k + t["n"] * 0.4 for k in np.linspace(0, 1, 9)]) + centre
+    h = np.asarray(gf.height(e[:, 0], e[:, 2]), float) - centre[1]
+    foot = float(m[:, 1].min())
+    return max([foot, *(x for x in h if np.isfinite(x) and foot < x < foot + 0.25 * np.ptp(u) + 0.3)])           # no street is steeper than 1 in 4
+
+
 def check(block, frontage=F.FRONT, near=None):
     near = near or ROOT / f"assets/city/near/{block}.glb"
     L, centre = things(block, frontage, near)
@@ -132,13 +144,13 @@ def check(block, frontage=F.FRONT, near=None):
     tags = np.concatenate([np.full(len(x), k - 2) for k, x in enumerate(T)])       # -2: this block, -1: next block, 0...: the things
     sp = S.Space(np.concatenate(T), tags)
     name = lambda g: "building" if g == -2 else "next block" if g == -1 else f"{L[g]['kind']} {L[g]['owner']}"
-    out = []
+    out, gf = [], GroundFacts()
     for i, t in enumerate(L):
         if t["kind"] == "bracket":                                               # it joins a sign and its wall
             continue
         stands = t["kind"] in ("front", "frame", "goods", "TODO shopfronts", "TODO doors")
         mates = [g for g, x in enumerate(L) if x["owner"] == t["owner"] and {x["kind"], t["kind"]} in ({"front", "frame"}, {"goods"}, {"frame"})]      # a window in its frame, goods in a heap
-        c = [g for g in sp.crosses(t["T"], t["right"], t["n"], skip=i, foot=t["T"][..., 1].min() if stands else None) if g not in mates and (g < 0 or L[g]["kind"] != "bracket")]
+        c = [g for g in sp.crosses(t["T"], t["right"], t["n"], skip=i, foot=standing(t, centre, gf) if stands else None) if g not in mates and (g < 0 or L[g]["kind"] != "bracket")]
         mates += [i] + [g for g, x in enumerate(L) if x["kind"] in ("bracket", "goods")]                                                             # goods stand before a shop
         h, who = max([sp.hidden(*f, ahead=0.6 if t["hangs"] else S.AHEAD, skip=mates) for f in t["faces"]] or [(0.0, [])], key=lambda x: x[0])
         if c or h > HIDDEN:

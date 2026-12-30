@@ -19,6 +19,8 @@ The priorities set **95 %+ for landmarks** and **75 %+ for regular buildings**. 
 | Not broken | **60 %** | [`tools/city/integrity.py`](../tools/city/integrity.py): holes, parts in the air, parts running through each other, flicker, cut or missing windows, crumpled surfaces, blocked pavement, wrong shape at any height; shop fronts that hang above the ground, have a wall or sign in front, or are missing |
 | Accurate | 40 % | the table below |
 
+**Nothing hangs in the air** (owner, 2026-12-28). A building is also checked against what the game really holds, neighbouring blocks included, not only against the survey: a tower and its podium can be two models in two blocks, and the tower alone matches the survey perfectly. Run `integrity.py --support --jobs 7` (whole game, under a minute) after adding or removing any block; it must report that 0 buildings float. If the survey has the missing part, put its block in the game: `build_shells.py <block>`, `write_collision.gd`, `install_near.py --shell <block>`, import. If the survey has nothing there, list the tower in `tools/source/city/missing_podiums.json`.
+
 A building with a serious fault of the first kind counts as **broken** and cannot score more than 50, so it always fails. The tool measures only the finished model, never how it was made, so every method is judged alike.
 
 For the accuracy part, each building is compared with its evidence: the LandsD survey and 4-side sheets for shape, and matched Street View shots for the rest.
@@ -331,13 +333,25 @@ Owner, 2026-12-27: raise the triangle budget and use LOD meshes. A block with de
 | Mid | 180–420 m | 90,000 | without window bars, pipes and parts too small to see; also casts the shadow of Near |
 | Far | from 420 m, no end | the old limit (1.3 × survey + 150 per building) | the surveyed shell in the wall colours of the detailed building |
 
+Blocks made by the [constructor](../tools/city/constructor/README.md) (ten since 2026-12-30) have the same three levels and limits, written by `to_game.py`; their Far level is the constructor's own simple shape.
+
 Finished shops and signs stay at every level. A "TODO: ..." panel shows only where the game has no shop or door yet.
 
 **Shop storey from templates** (owner decision, 2026-12-28). The survey has sign boxes, brackets and bits of canopy baked into its walls as lumps, so its triangles are never copied. `template_storey` in `fit_parametric.py` reads only the outlines and draws upright extrusions of four kinds: walls and pillars that stand on the ground, overhangs and recesses that the house above shares, and canopies or set-backs at least 2.6 m long. Anything else is not built.
 
 **Free space** (owner request, 2026-12-28). Shop fronts, name boards, hanging signs, awnings, goods and TODO panels must not cut through anything or be hidden by anything. The generators place them that way from the start: `settle` in `build_frontage.py` and `todo_panels` in `street_level.py`, both on `free_space.py`. A piece that fits nowhere is left out and noted in the frontage record. `overlaps.py <block> --list` tests the finished files (exit code 1 if anything is found) and lists what small things still stand out. A block without a near model still has the survey's sign boxes in its walls; the sign art around those cuts into them until the block is built.
 
-To put a block in the game: run `build_near.py <block>`, let Godot import it, then run `tools/city/assemble_city.gd`.
+**Description of the facades** (2026-12-28). `describe_facades.py <block>` drafts what the templates need from the Lands Department models with photos: tiers, storey height, windows and colours per side, and where shops, name boards and hanging signs are. It writes `tools/source/city/parametric/<block>.json` and `marks/<block>.json`, and never overwrites a file made by hand. It works only where those models are on disk; the others would have to be downloaded first. A row of shops goes on through stretches the reader is less sure of (over 0.2) as long as part of it is clearly a shop (over 0.5): tried on marked blocks it was not taught on, that finds 86 to 96 % of the shops (61 to 80 % before), and up to 7 points more of the panels stand where there is no shop.
+
+**Changes by a person** go into `tools/source/city/parametric/edits/<block>.json`: `{"why": {"<building>": "what and which reference"}, "parametric": {"keep": [...], "buildings": {...}}, "marks": {"sides": {...}}}`. They are laid over the draft every time, so a new draft keeps them. A building under `keep`, and every landmark in `tools/source/city/landmarks.json`, stays as the game's own shell.
+
+To put a block in the game:
+1. `describe_facades.py <block>`, unless it is described by hand
+2. `build_near.py <block>`
+3. `install_near.py <block>`, which adds it to the scene and changes nothing else there
+4. let Godot import it, then run `write_collision.gd -- <block>`
+
+`assemble_city.gd` does steps 3 and 4 for the whole city, but gives every node a new id.
 
 ## 5. What we cannot reconstruct, and the replacement
 

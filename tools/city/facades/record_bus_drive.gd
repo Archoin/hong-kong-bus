@@ -6,8 +6,9 @@ extends SceneTree
 #
 # Usage (no --headless):
 #   /Applications/Godot.app/Contents/MacOS/Godot --path . --script tools/city/facades/record_bus_drive.gd -- \
-#     --route harbour|hillside [--buildings] [--max-frames N] [--start-frame N]
-#   --buildings   keep the existing building blocks (built before stage 1); without it all are hidden
+#     --route harbour|hillside|sheungwan|wanchai [--buildings] [--max-frames N] [--start-frame N]
+#   --buildings   keep the building blocks; without it all are hidden
+#   --max-frames  the frame number to stop at, not a count
 # Output: captures/ground_checks/drives/<route>_<buildings|ground>/frame_%05d.jpg, drive_seconds.csv,
 #   drive_frames.csv, summary.txt; stills (every 10th second) in captures/ground_checks/drives/stills/.
 # Route lengths and the CSV are printed at the end. Encode with ffmpeg afterwards (see the task notes).
@@ -19,7 +20,8 @@ const D = preload("res://scripts/district.gd")
 const FPS := 30.0
 const SPEED := 40.0 / 3.6
 const DS := SPEED / FPS            # metres per frame
-const RAY_LAYER := 1 << 19
+const RAY_LAYER := 1 << 19         # the whole "Roads" mesh, pavements and islands too
+const ASPHALT_LAYER := 1 << 20     # only its "cw_" surfaces: where a bus may drive
 const ACCEPT_M := 3.0
 const TILE_REACH_M := 150.0
 const WHEELBASE := 3.8
@@ -39,6 +41,18 @@ const ROUTES := {
 		"points": [[-109.0, 100.0, "Queen's Road Central"], [-418.0, 485.0, "Conduit Road"]],
 		"prefer": ["Ladder Street", "Caine Road", "Robinson Road", "Conduit Road", "Queen's Road Central", "Pok Fu Lam Road", "Hollywood Road", "Shelley Street", "Old Bailey Street", "Peel Street", "Aberdeen Street", "Wyndham Street", "Glenealy", "Kennedy Road", "Garden Road", "Upper Albert Road", "Bonham Road", "Park Road", "Seymour Road", "Hospital Road"],
 		"penalty": 1.5,
+	},
+	"sheungwan": {
+		"desc": "Des Voeux Road West from Sai Ying Pun through Sheung Wan to the east end of Des Voeux Road Central",
+		"points": [[-880.0, -230.0, "Des Voeux Road West"], [935.0, 640.0, "Des Voeux Road Central"]],
+		"prefer": ["Des Voeux Road West", "Des Voeux Road Central"],
+		"penalty": 6.0,
+	},
+	"wanchai": {
+		"desc": "Hennessy Road through Wan Chai, Fleming Road, back along Lockhart Road",
+		"points": [[1790.0, 868.0, "Hennessy Road"], [2300.0, 898.0, "Hennessy Road"], [2300.0, 832.0, "Lockhart Road"], [1790.0, 829.0, "Lockhart Road"]],
+		"prefer": ["Hennessy Road", "Fleming Road", "Lockhart Road"],
+		"penalty": 6.0,
 	},
 }
 
@@ -225,58 +239,166 @@ func load_ground_tiles(world: Node3D, wanted: Dictionary) -> Dictionary:
 		cs.shape = shape
 		body.add_child(cs)
 		m.add_child(body)
+		var faces := PackedVector3Array()
+		for k in m.mesh.get_surface_count():
+			var mat := m.mesh.surface_get_material(k)
+			if mat != null and mat.resource_name.begins_with("cw_"):
+				var arrays := m.mesh.surface_get_arrays(k)
+				for v in arrays[Mesh.ARRAY_INDEX]:
+					faces.append(arrays[Mesh.ARRAY_VERTEX][v])
+		if not faces.is_empty():
+			var asphalt := StaticBody3D.new()
+			asphalt.collision_layer = ASPHALT_LAYER
+			asphalt.collision_mask = 0
+			var top := ConcavePolygonShape3D.new()
+			top.backface_collision = true
+			top.set_faces(faces)
+			var holder_shape := CollisionShape3D.new()
+			holder_shape.shape = top
+			asphalt.add_child(holder_shape)
+			m.add_child(asphalt)
 	return loaded
 
-# The OSM centreline of a divided road lies on the central reserve, so a fixed lane offset can leave the bus
-# on the "Ground" mesh. Per sample, pick the lateral offset closest to the nominal left-lane offset whose
-# centre and both sides (+-1.25 m) hit a "Roads" mesh within 3 m of the OSM height; smooth the result.
-# Where no such offset exists the nominal offset is kept (the bus then runs on the OSM height).
+# The street graph runs along the central reserve of a divided road and cuts corners, so the bus needs its own line.
+# Every metre of the route gets a row of places across the road; a place is free where a bus fits: asphalt under its middle and
+# both sides, no building at its height. The line through the rows that stays free, near the left lane and turns least is the one driven.
+const SIDE := 0.25
+const REACH := 44                  # places to each side: 11 m
 func refine_offsets(route: Dictionary, space: PhysicsDirectSpaceState3D):
-	var cands: Array = []
-	var c := -4.0
-	while c <= 16.0:
-		cands.append(c)
-		c += 0.35
-	var nominal := 2.6
-	cands.sort_custom(func(a, b): return absf(a - nominal) < absf(b - nominal))
 	var n: int = route.n
+	var every := 3
+	var rows := (n - 1) / every + 1
+	var wide := REACH * 2 + 1
+	var cost: Array = []
+	var stuck := 0
+	for r in rows:
+		var i := r * every
+		var f := Vector2(route.dx[i], route.dz[i]).normalized()
+		var left := Vector2(f.y, -f.x)
+		var road := PackedByteArray()
+		for k in range(-8, wide + 8):
+			var o := (k - REACH) * SIDE
+			var x: float = route.sx[i] + left.x * o
+			var z: float = route.sz[i] + left.y * o
+			var free := not is_nan(ground_hit(space, x, z, route.y[i], ASPHALT_LAYER))
+			if free and in_building(space, x, z, route.y[i]):
+				free = false
+			road.append(1 if free else 0)
+		var line := PackedFloat32Array()
+		var any := false
+		for k in wide:
+			var bad := 0
+			for q in range(k, k + 17):       # 2 m to each side
+				bad += 1 - road[q]
+			if bad == 0:
+				any = true
+			line.append(bad * 6.0 + pow((k - REACH) * SIDE - float(route.off[i]), 2.0) * 0.03)
+		if not any:
+			stuck += 1
+		cost.append(line)
+	# Cheapest line, first forwards, then read back. A step of one place per row (0.25 m in 1.1 m) is the sharpest swerve.
+	var best: PackedFloat32Array = cost[0]
+	var from: Array = []
+	for r in range(1, rows):
+		var next := PackedFloat32Array()
+		var came := PackedInt32Array()
+		for k in wide:
+			var bv := INF
+			var bk := k
+			for d in [0, -1, 1]:
+				var q: int = k + d
+				if q >= 0 and q < wide and best[q] + absf(d) * 0.6 < bv:
+					bv = best[q] + absf(d) * 0.6
+					bk = q
+			next.append(bv + cost[r][k])
+			came.append(bk)
+		from.append(came)
+		best = next
+	var k := 0
+	for q in wide:
+		if best[q] < best[k]:
+			k = q
+	var line := PackedFloat32Array()
+	line.resize(rows)
+	for r in range(rows - 1, -1, -1):
+		line[r] = (k - REACH) * SIDE
+		if r > 0:
+			k = from[r - 1][k]
 	var offs := PackedFloat32Array()
-	var found := 0
 	for i in n:
-		var f2 := Vector2(route.dx[i], route.dz[i]).normalized()
-		var left := Vector2(f2.y, -f2.x)
-		var best: float = route.off[i]
-		var ok := false
-		for cc in cands:
-			var ccf: float = cc
-			var okc := true
-			for lat in [0.0, -1.25, 1.25]:
-				var o: float = ccf + lat
-				var h := ground_hit(space, route.sx[i] + left.x * o, route.sz[i] + left.y * o, route.y[i])
-				if is_nan(h):
-					okc = false
-					break
-			if okc:
-				best = ccf
-				ok = true
-				break
-		if ok:
-			found += 1
-		offs.append(best)
-	offs = gauss_smooth(offs, 5.0 / DS)
+		var t := float(i) / every
+		var a := mini(int(t), rows - 1)
+		offs.append(lerpf(line[a], line[mini(a + 1, rows - 1)], t - a))
+	offs = gauss_smooth(offs, 2.0 / DS)
 	var px := PackedFloat32Array()
 	var pz := PackedFloat32Array()
 	for i in n:
-		var f2 := Vector2(route.dx[i], route.dz[i]).normalized()
-		px.append(route.sx[i] + f2.y * offs[i])
-		pz.append(route.sz[i] - f2.x * offs[i])
-	route.x = px
-	route.z = pz
-	route.off = offs
-	print("LANE_OFFSETS carriageway found for %d of %d samples" % [found, n])
+		var f := Vector2(route.dx[i], route.dz[i]).normalized()
+		px.append(route.sx[i] + f.y * offs[i])
+		pz.append(route.sz[i] - f.x * offs[i])
+	px = gauss_smooth(px, 2.0 / DS)
+	pz = gauss_smooth(pz, 2.0 / DS)
+	# The inside of a bend is shorter than the street line: place the pictures by distance along the line that is driven,
+	# closer together in a turn, where a bus slows down.
+	var at := PackedFloat32Array([0.0])
+	for i in range(1, n):
+		at.append(at[i - 1] + Vector2(px[i] - px[i - 1], pz[i] - pz[i - 1]).length())
+	var even := {"x": PackedFloat32Array(), "z": PackedFloat32Array(), "y": PackedFloat32Array(), "off": PackedFloat32Array(), "name": PackedStringArray(), "width": PackedFloat32Array(), "under": PackedByteArray()}
+	var pace := PackedFloat32Array()
+	var look := int(round(2.0 / DS))
+	for i in n:
+		var a := maxi(0, i - look)
+		var b := mini(n - 1, i + look)
+		var before := Vector2(px[i] - px[a], pz[i] - pz[a])
+		var after := Vector2(px[b] - px[i], pz[b] - pz[i])
+		var bend := absf(before.angle_to(after)) / 2.0 if before.length() > 0.5 and after.length() > 0.5 else 0.0
+		pace.append(minf(SPEED, sqrt(2.5 / maxf(bend, 0.001))))
+	var slow := pace.duplicate()
+	for i in n:                                   # brake before the turn, speed up after it
+		for q in range(maxi(0, i - look * 2), mini(n, i + look * 2 + 1)):
+			slow[i] = minf(slow[i], pace[q])
+	slow = gauss_smooth(slow, 5.0 / DS)
+	var j := 0
+	var run := 0.0
+	while run < at[n - 1]:
+		while j < n - 2 and at[j + 1] < run:
+			j += 1
+		var t := clampf((run - at[j]) / maxf(at[j + 1] - at[j], 1e-6), 0.0, 1.0)
+		even.x.append(lerpf(px[j], px[j + 1], t))
+		even.z.append(lerpf(pz[j], pz[j + 1], t))
+		even.y.append(lerpf(route.y[j], route.y[j + 1], t))
+		even.off.append(lerpf(offs[j], offs[j + 1], t))
+		even.name.append(route.name[j])
+		even.width.append(route.width[j])
+		even.under.append(route.under[j])
+		run += maxf(slow[j], 2.5) / FPS
+	route.merge(even, true)
+	n = even.x.size()
+	route.n = n
+	# The bus and the camera look along the line that is driven.
+	var half := maxi(1, int(round(2.5 / DS)))
+	var dx := PackedFloat32Array()
+	var dz := PackedFloat32Array()
+	for i in n:
+		dx.append(route.x[mini(n - 1, i + half)] - route.x[maxi(0, i - half)])
+		dz.append(route.z[mini(n - 1, i + half)] - route.z[maxi(0, i - half)])
+	route.dx = gauss_smooth(dx, 1.0 / DS)
+	route.dz = gauss_smooth(dz, 1.0 / DS)
+	route.cx = gauss_smooth(route.x, 8.0 / DS)
+	route.cz = gauss_smooth(route.z, 8.0 / DS)
+	print("BUS_LINE %d of %d places across the road leave no room for a bus" % [stuck, rows])
 
-func ground_hit(space: PhysicsDirectSpaceState3D, x: float, z: float, osm_y: float) -> float:
-	var q := PhysicsRayQueryParameters3D.create(Vector3(x, osm_y + ACCEPT_M + 0.5, z), Vector3(x, osm_y - ACCEPT_M - 0.5, z), RAY_LAYER)
+func in_building(space: PhysicsDirectSpaceState3D, x: float, z: float, y: float) -> bool:
+	var q := PhysicsPointQueryParameters3D.new()
+	q.position = Vector3(x, y + 1.6, z)
+	q.collision_mask = 0xFFFFFFFF & ~(RAY_LAYER | ASPHALT_LAYER)
+	for hit in space.intersect_point(q, 4):
+		if str(hit.collider.name).ends_with("_collision") or str(hit.collider.name) == "BuildingCollision":
+			return true
+	return false
+
+func ground_hit(space: PhysicsDirectSpaceState3D, x: float, z: float, osm_y: float, layer := RAY_LAYER) -> float:
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, osm_y + ACCEPT_M + 0.5, z), Vector3(x, osm_y - ACCEPT_M - 0.5, z), layer)
 	var hit := space.intersect_ray(q)
 	if hit.is_empty():
 		return NAN
@@ -387,6 +509,7 @@ func run_record():
 	await physics_frame
 	var space: PhysicsDirectSpaceState3D = world.get_world_3d().direct_space_state
 	refine_offsets(route, space)
+	n = mini(int(route.n), max_frames)
 
 	var fcsv := FileAccess.open("%s/drive_frames.csv" % frames_dir, FileAccess.WRITE)
 	fcsv.store_line("frame,x,z,road,source,osm_y,old_y,new_y,bus_y,pitch_deg,roll_deg")
@@ -397,6 +520,10 @@ func run_record():
 	var cam_fwd := Vector3.FORWARD
 	var pitch_f := 0.0
 	var roll_f := 0.0
+	var cam_reach := 1.0
+	var inside := 0
+	var off_asphalt := 0
+	var off_where: Array = []
 	var ground_frames := 0
 	var osm_frames := 0
 	var diffs: Array = []
@@ -404,14 +531,8 @@ func run_record():
 		await process_frame
 	print("RECORD_START route=%s mode=%s frames=%d setup=%.1fs" % [route_key, mode, n, (Time.get_ticks_msec() - t_start) / 1000.0])
 	var t_loop := Time.get_ticks_msec()
+	RenderingServer.render_loop_enabled = false
 	for f in range(start_frame, n + 1):
-		# One frame behind: the texture now holds what was rendered for frame f-1's transforms.
-		if f > start_frame:
-			var fi := f - 1
-			var path := "%s/frame_%05d.jpg" % [frames_dir, fi]
-			root.get_texture().get_image().save_jpg(path, 0.88)
-			if fi % 300 == 0:
-				DirAccess.copy_absolute(path, "%s/%s_%s_%d.jpg" % [stills_dir, route_key, mode, fi / 30])
 		if f >= n:
 			break
 		if f % 300 == 0 and f > start_frame:
@@ -451,9 +572,27 @@ func run_record():
 			cam_y = bus_y
 		cam_y = lerpf(cam_y, bus_y, 1.0 - exp(-4.0 / FPS))
 		var anchor := Vector3(x, cam_y, z)
-		cam.global_position = anchor - cam_fwd * 12.5 + Vector3(0, 5.5, 0)
+		# Keep the camera out of walls: nearer to the bus where one stands between them.
+		var eye := anchor - cam_fwd * 12.5 + Vector3(0, 5.5, 0)
+		var see := PhysicsRayQueryParameters3D.create(anchor + Vector3(0, 3.4, 0), eye, 0xFFFFFFFF & ~(RAY_LAYER | ASPHALT_LAYER))
+		var wall := space.intersect_ray(see)
+		var reach := 1.0 if wall.is_empty() else clampf((see.from.distance_to(wall.position) - 0.6) / see.from.distance_to(eye), 0.3, 1.0)
+		cam_reach = minf(cam_reach + 0.01, 1.0) if reach > cam_reach else lerpf(cam_reach, reach, 0.35)
+		cam.global_position = see.from.lerp(eye, cam_reach)
 		cam.look_at(Vector3(x, cam_y, z) + cam_fwd * 6.0 + Vector3(0, 1.7, 0), Vector3.UP)
 		var old_y := D.drive_height(Vector3(x, osm_y, z))
+		for corner in [Vector2(3.3, 1.0), Vector2(3.3, -1.0), Vector2(-3.3, 1.0), Vector2(-3.3, -1.0)]:
+			var p: Vector3 = Vector3(x, bus_y, z) + fwd * corner.x + right * corner.y
+			if in_building(space, p.x, p.z, bus_y):
+				inside += 1
+				break
+		for wheel in [Vector2(1.9, 1.0), Vector2(1.9, -1.0), Vector2(-1.9, 1.0), Vector2(-1.9, -1.0)]:
+			var p: Vector3 = Vector3(x, bus_y, z) + fwd * wheel.x + right * wheel.y
+			if is_nan(ground_hit(space, p.x, p.z, bus_y, ASPHALT_LAYER)):
+				off_asphalt += 1
+				if off_where.is_empty() or f - int(off_where[-1]) > 30:
+					off_where.append(f)
+				break
 		if source == "ground":
 			ground_frames += 1
 			diffs.append(absf(old_y - hc))
@@ -463,7 +602,21 @@ func run_record():
 		fcsv.store_line("%d,%.2f,%.2f,%s,%s,%.3f,%.3f,%.3f,%.3f,%.2f,%.2f" % [f, x, z, nm.replace(",", ";"), source, osm_y, old_y, hc if not is_nan(hc) else -9999.0, bus_y, rad_to_deg(pitch_f), rad_to_deg(roll_f)])
 		if f % 30 == 0:
 			scsv.store_line("%d,%.2f,%.2f,%s,%s,%.3f,%.3f,%s,%s,%.3f" % [f / 30, x, z, nm.replace(",", ";"), source, osm_y, old_y, ("%.3f" % hc) if not is_nan(hc) else "", ("%.3f" % (old_y - hc)) if not is_nan(hc) else "", bus_y])
+		if "--dry" in OS.get_cmdline_user_args():     # only the path and its checks
+			continue
+		# Draw exactly this frame ourselves. Left to the window, macOS skips drawing when the window is
+		# covered and the saved picture can lag one frame behind, which shows as shaking.
 		await process_frame
+		if f == start_frame:                     # light, shadows and the picture itself need a few draws to settle on the first view
+			for _w in 8:
+				RenderingServer.force_draw(false, 1.0 / FPS)
+				await process_frame
+		RenderingServer.force_draw(false, 1.0 / FPS)
+		var path := "%s/frame_%05d.jpg" % [frames_dir, f]
+		root.get_texture().get_image().save_jpg(path, 0.88)
+		if f % 300 == 0:
+			DirAccess.copy_absolute(path, "%s/%s_%s_%d.jpg" % [stills_dir, route_key, mode, f / 30])
+	RenderingServer.render_loop_enabled = true
 	fcsv.close()
 	scsv.close()
 	diffs.sort()
@@ -473,5 +626,5 @@ func run_record():
 	var sf := FileAccess.open("%s/summary.txt" % frames_dir, FileAccess.WRITE)
 	sf.store_string(summary)
 	sf.close()
-	print("DRIVE_COMPLETE\n" + summary)
+	print("DRIVE_COMPLETE\n" + summary + "FRAMES_IN_A_BUILDING %d\nFRAMES_WITH_A_WHEEL_OFF_THE_ASPHALT %d at %s" % [inside, off_asphalt, off_where])
 	quit(0)
