@@ -32,6 +32,7 @@ from ground_facts import GroundFacts  # noqa: E402
 from placements import DATUM  # noqa: E402
 
 STEP, GRID = 0.5, 0.05          # m between cuts, m between samples across a cut
+WALL = 0.25      # thickness of a wall above its sloped foot, m; two back to back make the 0.5 m barrier of the survey cuts
 KNOT = 20.0                     # m between the knots of a height curve: a spline, so no kinks in the grade
 SURVEY = ROOT / "tools/map_source/landsd/extracted"
 PROJ = json.loads((ROOT / "assets/map_data/district.json").read_text())["projection"]
@@ -300,6 +301,80 @@ def columns(T, decks_at, axis, ground):
     return sorted(out, key=lambda c: (c["s"], c["t"]))
 
 
+def side_walls(E, S, d, R, raw, grid):
+    """Where each side wall starts, whether it has a sloped foot, and the deck's edge beside a slanted ramp mouth.
+    A wall stands in one straight line with its own continuation: it never turns to follow the mouth."""
+    E["wall_from"], E["foot"] = [None, None], [0, 0]
+    for k, side in enumerate(("left", "right")):
+        edge, sign = np.array(d["l" if k == 0 else "r"]), 1 if k == 0 else -1
+        H, foot = [], []
+        for s, e, zl, zr, l, r_ in zip(S, edge, R[:, 0], R[:, 1], d["l"], d["r"]):
+            m = (np.abs(grid - e - sign * 0.45) < 0.6)
+            h = raw[s][1][m] - np.interp(grid[m], [l, r_], [zl, zr])
+            h = h[(h > -0.5) & (h < 1.6)]
+            H.append(h.max() if len(h) else np.nan); foot.append(((h > 0.15) & (h < 0.6)).sum() * GRID)
+        H = steady(H, 9)
+        E["foot"][k] = int(np.nanmedian(foot) > 0.12)
+        low = np.flatnonzero(~(H[:int(60 / STEP)] > 0.3))      # below that it is a kerb
+        w = float(S[low.max() + 1]) if len(low) and low.max() + 1 < len(S) else None
+        if w is None or w - S[0] < 6:
+            continue
+        for _ in range(3):                                     # past the rounded corner, where the edge runs in line with the wall beyond
+            far = (S >= w + 2) & (S <= w + 27)
+            line = np.polyval(np.polyfit(S[far], edge[far], 1), S)
+            off = np.flatnonzero((np.abs(edge - line) > 0.15) & (S < w + 10))
+            w = float(S[off.max() + 1]) if len(off) else w
+        mouth = (S < w) & (sign * (edge - line) > 0.3)
+        if mouth.sum() < 6:                                    # no slanted mouth: the wall starts with the deck
+            continue
+        cut = np.polyval(np.polyfit(S[mouth][:-3], edge[mouth][:-3], 1), S)
+        ahead = np.r_[line[S < w], smooth(edge[S >= w])]
+        ahead[S < w] += (ahead[S >= w][0] - line[S >= w][0])
+        w = float(S[np.flatnonzero(sign * (cut - ahead) > 0).max() + 1])      # where its line meets the mouth
+        E["wall_from"][k] = w
+        E[side] = thin(S, np.where(S < w, cut, ahead), 0.015)
+        print("side wall starts late: %s side of the deck from s %.0f, at s %.1f" % (side, S[0], w))
+
+
+def inner_walls(E, decks, raw, grid):
+    """Where two decks run into one, the walls between them do not stop: they run on, closing in on each other, until they touch and stand back to back as one barrier, or end in a shared nose.
+    Follows the two road-side faces from the ends of the walls before the joint. Lines are the faces above the sloped foot."""
+    out = []
+    if not E.get("joint_from"):
+        return out
+    s0 = E["from"]
+    before = sorted((p for p in decks if p.get("joint_to") and abs(p["to"] - s0) < 0.1 and at(E["left"], s0) - 1 < (at(p["left"], s0) + at(p["right"], s0)) / 2 < at(E["right"], s0) + 1), key=lambda p: at(p["left"], s0))
+    for a, b in zip(before, before[1:]):
+        start = np.array([float(at(a["right"], s0)) - WALL, float(at(b["left"], s0)) + WALL])
+        last, S, V, top = start.copy(), [], [], []
+        for s in sorted(q for q in raw if s0 + 1 < q < E["to"]):
+            l, r = at(E["left"], s), at(E["right"], s)
+            h = raw[s][1] - np.interp(grid, [l, r], [curve(E["z_left"], s), curve(E["z_right"], s)])
+            found = [(grid[i], grid[j - 1], np.median(h[i:j])) for i, j in runs((h > 0.6) & (h < 1.6) & (grid > l + 0.6) & (grid < r - 0.6)) if 0.15 < (j - i) * GRID < 2.5]
+            v = [np.nan, np.nan]
+            for k in (0, 1):
+                near = min(found, key=lambda f: abs(f[k] - last[k]), default=None)
+                if near and abs(near[k] - last[k]) < 0.45:
+                    v[k] = last[k] = near[k]; top.append(near[2])
+            if np.isfinite(v).all():
+                S.append(s); V.append(v)
+            elif S and s - S[-1] > 6:                         # a gantry leg can hide a wall for a few metres
+                break
+        if len(S) < 6 / STEP:
+            continue
+        S, V = np.array(S), np.array(V)
+        q = {"from": s0, "to": E["to"] if E["to"] - S[-1] < 4 else float(S[-1]), "height": round(float(np.median(top)), 2)}
+        q["height"] = 1.0 if abs(q["height"] - 1.0) <= 0.35 else q["height"]      # the same cast wall as before the joint; the survey reads it low where the road beside it is banked
+        full = np.arange(s0, S[-1] + STEP / 2, STEP)
+        for k, side in enumerate(("left", "right")):
+            v = smooth(steady(np.interp(full, S, V[:, k]), 41))
+            v = v + (start[k] - v[0]) * np.clip(1 - (full - s0) / 30, 0, 1)      # exactly on from the wall before it
+            q[side] = thin(full, v, 0.015)
+            q[side][-1][0] = q["to"]
+        out.append(q)
+    return out
+
+
 def main():
     file = ROOT / "tools/source/city/highways" / (sys.argv[1] + ".json")
     spec = json.loads(file.read_text())
@@ -374,12 +449,12 @@ def main():
             E[key], e = grade(S, R[:, col]); errors["height"] += e.tolist()
         for key, col in (("left", d["l"]), ("right", d["r"])):
             E[key] = thin(S, smooth(col), 0.015)
+        side_walls(E, S, d, R, raw, grid)
         E["parapet"] = [round(float(np.nanmedian(R[:, 2])), 2), round(float(np.nanmedian(R[:, 3])), 2)]
         for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):
             v = steady(R[:, col], 41)
             ok = np.isfinite(v)
             E[key] = thin(S[ok], v[ok], 0.12) if ok.any() else None
-        crest, last = [], None                                 # a narrow barrier between two carriageways: its middle and height, followed along the road
         gap = []                                               # raised median between two carriageways on one deck
         for s, l, r_, zl, zr in zip(d["s"], d["l"], d["r"], R[:, 0], R[:, 1]):
             on = sorted((np.interp(s, q["s"], q["l"]), np.interp(s, q["s"], q["r"])) for q in strips if q["s"][0] <= s <= q["s"][-1] and l < np.interp(s, q["s"], q["l"]) + 1 and np.interp(s, q["s"], q["r"]) - 1 < r_)
@@ -387,20 +462,7 @@ def main():
                 if b[0] - a[1] > 0.3:
                     m = (a[1] + b[0]) / 2
                     gap.append(np.interp(m, grid, raw[s][1]) - np.interp(m, [l, r_], [zl, zr]))
-                    w = (grid > a[1] - 0.5) & (grid < b[0] + 0.5) if last is None else np.abs(grid - last) < 0.9
-                    h = raw[s][1][w] - np.interp(grid[w], [l, r_], [zl, zr])
-                    top = [(j - i, i, j) for i, j in runs((h > 0.6) & (h < 1.5))]
-                    if top and 0.15 < max(top)[0] * GRID < 1.3:
-                        _, i, j = max(top)
-                        last = float(grid[w][i:j].mean())
-                        crest.append((s, last, float(np.median(h[i:j])), (j - i) * GRID))
         E["median"] = round(float(np.nanmedian(gap)), 2) if len(gap) > 10 else None
-        print("between carriageways: deck s %.0f to %.0f, %d cuts, %d with a barrier" % (S[0], S[-1], len(gap), len(crest)))
-        if len(crest) > 0.7 * len(gap) > 10:
-            c = np.array(crest)
-            E["barrier"] = {"line": thin(c[:, 0], smooth(steady(c[:, 1], 41)), 0.015), "height": round(float(np.median(c[:, 2])), 2), "width": round(float(np.median(c[:, 3])), 2)}
-            E["median"] = None
-            print("  %.2f m high, %.2f m wide above 0.6 m" % (E["barrier"]["height"], E["barrier"]["width"]))
         E["solid"] = [[float(S[a]), float(S[b - 1])] for a, b in runs(steady(R[:, 10], 9) > 0.5) if b - a > 6 / STEP]
         E["solid"] = [[E["from"] if a - E["from"] < 10 else a, E["to"] if E["to"] - b < 10 else b] for a, b in E["solid"]]
         for q in strips:                                       # official map against survey: carriageway edge to deck edge
@@ -431,6 +493,12 @@ def main():
             meet([(decks[i], k) for _, i, k in g])
     for i, d in enumerate(decks):
         d["id"] = "D%d" % (i + 1)
+    for d in decks:
+        d["inner"] = inner_walls(d, decks, raw, grid)
+        if d["inner"]:
+            d["median"] = None
+        for q in d["inner"]:
+            print("walls run on: %s s %.0f to %.0f, %.2f m high, backs %.2f m apart at first, %.2f m at the end" % (d["id"], q["from"], q["to"], q["height"], q["right"][0][1] - q["left"][0][1] - 2 * WALL, q["right"][-1][1] - q["left"][-1][1] - 2 * WALL))
     inside = lambda s, t: next((d["id"] for d in decks if d["from"] - 1 <= s <= d["to"] + 1 and at(d["left"], s) - 0.5 < t < at(d["right"], s) + 0.5), None)
     kept = []
     for q in strips:
