@@ -28,6 +28,13 @@ const HIGHWAY_BLEND := 120.0 # m over which an old plate climbs to the end of a 
 const HIGHWAY_STUB := 12.0 # shorter leftovers of an old plate are dropped
 var highway_decks:Array[PackedVector2Array]=[]
 var highway_ends:Array[Vector3]=[]
+# Where a rebuilt road runs below the ground beside it (tools/city/highway/cutting.py): the whole cutting has no ground collider,
+# and all of it but the street that crosses over it is taken out of the ground tiles.
+var hw_hole:Array[PackedVector2Array]=[]
+var hw_hole_rect:Array[Rect2]=[]
+var hw_open:Array[PackedVector2Array]=[]
+var hw_open_rect:Array[Rect2]=[]
+var hw_site:Array[String]=[] # whose cutting each hole is
 # Pedder Street Underpass (tools/city/underpass.py): built as its own structure.
 var up := {}
 var up_c:Array[Vector2]=[]
@@ -65,7 +72,7 @@ func load_survey_footprints():
 func furniture_overlap(p:Vector3,size:Vector3,rot:float)->bool:
 	if not filter_furniture:return false
 	if in_cut(Vector2(p.x,p.z),maxf(size.x,size.z)*.5):
-		dropped_furniture.append({"position":[p.x,p.y,p.z],"size":[size.x,size.y,size.z],"reason":"Inside the Pedder Street Underpass ramps"})
+		dropped_furniture.append({"position":[p.x,p.y,p.z],"size":[size.x,size.y,size.z],"reason":"Inside an underpass or a cutting"})
 		return true
 	var polygon:=PackedVector2Array()
 	for v in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:
@@ -318,6 +325,7 @@ func _initialize():
 	grid_origin=Vector2(t.origin[0],t.origin[1])
 	for q in data.region:region.append(Vector2(q[0],q[1]))
 	_up_load()
+	_hw_load()
 	if not "--scene-only" in OS.get_cmdline_user_args():ground()
 	harbour()
 	filter_furniture=true
@@ -401,13 +409,14 @@ func highways():
 		var scene:Node=load("%s/%s.glb"%[HIGHWAYS,site]).instantiate()
 		for node in scene.find_children("Near_*","MeshInstance3D",true,false):
 			for s in node.mesh.get_surface_count():
-				var kind:String={"deck_asphalt":"road","highway_concrete":"walls"}.get(node.mesh.surface_get_material(s).resource_name,"")
+				var kind:String={"deck_asphalt":"road","highway_concrete":"walls","retaining_concrete":"walls","fw_concrete":"road"}.get(node.mesh.surface_get_material(s).resource_name,"")
 				if kind=="":continue
 				var arrays:Array=node.mesh.surface_get_arrays(s)
 				if arrays[Mesh.ARRAY_INDEX]==null:faces[kind].append_array(arrays[Mesh.ARRAY_VERTEX])
 				else:
 					for k in arrays[Mesh.ARRAY_INDEX]:faces[kind].append(arrays[Mesh.ARRAY_VERTEX][k])
 		scene.free()
+		faces.road.append_array(_hw_lip(site))
 		for end in plan.open_ends:
 			var a:=D.vector(end[0])
 			var b:=D.vector(end[1])
@@ -651,12 +660,111 @@ func up_floor(s:float,o:float)->float:
 	var street:float=float(up.street[0 if west else 1])
 	return base+(ground_y(p.x,p.y)-street)*blend
 
+func _hw_load():
+	for file in DirAccess.get_files_at(HIGHWAYS):
+		if not file.ends_with(".json"):continue
+		var plan:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(HIGHWAYS+"/"+file))
+		for cut in plan.get("cuts",[]):
+			for kind in ["hole","open"]:
+				for ring in cut[kind]:
+					var poly:=PackedVector2Array()
+					for q in ring:poly.append(Vector2(q[0],q[1]))
+					var rect:=Rect2(poly[0],Vector2.ZERO)
+					for q in poly:rect=rect.expand(q)
+					if kind=="hole":
+						hw_hole.append(poly)
+						hw_hole_rect.append(rect)
+						hw_site.append(file.get_basename())
+					else:
+						hw_open.append(poly)
+						hw_open_rect.append(rect)
+
+# A polygon minus a cutting, as triangles. Where the cutting would leave a hole in it, it is halved first.
+func _hw_minus(part:PackedVector2Array,poly:PackedVector2Array)->Array:
+	if Geometry2D.intersect_polygons(part,poly).is_empty():return [part]
+	var left:=Geometry2D.clip_polygons(part,poly)
+	var out:=[]
+	if left.any(func(q:PackedVector2Array):return Geometry2D.is_polygon_clockwise(q)) and left.size()>1:
+		var rect:=Rect2(part[0],Vector2.ZERO)
+		for q in part:rect=rect.expand(q)
+		var half:=Rect2(rect.position,Vector2(rect.size.x*.5,rect.size.y) if rect.size.x>rect.size.y else Vector2(rect.size.x,rect.size.y*.5))
+		var other:=Rect2(half.position+(Vector2(half.size.x,0) if rect.size.x>rect.size.y else Vector2(0,half.size.y)),half.size)
+		for r:Rect2 in [half,other]:
+			for piece in Geometry2D.intersect_polygons(part,PackedVector2Array([r.position,Vector2(r.end.x,r.position.y),r.end,Vector2(r.position.x,r.end.y)])):
+				out.append_array(_hw_minus(piece,poly))
+		return out
+	for piece in left:
+		var k:=Geometry2D.triangulate_polygon(piece)
+		for i in range(0,k.size(),3):out.append(PackedVector2Array([piece[k[i]],piece[k[i+1]],piece[k[i+2]]]))
+	return out
+
+func _hw_cut(parts:Array,rect:Rect2)->Array:
+	for k in hw_open.size():
+		if not hw_open_rect[k].intersects(rect):continue
+		var next:=[]
+		for part in parts:next.append_array(_hw_minus(part,hw_open[k]))
+		parts=next
+	return parts
+
+# An upright face beside a cutting: halved along its longest side until each bit is in or out. -> [[corners, normals], ...]
+func _hw_upright(v:PackedVector3Array,n:PackedVector3Array,rect:Rect2)->Array:
+	var near:=false
+	for k in hw_open.size():
+		if hw_open_rect[k].intersects(rect.grow(.01)):near=true
+	if not near:return [[v,n]]
+	var inside:=0
+	for p in [v[0],v[1],v[2],(v[0]+v[1]+v[2])/3.0]:
+		for poly in hw_open:
+			if Geometry2D.is_point_in_polygon(Vector2(p.x,p.z),poly):
+				inside+=1
+				break
+	if inside==4:return []
+	var long:=0
+	for k in 3:
+		if v[k].distance_to(v[(k+1)%3])>v[long].distance_to(v[(long+1)%3]):long=k
+	if v[long].distance_to(v[(long+1)%3])<.3:return [[v,n]] if inside==0 else []
+	var a:=long
+	var b:=(long+1)%3
+	var c:=(long+2)%3
+	var m:=(v[a]+v[b])*.5
+	var mn:=(n[a]+n[b]).normalized()
+	var out:=_hw_upright(PackedVector3Array([v[a],m,v[c]]),PackedVector3Array([n[a],mn,n[c]]),rect)
+	var other:=_hw_upright(PackedVector3Array([m,v[b],v[c]]),PackedVector3Array([mn,n[b],n[c]]),rect)
+	if out.size()==1 and other.size()==1 and is_equal_approx(_hw_size(out[0][0])+_hw_size(other[0][0]),_hw_size(v)):return [[v,n]] # untouched
+	return out+other
+
+func _hw_size(v:PackedVector3Array)->float:return (v[1]-v[0]).cross(v[2]-v[0]).length()
+
+# The ground around a cutting and the street over it, for the collider: every grid cell that touches its hole, minus the open cutting.
+func _hw_lip(site:String)->PackedVector3Array:
+	var faces:=PackedVector3Array()
+	for k in hw_hole.size():
+		if hw_site[k]!=site:continue
+		var r:=hw_hole_rect[k].grow(CELL)
+		for i in range(int(floor((r.position.x-grid_origin.x)/CELL)),int(ceil((r.end.x-grid_origin.x)/CELL))):
+			for j in range(int(floor((r.position.y-grid_origin.y)/CELL)),int(ceil((r.end.y-grid_origin.y)/CELL))):
+				var rect:=Rect2(grid_origin+Vector2(i,j)*CELL,Vector2(CELL,CELL))
+				var gone:=false
+				for corner in [Vector2(0,0),Vector2(CELL,0),Vector2(0,CELL),Vector2(CELL,CELL)]:
+					if Geometry2D.is_point_in_polygon(rect.position+corner,hw_hole[k]):gone=true
+				if not gone:continue
+				for part in _cell_parts(i,j,rect):
+					for n in range(1,part.size()-1):
+						for q in [part[0],part[n],part[n+1]]:faces.append(Vector3(q.x,ground_y(q.x,q.y),q.y))
+	return faces
+
 func touches_cut(rect:Rect2)->bool:
-	for r in up_open_rect:
+	for r in up_open_rect+hw_hole_rect:
 		if r.intersects(rect):return true
 	return false
 
 func in_cut(p:Vector2,margin:=0.0)->bool:
+	for k in hw_hole.size():
+		if not hw_hole_rect[k].grow(margin).has_point(p):continue
+		if Geometry2D.is_point_in_polygon(p,hw_hole[k]):return true
+		if margin>0:
+			for i in hw_hole[k].size():
+				if Geometry2D.get_closest_point_to_segment(p,hw_hole[k][i],hw_hole[k][(i+1)%hw_hole[k].size()]).distance_to(p)<margin:return true
 	for k in up_open.size():
 		if not up_open_rect[k].grow(margin).has_point(p):continue
 		if Geometry2D.is_point_in_polygon(p,up_open[k]):return true
@@ -668,7 +776,8 @@ func in_cut(p:Vector2,margin:=0.0)->bool:
 
 # Polygons minus the open ramps (tiny pieces against huge clip polygons: no holes).
 func cut_away(parts:Array,rect:Rect2)->Array:
-	if up_open.is_empty() or not touches_cut(rect):return parts
+	if not touches_cut(rect):return parts
+	parts=_hw_cut(parts,rect)
 	for k in up_open.size():
 		if not up_open_rect[k].intersects(rect):continue
 		var next:=[]
@@ -936,6 +1045,16 @@ func _ground_cut(mesh:Mesh)->ArrayMesh:
 				var next:=[]
 				for part in parts:next.append_array(Geometry2D.clip_polygons(part,up_trim[k]))
 				parts=next
+			if absf(area)>=1e-4:parts=_hw_cut(parts,rect)
+			elif not parts.is_empty():
+				var bits:=_hw_upright(PackedVector3Array([a,b,c]),PackedVector3Array([nrm[idx[t]],nrm[idx[t+1]],nrm[idx[t+2]]]),rect)
+				if bits.size()!=1:
+					parts=[]
+					for bit in bits:
+						for k in 3:
+							st.set_normal(bit[1][k])
+							st.add_vertex(bit[0][k])
+						count+=1
 			for part in parts:
 				if part==tri:
 					for k in 3:

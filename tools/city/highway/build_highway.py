@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "tools/city"), str(Path(__file__).parent)]
 import build_road_paint as paint  # noqa: E402
 from alignment import SITES, Axis, at, bring, curve, lead, load, site_axis, ties  # noqa: E402
+from cutting import Cutting  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
 
 PIECE = 3.0       # m, one straight cast piece of wall; photos of March 2022 and February 2024 show joints about this far apart
@@ -37,7 +38,8 @@ RAIL = {"height": 0.35, "post": PIECE}   # steel rail on the parapet, checked on
 UPSTAND, RAILS = 0.3, (0.3, 0.55, 0.8)   # m, a steel railing in place of a cast wall: a low concrete upstand and three rails above it (Street View at Arsenal Street and Magazine Gap Road, seen 2026-12-30; heights estimated)
 HEADROOM = 5.1                  # m over a carriageway, TPDM volume 2 table 3.5.1.1
 LOOK = {"deck_asphalt": ((0.069, 0.074, 0.08), 0.92, 0), "highway_concrete": ((0.417, 0.434, 0.440), 0.9, 0), "WhitePaint": ((0.72, 0.72, 0.69), 0.75, 0),
-        "rail_galvanised": ((0.266, 0.296, 0.305), 0.45, 0.6), "rail_green": ((0.10, 0.32, 0.24), 0.5, 0.3), "riser_shadow": ((0.25, 0.24, 0.22), 0.9, 0)}
+        "rail_galvanised": ((0.266, 0.296, 0.305), 0.45, 0.6), "rail_green": ((0.10, 0.32, 0.24), 0.5, 0.3), "riser_shadow": ((0.25, 0.24, 0.22), 0.9, 0),
+        "retaining_concrete": ((0.33, 0.32, 0.29), 0.9, 0), "fw_concrete": ((0.36, 0.35, 0.32), 0.9, 0)}
 
 
 class Mesh:
@@ -328,7 +330,8 @@ FLARE = 1.5                     # m over which an open ramp mouth runs out to th
 class Deck:
     """One deck: every value as a function of s."""
 
-    def __init__(self, d, ground, axis, alone=False):
+    def __init__(self, d, ground, axis, alone=False, cutting=False):
+        self.cutting = cutting                                # where the ground stands above it, the ground gives way and not the road (cutting.py)
         self.alone = alone                                    # a single road of its own, uphill: slopes stand close beside it
         for k in ("left", "right", "z_left", "z_right", "lip_left", "lip_right", "web_left", "web_right", "depth_left", "depth_right"):
             d[k] = np.array(d[k], float)
@@ -398,6 +401,12 @@ class Deck:
     def meet_ground(self):
         """Where a ramp leaves the street, the game's ground can lie above the survey's road by up to half a metre and slope otherwise. Lift both edges there until the road lies on top; up the ramp the lift fades by 3 cm a metre, so the road has no hump."""
         S = np.arange(self.d["from"], min(self.d["from"] + 100, self.d["to"] - 8), 1.0)
+        if self.cutting:                                      # the bank beside it is cut away and must not lift it: it starts at the street's own height, up or down, and is on its own after 10 m
+            s = self.d["from"]
+            l, r = float(at(self.d["left"], s)), float(at(self.d["right"], s))
+            t = np.linspace(l + 0.2 * (r - l), r - 0.2 * (r - l), 15)
+            y = self.g.height(*np.array([self.axis.point(s, v) for v in t]).T) - self.road(s, t)
+            return [[[float(s), round(float(v) + 0.05, 3)], [float(s) + 10, 0.0], [float(S[-1]) + 4, 0.0]] for v in np.polyval(np.polyfit(t, y, 1), (l, r))]
         need = []
         for s in S:
             t = np.linspace(at(self.d["left"], s) + 0.1, at(self.d["right"], s) - 0.1, 25)     # right up to the walls
@@ -577,7 +586,7 @@ class Turned(Deck):
     """A deck seen from its other end, for what happens at its foot."""
 
     def __init__(self, D):
-        self.alone = D.alone
+        self.alone, self.cutting = D.alone, D.cutting
         self.D, self.d, self.g, self.axis = D, turned(D.d, D.axis.length), D.g, TurnedAxis(D.axis)
         self.foot, self.foot_to, self.eased, self.eased_to, self.before, self.walled = D.foot_to, D.foot, None, None, [], {("from" if e == "to" else "to", 1 - k) for e, k in D.walled}
         L = D.axis.length
@@ -705,7 +714,7 @@ class Site:
                         d.update(e["set"]); hit.add(n)
             if len(hit) < len(spots):
                 raise SystemExit("%s: an edit meets no deck: %s" % (name, e["at"]))
-        self.decks = {d["id"]: Deck(d, ground, self.axis, bool(self.spec["site"].get("alone"))) for d in fit["decks"]}
+        self.decks = {d["id"]: Deck(d, ground, self.axis, bool(self.spec["site"].get("alone")), bool(self.spec["site"].get("covered"))) for d in fit["decks"]}
         self.slips = []
         for q in fit.get("approaches", []):
             D, end = self.decks[q["deck"]], q.get("end", "from")
@@ -721,7 +730,7 @@ class Site:
             if "from" in self.spec["site"].get("open", []) and D.d["from"] == min(E.d["from"] for E in self.decks.values()):
                 D.foot = None                                 # the road goes on there, but the game has solid ground in its way: it stops at an open end
             on_ = ground_ + ([[D.d["from"], D.d["from"] + 20]] if D.foot and D.alone else []) + ([[D.d["to"] - 20, D.d["to"]]] if D.foot_to and D.alone else [])
-            if on_:
+            if on_ and not D.cutting:
                 D.clear_ground(on_)
             if self.spec["site"].get("alone"):                # the others have the starts of their walls from the survey
                 D.street_ends(ground_)
@@ -973,10 +982,12 @@ def build(site, level, ground):
                 hp = [h if ("from", k) not in V.drops else 0.0 for k, h in enumerate(V.parapet(s0 + 0.01))]
                 T_ = np.linspace(at(e["left"], s0) + (WALL if hp[0] else 0), at(e["right"], s0) - (WALL if hp[1] else 0), 13)
                 rim = [(lambda p, t=t: (p[0], float(V.road(s0, t)), p[1]))(x.point(s0, t)) for t in T_]
-                rows = run_out(M, V.g, rim, -np.asarray(x.frame(s0)[1]))
+                rows = run_out(M, V.g, rim, -np.asarray(x.frame(s0)[1]), most=4.0 if D.cutting else 12.0)      # a road in a cutting starts level with its street: no long strip over the pavement beside it
                 for _, k in sorted(q for q in V.drops if q[0] == "from"):
                     wing(M, V, k, rows[-k], level, d[end] + (0.1 if end == "from" else -0.1))
         walls(M, D, decks, level, axis)
+    for q in cuttings(site, ground):
+        q.build(M)
     for q in slips:
         D, s = q.ramp, q.ramp.d["from"]                       # the ramp's first edge runs out onto the bank road, so the bus meets no step
         lo, hi = at(D.d["left"], s) + WALL, at(D.d["right"], s) - WALL
@@ -1000,6 +1011,13 @@ def build(site, level, ground):
     if level == "Near":
         lanes(M, site, slips)
     return M, slips
+
+
+def cuttings(site, ground):
+    """Where the game's ground stands above a road of this site. Worked out once, when all heights are final."""
+    if not hasattr(site, "cuttings"):
+        site.cuttings = [Cutting(site, D, ground, pieces) for D in site.decks.values()] if site.spec["site"].get("cutting") else []
+    return site.cuttings
 
 
 def pieces(lo, hi, level):
@@ -1297,6 +1315,8 @@ def checks(site, ground, slips):
     for D in decks.values():
         for s in np.arange(D.d["from"] + 0.5, D.d["to"], 1.0):
             t = np.linspace(at(D.d["left"], s) + WALL + 0.1, at(D.d["right"], s) - WALL - 0.1, 9)
+            if any(a <= s <= b for q in getattr(site, "cuttings", []) if q.D is D for a, b in q.runs):
+                continue                                      # taken out of the ground
             h = ground.height(*np.array([axis.point(s, v) for v in t]).T) - D.road(s, t)
             if np.isfinite(h).any() and np.nanmax(h) > through[0]:
                 through = (round(float(np.nanmax(h)), 2), [round(float(s), 1), round(float(t[np.nanargmax(h)]), 1), D.d["id"]])
@@ -1353,6 +1373,9 @@ def plan(site, slips):
                 if site.spec["site"].get("alone") and end not in site.spec["site"].get("open", []):
                     raise SystemExit("%s %s ends in the air: carry its span on to the street, or mark the end as open" % (site.name, end))
                 out["open_ends"].append([P(D.d[end], at(D.d[k], D.d[end]), D) for k in ("left", "right")])
+    cuts = [c for q in getattr(site, "cuttings", []) for c in q.plan()]
+    if cuts:
+        out["cuts"] = cuts                                    # what tools/build_city.gd takes out of the game's ground
     out["decks"] += [[[round(x, 2), round(z, 2)] for x, z in a.polygon.exterior.coords[:-1]] for a in slips]
     if site.spec["site"].get("closed"):
         out["closed"] = site.spec["site"]["closed"]           # not for the bus yet, and why

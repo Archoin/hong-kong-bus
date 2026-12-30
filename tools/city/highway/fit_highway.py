@@ -29,10 +29,12 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "tools/city"), str(Path(__file__).parent)]
 import landsd_index as L  # noqa: E402
 from alignment import Axis, at, bring, curve, lead, site_axis, ties  # noqa: E402
+from cutting import street_over  # noqa: E402
 from ground_facts import GroundFacts  # noqa: E402
 from placements import DATUM  # noqa: E402
 
 STEP, GRID = 0.5, 0.05          # m between cuts, m between samples across a cut
+SLAB = {"lip": 0.4, "web": 1.4, "depth": 0.8}      # m, a deck the survey draws as a sheet about 0.3 m thick: the thinnest the builder makes
 WALL = 0.25      # thickness of a wall above its sloped foot, m; two back to back make the 0.5 m barrier of the survey cuts
 KNOT = 20.0                     # m between the knots of a height curve: a spline, so no kinks in the grade
 CRAWL = 2.0                     # m of room under a ramp below which it is closed by walls
@@ -669,7 +671,7 @@ def main():
     for d in tracks:
         if len(d["s"]) < 8 / STEP:
             continue
-        S, rows = np.array(d["s"]), []
+        S, rows, sheets = np.array(d["s"]), [], []
         for s, l, r_ in zip(d["s"], d["l"], d["r"]):
             lo, hi = raw[s]
             i, j = np.searchsorted(grid, (l - GRID / 2, r_ + GRID / 2))
@@ -694,6 +696,8 @@ def main():
             solid = float(np.nanmedian(a) < g + 1.2) if np.isfinite(g) else 0.0
             if u is None:
                 rows.append([zl, zr, pl, pr] + [np.nan] * 6 + [solid, g]); continue
+            if in_.any() and 0.1 < np.nanmedian((b - a)[in_]) < 0.5 and np.nanmedian(a[in_]) > g + 2:
+                sheets.append(s)                              # the survey draws this deck as a thin sheet high above the ground: it is a slab
             deep = max(np.polyval(k, l + u[1]) - u[2], np.polyval(k, r_ - u[3]) - u[4])
             if deep > 3.2:                                    # the cut runs through a column or a solid ramp: no soffit here
                 rows.append([zl, zr, pl, pr] + [np.nan] * 6 + [solid, g]); continue
@@ -727,6 +731,8 @@ def main():
         for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):
             thin_ = ~(np.fmin(R[:, 6], R[:, 8]) > 0.5)         # no deck is thinner than that: the cut met a bank or a joint, not the underside
             v = steady(np.where(thin_, np.nan, R[:, col]), 41)
+            if len(sheets) > 6 / STEP:
+                v = np.where(np.isin(S, sheets), SLAB[key.split("_")[0]], v)
             ok = np.isfinite(v)
             E[key] = thin(S[ok], v[ok], 0.12) if ok.any() else None
         gap = []                                               # raised median between two carriageways on one deck
@@ -763,6 +769,7 @@ def main():
         for k, usual in (("lip", 0.6), ("web", 1.5), ("depth", 1.5)):
             l, r = k + "_left", k + "_right"
             if not d[l] and not d[r]:
+                d["unseen"] = True
                 print("no underside in the survey, usual %s: deck s %.0f to %.0f" % (k, d["from"], d["to"]))
             d[l] = d[l] or d[r] or [[d["from"], usual], [d["to"], usual]]
             d[r] = d[r] or d[l]
@@ -824,7 +831,13 @@ def main():
             q[k] = q.pop("_" + k, q[k])
     cols = columns(T, inside, axis, ground, max(z for d in decks for k in ("z_left", "z_right") for _, z in d[k]),
                    lambda i, s: next((float(at(d["left"], s)), float(at(d["right"], s))) for d in decks if d["id"] == i))
+    for d in decks:                                             # no underside in the survey, but the heads of the columns carry the deck: it is no thicker than from there up to the road, 0.8 m at least
+        tops = [float(curve(d["z_left"], c["s"]) + curve(d["z_right"], c["s"])) / 2 - c["flare"][1] for c in cols if c["flare"] and c["deck"] == d["id"]]
+        if d.pop("unseen", False) and tops:
+            d["depth_left"] = d["depth_right"] = [[v, round(float(np.clip(max(tops), 0.8, 1.5)), 2)] for v in (d["from"], d["to"])]
     spec["fit"] = {"decks": decks, "carriageways": kept, "columns": cols, "approaches": approaches(site, axis, decks)}
+    if site.get("covered"):
+        spec["fit"]["covered"] = {"street": street_over(site["covered"], elevated)}
     h, e = np.array(errors["height"]), np.array(errors["edge"])
     spec["fit"]["measured"] = {"cuts": len(axis.stations(STEP)), "height_mean_m": round(float(h.mean()), 3), "height_p95_m": round(float(np.percentile(h, 95)), 3)}
     file.write_text(json.dumps(spec, indent=1) + "\n")
