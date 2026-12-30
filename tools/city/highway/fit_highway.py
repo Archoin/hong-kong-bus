@@ -17,7 +17,6 @@ import warnings
 from pathlib import Path
 
 import numpy as np
-from scipy.signal import savgol_filter
 import shapely
 from scipy.interpolate import CubicSpline
 from shapely.affinity import affine_transform
@@ -214,21 +213,27 @@ def meet(ends, blend=12.0):
                             d[key] = keep + [[s + away] + own, [s, v]] if away < 0 else [[s, v], [s + away] + own] + keep
 
 
-def smooth(v, metres=30.0, jump=0.5):
-    """A deck's edge along the road. The survey draws it in short straight pieces a hand's breadth apart, which reads as a wobbling wall: fit a gentle curve. Real steps (a ramp's slanted mouth) stay."""
-    v = steady(v, 25)
-    k, n = 6, len(v)
-    if n < 20:
-        return v
-    slope = np.array([np.polyfit(range(b - a), v[a:b], 1)[0] for a, b in ((max(0, i - 40), min(n, i + 40)) for i in range(n))])
-    step = np.zeros(n)
-    step[k:-k] = np.abs(v[2 * k:] - v[:-2 * k] - 2 * k * slope[k:-k])
-    cuts = [0] + [int(a + step[a:b].argmax()) for a, b in runs(step > jump)] + [n]
-    out = []
-    for a, b in zip(cuts, cuts[1:]):
-        w = min(int(metres / STEP) | 1, (b - a - 1) | 1 if (b - a) % 2 else (b - a - 1))
-        out.append(savgol_filter(v[a:b], w, 2) if w > 5 else v[a:b])
-    return np.concatenate(out)
+def smooth(at_, v, tol=0.06):
+    """The line of a cast wall or a deck's edge: the calmest curve through what was measured. The survey draws it in short straight pieces and with notches at the feet of sign gantries, which read as a bent or broken wall.
+    A cubic spline with as few knots as keep 90 % of the line within tol, never closer than 40 m; a short wall is straight. Cuts far off the line are left out. A ramp's slanted mouth is handled in side_walls."""
+    at_ = np.asarray(at_, float)
+    s, length = at_ - at_[0], at_[-1] - at_[0]                 # not evenly spaced: cuts can be missing
+    even = np.arange(0, length + STEP / 2, STEP)
+    v = np.interp(s, even, steady(np.interp(even, s, v), 25))
+    for n in range(0, max(1, int(length / 40) + 1)):
+        if n == 0:
+            A = np.stack([np.ones(len(s)), s], 1)
+        else:
+            k = np.linspace(0, length, n + 2)
+            A = np.stack([CubicSpline(k, e, bc_type="natural")(s) for e in np.eye(len(k))], 1)
+        good = np.ones(len(s), bool)
+        for _ in range(4):
+            fit = A @ np.linalg.lstsq(A[good], v[good], rcond=None)[0]
+            off = np.abs(fit - v)
+            good = off <= max(0.1, 3 * np.median(off))
+        if np.percentile(off, 90) < tol:
+            break
+    return fit
 
 
 def soffit(t, lo):
@@ -328,11 +333,13 @@ def side_walls(E, S, d, R, raw, grid):
         if mouth.sum() < 6:                                    # no slanted mouth: the wall starts with the deck
             continue
         cut = np.polyval(np.polyfit(S[mouth][:-3], edge[mouth][:-3], 1), S)
-        ahead = np.r_[line[S < w], smooth(edge[S >= w])]
-        ahead[S < w] += (ahead[S >= w][0] - line[S >= w][0])
+        good = S >= w + 3                                      # the last of the rounded corner stays out of the wall's line
+        ahead = np.r_[np.zeros((~good).sum()), smooth(S[good], edge[good])]
+        i = int(np.argmax(good))
+        ahead[:i] = ahead[i] + (S[:i] - S[i]) * (ahead[i + 10] - ahead[i]) / (S[i + 10] - S[i])
         w = float(S[np.flatnonzero(sign * (cut - ahead) > 0).max() + 1])      # where its line meets the mouth
         E["wall_from"][k] = w
-        E[side] = thin(S, np.where(S < w, cut, ahead), 0.015)
+        E[side] = thin(S, np.where(S < w, cut, ahead), 0.004)
         print("side wall starts late: %s side of the deck from s %.0f, at s %.1f" % (side, S[0], w))
 
 
@@ -367,9 +374,9 @@ def inner_walls(E, decks, raw, grid):
         q["height"] = 1.0 if abs(q["height"] - 1.0) <= 0.35 else q["height"]      # the same cast wall as before the joint; the survey reads it low where the road beside it is banked
         full = np.arange(s0, S[-1] + STEP / 2, STEP)
         for k, side in enumerate(("left", "right")):
-            v = smooth(steady(np.interp(full, S, V[:, k]), 41))
+            v = smooth(full, np.interp(full, S, V[:, k]))
             v = v + (start[k] - v[0]) * np.clip(1 - (full - s0) / 30, 0, 1)      # exactly on from the wall before it
-            q[side] = thin(full, v, 0.015)
+            q[side] = thin(full, v, 0.004)
             q[side][-1][0] = q["to"]
         out.append(q)
     return out
@@ -448,7 +455,7 @@ def main():
         for key, col in (("z_left", 0), ("z_right", 1)):
             E[key], e = grade(S, R[:, col]); errors["height"] += e.tolist()
         for key, col in (("left", d["l"]), ("right", d["r"])):
-            E[key] = thin(S, smooth(col), 0.015)
+            E[key] = thin(S, smooth(S, col), 0.004)
         side_walls(E, S, d, R, raw, grid)
         E["parapet"] = [round(float(np.nanmedian(R[:, 2])), 2), round(float(np.nanmedian(R[:, 3])), 2)]
         for key, col in (("lip_left", 4), ("web_left", 5), ("depth_left", 6), ("web_right", 7), ("depth_right", 8), ("lip_right", 9)):

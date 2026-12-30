@@ -142,7 +142,7 @@ class Approach:
 
 # the road side of every wall: m out from its face, m above the road (None: its full height); from survey cuts, and the photos show the same sloped foot
 SIDE = ((0.30, 0.0), (0.20, 0.2), (0.05, 0.42), (-0.02, None))
-CAP = 1.3                       # two walls whose backs are closer than this are closed on top, m. The survey closes them at about 0.6; a pocket this narrow only looks like a gap
+CAP = 1.5                       # two walls whose backs are closer than this are closed on top, m. The survey closes them at about 0.6; a pocket this narrow only looks like a gap
 EASE = 30.0                     # m over which a deck eases from the heights of the decks before it into its own
 FLARE = 1.5                     # m over which an open ramp mouth runs out to the height of the street
 
@@ -658,6 +658,19 @@ def plan(spec, decks, axis, slips):
     return out
 
 
+def sharpest_bend(decks):
+    """The largest turn of any wall at one joint, in degrees, and where. A cast wall turns by a fraction of a degree; more than one or two looks bent."""
+    lines = [(D.d["id"] + " " + k, D.d[k], (D.d.get("wall_from") or (None, None))[i] or D.d["from"], D.d["to"]) for D in decks.values() for i, k in enumerate(("left", "right"))]
+    lines += [(D.d["id"] + " inner " + k, q[k], q["from"], q["to"]) for D in decks.values() for q in D.d.get("inner", []) for k in ("left", "right")]
+    worst = (0.0, None, None)
+    for name, v, a, b in lines:
+        S = np.arange(a, b, PIECE)
+        if len(S) > 3:
+            turn = np.abs(np.diff(np.degrees(np.arctan(np.diff([float(at(v, s)) for s in S]) / PIECE))))
+            worst = max(worst, (round(float(turn.max()), 2), name, float(S[1 + turn.argmax()])))
+    return {"degrees": worst[0], "at": worst[1:], "allowed": 1.5}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("site"); ap.add_argument("--out"); ap.add_argument("--no-edits", action="store_true")
@@ -677,6 +690,7 @@ def main():
     if a.game:
         (out / (a.site + ".json")).write_text(json.dumps(plan(spec, decks, axis, slips), separators=(",", ":")) + "\n")
     res = checks(spec, decks, axis, ground, slips)
+    res["sharpest_wall_bend"] = sharpest_bend(decks)
     res["triangles"] = {k: M.count() for k, M in levels.items()} | {"Near by surface": {n: sum(len(tri.get(n, ())) for tri in levels["Near"].parts.values()) for n in LOOK}}
     res["ramp_foot_lift_m"] = {k: max(v for side in D.foot for _, v in side) for k, D in decks.items() if D.foot}
     (ROOT / "captures/highway" / a.site).mkdir(parents=True, exist_ok=True)
