@@ -102,6 +102,8 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
 23. One shop, one height (owner, 2026-12-31). `to_game.py` first asks `shops.choose()` which places make one shop, then builds the walls. The highest floor of a shop decides where its openings end, and a lower opening is taller.
     One name board runs over all openings of the shop, street windows included, and goes on round an outer corner with the edge mitred. An awning covers all fronts of a shop on one wall. Nothing is laid over an older board.
     Floors more than 1.1 m apart start a second level. Shops side by side on one wall whose heights differ by 0.3 m or less take the same height. A board may pass over a flight of steps if it hangs 2.35 m above it.
+    A raised board may not cost the shop the windows above it: it goes down again, by 0.7 m at most, until every opening has as many rows of windows over it as with its own height. A front stays 2.3 m high or more, a street window 1.5 m. If that is not enough, the board stays up.
+    An awning needs 2.55 m at every front on its wall, or there is none on that wall.
     `titles.py` draws the title: a picture for the day, one for the night if it shines, and a relief. `test.mjs` tries shops of one to three openings (`level`), `tools/city/windows/check.py` looks at the finished blocks.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
@@ -143,6 +145,8 @@ LD = Lands Department 3D Visualisation Map, photo sheets saved in `captures/para
 | | Street View of `block_1_3` S01a and S08, saved sheets of `stair_pavements.py photos` | 2024-02 | The same at the long row itself, with a concrete edge |
 | One level top edge over a sloping pavement, base taller downhill | Peel Street at the corner, saved as `captures/facade_review/block_-1_1/street_refs/hk_ref_peel.jpg`; date and address not recorded | - | The canopy and the wall over the shop run level while the pavement climbs |
 | Name band level round a corner | Pottinger Street, saved as `hk_ref_pottinger_slope.jpg` in the same folder; date not recorded | - | Red shop front: the band keeps its height round the corner, the steps climb below it |
+| Both names on one line of a long band | Portland Street, Mong Kok, September 2006, saved as `docs/research/sign_layout/09.jpg` (source in `sources.json` there) | - | Kwun Kee Tailor: mark, English and Chinese name on one line, about three quarters of the band, level round the corner |
+| Windows kept over a level board | Stanley Street at Cochrane Street, July 2022, saved as `docs/research/windows/herbs_b.jpg` | - | One board over two windows, a row of windows close above it |
 | Stair street | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | Buildings face the stairs with walls, gates and railings. No shop seen there |
 | Streets, pavements, stairs, markings | The sources of the game's ground: Highways Department pavement polygons and Lands Department survey ([stage 1](../../../docs/CITY_GROUND_STAGE1.md)), paving ([materials](../../../docs/GROUND_MATERIALS.md)), Transport Department markings ([markings](../../../docs/ROAD_MARKINGS.md)) | see there | Everything on the ground |
 

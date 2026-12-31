@@ -1004,7 +1004,7 @@ function build(site, settings) {
       The highest floor decides, so a lower opening gets taller. Only where the floors differ by more than SPREAD does the shop go on at a second level. Shops side by side whose heights nearly agree take the same height.
       site.shops says which places make one shop: [{ places }]. Without it every place is a shop of its own. */
   function align(fronts) {
-    const SPREAD = 1.1, LINE = 0.3, all = []; let n = 0;
+    const SPREAD = 1.1, LINE = 0.3, DOWN = 0.7, LOW_SHOP = 2.3, LOW_STREET = 1.5, all = []; let n = 0;
     for (const { g, fill, holes } of fronts) for (const s of fill) if (s.kind === "shop" || s.kind === "street") { s.n = n++; s.g = g; s.hole = holes.find(h => h[0] === s.a && h[1] === s.b); all.push(s); }
     const way = s => shopV.gr.indexOf(s.g) * 1000 + s.a, given = site.shops || all.map(s => ({ places: [s.n] }));
     const out = given.map(q => {
@@ -1014,7 +1014,7 @@ function build(site, settings) {
     });
     // shops side by side
     const row = out.flatMap(q => q.levels).filter(l => l.F.length).sort((a, b) => way(a.L[0]) - way(b.L[0])); let run = [];
-    const fits_ = R => { const t = max(...R.map(l => l.t)), h = min(...R.map(l => l.nameH)); return t - min(...R.map(l => l.t)) <= LINE && t <= yG - 0.3 - h + 1e-6; };
+    const fits_ = R => { const t = max(...R.map(l => l.t)), h = min(...R.map(l => l.nameH)); return t - min(...R.map(l => l.t)) <= LINE && t <= yG - 0.3 - h + 1e-6 && R.every(l => rows_(l, t) || !rows_(l, l.t)); };
     const close = () => { if (run.length > 1) { const t = max(...run.map(l => l.t)), h = min(...run.map(l => l.nameH)); for (const l of run) { l.t = t; l.nameH = h; } } run = []; };
     for (const l of row) { if (run.length && (run[0].L[0].g !== l.L[0].g || !fits_([...run, l]))) close(); run.push(l); } close();
     for (const q of out) for (const l of q.levels) {
@@ -1029,8 +1029,14 @@ function build(site, settings) {
       if (!l.F.length) { l.t = min(max(...l.L.map(s => s.t)), yG - 0.4); l.nameH = 0; return l; }
       l.nameH = min(...l.F.map(s => s.nameH)); const top = yG - 0.3 - l.nameH, floor_ = min(...l.F.map(s => s.gy)); l.t = max(...l.F.map(s => s.t));
       for (const s of l.L) if (s.kind === "street" && s.t > l.t && s.t - floor_ <= 2.95 + SPREAD) l.t = s.t;
-      l.t = min(l.t, top); return l;
+      l.t = min(l.t, top); if (rows_(l, l.t)) return l;
+      // so high, the board would take the windows over the shop: it goes down until they fit again, if every opening stays tall enough
+      const least = max(...l.L.map(s => s.gy + (s.kind === "shop" ? LOW_SHOP : LOW_STREET)));
+      for (let t = l.t - 0.02; t >= max(least, l.t - DOWN); t -= 0.02) if (rows_(l, t)) { l.t = t; return l; }
+      return l;
     }
+    /** Do the openings of a level keep as many rows of windows above them as each would have with its own height? */
+    function rows_(l, t) { return l.L.every(s => above(t + (s.kind === "shop" ? 0.12 + l.nameH + 0.25 : 0.4)).length >= (s.own ??= s.rows.length)); }
   }
   /** Does b go on where a ends, straight on or round an outer corner? */
   function touch(a, b) { return a.g === b.g ? b.a - a.b < 0.95 && b.a > a.a : !!corner(a.g, b.g) && a.g.L - a.b + b.a < 0.95; }
@@ -1065,8 +1071,8 @@ function build(site, settings) {
     };
     for (const C of l.over) if (!put(C)) { const by = []; for (const s of C) if (by.length && by[by.length - 1][0].g === s.g) by[by.length - 1].push(s); else by.push([s]); for (const D of by) if (!put(D)) for (const s of D) if (s.kind === "shop") put([s]); }      // something stands in the way of the long board
   }
-  function cloths(q, l) {                                                           // one awning over the fronts of a shop, or none
-    const F = l.F.filter(s => s.nameH && l.t - s.gy > 2.55); if (!F.length || !F.some(s => chance("awn", s.g.id, s.i) < P.awnings)) return;
+  function cloths(q, l) {                                                           // one awning over the fronts of a shop on a wall, or none if it would hang too low at one of them
+    const low = s => !s.nameH || l.t - s.gy <= 2.55, F = l.F.filter(s => !l.F.some(q => q.g === s.g && low(q))); if (!F.length || !F.some(s => chance("awn", s.g.id, s.i) < P.awnings)) return;
     const by = []; for (const s of F) { const c = by[by.length - 1], k = c && c[c.length - 1]; if (c && k.g === s.g && s.a - k.b < 0.5) c.push(s); else by.push([s]); }
     for (const C of by) if (!awning(C[0].g, C[0].a + 0.03, C[C.length - 1].b - 0.03, l.t + 0.06, 1.05, C.map(s => s.n)) && C.length > 1) for (const s of C) awning(s.g, s.a + 0.03, s.b - 0.03, l.t + 0.06, 1.05, [s.n]);
   }
