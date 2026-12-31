@@ -2,7 +2,7 @@
 """Rule 22: the constructor fills the shop fronts, street windows, name boards and awnings it keeps. to_game.py calls furnish() for every block.
 
 Which shop goes where: tools/city/windows/stores.py (and store_picks.json, a person's own choices). What it looks like: windows.py, panels.py, rooms.py.
-A shop with several openings has one room behind all of them (owner, 2026-12-30). Doors and hanging signs stay marked places.
+A shop with several openings has one room behind all of them, and round a corner that room faces the main street: corner.py (owner, 2026-12-30). Doors and hanging signs stay marked places.
 
   assets/city/shops/<block>.json          what scripts/shop_rooms.gd needs to show the deep rooms close to the camera
   assets/city/shops/<block>_signs.png     every name board and awning edge, and a flat picture of every window; _small: the same at a quarter of the size, for far away
@@ -23,6 +23,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE.parent / "windows")]
+import corner  # noqa: E402
 import panels  # noqa: E402
 import rooms  # noqa: E402
 import stores  # noqa: E402
@@ -141,6 +142,14 @@ class Place:
         body.quad([self.at(x, y, z), self.at(x + w, y, z), self.at(x + w, y + h, z), self.at(x, y + h, z)], self.B[2], colour, [(u, v + b), (u + a, v + b), (u + a, v), (u, v)])
 
 
+def standing(c, centre):
+    """The room of a corner shop for scripts/shop_rooms.gd: where it stands in the block, where its boards end, its outer walls and the openings in them, measured down from the ceiling."""
+    X, Y, w, h = c["box"]
+    o = np.array(c["o"]) - centre + [0, Y, 0]
+    wall = lambda q: [*q["a"], *q["b"], *([q["hole"][0], q["hole"][1], Y - q["hole"][3], Y - q["hole"][2]] if q["hole"] else [-1 if q["back"] else 0, 0, -1, 0])]
+    return dict(o=np.round(o, 3).tolist(), right=c["right"], normal=c["normal"], left=round(X, 3), ends=np.round(c["ends"], 3).tolist(), walls=[np.round(wall(q), 3).tolist() for q in c["walls"]])
+
+
 def furnish(block, slots, centre):
     """slots: the places the constructor kept in this block, in world metres. Returns the surfaces of the levels Near and Mid."""
     ART.mkdir(parents=True, exist_ok=True)
@@ -154,7 +163,7 @@ def furnish(block, slots, centre):
         W_ = W.WIN[shop["design"]]
         if rooms.several(shop):
             name = f"rooms/{block}_{shop['sections'][0]['n']}"
-            jobs += [(n, x, tuple(shop["size"])) for n, x in rooms.furnish(shop, name)]
+            jobs += [(n, x, tuple(shop["size"])) for n, x in (corner.furnish_corner if corner.is_corner(shop) else rooms.furnish)(shop, name)]
         else:
             for p in (p for s in shop["sections"] for p in s["panes"]):
                 jobs += picture(p["pic"])
@@ -177,8 +186,13 @@ def furnish(block, slots, centre):
         P = {k: Image.open(W.OUT / f"{k}.png").convert("RGB").resize((dots(w, SIGN), dots(h, SIGN)), Image.LANCZOS) for k, (w, h) in sizes.items()}
         glow = {k: light(im) for k, im in P.items()}
         with ThreadPoolExecutor(6) as pool:
-            panes = [(f"{s['n']}.{i}", p) for t in plan["stores"] for s in t["sections"] for i, p in enumerate(s["panes"])]
-            P |= dict(zip((k for k, _ in panes), pool.map(lambda x: look_in(x[1]["pic"], x[1]["part"], (dots(x[1]["w"], FLAT), dots(x[1]["h"], FLAT))), panes)))
+            panes = [(f"{s['n']}.{i}", p, s, t.get("corner")) for t in plan["stores"] for s in t["sections"] for i, p in enumerate(s["panes"])]
+
+            def flat(x):
+                _, p, s, c = x
+                size = dots(p["w"], FLAT), dots(p["h"], FLAT)
+                return corner.from_afar(c, s, size, ART) if c else look_in(p["pic"], p["part"], size)
+            P |= dict(zip((x[0] for x in panes), pool.map(flat, panes)))
         im, at = sheet(P)
         im.save(ART / f"{block}_signs.png", optimize=True)
         im.resize((im.width // 4, im.height // 4), Image.BOX).save(ART / f"{block}_small.png", optimize=True)
@@ -207,7 +221,7 @@ def furnish(block, slots, centre):
                 if k in s:
                     f = s[k]["pic"]
                     Place(s[k], centre).picture(sign, 0, 0, s[k]["w"], s[k]["h"], 0, [0.9 * min(1, (0.3 / glow[f]) ** 0.6), 0, 0, 1], at[f])
-        show += [dict(pic=pic, win=np.round(p["room"], 3).tolist(), depth=p["depth"], sway=list(look["sway"]), side=look["side"], dim=round(dim, 3), panes=P_) for pic, (p, P_) in by.items()]
+        show += [dict(pic=pic, win=np.round(p["room"], 3).tolist(), depth=p["depth"], sway=list(look["sway"]), side=look["side"], dim=round(dim, 3), panes=P_, **({"corner": standing(t["corner"], centre)} if "corner" in t else {})) for pic, (p, P_) in by.items()]
     (ART / f"{block}.json").write_text(json.dumps(dict(block=block, key=key, rooms=show, at=at, glow=glow), separators=(",", ":")) + "\n")
     for t in plan["stores"]:                                                        # where a board was drawn is no fact about the shop
         for s in t["sections"]:

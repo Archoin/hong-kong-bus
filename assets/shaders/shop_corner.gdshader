@@ -1,10 +1,11 @@
-// A shop round a corner (corner.py), for review. The room is real: every ray goes through the glass and meets boards, walls, floor and ceiling where they stand.
+// A shop round a corner (tools/city/windows/corner.py), put by scripts/shop_rooms.gd over the flat pictures of its windows. The room is real: every ray goes through the glass and meets boards, walls, floor and ceiling where they stand.
 // Room space: x along the front, y down from the ceiling, z into the shop, in metres. The three pictures stand parallel to the front, so another street sees them from the side.
 shader_type spatial;
 render_mode cull_back, unshaded, shadows_disabled;
 uniform sampler2D back_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D mid_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D front_tex : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D sheet : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D street_day : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D street_night : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 room_o;                 // where x and z are 0, at the height of the ceiling
@@ -18,7 +19,8 @@ uniform vec4 ends = vec4(-1e3, 1e3, -1e3, 1e3);   // where the middle and the fr
 uniform vec3 side_col : source_color = vec3(0.7, 0.5, 0.3);
 uniform float dim = 0.8;
 uniform float night = 0.0;
-const int MOST = 10;
+uniform float ready = 1.0;           // 0: the flat picture on the sheet (UV2), 1: the room
+const int MOST = 12;
 uniform int walls = 0;
 uniform vec4 wall[MOST];             // from x, z to x, z, the inside on the right hand
 uniform vec4 hole[MOST];             // the opening: from and to along the wall, top and bottom. z < 0: none. x < 0 as well: the back wall
@@ -57,9 +59,9 @@ void fragment() {
 		float over = depth.z - q.z; bool right = q.x > left + win.x * 0.5;
 		bu.x = right ? over / win.x : 1.0 - over / win.x; shade = 0.8;
 	}
-	vec2 bx = dFdx(at.xy) / win, by = dFdy(at.xy) / win;       // size of a dot on the glass: near enough for the far picture too
 	float grow = 1.0 + reach / max(length((INV_VIEW_MATRIX * vec4(VERTEX, 0.0)).xyz), 0.5);
-	float dot_ = length(VERTEX) * 0.0011 * grow;
+	// size of a dot of the screen there
+	float dot_ = length(VERTEX) * max(length(dFdx(v)), length(dFdy(v))) * 0.8 * grow;
 	vec3 c;
 	if (goods) c = textureGrad(back_tex, clamp(bu, 0.002, 0.998), vec2(dot_ / win.x / max(abs(dot(dir.xz, vec2(0.0, 1.0))), 0.3), 0.0), vec2(0.0, dot_ / win.y)).rgb * shade;
 	else c = side_col * (flat_ ? (dir.y < 0.0 ? 1.15 : 0.55) : 0.82) * (1.0 - 0.3 * clamp(q.z / depth.z, 0.0, 1.0));
@@ -106,5 +108,6 @@ void fragment() {
 	vec2 r = (vec2(COLOR.r * 80.0, 0.0) + UV + g.xy / g.z * 13.0 + vec2(20.0, 9.0)) / vec2(40.0, 15.0);
 	vec2 m = vec2(1.0 - abs(fract(r.x * 0.5) * 2.0 - 1.0), clamp(r.y, 0.01, 0.99));
 	float f = clamp(0.04 + 0.96 * pow(1.0 - clamp(g.z, 0.0, 1.0), 5.0) + mix(0.018, 0.02, night), 0.0, 0.92);
-	ALBEDO = c * (1.0 - f) + mix(texture(street_day, m).rgb * 0.715, texture(street_night, m).rgb * 1.3, night) * f;
+	c = c * (1.0 - f) + mix(texture(street_day, m).rgb * 0.715, texture(street_night, m).rgb * 1.3, night) * f;
+	ALBEDO = mix(texture(sheet, UV2).rgb * mix(0.84, dim, night), c, ready);
 }

@@ -9,6 +9,7 @@ const SHEET_CLOSE := 170.0  # m to the middle of the block: the full sheet of bo
 const SHEET_GONE := 200.0
 const AT_ONCE := 2          # shops that load at the same time
 const FADE := 0.35          # s from the flat picture to the room
+const MOST_WALLS := 12      # as MOST in shop_corner.gdshader
 const LAYERS := ["back", "mid", "front"]
 static var night := 0.0
 static var at_once := false      # tools that take single pictures set this: load everything close by before the next picture
@@ -111,7 +112,8 @@ func _loaded(room: Dictionary) -> bool:
 func _open(r: Dictionary):
 	var room: Dictionary = r.data
 	var m := ShaderMaterial.new()
-	m.shader = preload("res://assets/shaders/shop_room.gdshader")
+	m.shader = preload("res://assets/shaders/shop_corner.gdshader") if room.has("corner") else preload("res://assets/shaders/shop_room.gdshader")
+	if room.has("corner"): _stand(m, room.corner)
 	for l in LAYERS: m.set_shader_parameter(l + "_tex", ResourceLoader.load_threaded_get(_file(room, l)))
 	m.set_shader_parameter("sheet", _signs.get_shader_parameter("sheet"))
 	m.set_shader_parameter("street_day", preload("res://assets/city/shops/mirror_day.png"))
@@ -131,6 +133,24 @@ func _open(r: Dictionary):
 	r.node = o
 	r.ready = 1.0 if at_once else 0.0
 	r.state = 2
+
+# A shop round a corner: one room with its own outer walls, facing the main street (tools/city/windows/corner.py)
+func _stand(m: ShaderMaterial, c: Dictionary):
+	var wall: Array[Vector4] = []
+	var hole: Array[Vector4] = []
+	for q in c.walls:
+		wall.append(Vector4(q[0], q[1], q[2], q[3]))
+		hole.append(Vector4(q[4], q[5], q[6], q[7]))
+	m.set_shader_parameter("walls", wall.size())
+	wall.resize(MOST_WALLS)
+	hole.resize(MOST_WALLS)
+	m.set_shader_parameter("wall", wall)
+	m.set_shader_parameter("hole", hole)
+	m.set_shader_parameter("room_o", _v3(c.o))
+	m.set_shader_parameter("room_r", _v3(c.right))
+	m.set_shader_parameter("room_n", _v3(c.normal))
+	m.set_shader_parameter("left", c.left)
+	m.set_shader_parameter("ends", Vector4(c.ends[0], c.ends[1], c.ends[2], c.ends[3]))
 
 func _panes(panes: Array) -> ArrayMesh:
 	var st := SurfaceTool.new()

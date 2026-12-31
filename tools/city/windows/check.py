@@ -1,5 +1,5 @@
 """Checks for the layered windows and the list of shop types. Run after windows.py."""
-import json, multiprocessing, sys
+import json, math, multiprocessing, sys
 from pathlib import Path
 from PIL import Image
 D = Path(__file__).parent; sys.path[:0] = [str(D), str(D.parent/'neon')]
@@ -60,7 +60,14 @@ for f in [*sorted(stores.OUT.glob('block_*.json')), *sorted((shop_types.ROOT/'to
         if not t['picked'] and not t.get('room'):
             q = [p['pic'].split('_p')[-1] if p['kind'] == 'tall' else p['pic'] for s in t['sections'] for p in s['panes']]; assert len(set(q)) == len(q), (t['id'], 'a joke comes twice')
             assert not any(s['sign'] for s in t['sections'][1:] if s['n']-1 in {x['n'] for x in t['sections']}), (t['id'], 'a hanging sign inside the shop')
-        if t.get('room'):      # one room: every opening looks into the same drawing, at its own place in it
+        if t.get('corner'):    # one room that faces the main street: every opening is a hole in its outer wall, and the boards stand inside
+            c = t['corner']; w = c['walls']; assert sum(q['hole'] is not None for q in w) == len(t['sections']) and sum(q['back'] for q in w) == 1 and len(w) <= 12, (t['id'], 'walls of the corner room')
+            assert all(math.dist(a['b'], b['a']) < .01 for a, b in zip(w, w[1:]+w[:1])), (t['id'], 'a gap in the walls of the corner room')
+            area = sum(q['a'][0]*q['b'][1]-q['b'][0]*q['a'][1] for q in w); assert area > 0 and all((q['b'][0]-q['a'][0])*(r['b'][1]-r['a'][1])-(q['b'][1]-q['a'][1])*(r['b'][0]-r['a'][0]) > -.02 for q, r in zip(w, w[1:]+w[:1])), (t['id'], 'the corner room turns inwards')
+            for z, l, r_ in ((c['depth'][1], *c['ends'][:2]), (c['depth'][0], *c['ends'][2:])):
+                X = sorted(q['a'][0]+(q['b'][0]-q['a'][0])*(z-q['a'][1])/(q['b'][1]-q['a'][1]) for q in w if min(q['a'][1],q['b'][1]) < z < max(q['a'][1],q['b'][1])); assert X[0]-.01 <= l < r_ <= X[-1]+.01, (t['id'], 'a board sticks through the wall')
+            assert t['sections'][c['front']]['name'] == 'name' or t['sections'][c['front']]['kind'] != 'shopfronts', (t['id'], 'the name hangs on the wrong side')
+        elif t.get('room'):      # one room: every opening looks into the same drawing, at its own place in it
             P = [s['panes'][0] for s in t['sections']]; assert len({(p['pic'], *p['room'], *p['depth']) for p in P}) == 1 and all(len(s['panes']) == 1 for s in t['sections']), (t['id'], 'not one room')
             assert all(p['part'][0] >= 0 and p['part'][1] >= 0 and p['part'][0]+p['part'][2] <= 1 and p['part'][1]+p['part'][3] <= 1 for p in P), (t['id'], 'an opening outside the room')
             words(rooms.stage(t['design'], t['version'], rooms.Box(rooms.holes(t['sections']))), t['id'])
