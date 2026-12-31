@@ -241,7 +241,8 @@ def main():
     name = f"_{a.block}" if a.block else ""
     near, far = buildings()
     grid, land = ground(near + far)
-    data = {"buildings": near, "far": far, "ground": grid}
+    import hang
+    data = {"buildings": near, "far": far, "ground": grid, "streets_named": hang.streets((X0, X1, Z0, Z1), (CX, CZ))}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"data{name}.json").write_text(json.dumps(data, separators=(",", ":")))
     print(len(near), "buildings,", len(far), "neighbours round them,", round((OUT / f"data{name}.json").stat().st_size / 1024), "kB")
@@ -251,7 +252,7 @@ def main():
     data["streets"] = surface(land)
     data["tuned"] = json.loads(tuned.read_text()) if tuned.exists() else {}
     page = (HERE / "page.html").read_text()
-    for mark, text in (("/*BUILDER*/", (HERE / "builder.js").read_text()), ("/*SITE*/", (HERE / "site.js").read_text()), ('"DATA"', json.dumps(data, separators=(",", ":"))),
+    for mark, text in (("/*BUILDER*/", (HERE / "builder.js").read_text()), ("/*SITE*/", (HERE / "site.js").read_text()), ("/*HANG*/", (HERE / "hang.js").read_text()), ('"STOCK"', (HERE / "sign_stock.json").read_text()), ('"DATA"', json.dumps(data, separators=(",", ":"))),
                        ('"SHEETS"', json.dumps(kept(f"sheets{name}.json", lambda: sheets([b["id"] for b in near]), sorted((ROOT / "captures/parametric/refs_-7_-2").glob("*.png"))))), ('"REFS"', json.dumps(kept("references.json", references, [Path(__file__)]), ensure_ascii=False))):
         assert page.count(mark) == 1, mark
         page = page.replace(mark, text)

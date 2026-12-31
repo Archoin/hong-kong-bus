@@ -27,6 +27,15 @@ function sites(data, heights, classes) {
     if (e.n[0] * f.n[0] + e.n[1] * f.n[1] < 0.995) return false; const d = p => p[0] * e.n[0] + p[1] * e.n[1], t = p => p[0] * -e.n[1] + p[1] * e.n[0], u = [t(e.a), t(e.b)].sort((x, y) => x - y), v = [t(f.a), t(f.b)].sort((x, y) => x - y), lo = Math.max(u[0], v[0]), hi = Math.min(u[1], v[1]); if (hi - lo < -0.7) return false;
     const m = (lo + hi) / 2, w = (m - t(f.a)) / ((t(f.b) - t(f.a)) || 1); return Math.abs(e.o - k * STEP - (d(f.a) + (d(f.b) - d(f.a)) * w - o.step * STEP)) < 0.02;
   }));
+  /** The street a wall at a point looks at (n: the way out), which side of it the wall stands on, and how many signs hang there on 10 m of front (sign_density.json). */
+  const lines = (data.streets_named || []).map(l => ({ ...l, box: box(l.line) }));
+  const signs = (x, z, n) => {
+    let best = null; for (const l of lines) if (x > l.box[0] - 32 && x < l.box[2] + 32 && z > l.box[1] - 32 && z < l.box[3] + 32) for (let i = 1; i < l.line.length; i++) {
+      const [a, b] = [l.line[i - 1], l.line[i]], p = b[0] - a[0], q = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * p + (z - a[1]) * q) / (p * p + q * q || 1))), u = [a[0] + p * t - x, a[1] + q * t - z], d = Math.hypot(...u); if (d > 32 || d > 1.5 && (u[0] * n[0] + u[1] * n[1]) / d < 0.7) continue;
+      const cost = d; if (!best || cost < best.cost) { const along = Math.abs(p) > Math.abs(q) ? [Math.sign(p) * p, Math.sign(p) * q] : [Math.sign(q) * p, Math.sign(q) * q]; best = { cost, street: l.name, density: l.density, side: along[0] * n[1] - along[1] * n[0] > 0 ? 1 : -1 }; }
+    }
+    return best && { street: best.street, side: best.side, density: best.density };
+  };
   /** tops: heights of neighbours that were changed on the page. */
   function site(b, ring = b.ring, tops = {}) {
     const q = box(ring), R = 32;
@@ -36,7 +45,7 @@ function sites(data, heights, classes) {
     for (const o of others) if (o.top > top + 3) { o.from = top - 1;      // a taller one that overlaps this building rises out of its roof
       const n = o.ring.length, m = [0, 1].map(k => o.ring.reduce((a, p) => a + p[k], 0) / n); if (mine(m) && o.ring.filter(p => mine([p[0] * 0.9 + m[0] * 0.1, p[1] * 0.9 + m[1] * 0.1])).length > 0.7 * n) o.foot = Math.max(o.foot, top - 1); }
     const stand = !b.own && stands({ ground: b.ground, ring }) ? b.ground : null;
-    return { id: b.id, stand, joint: (b.step || 0) * STEP, ring, height: b.height, base: b.ground, others, ground, street, kind, flight, cover, posts: b.posts || [], keep: b.keep || [] };
+    return { id: b.id, stand, joint: (b.step || 0) * STEP, ring, height: b.height, base: b.ground, others, ground, street, kind, signs, flight, cover, posts: b.posts || [], keep: b.keep || [] };
   }
   for (const b of all) { const s = site(b); b.edges = edges(B.build({ ...s, probe: true }, B.guess(s))); }
   for (const b of all) {

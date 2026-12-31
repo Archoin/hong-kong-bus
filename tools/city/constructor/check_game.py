@@ -7,6 +7,9 @@
   hanging   a shop front or marked door more than 1.2 m above the ground in front of it
   open      a wall whose foot does not reach the ground, by the metre: one can look under the building
   empty     a marked place for a shop in a block that has its shops: rule 22 did not run on it
+  loose     an arm of a hanging sign that does not end at a wall, or ends at a window (rule 24)
+  through   a hanging sign with a piece of a building or another sign inside it
+  low       a hanging sign less than 5.8 m over a road or 2.8 m over a pavement (rule 24)
   solid     a wall without a solid wall behind it, or a solid wall over a road
 """
 import json
@@ -104,6 +107,9 @@ def check(block):
     hit = set(tree.query(shapely.points(inside[:, 0], inside[:, 2]), predicate="intersects")[0].tolist())
     for k in set(range(int(big.sum()))) - hit:
         found["solid"].append(tuple(np.round(mid[big][k], 1).tolist()))
+    if "HangSign" in near:
+        signs = json.loads((ROOT / f"tools/source/city/shops/{block}.json").read_text())["signs"]
+        found["loose"], found["through"], found["low"] = loose(near, centre, signs), through(near, centre, signs), low_signs(ground, signs)
     facts = GroundFacts()
     for s, r in zip(solid, rings):
         x, z = np.array(r.representative_point().coords[0])
@@ -111,6 +117,71 @@ def check(block):
         if facts.cls([x], [z])[0] == 1 and s["y0"] < y + 4.5 and s["y1"] > y + .5:
             found["solid"].append(("over a road", s["building"], round(x, 1), round(z, 1)))
     return found, foot(near, centre, ground)
+
+
+def loose(near, centre, signs):
+    """The arms of the signs over the street (rule 24): from 0.6 m out, is the first thing on the way in a wall, and does the arm reach it?"""
+    out, parts = [], []
+    for k in ("ShellWall", "ArchGlassV4"):
+        if k in near:
+            T = near[k][0].reshape(-1, 3, 3) + centre
+            parts.append((T, np.full(len(T), k != "ShellWall")))
+    T, pane = (np.concatenate(x) for x in zip(*parts))
+    for i, s in enumerate(signs):
+        r, foot_ = np.array(s["right"]), np.array(s["corner"]) - np.array(s["right"]) * s["reach"]
+        for y in s["arms"]:
+            o = np.array([foot_[0], y, foot_[2]]) + r * min(0.6, s["reach"])
+            by = ((T.min(1) < o + 1) & (T.max(1) > o - 1)).all(1)
+            t, p = T[by], pane[by]
+            a, b, c = t[:, 0], t[:, 1] - t[:, 0], t[:, 2] - t[:, 0]             # ray and triangle, Moeller and Trumbore
+            h = np.cross(-r, c)
+            det = np.einsum("ij,ij->i", b, h)
+            ok = np.abs(det) > 1e-9
+            q = np.where(ok, 1 / np.where(ok, det, 1), 0)
+            u = np.einsum("ij,ij->i", o - a, h) * q
+            w = np.cross(o - a, b)
+            v, far = w @ -r * q, np.einsum("ij,ij->i", c, w) * q
+            hit = ok & (u > -1e-6) & (v > -1e-6) & (u + v < 1 + 1e-6) & (far > 0)
+            gap = far[hit].min() - min(0.6, s["reach"]) if hit.any() else np.inf
+            if gap > 0.03 or gap < -0.3 or p[hit][far[hit].argmin()]:
+                out.append((round(float(min(gap, 99)), 2), s["building"], i, s["sign"], round(y, 1), *np.round(foot_[[0, 2]], 1).tolist()))
+    return out
+
+
+def through(near, centre, signs):
+    """Signs with something in them: the box of a sign, 1 cm smaller on each side, against every triangle of the block except those of the signs and their steel."""
+    T, out = np.concatenate([near[k][0].reshape(-1, 3, 3) for k in near if k not in ("HangSign", "RoomWall")]) + centre, []
+    local = lambda s, P: np.stack([(P - s["corner"]) @ np.array(s["right"]), P[..., 1] - s["corner"][1], (P - s["corner"]) @ np.array(s["normal"])], -1)
+    for i, s in enumerate(signs):
+        half = np.array([s["w"] / 2, s["h"] / 2, s["d"] / 2]) - 0.01
+        t = T[((T.min(1) < s["corner"] + np.array(12)) & (T.max(1) > s["corner"] - np.array(12))).all(1)]
+        q = local(s, t) - [s["w"] / 2, s["h"] / 2, 0]
+        e = np.stack([q[:, 1] - q[:, 0], q[:, 2] - q[:, 1], q[:, 0] - q[:, 2]], 1)
+        axes = [np.broadcast_to(a, (len(q), 3)) for a in np.eye(3)] + [np.cross(e[:, 0], e[:, 1])] + [np.cross(e[:, j], np.eye(3)[k]) for j in range(3) for k in range(3)]
+        apart = np.zeros(len(q), bool)
+        for a in axes:                                                          # a plane between box and triangle, if there is one
+            p, r = np.einsum("ijk,ik->ij", q, a), np.abs(a) @ half
+            apart |= (p.min(1) > r) | (p.max(1) < -r)
+        if (~apart).any():
+            out.append((int((~apart).sum()), s["building"], i, s["sign"], *np.round(s["corner"], 1).tolist()))
+        for j, o in enumerate(signs[:i]):
+            if o["corner"][1] < s["corner"][1] + s["h"] and s["corner"][1] < o["corner"][1] + o["h"]:
+                a, b = (shapely.LineString([np.array(v["corner"])[[0, 2]], (np.array(v["corner"]) + np.array(v["right"]) * v["w"])[[0, 2]]]).buffer(v["d"] / 2, cap_style="flat") for v in (s, o))
+                if a.intersection(b).area > 1e-4:
+                    out.append((1, "sign", i, s["sign"], j, o["sign"], *np.round(s["corner"], 1).tolist()))
+    return out
+
+
+def low_signs(ground, signs):
+    facts, out = GroundFacts(), []
+    for i, s in enumerate(signs):
+        u = np.linspace(0, s["w"], 9)
+        x, z = s["corner"][0] + s["right"][0] * u, s["corner"][2] + s["right"][2] * u
+        y, road = ground.top(x, z), facts.cls(x, z) == 1
+        air = s["corner"][1] - y - np.where(road, 5.8, 2.8)
+        if air.min() < -0.05:
+            out.append((round(float(-air.min()), 2), i, s["sign"], *np.round(s["corner"], 1).tolist()))
+    return out
 
 
 def foot(near, centre, ground):
@@ -157,7 +228,8 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(5) as pool:
         for b, (f, o) in zip(blocks, pool.map(check, blocks)):
             c = f["covered"]
-            print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}" + (f" | empty {len(f['empty'])}" if "empty" in f else ""))
+            print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}" + (f" | empty {len(f['empty'])}" if "empty" in f else "")
+                  + "".join(f" | {k} {len(f[k])}" for k in ("loose", "through", "low") if k in f))
             if "--list" in sys.argv:
                 for k, v in {**f, "open": o}.items():
                     print("   ", k, sorted(v, key=lambda q: -q[0] if isinstance(q[0], float) else 0)[:8])

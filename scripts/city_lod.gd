@@ -28,5 +28,5 @@ func _ready():
 	var block := String(get_parent().name)
 	if ShopRooms.exists(block):
 		var rooms := ShopRooms.new()
-		rooms.setup(block, levels.slice(0, 2))
+		rooms.setup(block, levels)
 		add_child(rooms)

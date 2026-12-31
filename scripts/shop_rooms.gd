@@ -17,6 +17,7 @@ static var _all: Array[ShopRooms] = []
 var rooms: Array[Dictionary] = []
 var _block := ""
 var _signs := ShaderMaterial.new()
+var _hang: ShaderMaterial      # the signs over the street, or null (tools/city/constructor/hang.py)
 var _sheet := ""
 var _relief_part := 0.0      # share of the sheet that has a relief; blocks built before the new titles have none
 var _wanted := ""
@@ -33,10 +34,14 @@ func setup(block: String, levels: Array):
 	name = "ShopRooms"
 	_block = block
 	_signs.shader = preload("res://assets/shaders/shop_sign.gdshader")
+	if ResourceLoader.exists(ART + block + "_hang.png"):
+		_hang = ShaderMaterial.new()
+		_hang.shader = preload("res://assets/shaders/hang_sign.gdshader")
 	_use_sheet("small", load(ART + block + "_small.png"))
 	for level: MeshInstance3D in levels:
 		for i in level.mesh.get_surface_count():
 			if level.mesh.surface_get_material(i).resource_name == "RoomSign": level.set_surface_override_material(i, _signs)
+			elif level.mesh.surface_get_material(i).resource_name == "HangSign": level.set_surface_override_material(i, _hang)
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ART + block + ".json"))
 	_relief_part = data.get("relief", 0.0)
 	for room: Dictionary in data.rooms:
@@ -52,6 +57,7 @@ func _v3(a: Array) -> Vector3: return Vector3(a[0], a[1], a[2])
 
 func _light():
 	_signs.set_shader_parameter("night", night)
+	if _hang: _hang.set_shader_parameter("night", night)
 	for r in rooms:
 		if r.node: r.node.material_override.set_shader_parameter("night", night)
 
@@ -61,6 +67,11 @@ func _use_sheet(which: String, picture: Texture2D):
 	_signs.set_shader_parameter("relief", load(ART + _block + "_relief.png") if bumpy else null)
 	_signs.set_shader_parameter("relief_part", _relief_part if bumpy else 0.0)
 	_signs.set_shader_parameter("sheet", picture)
+	if _hang:
+		var size := "" if which == "signs" else "_small"
+		_hang.set_shader_parameter("paint", load(ART + _block + "_hang" + size + ".png"))
+		_hang.set_shader_parameter("glow", load(ART + _block + "_hang_glow" + size + ".png"))
+		_hang.set_shader_parameter("night", night)
 	_signs.set_shader_parameter("night", night)
 	for r in rooms:
 		if r.node: r.node.material_override.set_shader_parameter("sheet", picture)
@@ -84,6 +95,8 @@ func _update(eye: Vector3):
 		if _wanted != want:
 			ResourceLoader.load_threaded_request(path)
 			if want == "signs" and _relief_part > 0.0: ResourceLoader.load_threaded_request(ART + _block + "_relief.png")
+			if want == "signs" and _hang:
+				for g in ["_hang", "_hang_glow"]: ResourceLoader.load_threaded_request(ART + _block + g + ".png")
 			_wanted = want
 		if at_once or ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			var got: Texture2D = ResourceLoader.load_threaded_get(path)

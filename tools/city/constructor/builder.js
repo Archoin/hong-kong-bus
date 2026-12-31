@@ -28,7 +28,8 @@ const SCHEMA = [
     { k: "ribs", t: "Upright ribs", a: 0, b: 0.6, s: 0.05, u: "m" }, { k: "ledge", t: "Floor ledges", a: 0, b: 0.4, s: 0.02, u: "m" },
     { k: "hood", t: "Window hoods", o: [["none", "None"], ["each", "One per window"], ["line", "One long hood"]] }, { k: "hoodD", t: "Hood depth", a: 0.15, b: 0.8, s: 0.05, u: "m", on: p => p.hood !== "none" }] },
   { g: "Street", items: [
-    { k: "front", t: "Street floor", o: [["auto", "Shops, a plain wall on a steep street"], ["shops", "Shops"], ["plain", "Plain wall"]] }, { k: "shopW", t: "Shop width", a: 2.4, b: 12, s: 0.1, u: "m" }, { k: "canopy", t: "Canopy over the shops", a: 0, b: 2.2, s: 0.1, u: "m" }, { k: "awnings", t: "Shop awnings", a: 0, b: 1, s: 0.05, pc: 1 }, { k: "signs", t: "Hanging signs", a: 0, b: 1, s: 0.05, pc: 1 },
+    { k: "front", t: "Street floor", o: [["auto", "Shops, a plain wall on a steep street"], ["shops", "Shops"], ["plain", "Plain wall"]] }, { k: "shopW", t: "Shop width", a: 2.4, b: 12, s: 0.1, u: "m" }, { k: "canopy", t: "Canopy over the shops", a: 0, b: 2.2, s: 0.1, u: "m" }, { k: "awnings", t: "Shop awnings", a: 0, b: 1, s: 0.05, pc: 1 }, { k: "split", t: "Shops that end at a sign", a: 0, b: 1, s: 0.05, pc: 1 },
+    { k: "signBy", t: "Hanging signs", o: [["street", "As many as its street has"], ["own", "Own number"]] }, { k: "signs", t: "Signs on 10 m of front", a: 0, b: 12, s: 0.1, u: "", on: p => p.signBy === "own" },
     { k: "base", t: "Shop floor wall", col: 1 }, { k: "podFront", t: "Podium front", o: [["glass", "Glass bands"], ["louvre", "Louvres"], ["windows", "Windows"]], on: p => p.podium > 0 }] },
   { g: "Added by owners", items: [
     { k: "ac", t: "Air conditioners", a: 0, b: 1, s: 0.05, pc: 1 }, { k: "acType", t: "Kind", o: [["window", "In the window"], ["split", "On brackets"], ["mixed", "Both"]], on: p => p.ac > 0 },
@@ -39,7 +40,7 @@ const SCHEMA = [
 const ITEMS = SCHEMA.flatMap(g => g.items);
 
 const BASE = { floors: 5, floorH: 3, groundH: 4.6, podium: 0, setback: 3, cover: "auto", front: "auto", recess: 0, topFloors: 0, topIn: 1.5, corner: "sharp", cornerR: 2, tidy: 0.6, flat: "strip", second: "same", sides: "small", flatW: 4.4, pier: 0.4, winW: 0.96, winH: 1.5, sill: 0.95,
-  paneW: 0.7, transom: true, depth: 0.6, rail: "bars", mat: "paint", wall: "#cfc6b4", accent: "#b9614f", trim: "#d9d5ca", frame: "#d8dbd9", glass: "#3f5660", panel: "none", ribs: 0, ledge: 0, hood: "none", hoodD: 0.4, shopW: 4.2, canopy: 0, awnings: 0.3, signs: 0.3,
+  paneW: 0.7, transom: true, depth: 0.6, rail: "bars", mat: "paint", wall: "#cfc6b4", accent: "#b9614f", trim: "#d9d5ca", frame: "#d8dbd9", glass: "#3f5660", panel: "none", ribs: 0, ledge: 0, hood: "none", hoodD: 0.4, shopW: 4.2, canopy: 0, awnings: 0.3, split: 0.3, signBy: "street", signs: 1,
   base: "#a59f94", podFront: "glass", ac: 0.4, acType: "mixed", shelter: 0.1, racks: 0.12, washing: 0.1, open: 0.12, pipes: 0.6, parapet: 1, house: 2.6, tanks: 1, huts: 0, green: false, seed: 1 };
 const STYLES = {
   strip: { t: "Strip tenement", p: { flat: "strip", panel: "panel", wall: "#d8d2c4", accent: "#d08f80", ledge: 0.1, frame: "#dfe2df", awnings: 0.7 } },
@@ -51,9 +52,9 @@ const STYLES = {
   composite: { t: "Composite block", p: { flat: "strip", floors: 15, floorH: 2.9, wall: "#a98a7c", accent: "#8a5a48", trim: "#93513f", hood: "line", hoodD: 0.4, ac: 0.75, shelter: 0.2, racks: 0.2, house: 4, tanks: 2, flatW: 4.2, mat: "mosaic" } },
   estate: { t: "Banded slab block", p: { flat: "pair", floors: 22, floorH: 2.8, winW: 0.72, winH: 1.25, flatW: 6, wall: "#eceeed", accent: "#8f9fb4", panel: "band", podium: 1, setback: 2.5, podFront: "windows", ac: 0.5, sides: "same", house: 5, ledge: 0, frame: "#e6e9ea" } },
   bay: { t: "Bay-window tower", p: { flat: "bay", second: "small", floors: 26, floorH: 2.8, winW: 0.66, winH: 1.5, sill: 0.6, flatW: 3.4, depth: 0.5, transom: false, paneW: 1, wall: "#dcd6c8", mat: "mosaic", accent: "#cbbf9f", trim: "#e6e1d4", glass: "#1f7f6c", podium: 2, setback: 2, podFront: "windows", ac: 0.35, acType: "split", shelter: 0, racks: 0, washing: 0.05, open: 0.03, house: 7, sides: "small", awnings: 0.1, frame: "#e8ebe8" } },
-  balcony: { t: "Balcony tower", p: { flat: "balcony", second: "single", floors: 32, floorH: 3.1, winW: 0.8, winH: 1.85, sill: 0.5, flatW: 3.8, depth: 1.3, rail: "glass", transom: false, paneW: 1.1, wall: "#ebe9e2", mat: "tile", accent: "#c9b594", panel: "panel", trim: "#f2f0ea", glass: "#33505a", podium: 3, setback: 3, podFront: "glass", ac: 0.08, acType: "split", shelter: 0, racks: 0, washing: 0, open: 0.02, pipes: 0, house: 8, tanks: 0, green: true, awnings: 0, signs: 0.1, topFloors: 3, topIn: 1.5, frame: "#6f7577" } },
-  dark: { t: "Dark tower", p: { flat: "strip", floors: 22, floorH: 3.2, winW: 0.98, winH: 2.1, sill: 0.5, flatW: 3.4, transom: false, paneW: 1, wall: "#3a3b40", mat: "metal", accent: "#2b2c31", trim: "#4a4b51", frame: "#1f2023", glass: "#4a6070", panel: "panel", ribs: 0.4, podium: 1, setback: 1, podFront: "louvre", ac: 0, shelter: 0, racks: 0, washing: 0, open: 0, pipes: 0, house: 5, tanks: 0, awnings: 0, signs: 0.1, base: "#3f4045" } },
-  office: { t: "Glass office", p: { flat: "curtain", floors: 14, floorH: 3.6, winW: 1, flatW: 4.5, paneW: 1.4, transom: false, wall: "#b9bfc2", mat: "stone", accent: "#50717d", trim: "#c8cccd", frame: "#aeb6ba", glass: "#4b7688", ac: 0, shelter: 0, racks: 0, washing: 0, open: 0, pipes: 0, house: 5, tanks: 0, awnings: 0, signs: 0.1, sides: "same", groundH: 5.2, canopy: 1 } } };
+  balcony: { t: "Balcony tower", p: { flat: "balcony", second: "single", floors: 32, floorH: 3.1, winW: 0.8, winH: 1.85, sill: 0.5, flatW: 3.8, depth: 1.3, rail: "glass", transom: false, paneW: 1.1, wall: "#ebe9e2", mat: "tile", accent: "#c9b594", panel: "panel", trim: "#f2f0ea", glass: "#33505a", podium: 3, setback: 3, podFront: "glass", ac: 0.08, acType: "split", shelter: 0, racks: 0, washing: 0, open: 0.02, pipes: 0, house: 8, tanks: 0, green: true, awnings: 0, split: 0.1, topFloors: 3, topIn: 1.5, frame: "#6f7577" } },
+  dark: { t: "Dark tower", p: { flat: "strip", floors: 22, floorH: 3.2, winW: 0.98, winH: 2.1, sill: 0.5, flatW: 3.4, transom: false, paneW: 1, wall: "#3a3b40", mat: "metal", accent: "#2b2c31", trim: "#4a4b51", frame: "#1f2023", glass: "#4a6070", panel: "panel", ribs: 0.4, podium: 1, setback: 1, podFront: "louvre", ac: 0, shelter: 0, racks: 0, washing: 0, open: 0, pipes: 0, house: 5, tanks: 0, awnings: 0, split: 0.1, base: "#3f4045" } },
+  office: { t: "Glass office", p: { flat: "curtain", floors: 14, floorH: 3.6, winW: 1, flatW: 4.5, paneW: 1.4, transom: false, wall: "#b9bfc2", mat: "stone", accent: "#50717d", trim: "#c8cccd", frame: "#aeb6ba", glass: "#4b7688", ac: 0, shelter: 0, racks: 0, washing: 0, open: 0, pipes: 0, house: 5, tanks: 0, awnings: 0, split: 0.1, sides: "same", groundH: 5.2, canopy: 1 } } };
 const PALETTES = [["#d8d2c4", "#d08f80", "#e4dfd2"], ["#e8e4da", "#5f9a7c", "#f0ede4"], ["#b8cbd6", "#5b87ad", "#e2e8ea"], ["#e6cf9d", "#b9744f", "#efe3c6"], ["#c39a8a", "#8e4c42", "#d9c3b6"], ["#efeee9", "#2f6f7b", "#d3d6d2"], ["#cfd3c0", "#7d8f62", "#e3e5d8"],
   ["#d9b6a6", "#a8564b", "#ead7cc"], ["#c9c4d6", "#7a6a9b", "#e2dfe8"], ["#f0e3c0", "#3d8c86", "#f5ecd4"], ["#b9b4a8", "#8b2f38", "#cfcbc0"], ["#e9e8e2", "#4a63b0", "#efeee8"]];
 
@@ -244,7 +245,7 @@ const KINDS = {
   "rain shelter": ["Rain shelter", "雨篷", "A corrugated sheet on brackets over a window."], "air conditioner": ["Air conditioner", "冷氣機", "A window unit, or a condenser on triangular brackets."], rack: ["Flower rack", "花架", "A steel cage under a window for plants."], plant: ["Plants", "植物", "Pots in a rack, or planting along an edge."],
   washing: ["Washing", "晾衫", "Clothes on a pole below a window."], pipe: ["Drain pipe", "渠管", "Takes rain and waste water down the wall."], louvre: ["Louvres", "百葉", "Slats in front of plant rooms and car parks."],
   shop: ["Place for a shop", "店面位置", "Marked place. A shop front from the game goes here."], name: ["Place for a shop name", "招牌位置", "Marked place on its board. A name from the game goes here."], door: ["Place for a stair door", "樓梯門位置", "Marked place for the door to the flats."],
-  sign: ["Place for a hanging sign", "懸臂招牌位置", "Marked place on two arms over the street."], awning: ["Place for a shop awning", "帆布篷位置", "Marked place for the cloth over a shop."], column: ["Column", "柱", "Holds up the floors over the pavement. Only where the survey shows one."], pier: ["Shop pier", "舖間柱", "The strip of wall between two shops."],
+  sign: ["Hanging sign", "懸臂招牌", "A neon sign or lightbox over the street, fixed to the pier between two shops."], "sign steel": ["Sign steel", "招牌鐵架", "Arms, posts and stays that carry a sign."], awning: ["Place for a shop awning", "帆布篷位置", "Marked place for the cloth over a shop."], column: ["Column", "柱", "Holds up the floors over the pavement. Only where the survey shows one."], pier: ["Shop pier", "舖間柱", "The strip of wall between two shops."],
   "roof house": ["Stair or lift house", "梯屋", "Covers the stairs or the lift machines."], tank: ["Water tank", "水缸", "Holds water for the flats below."], hut: ["Roof hut", "天台屋", "A light hut with a sheet roof."], rail: ["Railing", "欄杆", "Bars or glass at an edge."],
   street: ["Place for a street window", "街窗位置", "Marked place beside a flight of steps, where no shop can stand. A comic window from the game goes here."] };
 const KN = Object.keys(KINDS), KI = Object.fromEntries(KN.map((k, i) => [k, i]));
@@ -489,7 +490,7 @@ function build(site, settings) {
   const bands = [];
   V.forEach((v, i) => { const n = V[i + 1]; if (n && (n.ring === v.ring || i === 0)) return; const o = inset(v.ring, -0.05) || v.ring, q = inset(v.ring, 0.26) || inset(v.ring, 0.21) || inset(v.ring, 0.16); if (q) bands.push({ o, q, y0: v.y1, y1: v.y1 + P.parapet + 0.1 }); });
   /** Is there room for this piece? quads: its plan as convex pieces. ok: kinds it may touch. */
-  function ask(quads, y0, y1, kind, ok = [], gap = 0.03, volume = null) {
+  function free(quads, y0, y1, ok = [], gap = 0.03) {
     const f0 = floor(y0 / 3), f1 = floor(y1 / 3);
     for (const q of quads) {
       const b = bounds(q);
@@ -505,6 +506,10 @@ function build(site, settings) {
       }
       for (let f = f0; f <= f1; f++) for (const t of taken.get(f) || []) if (t.y0 < y1 - 0.005 && t.y1 > y0 + 0.005 && !ok.includes(t.kind) && sat(q, t.q, gap)) return false;
     }
+    return true;
+  }
+  function ask(quads, y0, y1, kind, ok = [], gap = 0.03) {
+    if (!free(quads, y0, y1, ok, gap)) return false; const f0 = floor(y0 / 3), f1 = floor(y1 / 3);
     for (const q of quads) for (let f = f0; f <= f1; f++) { if (!taken.has(f)) taken.set(f, []); taken.get(f).push({ q, y0, y1, kind }); }
     return true;
   }
@@ -683,6 +688,7 @@ function build(site, settings) {
       }
     });
     holes.sort((a, b) => a[0] - b[0]);
+    (g.open ??= []).push(...holes);
     // the wall round the openings
     mb.begin("wall", f);
     let u = 0;
@@ -1105,7 +1111,7 @@ function build(site, settings) {
     }
   }
   function podium(g, cells, y0, f, k) {
-    const y1 = y0 + 4, h0 = y0 + 0.7, h1 = y1 - 0.45, bays = cells.map(c => { const q = open_(g, c.u0, c.u1, y0, 1.5, 1.2); return q && { u0: q[0], u1: q[1], style: c.style }; }).filter(Boolean); mb.begin("wall", f);
+    const y1 = y0 + 4, h0 = y0 + 0.7, h1 = y1 - 0.45, bays = cells.map(c => { const q = open_(g, c.u0, c.u1, y0, 1.5, 1.2); return q && { u0: q[0], u1: q[1], style: c.style }; }).filter(Boolean); (g.open ??= []).push(...bays.map(c => [c.u0, c.u1, h0, h1])); mb.begin("wall", f);
     const w = (a, b, p, q) => { if (b - a > 1e-3) face(g.st(a, b), 0, p, q, tint(col.wall, 0.97), mat === M.paint ? M.stone : mat); }; let u = 0;
     for (const c of bays) { w(u, c.u0, y0, y1); w(c.u0, c.u1, y0, h0); w(c.u0, c.u1, h1, y1); u = c.u1; } w(u, g.L, y0, y1);
     bays.forEach((c, i) => {
@@ -1121,18 +1127,24 @@ function build(site, settings) {
   }
   // hanging signs: at the wall between two shops, over the canopy
   const within = (g, u) => shops.some(q => { const L = q.levels.flatMap(l => l.L).filter(s => s.g === g); return L.some(s => s.b < u) && L.some(s => s.a > u); });      // never in the middle of a shop (owner)
-  for (const [g, u] of boundaries) if (u > 0.4 && !within(g, u) && u < g.L - 0.4 && chance("sign", g.id, u.toFixed(1)) < P.signs) {
+  const ends = g => fronts.find(f => f.g === g)?.fill.some(s => s.kind === "shop"), sideOf = g => { const s = g.st(0, 0.002)[0], n = s.n, r = [n[1], -n[0]]; return { o: s.p, n, r, L: g.L }; };
+  // nor at a corner that a shop goes round: the sign would cut its name board in two
+  const round_ = (g, u) => { const at = (h, v) => { const s = sideOf(h); return [s.o[0] + s.r[0] * v, s.o[1] + s.r[1] * v]; }, p = at(g, u); return shops.some(q => { const L = q.levels.flatMap(l => l.L), near = s => [s.a, s.b].some(v => { const c = at(s.g, clamp(v, 0, s.g.L)); return hypot(c[0] - p[0], c[1] - p[1]) < 1.6; }); return L.some(s => s.g === g && near(s)) && L.some(s => s.g !== g && near(s)); }); };
+  if (!site.shops) for (const [g, u] of boundaries) if (u > 0.4 && !within(g, u) && u < g.L - 0.4 && chance("sign", g.id, u.toFixed(1)) < P.split) {      // before the shops are dealt out: the piers at which one shop has to end, because signs go there
     const up = V[1] || V[0], G = up.gr.find(q => q.i === shopFrom[g.i] && !q.arc); if (!G) continue;
     const uu = clamp(u * G.L / g.L, 0.4, G.L - 0.4), cells = layouts.get(G) || [], edge = [...cells.map(c => c.u0), ...cells.slice(-1).map(c => c.u1)].sort((a, b) => abs(a - uu) - abs(b - uu))[0] ?? uu, h = 1.2 + 1.2 * chance("sh", g.id, u.toFixed(1)), w = 0.8 + 0.6 * chance("sw", g.id, u.toFixed(1)), y0 = yG + 0.55, d0 = max(0.22, P.ledge + 0.04, P.hood === "line" ? hoodD + 0.04 : 0);
-    const e = clamp(edge, 0.3, G.L - 0.3);
-    if (G.room(e - 0.3, e + 0.3, y0) < d0 + w + 1.4 || !ask(plan(G.st(e - 0.1, e + 0.1), 0.02, d0 + w), y0 - 0.02, y0 + h + 0.02, "sign", P.hood === "line" ? ["ledge", "hood"] : ["ledge"])) continue;
-    const S = G.st(e - 0.09, e + 0.09), id = mb.begin("sign", 0, { w: +w.toFixed(2), h: +h.toFixed(2) }), s = G.st(e - 0.001, e + 0.001)[0];
-    bar(S, d0, d0 + w, y0, y0 + h, col.dark, M.paint, { back: true }); const hy = P.hood === "line" ? up.y0 + min(P.sill + P.winH, (up.fh || 3) - 0.28) + 0.115 : -99; for (let y of [y0 + 0.2, y0 + h - 0.2]) if (abs(y - hy) < 0.12 && (y = hy - 0.25) < y0) continue; else mb.beam(at(s, 0, y), at(s, d0, y), 0.06, col.steel);
-    for (const k of [1, -1]) {
-      const q = G.st(e + k * 0.11 - 0.0005, e + k * 0.11 + 0.0005)[0], R = [s.n[1] * k, -s.n[0] * k], a = k > 0 ? at(q, d0 + w - 0.03, y0 + 0.03) : at(q, d0 + 0.03, y0 + 0.03), b = k > 0 ? at(q, d0 + 0.03, y0 + 0.03) : at(q, d0 + w - 0.03, y0 + 0.03), H = h - 0.06, up_ = p => [p[0], p[1] + H, p[2]];
-      mb.begin("sign", 0, { of: id, w: +w.toFixed(2), h: +h.toFixed(2) }); mb.quad(a, b, up_(b), up_(a), v3(R), rgb(MARK.sign[0]), M.mark, [[0, 2.001], [1, 2.001], [1, 2.999], [0, 2.999]]);
-      const l = hypot(b[0] - a[0], b[2] - a[2]); mb.slots.push({ kind: "signs", corner: a.map(x => +x.toFixed(3)), right: [(b[0] - a[0]) / l, 0, (b[2] - a[2]) / l].map(x => +x.toFixed(4)), normal: v3(R).map(x => +x.toFixed(4)), w: +l.toFixed(3), h: +H.toFixed(3) });
-    }
+    const e = clamp(edge, 0.3, G.L - 0.3); if (G.room(e - 0.3, e + 0.3, y0) < d0 + w + 1.4 || !free(plan(G.st(e - 0.1, e + 0.1), 0.02, d0 + w), y0 - 0.02, y0 + h + 0.02, P.hood === "line" ? ["ledge", "hood"] : ["ledge"])) continue;
+    const s = G.st(e - 0.001, e + 0.001)[0], a = at(s, d0 + 0.03, y0); mb.slots.push({ kind: "sign pier", corner: a.map(x => +x.toFixed(3)), right: v3(s.n).map(x => +x.toFixed(4)), normal: [s.n[1], 0, -s.n[0]].map(x => +x.toFixed(4)), w: +(w - 0.06).toFixed(3), h: +h.toFixed(3) });
+  }
+  // where the street's signs may be fixed (hang.js): the piers between two shops and at both ends of a front
+  const hang = { gaps: [], fronts: [], free, claim: (quads, y0, y1) => ask(quads, y0, y1, "sign", ["sign"]), mb, site, yG, tall: V[1] ? V[1].y1 : yG, P };
+  for (const { g, fill, holes } of fronts) if (g.street && !up && !g.arc && ends(g)) {
+    const low = sideOf(g), G = V[1] && V[1].gr.filter(q => !q.arc && q.L > 1).map(q => ({ q, ...sideOf(q) })).filter(q => q.n[0] * low.n[0] + q.n[1] * low.n[1] > 0.98).map(q => ({ ...q, off: abs((q.o[0] - low.o[0]) * low.n[0] + (q.o[1] - low.o[1]) * low.n[1]) })).filter(q => q.off < 2.5).sort((a, b) => a.off - b.off)[0];
+    Object.assign(low, { room: g.room, open: holes.flatMap(([a, b, p, q, rows]) => [[a, b, p, q], ...rows.map(r => [a, b, ...r])]), y0: gMax - 1, y1: yG - 0.1 });
+    const high = G && { o: G.o, n: G.n, r: G.r, L: G.L, room: G.q.room, get open() { return G.q.open || []; }, y0: V[1].y0 + 0.1, y1: V[1].y1 - 0.15 };
+    hang.fronts.push({ L: g.L, at: [low.o[0] + low.r[0] * g.L / 2, low.o[1] + low.r[1] * g.L / 2], n: low.n });
+    const us = [0.16, ...boundaries.filter(b => b[0] === g).map(b => b[1]), g.L - 0.16].sort((a, b) => a - b).filter((u, i, l) => !i || u - l[i - 1] > 0.6);
+    for (const u of us) if (!within(g, u) && !round_(g, u) && !holes.some(h => u > h[0] - 0.02 && u < h[1] + 0.02)) hang.gaps.push({ u, low, high, id: `${g.id}:${u.toFixed(1)}`, front: hang.fronts.length - 1, at: [low.o[0] + low.r[0] * u, low.o[1] + low.r[1] * u] });
   }
   // undersides, roofs and roof walls
   V.forEach((v, i) => {
@@ -1198,8 +1210,9 @@ function build(site, settings) {
     const o = inset(Q, -0.2) || Q, y0 = yR + 2.15; mb.block(o, y0, y0 + 0.07, [[120, 142, 156], [152, 98, 82], [110, 138, 122]][i % 3], M.sheet); mb.flat(o, y0, false, [110, 116, 120], M.sheet);
     const S = st2(e, 0.3, 1.1); mb.begin("hut", 0); bar(S, 0, 0.04, yR + 0.02, yR + 1.95, [96, 110, 120], M.bar); if (e.L > 2.5) { mb.begin("hut", 0); bar(st2(e, 1.4, 2.3), 0, 0.03, yR + 1, yR + 1.8, col.glass, M.glass); }
   }
-  const N = mb.n, cutTo = (a, w) => a.slice(0, N * w), H = yR + (house ? P.house + 0.14 : P.parapet + 0.08);
-  return { n: N, P: cutTo(mb.P, 3), N: cutTo(mb.N, 4), C: cutTo(mb.C, 4), T: cutTo(mb.T, 2), I: cutTo(mb.I, 1), stand: up, parts: mb.parts, slots: mb.slots, notes, volumes: V.map(v => ({ kind: v.kind, ring: v.ring, y0: v.y0, y1: v.y1 })), base: gMax, height: H - gMax, roof: yR - gMax, area: A0, ring, walls: (V[1] || V[0]).W.map((e, i) => ({ L: e.L, n: e.n, street: !!flags[i].street, front: !!e.front, room: room(e, 0, e.L, V[0].y1) })), settings: P };
+  const H = yR + (house ? P.house + 0.14 : P.parapet + 0.08), out = {}, seal = () => { const N = mb.n, cutTo = (a, w) => a.slice(0, N * w); return Object.assign(out, { n: N, P: cutTo(mb.P, 3), N: cutTo(mb.N, 4), C: cutTo(mb.C, 4), T: cutTo(mb.T, 2), I: cutTo(mb.I, 1) }); };
+  seal(); Object.defineProperty(out, "hang", { value: { ...hang, seal, M: out }, enumerable: false });      // hang.js adds the signs of the whole street afterwards
+  return Object.assign(out, { stand: up, parts: mb.parts, slots: mb.slots, notes, volumes: V.map(v => ({ kind: v.kind, ring: v.ring, y0: v.y0, y1: v.y1 })), base: gMax, height: H - gMax, roof: yR - gMax, area: A0, ring, walls: (V[1] || V[0]).W.map((e, i) => ({ L: e.L, n: e.n, street: !!flags[i].street, front: !!e.front, room: room(e, 0, e.L, V[0].y1) })), settings: P });
 }
 
 /** The mesh as a binary glTF file, colours at the corners. */
@@ -1214,6 +1227,6 @@ function glb(list) {
   [P, N, C].forEach((a, i) => out.set(new Uint8Array(a.buffer), 28 + J.length + i * len)); return out;
 }
 
-const api = { SCHEMA, ITEMS, BASE, STYLES, PALETTES, KINDS, KN, M, MARK, settle, styled, guess, fitHeight, realHeight, build, glb, tidy, area, simple, inside, outward, triangles, hash };
+const api = { SCHEMA, ITEMS, BASE, STYLES, PALETTES, KINDS, KN, M, MARK, settle, styled, guess, fitHeight, realHeight, build, glb, tidy, area, simple, inside, outward, triangles, hash, rgb };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Builder = api;
 })(typeof window !== "undefined" ? window : globalThis);

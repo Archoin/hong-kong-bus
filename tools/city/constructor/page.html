@@ -50,9 +50,10 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:0;width:min(1060p
 <dialog id="refs"><header><h2>Where the styles come from</h2><button id="refx">Close</button></header><div class="refs"></div></dialog>
 <script>/*BUILDER*/</script>
 <script>/*SITE*/</script>
+<script>/*HANG*/</script>
 <script>
 "use strict";
-const DATA = "DATA", SHEETS = "SHEETS", REFS = "REFS", $ = q => document.querySelector(q), B = window.Builder;
+const STOCK = "STOCK", DATA = "DATA", SHEETS = "SHEETS", REFS = "REFS", $ = q => document.querySelector(q), B = window.Builder;
 // ------------------------------------------------------------------ data
 const un = async s => new Response(new Blob([Uint8Array.from(atob(s), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
 let S, heights, classes, byId = {}, cur = null, saved = {}, past = [], drawing = null;
@@ -60,6 +61,8 @@ const KEY = "building-constructor-1", store = () => { try { localStorage.setItem
 const say = t => { const e = $("#say"); e.textContent = t; e.classList.add("on"); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove("on"), 2600); };
 const topsOf = () => { const t = {}; for (const b of DATA.buildings) if (b.mesh && saved[b.id]) t[b.id] = b.mesh.base + b.mesh.height; return t; };
 const siteOf = b => S.site(b, b.ring, {});
+/** The signs of one building, clear of those of the houses round it. In the game a whole street is hung at once, so there they come in another order. */
+const signsOf = (b, m) => { b.signs = window.Hang.hang([m], { stock: STOCK, near: [...DATA.buildings, ...DATA.far].flatMap(o => o !== b && o.signs || []) }).plans; return m; };
 const first = b => { const t = DATA.tuned[b.id]; return t ? { ...B.settle(t.settings), style: t.settings.style } : B.guess(siteOf(b)); };
 const settingsOf = b => b.p || (b.p = saved[b.id]?.p ? { ...B.settle(saved[b.id].p), style: saved[b.id].p.style } : first(b));
 
@@ -263,7 +266,7 @@ async function groundMesh() {
 }
 // ------------------------------------------------------------------ building
 function rebuild(b = cur) {
-  const p = settingsOf(b); let m; try { m = B.build(siteOf(b), p); } catch (e) { say("This outline cannot be built. The last good one stays."); console.error(e); return false; }
+  const p = settingsOf(b); let m; try { m = signsOf(b, B.build(siteOf(b), p)); } catch (e) { say("This outline cannot be built. The last good one stays."); console.error(e); return false; }
   b.mesh = m; b.box = [Math.min(...b.ring.map(q => q[0])), Math.min(...b.ring.map(q => q[1])), Math.max(...b.ring.map(q => q[0])), Math.max(...b.ring.map(q => q[1]))]; b.g = b.g ? upload(m, b.g) : b === cur ? upload(m) : null; if (b === cur) { cur.front = frontAngle(); picked = -1; $("#info").hidden = true; facts(); } dirty = true; return true;
 }
 let timer = 0; const later = () => { cancelAnimationFrame(timer); timer = requestAnimationFrame(() => rebuild()); };
@@ -305,7 +308,7 @@ async function thumbs() {
   for (const s in B.STYLES) { const b = document.createElement("button"), c = document.createElement("canvas"); b.dataset.s = s; c.width = c.height = N; b.append(c, B.STYLES[s].t); b.onclick = () => setStyle(s); h.append(b); }
   paint();
   for (const b of h.children) {
-    await new Promise(r => setTimeout(r)); const p = B.styled(b.dataset.s, { seed: 5 }); p.floors = Math.min(p.floors, 7); p.podium = Math.min(p.podium, 1); p.topFloors = 0; p.signs = 0; const m = B.build(site, p), g = upload(m), px = new Uint8Array(N * N * 4), K = 14;
+    await new Promise(r => setTimeout(r)); const p = B.styled(b.dataset.s, { seed: 5 }); p.floors = Math.min(p.floors, 7); p.podium = Math.min(p.podium, 1); p.topFloors = 0; p.signBy = "own"; p.signs = 0; const m = B.build(site, p), g = upload(m), px = new Uint8Array(N * N * 4), K = 14;
     const c = { t: [0, m.height * .47, 0], a: .95, e: .2, d: 52 }; gl.bindFramebuffer(gl.FRAMEBUFFER, tg.f); const acc = target(N, N, gl.RGBA32F);
     for (let i = 1; i <= K; i++) { render(tg, [{ g: floor }, { g }], c, i, { time: "Morning", places: true, near: .4, r: 34, mid: [0, 12, 0] }); gl.bindFramebuffer(gl.FRAMEBUFFER, acc.f); gl.viewport(0, 0, N, N); if (i === 1) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); } gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(add.p); gl.bindVertexArray(none); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tg.t); gl.uniform1i(add.u.A, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); }
     toScreen(acc.t, K, N, N, out.f); gl.readPixels(0, 0, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px); const im = new ImageData(N, N); for (let y = 0; y < N; y++) im.data.set(px.subarray((N - 1 - y) * N * 4, (N - y) * N * 4), y * N * 4); b.firstChild.getContext("2d").putImageData(im, 0, 0); drop(acc); g.b.forEach(x => gl.deleteBuffer(x)); gl.deleteVertexArray(g.vao); dirty = true;
@@ -381,7 +384,7 @@ function near(n) {
   nearBy = n; for (const b of $("#near").children) b.classList.toggle("on", b.dataset.n === n); if (cur?.mesh) n === "built" ? wideView() : clearView(); dirty = true; if (n !== "built") return;
   const all = [...DATA.buildings, ...DATA.far], list = all.filter(b => !b.mesh), me = ++making; ready = !list.length;
   (function go() {                                                                // plain blocks stay until every building is ready, then all change at once
-    if (nearBy !== "built" || me !== making) return; const t = performance.now(); while (list.length && performance.now() - t < 40) { const b = list.pop(); try { b.mesh = B.build(siteOf(b), b.poly ? settingsOf(b) : { ...first(b), ...LITE }); } catch (e) { console.error(b.id, e); } }
+    if (nearBy !== "built" || me !== making) return; const t = performance.now(); while (list.length && performance.now() - t < 40) { const b = list.pop(); try { b.mesh = signsOf(b, B.build(siteOf(b), b.poly ? settingsOf(b) : { ...first(b), ...LITE })); } catch (e) { console.error(b.id, e); } }
     if (list.length) { say(`Building ${all.length - list.length} of ${all.length} houses`); setTimeout(go); } else if (!ready) { ready = true; dirty = true; say("The whole street is ready"); }
   })();
 }

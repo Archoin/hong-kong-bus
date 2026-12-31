@@ -21,7 +21,7 @@ import { inflateSync } from "zlib";
 import { fileURLToPath } from "url";
 import { spawn } from "child_process";
 import { cpus } from "os";
-const require = createRequire(import.meta.url), B = require("./builder.js"), { sites } = require("./site.js"), un = s => inflateSync(Buffer.from(s, "base64"));
+const require = createRequire(import.meta.url), B = require("./builder.js"), { sites } = require("./site.js"), { hang } = require("./hang.js"), stock = require("./sign_stock.json"), un = s => inflateSync(Buffer.from(s, "base64"));
 const DIR = fileURLToPath(new URL("../../../captures/constructor/test/", import.meta.url)), BLOCKS = ["block_-7_-2", "block_-1_3", "block_1_3", "block_-10_-1", "block_-8_-2", "block_-6_-2"], PARTS = 3;
 export function load(block) {
   const D = JSON.parse(readFileSync(DIR + block + ".json")), h = un(D.ground.h);
@@ -29,7 +29,7 @@ export function load(block) {
 }
 const J = (a, ...b) => b.map(x => [a, x].sort().join("+"));
 // what is built into each other on purpose
-const JOINED = new Set([...J("rib", "hood", "ledge", "coping", "roof", "canopy", "rain shelter"), ...J("pipe", "hood", "ledge"), ...J("balcony", "ledge"), ...J("roof house", "roof house"), ...J("hut", "hut"), ...J("sign", "sign"), ...J("inner wall", "roof"), ...J("rail", "balcony"), ...J("plant", "plant", "rack")]);
+const JOINED = new Set([...J("rib", "hood", "ledge", "coping", "roof", "canopy", "rain shelter"), ...J("pipe", "hood", "ledge"), ...J("balcony", "ledge"), ...J("roof house", "roof house"), ...J("hut", "hut"), ...J("sign", "sign"), ...J("sign steel", "sign", "sign steel", "wall", "shop wall", "pier", "panel"), ...J("inner wall", "roof"), ...J("rail", "balcony"), ...J("plant", "plant", "rack")]);
 const tuned = require("./tuned.json");
 let seed = 7; const rnd = () => { seed = Math.imul(seed ^ seed >>> 15, 2246822519) + 0x9e3779b9 | 0; let t = Math.imul(seed ^ seed >>> 13, 3266489917); return ((t ^ t >>> 16) >>> 0) / 4294967296; };
 
@@ -183,13 +183,13 @@ function shared(M) {
 }
 const [, me, job, ...rest] = process.argv;
 if (me === fileURLToPath(import.meta.url) && job === "part") {                    // one share of the work
-  const [block, part, times, only] = rest, { D, S } = load(block), found = {}, sum = { builds: 0, tris: 0, most: 0, broken: 0, plain: 0 }; seed += 1000 * ((+part || 0) + PARTS * BLOCKS.indexOf(block));
+  const [block, part, times, only] = rest, { D, S } = load(block), found = {}, sum = { builds: 0, tris: 0, most: 0, broken: 0, plain: 0, signs: 0 }; seed += 1000 * ((+part || 0) + PARTS * BLOCKS.indexOf(block));
   D.buildings.forEach((b, i) => {
     if (only ? !b.id.startsWith(only) : i % PARTS !== +part) return;
     const site = S.site(b);
     for (let k = 0; k < +times + (tuned[b.id] ? 1 : 0); k++) {                  // a building tuned by hand is built that way too
       const p = k === +times ? tuned[b.id].settings : k ? randomSettings(b) : B.guess(site); let m; sum.builds++;
-      try { someShops(site, p); m = B.build(site, p); } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (found[w] ||= [0, b.id, p, 0])[0]++; sum.broken++; continue; }
+      try { someShops(site, p); site.signs = () => ({ street: "test", side: 0, density: k % 2 ? 12 : 3 }); m = B.build(site, p); sum.signs += hang([m], { stock, seed: k + 1 }).plans.length; } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (found[w] ||= [0, b.id, p, 0])[0]++; sum.broken++; continue; }
       sum.tris += m.n / 3; sum.most = Math.max(sum.most, m.n / 3); const f = faults(m, site); levels(m, site, (t, w, at) => f.push([t, w, at])); if (!k) f.push(...looks(m, site)); if (f.length) { sum.broken++; if (!k) sum.plain++; }
       for (const [t, w, at] of f) { const q = found[t + "  " + w] ||= [0, b.id + " #" + k, at, 0]; q[0]++; if (!k) q[3]++; }
     }
@@ -206,12 +206,12 @@ if (me === fileURLToPath(import.meta.url) && job === "part") {                  
       const c = spawn(process.execPath, [me, "part", q[0], q[1], times, ...(only ? [only] : [])], { stdio: ["ignore", "pipe", "inherit"] }); let text = ""; c.stdout.on("data", d => text += d);
       c.on("close", code => {
         if (code) { failed++; return done(); }
-        const { block, sum, found } = JSON.parse(text), t = by[block] ||= { builds: 0, tris: 0, most: 0, broken: 0, plain: 0 }; for (const k in sum) t[k] = k === "most" ? Math.max(t[k], sum[k]) : t[k] + sum[k];
+        const { block, sum, found } = JSON.parse(text), t = by[block] ||= { builds: 0, tris: 0, most: 0, broken: 0, plain: 0, signs: 0 }; for (const k in sum) t[k] = k === "most" ? Math.max(t[k], sum[k]) : t[k] + sum[k];
         for (const [k, v] of Object.entries(found)) { const a = all[k] ||= [0, v[1], v[2], 0]; a[0] += v[0]; a[3] += v[3]; } done();
       });
     });
   }));
-  let broken = failed; for (const b of BLOCKS) if (by[b]?.builds) { const t = by[b]; broken += t.broken; console.log(`${b}: ${t.builds} buildings, ${t.broken} with a fault (${t.plain} of them with the settings the map gives), ${Math.round(t.tris / t.builds)} triangles each, most ${t.most}`); }
+  let broken = failed; for (const b of BLOCKS) if (by[b]?.builds) { const t = by[b]; broken += t.broken; console.log(`${b}: ${t.builds} buildings, ${t.broken} with a fault (${t.plain} of them with the settings the map gives), ${Math.round(t.tris / t.builds)} triangles each, most ${t.most}, ${t.signs} signs over the street`); }
   console.log(`${((Date.now() - t0) / 1000).toFixed(0)} s${failed ? `, ${failed} parts of the test stopped` : ""}      all   from the map alone`);
   for (const [k, [n, id, at, plain]] of Object.entries(all).sort((a, b) => b[1][0] - a[1][0]).slice(0, 40)) console.log(String(n).padStart(6), String(plain).padStart(6), k, " e.g.", id, JSON.stringify(at).slice(0, k.startsWith("stop") ? 200 : 60));
   process.exitCode = broken ? 1 : 0;

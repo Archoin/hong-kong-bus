@@ -1,0 +1,15 @@
+{
+ "about": "Where tools/city/windows/signs.gd takes its pictures: x and z of the camera and of the point it looks at, metres above the ground, how far up it looks, angle of view.",
+ "block_21_8": [
+  {"name": "lockhart_photo", "from": [2212, 849], "to": [2090, 852], "high": 6.5, "up": 6, "fov": 44},
+  {"name": "lockhart_street", "from": [2196, 848], "to": [2100, 852], "high": 2.6, "up": 14, "fov": 60},
+  {"name": "lockhart_east", "from": [2092, 851], "to": [2200, 847], "high": 2.6, "up": 16, "fov": 60},
+  {"name": "jaffe", "from": [2206, 797], "to": [2100, 802], "high": 2.6, "up": 12, "fov": 60}
+ ],
+ "block_1_3": [
+  {"name": "peel_down", "from": [89, 377], "to": [122, 334], "high": 1.7, "up": -8, "fov": 60},
+  {"name": "peel_up", "from": [139, 328], "to": [105, 361], "high": 1.7, "up": 8, "fov": 60},
+  {"name": "staunton", "from": [92, 384], "to": [150, 395], "high": 1.7, "up": 6, "fov": 60},
+  {"name": "hollywood", "from": [142, 322], "to": [190, 345], "high": 2.6, "up": 6, "fov": 60}
+ ]
+}

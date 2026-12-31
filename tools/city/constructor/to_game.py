@@ -11,7 +11,7 @@ Blocks that touch are built together. The step each building stands back by (rul
   Mid    plain walls with the glass on them, and whatever stands out by more than a hand
   Far    plain walls, glass, coloured panels, roofs
 All three come from the same rules, so a building keeps its shape at every distance. No survey triangle is used.
-The shops are part of Near and Mid (rule 22, shops.py); doors and hanging signs stay marked places.
+The shops are part of Near and Mid (rule 22, shops.py); the signs over the street too (rule 24, hang.js and hang.py). Doors stay marked places.
 """
 import argparse
 import json
@@ -32,6 +32,7 @@ ROOT = HERE.parents[2]
 sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prototypes")]
 import build_near as N  # noqa: E402
 import build_shells as B  # noqa: E402
+import hang  # noqa: E402
 import make_page as M  # noqa: E402
 import shops  # noqa: E402
 
@@ -40,7 +41,7 @@ HIGH = 9.0                                                                      
 TINY = 0.012                                                                    # m2; smaller faces are left out up there: ends of sills, brackets of coolers
 WALL = {"paint": 7, "mosaic": 1, "tile": 2, "stone": 3, "brick": 4, "concrete": 8, "metal": 9, "louvre": 10, "sheet": 18, "leaf": 7, "cloth": 7, "roof": 8}      # numbers in assets/city/wall_materials.json
 MARK = {0: 1, 1: 2, 2: 3, 3: 4, 4: 6, 5: 8}                                            # the constructor's marked places -> the words of shell_todo.gdshader
-MID_NOT = {"wall", "shop wall", "sash", "pipe", "rack", "plant", "washing", "air conditioner", "sill", "rail", "rain shelter"}
+MID_NOT = {"sign", "wall", "shop wall", "sash", "pipe", "rack", "plant", "washing", "air conditioner", "sill", "rail", "rain shelter"}
 FAR = {"roof", "soffit", "inner wall", "coping", "roof house", "tank", "hut", "column", "canopy"}
 LOOK = {**N.LOOK, "RoomWall": (0.5, 0.0)}                                        # fronts and frames of the shops
 OUT_BY = {"Mid": 0.05, "Far": 0.08}                                              # m the glass stands in front of a plain wall
@@ -80,7 +81,8 @@ def region(tiles):
     return near, far
 
 
-def build(tiles, work):
+def prepare(tiles, work, signs=None):
+    """Writes region.json: all that export.mjs needs. signs: one density for every street, to try it out."""
     near, far = region(tiles)
     steps = json.loads(STEPS.read_text()) if STEPS.exists() else {}
     for b in near + far:
@@ -88,7 +90,7 @@ def build(tiles, work):
             b["step"] = steps[b["id"]]
     grid, _ = M.ground(near + far)
     f, plain = work / "region.json", work / "places.json"
-    D = {"buildings": near, "far": far, "ground": grid, "shops": {}}
+    D = {"buildings": near, "far": far, "ground": grid, "shops": {}, "streets_named": hang.streets((M.X0, M.X1, M.Z0, M.Z1), (M.CX, M.CZ), signs), "hung": hang.beside(M.BLOCKS, M.ROUND, (M.CX, M.CZ))}
     f.write_text(json.dumps(D, separators=(",", ":")))
     # first the places alone, to see which make one shop; then the walls, where each shop has one height (rule 23)
     subprocess.run(["node", str(ROOT / "tools/city/windows/slots.mjs"), str(f), str(plain)], check=True)
@@ -97,6 +99,11 @@ def build(tiles, work):
         by, chosen[block] = shops.choose(block, in_world([q for q in slots if q["block"] == block], (M.CX, M.CZ)))
         D["shops"] |= by
     f.write_text(json.dumps(D, separators=(",", ":")))
+    return f, chosen
+
+
+def build(tiles, work, signs=None):
+    f, chosen = prepare(tiles, work, signs)
     subprocess.run(["node", str(HERE / "export.mjs"), str(f), str(work)], check=True)
     return list(M.BLOCKS), (M.CX, M.CZ), json.loads((work / "steps.json").read_text()), chosen
 
@@ -136,8 +143,9 @@ class Shape:
         group = np.full(len(on), "ShellWall", dtype=object)
         group[self.mat == mats["glass"]] = "V4Glass"
         group[np.isin(self.mat, (mats["bar"], mats["rail"]))] = "V4Frame"
+        group[self.kind == "sign steel"] = "RoomWall"
         group[self.mat == mats["mark"]] = "TodoMark"
-        for g in ("ShellWall", "V4Glass", "V4Frame", "TodoMark"):
+        for g in ("ShellWall", "V4Glass", "V4Frame", "RoomWall", "TodoMark"):
             t = np.flatnonzero(on & (group == g))
             if not len(t):
                 continue
@@ -297,9 +305,13 @@ def in_world(slots, middle):
 
 
 def furnish(block, work, middle, chosen):
-    """Fills the marked places of a block with shops, in the block's own frame."""
+    """Fills the marked places of a block with shops and hangs its signs, in the block's own frame."""
     slots = in_world([{"id": b["id"], "block": block, "i": i, **q} for b in json.loads((work / f"{block}.json").read_text())["buildings"] for i, q in enumerate(b["slots"])], middle)
-    return shops.furnish(block, slots, np.array(B.placements.manifest(block)["center"], float), chosen)
+    centre = np.array(B.placements.manifest(block)["center"], float)
+    out = shops.furnish(block, slots, centre, chosen)
+    for level, x in hang.dress(block, [q for q in slots if q["kind"] == "signs"], centre, shops.ART).items():
+        out.setdefault(level, {})["HangSign"] = x
+    return out
 
 
 def one(block, work, out, middle):
@@ -310,7 +322,7 @@ def one(block, work, out, middle):
     plain = {"ShellWall": s.walls()}
     room = pickle.loads((work / f"{block}.shops").read_bytes())
     row = np.floor(s.T.reshape(-1, 3, 2)[..., 1].min(1)).astype(int)
-    kept = ~((s.mat == s.js["materials"]["mark"]) & np.isin(row, list(shops.FILLED) if room else []))      # places that have a shop now need no mark
+    kept = (s.kind != "sign") & ~((s.mat == s.js["materials"]["mark"]) & np.isin(row, list(shops.FILLED) if room else []))      # places that have a shop now need no mark
     glass, big = s.mat == s.js["materials"]["glass"], ~np.isin(s.mat, (s.js["materials"]["bar"], s.js["materials"]["rail"]))
     T = s.P.reshape(-1, 3, 3)
     foot = np.array([q["base"] - centre[1] for q in s.js["buildings"]])[s.b]
@@ -320,7 +332,7 @@ def one(block, work, out, middle):
     face /= np.maximum(np.linalg.norm(face, axis=1, keepdims=True), 1e-9)
     front, up = np.einsum("ij,ij->i", s.N[::3], face[s.part]) > 0.7, T[..., 1].mean(1) > foot + HIGH
     area = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2
-    near = kept & ~(up & (np.isin(s.kind, ("window", "bay window", "glass wall")) & (s.mat == s.js["materials"]["bar"]) & ~front | (area < TINY) & ~np.isin(s.kind, ("rail", "sash", "washing", "rack"))))
+    near = kept & ~(up & (np.isin(s.kind, ("window", "bay window", "glass wall")) & (s.mat == s.js["materials"]["bar"]) & ~front | (area < TINY) & ~np.isin(s.kind, ("rail", "sash", "washing", "rack", "sign steel"))))
     # Mid and Far: glass and panels lie on plain walls
     boxes = np.isin(s.kind, ("bay window", "balcony", "roof house", "hut"))
     flat = {}
@@ -334,17 +346,19 @@ def one(block, work, out, middle):
         mid = join(plain, flat["Mid"], s.surfaces(stands & (area > least)), room.get("Mid", {}))
         if size(mid) <= N.BUDGET["Mid"]:
             break
-    far = join(plain, flat["Far"], s.surfaces(np.isin(s.kind, list(FAR)) & big & ~glass))
+    far = join(plain, flat["Far"], s.surfaces(np.isin(s.kind, list(FAR)) & big & ~glass), room.get("Far", {}))
     levels = {"Near": join(s.surfaces(near), room.get("Near", {})), "Mid": mid, "Far": far}
     high = None
     if size(levels["Near"]) > N.BUDGET["Near"]:
         cut = lambda X, y, up: {k: tuple(v[m] for v in x) for k, x in X.items() for m in [np.repeat((x[0].reshape(-1, 3, 3)[..., 1].mean(1) > y) == up, 3)] if m.any()}
+        hung = {k: levels["Near"].pop(k) for k in ["HangSign"] if k in levels["Near"]}      # a sign is never cut in two
+        mid_ = {k: v for k, v in mid.items() if k != "HangSign"}
         for high in range(120, 20, -5):
             low = cut(levels["Near"], high, False)
-            tall = {k: x for k, x in slab(mid, high).items()}
-            if size(join(low, tall)) <= N.BUDGET["Near"]:
+            tall = slab(mid_, high)
+            if size(join(low, tall, hung)) <= N.BUDGET["Near"]:
                 break
-        levels["Near"] = join(low, tall)
+        levels["Near"] = join(low, tall, hung)
     for x in levels.values():
         x["ArchGlassV4"] = N.glass(x.pop("V4Glass"), centre)
     n = {k: size(v) for k, v in levels.items()}
@@ -382,6 +396,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("blocks", nargs="+")
     ap.add_argument("--out", type=Path, default=ROOT / "assets/city/near")
+    ap.add_argument("--signs", type=float, help="signs on 10 m of front for every street, to try a density out; without it sign_density.json counts (rule 24)")
     a = ap.parse_args()
     if a.out != ROOT / "assets/city/near":                                       # a try-out changes nothing in the game
         shops.ART, shops.RECORD, shops.MADE = a.out / "shops", a.out / "shops/record", a.out / "shops/made.json"
@@ -389,7 +404,7 @@ def main():
         for i, tiles in enumerate(regions(a.blocks)):
             work = Path(t) / str(i)
             work.mkdir()
-            blocks, middle, steps, chosen = build(tiles, work)
+            blocks, middle, steps, chosen = build(tiles, work, a.signs)
             for block in blocks:
                 (work / f"{block}.shops").write_bytes(pickle.dumps(furnish(block, work, middle, chosen[block])))
             for line in pool.map(one, blocks, [work] * len(blocks), [a.out] * len(blocks), [middle] * len(blocks)):

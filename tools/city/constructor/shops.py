@@ -3,7 +3,7 @@
 
 Which shop goes where: tools/city/windows/stores.py (and store_picks.json, a person's own choices). What it looks like: windows.py, panels.py, rooms.py; its title: titles.py.
 choose() says which places make one shop before the walls are built; the builder then gives each shop one height and one board (rule 23).
-A shop with several openings has one room behind all of them, and round a corner that room faces the main street: corner.py (owner, 2026-12-30). Doors and hanging signs stay marked places.
+A shop with several openings has one room behind all of them, and round a corner that room faces the main street: corner.py (owner, 2026-12-30). Doors stay marked places; the signs over the street are rule 24 (hang.js, hang.py).
 
   assets/city/shops/<block>.json          what scripts/shop_rooms.gd needs to show the deep rooms close to the camera
   assets/city/shops/<block>_signs.png     every name board by day and, if it shines, by night, every awning edge, and a flat picture of every window; _small: the same at a quarter of the size, for far away
@@ -176,6 +176,7 @@ def furnish(block, slots, centre, chosen):
     """slots: the places the constructor kept in this block, in world metres. chosen: from choose(). Returns the surfaces of the levels Near and Mid."""
     ART.mkdir(parents=True, exist_ok=True)
     RECORD.mkdir(parents=True, exist_ok=True)
+    hung_signs = [{k: v for k, v in q.items() if k not in ("kind", "block", "id", "i")} for q in slots if q["kind"] == "signs"]
     made = json.loads(MADE.read_text()) if MADE.exists() else {}
     if not any(q["kind"] in ("shopfronts", "street windows") for q in slots):
         return {}
@@ -263,7 +264,7 @@ def furnish(block, slots, centre, chosen):
     for t in plan["stores"]:                                                        # where a board was drawn is no fact about the shop
         for q in (*t.get("title", {}).get("faces", ()), *(s["awning"] for s in t["sections"] if "awning" in s)):
             q.pop("pic", None)
-    (RECORD / f"{block}.json").write_text(json.dumps(plan, ensure_ascii=False, separators=(",", ":")) + "\n")
+    (RECORD / f"{block}.json").write_text(json.dumps(plan | ({"signs_are": "invented, none stands for a real sign (hang.js)", "signs": hung_signs} if hung_signs else {}), ensure_ascii=False, separators=(",", ":")) + "\n")
     # rooms of shops that are gone
     keep = {n for n, *_ in jobs}
     for f in ART.glob(f"rooms/{block}_*.png"):

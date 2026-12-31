@@ -71,7 +71,7 @@ def sections(L):
     """Shop fronts and street windows in the order you walk past them, with the name board and awning of each front. touch: may a shop go on from the place before?"""
     out = []
     for bid in dict.fromkeys(q['id'] for q in L):
-        B = [q for q in L if q['id'] == bid]; P = [q for q in B if q['kind'] in ('shopfronts','street windows')]; signs = [q for q in B if q['kind'] == 'signs']
+        B = [q for q in L if q['id'] == bid]; P = [q for q in B if q['kind'] in ('shopfronts','street windows')]; signs = [q for q in B if q['kind'] == 'sign pier']
         nxt = {}
         for a in P:
             c = [(gap(a,b), j) for j, b in enumerate(P) if b is not a and gap(a,b) < GAP and abs(b['corner'][1]-a['corner'][1]) < 3]

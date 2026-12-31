@@ -14,11 +14,14 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `layout.py` | Reads each plot from the survey: its real base, its share of the ground, its free-standing columns |
 | `to_game.py`, `export.mjs` | Puts whole blocks in the game: the levels Near, Mid and Far, and the collision (`assets/city/near/`) |
 | `shops.py` | Rule 22: fills the marked places for shops with shops. Called by `to_game.py`; writes `assets/city/shops/` and `tools/source/city/shops/` |
+| `hang.js`, `hang.py` | Rule 24: hangs neon signs and lightboxes over the street, and draws them for the game. Called by `to_game.py` |
+| `sign_density.json` | Rule 24: signs on 10 m of shop front, by street, with the photos behind each number. Written by `tools/city/neon/street_density.py`; `other` is a guess for the other streets |
+| `sign_stock.json` | Rule 24: the 147 drawn signs that can hang there. Written by `hang.py` from `tools/city/neon/` |
 | `steps.json` | How far each building in the game stands back from its neighbours, so that blocks made later fit. Written by `to_game.py` |
 | `landings.py` | Rule 21 for the game's own ground files |
 | `aprons.py` | Rule 20 for the game's own ground files |
 | `settle_ground.py` | Rule 18 for the game's own ground files |
-| `check_game.py` | Looks for faults in the finished game files: shops covered by land, walls off the ground, missing collision |
+| `check_game.py` | Looks for faults in the finished game files: shops covered by land, walls off the ground, missing collision, signs that touch something |
 | `test.mjs` | Builds six blocks, flat and steep, with many settings and looks for faults. Run `make_page.py --test` first |
 
 `make_page.py --block block_-1_3` makes a page for one other block. A page holds a copy of the rules, so make it again after a change to `builder.js`.
@@ -37,8 +40,8 @@ godot --headless --path . --script tools/city/write_collision.gd -- block_1_3 bl
 
 Where a block has more than 250,000 triangles, the windows above some height are plain; `to_game.py` prints that height. In `check_game.py`, `covered` and `hanging` are faults;
 `open` also counts floors that hang over, so look at those places. A block that holds a landmark is refused for now, because its model cannot be carried over yet.
-Shops (rule 22) are in 1_3 and -5_-2; the other blocks keep their marks until `to_game.py` runs on them again.
-In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -5_-1, -1_3, 1_3. Blocks -7_-2 and -7_-3 wait: their finished shops were fitted to the old walls.
+Shops (rule 22) are in 1_3, 21_8 and -5_-2, signs over the street (rule 24) in 1_3 and 21_8; the other blocks keep their marks until `to_game.py` runs on them again.
+In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -5_-1, -1_3, 1_3. Since 2026-12-31 also 21_8, as the test block for signs, without `landings.py`, `aprons.py` and `settle_ground.py`: its ground is flat and `check_game.py` finds nothing there. Blocks -7_-2 and -7_-3 wait: their finished shops were fitted to the old walls.
 
 ## Rules that keep a building whole
 
@@ -47,8 +50,7 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
 3. Every part that stands out asks for its space first. If a wall, a neighbour or another part is there, it is not made.
 4. An opening is only made where there is room in front of it. A balcony that has no room becomes a window; a window that has no room becomes wall.
 5. An inset that would fold the outline is made smaller until it fits.
-6. The builder only marks the places of shops, names, awnings, street windows, doors and hanging signs. `shops.py` fills the first four in the game (rule 22); doors and hanging signs stay marks until
-   they are designed.
+6. The builder only marks the places of shops, names, awnings, street windows and doors. `shops.py` fills the first four in the game (rule 22); doors stay marks until they are designed. `hang.js` hangs the signs over the street (rule 24).
 7. A tower that stands on another building's podium starts on that roof and has no shops. Heights count from the pavement in front.
 8. Two outlines never claim the same space, also across a block border: the larger building keeps it. A tower on its own podium is left alone.
 9. No wall stands on a public pavement or road. Where the outline covers 0.7 m of pavement or more, the shop floor moves to 0.8 m behind the pavement and the
@@ -105,6 +107,13 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
     A raised board may not cost the shop the windows above it: it goes down again, by 0.7 m at most, until every opening has as many rows of windows over it as with its own height. A front stays 2.3 m high or more, a street window 1.5 m. If that is not enough, the board stays up.
     An awning needs 2.55 m at every front on its wall, or there is none on that wall.
     `titles.py` draws the title: a picture for the day, one for the night if it shines, and a relief. `test.mjs` tries shops of one to three openings (`level`), `tools/city/windows/check.py` looks at the finished blocks.
+24. Signs over the street (owner, 2026-12-31). `hang.js` runs after all buildings of the region stand, because signs of one house meet those of the next and of the other side.
+    A sign is fixed only at the pier between two shops or at the end of a front, on arms that end in solid wall; never at a corner that a shop goes round, where it would cut the name board in two. Signs come in clumps, with ends that do not line up: small lightboxes low over the pavement, columns and boards higher up, more neon with height.
+    5.8 m stay clear over a road and 2.8 m over a pavement. Every sign and arm asks for its space in all buildings round it and among all signs before.
+    The number of signs on 10 m of shop front comes from `sign_density.json`, a value for each street; "Hanging signs: own number" on the page sets one building apart. Signs are always hung in the same order up to 12, and the density says how many stay, so a higher number only adds signs.
+    `to_game.py <block> --signs 6` tries one density for all streets. The drawings are those of `tools/city/neon/`; a block's signs lie on two sheets, `<block>_hang.png` and `<block>_hang_glow.png`. No sign stands for a real one.
+    `test.mjs` hangs signs on every building it tries. In `check_game.py`, `loose`, `through` and `low` are faults. Pictures: `godot --path . --script tools/city/windows/signs.gd -- <block> night close`.
+    The page hangs one building at a time, so its signs differ from those in the game. It shows plain boxes in the colour of the sign.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 
@@ -147,6 +156,8 @@ LD = Lands Department 3D Visualisation Map, photo sheets saved in `captures/para
 | Name band level round a corner | Pottinger Street, saved as `hk_ref_pottinger_slope.jpg` in the same folder; date not recorded | - | Red shop front: the band keeps its height round the corner, the steps climb below it |
 | Both names on one line of a long band | Portland Street, Mong Kok, September 2006, saved as `docs/research/sign_layout/09.jpg` (source in `sources.json` there) | - | Kwun Kee Tailor: mark, English and Chinese name on one line, about three quarters of the band, level round the corner |
 | Windows kept over a level board | Stanley Street at Cochrane Street, July 2022, saved as `docs/research/windows/herbs_b.jpg` | - | One board over two windows, a row of windows close above it |
+| Number of signs over the street | Photos in `docs/research/sign_layout/street_photos.json`: Lockhart Road and Jaffe Road between O'Brien Road and Luard Road, Staunton Street, Peel Street. Looked at on Commons, not saved | 2008-04 to 2011-01 | 12 signs in each view of Lockhart Road, 7 on the south side of Jaffe Road, 4 along Staunton Street, 2 along Peel Street |
+| How signs hang | The same photos and those of `docs/SIGN_LAYOUT_AND_LIGHTBOXES.html` (Portland Street, Nathan Road) | 2006-2011 | Clumps, steel arms and stays, small boxes low, big boards above, ends that do not line up |
 | Stair street | [Ladder Street](https://commons.wikimedia.org/wiki/File:Ladder_Street_part_4_in_September_2021.jpg) | 2021-09 | Buildings face the stairs with walls, gates and railings. No shop seen there |
 | Streets, pavements, stairs, markings | The sources of the game's ground: Highways Department pavement polygons and Lands Department survey ([stage 1](../../../docs/CITY_GROUND_STAGE1.md)), paving ([materials](../../../docs/GROUND_MATERIALS.md)), Transport Department markings ([markings](../../../docs/ROAD_MARKINGS.md)) | see there | Everything on the ground |
 
@@ -155,4 +166,5 @@ Not certain either: the limits in rule 11 (13 m, 180 m2, 2.5 m) are chosen from 
 Departures: about one plot in eight loses more than 30 % of its area to rules 9 and 13; some walls that are blank in reality get small windows; stronger, cleaner colours than the photos; flowers in the racks (asked for by the owner on 2026-12-28); which style a building gets when only the
 map is known (picked by height and size).
 The street window beside the steps is our own idea (owner, 2026-12-30), not seen in the photos. Where each flight and landing lies is a rule of the street builder, not a measurement.
-Lit windows at night are a preview only. Street lamps, signs and neon are not designed here.
+Not certain for the signs: the two photos of Lockhart Road, three years apart, give 1.8 and 5.3 signs on 10 m, so the value 3.1 between them is rough. Which side street has how many is a guess (0.4) where no photo was found. Which sign hangs where is our own idea.
+Lit windows at night are a preview only. Street lamps are not designed here.
