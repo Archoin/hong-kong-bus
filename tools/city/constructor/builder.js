@@ -831,11 +831,11 @@ function build(site, settings) {
   // --- 5. put it together
   const spans = v => v.gr = groups(v);
   V.forEach(spans);
-  const slot = (kind, S, d, y0, y1, f, more = {}) => {                           // a marked place for artwork
+  const slot = (kind, S, d, y0, y1, f, more = {}, tag = {}) => {                           // a marked place for artwork
     const [c, row, name] = MARK[kind], a = S[0], b = S[S.length - 1], w = b.u - a.u; mb.begin(kind, f, { w: +w.toFixed(2), h: +(y1 - y0).toFixed(2), ...more });
     const A = at(a, d, y0), B = at(b, d, y0), r = [(B[0] - A[0]) / hypot(B[0] - A[0], B[2] - A[2]), 0, (B[2] - A[2]) / hypot(B[0] - A[0], B[2] - A[2])];
     mb.quad(A, B, at(b, d, y1), at(a, d, y1), v3(a.n), rgb(c), M.mark, [[0, row], [w, row], [w, row + y1 - y0], [0, row + y1 - y0]].map(([u, q], i) => [i === 1 || i === 2 ? 1 : 0, row + (i > 1 ? 0.999 : 0.001)]));
-    mb.slots.push({ kind: name, corner: A.map(v => +v.toFixed(3)), right: r.map(v => +v.toFixed(4)), normal: v3(a.n).map(v => +v.toFixed(4)), w: +w.toFixed(3), h: +(y1 - y0).toFixed(3) });
+    mb.slots.push({ kind: name, corner: A.map(v => +v.toFixed(3)), right: r.map(v => +v.toFixed(4)), normal: v3(a.n).map(v => +v.toFixed(4)), w: +hypot(B[0] - A[0], B[2] - A[2]).toFixed(3), h: +(y1 - y0).toFixed(3), ...tag });
   };
   const shopV = V[0], boundaries = [];
   // ribs and pipes go first: they run over many floors, the rest finds its place round them
@@ -905,9 +905,10 @@ function build(site, settings) {
     const n = max(1, round(g.L / 0.05)), out = []; for (let i = 0; i < n; i++) { const steps = !!stepAt(g, (i + 0.5) * g.L / n), l = out[out.length - 1], b = (i + 1) * g.L / n; if (l && l.steps === steps) l.b = b; else out.push({ steps, a: i * g.L / n, b }); }
     for (const r of out) if (r.steps) r.rise = drop(g, r.a, r.b); return out;
   };
-  const gr0 = shopV.gr.slice().sort((a, b) => b.L - a.L);
+  const gr0 = shopV.gr.slice().sort((a, b) => b.L - a.L), fronts = [];
+  const above = m0 => { const fh = P.floorH, rows = []; for (let y = yG - fh; y + P.sill >= m0; y -= fh) rows.unshift([y + P.sill, min(y + P.sill + P.winH, y + fh - 0.28)]); const m1 = min((rows.length ? rows[0][0] - 0.5 : yG - 0.35), m0 + 1.5); if (m1 - m0 > (rows.length ? 1.1 : 0.5)) rows.unshift([m0, m1]); return rows; };
   for (const g of gr0) {
-    const holes = [], fill = [], bare = []; let u = 0;
+    const holes = [], fill = [], bare = [];
     // a shop needs a pavement at its door: a front on a stair street or a planted slope has none, and a long front of a large plot on a steep street stands on a plain wall (photos of block_-1_3, README)
     const lean = drop(g, 0, g.L), paved = !site.kind || [0.1, 0.3, 0.5, 0.7, 0.9].filter(q => {
       const t = g.st(g.L * q, g.L * q + 0.001)[0], k = d => site.kind(...xz(t, d)), near = [0.8, 1.6, 2.4, 3.2].map(k), road = near.includes(1) || [4, 5, 6, 7, 8, 10, 12].some(d => k(d) === 1);
@@ -926,7 +927,6 @@ function build(site, settings) {
         // over the name board: the floors that a slope lays bare, each level with the floors above; or, where no whole floor fits, a low band of windows
         const rows = above(t + 0.12 + nameH + 0.25); holes.push([a, b, gy - 0.02, t, rows]); fill.push({ kind, a, b, gy, t, nameH, i, rows }); return true;
       };
-      const above = m0 => { const fh = P.floorH, rows = []; for (let y = yG - fh; y + P.sill >= m0; y -= fh) rows.unshift([y + P.sill, min(y + P.sill + P.winH, y + fh - 0.28)]); const m1 = min((rows.length ? rows[0][0] - 0.5 : yG - 0.35), m0 + 1.5); if (m1 - m0 > (rows.length ? 1.1 : 0.8)) rows.unshift([m0, m1]); return rows; };
       if (runs.length === 1 && !runs[0].steps) {                                   // no steps in front: shops side by side
         const free = g.L - pier - wantDoor * (dw + pier); let n = max(1, round(free / P.shopW));
         for (const m = floor(free / NARROW); n < m && steepest(g, free / n - pier) > STEP; n++);                       // on a steep street the shops are narrower, so each has a level floor
@@ -966,6 +966,11 @@ function build(site, settings) {
         holes.push([a, b, gy - 0.02, t, rows]); fill.push({ kind: "door", a, b, gy, t, nameH: 0, i, rows }); bare.splice(i, 1); break;
       }
     }
+    fronts.push({ g, holes, fill, bare, plain });
+  }
+  const shops = align(fronts);
+  for (const { g, holes, fill, bare, plain } of fronts) {
+    let u = 0;
     for (const [i, [a0, b0]] of bare.entries()) {                                 // openings high in the wall, level with the floors above, on every floor the slope lays bare
       const gy = max(...[0, 0.25, 0.5, 0.75, 1].map(q => level(g, a0 + (b0 - a0) * q))), rows = []; let span = [a0, b0];
       for (let y = yG - P.floorH, k = 0; y + 1.15 >= gy + 1.9 && k < 12; y -= P.floorH, k++) { const q = open_(g, a0 + 0.15, b0 - 0.15, y, 0.9, 0.6); if (!q) continue; const w = [max(q[0], span[0]), min(q[1], span[1])]; if (w[1] - w[0] < 0.6) continue; span = w; rows.unshift([y + 1.15, y + 2.1]); }
@@ -989,24 +994,90 @@ function build(site, settings) {
       mb.begin("pier", 0); const A = S[0], B = S[1];
       mb.quad(at(A, -r, s.t), at(B, -r, s.t), at(B, 0, s.t), at(A, 0, s.t), [0, -1, 0], c, M.paint); mb.quad(at(A, 0, y0), at(B, 0, y0), at(B, -r, y0), at(A, -r, y0), [0, 1, 0], c, M.paint);
       jambs(A, B, r, y0, s.t, c);
-      slot(s.kind, S, -r, y0, s.t, 0);
+      slot(s.kind, S, -r, y0, s.t, 0, {}, s.n == null ? {} : { place: s.n });
       if (s.kind === "street" && ask(plan(S, 0.02, 0.1), y0 - 0.08, y0, "sill")) { mb.begin("sill", 0); bar(g.st(s.a - 0.05, s.b + 0.05), 0, 0.09, y0 - 0.09, y0 - 0.01, col.trim, M.paint); }
       for (const [j, [p, q]] of s.rows.entries()) pane(S, p, q, 0, 90 + s.i + 40 * j, { g, u0: s.a, wallMat: M.paint, wallCol: col.base });
-      if (s.nameH) {
-        const T = g.st(s.a + 0.02, s.b - 0.02), y = s.t + 0.12;
-        if (ask(plan(T, 0.02, 0.2), y, y + s.nameH, "board")) { mb.begin("pier", 0); bar(T, 0, 0.18, y, y + s.nameH, col.dark, M.paint); slot("name", g.st(s.a + 0.05, s.b - 0.05), 0.19, y + 0.03, y + s.nameH - 0.03, 0); }
-        if (chance("awn", g.id, s.i) < P.awnings && s.t - s.gy > 2.55) awning(g, s.a + 0.03, s.b - 0.03, s.t + 0.06, 1.05);
-      }
     }
   }
-  function awning(g, a, b, y, d) {
-    if (g.room(a, b, y) < d + 1 || !ask(plan(g.st(a, b), 0.02, d + 0.03), y - 0.78, y + 0.02, "awning")) return;
+  for (const q of shops) for (const l of q.levels) { boards(q, l); cloths(q, l); }
+  /** Rule 23. A shop has one height: the openings end at one level and one board runs over all of them, whatever the pavement does (62 and 70 Peel Street, Pottinger Street: README).
+      The highest floor decides, so a lower opening gets taller. Only where the floors differ by more than SPREAD does the shop go on at a second level. Shops side by side whose heights nearly agree take the same height.
+      site.shops says which places make one shop: [{ places }]. Without it every place is a shop of its own. */
+  function align(fronts) {
+    const SPREAD = 1.1, LINE = 0.3, all = []; let n = 0;
+    for (const { g, fill, holes } of fronts) for (const s of fill) if (s.kind === "shop" || s.kind === "street") { s.n = n++; s.g = g; s.hole = holes.find(h => h[0] === s.a && h[1] === s.b); all.push(s); }
+    const way = s => shopV.gr.indexOf(s.g) * 1000 + s.a, given = site.shops || all.map(s => ({ places: [s.n] }));
+    const out = given.map(q => {
+      let L = q.places.map(k => all[k]).sort((a, b) => way(a) - way(b)); const k = L.findIndex((s, i) => i && !touch(L[i - 1], s)); if (k > 0) L = [...L.slice(k), ...L.slice(0, k)];      // a shop may lie across the point where the walls start to be counted
+      const levels = []; for (const s of L) { const l = levels[levels.length - 1], f = [...(l || []), s].filter(x => x.kind === "shop").map(x => x.gy); if (l && (!f.length || max(...f) - min(...f) <= SPREAD)) l.push(s); else levels.push([s]); }
+      return { levels: levels.map(L => height({ L, F: L.filter(s => s.kind === "shop") })) };
+    });
+    // shops side by side
+    const row = out.flatMap(q => q.levels).filter(l => l.F.length).sort((a, b) => way(a.L[0]) - way(b.L[0])); let run = [];
+    const fits_ = R => { const t = max(...R.map(l => l.t)), h = min(...R.map(l => l.nameH)); return t - min(...R.map(l => l.t)) <= LINE && t <= yG - 0.3 - h + 1e-6; };
+    const close = () => { if (run.length > 1) { const t = max(...run.map(l => l.t)), h = min(...run.map(l => l.nameH)); for (const l of run) { l.t = t; l.nameH = h; } } run = []; };
+    for (const l of row) { if (run.length && (run[0].L[0].g !== l.L[0].g || !fits_([...run, l]))) close(); run.push(l); } close();
+    for (const q of out) for (const l of q.levels) {
+      for (const s of l.L) if (l.t - s.gy >= 1) { s.t = s.hole[3] = l.t; s.level = true; }      // a window high beside a flight of steps may start too high for the level of the shop: it keeps its own
+      // one board over every opening that ends at this level, unless somebody on the steps would hit it
+      l.over = []; if (l.F.length) for (const s of l.L) { const ok = s.level && (s.kind === "shop" || l.t - (s.gy - 0.5) > 2.35), c = l.over[l.over.length - 1]; if (!ok) { if (c && c.length) l.over.push([]); } else if (c && (!c.length || touch(c[c.length - 1], s))) c.push(s); else l.over.push([s]); }
+      l.over = l.over.filter(c => c.some(s => s.kind === "shop")); const under = new Set(l.over.flat());
+      for (const s of l.L) { const rows = above(s.t + (under.has(s) ? 0.12 + l.nameH + 0.25 : 0.4)); s.rows = rows; s.hole[4] = rows; }
+    }
+    return out;
+    function height(l) {
+      if (!l.F.length) { l.t = min(max(...l.L.map(s => s.t)), yG - 0.4); l.nameH = 0; return l; }
+      l.nameH = min(...l.F.map(s => s.nameH)); const top = yG - 0.3 - l.nameH, floor_ = min(...l.F.map(s => s.gy)); l.t = max(...l.F.map(s => s.t));
+      for (const s of l.L) if (s.kind === "street" && s.t > l.t && s.t - floor_ <= 2.95 + SPREAD) l.t = s.t;
+      l.t = min(l.t, top); return l;
+    }
+  }
+  /** Does b go on where a ends, straight on or round an outer corner? */
+  function touch(a, b) { return a.g === b.g ? b.a - a.b < 0.95 && b.a > a.a : !!corner(a.g, b.g) && a.g.L - a.b + b.a < 0.95; }
+  /** The walls between two walls that meet at an outer corner: a rounded or a short cut-off piece. null: they do not meet so. */
+  function corner(g, h) {
+    const G = shopV.gr, n = G.length, o = []; let i = G.indexOf(g), last = g;
+    for (let k = 0; k < 3; k++) { i = (i + 1) % n; const q = G[i], a = last.st(last.L - 0.002, last.L)[0], b = q.st(0, 0.002)[0], z = a.n[0] * b.n[1] - a.n[1] * b.n[0], c = a.n[0] * b.n[0] + a.n[1] * b.n[1]; if (Math.atan2(z, c) > 0.12 || c < -0.6) return null; if (q === h) return o; if (q.L > 0.95 && !q.arc) return null; o.push(q); last = q; }
+    return null;
+  }
+  /** One path over openings side by side, on one wall or round corners, with the corners mitred. */
+  function path(C, e) {
+    const parts = []; for (const s of C) { const p = parts[parts.length - 1]; if (p && p.g === s.g) p.b = s.b; else { if (p) { p.b = p.g.L; for (const q of corner(p.g, s.g)) parts.push({ g: q, a: 0, b: q.L, extra: true }); } parts.push({ g: s.g, a: p ? 0 : s.a, b: s.b }); } }
+    parts[0].a += e; parts[parts.length - 1].b -= e; for (const p of parts) p.S = p.g.st(p.a, p.b).map(s => ({ ...s }));
+    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].S.length < 2) parts.splice(i, 1);      // a sliver of a rounded corner
+    for (let i = 1; i < parts.length; i++) { const A = parts[i - 1].S, B = parts[i].S, a = A[A.length - 1], b = B[0], x = A.length > 1 ? A[A.length - 2].n : a.n, y = b.n, k = 1 + x[0] * y[0] + x[1] * y[1], m = [(x[0] + y[0]) / k, (x[1] + y[1]) / k]; a.m = m; b.m = m; b.p = a.p; }
+    return parts;
+  }
+  function boards(q, l) {
+    const BOX = [44, 47, 51];                                                     // the metal of the box; the picture covers its front
+    const put = C => {
+      const parts = path(C, 0.02), y = l.t + 0.12, S = parts.flatMap(p => p.S), over = C.map(s => s.n); if (!ask(parts.flatMap(p => plan(p.S, 0.02, 0.2)), y, y + l.nameH, "board")) return false;
+      mb.begin("pier", 0); const faced = p => !p.g.arc && hypot(p.S[1].p[0] - p.S[0].p[0], p.S[1].p[1] - p.S[0].p[1]) > 0.1;
+      for (const p of parts) bar(p.S, 0, faced(p) ? 0.18 : 0.19, y, y + l.nameH, BOX, M.paint, { caps: false });      // as far out as the faces beside it
+      const a = S[0], b = S[S.length - 1], c = BOX, y1 = y + l.nameH;
+      mb.quad(at(a, 0, y), at(a, 0.18, y), at(a, 0.18, y1), at(a, 0, y1), [-a.n[1], 0, a.n[0]], c, M.paint); mb.quad(at(b, 0.18, y), at(b, 0, y), at(b, 0, y1), at(b, 0.18, y1), [b.n[1], 0, -b.n[0]], c, M.paint);
+      for (const [i, p] of parts.entries()) if (faced(p)) {                          // a face for each straight wall; at a corner the faces meet
+        const F = p.S.map(s => ({ ...s, p: [...s.p] })), k = 0.015, r_ = [F[1].p[0] - F[0].p[0], F[1].p[1] - F[0].p[1]], d = hypot(...r_);
+        if (!i) F[0].p = F[0].p.map((v, j) => v + r_[j] / d * k); if (i === parts.length - 1) F[1].p = F[1].p.map((v, j) => v - r_[j] / d * k);
+        slot("name", F, 0.19, y + k, y1 - k, 0, {}, { over, part: i });
+      }
+      return true;
+    };
+    for (const C of l.over) if (!put(C)) { const by = []; for (const s of C) if (by.length && by[by.length - 1][0].g === s.g) by[by.length - 1].push(s); else by.push([s]); for (const D of by) if (!put(D)) for (const s of D) if (s.kind === "shop") put([s]); }      // something stands in the way of the long board
+  }
+  function cloths(q, l) {                                                           // one awning over the fronts of a shop, or none
+    const F = l.F.filter(s => s.nameH && l.t - s.gy > 2.55); if (!F.length || !F.some(s => chance("awn", s.g.id, s.i) < P.awnings)) return;
+    const by = []; for (const s of F) { const c = by[by.length - 1], k = c && c[c.length - 1]; if (c && k.g === s.g && s.a - k.b < 0.5) c.push(s); else by.push([s]); }
+    for (const C of by) if (!awning(C[0].g, C[0].a + 0.03, C[C.length - 1].b - 0.03, l.t + 0.06, 1.05, C.map(s => s.n)) && C.length > 1) for (const s of C) awning(s.g, s.a + 0.03, s.b - 0.03, l.t + 0.06, 1.05, [s.n]);
+  }
+  function awning(g, a, b, y, d, over) {
+    if (g.room(a, b, y) < d + 1 || !ask(plan(g.st(a, b), 0.02, d + 0.03), y - 0.78, y + 0.02, "awning")) return false;
     const S = g.st(a, b), h = y - 0.42, c = [[86, 128, 108], [176, 92, 74], [118, 132, 146], [196, 164, 110]][floor(chance("cloth", g.id, a.toFixed(1)) * 3.99)], n = S[0].n, k = hypot(0.42, d), N = [n[0] * 0.42 / k, d / k, n[1] * 0.42 / k], R = [n[1], 0, -n[0]], t = 0.012;
     mb.begin("awning", 0);
     const q = [at(S[0], d, h), at(S[1], d, h), at(S[1], 0.01, y), at(S[0], 0.01, y)], lo = p => [p[0], p[1] - t, p[2]];
     mb.quad(...q, N, c, M.cloth); mb.quad(lo(q[3]), lo(q[2]), lo(q[1]), lo(q[0]), N.map(v => -v), tint(c, 0.75), M.cloth);
     for (const [i, s] of [[0, -1], [1, 1]]) { const p = [at(S[i], d, h), at(S[i], 0.01, h), at(S[i], 0.01, y)]; mb.tri(p[0], p[1], p[2], tint(c, 0.9), M.cloth); mb.tri(p[2], p[1], p[0], tint(c, 0.9), M.cloth); }
-    bar(S, d - 0.012, d + 0.004, h - 0.3, h, tint(c, 0.85), M.cloth, { back: true }); slot("awning", g.st(a + 0.05, b - 0.05), d + 0.014, h - 0.27, h - 0.03, 0);
+    bar(S, d - 0.012, d + 0.004, h - 0.3, h, tint(c, 0.85), M.cloth, { back: true }); slot("awning", g.st(a + 0.05, b - 0.05), d + 0.014, h - 0.27, h - 0.03, 0, {}, { over }); return true;
   }
   // floors
   for (const v of V.slice(1)) {
@@ -1043,7 +1114,8 @@ function build(site, settings) {
     jambs(a, b, r, h0, h1, c2);
   }
   // hanging signs: at the wall between two shops, over the canopy
-  for (const [g, u] of boundaries) if (u > 0.4 && u < g.L - 0.4 && chance("sign", g.id, u.toFixed(1)) < P.signs) {
+  const within = (g, u) => shops.some(q => { const L = q.levels.flatMap(l => l.L).filter(s => s.g === g); return L.some(s => s.b < u) && L.some(s => s.a > u); });      // never in the middle of a shop (owner)
+  for (const [g, u] of boundaries) if (u > 0.4 && !within(g, u) && u < g.L - 0.4 && chance("sign", g.id, u.toFixed(1)) < P.signs) {
     const up = V[1] || V[0], G = up.gr.find(q => q.i === shopFrom[g.i] && !q.arc); if (!G) continue;
     const uu = clamp(u * G.L / g.L, 0.4, G.L - 0.4), cells = layouts.get(G) || [], edge = [...cells.map(c => c.u0), ...cells.slice(-1).map(c => c.u1)].sort((a, b) => abs(a - uu) - abs(b - uu))[0] ?? uu, h = 1.2 + 1.2 * chance("sh", g.id, u.toFixed(1)), w = 0.8 + 0.6 * chance("sw", g.id, u.toFixed(1)), y0 = yG + 0.55, d0 = max(0.22, P.ledge + 0.04, P.hood === "line" ? hoodD + 0.04 : 0);
     const e = clamp(edge, 0.3, G.L - 0.3);

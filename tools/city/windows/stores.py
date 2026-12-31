@@ -84,8 +84,9 @@ def sections(L):
             s = dict(id=f"{bid[-9:-2]}.{len([1 for x in out if x['building'] == bid])}", building=bid, n=len(out), kind=q['kind'], corner=q['corner'], right=q['right'], normal=q['normal'], w=q['w'], h=q['h'])
             s['at'] = [round(v,2) for v in xz(q,.5)]
             for kind, key in (('shop name','board'),('awnings','awning')):
-                m = [x for x in B if x['kind'] == kind and math.dist(xz(x,.5), xz(q,.5)) < 1.6 and x['right'][0]*q['right'][0]+x['right'][2]*q['right'][2] > .95 and 1.5 < x['corner'][1]-q['corner'][1] < 5] if q['kind'] == 'shopfronts' else []
-                if m: x = min(m, key=lambda x: math.dist(xz(x,.5), xz(q,.5))); s[key] = {a: x[a] for a in ('corner','right','normal','w','h')}
+                m = [x for x in B if x['kind'] == kind and q['place'] in x['over'] and x['right'][0]*q['right'][0]+x['right'][2]*q['right'][2] > .95] if 'place' in q else [x for x in B if x['kind'] == kind and math.dist(xz(x,.5), xz(q,.5)) < 1.6 and x['right'][0]*q['right'][0]+x['right'][2]*q['right'][2] > .95 and 1.5 < x['corner'][1]-q['corner'][1] < 5] if q['kind'] == 'shopfronts' else []
+                if m: x = min(m, key=lambda x: math.dist(xz(x,.5), xz(q,.5))); s[key] = {a: x[a] for a in ('corner','right','normal','w','h','over') if a in x}
+            if 'place' in q: s['place'] = q['place']; s['faces'] = [{a: x[a] for a in ('corner','right','normal','w','h','over')} for x in B if x['kind'] == 'shop name' and q['place'] in x['over']]
             if not new:
                 p = out[-1]; mid = [(a+b)/2 for a, b in zip(xz(p,1), xz(q,0))]
                 sign = any(min(math.dist(mid, xz(g,t/8)) for t in range(9)) < .75 for g in signs); s['sign'] = sign; s['joined'] = True
@@ -144,35 +145,23 @@ def deal(groups, block, count):
             c[k] = (left[k]*fit+r.random()*.15)*(1 if d > NEAR else .02)-(99 if d < 9 else 0)
         k = max(c, key=c.get); left[k] -= 1; done.append((k, m)); v = next((v for v in r.sample(range(count(k)), count(k)) if (k,v) not in used), 0); used.add((k,v)); out.append((g, k, v))
     return out
-def boards(p):
-    from windows import draw_all
-    jobs, edges = board_jobs(p); draw_all(jobs, (1024,256), 12); draw_all(edges, (2048,160), 12)
-def board_jobs(p):
-    """Name boards and awning edges, drawn in the proportions of the place they hang in. The widest front has the name, the other fronts of the shop say what it sells, in the same colours."""
-    from windows import names, TRADE, R, T; N = names(); jobs, edges = [], []; H = 180
-    for i, t in enumerate(p['stores']):
-        k = t['design']; n = N[f"{k}_{t['version']}"]; t.update(zh=n['zh'], en=n['en'], bg=n['bg'], fg=n['fg']); face = 'wei' if k in ('dried_seafood','herbs','roast','restaurant','dimsum','noodle','tea','jewellery','antiques') else 'hei'
-        for s in t['sections']:
-            if 'board' not in s: continue
-            W = s['board']['w']/s['board']['h']*H; zh, en = (n['zh'], n['en']) if s['name'] == 'name' else TRADE[k]; en = en.replace('&','&amp;'); f = f"stores/{p['block']}_{s['n']}_board"
-            a = min(98, W*.84/(len(zh)*1.18)); b = min(27, W*.86/(len(en)*.78)); gap_ = f'letter-spacing="{a*.18:.0f}"'
-            jobs.append((f, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H}" preserveAspectRatio="none" width="1024" height="256">{R(0,0,W,H,n["bg"])}{R(0,0,W,7,"#ffffff30")}{R(0,H-9,W,9,"#00000040")}{T(zh,W/2+a*.09,66+a*.40,a,n["fg"],face,"middle",gap_)}{T(en,W/2,154,b,n["fg"],"en","middle",'letter-spacing="2"')}</svg>')); s['board']['pic'] = f
-            if 'awning' in s:
-                W = s['awning']['w']/s['awning']['h']*60; f = f"stores/{p['block']}_{s['n']}_awning"; s['awning']['pic'] = f
-                edges.append((f, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} 60" preserveAspectRatio="none" width="2048" height="160">{R(0,0,W,60,n["bg"])}{R(0,0,W,5,"#ffffff30")}{T(zh,W/2,44,36,n["fg"],"hei","middle",'letter-spacing="16"')}</svg>'))
-    return jobs, edges
-def plan(block, slots=None):
-    """slots: the places the constructor kept, in world metres. Without them the block is built here to find them."""
+def choose(block, S):
+    """Which places make a shop, and its design and version. to_game.py asks this before the walls are built, so that a shop gets one height (rule 23 of the constructor)."""
     from windows import count
-    S = sections(slots or places(block)); fixed, had = picks(S, block)
+    fixed, had = picks(S, block)
     # the picks come last: they take their places out of the shops that were dealt, and every other shop stays as it was
     L = [(g,k,v,True) for g,k,v in fixed]+[(r,k,v,False) for g,k,v in deal(group(S, block), block, count) if (r := [s for s in g if s['n'] not in had])]
-    L.sort(key=lambda x: x[0][0]['n']); shops = [furnish(dict(id=f'{block}.{i}', design=k, version=v, picked=p, sections=[dict(s) for s in g]), count) for i, (g,k,v,p) in enumerate(L)]
+    return sorted(([s['n'] for s in g], k, v, p) for g, k, v, p in L)
+def plan(block, slots=None, chosen=None):
+    """slots: the places the constructor kept, in world metres. Without them the block is built here to find them. chosen: what choose() said before the shops had their heights."""
+    from windows import count
+    S = sections(slots or places(block)); L = [([S[n] for n in g], k, v, p) for g, k, v, p in chosen or choose(block, S)]
+    shops = [furnish(dict(id=f'{block}.{i}', design=k, version=v, picked=p, sections=[dict(s) for s in g]), count) for i, (g,k,v,p) in enumerate(L)]
     assert sorted(s['n'] for t in shops for s in t['sections']) == list(range(len(S))), 'a place was lost or used twice'
     return dict(block=block, stores=shops)
 if __name__ == '__main__':
     for block in sys.argv[1:] or ['block_1_3']:
-        p = plan(block); boards(p); (OUT/f'{block}.json').write_text(json.dumps(p, ensure_ascii=False)); T = p['stores']
+        p = plan(block); (OUT/f'{block}.json').write_text(json.dumps(p, ensure_ascii=False)); T = p['stores']
         print(block, len(T), 'shops in', sum(len(t['sections']) for t in T), 'places;', dict(collections.Counter('+'.join(f"{sum(s['kind'] == k for s in t['sections'])}{n}" for k, n in (('shopfronts','F'),('street windows','W'))) for t in T)))
         print(len({t['design'] for t in T}), 'designs', dict(collections.Counter(t['design'] for t in T).most_common()))
         for t in T:

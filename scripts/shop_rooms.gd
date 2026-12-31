@@ -18,6 +18,7 @@ var rooms: Array[Dictionary] = []
 var _block := ""
 var _signs := ShaderMaterial.new()
 var _sheet := ""
+var _relief_part := 0.0      # share of the sheet that has a relief; blocks built before the new titles have none
 var _wanted := ""
 var _timer := 0.0
 
@@ -36,7 +37,9 @@ func setup(block: String, levels: Array):
 	for level: MeshInstance3D in levels:
 		for i in level.mesh.get_surface_count():
 			if level.mesh.surface_get_material(i).resource_name == "RoomSign": level.set_surface_override_material(i, _signs)
-	for room: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(ART + block + ".json")).rooms:
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ART + block + ".json"))
+	_relief_part = data.get("relief", 0.0)
+	for room: Dictionary in data.rooms:
 		var box := AABB(_v3(room.panes[0].at), Vector3.ZERO)
 		for p in room.panes:
 			var a := _v3(p.at)
@@ -54,6 +57,9 @@ func _light():
 
 func _use_sheet(which: String, picture: Texture2D):
 	_sheet = which
+	var bumpy := which == "signs" and _relief_part > 0.0      # from afar nobody sees the relief
+	_signs.set_shader_parameter("relief", load(ART + _block + "_relief.png") if bumpy else null)
+	_signs.set_shader_parameter("relief_part", _relief_part if bumpy else 0.0)
 	_signs.set_shader_parameter("sheet", picture)
 	_signs.set_shader_parameter("night", night)
 	for r in rooms:
@@ -77,6 +83,7 @@ func _update(eye: Vector3):
 		var path := ART + _block + "_" + want + ".png"
 		if _wanted != want:
 			ResourceLoader.load_threaded_request(path)
+			if want == "signs" and _relief_part > 0.0: ResourceLoader.load_threaded_request(ART + _block + "_relief.png")
 			_wanted = want
 		if at_once or ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			var got: Texture2D = ResourceLoader.load_threaded_get(path)

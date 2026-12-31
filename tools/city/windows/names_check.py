@@ -25,7 +25,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 1: L = [l.split('|')[:3] for l in Path(sys.argv[1]).read_text().splitlines() if l]
     else:
         sys.path.insert(0, str(Path(__file__).parent)); from titles_new import JOKES; L = [(k, q[0], q[1]) for k, v in JOKES.items() for q in v]
-    raw = [l for l in N.REAL.read_text().splitlines() if l and not l.startswith('#')]; real = sorted({h for l in raw for h in HAN.findall(l) if len(h) > 1}); S = sounds([q[1] for q in L]+real); mine, S = S[:len(L)], S[len(L):]; latin = {re.sub('[^A-Z]', '', l.upper()) for l in raw}; bad = 0
+    raw = [l for f in (N.REAL, N.REAL.with_name('real_names_food.txt')) for l in f.read_text().splitlines() if l and not l.startswith('#')]; real = sorted({h for l in raw for h in HAN.findall(l) if len(h) > 1}); S = sounds([q[1] for q in L]+real); mine, S = S[:len(L)], S[len(L):]; latin = {re.sub('[^A-Z]', '', l.upper()) for l in raw}; bad = 0
     for (k, z, e), s in zip(L, mine):
         hit = [(w, r) for r, t in zip(real, S) if (w := close(z, s, r, t))]; en = re.sub('[^A-Z]', '', e) in latin
         if hit or en: bad += 1; print(k, z, e, '|', '; '.join(f'{w}: {r}' for w, r in hit[:5]), '| English name exists' if en else '')

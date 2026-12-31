@@ -60,6 +60,9 @@ for f in [*sorted(stores.OUT.glob('block_*.json')), *sorted((shop_types.ROOT/'to
         if not t['picked'] and not t.get('room'):
             q = [p['pic'].split('_p')[-1] if p['kind'] == 'tall' else p['pic'] for s in t['sections'] for p in s['panes']]; assert len(set(q)) == len(q), (t['id'], 'a joke comes twice')
             assert not any(s['sign'] for s in t['sections'][1:] if s['n']-1 in {x['n'] for x in t['sections']}), (t['id'], 'a hanging sign inside the shop')
+        if t.get('title'):      # rule 23 of the constructor: one height and one board for each shop
+            F = [s for s in t['sections'] if s['kind'] == 'shopfronts']; y = [s['corner'][1] for s in F]; B = t['title']['faces']; assert sum(b['what'] == 'title' for b in B) == 1, (t['id'], 'one title for each shop')
+            if max(y)-min(y) <= 1.1: assert max(s['corner'][1]+s['h'] for s in F)-min(s['corner'][1]+s['h'] for s in F) < .02, (t['id'], 'fronts end at different heights'); assert max(b['corner'][1] for b in B)-min(b['corner'][1] for b in B) < .02, (t['id'], 'boards at different heights')
         if t.get('corner'):    # one room that faces the main street: every opening is a hole in its outer wall, and the boards stand inside
             c = t['corner']; w = c['walls']; assert sum(q['hole'] is not None for q in w) == len(t['sections']) and sum(q['back'] for q in w) == 1 and len(w) <= 12, (t['id'], 'walls of the corner room')
             assert all(math.dist(a['b'], b['a']) < .01 for a, b in zip(w, w[1:]+w[:1])), (t['id'], 'a gap in the walls of the corner room')

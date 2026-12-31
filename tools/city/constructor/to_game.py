@@ -87,10 +87,18 @@ def build(tiles, work):
         if b["id"] in steps:
             b["step"] = steps[b["id"]]
     grid, _ = M.ground(near + far)
-    f = work / "region.json"
-    f.write_text(json.dumps({"buildings": near, "far": far, "ground": grid}, separators=(",", ":")))
+    f, plain = work / "region.json", work / "places.json"
+    D = {"buildings": near, "far": far, "ground": grid, "shops": {}}
+    f.write_text(json.dumps(D, separators=(",", ":")))
+    # first the places alone, to see which make one shop; then the walls, where each shop has one height (rule 23)
+    subprocess.run(["node", str(ROOT / "tools/city/windows/slots.mjs"), str(f), str(plain)], check=True)
+    slots, chosen = json.loads(plain.read_text()), {}
+    for block in M.BLOCKS:
+        by, chosen[block] = shops.choose(block, in_world([q for q in slots if q["block"] == block], (M.CX, M.CZ)))
+        D["shops"] |= by
+    f.write_text(json.dumps(D, separators=(",", ":")))
     subprocess.run(["node", str(HERE / "export.mjs"), str(f), str(work)], check=True)
-    return list(M.BLOCKS), (M.CX, M.CZ), json.loads((work / "steps.json").read_text())
+    return list(M.BLOCKS), (M.CX, M.CZ), json.loads((work / "steps.json").read_text()), chosen
 
 
 def linear(c):
@@ -284,11 +292,14 @@ def pieces(shape, shift):
     return out
 
 
-def furnish(block, work, middle):
+def in_world(slots, middle):
+    return [{**q, "corner": [round(q["corner"][0] + middle[0], 3), q["corner"][1], round(q["corner"][2] + middle[1], 3)]} for q in slots]
+
+
+def furnish(block, work, middle, chosen):
     """Fills the marked places of a block with shops, in the block's own frame."""
-    slots = [{"id": b["id"], "block": block, "i": i, **q, "corner": [round(q["corner"][0] + middle[0], 3), q["corner"][1], round(q["corner"][2] + middle[1], 3)]}
-             for b in json.loads((work / f"{block}.json").read_text())["buildings"] for i, q in enumerate(b["slots"])]
-    return shops.furnish(block, slots, np.array(B.placements.manifest(block)["center"], float))
+    slots = in_world([{"id": b["id"], "block": block, "i": i, **q} for b in json.loads((work / f"{block}.json").read_text())["buildings"] for i, q in enumerate(b["slots"])], middle)
+    return shops.furnish(block, slots, np.array(B.placements.manifest(block)["center"], float), chosen)
 
 
 def one(block, work, out, middle):
@@ -378,9 +389,9 @@ def main():
         for i, tiles in enumerate(regions(a.blocks)):
             work = Path(t) / str(i)
             work.mkdir()
-            blocks, middle, steps = build(tiles, work)
+            blocks, middle, steps, chosen = build(tiles, work)
             for block in blocks:
-                (work / f"{block}.shops").write_bytes(pickle.dumps(furnish(block, work, middle)))
+                (work / f"{block}.shops").write_bytes(pickle.dumps(furnish(block, work, middle, chosen[block])))
             for line in pool.map(one, blocks, [work] * len(blocks), [a.out] * len(blocks), [middle] * len(blocks)):
                 print(line, flush=True)
             if a.out == ROOT / "assets/city/near":

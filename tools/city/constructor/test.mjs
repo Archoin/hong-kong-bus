@@ -7,7 +7,8 @@
      wall      a marked place without width or height
      buried    a window, balcony or anything fixed to a wall with its middle below the ground in front of it
      step      a shop or door whose sill is below the pavement, too high above it, or over a drop of more than a metre
-     steps     a shopfront, door, name board or awning nearer than 0.25 m to a step
+     steps     a shopfront, door or awning nearer than 0.25 m to a step, or a name board less than 2.3 m over one
+     level     a shop whose openings end at different heights though its floors are within 1.1 m, or with boards at two heights     (random shops of one to three openings)
      pavement  a wall of the shop floor that stands on a public pavement or road, by the metre
      blank     a stretch of wall in open air, 2.6 m wide and 6 m high or more, without any opening     (only with the settings the map gives)
      heavy     a shop floor with less than 79 % of the floor area above it, unless surveyed columns carry the rest     (the same)
@@ -85,6 +86,21 @@ export function faults(m, site) {
   if (site.stand == null) onGround(m, site, kind, of_, T, add);
   return out;
 }
+/** Shops of one to three openings side by side, as tools/city/windows/stores.py would deal them. */
+function someShops(site, p) {
+  delete site.shops; let q0 = 0; for (const c of site.id) q0 = q0 * 31 + c.charCodeAt(0) | 0; const rnd = () => (q0 = Math.imul(q0, 1103515245) + 12345 | 0, (q0 >>> 8 & 0xffff) / 65536), L = B.build(site, p).slots.filter(s => s.place != null), end = s => [s.corner[0] + s.right[0] * s.w, s.corner[2] + s.right[2] * s.w], out = [], left = new Set(L);
+  for (const a of L) { if (!left.delete(a)) continue; const g = [a]; for (let n = Math.floor(rnd() * 3), q = a; n > 0; n--) { const e = end(q), b = [...left].find(b => Math.hypot(b.corner[0] - e[0], b.corner[2] - e[1]) < 0.95 && Math.abs(b.corner[1] - q.corner[1]) < (b.kind === q.kind ? 0.7 : 2)); if (!b) break; left.delete(b); g.push(b); q = b; } out.push(g); }
+  site.shops = out.map(g => ({ places: g.map(s => s.place) }));
+}
+function levels(m, site, add) {
+  const at = new Map(m.slots.filter(s => s.place != null).map(s => [s.place, s])), top = s => s.corner[1] + s.h;
+  for (const q of site.shops || []) {
+    const F = q.places.map(k => at.get(k)); if (F.some(s => !s)) { add("level", "a place is gone", null); continue; }
+    const f = F.filter(s => s.kind === "shopfronts"), y = f.map(s => s.corner[1]), t = f.map(top), N = m.slots.filter(s => s.kind === "shop name" && s.over.some(k => q.places.includes(k)));
+    if (f.length && Math.max(...y) - Math.min(...y) <= 1.1) { if (Math.max(...t) - Math.min(...t) > 0.002) add("level", "openings end at different heights", f[0].corner); if (N.length && Math.max(...N.map(s => s.corner[1])) - Math.min(...N.map(s => s.corner[1])) > 0.002) add("level", "boards at two heights", f[0].corner); }
+    for (const s of f) if (s.h > 4.3) add("level", "opening over 4.3 m high", s.corner);
+  }
+}
 /** Faults between the building and the ground it stands on. */
 function onGround(m, site, kind, of_, T, add) {
   const ON_WALL = new Set(["window", "glass wall", "bay window", "balcony", "sash", "air conditioner", "rack", "washing", "rain shelter", "awning", "canopy", "hood", "shop", "door", "name", "street"]);
@@ -100,9 +116,9 @@ function onGround(m, site, kind, of_, T, add) {
     if (up < -0.35) add("step", s.kind + " sunk", s.corner); else if (up > 0.45) add("step", s.kind + " too high", s.corner); else if (low > 1.05) add("step", s.kind + " over a drop", s.corner);
   }
   // rule 19: nothing of a shop or door comes nearer than 0.25 m to a step, along the wall. Looks at the finished places, with its own measure.
-  for (const s of m.slots) if (["shopfronts", "doors", "shop name", "awnings"].includes(s.kind)) for (let k = -0.25; k <= s.w + 0.25; k += 0.05) {
+  for (const s of m.slots) if (["shopfronts", "doors", "awnings", "shop name"].includes(s.kind)) for (let k = -0.25; k <= s.w + 0.25; k += 0.05) {
     const out = s.kind === "awnings" ? 1.064 : s.kind === "shop name" ? 0.19 : -0.14, at = [0.1, 0.25, 0.4, 0.55, 0.7, 0.85, 1, 1.15].map(d => [s.corner[0] + s.right[0] * k + s.normal[0] * (d - out), s.corner[2] + s.right[2] * k + s.normal[2] * (d - out)]), i = at.findIndex(p => site.kind(...p) === 1), j = at.findIndex(p => site.flight(...p, [s.right[0], s.right[2]]));
-    if (j >= 0 && (i < 0 || j < i)) { add("steps", s.kind + " over a step", s.corner); break; }
+    if (j >= 0 && (i < 0 || j < i) && !(s.kind === "shop name" && s.corner[1] - site.ground(...at[j]) > 2.3)) { add("steps", s.kind + " over a step", s.corner); break; }
   }
   if (site.keep.length || m.settings.cover === "stay") return;                                                  // a person looked: this wall does stand there
   let foot = 1e9; for (const t of T) if (kind(t.k) === "shop wall") foot = Math.min(foot, t.a[1], t.a[1] + t.u[1], t.a[1] + t.v[1]);
@@ -173,8 +189,8 @@ if (me === fileURLToPath(import.meta.url) && job === "part") {                  
     const site = S.site(b);
     for (let k = 0; k < +times + (tuned[b.id] ? 1 : 0); k++) {                  // a building tuned by hand is built that way too
       const p = k === +times ? tuned[b.id].settings : k ? randomSettings(b) : B.guess(site); let m; sum.builds++;
-      try { m = B.build(site, p); } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (found[w] ||= [0, b.id, p, 0])[0]++; sum.broken++; continue; }
-      sum.tris += m.n / 3; sum.most = Math.max(sum.most, m.n / 3); const f = faults(m, site); if (!k) f.push(...looks(m, site)); if (f.length) { sum.broken++; if (!k) sum.plain++; }
+      try { someShops(site, p); m = B.build(site, p); } catch (e) { const w = "stop " + e.stack.split("\n").slice(0, 2).join(" "); (found[w] ||= [0, b.id, p, 0])[0]++; sum.broken++; continue; }
+      sum.tris += m.n / 3; sum.most = Math.max(sum.most, m.n / 3); const f = faults(m, site); levels(m, site, (t, w, at) => f.push([t, w, at])); if (!k) f.push(...looks(m, site)); if (f.length) { sum.broken++; if (!k) sum.plain++; }
       for (const [t, w, at] of f) { const q = found[t + "  " + w] ||= [0, b.id + " #" + k, at, 0]; q[0]++; if (!k) q[3]++; }
     }
   });

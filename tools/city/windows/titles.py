@@ -1,17 +1,16 @@
-"""Shop titles: classic boards with a plain lucky name, newer boards with a small joke, and where a title goes when a shop has several openings. A proposal for review: nothing here is in the game.
+"""Shop titles: classic boards with a plain lucky name, newer boards with a small joke. tools/city/constructor/shops.py calls dress() for every block it fills.
 
-  python tools/city/windows/titles.py [block_1_3]     draws the titles of a block and writes captures/windows/stores/titles_<block>.json for titles.gd
   python tools/city/windows/titles.py --sheet         one example of each way
+  python tools/city/windows/titles.py --pool          every joke title
 
 Rules, each after real shops (docs/SHOP_TITLES.html has the photos):
-  1 A shop has one title, on the front it faces. No other opening says the name as if it were another shop.
-  2 Openings in a line that hang at nearly one height share one long board.
-  3 Where the street is steep, the band goes up in steps with the openings, in one colour and without gaps.
-  4 Round a corner the band goes on. The other street gets the name in English.
-  5 An awning says what is sold, not the name once more.
-  6 The way of making the title fits the trade, and no two shops side by side use the same one.
-  7 Nothing is shaded in the picture: no shadow, no thick edge, no shine. The picture is flat colour. A second picture (relief) says what stands out, and the light of the game does the rest.
-  8 A shop is classic or new (titles_new.py). Only the new ones joke, and each tells its joke once, in the title.
+  1 A shop has one title, on the front it faces. No other face says the name as if it were another shop.
+  2 A shop has one board at one height over all its openings, and round a corner the board goes on. The constructor builds it so (rule 23 there); nothing is laid over anything here.
+  3 Round a corner the other street gets the name in English.
+  4 An awning says what is sold, not the name once more.
+  5 The way of making the title fits the trade, and no two shops side by side use the same one.
+  6 Nothing is shaded in the picture: no shadow, no thick edge, no shine. The picture is flat colour. A second picture (relief) says what stands out, and the light of the game does the rest.
+  7 A shop is classic or new (titles_new.py). Only the new ones joke, and each tells its joke once, in the title.
 """
 import hashlib, json, math, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -25,7 +24,6 @@ import corner as C
 from titles_new import JOKES, NEW, ICON, WAYS as NEW_WAYS
 S_EN = {k: v[1] for k, v in TRADE.items()}
 def mix(a, b, k): return '#'+''.join('%02x' % round(int(a[i:i+2],16)*(1-k)+int(b[i:i+2],16)*k) for i in (1,3,5))
-LEVEL = .35                                    # m: openings that hang at more different heights get a stepped band
 CJK = {'wei':"'Weibei TC'",'kai':"'BiauKaiTC','Kaiti TC'",'li':"'Libian TC'",'xing':"'Xingkai TC'",'song':"'Songti TC'",'bao':"'Baoli TC'",'hei':"'PingFang HK'",'round':"'Yuanti TC'",'lan':"'Lantinghei TC'",'wawa':"'Wawati TC'",'pen':"'HanziPen TC'"}
 LATIN = {'block':("'Helvetica Neue'",700,'Helvetica Neue:bold'),'wide':("'Copperplate'",700,'Copperplate:bold'),'serif':("'Baskerville'",700,'Baskerville:bold'),'didot':("'Bodoni 72'",700,'Bodoni 72:bold'),'futura':("'Futura'",500,'Futura:medium'),'cond':("'Avenir Next Condensed'",700,'Avenir Next Condensed:bold'),'round':("'Arial Rounded MT Bold'",400,'Arial Rounded MT Bold'),
  'script':("'Brush Script MT'",400,'Brush Script MT'),'type':("'American Typewriter'",700,'American Typewriter:bold'),'thin':("'Bradley Hand'",700,'Bradley Hand:bold'),'inline':("'Phosphate'",400,'Phosphate:style=Inline'),'hand':("'Marker Felt'",700,'Marker Felt:style=Wide'),'slab':("'Rockwell'",700,'Rockwell:bold')}
@@ -264,7 +262,7 @@ def apart(a, b):
     E = lambda t: [(end(s['board'], u), s['normal']) for s in t['sections'] if 'board' in s for u in (0, s['board']['w'])]
     return min((math.dist((p[0],p[2]), (q[0],q[2])) for p, n in E(a) for q, m in E(b) if n[0]*m[0]+n[2]*m[2] > .3), default=99)
 def pick(T, block):
-    """Rule 8 and rule 6: which shops are new and what they are called, and a way for each, so that no two neighbours are alike."""
+    """Rules 7 and 5: which shops are new and what they are called, and a way for each, so that no two neighbours are alike."""
     r = random.Random(f'{block} titles'); out, had, seen = [], [], {}; has = [i for i, t in enumerate(T) if any('board' in s for s in t['sections'])]; joke = {}
     for k in NEW:
         L = [i for i in has if T[i]['design'] == k]; r.shuffle(L); n = min(len(JOKES[k]), math.floor(len(L)*NEW[k]+.5))
@@ -275,37 +273,28 @@ def pick(T, block):
         w = min(free, key=lambda w: (seen.get((t['design'],w),0), seen.get(w,0)*.5+k.index(w)*.8+r.random())); seen[t['design'],w] = seen.get((t['design'],w),0)+1; seen[w] = seen.get(w,0)+1; had.append(w); out.append((w, joke.get(i)))
     return out
 def end(b, u): return [b['corner'][k]+b['right'][k]*u for k in range(3)]
-def plan(block):
-    T = json.loads((ROOT/f'tools/source/city/shops/{block}.json').read_text())['stores']; picks, out, jobs, bumps = pick(T, block), [], [], []
+def dress(T, block):
+    """The titles of a block for tools/city/constructor/shops.py. T: the shops of stores.plan(); every board is one long face over the openings of a shop. Writes the title into each shop; returns drawings and reliefs."""
+    picks, jobs, bumps = pick(T, block), [], []; N = names()
     for i, (t, (way, joke)) in enumerate(zip(T, picks)):
-        F = [s for s in t['sections'] if 'board' in s]
-        if not F: continue
-        t = t | (joke or {})
-        m = next((s for s in F if s['name'] == 'name'), F[0]); runs = [[F[0]]]; kind = 'one'
-        for a, b in zip(F, F[1:]):
-            y = [s['board']['corner'][1] for s in runs[-1]]+[b['board']['corner'][1]]
-            if abs(C.turn(a, b)) < 6 and max(y)-min(y) <= LEVEL: runs[-1].append(b)
-            else: runs.append([b])
-        rec = dict(n=i+1, design=t['design'], new=bool(joke), why=(joke or {}).get('why'), line=(joke or {}).get('line'), glow=LOOK[way][0], lamp=LOOK[way][1], metal=LOOK[way][2], way=way, zh=t['zh'], en=t['en'], faces=[]); seed = f'{block} {i}'; prev = None
-        def add(b, w, h, what, right=None, corner=None, normal=None):
-            f = f'stores/titles/{block}_{i}_{len(rec["faces"])}'; J, own = face(t, way, w, h, what, seed, f); jobs.extend(J); bumps.append((f, w, h)); rec['faces'].append(dict(pic=f, night=own, corner=corner or b['corner'], right=right or b['right'], normal=normal or b['normal'], w=round(w,3), h=round(h,3), what=what))
-        for run in runs:
-            B = [s['board'] for s in run]; top = max(b['corner'][1]+b['h'] for b in B); low = max(b['corner'][1] for b in B); a, z = B[0]['corner'], end(B[-1], B[-1]['w']); w = math.dist((a[0],a[2]), (z[0],z[2])); right = [(z[0]-a[0])/w, 0, (z[2]-a[2])/w] if len(B) > 1 else B[0]['right']
-            here = m in run; turned = abs(C.turn(m, run[0])) >= 6; what = 'title' if here else 'en' if turned else 'sells'
-            if prev:      # the band goes on over the pier, or round the corner
-                e = end(prev, prev['w']); g = math.dist((e[0],e[2]), (a[0],a[2])); y0, y1 = min(prev['corner'][1], low), max(prev['corner'][1]+prev['h'], top); r_ = [(a[0]-e[0])/g, 0, (a[2]-e[2])/g]
-                if y1-y0 < 1.7: add(None, g, y1-y0, None, right=r_, corner=[e[0], y0, e[2]], normal=[-r_[2], 0, r_[0]])
-            add(B[0], w, top-low, what, right=right, corner=[a[0], low, a[2]])
-            for b in B:      # under a level board a lower opening gets a strip that says what is sold
-                if low-b['corner'][1] > .008: add(b, b['w'], low-b['corner'][1], None)
-            prev = dict(corner=[a[0],low,a[2]], right=right, w=w, h=top-low); kind = 'long' if len(run) > 1 else kind
-        turn = any(abs(C.turn(a, b)) >= 6 for a, b in zip(F, F[1:])); rec['kind'] = 'corner' if turn else kind if len(F) == 1 or kind == 'long' and len(runs) == 1 else 'steps'
-        rec['awnings'] = []
+        n = N[f"{t['design']}_{t['version']}"]; t.update({k: n[k] for k in ('zh','en','bg','fg')}); F = []
+        if not way: continue
+        t.update({k: v for k, v in (joke or {}).items() if k != 'icon'}); look = LOOK[way]; t['title'] = dict(way=way, new=bool(joke), glow=look[0], lamp=look[1], metal=look[2]); m = next(s for s in t['sections'] if s['name'] == 'name')
         for s in t['sections']:
-            if 'awning' in s:
-                w = s['awning']['w']/s['awning']['h']*60; p, q = SELLS[t['design']]; line = '　'.join((*p,*q)) if w > 420 else '　'.join(p); f = f'stores/titles/{block}_{i}_a{s["n"]}'; x = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} 60" preserveAspectRatio="none" width="2048" height="384">{R(0,0,w,60,t["bg"])}{zh(line,w/2,31,fit_zh(line,w*.9,34,.1),t["fg"],"hei",gap=.1)}</svg>'; jobs.append((f+'_day', x)); rec['awnings'].append(dict(pic=f, **{k: s['awning'][k] for k in ('corner','right','normal','w','h')}))
-        out.append(rec)
-    return dict(block=block, titles=out), jobs, bumps
+            for b in s.pop('faces', ()):
+                if b not in F: F.append(b)
+        here = max((b for b in F if m['place'] in b['over'] and abs(C.turn(m, b)) < 6), key=lambda b: b['w'], default=F[0]); t['title']['faces'] = F
+        for k, b in enumerate(F):
+            b['what'] = None if b['w'] < .8 else 'title' if b is here else 'en' if abs(C.turn(here, b)) >= 6 else 'sells'; b['pic'] = f'stores/{block}_{i}_b{k}'
+            J, b['night'] = face(t | (joke or {}), way, b['w'], b['h'], b['what'], f'{block} {i}', b['pic']); jobs += J; bumps.append((b['pic'], b['w'], b['h']))
+        seen = []
+        for s in t['sections']:
+            if 'awning' in s and s['awning'] not in seen:
+                a = s['awning']; seen.append(a); a['pic'] = f'stores/{block}_{i}_a{len(seen)}'; w = a['w']/a['h']*60; p, q = SELLS[t['design']]; x = '　'.join((*p,*q)) if w > 420 else '　'.join(p)
+                jobs.append((a['pic']+'_day', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} 60" preserveAspectRatio="none" width="2048" height="384">{R(0,0,w,60,t["bg"])}{zh(x,w/2,31,fit_zh(x,w*.9,34,.1),t["fg"],"hei",gap=.1)}</svg>'))
+        for s in t['sections']:      # one awning over several fronts is one thing
+            if 'awning' in s: s['awning'] = next(a for a in seen if a['corner'] == s['awning']['corner'])
+    return jobs, bumps
 def sheet():
     """One example of each way."""
     N = names(); show = [('lightbox','noodle'),('raised','dried_seafood'),('gold','tea'),('printed','grocery'),('box','cafe'),('neon','restaurant'),('pub','bar'),('slim','burger',0),('halo','sushi',1),('script','italian',1),('hand','salon',0),('sun','wine',0),('line','bakery',0),('cluster','cafe',0),('slab','fashion',0),('typed','bar',0),('chart','optician',0),('sign','salon',2),('metal','bar',5),('timber','cafe',3)]; jobs, o, bumps = [], [], []
@@ -324,7 +313,7 @@ if __name__ == '__main__':
     (OUT/'stores/titles').mkdir(parents=True, exist_ok=True)
     if '--sheet' in sys.argv: o, jobs, bumps = sheet(); (S.OUT/'titles_sheet.json').write_text(json.dumps(o, ensure_ascii=False))
     elif '--pool' in sys.argv: o, jobs, bumps = pool(); (S.OUT/'titles_pool.json').write_text(json.dumps(o, ensure_ascii=False))
-    else: P, jobs, bumps = plan(next((a for a in sys.argv[1:]), 'block_1_3')); (S.OUT/f"titles_{P['block']}.json").write_text(json.dumps(P, ensure_ascii=False)); import collections; print(collections.Counter(t['way'] for t in P['titles']), sum(t['new'] for t in P['titles']), 'new of', len(P['titles']))
+    else: sys.exit(__doc__)
     draw_all(jobs, (2048,384), 10)
     with ThreadPoolExecutor(6) as p: list(p.map(lambda b: bump(*b), bumps))
     print(len(jobs), 'pictures')

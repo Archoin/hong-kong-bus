@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Rule 22: the constructor fills the shop fronts, street windows, name boards and awnings it keeps. to_game.py calls furnish() for every block.
 
-Which shop goes where: tools/city/windows/stores.py (and store_picks.json, a person's own choices). What it looks like: windows.py, panels.py, rooms.py.
+Which shop goes where: tools/city/windows/stores.py (and store_picks.json, a person's own choices). What it looks like: windows.py, panels.py, rooms.py; its title: titles.py.
+choose() says which places make one shop before the walls are built; the builder then gives each shop one height and one board (rule 23).
 A shop with several openings has one room behind all of them, and round a corner that room faces the main street: corner.py (owner, 2026-12-30). Doors and hanging signs stay marked places.
 
   assets/city/shops/<block>.json          what scripts/shop_rooms.gd needs to show the deep rooms close to the camera
-  assets/city/shops/<block>_signs.png     every name board and awning edge, and a flat picture of every window; _small: the same at a quarter of the size, for far away
+  assets/city/shops/<block>_signs.png     every name board by day and, if it shines, by night, every awning edge, and a flat picture of every window; _small: the same at a quarter of the size, for far away
+  assets/city/shops/<block>_relief.png    what stands out on the name boards, as slopes, at the same place as the boards by day in _signs: its top rows
   assets/city/shops/rooms/                the rooms of shops with several openings, three pictures each
   assets/city/shops/windows/              the pictures of shops with one window. Blocks share them
   tools/source/city/shops/<block>.json    the shops: places, names, designs
@@ -27,11 +29,12 @@ import corner  # noqa: E402
 import panels  # noqa: E402
 import rooms  # noqa: E402
 import stores  # noqa: E402
+import titles  # noqa: E402
 import windows as W  # noqa: E402
 
 ART, RECORD, MADE = ROOT / "assets/city/shops", ROOT / "tools/source/city/shops", ROOT / "tools/source/city/shops/made.json"
 LAYERS = ("back", "mid", "front")
-SIGN, FLAT, WIDTH, GUTTER = 160, 40, 2048, 8                                     # dots in a metre of name board and of flat window; width of the sheet; empty dots round a picture, for the smaller copies
+SIGN, EDGE, FLAT, WIDTH, GUTTER = 200, 160, 40, 4096, 8                                     # dots in a metre of name board, awning edge and flat window; width of the sheet; empty dots round a picture, for the smaller copies
 FRAME, METAL = 0.05, "#2f3438"
 FACES = (((4, 5, 7, 6), (0, 0, 1)), ((1, 3, 7, 5), (1, 0, 0)), ((0, 4, 6, 2), (-1, 0, 0)), ((2, 6, 7, 3), (0, 1, 0)), ((0, 1, 5, 4), (0, -1, 0)))
 FILLED = {0, 1, 4, 5}                                                           # rows of MARK in to_game.py: shop front, shop name, awning, street window
@@ -91,22 +94,32 @@ def look_in(pic, part, size):
     return im.convert("RGB").resize(size, Image.LANCZOS, box=(part[0] * w, part[1] * h, min(w, (part[0] + part[2]) * w), min(h, (part[1] + part[3]) * h)))
 
 
-def sheet(pictures):
-    """Lays pictures on one sheet, in rows, the highest first. Returns it and the place of each: left, top, width, height, from 0 to 1."""
-    x = y = high = 0
-    at = {}
-    for k in sorted(pictures, key=lambda k: (-pictures[k].size[1], k)):
-        w, h = (n + 2 * GUTTER for n in pictures[k].size)
-        if x + w > WIDTH:
-            x, y, high = 0, y + high, 0
-        at[k] = x, y
-        x, high = x + w, max(high, h)
-    tall = -(-(y + high) // 16) * 16
+def sheet(pictures, *first):
+    """Lays pictures on one sheet, in rows: each group of `first` in rows of its own, then the others. Returns the sheet, the place of each (left, top, width, height, from 0 to 1) and the dots down to the end of the first group."""
+    y, at, top = 0, {}, 0
+    for group in (*first, set(pictures).difference(*first)):
+        rows = []                                                                   # [dots used, top, height]
+        for k in sorted(group, key=lambda k: (-pictures[k].size[1], -pictures[k].size[0], k)):
+            w, h = (n + 2 * GUTTER for n in pictures[k].size)
+            row = next((r for r in rows if r[0] + w <= WIDTH and h <= r[2]), None)
+            if not row:
+                rows.append(row := [0, y, h])
+                y += h
+            at[k] = row[0], row[1]
+            row[0] += w
+        top = top or y
+    tall = -(-y // 16) * 16
     out = Image.new("RGB", (WIDTH, tall))
     for k, (x, y) in at.items():
         im = np.pad(np.asarray(pictures[k]), ((GUTTER, GUTTER), (GUTTER, GUTTER), (0, 0)), "edge")      # the edge goes on into the gutter
         out.paste(Image.fromarray(im), (x, y))
-    return out, {k: [(x + GUTTER) / WIDTH, (y + GUTTER) / tall, pictures[k].size[0] / WIDTH, pictures[k].size[1] / tall] for k, (x, y) in at.items()}
+    return out, {k: [(x + GUTTER) / WIDTH, (y + GUTTER) / tall, pictures[k].size[0] / WIDTH, pictures[k].size[1] / tall] for k, (x, y) in at.items()}, top
+
+
+def relief(f):
+    """Import settings of a relief sheet: slopes, so no change of colour, and the better compression, or the letters get blocky."""
+    if not f.exists():
+        f.write_text('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[deps]\n\n[params]\n\ncompress/mode=2\ncompress/high_quality=true\nmipmaps/generate=true\ndetect_3d/compress_to=0\n')
 
 
 class Body:
@@ -115,8 +128,8 @@ class Body:
     def __init__(self):
         self.rows = []
 
-    def quad(self, corners, normal, colour, uv=((0, 0),) * 4):
-        self.rows += [[*corners[i], *normal, *colour, *uv[i], 0, 0] for i in (0, 1, 2, 0, 2, 3)]
+    def quad(self, corners, normal, colour, uv=((0, 0),) * 4, uv2=((0, 0),) * 4):
+        self.rows += [[*corners[i], *normal, *colour, *uv[i], *uv2[i]] for i in (0, 1, 2, 0, 2, 3)]
 
     def done(self):
         a = np.array(self.rows, float).reshape(-1, 14)
@@ -137,9 +150,9 @@ class Place:
         for f, n in faces:
             body.quad([P[i] for i in f], np.array(n, float) @ self.B, [*c, 1])
 
-    def picture(self, body, x, y, w, h, z, colour, uv):
-        u, v, a, b = uv
-        body.quad([self.at(x, y, z), self.at(x + w, y, z), self.at(x + w, y + h, z), self.at(x, y + h, z)], self.B[2], colour, [(u, v + b), (u + a, v + b), (u + a, v), (u, v)])
+    def picture(self, body, x, y, w, h, z, colour, uv, uv2=(0, 0, 0, 0)):
+        spot = lambda q: [(q[0], q[1] + q[3]), (q[0] + q[2], q[1] + q[3]), (q[0] + q[2], q[1]), (q[0], q[1])]
+        body.quad([self.at(x, y, z), self.at(x + w, y, z), self.at(x + w, y + h, z), self.at(x, y + h, z)], self.B[2], colour, spot(uv), spot(uv2))
 
 
 def standing(c, centre):
@@ -150,14 +163,23 @@ def standing(c, centre):
     return dict(o=np.round(o, 3).tolist(), right=c["right"], normal=c["normal"], left=round(X, 3), ends=np.round(c["ends"], 3).tolist(), walls=[np.round(wall(q), 3).tolist() for q in c["walls"]])
 
 
-def furnish(block, slots, centre):
-    """slots: the places the constructor kept in this block, in world metres. Returns the surfaces of the levels Near and Mid."""
+def choose(block, slots):
+    """Which places make one shop: for the builder, by building, and for furnish()."""
+    S = stores.sections(slots) if any(q["kind"] in ("shopfronts", "street windows") for q in slots) else []
+    chosen, by = stores.choose(block, S) if S else [], {}
+    for g, *_ in chosen:
+        by.setdefault(S[g[0]]["building"], []).append(dict(places=[S[n]["place"] for n in g]))
+    return by, chosen
+
+
+def furnish(block, slots, centre, chosen):
+    """slots: the places the constructor kept in this block, in world metres. chosen: from choose(). Returns the surfaces of the levels Near and Mid."""
     ART.mkdir(parents=True, exist_ok=True)
     RECORD.mkdir(parents=True, exist_ok=True)
     made = json.loads(MADE.read_text()) if MADE.exists() else {}
     if not any(q["kind"] in ("shopfronts", "street windows") for q in slots):
         return {}
-    plan = stores.plan(block, slots)
+    plan = stores.plan(block, slots, chosen)
     jobs, depth = [], {}
     for shop in plan["stores"]:
         W_ = W.WIN[shop["design"]]
@@ -170,21 +192,26 @@ def furnish(block, slots, centre):
                 p["pic"] = "windows/" + p["pic"]
                 p["depth"] = [round(d * W.DEEP * p["room"][1] / 2.52, 3) for d in W_["depth"]]
     n = draw(jobs, made)
-    wide, edges = stores.board_jobs(plan)
-    boards = {k: (x, s) for J, s in ((wide, (1024, 256)), (edges, (2048, 160))) for k, x in J}
+    boards, reliefs = titles.dress(plan["stores"], block)
+    faces = [f for t in plan["stores"] for f in t.get("title", {}).get("faces", ())]
+    cloths = list({id(s["awning"]): s["awning"] for t in plan["stores"] for s in t["sections"] if "awning" in s}.values())
     hung = {kind: sum(q["kind"] == kind for q in slots) for kind in ("shop name", "awnings")}
-    assert hung == {"shop name": len(wide), "awnings": len(edges)}, f"{block}: a name board or awning belongs to no shop: {hung}, {len(wide)}, {len(edges)}"
+    assert hung == {"shop name": len(faces), "awnings": len(cloths)}, f"{block}: a name board or awning belongs to no shop: {hung}, {len(faces)}, {len(cloths)}"
 
     # the sheet of boards and flat windows
-    key = hashlib.sha1(json.dumps([SIGN, FLAT, GUTTER, boards, plan["stores"], {n: made[n] for n, *_ in jobs}], sort_keys=True).encode()).hexdigest()[:16]
-    sizes = {s[k]["pic"]: (s[k]["w"], s[k]["h"]) for t in plan["stores"] for s in t["sections"] for k in ("board", "awning") if k in s}
+    key = hashlib.sha1(json.dumps([SIGN, EDGE, FLAT, WIDTH, GUTTER, boards, Path(titles.__file__).read_text(), plan["stores"], {n: made[n] for n, *_ in jobs}], sort_keys=True).encode()).hexdigest()[:16]
     old = json.loads((ART / f"{block}.json").read_text()) if (ART / f"{block}.json").exists() else {}
-    if old.get("key") != key or not all((ART / f"{block}_{x}.png").exists() for x in ("signs", "small")):
-        for size in ((1024, 256), (2048, 160)):
-            W.draw_all([(k, x) for k, (x, s) in boards.items() if s == size], size, 12)
+    if old.get("key") != key or not all((ART / f"{block}_{x}.png").exists() for x in ("signs", "small", "relief")):
+        W.draw_all(boards, (2048, 384), 10)
         dots = lambda m, d: max(4, round(m * d))
-        P = {k: Image.open(W.OUT / f"{k}.png").convert("RGB").resize((dots(w, SIGN), dots(h, SIGN)), Image.LANCZOS) for k, (w, h) in sizes.items()}
+        look = lambda f, size: Image.open(W.OUT / f"{f}.png").convert("RGB").resize(size, Image.LANCZOS)
+        with ThreadPoolExecutor(6) as pool:
+            list(pool.map(lambda b: titles.bump(*b), reliefs))
+        size = lambda q, d: (dots(q["w"], d), dots(q["h"], d))
+        P = {q["pic"]: look(q["pic"] + "_day", size(q, EDGE)) for q in cloths}
         glow = {k: light(im) for k, im in P.items()}
+        signs = {f["pic"] + x: look(f["pic"] + x, size(f, SIGN)) for f in faces for x in ("_day", "_night")[: 1 + f["night"]]}
+        P |= signs
         with ThreadPoolExecutor(6) as pool:
             panes = [(f"{s['n']}.{i}", p, s, t.get("corner")) for t in plan["stores"] for s in t["sections"] for i, p in enumerate(s["panes"])]
 
@@ -193,11 +220,19 @@ def furnish(block, slots, centre):
                 size = dots(p["w"], FLAT), dots(p["h"], FLAT)
                 return corner.from_afar(c, s, size, ART) if c else look_in(p["pic"], p["part"], size)
             P |= dict(zip((x[0] for x in panes), pool.map(flat, panes)))
-        im, at = sheet(P)
+        day = {k for k in signs if k.endswith("_day")}
+        im, at, top = sheet(P, day, set(signs) - day)
+        flat_ = Image.new("RGB", (WIDTH, max(16, -(-top // 16) * 16)), (128, 128, 0))
+        for f in faces:
+            u, v, *_ = at[f["pic"] + "_day"]
+            flat_.paste(look(f["pic"] + "_bump", size(f, SIGN)), (round(u * WIDTH), round(v * im.height)))
+        flat_.save(ART / f"{block}_relief.png", optimize=True)
+        relief(ART / f"{block}_relief.png.import")
+        deep = flat_.height / im.height
         im.save(ART / f"{block}_signs.png", optimize=True)
         im.resize((im.width // 4, im.height // 4), Image.BOX).save(ART / f"{block}_small.png", optimize=True)
     else:
-        at, glow = old["at"], old["glow"]
+        at, glow, deep = old["at"], old["glow"], old["relief"]
 
     # the shapes: a plate in the colour of the shop, a frame round every pane, the boards
     metal, near, mid, sign, show = paint(METAL), Body(), Body(), Body(), []
@@ -217,16 +252,17 @@ def furnish(block, slots, centre):
                 uv = at[f"{s['n']}.{i}"]
                 q.picture(sign, x, y, w, h, 0.045, [dim, 1, 0, 1], uv)
                 by.setdefault(p["pic"], (p, []))[1].append(dict(at=np.round(q.at(x, y, 0.05), 3).tolist(), right=s["right"], w=round(w, 3), h=round(h, 3), part=np.round(p["part"], 5).tolist(), flat=np.round(uv, 6).tolist()))
-            for k in ("board", "awning"):
-                if k in s:
-                    f = s[k]["pic"]
-                    Place(s[k], centre).picture(sign, 0, 0, s[k]["w"], s[k]["h"], 0, [0.9 * min(1, (0.3 / glow[f]) ** 0.6), 0, 0, 1], at[f])
         show += [dict(pic=pic, win=np.round(p["room"], 3).tolist(), depth=p["depth"], sway=list(look["sway"]), side=look["side"], dim=round(dim, 3), panes=P_, **({"corner": standing(t["corner"], centre)} if "corner" in t else {})) for pic, (p, P_) in by.items()]
-    (ART / f"{block}.json").write_text(json.dumps(dict(block=block, key=key, rooms=show, at=at, glow=glow), separators=(",", ":")) + "\n")
+    for q in cloths:
+        Place(q, centre).picture(sign, 0, 0, q["w"], q["h"], 0, [0.9 * min(1, (0.3 / glow[q["pic"]]) ** 0.6), 0, 0, 1], at[q["pic"]])
+    for t in plan["stores"]:
+        for f in t.get("title", {}).get("faces", ()):                                # COLOR of a name board: see shop_sign.gdshader
+            l, day = t["title"], at[f["pic"] + "_day"]
+            Place(f, centre).picture(sign, 0, 0, f["w"], f["h"], 0, [l["glow"] / 1.5, 0, 0.5 * l["lamp"] + 0.5 * l["metal"], 0], day, at[f["pic"] + "_night"] if f["night"] else day)
+    (ART / f"{block}.json").write_text(json.dumps(dict(block=block, key=key, relief=deep, rooms=show, at=at, glow=glow), separators=(",", ":")) + "\n")
     for t in plan["stores"]:                                                        # where a board was drawn is no fact about the shop
-        for s in t["sections"]:
-            for k in ("board", "awning"):
-                s.get(k, {}).pop("pic", None)
+        for q in (*t.get("title", {}).get("faces", ()), *(s["awning"] for s in t["sections"] if "awning" in s)):
+            q.pop("pic", None)
     (RECORD / f"{block}.json").write_text(json.dumps(plan, ensure_ascii=False, separators=(",", ":")) + "\n")
     # rooms of shops that are gone
     keep = {n for n, *_ in jobs}

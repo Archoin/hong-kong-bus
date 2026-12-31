@@ -1,0 +1,28 @@
+"""Writes docs/SHOP_LEVELS.html: the shop titles as the constructor builds them (rule 23), beside the earlier mock. Run titles.gd for the pictures first."""
+import base64, io
+from pathlib import Path
+from PIL import Image
+ROOT = Path(__file__).resolve().parents[3]; SHOTS = ROOT/'captures/windows/stores/titles/shots'
+def uri(im, q=82): b = io.BytesIO(); im.save(b, 'WEBP', quality=q); return 'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
+def shot(name, w=900): im = Image.open(SHOTS/f'{name}.png').convert('RGB'); return uri(im.resize((w, w*im.height//im.width), Image.LANCZOS))
+PAIRS = [('2','A bar on a steep street','The two windows end at one height, 57 cm higher than the left one did. One board and one awning cover both. The lower window is taller.'),
+ ('57','A bar on a corner','One band round both corners, with no old boards behind it.'),
+ ('70','A burger shop, three windows on a slope','One set of light boxes. The windows grow downhill.'),
+ ('47','A seafood restaurant on a corner','The neon frame goes round the corner at one height. The low window band above is gone here: no room is left for it.'),
+ ('46','Noodles, three windows on flat ground','Nearly level before. Now exactly level.')]
+MORE = [('44','A corner shop with two awnings'),('49','Three windows, a metre of slope between the first and the last'),('24','A shop beside steps: the board also covers the two street windows'),('8','A front and a street window beside steps'),('57_near','Close up'),('12_near','Close up, classic: raised gold letters')]
+pic = lambda n, old: f'<img data-n="{n}" data-w="{old}" alt="">'
+pairs = ''.join(f'<article><h3>{t}</h3><p>{x}</p><div class="two"><figure>{pic(n,"new")}<figcaption>Mock: new boards laid over old ones</figcaption></figure><figure>{pic(n,"built")}<figcaption>Now: built by the generator</figcaption></figure></div></article>' for n, t, x in PAIRS)
+more = ''.join(f'<figure>{pic(n,"built")}<figcaption>{t}</figcaption></figure>' for n, t in MORE)
+data = ','.join(f'"{n}_{k}_{w}":"{shot(f"{n}_{k}_{w}")}"' for n, w in [(n, w) for n, *_ in PAIRS for w in ('new','built')]+[(n, 'built') for n, _ in MORE] for k in ('day','night'))
+ref = lambda f, box=None: uri((lambda im: im.resize((640, 640*im.height//im.width), Image.LANCZOS))((lambda im: im.crop(box) if box else im)(Image.open(ROOT/'captures/facade_review/block_-1_1/street_refs'/f).convert('RGB'))))
+(ROOT/'docs/SHOP_LEVELS.html').write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shop heights</title>
+<style>:root{{color-scheme:dark}}body{{margin:0;background:#14161a;color:#e9e7e1;font:16px/1.55 system-ui,sans-serif}}main{{max-width:1240px;margin:auto;padding:28px 20px 80px}}h1{{font-size:1.9rem;line-height:1.2;margin:0 0 8px}}h2{{margin:52px 0 10px}}h3{{margin:30px 0 2px}}p,li{{max-width:68ch}}img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0b0c0e;border-radius:4px}}figure{{margin:0;min-width:0}}figcaption{{color:#a9adb3;font-size:.88rem;padding:6px 0}}.two,.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}}.bar{{position:sticky;top:0;z-index:2;background:#14161a;padding:10px 0;display:flex;gap:8px}}button{{font:inherit;color:inherit;background:none;border:1px solid #6b7078;border-radius:6px;padding:7px 18px;cursor:pointer}}button[aria-pressed=true]{{background:#f0b267;color:#14161a;border-color:#f0b267}}.ref img{{aspect-ratio:auto}}</style>
+<main><h1>One shop, one height</h1><p>The titles are now part of the building. Before it builds the walls, the generator asks which windows belong to one shop, and gives them one height and one board. Nothing lies over anything. All pictures are from the game, Peel Street block.</p>
+<div class="bar" role="group" aria-label="Time of day"><button id="day" aria-pressed="true">Day</button><button id="night" aria-pressed="false">Night</button></div>
+<section>{pairs}</section>
+<section><h2>More shops</h2><div class="grid">{more}</div></section>
+<section><h2>The rule</h2><ul><li>The highest floor of the shop sets the height. Lower windows get taller.</li><li>One board runs over all windows of the shop and round the corner.</li><li>One awning covers all fronts on one wall.</li><li>Shops side by side in one building that differ by 30 cm or less take the same height.</li><li>If floors differ by more than 1.1 m, the shop goes on at a second level. No shop on this block needs that.</li></ul></section>
+<section><h2>What it follows</h2><div class="grid ref"><figure><img src="{ref('hk_ref_peel.jpg')}" alt="Peel Street corner"><figcaption>Peel Street. The top edge of the corner shop is level, its base grows downhill. Saved project photo, date not recorded.</figcaption></figure><figure><img src="{ref('hk_ref_pottinger_slope.jpg')}" alt="Pottinger Street"><figcaption>Pottinger Street. The red band keeps its height round the corner while the steps climb below it. Saved project photo, date not recorded.</figcaption></figure></div><p>Our own choices, not from photos: the 30 cm and 1.1 m limits, and boards that also cover the street windows beside steps.</p></section>
+</main><script>const P={{{data}}};const show=k=>{{document.querySelectorAll('img[data-n]').forEach(i=>i.src=P[i.dataset.n+'_'+k+'_'+i.dataset.w]);for(const b of ['day','night'])document.getElementById(b).setAttribute('aria-pressed',b===k)}};day.onclick=()=>show('day');night.onclick=()=>show('night');show('day')</script></html>''')
+print(round((ROOT/'docs/SHOP_LEVELS.html').stat().st_size/1e6, 1), 'MB')
