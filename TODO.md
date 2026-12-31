@@ -15,7 +15,7 @@ The PV sets the order of work: what its cameras see comes first (owner, 2026-12-
   - Allow a different value per street, so Lockhart Road can be denser than Hollywood Road.
   - Mark the added signs as invented in the data. They use the fictional brands, and must not block or cut into other signs, awnings, windows or the bus.
   - [x] The setting exists (2026-12-31): `tools/city/constructor/sign_density.json`, a value for each street, used when a block is built (rule 24 of the constructor). In the game on `block_21_8` and `block_1_3` only. It is part of the building, not a switch at run time.
-  - [ ] The owner picks the level for Lockhart Road from `docs/STREET_SIGNS.html`. The photos of 2008 and 2011 give about 3 signs on 10 m.
+  - [ ] The owner picks the level for Lockhart Road from `docs/STREET_SIGNS.html`. Today it is 3.1. About 5 is the most that fits, as no sign may hide the middle of another (owner, 2026-12-31).
   - Test at least three levels on Lockhart Road, day and night, and record the frame rate of each. The owner picks the level. A [2006 photo of Johnston Road](https://commons.wikimedia.org/wiki/File:WC_Johnston_Road_nite2.jpg) is the proposed starting target for mood only; it is too old to show what stands there now.
 - [ ] **Design phase first: lamps, bus stop signs and station structures, storefronts, signs and neon.** Owner decision, 2026-12-23. They need one consistent art style. Agree the design with the owner before any more work on these, small fixes included. This also holds back the neon amount setting above and the lamp posts below. Bus stop locations and bays may be reworked now.
 - **P1 — Bring the city back into the PV and the game.**

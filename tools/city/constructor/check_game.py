@@ -10,6 +10,7 @@
   loose     an arm of a hanging sign that does not end at a wall, or ends at a window (rule 24)
   through   a hanging sign with a piece of a building or another sign inside it
   low       a hanging sign less than 5.8 m over a road or 2.8 m over a pavement (rule 24)
+  hidden    a hanging sign whose middle is behind other signs when one comes along the road (rule 24)
   solid     a wall without a solid wall behind it, or a solid wall over a road
 """
 import json
@@ -109,7 +110,7 @@ def check(block):
         found["solid"].append(tuple(np.round(mid[big][k], 1).tolist()))
     if "HangSign" in near:
         signs = json.loads((ROOT / f"tools/source/city/shops/{block}.json").read_text())["signs"]
-        found["loose"], found["through"], found["low"] = loose(near, centre, signs), through(near, centre, signs), low_signs(ground, signs)
+        found["loose"], found["through"], found["low"], found["hidden"] = loose(near, centre, signs), through(near, centre, signs), low_signs(ground, signs), hidden(ground, signs)
     facts = GroundFacts()
     for s, r in zip(solid, rings):
         x, z = np.array(r.representative_point().coords[0])
@@ -184,6 +185,51 @@ def low_signs(ground, signs):
     return out
 
 
+def hidden(ground, signs, most=0.25, once=0.5):
+    """Signs one cannot read for other signs. Lines of sight to 12 x 12 points in the middle of the sign, from over the road, a car and an upper deck, both ways, at 3, 5, 8 and 12 times its size.
+    And signs at one spot of the street (1.5 m) that cover any of each other.
+    hang.js allows a little less (HIDE, ONCE), as it works with rectangles. Only signs up to 14 m in front count: those further off one passes first."""
+    if not signs:
+        return []
+    C, R, N = (np.array([s[k] for s in signs], float) for k in ("corner", "right", "normal"))
+    W, H = (np.array([s[k] for s in signs]) for k in "wh")
+    g, out = .2 + .6 * (np.arange(12) + .5) / 12, []
+    U, V = (x.ravel()[:, None] for x in np.meshgrid(g, g))
+    feet = C - R * np.array([s["reach"] for s in signs])[:, None]
+    base = ground.top(feet[:, 0] + R[:, 0] * .5, feet[:, 2] + R[:, 2] * .5)
+    for i, s in enumerate(signs):
+        for j in range(i):
+            u = sorted([(C[j] - C[i]) @ R[i], (C[j] + R[j] * W[j] - C[i]) @ R[i]])
+            if abs((C[j] + R[j] * W[j] / 2 - C[i]) @ N[i]) < 1.5 and u[0] < W[i] - .02 and u[1] > .02 and C[i][1] < C[j][1] + H[j] - .02 and C[j][1] < C[i][1] + H[i] - .02:
+                out.append((1.0, i, s["sign"], "same spot as", signs[j]["sign"], *np.round(C[i], 1).tolist()))
+        P, size = C[i] + U * W[i] * R[i] + V * H[i] * np.array([0, 1, 0]), max(W[i], H[i])
+        for side in (1, -1):
+            ahead = (C + R * W[:, None] / 2 - C[i]) @ N[i] * side
+            for D in np.clip(np.array([3, 5, 8, 12]) * size, 8, 45):
+                shares, who = [], set()
+                for lateral in (.35, .65):
+                    for up in (2.6, 6.5):
+                        E = feet[i] + R[i] * lateral * s.get("wide", 17) + N[i] * side * D
+                        E[1] = base[i] + up
+                        behind = np.zeros(len(P), bool)
+                        for j in np.nonzero((ahead > .02) & (ahead < min(14, .6 * D)))[0]:
+                            d = P - E
+                            t = (C[j] - E) @ N[j] / (d @ N[j])
+                            Q = E + d * t[:, None] - C[j]
+                            hit = (t > 0) & (t < 1) & (Q @ R[j] > 0) & (Q @ R[j] < W[j]) & (Q[:, 1] > 0) & (Q[:, 1] < H[j])
+                            behind |= hit
+                            if hit.any():
+                                who.add(signs[j]["sign"])
+                        shares.append(behind.mean())
+                if np.mean(shares) > most or max(shares) > once:
+                    out.append((round(float(np.mean(shares)), 2), i, s["sign"], "behind", *sorted(who), round(float(D)), *np.round(C[i], 1).tolist()))
+                    break
+            else:
+                continue
+            break
+    return out
+
+
 def foot(near, centre, ground):
     """Metres of outer wall whose lowest edge is above the ground."""
     P, normal = (np.concatenate([near[k][i] for k in ("ShellWall", "TodoMark", "V4Frame", "RoomWall") if k in near]) for i in (0, 1))
@@ -229,7 +275,7 @@ if __name__ == "__main__":
         for b, (f, o) in zip(blocks, pool.map(check, blocks)):
             c = f["covered"]
             print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}" + (f" | empty {len(f['empty'])}" if "empty" in f else "")
-                  + "".join(f" | {k} {len(f[k])}" for k in ("loose", "through", "low") if k in f))
+                  + "".join(f" | {k} {len(f[k])}" for k in ("loose", "through", "low", "hidden") if k in f))
             if "--list" in sys.argv:
                 for k, v in {**f, "open": o}.items():
                     print("   ", k, sorted(v, key=lambda q: -q[0] if isinstance(q[0], float) else 0)[:8])

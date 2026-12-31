@@ -9,37 +9,37 @@
      "photo": "Lockhart Road towards Luard Road.jpg",
      "url": "https://commons.wikimedia.org/wiki/File:Lockhart_Road_towards_Luard_Road.jpg",
      "date": "2011-01-15",
-     "signs": 1.8,
-     "low": 1.21,
-     "high": 2.388,
+     "signs": 1.46,
+     "low": 0.861,
+     "high": 2.132,
      "seen": {
       "signs": 12,
       "cover": 0.107
      },
      "built": [
       {
-       "signs": 17,
-       "cover": 0.104
+       "signs": 18,
+       "cover": 0.112
       },
       {
        "signs": 9,
-       "cover": 0.164
+       "cover": 0.11
+      },
+      {
+       "signs": 11,
+       "cover": 0.106
+      },
+      {
+       "signs": 20,
+       "cover": 0.066
+      },
+      {
+       "signs": 13,
+       "cover": 0.077
       },
       {
        "signs": 13,
        "cover": 0.099
-      },
-      {
-       "signs": 12,
-       "cover": 0.136
-      },
-      {
-       "signs": 14,
-       "cover": 0.083
-      },
-      {
-       "signs": 11,
-       "cover": 0.138
       }
      ],
      "how": "picture matched"
@@ -48,42 +48,44 @@
      "photo": "HK Wan Chai Lockhart Road Taxi Stop.JPG",
      "url": "https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Lockhart_Road_Taxi_Stop.JPG",
      "date": "2008-04-20",
-     "signs": 5.28,
-     "low": 3.758,
-     "high": 7.418,
+     "signs": 4.71,
+     "low": 4.209,
+     "high": 5.914,
      "seen": {
       "signs": 12,
       "cover": 0.165
      },
      "built": [
       {
-       "signs": 11,
-       "cover": 0.216
+       "signs": 15,
+       "cover": 0.118
       },
       {
        "signs": 11,
-       "cover": 0.269
+       "cover": 0.251
       },
       {
-       "signs": 12,
-       "cover": 0.179
+       "signs": 14,
+       "cover": 0.171
       },
       {
-       "signs": 12,
-       "cover": 0.232
+       "signs": 15,
+       "cover": 0.157
       },
       {
-       "signs": 12,
-       "cover": 0.144
+       "signs": 19,
+       "cover": 0.116
       },
       {
-       "signs": 10,
-       "cover": 0.174
+       "signs": 13,
+       "cover": 0.164
       }
      ],
      "how": "picture matched"
     }
-   ]
+   ],
+   "read": 2.6,
+   "kept": "the value of the first build (2026-12-31), which the owner liked; read before rule 7 of hang.js kept signs from hiding each other"
   },
   "Jaffe Road": {
    "signs": 1.1,
@@ -92,17 +94,17 @@
      "photo": "Jaffe Road towards Luard Road.jpg",
      "url": "https://commons.wikimedia.org/wiki/File:Jaffe_Road_towards_Luard_Road.jpg",
      "date": "2011-01-15",
-     "signs": 1.14,
+     "signs": 0.78,
      "low": 0.613,
-     "high": 2.675,
+     "high": 1.08,
      "seen": {
       "signs": 7,
       "cover": 0.026
      },
      "built": [
       {
-       "signs": 7,
-       "cover": 0.023
+       "signs": 6,
+       "cover": 0.034
       },
       {
        "signs": 3,
@@ -113,21 +115,23 @@
        "cover": 0.027
       },
       {
-       "signs": 4,
-       "cover": 0.036
+       "signs": 3,
+       "cover": 0.034
       },
       {
-       "signs": 5,
-       "cover": 0.047
+       "signs": 7,
+       "cover": 0.055
       },
       {
-       "signs": 4,
-       "cover": 0.122
+       "signs": 3,
+       "cover": 0.115
       }
      ],
      "how": "picture matched"
     }
-   ]
+   ],
+   "read": 0.8,
+   "kept": "the value of the first build (2026-12-31), which the owner liked; read before rule 7 of hang.js kept signs from hiding each other"
   },
   "Staunton Street": {
    "signs": 0.2,

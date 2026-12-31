@@ -6,7 +6,9 @@
      4 5.8 m stay clear over a road and 2.8 m over a pavement. Arms are fixed to solid wall, never to a window or to slats.
      5 Nothing touches: every sign and arm asks for its space in its own building, in the buildings round it and among all signs hung before.
      6 The density is a number of signs on 10 m of shop front, for each street (site.signs). Signs are always hung in the same order up to MOST, and the density says how many of them stay:
-       a higher number only adds signs, the others keep their place. */
+       a higher number only adds signs, the others keep their place.
+     7 A sign is hung to be read. Seen from the road, both ways and from the distances its size is made for, no other sign may hide the middle of it, and it may not hide the middle of another:
+       it goes up or down, in or out, or to another pier. Edges may overlap, so a clump stays a clump; only signs that hang at one spot stand over or beside each other, without any overlap. */
 (function (root) {
 "use strict";
 const B = typeof module !== "undefined" && module.exports ? require("./builder.js") : root.Builder;
@@ -21,12 +23,39 @@ function meet(A, C, gap) {                                                      
   }
   return true;
 }
+/** How much of the middle of sign B does sign A hide, for each place in B.eyes? A sign: ends [x, z] and [x, z], y0, y1. */
+const MIDDLE = 0.2, HIDE = 0.2, ONCE = 0.45, NEXT = 14, SPOT = 1.6;                            // the middle leaves out a fifth on every side; HIDE of it may be hidden on average, ONCE from a single place; SPOT metres along the street are one spot
+function hides(A, B) {
+  const [a, b] = B.ends, w = hypot(b[0] - a[0], b[1] - a[1]), r = [(b[0] - a[0]) / w, (b[1] - a[1]) / w], n = [-r[1], r[0]], off = p => (p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1], mid = off([(A.ends[0][0] + A.ends[1][0]) / 2, (A.ends[0][1] + A.ends[1][1]) / 2]), H = B.y1 - B.y0;
+  return B.eyes.map(e => {
+    const D = e.D * e.side; if (mid * e.side < 0.02 || mid * e.side > min(NEXT, 0.6 * e.D)) return 0;          // behind it, or so far in front that one soon has passed it
+    let u0 = 1e9, u1 = -1e9, k = 0; for (const p of A.ends) { const d = off(p), t = D / (D - d); if (t <= 0) return 0; const u = ((e.at[0] + (p[0] - e.at[0]) * t - a[0]) * r[0] + (e.at[1] + (p[1] - e.at[1]) * t - a[1]) * r[1]) / w; u0 = min(u0, u); u1 = max(u1, u); k += t / 2; }
+    const v0 = (e.y + (A.y0 - e.y) * k - B.y0) / H, v1 = (e.y + (A.y1 - e.y) * k - B.y0) / H, over = (p, q) => max(0, min(q, 1 - MIDDLE) - max(p, MIDDLE)) / (1 - 2 * MIDDLE);
+    return over(u0, u1) * over(v0, v1);
+  });
+}
+/** Do two signs at one spot cover any of each other, seen along the street? */
+function same(A, B) {
+  const [a, b] = B.ends, w = hypot(b[0] - a[0], b[1] - a[1]), r = [(b[0] - a[0]) / w, (b[1] - a[1]) / w], at = p => [(p[0] - a[0]) * r[0] + (p[1] - a[1]) * r[1], (p[1] - a[1]) * r[0] - (p[0] - a[0]) * r[1]], [p, q] = A.ends.map(at);
+  return abs(p[1] + q[1]) / 2 < SPOT && max(p[0], q[0]) > 0 && min(p[0], q[0]) < w && A.y0 < B.y1 && A.y1 > B.y0;
+}
+const readable = v => { for (let i = 0; i < v.length; i += 4) if (v[i] + v[i + 1] + v[i + 2] + v[i + 3] > 4 * HIDE) return false; return v.every(q => q <= ONCE); };
+/** The places a sign is read from: over the road, from a car and from the upper deck, both ways, at 3, 5, 8 and 12 times its size. foot: at the wall, out: away from it, wide: room to the other side. */
+function eyes(foot, out, wide, pave, size) {
+  const E = []; for (const side of [1, -1]) for (const k of [3, 5, 8, 12]) for (const lat of [0.35, 0.65]) for (const up of [2.6, 6.5]) { const D = clamp(k * size, 8, 45); E.push({ side, D, y: pave + up, at: [0, 1].map(i => foot[i] + out[i] * lat * wide + [-out[1], out[0]][i] * side * D) }); }
+  return E;
+}
 /** ms: finished buildings. stock: [id, width, height, depth, mount, neon, colour, for wide roads]. near: signs that hang already, in blocks beside these: [{ q: plan, y0, y1, id }].
     Returns the signs that stay; they are also added to the buildings' shapes and places. */
 function hang(ms, { stock, near = [], seed = 1 }) {
   const rows = stock.map(([id, w, h, d, mount, neon, colour, big]) => ({ id, w, h, d, mount, neon, colour, big, kin: id.slice(0, 3), tall: h > 1.6 * w && h > 3 }));
-  const hung = near.map(s => ({ ...s, box: box(s.q) })), used = new Map(), out = [], groups = new Map(), sites = ms.map(m => ({ m, h: m.hang, box: box(m.ring) }));
+  const hung = near.map(s => ({ ...s, box: box(s.q) })), seen = near.filter(s => s.id).map(s => { const m = (i, j) => [(s.q[i][0] + s.q[j][0]) / 2, (s.q[i][1] + s.q[j][1]) / 2], a = m(0, 1), b = m(2, 3); return sight(a, b, s.y0, s.y1, a, 2 * hypot(b[0] - a[0], b[1] - a[1]) + 6, s.y0 - OVER_WALK); }), used = new Map(), out = [], groups = new Map(), sites = ms.map(m => ({ m, h: m.hang, box: box(m.ring) }));
   for (const s of near) if (s.id) (used.get(s.id.slice(0, 3)) || used.set(s.id.slice(0, 3), []).get(s.id.slice(0, 3))).push([s.q[0][0], s.q[0][1], s.id]);
+  function sight(a, b, y0, y1, foot, wide, pave) { const w = hypot(b[0] - a[0], b[1] - a[1]), E = eyes(foot, [(b[0] - a[0]) / w, (b[1] - a[1]) / w], wide, pave, max(w, y1 - y0)); return { ends: [a, b], y0, y1, eyes: E, hid: E.map(() => 0) }; }
+  const about = A => seen.filter(B => hypot(A.ends[0][0] - B.ends[0][0], A.ends[0][1] - B.ends[0][1]) < 24), sum = (a, b) => a.map((v, i) => v + b[i]);
+  /** Can the new sign be read, and everything round it still? If so: what it hides of each of them. */
+  const view = A => { const own = about(A), take = []; if (own.some(B => same(A, B))) return null; for (const B of own) { A.hid = sum(A.hid, hides(B, A)); if (!readable(A.hid)) return null; } for (const B of own) { const h = hides(A, B); if (h.some(v => v)) { const all = sum(B.hid, h); if (!readable(all)) return null; take.push([B, all]); } } return take; };
+  for (const A of seen) for (const B of about(A)) if (A !== B) A.hid = sum(A.hid, hides(B, A));
   // the piers, by street and side
   const todo = [];
   for (const { h } of sites) {
@@ -37,11 +66,13 @@ function hang(ms, { stock, near = [], seed = 1 }) {
     }
   }
   todo.sort((a, b) => a.key - b.key);
+  let beside = hung;                                                             // the signs and arms within reach of the pier at hand
   const nearby = (q, y0, y1) => { const b = box(q); return sites.filter(s => s.box[0] < b[2] + 2.6 && s.box[2] > b[0] - 2.6 && s.box[1] < b[3] + 2.6 && s.box[3] > b[1] - 2.6); };
-  const clash = (q, y0, y1, gap = 0.05) => { const b = box(q); let top = null; for (const s of hung) if (s.y0 < y1 + gap && s.y1 > y0 - gap && s.box[0] < b[2] + gap && s.box[2] > b[0] - gap && s.box[1] < b[3] + gap && s.box[3] > b[1] - gap && meet(q, s.q, gap)) top = max(top ?? -1e9, s.y1); return top; };
+  const clash = (q, y0, y1, gap = 0.05) => { const b = box(q); let top = null; for (const s of beside) if (s.y0 < y1 + gap && s.y1 > y0 - gap && s.box[0] < b[2] + gap && s.box[2] > b[0] - gap && s.box[1] < b[3] + gap && s.box[3] > b[1] - gap && meet(q, s.q, gap)) top = max(top ?? -1e9, s.y1); return top; };
   const clear = (q, y0, y1) => nearby(q).every(s => s.h.free([q], y0, y1));
   for (const t of todo) {
     const { h, p, r, group } = t; if (group.n >= MOST * group.L / 10) continue;
+    beside = hung.filter(s => s.box[0] < p.at[0] + 13 && s.box[2] > p.at[0] - 13 && s.box[1] < p.at[1] + 13 && s.box[3] > p.at[1] - 13);
     const kind = r("kind"), first = t.v === 0, lows = p.lows || 0;
     let what = kind < 0.26 && lows < 2 ? "low" : kind < 0.46 ? "column" : "board"; if (!p.high) { if (lows >= 2) continue; what = "low"; }
     const W = what === "low" ? p.low : p.high, at = (u, d) => [W.o[0] + W.r[0] * u + W.n[0] * d, W.o[1] + W.r[1] * u + W.n[1] * d], rect = (u0, u1, d0, d1) => [at(u0, d0), at(u1, d0), at(u1, d1), at(u0, d1)];
@@ -57,20 +88,22 @@ function hang(ms, { stock, near = [], seed = 1 }) {
     const choice = again ? [again] : pool.map(q => [q, -ago(q) + 14 * r("pick", q.id)]).sort((a, b) => a[1] - b[1]).slice(0, 3).map(q => q[0]);
     const k = big || what === "low" ? 1 : 0.85 + 0.35 * r("size"), reach0 = what === "low" ? 0.27 + 0.25 * r("reach") : what === "column" ? 1.4 + 3.4 * r("reach") : tri(r("reach"), 0.35, 4.6, 1.7), top = what === "low" ? h.yG + 0.5 : min(W.y1 - 0.3, pave + tri(r("top"), 9, 22, 14));
     let done = null;
-    search: for (const q of choice) for (const kk of [k, 0.8 * k]) {
-      const w = q.w * kk, hh = q.h * kk, d = q.d; let reach = reach0; const most = min(wide - AIR, wide > 9 ? wide * 0.62 : wide * 0.7, FAR);
+    search: for (const q of choice) for (const kk of [k, 0.8 * k]) for (const move of what === "low" ? [0] : [0, -1.3, 1.3]) {
+      const w = q.w * kk, hh = q.h * kk, d = q.d; let reach = max(0.35, reach0 + move); if (what === "low") reach = reach0; const most = min(wide - AIR, wide > 9 ? wide * 0.62 : wide * 0.7, FAR);
       if (reach + w > most) reach = max(0.35, most - w); if (reach + w > most || what === "low" && reach + w > 2.9) continue;
       let least = -1e9; for (let x = 0; x <= reach + w + 0.3; x += 0.4) least = max(least, ground(x)); least = max(least, ground(reach + w));
       if (what !== "low") least = max(least, pave + 4.6 + 0.8 * r("base"), what === "column" ? pave + 5.5 + 3.5 * high : -1e9);
       for (const off of what === "low" ? [0] : [0, 0.12, -0.12, 0.25, -0.25, 0.42, -0.42]) {
         const u = clamp(u0 + off, d / 2 + 0.06, W.L - d / 2 - 0.06); if (abs(u - u0) > 0.5) continue;
-        const plan = rect(u - d / 2 - 0.03, u + d / 2 + 0.03, reach - 0.03, reach + w + 0.03), arm = rect(u - ARM / 2, u + ARM / 2, 0.02, reach + 0.02);
+        const plan = rect(u - d / 2 - 0.03, u + d / 2 + 0.03, reach - 0.07, reach + w + 0.03), arm = rect(u - ARM / 2, u + ARM / 2, 0.02, reach + 0.02);
         for (let y = least, n = 0; y + hh < top && n < 40; n++) {
           const y1 = y + hh, stop = clash(plan, y - 0.03, y1 + 0.09); if (stop != null) { y = max(stop + 0.1 + tri(r("gap", n), 0, 0.5, 0.08), y + 0.05); continue; }
           let fail = false; for (const v of [y, (y + y1) / 2, y1 - 0.2]) if (W.room(clamp(u - 0.2, 0, W.L), clamp(u + 0.2, 0, W.L), v) < reach + w + AIR) fail = true;
           if (fail || !clear(plan, y - 0.03, y1 + 0.09)) { y += 0.3; continue; }
           const arms = fix(W, u, y, y1, arm, reach); if (!arms) { y += 0.25; continue; }
-          done = { q, k: kk, w, h: hh, d, reach, u, y, y1, plan, arm, arms }; break search;
+          const sees = sight(at(u, reach), at(u, reach + w), y, y1, at(u, 0), wide, pave), take = view(sees); if (!take) { y += 0.3; continue; }
+          for (const [B, all] of take) B.hid = all; seen.push(sees);
+          done = { q, k: kk, wide, w, h: hh, d, reach, u, y, y1, plan, arm, arms }; break search;
         }
       }
     }
@@ -110,7 +143,7 @@ function draw(s, all) {
     mb.beam(at(u, 0, Y), at(u, e, y1 + 0.05), 0.022, steel); break;
   }
   const c = at(u, reach, y), n = [-W.r[0], 0, -W.r[1]];                             // seen with the wall on the left hand: right points out over the street
-  s.slot = { kind: "signs", sign: s.id, state: s.state, mount: s.what, corner: c.map(v => +v.toFixed(3)), right: [W.n[0], 0, W.n[1]].map(v => +v.toFixed(5)), normal: n.map(v => +v.toFixed(5)), w: +w.toFixed(3), h: +s.h.toFixed(3), d: +d.toFixed(3), k: +s.k.toFixed(4), reach: +reach.toFixed(3), arms: arms.map(v => +v.toFixed(3)), street: s.group.street, building: h.site.id };
+  s.slot = { kind: "signs", sign: s.id, state: s.state, mount: s.what, corner: c.map(v => +v.toFixed(3)), right: [W.n[0], 0, W.n[1]].map(v => +v.toFixed(5)), normal: n.map(v => +v.toFixed(5)), w: +w.toFixed(3), h: +s.h.toFixed(3), d: +d.toFixed(3), k: +s.k.toFixed(4), reach: +reach.toFixed(3), wide: +s.wide.toFixed(1), arms: arms.map(v => +v.toFixed(3)), street: s.group.street, building: h.site.id };
   mb.slots.push(s.slot);
 }
 if (typeof module !== "undefined" && module.exports) module.exports = { hang, MOST }; else root.Hang = { hang, MOST };

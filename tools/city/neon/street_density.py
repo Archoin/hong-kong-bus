@@ -58,5 +58,7 @@ def main():
         m = math.exp(sum(math.log(a) for a, _ in L)/len(L)); out[s] = dict(signs=round(m, 1), photos=[b for _, b in L]); print(f'{s}: {m:.2f} signs on 10 m'); [print('   ', b) for _, b in L]
     if '--write' in sys.argv:
         import hang; old = json.loads(hang.DENSITY.read_text()) if hang.DENSITY.exists() else {}
+        for street, v in out.items():                                           # a value the owner has seen and liked stays; the photos' own reading is written beside it
+            if was := old.get('streets', {}).get(street, {}).get('kept'): v['read'], v['signs'], v['kept'] = v['signs'], old['streets'][street]['signs'], was
         hang.DENSITY.write_text(json.dumps({**old, 'streets': {**old.get('streets', {}), **out}}, ensure_ascii=False, indent=1)+'\n')
 if __name__ == '__main__': main()
