@@ -6,7 +6,7 @@
      bad       a face without size, a number that is none, a face that looks the wrong way
      wall      a marked place without width or height
      buried    a window, balcony or anything fixed to a wall with its middle below the ground in front of it
-     step      a shop or door whose sill is below the pavement, too high above it, or over a drop of more than a metre
+     step      a shop or door whose sill is below the pavement, too high above it, or over a drop of more than a metre; a door along which the pavement falls more than 0.55 m
      steps     a shopfront, door or awning nearer than 0.25 m to a step, or a name board less than 2.3 m over one
      level     a shop whose openings end at different heights though its floors are within 1.1 m, or with boards at two heights     (random shops of one to three openings)
      pavement  a wall of the shop floor that stands on a public pavement or road, by the metre
@@ -114,6 +114,7 @@ function onGround(m, site, kind, of_, T, add) {
   for (const s of m.slots) if (s.kind === "shopfronts" || s.kind === "doors") {
     const g = [0.03, 0.25, 0.5, 0.75, 0.97].map(k => site.ground(s.corner[0] + s.right[0] * s.w * k + s.normal[0] * 0.5, s.corner[2] + s.right[2] * s.w * k + s.normal[2] * 0.5)), up = s.corner[1] - Math.max(...g), low = s.corner[1] - Math.min(...g);
     if (up < -0.35) add("step", s.kind + " sunk", s.corner); else if (up > 0.45) add("step", s.kind + " too high", s.corner); else if (low > 1.05) add("step", s.kind + " over a drop", s.corner);
+    if (s.kind === "doors" && up >= -0.35 && low - up > 0.55) add("step", "door on a slope", s.corner);
   }
   // rule 19: nothing of a shop or door comes nearer than 0.25 m to a step, along the wall. Looks at the finished places, with its own measure.
   for (const s of m.slots) if (["shopfronts", "doors", "awnings", "shop name"].includes(s.kind)) for (let k = -0.25; k <= s.w + 0.25; k += 0.05) {

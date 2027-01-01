@@ -27,6 +27,13 @@ func check_shops(block:String,levels:Dictionary):
 	check(over==(3 if hang else 0),"Signs over the street and their sheet do not belong together: "+block)
 	if hang:
 		for part in ["_hang_glow","_hang_small","_hang_glow_small"]: check(ResourceLoader.exists(ShopRooms.ART+block+part+".png"),"Sheet of hanging signs missing: "+block+part)
+	var doors:=0
+	for part in ["Near","Mid","Far"]:
+		for i in levels[part].mesh.get_surface_count(): doors+=int(levels[part].mesh.surface_get_material(i).resource_name=="StreetDoor")
+	var door:=ResourceLoader.exists(ShopRooms.ART+block+"_door.png")
+	check(doors==(2 if door else 0),"Doors and their sheet do not belong together: "+block)
+	if door:
+		for part in ["_door_relief","_door_small","_door_relief_small"]: check(ResourceLoader.exists(ShopRooms.ART+block+part+".png"),"Sheet of doors missing: "+block+part)
 	var rooms:Array=JSON.parse_string(FileAccess.get_file_as_string(ShopRooms.ART+block+".json")).rooms
 	check(not rooms.is_empty(),"No shops: "+block)
 	for room in rooms:

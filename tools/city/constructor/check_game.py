@@ -3,10 +3,11 @@
 
   .venv-city/bin/python tools/city/constructor/check_game.py <block> [more] [--list]
 
-  covered   a shop front or marked door with ground more than 0.15 m above its foot, by the metre of front
-  hanging   a shop front or marked door more than 1.2 m above the ground in front of it
+  covered   a shop front or door with ground more than 0.15 m above its foot, by the metre of front
+  hanging   a shop front or door more than 1.2 m above the ground in front of it
   open      a wall whose foot does not reach the ground, by the metre: one can look under the building
-  empty     a marked place for a shop in a block that has its shops: rule 22 did not run on it
+  empty     a marked place for a shop or a door in a block that has them: rule 22 or 25 did not run on it
+  slope     a door along which the drawn pavement falls more than 0.6 m (rule 25)
   loose     an arm of a hanging sign that does not end at a wall, or ends at a window (rule 24)
   through   a hanging sign with a piece of a building or another sign inside it
   low       a hanging sign less than 5.8 m over a road or 2.8 m over a pavement (rule 24)
@@ -65,7 +66,7 @@ def check(block):
     centre = np.array(N.B.placements.manifest(block)["center"], float)
     raw = ROOT / f"assets/city/near/{block}.glb"
     near = read(raw)
-    ground, found = Ground(i, j), defaultdict(list)
+    ground, found, doors = Ground(i, j), defaultdict(list), []
     fronts, kind = [], np.zeros(0, int)                                         # the foot of every shop front and door, and which way it looks
     if "TodoMark" in near:
         P, normal, uv2 = near["TodoMark"]
@@ -77,6 +78,17 @@ def check(block):
             a = np.array(s["corner"])
             fronts.append((a, a + np.array(s["right"]) * s["w"], np.array(s["normal"])))
         found["empty"] = kind[np.isin(kind, FILLED)].tolist()
+    if "StreetDoor" in near:                                                    # rule 25
+        found["empty"] += kind[kind == DOOR].tolist()
+        doors = json.loads((ROOT / f"tools/source/city/doors/{block}.json").read_text())["doors"]
+        for d in doors:
+            a, r, m = (np.array(d[k]) for k in ("corner", "right", "normal"))
+            fronts.append((a, a + r * d["w"], m))
+            at = a + r * d["w"] * np.linspace(.03, .97, 7)[:, None] + m * .3
+            y = ground.top(at[:, 0], at[:, 2])
+            if np.ptp(y) > .6:
+                found["slope"].append((round(float(np.ptp(y)), 2), d["kind"], *np.round(a, 1).tolist()))
+        found["slope"] += []                                                    # so that a clean block says 0
     for a, b, n in fronts:
         l = np.hypot(*(b - a)[[0, 2]])
         u = np.arange(.15, max(l - .1, .16), .25)
@@ -117,7 +129,7 @@ def check(block):
         y = float(facts.height([x], [z])[0])
         if facts.cls([x], [z])[0] == 1 and s["y0"] < y + 4.5 and s["y1"] > y + .5:
             found["solid"].append(("over a road", s["building"], round(x, 1), round(z, 1)))
-    return found, foot(near, centre, ground)
+    return found, foot(near, centre, ground, doors)
 
 
 def loose(near, centre, signs):
@@ -230,9 +242,18 @@ def hidden(ground, signs, most=0.25, once=0.5):
     return out
 
 
-def foot(near, centre, ground):
+def foot(near, centre, ground, doors=()):
     """Metres of outer wall whose lowest edge is above the ground."""
-    P, normal = (np.concatenate([near[k][i] for k in ("ShellWall", "TodoMark", "V4Frame", "RoomWall") if k in near]) for i in (0, 1))
+    near = dict(near)
+    if "StreetDoor" in near:                                                    # only what stands in the wall: the hall behind has a floor of its own
+        T, n = near["StreetDoor"][0].reshape(-1, 3, 3) + centre, near["StreetDoor"][1]
+        keep = np.zeros(len(T), bool)
+        for d in doors:
+            q = T.mean(1) - np.array(d["corner"])
+            u, z = q @ np.array(d["right"]), q @ np.array(d["normal"])
+            keep |= (u > -.1) & (u < d["w"] + .1) & (np.abs(z) < .35)
+        near["StreetDoor"] = (T[keep] - centre).reshape(-1, 3), n.reshape(-1, 3, 3)[keep].reshape(-1, 3)
+    P, normal = (np.concatenate([near[k][i] for k in ("ShellWall", "TodoMark", "V4Frame", "RoomWall", "StreetDoor") if k in near]) for i in (0, 1))
     T, n = P.reshape(-1, 3, 3) + centre, normal[::3]
     k = (np.abs(n[:, 1]) < .1) & (np.ptp(T[..., 1], 1) > .5)
     lowest = defaultdict(lambda: (np.inf, 0, 0))
@@ -275,7 +296,7 @@ if __name__ == "__main__":
         for b, (f, o) in zip(blocks, pool.map(check, blocks)):
             c = f["covered"]
             print(f"{b}: covered {sum(q[0] for q in c):.1f} m in {len(c)} places | hanging {len(f['hanging'])} | open {len(o) * .5:.1f} m | solid {len(f['solid'])}" + (f" | empty {len(f['empty'])}" if "empty" in f else "")
-                  + "".join(f" | {k} {len(f[k])}" for k in ("loose", "through", "low", "hidden") if k in f))
+                  + "".join(f" | {k} {len(f[k])}" for k in ("slope", "loose", "through", "low", "hidden") if k in f))
             if "--list" in sys.argv:
                 for k, v in {**f, "open": o}.items():
                     print("   ", k, sorted(v, key=lambda q: -q[0] if isinstance(q[0], float) else 0)[:8])

@@ -11,7 +11,7 @@ Blocks that touch are built together. The step each building stands back by (rul
   Mid    plain walls with the glass on them, and whatever stands out by more than a hand
   Far    plain walls, glass, coloured panels, roofs
 All three come from the same rules, so a building keeps its shape at every distance. No survey triangle is used.
-The shops are part of Near and Mid (rule 22, shops.py); the signs over the street too (rule 24, hang.js and hang.py). Doors stay marked places.
+The shops are part of Near and Mid (rule 22, shops.py); the signs over the street too (rule 24, hang.js and hang.py). The doors of the houses are in Near and Mid (rule 25, tools/city/doors/doors.py).
 """
 import argparse
 import json
@@ -29,9 +29,10 @@ import shapely
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prototypes")]
+sys.path[:0] = [str(HERE), str(ROOT / "tools/city"), str(ROOT / "tools/city/prototypes"), str(ROOT / "tools/city/doors")]
 import build_near as N  # noqa: E402
 import build_shells as B  # noqa: E402
+import doors  # noqa: E402
 import hang  # noqa: E402
 import make_page as M  # noqa: E402
 import shops  # noqa: E402
@@ -311,6 +312,8 @@ def furnish(block, work, middle, chosen):
     out = shops.furnish(block, slots, centre, chosen)
     for level, x in hang.dress(block, [q for q in slots if q["kind"] == "signs"], centre, shops.ART).items():
         out.setdefault(level, {})["HangSign"] = x
+    for level, x in doors.dress(block, slots, centre, shops.ART, doors.RECORD).items():
+        out.setdefault(level, {}).update(x)
     return out
 
 
@@ -322,7 +325,7 @@ def one(block, work, out, middle):
     plain = {"ShellWall": s.walls()}
     room = pickle.loads((work / f"{block}.shops").read_bytes())
     row = np.floor(s.T.reshape(-1, 3, 2)[..., 1].min(1)).astype(int)
-    kept = (s.kind != "sign") & ~((s.mat == s.js["materials"]["mark"]) & np.isin(row, list(shops.FILLED) if room else []))      # places that have a shop now need no mark
+    kept = (s.kind != "sign") & ~((s.mat == s.js["materials"]["mark"]) & np.isin(row, list(shops.FILLED | {3}) if room else []))      # places that have a shop or a door now need no mark
     glass, big = s.mat == s.js["materials"]["glass"], ~np.isin(s.mat, (s.js["materials"]["bar"], s.js["materials"]["rail"]))
     T = s.P.reshape(-1, 3, 3)
     foot = np.array([q["base"] - centre[1] for q in s.js["buildings"]])[s.b]
@@ -353,11 +356,11 @@ def one(block, work, out, middle):
         cut = lambda X, y, up: {k: tuple(v[m] for v in x) for k, x in X.items() for m in [np.repeat((x[0].reshape(-1, 3, 3)[..., 1].mean(1) > y) == up, 3)] if m.any()}
         hung = {k: levels["Near"].pop(k) for k in ["HangSign"] if k in levels["Near"]}      # a sign is never cut in two
         mid_ = {k: v for k, v in mid.items() if k != "HangSign"}
-        for high in range(120, 20, -5):
-            low = cut(levels["Near"], high, False)
-            tall = slab(mid_, high)
-            if size(join(low, tall, hung)) <= N.BUDGET["Near"]:
+        for high in (*range(120, 20, -5), None):
+            if high is None or size(join(cut(levels["Near"], high, False), slab(mid_, high), hung)) <= N.BUDGET["Near"]:
                 break
+        high = next(y for y in range((high or 20) + 4, 0, -1) if size(join(cut(levels["Near"], y, False), slab(mid_, y), hung)) <= N.BUDGET["Near"])
+        low, tall = cut(levels["Near"], high, False), slab(mid_, high)
         levels["Near"] = join(low, tall, hung)
     for x in levels.values():
         x["ArchGlassV4"] = N.glass(x.pop("V4Glass"), centre)
@@ -400,6 +403,7 @@ def main():
     a = ap.parse_args()
     if a.out != ROOT / "assets/city/near":                                       # a try-out changes nothing in the game
         shops.ART, shops.RECORD, shops.MADE = a.out / "shops", a.out / "shops/record", a.out / "shops/made.json"
+        doors.RECORD = a.out / "doors"
     with tempfile.TemporaryDirectory() as t, ProcessPoolExecutor(5) as pool:
         for i, tiles in enumerate(regions(a.blocks)):
             work = Path(t) / str(i)

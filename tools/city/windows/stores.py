@@ -10,6 +10,7 @@ Rules, all from the shape of the building:
   4 The size is dealt: one, two or three fronts. A narrow front looks for a partner first.
   5 The design is dealt after the count of real shops (window_need.json): big shops get the trades that need room, neighbours never get the same trade, and every trade comes up.
 The constructor calls plan() for every block it puts in the game (tools/city/constructor/shops.py).
+A block that is built again keeps its shops: kept() finds the places of each shop of the last build, and it goes on with its trade, pictures and title. Only what is new or gone is dealt again.
 store_picks.json has the last word. It holds what a person chose: these places, this design. A pick may join any places of one building, and no other shop changes.
 """
 import collections, json, math, random, subprocess, sys
@@ -44,7 +45,7 @@ def roles(secs):
     return [r.get(s['n'], 'side') for s in secs]
 def furnish(store, count):
     """Fills in the pictures: design, version and, for a tall panel, which of the three jokes."""
-    k, v = store['design'], store['version']; w = t = 0; first = (store['sections'][0]['n']+v)%3      # the page counts the same way
+    k, v = store['design'], store['version']; w = t = 0; store.setdefault('roll', store['sections'][0]['n']); first = (store['roll']+v)%3      # the page counts the same way
     for s, role in zip(store['sections'], roles(store['sections'])):
         s['role'] = role; s['panes'] = panes(s['kind'], s['w'], s['h'], role, s['awning']['corner'][1]-s['corner'][1] if 'awning' in s else 9.)
         for p in s['panes']:
@@ -132,12 +133,29 @@ def picks(S, block):
             assert s['n'] not in had, f'{PICKS.name}: the place at {x}, {z} is in two picks'; had.add(s['n']); g.append(s)
         assert len({s['building'] for s in g}) == 1, f'{PICKS.name}: one shop cannot be in two buildings'; o.append((sorted(g, key=lambda s: s['n']), p['design'], p.get('version', 0)))
     return o, had
-def deal(groups, block, count):
-    """Rule 5."""
+def kept(S, before, had):
+    """The shops of the last build that still have a place: [(places, design, version, what to remember)]. A place is the same when it is in the same wall of the same building and has moved by less than half its width."""
+    old = [(t, s) for t in before for s in t['sections']]; pairs = sorted((math.dist(s['at'], q['at']), i, q['n']) for i, (t, s) in enumerate(old) for q in S if q['building'] == s['building'] and q['kind'] == s['kind'] and q['n'] not in had and q['normal'][0]*s['normal'][0]+q['normal'][2]*s['normal'][2] > .95 and math.dist(s['at'], q['at']) < max(1.2, s['w']*.5))
+    now, taken = {}, set()
+    for d, i, n in pairs:
+        if i not in now and n not in taken: now[i] = n; taken.add(n)
+    out, i = [], 0
+    for t in before:
+        L = sorted((now[j], s.get('name') == 'name') for j, s in enumerate(t['sections'], i) if j in now); i += len(t['sections']); runs = []
+        for n, first in L:
+            if runs and runs[-1][-1][0] == n-1 and S[n]['touch']: runs[-1].append((n, first))
+            else: runs.append([(n, first)])
+        if not runs or t.get('picked'): continue
+        g = max(runs, key=lambda r: (any(f for _, f in r), len(r))); g = [S[n] for n, _ in g]; old_t = t.get('title') or {}
+        if ('title' in t) != any(s['kind'] == 'shopfronts' for s in g): continue      # a shop that lost its front, or got one
+        out.append((g, t['design'], t['version'], dict(seed=t.get('seed') or t['id'].replace('.', ' '), roll=t.get('roll', t['sections'][0]['n']), way=old_t.get('way'), joke=t['zh'] if old_t.get('new') else None)))
+    return out
+def deal(groups, block, count, stay=()):
+    """Rule 5. stay: shops that are there already."""
     need = json.loads((ROOT/'tools/source/city/window_need.json').read_text())['rows']; from windows import WIN, PART_OF
     parts = collections.Counter(PART_OF.get(k,k) for k in WIN); share = {k: max(1, (need.get(PART_OF.get(k,k)) or need.get(k) or {'windows':12})['windows'])/parts[PART_OF.get(k,k)] for k in WIN}
     r = random.Random(f'{block} trades'); size = lambda g: sum(s['w'] for s in g); mid = lambda g: [sum(s['at'][i] for s in g)/len(g) for i in (0,1)]
-    total = sum(share.values()); left = {k: 1+(len(groups)-len(WIN))*share[k]/total for k in WIN}; done, used, out = [], set(), []
+    total = sum(share.values()); left = {k: 1+(len(groups)+len(stay)-len(WIN))*share[k]/total-sum(q[1] == k for q in stay) for k in WIN}; done, used, out = [(q[1], mid(q[0])) for q in stay], {q[1:3] for q in stay}, []
     for g in sorted(groups, key=lambda g: -size(g)):
         z = size(g)/3.4; m = mid(g); c = {}
         for k in WIN:
@@ -145,18 +163,27 @@ def deal(groups, block, count):
             c[k] = (left[k]*fit+r.random()*.15)*(1 if d > NEAR else .02)-(99 if d < 9 else 0)
         k = max(c, key=c.get); left[k] -= 1; done.append((k, m)); v = next((v for v in r.sample(range(count(k)), count(k)) if (k,v) not in used), 0); used.add((k,v)); out.append((g, k, v))
     return out
-def choose(block, S):
+def choose(block, S, before=()):
     """Which places make a shop, and its design and version. to_game.py asks this before the walls are built, so that a shop gets one height (rule 23 of the constructor)."""
     from windows import count
     fixed, had = picks(S, block)
     # the picks come last: they take their places out of the shops that were dealt, and every other shop stays as it was
-    L = [(g,k,v,True) for g,k,v in fixed]+[(r,k,v,False) for g,k,v in deal(group(S, block), block, count) if (r := [s for s in g if s['n'] not in had])]
-    return sorted(([s['n'] for s in g], k, v, p) for g, k, v, p in L)
+    stay = kept(S, before, had); L = [(g,k,v,True,None) for g,k,v in fixed]+[(g,k,v,False,m) for g,k,v,m in stay]
+    if stay:
+        had |= {s['n'] for q in stay for s in q[0]}; rest = []
+        for g in group(S, block):
+            for s in g:
+                if s['n'] in had: continue
+                if rest and rest[-1][-1]['n'] == s['n']-1 and s['touch'] and s in g and rest[-1][-1] in g: rest[-1].append(s)
+                else: rest.append([s])
+        L += [(g,k,v,False,None) for g,k,v in deal(rest, block, count, stay)]
+    else: L += [(r,k,v,False,None) for g,k,v in deal(group(S, block), block, count) if (r := [s for s in g if s['n'] not in had])]
+    return sorted((([s['n'] for s in g], k, v, p, m) for g, k, v, p, m in L), key=lambda q: q[0])
 def plan(block, slots=None, chosen=None):
     """slots: the places the constructor kept, in world metres. Without them the block is built here to find them. chosen: what choose() said before the shops had their heights."""
     from windows import count
-    S = sections(slots or places(block)); L = [([S[n] for n in g], k, v, p) for g, k, v, p in chosen or choose(block, S)]
-    shops = [furnish(dict(id=f'{block}.{i}', design=k, version=v, picked=p, sections=[dict(s) for s in g]), count) for i, (g,k,v,p) in enumerate(L)]
+    S = sections(slots or places(block)); L = [([S[n] for n in g], k, v, p, m) for g, k, v, p, m in chosen or choose(block, S)]
+    shops = [furnish(dict(id=f'{block}.{i}', design=k, version=v, picked=p, sections=[dict(s) for s in g], **({'seed': m['seed'], 'roll': m['roll'], 'keep': m} if m else {'seed': f'{block} {i}'})), count) for i, (g,k,v,p,m) in enumerate(L)]
     assert sorted(s['n'] for t in shops for s in t['sections']) == list(range(len(S))), 'a place was lost or used twice'
     return dict(block=block, stores=shops)
 if __name__ == '__main__':

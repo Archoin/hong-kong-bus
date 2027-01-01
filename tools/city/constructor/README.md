@@ -17,6 +17,7 @@ Builds an ordinary Hong Kong building from its map outline and a short list of s
 | `hang.js`, `hang.py` | Rule 24: hangs neon signs and lightboxes over the street, and draws them for the game. Called by `to_game.py` |
 | `sign_density.json` | Rule 24: signs on 10 m of shop front, by street, with the photos behind each number. Written by `tools/city/neon/street_density.py`; `other` is a guess for the other streets |
 | `sign_stock.json` | Rule 24: the 147 drawn signs that can hang there. Written by `hang.py` from `tools/city/neon/` |
+| [`../doors/doors.py`](../doors/doors.py) | Rule 25: makes the street doors, their names, house numbers and flat pictures. Called by `to_game.py`; writes `assets/city/shops/<block>_door*.png` and `tools/source/city/doors/` |
 | `steps.json` | How far each building in the game stands back from its neighbours, so that blocks made later fit. Written by `to_game.py` |
 | `landings.py` | Rule 21 for the game's own ground files |
 | `aprons.py` | Rule 20 for the game's own ground files |
@@ -40,7 +41,7 @@ godot --headless --path . --script tools/city/write_collision.gd -- block_1_3 bl
 
 Where a block has more than 250,000 triangles, the windows above some height are plain; `to_game.py` prints that height. In `check_game.py`, `covered` and `hanging` are faults;
 `open` also counts floors that hang over, so look at those places. A block that holds a landmark is refused for now, because its model cannot be carried over yet.
-Shops (rule 22) are in 1_3, 21_8 and -5_-2, signs over the street (rule 24) in 1_3 and 21_8; the other blocks keep their marks until `to_game.py` runs on them again.
+Shops (rule 22) are in 1_3, 21_8 and -5_-2, signs over the street (rule 24) and street doors (rule 25) in 1_3 and 21_8; the other blocks keep their marks until `to_game.py` runs on them again.
 In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -5_-1, -1_3, 1_3. Since 2026-12-31 also 21_8, as the test block for signs, without `landings.py`, `aprons.py` and `settle_ground.py`: its ground is flat and `check_game.py` finds nothing there. Blocks -7_-2 and -7_-3 wait: their finished shops were fitted to the old walls.
 
 ## Rules that keep a building whole
@@ -50,7 +51,7 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
 3. Every part that stands out asks for its space first. If a wall, a neighbour or another part is there, it is not made.
 4. An opening is only made where there is room in front of it. A balcony that has no room becomes a window; a window that has no room becomes wall.
 5. An inset that would fold the outline is made smaller until it fits.
-6. The builder only marks the places of shops, names, awnings, street windows and doors. `shops.py` fills the first four in the game (rule 22); doors stay marks until they are designed. `hang.js` hangs the signs over the street (rule 24).
+6. The builder only marks the places of shops, names, awnings, street windows and doors. `shops.py` fills the first four in the game (rule 22) and `doors.py` the doors (rule 25). `hang.js` hangs the signs over the street (rule 24).
 7. A tower that stands on another building's podium starts on that roof and has no shops. Heights count from the pavement in front.
 8. Two outlines never claim the same space, also across a block border: the larger building keeps it. A tower on its own podium is left alone.
 9. No wall stands on a public pavement or road. Where the outline covers 0.7 m of pavement or more, the shop floor moves to 0.8 m behind the pavement and the
@@ -96,6 +97,7 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
     Known fault, older than this rule: several of these pavements lie below the road beside them (`block_1_3 S01a-b` by 0.6 m), where the photos show them above it.
 22. Shops are part of the building (owner, 2026-12-30). `to_game.py` hands every marked place to `shops.py`, which deals out the 24 designs of `tools/city/windows/`. Several fronts or street windows of one shop look
     into one shared room. `store_picks.json` there holds a person's own choices. Building a block again draws only what changed.
+    A block that is built again keeps its shops: a place on the same wall that moved by less than half its width keeps its trade, picture and title. Only new and lost places are dealt out again.
     The block itself carries the front, frame, name board, awning edge and a flat picture of each window. Within 45 m of the camera `scripts/shop_rooms.gd` loads the deep room and fades it in, and beyond 65 m it
     drops it again. `check_game.py` counts places left without a shop as `empty`. To see every shop: `godot --path . --script tools/city/windows/block.gd -- <block> each`, and `fit` for shops with something in front.
     `hidden` takes pictures of those shops from the street. On `block_1_3` it finds 8 of 230 panes and boards; from the street only shop 9 on the map in `docs/SHOP_ROOMS.html` (4801063.2) looks wrong: the pavement
@@ -115,6 +117,12 @@ In the game since 2026-12-30: -9_-3, -8_-3, -8_-2, -6_-3, -6_-2, -5_-3, -5_-2, -
     `to_game.py <block> --signs 6` tries one density for all streets. The drawings are those of `tools/city/neon/`; a block's signs lie on two sheets, `<block>_hang.png` and `<block>_hang_glow.png`. No sign stands for a real one.
     `test.mjs` hangs signs on every building it tries. In `check_game.py`, `loose`, `through`, `low` and `hidden` are faults. Pictures: `godot --path . --script tools/city/windows/signs.gd -- <block> night close`.
     The page hangs one building at a time, so its signs differ from those in the game. It shows plain boxes in the colour of the sign.
+25. Street doors (owner, 2026-12-31). The first door of a building is its main entrance, and its width follows the height: 1.05 m below 34 m, up to 1.75 m from there and up to 2.4 m from 62 m. If the wide one finds no room, narrower ones are tried.
+    A podium counts the height of the tower on it. All other doors are 1.05 m. These limits are an estimate, not a survey. A house with a front of 4.2 to 5.5 m gets a stair door too.
+    The pavement may drop 0.35 m along a door, or 0.5 m on a plain wall (rule 11) if the building would have no door otherwise. `test.mjs` and `check_game.py` report more than about 0.6 m as a fault (`slope` in the second).
+    `doors.py` picks one of eight types by height and never the same type twice within 12 m. Names are made up; no two in the finished blocks sound alike, and a building keeps its name when it is built again. House numbers grow along the street, odd and even on opposite sides.
+    Gate, lamp, letterboxes, stairs and lobby are real shapes up to about 45 m from the camera; beyond that the door is a flat picture. `python tools/city/doors/doors.py check` looks for faces that would flicker.
+    References, with place, date and what each photo shows: `tools/city/doors/references.json` and [the review page](../../../docs/STREET_DOORS.html). Pictures: `godot --path . --script tools/city/doors/doors.gd -- <block> night close views`.
 
 Accuracy that is given up on purpose: small steps of the outline, survey lumps, and the exact place of each air conditioner or rack.
 

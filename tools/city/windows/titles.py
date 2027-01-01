@@ -304,11 +304,14 @@ def pick(T, block):
     """Rules 7 and 5: which shops are new and what they are called, and a way for each, so that no two neighbours are alike."""
     r = random.Random(f'{block} titles'); out, had, seen = [], [], {}; has = [i for i, t in enumerate(T) if any('board' in s for s in t['sections'])]; joke = {}
     for k in NEW:
-        L = [i for i in has if T[i]['design'] == k]; r.shuffle(L); n = min(len(JOKES[k]), math.floor(len(L)*NEW[k]+.5))
-        for i, q in zip(sorted(L[:n]), r.sample(JOKES[k], n)): joke[i] = dict(zip(('zh','en','line','icon','why'), q))
+        L = [i for i in has if T[i]['design'] == k]; r.shuffle(L); n = min(len(JOKES[k]), math.floor(len(L)*NEW[k]+.5)); old = {i: q for i in L if 'keep' in T[i] for q in JOKES[k] if q[0] == T[i]['keep']['joke']}
+        for i, q in old.items(): joke[i] = dict(zip(('zh','en','line','icon','why'), q))      # a shop of the last build keeps its title
+        L = [i for i in L if 'keep' not in T[i]]; pool_ = [q for q in JOKES[k] if q not in old.values()]; n = min(len(L), len(pool_), max(0, n-len(old)))
+        for i, q in zip(sorted(L[:n]), r.sample(pool_, n)): joke[i] = dict(zip(('zh','en','line','icon','why'), q))
     for i, t in enumerate(T):
         if i not in has: out.append((None, None)); continue
-        k = NEW_WAYS[t['design']] if i in joke else WAYS[t['design']] if t['design'] in WAYS else ('gold','lightbox','box'); near = {out[j][0] for j in range(i) if out[j][0] and apart(T[j], t) < 4}; free = [w for w in k if w not in near and w not in had[-2:]] or [w for w in k if w not in near]; assert free, (i+1, t['design'], near)
+        if t.get('keep', {}).get('way'): w = t['keep']['way']; seen[t['design'],w] = seen.get((t['design'],w),0)+1; seen[w] = seen.get(w,0)+1; had.append(w); out.append((w, joke.get(i))); continue
+        k = NEW_WAYS[t['design']] if i in joke else WAYS[t['design']] if t['design'] in WAYS else ('gold','lightbox','box'); near = {out[j][0] for j in range(i) if out[j][0] and apart(T[j], t) < 4} | {q['keep']['way'] for q in T[i+1:] if q.get('keep') and q['keep']['way'] and any('board' in s for s in q['sections']) and apart(q, t) < 4}; free = [w for w in k if w not in near and w not in had[-2:]] or [w for w in k if w not in near]; assert free, (i+1, t['design'], near)
         w = min(free, key=lambda w: (seen.get((t['design'],w),0), seen.get(w,0)*.5+k.index(w)*.8+r.random())); seen[t['design'],w] = seen.get((t['design'],w),0)+1; seen[w] = seen.get(w,0)+1; had.append(w); out.append((w, joke.get(i)))
     return out
 def end(b, u): return [b['corner'][k]+b['right'][k]*u for k in range(3)]
@@ -325,7 +328,7 @@ def dress(T, block):
         here = max((b for b in F if m['place'] in b['over'] and abs(C.turn(m, b)) < 6), key=lambda b: b['w'], default=F[0]); t['title']['faces'] = F
         for k, b in enumerate(F):
             b['what'] = None if b['w'] < .8 else 'title' if b is here else 'en' if abs(C.turn(here, b)) >= 6 else 'sells'; b['pic'] = f'stores/{block}_{i}_b{k}'
-            J, b['night'] = face(t | (joke or {}), way, b['w'], b['h'], b['what'], f'{block} {i}', b['pic']); jobs += J; bumps.append((b['pic'], b['w'], b['h']))
+            J, b['night'] = face(t | (joke or {}), way, b['w'], b['h'], b['what'], t['seed'], b['pic']); jobs += J; bumps.append((b['pic'], b['w'], b['h']))
         seen = []
         for s in t['sections']:
             if 'awning' in s and s['awning'] not in seen:

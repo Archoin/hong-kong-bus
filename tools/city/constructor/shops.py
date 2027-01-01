@@ -166,7 +166,9 @@ def standing(c, centre):
 def choose(block, slots):
     """Which places make one shop: for the builder, by building, and for furnish()."""
     S = stores.sections(slots) if any(q["kind"] in ("shopfronts", "street windows") for q in slots) else []
-    chosen, by = stores.choose(block, S) if S else [], {}
+    f = RECORD / f"{block}.json"
+    before = json.loads(f.read_text())["stores"] if f.exists() else ()             # what stands there already stays
+    chosen, by = stores.choose(block, S, before) if S else [], {}
     for g, *_ in chosen:
         by.setdefault(S[g[0]]["building"], []).append(dict(places=[S[n]["place"] for n in g]))
     return by, chosen
@@ -194,6 +196,8 @@ def furnish(block, slots, centre, chosen):
                 p["depth"] = [round(d * W.DEEP * p["room"][1] / 2.52, 3) for d in W_["depth"]]
     n = draw(jobs, made)
     boards, reliefs = titles.dress(plan["stores"], block)
+    for t in plan["stores"]:
+        t.pop("keep", None)
     faces = [f for t in plan["stores"] for f in t.get("title", {}).get("faces", ())]
     cloths = list({id(s["awning"]): s["awning"] for t in plan["stores"] for s in t["sections"] if "awning" in s}.values())
     hung = {kind: sum(q["kind"] == kind for q in slots) for kind in ("shop name", "awnings")}
